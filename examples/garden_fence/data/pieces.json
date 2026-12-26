@@ -1,0 +1,9 @@
+{
+  "core:piece": [
+    { "id": "garden_fence:low_fence", "name": "garden_fence:piece.low_fence.name", "description": "garden_fence:piece.low_fence.description",
+      "shape": "wall", "category": "core:build.walls", "catalogue_icon": "core:stick",
+      "size_x_mm": 2000, "size_y_mm": 700, "size_z_mm": 200,
+      "cost": [ { "item": "core:stick", "count": 6 }, { "item": "core:cordage", "count": 1 } ],
+      "refund_milli": 500, "snap_mm": 1000, "order": 60 }
+  ]
+}

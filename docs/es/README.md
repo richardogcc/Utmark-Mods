@@ -1,0 +1,24 @@
+# Tu primera receta
+
+Necesitas una compilación compatible con mods. Sustituye GAME_FOLDER por el directorio del juego. Ejecuta los comandos en una carpeta nueva. Antes de empaquetar, edita los nombres, autor, resumen y licencia en mod.json. Usa un identificador propio y sube la versión en cada cambio publicado.
+
+```sh
+utmark-mod create my_cord --with recipe
+utmark-mod validate my_cord --game GAME_FOLDER
+utmark-mod package my_cord my_cord.utmod
+utmark-mod inspect my_cord.utmod
+```
+
+Abre Mods → Instalación manual → Desde un archivo. Revisa la procedencia, versión y dependencias. Instala el paquete, actívalo en un perfil nuevo y selecciona ese perfil. Crea una partida de prueba y busca la receta de cordaje de corteza en fabricación. Conserva los paquetes de las partidas antiguas. También puedes importar directamente la carpeta que contiene pack.json.
+
+## Reglas del paquete
+
+pack.json indica un ID único en minúsculas, versión semántica, api 1, affects y dependencies. Usa simulation para mecánicas, generation para terreno y presentation para texto. Cada dependencia asocia un ID a un rango como ^0.1.0. Los ciclos, conflictos y requisitos ausentes impiden la carga. Pon los registros en data/ con ID del tipo my_cord:objeto y textos en i18n/en.json e i18n/es.json. Consulta los ejemplos. utmark-mod fields y utmark-mod schema DIR describen los campos.
+
+Usa mod.json de formato 1 para nombres, descripción, autor, licencia, categoría (por ejemplo survival, building, farming o items), rango gameVersion y cambios. Deja permissions vacío. Envía solo datos y textos. El formato no ofrece extensiones nativas, scripts personalizados ni modelos, texturas o sonidos propios en el juego. Evita ejecutables, enlaces y datos privados. Límites de 4096 archivos, 256 MiB comprimidos y 512 MiB extraídos.
+
+## Cooperativo y revisión
+
+Usa multiplayer required para las mecánicas. Todos necesitan las mismas versiones y archivos del contenido compartido. Un paquete independiente de presentación puede ser opcional. Exporta un perfil .utprofile e impórtalo desde Mods. Contiene referencias. Mientras el catálogo esté cerrado, consigue por separado los paquetes que falten.
+
+Envía una propuesta con datos editables, licencia, derechos de redistribución, dependencias, versión del juego, pasos de prueba y cambios. Se revisan rutas, tipos de archivo, manifiestos, compatibilidad y procedencia. La aceptación no garantiza la publicación. Las versiones publicadas son inmutables. La firma y publicación son manuales. Informa de fallos en Issues con versiones y pasos. Omite rutas, credenciales, partidas y datos personales.

@@ -1,0 +1,8 @@
+{
+  "core:producer": [
+    { "id": "autumn_carrot:late_carrot", "name": "autumn_carrot:crop.late_carrot.name", "piece": "core:garden_plot",
+      "inputs": [ { "item": "core:carrot_seed", "count": 1 } ], "outputs": [ { "item": "core:carrot", "count": 3 }, { "item": "core:carrot_seed", "count": 1 } ],
+      "minutes": 2400, "capacity": 1, "order": 9,
+      "season_pct": { "core:season.var": 90, "core:season.sumar": 100, "core:season.haust": 100, "core:season.vetr": 0 } }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "format": 1,
+  "name": {
+    "en": "Garden fence",
+    "es": "Valla del huerto"
+  },
+  "summary": {
+    "en": "Build a low fence with six sticks and one cord.",
+    "es": "Construye una valla baja con seis palos y un cordaje."
+  },
+  "description": {
+    "en": "",
+    "es": ""
+  },
+  "features": {
+    "en": [],
+    "es": []
+  },
+  "author": "Utmark",
+  "category": "building",
+  "tags": [],
+  "gameVersion": "",
+  "multiplayer": "required",
+  "permissions": [],
+  "license": "CC0-1.0",
+  "links": {},
+  "changes": [
+    {
+      "version": "0.1.0",
+      "text": {
+        "en": [
+          "The first version."
+        ],
+        "es": [
+          "La primera versión."
+        ]
+      }
+    }
+  ]
+}

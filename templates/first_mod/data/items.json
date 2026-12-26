@@ -1,0 +1,6 @@
+{
+  "core:item": [
+    { "id": "first_mod:carved_token", "name": "first_mod:item.carved_token.name", "description": "first_mod:item.carved_token.description",
+      "stack_max": 20, "weight_g": 40, "category": "misc" }
+  ]
+}

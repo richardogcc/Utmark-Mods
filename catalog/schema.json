@@ -1,0 +1,103 @@
+{
+  "type": "object",
+  "properties": {
+    "schema": {
+      "const": 1
+    },
+    "serial": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "made": {
+      "type": "string"
+    },
+    "mods": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "official": {
+            "type": "boolean"
+          },
+          "releases": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "properties": {
+                "version": {
+                  "type": "string"
+                },
+                "date": {
+                  "type": "string"
+                },
+                "channel": {
+                  "enum": [
+                    "stable",
+                    "beta"
+                  ]
+                },
+                "withdrawn": {
+                  "type": "string"
+                },
+                "file": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z0-9_.-]+[.]utmod$"
+                },
+                "size": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "sha256": {
+                  "type": "string",
+                  "pattern": "^[a-f0-9]{64}$"
+                },
+                "content": {
+                  "type": "string",
+                  "pattern": "^[a-f0-9]{64}$"
+                },
+                "unpacked": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "pack": {
+                  "type": "object"
+                },
+                "mod": {
+                  "type": "object"
+                }
+              },
+              "required": [
+                "version",
+                "date",
+                "channel",
+                "withdrawn",
+                "file",
+                "size",
+                "sha256",
+                "content",
+                "unpacked",
+                "pack",
+                "mod"
+              ]
+            }
+          }
+        },
+        "required": [
+          "id",
+          "official",
+          "releases"
+        ]
+      }
+    }
+  },
+  "required": [
+    "schema",
+    "serial",
+    "made",
+    "mods"
+  ]
+}

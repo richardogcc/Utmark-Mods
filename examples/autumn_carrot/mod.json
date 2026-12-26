@@ -1,0 +1,40 @@
+{
+  "format": 1,
+  "name": {
+    "en": "Late harvest",
+    "es": "Cosecha tardía"
+  },
+  "summary": {
+    "en": "Grow a late carrot crop outside winter.",
+    "es": "Cultiva zanahorias tardías fuera del invierno."
+  },
+  "description": {
+    "en": "",
+    "es": ""
+  },
+  "features": {
+    "en": [],
+    "es": []
+  },
+  "author": "Utmark",
+  "category": "farming",
+  "tags": [],
+  "gameVersion": "",
+  "multiplayer": "required",
+  "permissions": [],
+  "license": "CC0-1.0",
+  "links": {},
+  "changes": [
+    {
+      "version": "0.1.0",
+      "text": {
+        "en": [
+          "The first version."
+        ],
+        "es": [
+          "La primera versión."
+        ]
+      }
+    }
+  ]
+}

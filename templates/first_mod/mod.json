@@ -1,0 +1,40 @@
+{
+  "format": 1,
+  "name": {
+    "en": "Marked token",
+    "es": "Ficha marcada"
+  },
+  "summary": {
+    "en": "An item definition to adapt for your own pack.",
+    "es": "Una definición de objeto para tu paquete."
+  },
+  "description": {
+    "en": "",
+    "es": ""
+  },
+  "features": {
+    "en": [],
+    "es": []
+  },
+  "author": "Utmark",
+  "category": "items",
+  "tags": [],
+  "gameVersion": "",
+  "multiplayer": "required",
+  "permissions": [],
+  "license": "CC0-1.0",
+  "links": {},
+  "changes": [
+    {
+      "version": "0.1.0",
+      "text": {
+        "en": [
+          "The first version."
+        ],
+        "es": [
+          "La primera versión."
+        ]
+      }
+    }
+  ]
+}

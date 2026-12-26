@@ -1,0 +1,40 @@
+{
+  "format": 1,
+  "name": {
+    "en": "Bark cord",
+    "es": "Cuerda de corteza"
+  },
+  "summary": {
+    "en": "Make two lengths of cord from four pieces of bark.",
+    "es": "Fabrica dos cordajes con cuatro trozos de corteza."
+  },
+  "description": {
+    "en": "",
+    "es": ""
+  },
+  "features": {
+    "en": [],
+    "es": []
+  },
+  "author": "Utmark",
+  "category": "survival",
+  "tags": [],
+  "gameVersion": "",
+  "multiplayer": "required",
+  "permissions": [],
+  "license": "CC0-1.0",
+  "links": {},
+  "changes": [
+    {
+      "version": "0.1.0",
+      "text": {
+        "en": [
+          "The first version."
+        ],
+        "es": [
+          "La primera versión."
+        ]
+      }
+    }
+  ]
+}
