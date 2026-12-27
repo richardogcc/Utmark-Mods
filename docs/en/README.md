@@ -1,6 +1,6 @@
 # Your first recipe
 
-Install [Utmark 0.2.0-alpha.5](https://github.com/richardogcc/Utmark/releases/tag/game-v0.2.0-alpha.5) with [Launcher 1.2.0](https://github.com/richardogcc/Utmark/releases/tag/launcher-v1.2.0) and choose Alpha for the game.
+Install [Utmark 0.2.0-alpha.6](https://github.com/richardogcc/Utmark/releases/tag/game-v0.2.0-alpha.6) with [Launcher 1.3.0](https://github.com/richardogcc/Utmark/releases/tag/launcher-v1.3.0) and choose Alpha for the game.
 On Windows use utmark-mod.exe beside the game. On macOS use Utmark.app/Contents/MacOS/utmark-mod.
 Put that folder on PATH or give its full path. GAME_FOLDER is the directory containing content, inside
 Utmark.app/Contents/Resources on macOS. Run these commands in a new directory. Edit the two names, author, summary and licence in mod.json before packaging. Use your own identifier and increment the version after each published change.
