@@ -2,10 +2,10 @@
 
 [Lua SDK 0.1.0 preview · Vista previa del SDK de Lua](sdk/lua/README.md)
 
-Use [Utmark 0.2.0-alpha.3](https://github.com/richardogcc/Utmark/releases/tag/game-v0.2.0-alpha.3) and [Launcher 1.2.0-alpha.1](https://github.com/richardogcc/Utmark/releases/tag/launcher-v1.2.0-alpha.1). The game includes utmark-mod and accepts the 0.1.0 API used by
+Use [Utmark 0.2.0-alpha.5](https://github.com/richardogcc/Utmark/releases/tag/game-v0.2.0-alpha.5) and [Launcher 1.2.0](https://github.com/richardogcc/Utmark/releases/tag/launcher-v1.2.0). The game includes utmark-mod and accepts the 0.1.0 API used by
 the 15 public Lua examples. These guides describe that earlier preview. Review each script before granting permissions.
 
-Usa [Utmark 0.2.0-alpha.3](https://github.com/richardogcc/Utmark/releases/tag/game-v0.2.0-alpha.3) y [Launcher 1.2.0-alpha.1](https://github.com/richardogcc/Utmark/releases/tag/launcher-v1.2.0-alpha.1). El juego incluye utmark-mod y reconoce la API 0.1.0 de los 15 ejemplos
+Usa [Utmark 0.2.0-alpha.5](https://github.com/richardogcc/Utmark/releases/tag/game-v0.2.0-alpha.5) y [Launcher 1.2.0](https://github.com/richardogcc/Utmark/releases/tag/launcher-v1.2.0). El juego incluye utmark-mod y reconoce la API 0.1.0 de los 15 ejemplos
 públicos de Lua. Estas guías describen esa versión preliminar. Revisa cada script antes de conceder permisos.
 
 [English guide](docs/en/README.md) · [Guía en castellano](docs/es/README.md)
