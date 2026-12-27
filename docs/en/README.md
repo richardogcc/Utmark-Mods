@@ -1,6 +1,9 @@
 # Your first recipe
 
-Use a mod-capable build. Replace GAME_FOLDER with your installation folder. Run these commands in a new directory. Edit the two names, author, summary and licence in mod.json before packaging. Use your own identifier and increment the version after each published change.
+Install [Utmark 0.2.0-alpha.3](https://github.com/richardogcc/Utmark/releases/tag/game-v0.2.0-alpha.3) with [Launcher 1.2.0-alpha.1](https://github.com/richardogcc/Utmark/releases/tag/launcher-v1.2.0-alpha.1) and choose Alpha for the game.
+On Windows use utmark-mod.exe beside the game. On macOS use Utmark.app/Contents/MacOS/utmark-mod.
+Put that folder on PATH or give its full path. GAME_FOLDER is the directory containing content, inside
+Utmark.app/Contents/Resources on macOS. Run these commands in a new directory. Edit the two names, author, summary and licence in mod.json before packaging. Use your own identifier and increment the version after each published change.
 
 ```sh
 utmark-mod create my_cord --with recipe
@@ -15,7 +18,7 @@ In Launcher open Mods → Manual installation and choose the file. Review the or
 
 pack.json names a unique lowercase ID, semantic version, api 1, affects and dependencies. Use simulation for gameplay, generation for terrain and presentation for text. Dependencies map IDs to version ranges such as ^0.1.0. Cycles, missing requirements and conflicts prevent use. Put records under data/ with IDs of the form my_cord:thing and matching text in i18n/en.json and i18n/es.json. See the examples. Run utmark-mod fields or utmark-mod schema DIR for field details.
 
-Use mod.json format 1 for names, description, author, licence, category (e.g. survival, building, farming or items), gameVersion range and changes. Leave permissions empty. For optional Lua behaviours declare permissions separately in lua.json and read the [preview guide](../../sdk/lua/Guide.en.md). Native plugins and new in-game models, textures and audio are unsupported. Do not include executables, links or private files. Limits are 4096 files, 256 MiB packaged, 512 MiB extracted.
+Use mod.json format 1 for names, description, author, licence, category (e.g. survival, building, farming or items), gameVersion range and changes. Leave permissions empty. For optional Lua behaviours declare permissions separately in lua.json and read the [preview guide](../../sdk/lua/Guide.en.md). The public 0.1.0 examples use game assets. Native plugins are unsupported. Do not include executables, links or private files. Limits are 4096 files, 256 MiB packaged, 512 MiB extracted.
 
 ## Co-op and review
 

@@ -1,6 +1,9 @@
 # Tu primera receta
 
-Necesitas una compilación compatible con mods. Sustituye GAME_FOLDER por el directorio del juego. Ejecuta los comandos en una carpeta nueva. Antes de empaquetar, edita los nombres, autor, resumen y licencia en mod.json. Usa un identificador propio y sube la versión en cada cambio publicado.
+Instala [Utmark 0.2.0-alpha.3](https://github.com/richardogcc/Utmark/releases/tag/game-v0.2.0-alpha.3) con [Launcher 1.2.0-alpha.1](https://github.com/richardogcc/Utmark/releases/tag/launcher-v1.2.0-alpha.1) y elige Alfa para el juego.
+Usa utmark-mod.exe junto al juego en Windows o Utmark.app/Contents/MacOS/utmark-mod en macOS.
+Añade esa carpeta a PATH o indica la ruta completa. Sustituye GAME_FOLDER por la carpeta que contiene
+content, que en macOS es Utmark.app/Contents/Resources. Ejecuta los comandos en una carpeta nueva. Antes de empaquetar, edita los nombres, autor, resumen y licencia en mod.json. Usa un identificador propio y sube la versión en cada cambio publicado.
 
 ```sh
 utmark-mod create my_cord --with recipe
@@ -15,7 +18,7 @@ Abre Mods → Instalación manual → Desde un archivo. Revisa la procedencia, v
 
 pack.json indica un ID único en minúsculas, versión semántica, api 1, affects y dependencies. Usa simulation para mecánicas, generation para terreno y presentation para texto. Cada dependencia asocia un ID a un rango como ^0.1.0. Los ciclos, conflictos y requisitos ausentes impiden la carga. Pon los registros en data/ con ID del tipo my_cord:objeto y textos en i18n/en.json e i18n/es.json. Consulta los ejemplos. utmark-mod fields y utmark-mod schema DIR describen los campos.
 
-Usa mod.json de formato 1 para nombres, descripción, autor, licencia, categoría (por ejemplo survival, building, farming o items), rango gameVersion y cambios. Deja permissions vacío. Para usar Lua declara los permisos aparte en lua.json y consulta la [guía preliminar](../../sdk/lua/Guide.es.md). No se admiten extensiones nativas ni nuevos modelos, texturas o sonidos en el juego. Evita ejecutables, enlaces y datos privados. Límites de 4096 archivos, 256 MiB comprimidos y 512 MiB extraídos.
+Usa mod.json de formato 1 para nombres, descripción, autor, licencia, categoría (por ejemplo survival, building, farming o items), rango gameVersion y cambios. Deja permissions vacío. Para usar Lua declara los permisos aparte en lua.json y consulta la [guía preliminar](../../sdk/lua/Guide.es.md). Los ejemplos públicos de la API 0.1.0 utilizan recursos del juego. No se admiten extensiones nativas. Evita ejecutables, enlaces y datos privados. Límites de 4096 archivos, 256 MiB comprimidos y 512 MiB extraídos.
 
 ## Cooperativo y revisión
 

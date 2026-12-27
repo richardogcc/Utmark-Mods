@@ -2,11 +2,11 @@
 
 [Lua SDK 0.1.0 preview · Vista previa del SDK de Lua](sdk/lua/README.md)
 
-The SDK includes guides, editor definitions and 15 source examples. You need a development
-build with Lua support to run them. The public game 0.2.0-alpha.2 predates this API.
+Use [Utmark 0.2.0-alpha.3](https://github.com/richardogcc/Utmark/releases/tag/game-v0.2.0-alpha.3) and [Launcher 1.2.0-alpha.1](https://github.com/richardogcc/Utmark/releases/tag/launcher-v1.2.0-alpha.1). The game includes utmark-mod and accepts the 0.1.0 API used by
+the 15 public Lua examples. These guides describe that earlier preview. Review each script before granting permissions.
 
-El SDK incluye guías, definiciones de editor y 15 ejemplos editables. Para probarlos hace falta
-una compilación de desarrollo con Lua. La versión pública 0.2.0-alpha.2 es anterior a esta API.
+Usa [Utmark 0.2.0-alpha.3](https://github.com/richardogcc/Utmark/releases/tag/game-v0.2.0-alpha.3) y [Launcher 1.2.0-alpha.1](https://github.com/richardogcc/Utmark/releases/tag/launcher-v1.2.0-alpha.1). El juego incluye utmark-mod y reconoce la API 0.1.0 de los 15 ejemplos
+públicos de Lua. Estas guías describen esa versión preliminar. Revisa cada script antes de conceder permisos.
 
 [English guide](docs/en/README.md) · [Guía en castellano](docs/es/README.md)
 
