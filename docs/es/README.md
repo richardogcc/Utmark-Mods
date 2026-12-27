@@ -1,6 +1,6 @@
 # Tu primera receta
 
-Instala [Utmark 0.2.0-alpha.6](https://github.com/richardogcc/Utmark/releases/tag/game-v0.2.0-alpha.6) con [Launcher 1.3.0](https://github.com/richardogcc/Utmark/releases/tag/launcher-v1.3.0) y elige Alfa para el juego.
+Instala [Utmark 0.2.0-alpha.7](https://github.com/richardogcc/Utmark/releases/tag/game-v0.2.0-alpha.7) con [Launcher 1.3.0](https://github.com/richardogcc/Utmark/releases/tag/launcher-v1.3.0) y elige Alfa para el juego.
 Usa utmark-mod.exe junto al juego en Windows o Utmark.app/Contents/MacOS/utmark-mod en macOS.
 Añade esa carpeta a PATH o indica la ruta completa. Sustituye GAME_FOLDER por la carpeta que contiene
 content, que en macOS es Utmark.app/Contents/Resources. Ejecuta los comandos en una carpeta nueva. Antes de empaquetar, edita los nombres, autor, resumen y licencia en mod.json. Usa un identificador propio y sube la versión en cada cambio publicado.
