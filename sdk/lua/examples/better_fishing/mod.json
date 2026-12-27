@@ -1,0 +1,11 @@
+{
+  "format": 1,
+  "name": {
+    "en": "Better Fishing",
+    "es": "Mejor pesca"
+  },
+  "author": "Utmark",
+  "category": "other",
+  "multiplayer": "required",
+  "license": "CC0-1.0"
+}

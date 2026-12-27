@@ -1,0 +1,11 @@
+{
+  "format": 1,
+  "name": {
+    "en": "Double Resources",
+    "es": "Recursos dobles"
+  },
+  "author": "Utmark",
+  "category": "other",
+  "multiplayer": "required",
+  "license": "CC0-1.0"
+}

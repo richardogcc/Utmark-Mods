@@ -1,0 +1,15 @@
+{
+  "api": "0.1.0",
+  "scope": "client",
+  "revision": 1,
+  "entries": [
+    "scripts/main.lua"
+  ],
+  "permissions": [
+    "ui"
+  ],
+  "settings": {
+    "visible": true,
+    "label": "Day"
+  }
+}

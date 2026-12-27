@@ -15,7 +15,7 @@ In Launcher open Mods → Manual installation and choose the file. Review the or
 
 pack.json names a unique lowercase ID, semantic version, api 1, affects and dependencies. Use simulation for gameplay, generation for terrain and presentation for text. Dependencies map IDs to version ranges such as ^0.1.0. Cycles, missing requirements and conflicts prevent use. Put records under data/ with IDs of the form my_cord:thing and matching text in i18n/en.json and i18n/es.json. See the examples. Run utmark-mod fields or utmark-mod schema DIR for field details.
 
-Use mod.json format 1 for names, description, author, licence, category (e.g. survival, building, farming or items), gameVersion range and changes. Leave permissions empty. Submit only data and text. This format provides no native plugins, custom scripts or in-game models, textures or audio. Do not include executables, links or private files. Limits are 4096 files, 256 MiB packaged, 512 MiB extracted.
+Use mod.json format 1 for names, description, author, licence, category (e.g. survival, building, farming or items), gameVersion range and changes. Leave permissions empty. For optional Lua behaviours declare permissions separately in lua.json and read the [preview guide](../../sdk/lua/Guide.en.md). Native plugins and new in-game models, textures and audio are unsupported. Do not include executables, links or private files. Limits are 4096 files, 256 MiB packaged, 512 MiB extracted.
 
 ## Co-op and review
 

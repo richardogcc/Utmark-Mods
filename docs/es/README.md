@@ -15,7 +15,7 @@ Abre Mods → Instalación manual → Desde un archivo. Revisa la procedencia, v
 
 pack.json indica un ID único en minúsculas, versión semántica, api 1, affects y dependencies. Usa simulation para mecánicas, generation para terreno y presentation para texto. Cada dependencia asocia un ID a un rango como ^0.1.0. Los ciclos, conflictos y requisitos ausentes impiden la carga. Pon los registros en data/ con ID del tipo my_cord:objeto y textos en i18n/en.json e i18n/es.json. Consulta los ejemplos. utmark-mod fields y utmark-mod schema DIR describen los campos.
 
-Usa mod.json de formato 1 para nombres, descripción, autor, licencia, categoría (por ejemplo survival, building, farming o items), rango gameVersion y cambios. Deja permissions vacío. Envía solo datos y textos. El formato no ofrece extensiones nativas, scripts personalizados ni modelos, texturas o sonidos propios en el juego. Evita ejecutables, enlaces y datos privados. Límites de 4096 archivos, 256 MiB comprimidos y 512 MiB extraídos.
+Usa mod.json de formato 1 para nombres, descripción, autor, licencia, categoría (por ejemplo survival, building, farming o items), rango gameVersion y cambios. Deja permissions vacío. Para usar Lua declara los permisos aparte en lua.json y consulta la [guía preliminar](../../sdk/lua/Guide.es.md). No se admiten extensiones nativas ni nuevos modelos, texturas o sonidos en el juego. Evita ejecutables, enlaces y datos privados. Límites de 4096 archivos, 256 MiB comprimidos y 512 MiB extraídos.
 
 ## Cooperativo y revisión
 

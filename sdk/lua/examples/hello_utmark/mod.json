@@ -1,0 +1,11 @@
+{
+  "format": 1,
+  "name": {
+    "en": "Hello Utmark",
+    "es": "Hola Utmark"
+  },
+  "author": "Utmark",
+  "category": "interface",
+  "multiplayer": "optional",
+  "license": "CC0-1.0"
+}

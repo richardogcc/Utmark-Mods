@@ -1,0 +1,14 @@
+{
+  "api": "0.1.0",
+  "scope": "server",
+  "revision": 1,
+  "entries": [
+    "scripts/main.lua"
+  ],
+  "permissions": [
+    "trade"
+  ],
+  "settings": {
+    "exchange": true
+  }
+}

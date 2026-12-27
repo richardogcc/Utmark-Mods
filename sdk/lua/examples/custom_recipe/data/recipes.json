@@ -1,0 +1,6 @@
+{
+  "core:recipe": [
+    { "id": "custom_recipe:cordage_from_bark", "name": "custom_recipe:recipe.cordage_from_bark.name",
+      "inputs": [ { "item": "core:bark", "count": 4 } ], "outputs": [ { "item": "core:cordage", "count": 2 } ], "ticks": 240 }
+  ]
+}

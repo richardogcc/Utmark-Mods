@@ -1,0 +1,11 @@
+{
+  "format": 1,
+  "name": {
+    "en": "Custom HUD",
+    "es": "Indicador de día"
+  },
+  "author": "Utmark",
+  "category": "interface",
+  "multiplayer": "optional",
+  "license": "CC0-1.0"
+}

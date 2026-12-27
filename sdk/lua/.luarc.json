@@ -1,0 +1,18 @@
+{
+  "runtime.version": "Lua 5.4",
+  "workspace.library": [
+    "./types"
+  ],
+  "runtime.builtin": {
+    "io": "disable",
+    "os": "disable",
+    "debug": "disable",
+    "package": "disable",
+    "string": "disable",
+    "table": "disable",
+    "math": "disable",
+    "coroutine": "disable",
+    "utf8": "disable",
+    "basic": "disable"
+  }
+}
