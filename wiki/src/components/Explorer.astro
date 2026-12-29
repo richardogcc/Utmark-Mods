@@ -2,7 +2,7 @@
 // Every record of a kind. Complete without scripts; with them it filters, sorts and changes into plates.
 import { itemFilters } from '../lib/item-filters.ts';
 import { type Entry, type Lang, entries, name, picture, spoiler, valueText, withId } from '../lib/data.ts';
-import { NOUGHT, columns } from '../lib/facts.ts';
+import { NOUGHT, columns, drawn } from '../lib/facts.ts';
 import { entryUrl } from '../lib/routes.ts';
 import { summary } from '../lib/summary.ts';
 import { t } from '../lib/ui.ts';
@@ -20,6 +20,7 @@ const told = (e: Entry, f: string): string => {
   if (typeof v === 'number') return human(lang, kind, f, v) ?? num(lang, v);
   if (typeof v === 'boolean') return v ? t(lang, 'yes') : '';
   if (Array.isArray(v)) return v.map((x) => (typeof x === 'string' ? (withId(x)[0] ? name(lang, withId(x)[0] as Entry) : (valueText[x]?.[lang] ?? x)) : '')).join(', ');
+  if (typeof v === 'object') return drawn(lang, v);
   const s = String(v);
   const e2 = withId(s)[0];
   return e2 ? name(lang, e2) : (valueText[s]?.[lang] ?? s);

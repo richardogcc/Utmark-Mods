@@ -1,5 +1,6 @@
 // The few facts worth reading first about each kind of record, with a plain label. The rest is in the table of fields.
-import { type Entry, type FieldDecl, type Json, type Lang, kindDecl, kindOf } from './data.ts';
+import { type Entry, type FieldDecl, type Json, type Lang, kindDecl, kindOf, name, withId } from './data.ts';
+import { num } from './units.ts';
 
 const labels: Record<string, readonly (readonly [field: string, en: string, es: string])[]> = {
   item: [['category', 'Category', 'Categoría'], ['weight_g', 'Weight', 'Peso'], ['stack_max', 'In one stack', 'En una pila'], ['durability', 'Durability', 'Durabilidad'], ['fresh_hours', 'Stays fresh', 'Se conserva'], ['tags', 'Tags', 'Etiquetas'], ['salvage_station', 'Taken apart at', 'Se deshace en']],
@@ -10,7 +11,7 @@ const labels: Record<string, readonly (readonly [field: string, en: string, es: 
   wearable: [['slot', 'Worn on', 'Se lleva en'], ['insulation_mc', 'Warmth', 'Abrigo'], ['wet_insulation_pct', 'Warmth when wet', 'Abrigo mojado'], ['protection_pct', 'Protection', 'Protección'], ['burden_g', 'Burden', 'Lastre'], ['footing_pct', 'Footing', 'Agarre']],
   vessel: [['sips', 'Sips', 'Tragos'], ['sip', 'Each sip', 'Cada trago'], ['starter', 'Carried from the start', 'Se lleva al empezar']],
   rod: [['min_cast_mm', 'Shortest cast', 'Lance más corto'], ['max_cast_mm', 'Longest cast', 'Lance más largo'], ['cast_stamina', 'Effort of a cast', 'Esfuerzo de un lance'], ['snap_wear', 'Wear when the line snaps', 'Desgaste si se parte el sedal']],
-  bait: [['speed_milli', 'Pace of the bites', 'Ritmo de las picadas'], ['automatic', 'Used by itself', 'Se usa solo'], ['favours', 'Draws', 'Atrae']],
+  bait: [['speed_milli', 'Pace of the bites', 'Ritmo de las picadas'], ['automatic', 'Used by itself', 'Se usa solo'], ['favours', 'Chance by fish', 'Probabilidad por pez']],
   recipe: [['station', 'Made at', 'Se hace en'], ['ticks', 'Takes', 'Tarda'], ['stand_in', 'Without a station, with', 'Sin puesto, con']],
   dish: [['utensil', 'Cooked on', 'Se cocina en'], ['seconds', 'Ready in', 'Listo en'], ['burn_s', 'Burns after', 'Se quema después de'], ['water', 'Sips of water', 'Tragos de agua'], ['sea', 'Sea water serves', 'Sirve agua de mar']],
   producer: [['piece', 'Made in', 'Se hace en'], ['minutes', 'Each batch', 'Cada tanda'], ['capacity', 'Batches at a time', 'Tandas a la vez'], ['water', 'Water', 'Agua']],
@@ -65,3 +66,12 @@ export const factTitle = (l: Lang, kind: string): string => kindOf(kind)[l].one;
 /** The columns that a list of this kind can show and sort by. */
 export const columns = (l: Lang, kind: string): { field: string; label: string }[] =>
   (labels[kind.slice(5)] ?? []).map(([field, en, es]) => ({ field, label: l === 'es' ? es : en }));
+/** What a bait does to each fish, the most drawn first: `Cod ×2.2, herring ×0.2`. One hundred is the usual chance. */
+export const drawn = (l: Lang, v: object): string =>
+  Object.entries(v as Record<string, number>)
+    .toSorted((a, b) => b[1] - a[1])
+    .map(([id, pct]) => {
+      const e = withId(id)[0];
+      return `${e ? name(l, e) : id} ×${num(l, pct / 100)}`;
+    })
+    .join(', ');

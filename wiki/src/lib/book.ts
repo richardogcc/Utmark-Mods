@@ -2,7 +2,7 @@
 import { engineSource, facets } from './context.ts';
 import type { Count, Maker } from './craft.ts';
 import { type Entry, type Fields, type Lang, entries, find, kindOf, name, picture, valueText, withId } from './data.ts';
-import { facts } from './facts.ts';
+import { drawn, facts } from './facts.ts';
 import { mentions } from './phrases.ts';
 import { amounts } from './relations.ts';
 import { entryUrl } from './routes.ts';
@@ -47,6 +47,7 @@ export function told(l: Lang, e: Entry, field: string): string {
     const r = withId(s)[0];
     return r ? name(l, r) : (valueText[s]?.[l] ?? s);
   };
+  if (v && typeof v === 'object' && !Array.isArray(v)) return drawn(l, v);
   return Array.isArray(v) ? v.filter((x) => typeof x !== 'object').map(one).join(', ') : one(v);
 }
 const lines = (l: Lang, e: Entry): Line[] =>

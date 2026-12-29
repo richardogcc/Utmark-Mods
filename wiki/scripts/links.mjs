@@ -14,6 +14,9 @@ const isFile = (path) => existsSync(join(root, path)) && statSync(join(root, pat
 const wrong = new Map();
 const outside = new Map();
 let seen = 0;
+// A value that nobody turned into words.
+const raw = [...html, ...globSync('data/*.json', { cwd: root }).map((f) => [f, readFileSync(join(root, f), 'utf8')])].filter(([, text]) => text.includes('[object Object]')).map(([page]) => page);
+if (raw.length) console.error(`values without words in ${raw.join(' ')}`);
 for (const [page, text] of html) {
   const links = [...text.matchAll(/\s(?:href|src|srcset|content)="(?!#[0-9a-f]{6}")([^"]+)"/g)].flatMap((m) => (m[0].trimStart().startsWith('srcset') ? m[1].split(',').map((x) => x.trim().split(' ')[0]) : [m[1]]));
   for (const raw of new Set(links)) {
@@ -41,4 +44,4 @@ if (process.argv.includes('--outside'))
       console.error(`${answer} ${link}  from ${page}`);
     }
   }
-process.exit(wrong.size || lost ? 1 : 0);
+process.exit(wrong.size || lost || raw.length ? 1 : 0);
