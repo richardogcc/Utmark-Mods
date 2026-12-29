@@ -1,0 +1,24 @@
+---
+// Pictures of one thing as it happens, numbered in the order in which they were taken.
+---
+
+<div class="strip"><slot /></div>
+
+<style>
+  .strip {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+    gap: var(--s4);
+    margin: var(--s4) 0 var(--s5);
+    counter-reset: moment;
+  }
+  .strip :global(.shot) {
+    margin: 0;
+    counter-increment: moment;
+  }
+  .strip :global(figcaption)::before {
+    content: counter(moment) '. ';
+    font-weight: 600;
+    color: var(--ink);
+  }
+</style>

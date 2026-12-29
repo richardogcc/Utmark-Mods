@@ -266,9 +266,9 @@ export interface Capture {
 }
 /** A real capture of the game, by its name. */
 export function capture(shot: string): Capture {
-  const widths = [1920, 1600, 1280].filter((w) => `captures/${shot}-${w}.webp` in media);
+  const widths = [1920, 1600, 1440, 1280].filter((w) => `captures/${shot}-${w}.webp` in media);
   const width = widths[0];
   if (!width || !(`captures/${shot}-960.webp` in media)) throw new Error(`no capture ${shot}`);
-  const height = Math.round((960 * (width === 1920 ? 1080 : width === 1600 ? 794 : 716)) / width);
+  const height = Math.round((960 * (width === 1920 ? 1080 : width === 1440 ? 810 : width === 1600 ? 794 : 716)) / width);
   return { small: `/media/captures/${shot}-960.webp`, large: `/media/captures/${shot}-${width}.webp`, width, height };
 }

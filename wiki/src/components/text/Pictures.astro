@@ -11,7 +11,7 @@ const unique = [...new Set(captures)];
 const mods = unique.filter((n) => n.startsWith('captures/mod-'));
 const within = (folder: string): number => names.filter((n) => n.startsWith(`${folder}/`)).length;
 const groups: [string, number, string][] = [
-  [p('Captures of the game', 'Capturas del juego'), unique.length - mods.length, p('Taken in Utmark, without retouching. Only their size changes.', 'Hechas en Utmark, sin retocar. Solo cambia su tamaño.')],
+  [p('Captures of the game', 'Capturas del juego'), unique.length - mods.length, p('Taken in Utmark, without retouching. Their size changes, and those of a cast are the middle of the screen.', 'Hechas en Utmark, sin retocar. Cambia su tamaño, y las de un lance son el centro de la pantalla.')],
   [p('Captures of the official mods', 'Capturas de los mods oficiales'), mods.length, p('Those that each mod publishes in its own folder. CC0 1.0.', 'Las que publica cada mod en su carpeta. CC0 1.0.')],
   [p('Icons of items', 'Iconos de objetos'), within('items'), p('Painted for the game.', 'Pintados para el juego.')],
   [p('Icons of effects', 'Iconos de efectos'), within('effects'), p('Painted for the game.', 'Pintados para el juego.')],
