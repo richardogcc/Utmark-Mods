@@ -185,6 +185,7 @@
   }
 }
 /* The answer comes a moment later: its place is kept. */
-.tool-out.tall {
+.tool-out.tall,
+.fields.tall {
   min-height: 75vh;
 }
