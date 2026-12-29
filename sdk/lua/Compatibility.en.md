@@ -8,6 +8,7 @@ Write in `lua.json` the oldest API that has all you use. A pack runs on the game
 
 | Lua API | First public game | What it added |
 |---|---|---|
+| 1.0.0-rc.6 | 0.2.0-alpha.31 | The content of the session: every kind, record and field, with filters, pages and what names what; and the numbers of the game a script may adjust while it is played |
 | 1.0.0-rc.5 | 0.2.0-alpha.27 | Apparitions with their own figure, sound and story, the air round a place, and the mod's budget |
 | 1.0.0-rc.4 | 0.2.0-alpha.26 | Hired workers and their rules |
 | 1.0.0-rc.3 | 0.2.0-alpha.3 | Links between quests, discoveries, and placing or removing the mod's own pieces |

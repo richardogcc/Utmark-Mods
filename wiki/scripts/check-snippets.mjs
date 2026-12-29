@@ -9,6 +9,8 @@ import { functions, permissionsOf, problems, usedFunctions } from './lib/lua-che
 
 const notes = JSON.parse(readFileSync(join(import.meta.dirname, '../src/data/editorial/functions.json'), 'utf8'));
 const tool = process.env.UTMARK_MOD;
+// Each piece is tried with the newest API the reference knows, so that the newest functions can be shown.
+const { api } = JSON.parse(readFileSync(join(import.meta.dirname, '../src/data/generated/lua.json'), 'utf8'));
 const place = tool ? mkdtempSync(join(tmpdir(), 'utmark-snippets-')) : '';
 let wrong = 0;
 
@@ -54,7 +56,7 @@ for (const { name, code, of } of snippets) {
   if ((more.channels || more.listen) && !permissions.includes('messaging')) permissions.push('messaging');
   write('pack.json', { id: 'my_mod', version: '0.1.0', api: 1, affects: [side === 'C' ? 'presentation' : 'simulation'], dependencies: { core: '^0.1.0' } });
   write('mod.json', { format: 1, name: { en: 'Example', es: 'Ejemplo' }, author: 'Example', category: 'interface', multiplayer: 'required', license: 'CC0-1.0', gameVersion: '>=0.2.0' });
-  write('lua.json', { api: '1.0.0-rc.5', scope: shared ? 'shared' : side === 'C' ? 'client' : 'server', revision: 1, entries: ['scripts/main.lua'], permissions, settings: {}, ...more });
+  write('lua.json', { api, scope: shared ? 'shared' : side === 'C' ? 'client' : 'server', revision: 1, entries: ['scripts/main.lua'], permissions, settings: {}, ...more });
   write('scripts/main.lua', `${code}\n`);
   try {
     execFileSync(tool, ['validate', dir], { stdio: 'pipe' });

@@ -2530,5 +2530,603 @@
    "    utmark.log.info(b.calls_left .. \" calls left, \" .. b.actions .. \" actions a tick\")",
    "end)"
   ]
+ },
+ "content.types": {
+  "en": {
+   "lead": "The ids of every kind of content the session has loaded, in order. The place to start when a script must work with whatever mods are there."
+  },
+  "es": {
+   "lead": "Los ids de todos los tipos de contenido que ha cargado la sesión, en orden. Por aquí se empieza cuando un script tiene que funcionar con los mods que haya."
+  },
+  "code": [
+   "utmark.events.on(\"world.start\", function()",
+   "    local kinds = utmark.content.types()",
+   "    utmark.log.info(#kinds .. \" kinds of content, the first is \" .. kinds[1])",
+   "end)"
+  ]
+ },
+ "content.kind": {
+  "en": {
+   "lead": "One kind: how many records and fields it has, whether the game keeps a closed list of them, and what may be done with it (read, list, define, replace, patch, dynamic).",
+   "params": {
+    "kind": "Id of a kind of content, such as core:food"
+   },
+   "none": "Nil when there is no such kind."
+  },
+  "es": {
+   "lead": "Un tipo: cuántos registros y campos tiene, si el juego mantiene una lista cerrada, y qué se puede hacer con él (read, list, define, replace, patch, dynamic).",
+   "params": {
+    "kind": "Id de un tipo de contenido, como core:food"
+   },
+   "none": "Nil si no existe ese tipo."
+  },
+  "code": [
+   "utmark.events.on(\"world.start\", function()",
+   "    local food = utmark.content.kind(\"core:food\")",
+   "    if food and food.levels.dynamic then utmark.log.info(food.count .. \" foods, adjustable while playing\") end",
+   "end)"
+  ]
+ },
+ "content.schema": {
+  "en": {
+   "lead": "The fields a kind declares, each with its type, its bounds, its default and the kind it refers to. Ask it instead of assuming the names.",
+   "params": {
+    "kind": "Id of a kind of content, such as core:food"
+   },
+   "errors": [
+    "The kind does not exist."
+   ]
+  },
+  "es": {
+   "lead": "Los campos que declara un tipo, cada uno con su tipo de dato, sus límites, su valor por omisión y el tipo al que se refiere. Pregúntalo en vez de suponer los nombres.",
+   "params": {
+    "kind": "Id de un tipo de contenido, como core:food"
+   },
+   "errors": [
+    "El tipo no existe."
+   ]
+  },
+  "code": [
+   "utmark.events.on(\"world.start\", function()",
+   "    local fields = utmark.content.schema(\"core:food\")",
+   "    for i = 1, #fields do",
+   "        utmark.log.info(fields[i].name .. \": \" .. fields[i].type)",
+   "    end",
+   "end)"
+  ]
+ },
+ "content.capabilities": {
+  "en": {
+   "lead": "What may be done with a kind and with each of its fields: whether it is read and whether a patch may change it (free, extend or fixed).",
+   "params": {
+    "kind": "Id of a kind of content, such as core:food"
+   },
+   "errors": [
+    "The kind does not exist."
+   ]
+  },
+  "es": {
+   "lead": "Qué se puede hacer con un tipo y con cada uno de sus campos: si se lee y si un parche puede cambiarlo (free, extend o fixed).",
+   "params": {
+    "kind": "Id de un tipo de contenido, como core:food"
+   },
+   "errors": [
+    "El tipo no existe."
+   ]
+  },
+  "code": [
+   "utmark.events.on(\"world.start\", function()",
+   "    local can = utmark.content.capabilities(\"core:food\")",
+   "    for i = 1, #can.fields do",
+   "        utmark.log.info(can.fields[i].name .. \" is \" .. can.fields[i].patch)",
+   "    end",
+   "end)"
+  ]
+ },
+ "content.exists": {
+  "en": {
+   "lead": "Whether the session has that record. It is how a mod finds out that another mod is there without depending on it.",
+   "params": {
+    "kind": "Id of a kind of content, such as core:food"
+   },
+   "none": "False when the record or the kind does not exist."
+  },
+  "es": {
+   "lead": "Si la sesión tiene ese registro. Así sabe un mod que otro está presente sin depender de él.",
+   "params": {
+    "kind": "Id de un tipo de contenido, como core:food"
+   },
+   "none": "False si el registro o el tipo no existen."
+  },
+  "code": [
+   "utmark.events.on(\"world.start\", function()",
+   "    if utmark.content.exists(\"core:item\", \"core:raw_meat\") then",
+   "        utmark.log.info(\"there is raw meat in this world\")",
+   "    end",
+   "end)"
+  ]
+ },
+ "content.get": {
+  "en": {
+   "lead": "A record with all its public fields, as the game uses it: after the patches of every mod.",
+   "params": {
+    "kind": "Id of a kind of content, such as core:food"
+   },
+   "none": "Nil when there is no such record, or when the game keeps it hidden until a player finds it.",
+   "errors": [
+    "The kind does not exist."
+   ]
+  },
+  "es": {
+   "lead": "Un registro con todos sus campos públicos, tal como lo usa el juego: después de los parches de todos los mods.",
+   "params": {
+    "kind": "Id de un tipo de contenido, como core:food"
+   },
+   "none": "Nil si no existe ese registro, o si el juego lo mantiene oculto hasta que un jugador lo encuentre.",
+   "errors": [
+    "El tipo no existe."
+   ]
+  },
+  "code": [
+   "utmark.events.on(\"world.start\", function()",
+   "    local meat = utmark.content.get(\"core:food\", \"core:food.raw_meat\")",
+   "    if meat then utmark.log.info(meat.item .. \" gives \" .. meat.satiety .. \" of satiety\") end",
+   "end)"
+  ]
+ },
+ "content.field": {
+  "en": {
+   "lead": "One field of a record, without bringing the rest.",
+   "params": {
+    "kind": "Id of a kind of content, such as core:food",
+    "name": "Name of a field of that kind"
+   },
+   "none": "Nil when the record has no value for that field.",
+   "errors": [
+    "The kind has no field of that name."
+   ]
+  },
+  "es": {
+   "lead": "Un campo de un registro, sin traer el resto.",
+   "params": {
+    "kind": "Id de un tipo de contenido, como core:food",
+    "name": "Nombre de un campo de ese tipo"
+   },
+   "none": "Nil si el registro no tiene valor en ese campo.",
+   "errors": [
+    "El tipo no tiene ningún campo con ese nombre."
+   ]
+  },
+  "code": [
+   "utmark.events.on(\"world.start\", function()",
+   "    local grams = utmark.content.field(\"core:item\", \"core:raw_meat\", \"weight_g\")",
+   "    if grams then utmark.log.info(\"raw meat weighs \" .. grams .. \" g\") end",
+   "end)"
+  ]
+ },
+ "content.origin": {
+  "en": {
+   "lead": "Where a record comes from: the pack that wrote it, its version, its namespace, whether it replaced another and which mods changed it.",
+   "params": {
+    "kind": "Id of a kind of content, such as core:food"
+   },
+   "none": "Nil when there is no such record."
+  },
+  "es": {
+   "lead": "De dónde viene un registro: el paquete que lo escribió, su versión, su espacio de nombres, si sustituyó a otro y qué mods lo han cambiado.",
+   "params": {
+    "kind": "Id de un tipo de contenido, como core:food"
+   },
+   "none": "Nil si no existe ese registro."
+  },
+  "code": [
+   "utmark.events.on(\"world.start\", function()",
+   "    local from = utmark.content.origin(\"core:item\", \"core:raw_meat\")",
+   "    if from then utmark.log.info(\"raw meat is from \" .. from.pack .. \" \" .. from.version) end",
+   "end)"
+  ]
+ },
+ "content.count": {
+  "en": {
+   "lead": "How many records a kind has, or how many a query keeps, without bringing them.",
+   "params": {
+    "kind": "Id of a kind of content, such as core:food",
+    "query": "The same table as in content.find; left out, every record counts"
+   },
+   "errors": [
+    "The kind does not exist."
+   ]
+  },
+  "es": {
+   "lead": "Cuántos registros tiene un tipo, o cuántos deja una consulta, sin traerlos.",
+   "params": {
+    "kind": "Id de un tipo de contenido, como core:food",
+    "query": "La misma tabla que en content.find; si se omite, cuentan todos los registros"
+   },
+   "errors": [
+    "El tipo no existe."
+   ]
+  },
+  "code": [
+   "utmark.events.on(\"world.start\", function()",
+   "    local meats = utmark.content.count(\"core:item\", { where = { tags = { has = \"meat\" } } })",
+   "    utmark.log.info(meats .. \" items are meat\")",
+   "end)"
+  ]
+ },
+ "content.list": {
+  "en": {
+   "lead": "The ids of a kind, a page at a time. Nothing gives a whole kind at once: follow next until there is none.",
+   "params": {
+    "kind": "Id of a kind of content, such as core:food",
+    "page": "{limit, cursor}: limit from 1 to 64 (32 if left out); cursor is the next of the page before"
+   },
+   "errors": [
+    "The kind does not exist."
+   ]
+  },
+  "es": {
+   "lead": "Los ids de un tipo, página a página. Nada devuelve un tipo entero de una vez: sigue next hasta que no haya.",
+   "params": {
+    "kind": "Id de un tipo de contenido, como core:food",
+    "page": "{limit, cursor}: limit de 1 a 64 (32 si se omite); cursor es el next de la página anterior"
+   },
+   "errors": [
+    "El tipo no existe."
+   ]
+  },
+  "code": [
+   "utmark.events.on(\"world.start\", function()",
+   "    local cursor",
+   "    repeat",
+   "        local page = utmark.content.list(\"core:food\", { limit = 64, cursor = cursor })",
+   "        utmark.log.info(#page.rows .. \" of \" .. page.total .. \" foods\")",
+   "        cursor = page.next",
+   "    until not cursor",
+   "end)"
+  ]
+ },
+ "content.find": {
+  "en": {
+   "lead": "The records of a kind that pass typed filters, with the fields you ask for, sorted and in pages. It is how a script works with content it does not know by id.",
+   "params": {
+    "kind": "Id of a kind of content, such as core:food",
+    "query": "where = {field = value or {is, not, min, max, any, has, present}} (up to 8 fields), pack, namespace, fields (up to 16 names, or \"all\"), sort, descending, limit, cursor"
+   },
+   "errors": [
+    "The kind does not exist.",
+    "The query names a field the kind does not have, or has more than 8 conditions or 16 fields."
+   ]
+  },
+  "es": {
+   "lead": "Los registros de un tipo que pasan unos filtros con tipo, con los campos que pidas, ordenados y por páginas. Así trabaja un script con contenido que no conoce por su id.",
+   "params": {
+    "kind": "Id de un tipo de contenido, como core:food",
+    "query": "where = {campo = valor o {is, not, min, max, any, has, present}} (hasta 8 campos), pack, namespace, fields (hasta 16 nombres, o \"all\"), sort, descending, limit, cursor"
+   },
+   "errors": [
+    "El tipo no existe.",
+    "La consulta nombra un campo que el tipo no tiene, o lleva más de 8 condiciones o 16 campos."
+   ]
+  },
+  "code": [
+   "utmark.events.on(\"world.start\", function()",
+   "    local light = utmark.content.find(\"core:item\", {",
+   "        where = { category = \"food\", weight_g = { max = 500 } },",
+   "        fields = { \"weight_g\" }, sort = \"weight_g\", limit = 16,",
+   "    })",
+   "    for i = 1, #light.rows do",
+   "        utmark.log.info(light.rows[i].id .. \" \" .. light.rows[i].weight_g .. \" g\")",
+   "    end",
+   "end)"
+  ]
+ },
+ "content.references": {
+  "en": {
+   "lead": "The records a record names: the item of a food, the effect it gives, the inputs of a recipe.",
+   "params": {
+    "kind": "Id of a kind of content, such as core:food",
+    "page": "{limit, cursor, kind}: as in content.list; kind keeps the rows of one kind"
+   },
+   "none": "Nil when there is no such record."
+  },
+  "es": {
+   "lead": "Los registros que nombra un registro: el objeto de un alimento, el efecto que da, los ingredientes de una receta.",
+   "params": {
+    "kind": "Id de un tipo de contenido, como core:food",
+    "page": "{limit, cursor, kind}: como en content.list; kind deja solo las filas de un tipo"
+   },
+   "none": "Nil si no existe ese registro."
+  },
+  "code": [
+   "utmark.events.on(\"world.start\", function()",
+   "    local names = utmark.content.references(\"core:food\", \"core:food.raw_meat\")",
+   "    if names then",
+   "        for i = 1, #names.rows do",
+   "            utmark.log.info(names.rows[i].field .. \" names \" .. names.rows[i].id)",
+   "        end",
+   "    end",
+   "end)"
+  ]
+ },
+ "content.referenced_by": {
+  "en": {
+   "lead": "The records that name a record: the recipes that use an item, the food it is, the wares that sell it.",
+   "params": {
+    "kind": "Id of a kind of content, such as core:food",
+    "page": "{limit, cursor, kind}: as in content.list; kind keeps the rows of one kind"
+   },
+   "none": "Nil when there is no such record."
+  },
+  "es": {
+   "lead": "Los registros que nombran a un registro: las recetas que usan un objeto, el alimento que es, las mercancías que lo venden.",
+   "params": {
+    "kind": "Id de un tipo de contenido, como core:food",
+    "page": "{limit, cursor, kind}: como en content.list; kind deja solo las filas de un tipo"
+   },
+   "none": "Nil si no existe ese registro."
+  },
+  "code": [
+   "utmark.events.on(\"world.start\", function()",
+   "    local uses = utmark.content.referenced_by(\"core:item\", \"core:raw_meat\", { kind = \"core:recipe\" })",
+   "    if uses then utmark.log.info(uses.total .. \" recipes use raw meat\") end",
+   "end)"
+  ]
+ },
+ "content.related": {
+  "en": {
+   "lead": "What a record names and what names it, in one page. Each row says its direction: out or in.",
+   "params": {
+    "kind": "Id of a kind of content, such as core:food",
+    "page": "{limit, cursor, kind}: as in content.list; kind keeps the rows of one kind"
+   },
+   "none": "Nil when there is no such record."
+  },
+  "es": {
+   "lead": "Lo que nombra un registro y lo que lo nombra, en una sola página. Cada fila dice su dirección: out o in.",
+   "params": {
+    "kind": "Id de un tipo de contenido, como core:food",
+    "page": "{limit, cursor, kind}: como en content.list; kind deja solo las filas de un tipo"
+   },
+   "none": "Nil si no existe ese registro."
+  },
+  "code": [
+   "utmark.events.on(\"world.start\", function()",
+   "    local all = utmark.content.related(\"core:item\", \"core:raw_meat\")",
+   "    if all then",
+   "        for i = 1, #all.rows do",
+   "            utmark.log.info(all.rows[i].direction .. \" \" .. all.rows[i].kind .. \" \" .. all.rows[i].id)",
+   "        end",
+   "    end",
+   "end)"
+  ]
+ },
+ "content.resolve": {
+  "en": {
+   "lead": "A thing with all its sides together. An item that is eaten is a core:item and a core:food: this brings both, whichever of them you start from.",
+   "params": {
+    "kind": "Id of a kind of content, such as core:food"
+   },
+   "none": "Nil when there is no such record."
+  },
+  "es": {
+   "lead": "Una cosa con todas sus caras juntas. Un objeto que se come es un core:item y un core:food: esto trae los dos, empieces por el que empieces.",
+   "params": {
+    "kind": "Id de un tipo de contenido, como core:food"
+   },
+   "none": "Nil si no existe ese registro."
+  },
+  "code": [
+   "utmark.events.on(\"world.start\", function()",
+   "    local meat = utmark.content.resolve(\"core:item\", \"core:raw_meat\")",
+   "    if meat and meat.food then utmark.log.info(\"it weighs \" .. meat.item.weight_g .. \" g and gives \" .. meat.food.satiety) end",
+   "end)"
+  ]
+ },
+ "content.packs": {
+  "en": {
+   "lead": "The packs of the session in the order they were loaded: the game first, then each mod after those it depends on."
+  },
+  "es": {
+   "lead": "Los paquetes de la sesión en el orden en que se cargaron: primero el juego y luego cada mod detrás de aquellos de los que depende."
+  },
+  "code": [
+   "utmark.events.on(\"world.start\", function()",
+   "    local packs = utmark.content.packs()",
+   "    for i = 1, #packs do",
+   "        utmark.log.info(packs[i].id .. \" \" .. packs[i].version)",
+   "    end",
+   "end)"
+  ]
+ },
+ "content.pack": {
+  "en": {
+   "lead": "One pack of the session: its version, what it depends on, how many records of each kind it gives and whether it changes the world.",
+   "params": {
+    "id": "Id of a pack: core, or the id of a mod"
+   },
+   "none": "Nil when the session has no such pack."
+  },
+  "es": {
+   "lead": "Un paquete de la sesión: su versión, de qué depende, cuántos registros de cada tipo aporta y si cambia el mundo.",
+   "params": {
+    "id": "Id de un paquete: core, o el id de un mod"
+   },
+   "none": "Nil si la sesión no tiene ese paquete."
+  },
+  "code": [
+   "utmark.events.on(\"world.start\", function()",
+   "    local core = utmark.content.pack(\"core\")",
+   "    if core then utmark.log.info(\"the game gives \" .. core.records .. \" records\") end",
+   "end)"
+  ]
+ },
+ "content.original": {
+  "en": {
+   "lead": "A record as its pack wrote it, before any patch. Compare it with content.get to see what the mods of this session changed.",
+   "params": {
+    "kind": "Id of a kind of content, such as core:food"
+   },
+   "none": "Nil when there is no such record."
+  },
+  "es": {
+   "lead": "Un registro tal como lo escribió su paquete, antes de cualquier parche. Compáralo con content.get para ver qué han cambiado los mods de esta sesión.",
+   "params": {
+    "kind": "Id de un tipo de contenido, como core:food"
+   },
+   "none": "Nil si no existe ese registro."
+  },
+  "code": [
+   "utmark.events.on(\"world.start\", function()",
+   "    local was = utmark.content.original(\"core:food\", \"core:food.raw_meat\")",
+   "    local is = utmark.content.get(\"core:food\", \"core:food.raw_meat\")",
+   "    if was and is and was.satiety ~= is.satiety then utmark.log.info(\"a mod changed raw meat\") end",
+   "end)"
+  ]
+ },
+ "content.changes": {
+  "en": {
+   "lead": "What the patches of the mods did to a record, one by one and in order: which mod, which field, which operation and the value before and after.",
+   "params": {
+    "kind": "Id of a kind of content, such as core:food",
+    "page": "{limit, cursor}: limit from 1 to 64 (32 if left out); cursor is the next of the page before"
+   },
+   "none": "Nil when there is no such record. A page with no rows when nothing changed it."
+  },
+  "es": {
+   "lead": "Lo que los parches de los mods han hecho a un registro, uno a uno y en orden: qué mod, qué campo, qué operación y el valor de antes y de después.",
+   "params": {
+    "kind": "Id de un tipo de contenido, como core:food",
+    "page": "{limit, cursor}: limit de 1 a 64 (32 si se omite); cursor es el next de la página anterior"
+   },
+   "none": "Nil si no existe ese registro. Una página sin filas si nada lo ha cambiado."
+  },
+  "code": [
+   "utmark.events.on(\"world.start\", function()",
+   "    local done = utmark.content.changes(\"core:food\", \"core:food.raw_meat\")",
+   "    if done then",
+   "        for i = 1, #done.rows do",
+   "            utmark.log.info(done.rows[i].pack .. \" did \" .. done.rows[i].op .. \" on \" .. done.rows[i].field)",
+   "        end",
+   "    end",
+   "end)"
+  ]
+ },
+ "content.conflicts": {
+  "en": {
+   "lead": "The cases in which two mods change the same field in ways whose order matters. The later mod has the last word; this tells which mods, which field and the value kept.",
+   "params": {
+    "page": "{limit, cursor}: limit from 1 to 64 (32 if left out); cursor is the next of the page before"
+   }
+  },
+  "es": {
+   "lead": "Los casos en que dos mods cambian el mismo campo de maneras en las que importa el orden. El mod posterior tiene la última palabra; esto dice qué mods, qué campo y el valor que queda.",
+   "params": {
+    "page": "{limit, cursor}: limit de 1 a 64 (32 si se omite); cursor es el next de la página anterior"
+   }
+  },
+  "code": [
+   "utmark.events.on(\"world.start\", function()",
+   "    local clashes = utmark.content.conflicts()",
+   "    for i = 1, #clashes.rows do",
+   "        utmark.log.info(clashes.rows[i].text)",
+   "    end",
+   "end)"
+  ]
+ },
+ "modify.scale": {
+  "en": {
+   "lead": "Multiplies the number the game is about to use, during one of its points. The scales of all the mods multiply, whichever goes first.",
+   "params": {
+    "percent": "100 leaves it as it was. Each point has its own range: modify.points tells it"
+   },
+   "none": "False outside one of the events of modify.points, on a second call in the same event, or with a number outside the limits of that event."
+  },
+  "es": {
+   "lead": "Multiplica el número que el juego va a usar, durante uno de sus puntos. Las escalas de todos los mods se multiplican, vaya quien vaya primero.",
+   "params": {
+    "percent": "100 lo deja como estaba. Cada punto tiene su propio rango: lo dice modify.points"
+   },
+   "none": "False fuera de uno de los eventos de modify.points, en una segunda llamada dentro del mismo evento, o con un número fuera de los límites de ese evento."
+  },
+  "code": [
+   "utmark.events.on(\"item.modify_durability_loss\", function(e)",
+   "    utmark.modify.scale(50)",
+   "end)"
+  ]
+ },
+ "modify.add": {
+  "en": {
+   "lead": "Adds to the number the game is about to use, before any scale, during one of its points. What all the mods add is summed.",
+   "params": {
+    "amount": "In the unit of the number. It may be negative where the point allows it"
+   },
+   "none": "False outside one of the events of modify.points, on a second call in the same event, or with a number outside the limits of that event."
+  },
+  "es": {
+   "lead": "Suma al número que el juego va a usar, antes de cualquier escala, durante uno de sus puntos. Lo que añaden todos los mods se suma.",
+   "params": {
+    "amount": "En la unidad del número. Puede ser negativo donde el punto lo permita"
+   },
+   "none": "False fuera de uno de los eventos de modify.points, en una segunda llamada dentro del mismo evento, o con un número fuera de los límites de ese evento."
+  },
+  "code": [
+   "utmark.events.on(\"gather.modify_yield\", function(e)",
+   "    if e.item == \"core:berries\" then utmark.modify.add(1) end",
+   "end)"
+  ]
+ },
+ "modify.cancel": {
+  "en": {
+   "lead": "Refuses what is about to happen: the food is not eaten, the effect is not given. A refusal by any mod stands.",
+   "none": "False outside food.before_consume and effect.before_apply, or on a second call in the same event."
+  },
+  "es": {
+   "lead": "Rechaza lo que va a ocurrir: la comida no se come, el efecto no se da. El rechazo de cualquier mod se mantiene.",
+   "none": "False fuera de food.before_consume y effect.before_apply, o en una segunda llamada dentro del mismo evento."
+  },
+  "code": [
+   "utmark.events.on(\"food.before_consume\", function(e)",
+   "    if e.item == \"core:raw_meat\" then utmark.modify.cancel() end",
+   "end)"
+  ]
+ },
+ "modify.points": {
+  "en": {
+   "lead": "The moments at which the game lets scripts adjust a number, each with its kind of content and its limits. It needs no permission: it only tells."
+  },
+  "es": {
+   "lead": "Los momentos en que el juego deja a los scripts ajustar un número, cada uno con su tipo de contenido y sus límites. No necesita permiso: solo informa."
+  },
+  "code": [
+   "utmark.events.on(\"world.start\", function()",
+   "    local points = utmark.modify.points()",
+   "    for i = 1, #points do",
+   "        utmark.log.info(points[i].event .. \" is about \" .. points[i].kind)",
+   "    end",
+   "end)"
+  ]
+ },
+ "modify.last": {
+  "en": {
+   "lead": "What happened the last time the game asked at a point: the number the content gave, the one the game used, whether it was refused and which mods spoke.",
+   "params": {
+    "event": "Name of one of the events of modify.points"
+   },
+   "none": "Nil when the game has not asked at that point yet. A meal asks three times (satiety, health, hydration): this is the last of them."
+  },
+  "es": {
+   "lead": "Lo que pasó la última vez que el juego preguntó en un punto: el número que daba el contenido, el que usó el juego, si se rechazó y qué mods hablaron.",
+   "params": {
+    "event": "Nombre de uno de los eventos de modify.points"
+   },
+   "none": "Nil si el juego aún no ha preguntado en ese punto. Una comida pregunta tres veces (saciedad, salud, hidratación): esta es la última."
+  },
+  "code": [
+   "utmark.events.on(\"core:item.consumed\", function(e)",
+   "    local last = utmark.modify.last(\"food.modify_nutrition\")",
+   "    if last and last.value ~= last.base then utmark.log.info(\"a mod changed that meal\") end",
+   "end)"
+  ]
  }
 }

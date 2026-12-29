@@ -1,0 +1,20 @@
+{
+  "api": "1.0.0-rc.6",
+  "scope": "server",
+  "revision": 1,
+  "entries": [
+    "scripts/main.lua"
+  ],
+  "permissions": [
+    "commands",
+    "balance"
+  ],
+  "commands": {
+    "tools": {
+      "role": "player",
+      "type": "none",
+      "help": "The tools found and the last wear"
+    }
+  },
+  "settings": {}
+}

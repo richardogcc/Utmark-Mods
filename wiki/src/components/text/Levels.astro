@@ -1,0 +1,73 @@
+---
+// How far a mod reaches into the content, level by level, counted at this build from what the game tells.
+import { LEVELS, engine, kindOf } from '../../lib/data.ts';
+import { kindRows, levels, percent } from '../../lib/levels.ts';
+import { eventUrl, kindUrl } from '../../lib/routes.ts';
+import { num } from '../../lib/units.ts';
+import { pick } from '../../lib/ui.ts';
+import Icon from '../Icon.astro';
+import { langOf } from './lang.ts';
+interface Props {
+  /** One of the four levels, the line of each kind, or the points with their limits. */
+  of: 'read' | 'create' | 'change' | 'dynamic' | 'kinds' | 'points';
+}
+const { of } = Astro.props;
+const lang = langOf(Astro.url);
+const p = (en: string, es: string): string => pick(lang, en, es);
+const level = levels().find((l) => l.id === of);
+const head: Record<(typeof LEVELS)[number], string> = {
+  read: p('Read', 'Leer'), list: p('List', 'Enumerar'), define: p('Add', 'Añadir'), replace: p('Replace', 'Sustituir'), patch: p('Patch', 'Parchear'), dynamic: p('Adjust', 'Ajustar'),
+};
+const range = (a?: number, z?: number, unit = ''): string => (a === undefined || z === undefined || (a === z && (unit ? a === 100 : a === 0)) ? '—' : `${num(lang, a)} – ${num(lang, z)}${unit}`);
+---
+
+<div class="scroll">
+  {
+    level ? (
+      <table>
+        <caption>{level.text[lang]}</caption>
+        <thead><tr><th scope="col">{p('What', 'Qué')}</th><th scope="col" class="num">{p('Can', 'Se puede')}</th><th scope="col" class="num">{p('Out of', 'De')}</th><th scope="col" class="num">%</th><th scope="col">{p('What is counted', 'Qué se cuenta')}</th></tr></thead>
+        <tbody>{level.rows.map((r) => <tr><th scope="row">{r.title[lang]}</th><td class="num">{num(lang, r.have)}</td><td class="num">{num(lang, r.total)}</td><td class="num">{percent(r)} %</td><td>{r.of[lang]}</td></tr>)}</tbody>
+      </table>
+    ) : of === 'kinds' ? (
+      <table class="marks">
+        <thead><tr><th scope="col">{p('Kind', 'Tipo')}</th>{LEVELS.map((l) => <th scope="col">{head[l]}</th>)}<th scope="col" class="num">{p('Fields: free / add only / fixed', 'Campos: libres / solo añadir / fijos')}</th></tr></thead>
+        <tbody>
+          {kindRows().map(({ k, free, extend, fixed }) => (
+            <tr>
+              <th scope="row"><a href={kindUrl(lang, k.id)}>{kindOf(k.id)[lang].many}</a></th>
+              {LEVELS.map((l) => <td>{k.levels[l] ? <span class="yes"><Icon name="yes" size={16} /><span class="sr">{p('yes', 'sí')}</span></span> : <span class="no">{p('no', 'no')}</span>}</td>)}
+              <td class="num">{free} / {extend} / {fixed}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    ) : (
+      <table>
+        <thead><tr><th scope="col">{p('Event', 'Evento')}</th><th scope="col">{p('About', 'Trata de')}</th><th scope="col">{p('Number', 'Número')}</th><th scope="col" class="num">{p('Scale', 'Escala')}</th><th scope="col" class="num">{p('Add', 'Sumar')}</th><th scope="col" class="num">{p('Result', 'Resultado')}</th><th scope="col">{p('Refuse', 'Impedir')}</th></tr></thead>
+        <tbody>
+          {engine.points.map((pt) => (
+            <tr>
+              <th scope="row"><a href={eventUrl(lang, pt.event)}><code>{pt.event}</code></a></th>
+              <td><a href={kindUrl(lang, pt.kind)}>{kindOf(pt.kind)[lang].many}</a></td>
+              <td>{pt.value ? <code>{pt.value}</code> : '—'}</td>
+              <td class="num">{range(pt.scale_min, pt.scale_max, ' %')}</td>
+              <td class="num">{range(pt.add_min, pt.add_max)}</td>
+              <td class="num">{pt.value ? range(pt.min, pt.max) : '—'}</td>
+              <td>{pt.cancel ? p('yes', 'sí') : p('no', 'no')}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    )
+  }
+</div>
+
+<style>
+  .marks td { text-align: center; }
+  .marks .yes { color: var(--state-yes, var(--moss)); }
+  .marks .no { color: var(--ink-soft, inherit); }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  caption { text-align: left; padding-bottom: 0.5rem; }
+  .num { white-space: nowrap; }
+</style>

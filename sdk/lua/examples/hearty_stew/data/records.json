@@ -1,0 +1,60 @@
+{
+  "core:item": [
+    {
+      "id": "hearty_stew:stew",
+      "name": "hearty_stew:item.stew.name",
+      "description": "hearty_stew:item.stew.description",
+      "stack_max": 8,
+      "weight_g": 600,
+      "category": "food",
+      "tags": [
+        "food",
+        "meat",
+        "cooked"
+      ]
+    }
+  ],
+  "core:effect": [
+    {
+      "id": "hearty_stew:warmed",
+      "name": "hearty_stew:effect.warmed.name",
+      "description": "hearty_stew:effect.warmed.description",
+      "duration_s": 300,
+      "stacking": "refresh",
+      "group": "meal",
+      "warmth_mc": 4000
+    }
+  ],
+  "core:food": [
+    {
+      "id": "hearty_stew:food.stew",
+      "item": "hearty_stew:stew",
+      "satiety": 24000,
+      "health": 3000,
+      "effect": "hearty_stew:warmed"
+    }
+  ],
+  "core:recipe": [
+    {
+      "id": "hearty_stew:stew",
+      "name": "hearty_stew:recipe.stew.name",
+      "inputs": [
+        {
+          "item": "core:raw_meat",
+          "count": 1
+        },
+        {
+          "item": "core:mushroom",
+          "count": 2
+        }
+      ],
+      "outputs": [
+        {
+          "item": "hearty_stew:stew",
+          "count": 1
+        }
+      ],
+      "ticks": 120
+    }
+  ]
+}

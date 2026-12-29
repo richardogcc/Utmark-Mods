@@ -1,0 +1,16 @@
+{
+  "format": 1,
+  "name": {
+    "en": "Hearty Stew",
+    "es": "Guiso contundente"
+  },
+  "summary": {
+    "en": "A new food made only of data: an item, what it feeds, the effect it leaves, the recipe that makes it and its names in two languages.",
+    "es": "Un alimento nuevo hecho solo con datos: un objeto, lo que alimenta, el efecto que deja, la receta que lo hace y sus nombres en dos idiomas."
+  },
+  "author": "Utmark",
+  "category": "other",
+  "multiplayer": "required",
+  "license": "CC0-1.0",
+  "gameVersion": ">=0.2.0"
+}

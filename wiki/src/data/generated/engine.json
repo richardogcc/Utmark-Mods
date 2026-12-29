@@ -35,6 +35,10 @@
   {
    "api": "1.0.0-rc.5",
    "game": "0.2.0-alpha.27"
+  },
+  {
+   "api": "1.0.0-rc.6",
+   "game": "0.2.0-alpha.31"
   }
  ],
  "events": [
@@ -148,6 +152,34 @@
   },
   {
    "name": "fish.before_bite",
+   "side": "server"
+  },
+  {
+   "name": "food.before_consume",
+   "side": "server"
+  },
+  {
+   "name": "food.modify_nutrition",
+   "side": "server"
+  },
+  {
+   "name": "item.modify_durability_loss",
+   "side": "server"
+  },
+  {
+   "name": "gather.modify_yield",
+   "side": "server"
+  },
+  {
+   "name": "fishing.modify_reward",
+   "side": "server"
+  },
+  {
+   "name": "effect.before_apply",
+   "side": "server"
+  },
+  {
+   "name": "flora.modify_regrowth",
    "side": "server"
   },
   {
@@ -3188,22 +3220,225 @@
    "side": "B",
    "signature": "",
    "since": "1.0.0-rc.5"
+  },
+  {
+   "name": "content.types",
+   "permission": "",
+   "result": "string[]",
+   "side": "B",
+   "signature": "",
+   "since": "1.0.0-rc.6"
+  },
+  {
+   "name": "content.kind",
+   "permission": "",
+   "result": "table|nil",
+   "side": "B",
+   "signature": "kind:string",
+   "since": "1.0.0-rc.6"
+  },
+  {
+   "name": "content.schema",
+   "permission": "",
+   "result": "table",
+   "side": "B",
+   "signature": "kind:string",
+   "since": "1.0.0-rc.6"
+  },
+  {
+   "name": "content.capabilities",
+   "permission": "",
+   "result": "table",
+   "side": "B",
+   "signature": "kind:string",
+   "since": "1.0.0-rc.6"
+  },
+  {
+   "name": "content.exists",
+   "permission": "",
+   "result": "boolean",
+   "side": "B",
+   "signature": "kind:string,id:string",
+   "since": "1.0.0-rc.6"
+  },
+  {
+   "name": "content.get",
+   "permission": "",
+   "result": "table|nil",
+   "side": "B",
+   "signature": "kind:string,id:string",
+   "since": "1.0.0-rc.6"
+  },
+  {
+   "name": "content.field",
+   "permission": "",
+   "result": "any",
+   "side": "B",
+   "signature": "kind:string,id:string,name:string",
+   "since": "1.0.0-rc.6"
+  },
+  {
+   "name": "content.origin",
+   "permission": "",
+   "result": "table|nil",
+   "side": "B",
+   "signature": "kind:string,id:string",
+   "since": "1.0.0-rc.6"
+  },
+  {
+   "name": "content.count",
+   "permission": "",
+   "result": "integer",
+   "side": "B",
+   "signature": "kind:string,query?:table",
+   "since": "1.0.0-rc.6"
+  },
+  {
+   "name": "content.list",
+   "permission": "",
+   "result": "table",
+   "side": "B",
+   "signature": "kind:string,page?:table",
+   "since": "1.0.0-rc.6"
+  },
+  {
+   "name": "content.find",
+   "permission": "",
+   "result": "table",
+   "side": "B",
+   "signature": "kind:string,query:table",
+   "since": "1.0.0-rc.6"
+  },
+  {
+   "name": "content.references",
+   "permission": "",
+   "result": "table|nil",
+   "side": "B",
+   "signature": "kind:string,id:string,page?:table",
+   "since": "1.0.0-rc.6"
+  },
+  {
+   "name": "content.referenced_by",
+   "permission": "",
+   "result": "table|nil",
+   "side": "B",
+   "signature": "kind:string,id:string,page?:table",
+   "since": "1.0.0-rc.6"
+  },
+  {
+   "name": "content.related",
+   "permission": "",
+   "result": "table|nil",
+   "side": "B",
+   "signature": "kind:string,id:string,page?:table",
+   "since": "1.0.0-rc.6"
+  },
+  {
+   "name": "content.resolve",
+   "permission": "",
+   "result": "table|nil",
+   "side": "B",
+   "signature": "kind:string,id:string",
+   "since": "1.0.0-rc.6"
+  },
+  {
+   "name": "content.packs",
+   "permission": "",
+   "result": "table",
+   "side": "B",
+   "signature": "",
+   "since": "1.0.0-rc.6"
+  },
+  {
+   "name": "content.pack",
+   "permission": "",
+   "result": "table|nil",
+   "side": "B",
+   "signature": "id:string",
+   "since": "1.0.0-rc.6"
+  },
+  {
+   "name": "content.original",
+   "permission": "",
+   "result": "table|nil",
+   "side": "B",
+   "signature": "kind:string,id:string",
+   "since": "1.0.0-rc.6"
+  },
+  {
+   "name": "content.changes",
+   "permission": "",
+   "result": "table|nil",
+   "side": "B",
+   "signature": "kind:string,id:string,page?:table",
+   "since": "1.0.0-rc.6"
+  },
+  {
+   "name": "content.conflicts",
+   "permission": "",
+   "result": "table",
+   "side": "B",
+   "signature": "page?:table",
+   "since": "1.0.0-rc.6"
+  },
+  {
+   "name": "modify.scale",
+   "permission": "balance",
+   "result": "boolean",
+   "side": "S",
+   "signature": "percent:integer",
+   "since": "1.0.0-rc.6"
+  },
+  {
+   "name": "modify.add",
+   "permission": "balance",
+   "result": "boolean",
+   "side": "S",
+   "signature": "amount:integer",
+   "since": "1.0.0-rc.6"
+  },
+  {
+   "name": "modify.cancel",
+   "permission": "balance",
+   "result": "boolean",
+   "side": "S",
+   "signature": "",
+   "since": "1.0.0-rc.6"
+  },
+  {
+   "name": "modify.points",
+   "permission": "",
+   "result": "table",
+   "side": "S",
+   "signature": "",
+   "since": "1.0.0-rc.6"
+  },
+  {
+   "name": "modify.last",
+   "permission": "",
+   "result": "table|nil",
+   "side": "S",
+   "signature": "event:string",
+   "since": "1.0.0-rc.6"
   }
  ],
  "kinds": [
   {
    "class": "simulation",
+   "closed": false,
    "doc": "A per-character milestone: a condition over the authority's events, unlocked once.",
    "fields": [
     {
      "doc": "its name in the menu and the notice",
      "name": "title",
+     "patch": "free",
      "required": true,
      "type": "i18n key"
     },
     {
      "doc": "one line: what earns it",
      "name": "description",
+     "patch": "free",
      "required": true,
      "type": "i18n key"
     },
@@ -3212,6 +3447,7 @@
      "doc": "an item id (its inventory icon) or one rune",
      "max": 96,
      "name": "icon",
+     "patch": "free",
      "type": "string"
     },
     {
@@ -3219,57 +3455,81 @@
      "doc": "menu heading, named by the text <pack>:achievement.group.<group>",
      "max": 32,
      "name": "group",
+     "patch": "free",
      "type": "string"
     },
     {
      "default": false,
      "doc": "shown as ??? until unlocked",
      "name": "hidden",
+     "patch": "free",
      "type": "bool"
     },
     {
      "doc": "what unlocks it: count, distinct, skill, all or any",
      "name": "condition",
+     "patch": "free",
      "required": true,
      "type": "any"
     },
     {
      "doc": "the achievement, or a list of up to 4, that must be unlocked before this one can be",
      "name": "after",
+     "names": "core:achievement",
+     "patch": "free",
      "type": "any"
     },
     {
      "doc": "a list of up to 4: one of them must be unlocked before this one can be",
      "name": "after_any",
+     "names": "core:achievement",
+     "patch": "free",
      "type": "any"
     },
     {
      "doc": "a list of up to 4 steps that unlocking this one shuts for good",
      "name": "closes",
+     "names": "core:achievement",
+     "patch": "free",
      "type": "any"
     },
     {
      "default": false,
      "doc": "counts only from the moment the step is open",
      "name": "fresh",
+     "patch": "free",
      "type": "bool"
     },
     {
      "doc": "up to 4 {item, count}: given once when it unlocks",
      "name": "reward",
+     "names": "core:item",
+     "names_by": "item",
+     "patch": "free",
      "type": "any"
     }
    ],
-   "id": "core:achievement"
+   "id": "core:achievement",
+   "levels": {
+    "define": true,
+    "dynamic": false,
+    "list": true,
+    "patch": true,
+    "read": true,
+    "replace": true
+   },
+   "veil": "hidden"
   },
   {
    "class": "simulation",
+   "closed": false,
    "doc": "A figure a pack's script may ask the world to show for a while: where it may stand, how long, what it looks and sounds like.",
    "fields": [
     {
      "doc": "the figure: models/<name>.glb of this pack",
      "max": 64,
      "name": "model",
+     "patch": "free",
      "required": true,
      "type": "string"
     },
@@ -3279,6 +3539,7 @@
      "max": 4000,
      "min": 250,
      "name": "scale_milli",
+     "patch": "free",
      "presentation": true,
      "type": "integer"
     },
@@ -3288,6 +3549,7 @@
      "max": 20000,
      "min": -2000,
      "name": "lift_mm",
+     "patch": "free",
      "type": "integer"
     },
     {
@@ -3295,6 +3557,7 @@
      "max": 600,
      "min": 1,
      "name": "max_seconds",
+     "patch": "free",
      "required": true,
      "type": "integer"
     },
@@ -3304,6 +3567,7 @@
      "max": 20000,
      "min": 0,
      "name": "fade_in_ms",
+     "patch": "free",
      "type": "integer"
     },
     {
@@ -3312,6 +3576,7 @@
      "max": 20000,
      "min": 0,
      "name": "fade_out_ms",
+     "patch": "free",
      "type": "integer"
     },
     {
@@ -3320,6 +3585,7 @@
      "max": 200,
      "min": 4,
      "name": "interest_m",
+     "patch": "free",
      "type": "integer"
     },
     {
@@ -3328,6 +3594,7 @@
      "max": 100,
      "min": 0,
      "name": "vanish_within_m",
+     "patch": "free",
      "type": "integer"
     },
     {
@@ -3336,6 +3603,7 @@
      "max": 400,
      "min": 20,
      "name": "vanish_beyond_m",
+     "patch": "free",
      "type": "integer"
     },
     {
@@ -3348,6 +3616,7 @@
       "target",
       "drift"
      ],
+     "patch": "free",
      "type": "string"
     },
     {
@@ -3356,12 +3625,14 @@
      "max": 360,
      "min": 0,
      "name": "turn_deg_s",
+     "patch": "free",
      "type": "integer"
     },
     {
      "default": true,
      "doc": "never over water",
      "name": "needs_dry",
+     "patch": "free",
      "type": "bool"
     },
     {
@@ -3370,6 +3641,7 @@
      "max": 4000,
      "min": 50,
      "name": "max_slope_milli",
+     "patch": "free",
      "type": "integer"
     },
     {
@@ -3378,6 +3650,7 @@
      "max": 30,
      "min": 0,
      "name": "clear_m",
+     "patch": "free",
      "type": "integer"
     },
     {
@@ -3386,12 +3659,14 @@
      "max": 9600,
      "min": 0,
      "name": "cooldown_hours",
+     "patch": "free",
      "type": "integer"
     },
     {
      "doc": "the model's clip while it stands",
      "max": 32,
      "name": "clip_idle",
+     "patch": "free",
      "presentation": true,
      "type": "string"
     },
@@ -3399,6 +3674,7 @@
      "doc": "the clip while it appears",
      "max": 32,
      "name": "clip_appear",
+     "patch": "free",
      "presentation": true,
      "type": "string"
     },
@@ -3406,6 +3682,7 @@
      "doc": "the clip while it goes",
      "max": 32,
      "name": "clip_vanish",
+     "patch": "free",
      "presentation": true,
      "type": "string"
     },
@@ -3413,6 +3690,7 @@
      "doc": "sounds/<name>.ogg|.wav heard from it while it is there",
      "max": 64,
      "name": "sound_loop",
+     "patch": "free",
      "presentation": true,
      "type": "string"
     },
@@ -3420,6 +3698,7 @@
      "doc": "heard once as it appears",
      "max": 64,
      "name": "sound_appear",
+     "patch": "free",
      "presentation": true,
      "type": "string"
     },
@@ -3427,6 +3706,7 @@
      "doc": "heard once as it goes",
      "max": 64,
      "name": "sound_vanish",
+     "patch": "free",
      "presentation": true,
      "type": "string"
     },
@@ -3436,6 +3716,7 @@
      "max": 1000,
      "min": 0,
      "name": "sound_gain_milli",
+     "patch": "free",
      "presentation": true,
      "type": "integer"
     },
@@ -3445,6 +3726,7 @@
      "max": 120,
      "min": 4,
      "name": "sound_range_m",
+     "patch": "free",
      "presentation": true,
      "type": "integer"
     },
@@ -3452,6 +3734,7 @@
      "doc": "a model that circles it (seen only)",
      "max": 64,
      "name": "companion_model",
+     "patch": "free",
      "presentation": true,
      "type": "string"
     },
@@ -3459,6 +3742,7 @@
      "doc": "another model for every second companion, with the same clip",
      "max": 64,
      "name": "companion_other",
+     "patch": "free",
      "presentation": true,
      "type": "string"
     },
@@ -3468,6 +3752,7 @@
      "max": 6,
      "min": 0,
      "name": "companions",
+     "patch": "free",
      "presentation": true,
      "type": "integer"
     },
@@ -3477,6 +3762,7 @@
      "max": 300,
      "min": 5,
      "name": "companion_orbit_dm",
+     "patch": "free",
      "presentation": true,
      "type": "integer"
     },
@@ -3486,6 +3772,7 @@
      "max": 300,
      "min": 0,
      "name": "companion_height_dm",
+     "patch": "free",
      "presentation": true,
      "type": "integer"
     },
@@ -3495,6 +3782,7 @@
      "max": 1200,
      "min": 20,
      "name": "companion_period_ds",
+     "patch": "free",
      "presentation": true,
      "type": "integer"
     },
@@ -3502,6 +3790,7 @@
      "doc": "the companions' clip",
      "max": 32,
      "name": "companion_clip",
+     "patch": "free",
      "presentation": true,
      "type": "string"
     },
@@ -3509,6 +3798,7 @@
      "doc": "heard from a companion now and then",
      "max": 64,
      "name": "companion_sound",
+     "patch": "free",
      "presentation": true,
      "type": "string"
     },
@@ -3518,6 +3808,7 @@
      "max": 120,
      "min": 2,
      "name": "companion_sound_s",
+     "patch": "free",
      "presentation": true,
      "type": "integer"
     },
@@ -3527,6 +3818,7 @@
      "max": 20,
      "min": 0,
      "name": "light_range_m",
+     "patch": "free",
      "presentation": true,
      "type": "integer"
     },
@@ -3535,6 +3827,7 @@
      "doc": "the light's colour, #rrggbb",
      "max": 7,
      "name": "light_color",
+     "patch": "free",
      "presentation": true,
      "type": "string"
     },
@@ -3544,6 +3837,7 @@
      "max": 4000,
      "min": 0,
      "name": "light_milli",
+     "patch": "free",
      "presentation": true,
      "type": "integer"
     },
@@ -3553,6 +3847,7 @@
      "max": 100,
      "min": 0,
      "name": "light_height_dm",
+     "patch": "free",
      "presentation": true,
      "type": "integer"
     },
@@ -3562,21 +3857,35 @@
      "max": 1000,
      "min": 0,
      "name": "light_flicker_milli",
+     "patch": "free",
      "presentation": true,
      "type": "integer"
     }
    ],
-   "id": "core:apparition"
+   "id": "core:apparition",
+   "levels": {
+    "define": true,
+    "dynamic": false,
+    "list": true,
+    "patch": true,
+    "read": true,
+    "replace": true
+   },
+   "veil": ""
   },
   {
    "class": "simulation",
+   "closed": false,
    "doc": "A bait: an item taken from the bag onto the hook; it makes fish bite sooner.",
    "fields": [
     {
      "doc": "the core:item put on the hook",
      "name": "item",
+     "names": "core:item",
+     "patch": "fixed",
      "ref": "core:item",
      "required": true,
+     "side": true,
      "type": "id"
     },
     {
@@ -3585,6 +3894,7 @@
      "max": 10000,
      "min": 1000,
      "name": "speed_milli",
+     "patch": "free",
      "type": "integer"
     },
     {
@@ -3593,37 +3903,57 @@
      "max": 1000,
      "min": 0,
      "name": "order",
+     "patch": "free",
      "type": "integer"
     },
     {
      "default": false,
      "doc": "goes on the hook without being chosen",
      "name": "automatic",
+     "patch": "free",
      "type": "bool"
     },
     {
      "default": {},
      "doc": "{fish id: weight percent 0 .. 400}; missing fish 100",
      "name": "favours",
+     "names": "core:fish",
+     "names_by": "*",
+     "patch": "free",
      "type": "any"
     }
    ],
-   "id": "core:bait"
+   "id": "core:bait",
+   "levels": {
+    "define": true,
+    "dynamic": false,
+    "list": true,
+    "patch": true,
+    "read": true,
+    "replace": true
+   },
+   "veil": ""
   },
   {
    "class": "simulation",
+   "closed": false,
    "doc": "A bow: its item, the arrow it looses, the draw, arrow speed and damage by draw, stamina, drag, breakage.",
    "fields": [
     {
      "doc": "the core:item that is the bow",
      "name": "item",
+     "names": "core:item",
+     "patch": "fixed",
      "ref": "core:item",
      "required": true,
+     "side": true,
      "type": "id"
     },
     {
      "doc": "the core:item it shoots (taken from the bag per shot)",
      "name": "arrow",
+     "names": "core:item",
+     "patch": "free",
      "ref": "core:item",
      "required": true,
      "type": "id"
@@ -3633,6 +3963,7 @@
      "max": 300,
      "min": 1,
      "name": "draw_ticks",
+     "patch": "free",
      "required": true,
      "type": "integer"
     },
@@ -3642,6 +3973,7 @@
      "max": 300,
      "min": 1,
      "name": "min_draw_ticks",
+     "patch": "free",
      "type": "integer"
     },
     {
@@ -3649,6 +3981,7 @@
      "max": 150000,
      "min": 1000,
      "name": "speed_min_mms",
+     "patch": "free",
      "required": true,
      "type": "integer"
     },
@@ -3657,6 +3990,7 @@
      "max": 150000,
      "min": 1000,
      "name": "speed_max_mms",
+     "patch": "free",
      "required": true,
      "type": "integer"
     },
@@ -3665,6 +3999,7 @@
      "max": 1000000,
      "min": 0,
      "name": "damage_min",
+     "patch": "free",
      "required": true,
      "type": "integer"
     },
@@ -3673,6 +4008,7 @@
      "max": 1000000,
      "min": 0,
      "name": "damage_max",
+     "patch": "free",
      "required": true,
      "type": "integer"
     },
@@ -3682,6 +4018,7 @@
      "max": 100000,
      "min": 0,
      "name": "stamina",
+     "patch": "free",
      "type": "integer"
     },
     {
@@ -3690,6 +4027,7 @@
      "max": 600,
      "min": 0,
      "name": "cooldown_ticks",
+     "patch": "free",
      "type": "integer"
     },
     {
@@ -3698,6 +4036,7 @@
      "max": 100000,
      "min": 0,
      "name": "drag_micro",
+     "patch": "free",
      "type": "integer"
     },
     {
@@ -3706,30 +4045,46 @@
      "max": 1000,
      "min": 0,
      "name": "break_milli",
+     "patch": "free",
      "type": "integer"
     },
     {
      "default": [],
      "doc": "[{item, damage_milli, break_milli, iron}]: more arrows it takes",
      "name": "other_arrows",
+     "names": "core:item",
+     "names_by": "item",
+     "patch": "free",
      "type": "any"
     },
     {
      "default": false,
      "doc": "the item throws itself (a spear): arrow must equal item",
      "name": "thrown",
+     "patch": "free",
      "type": "bool"
     }
    ],
-   "id": "core:bow"
+   "id": "core:bow",
+   "levels": {
+    "define": true,
+    "dynamic": false,
+    "list": true,
+    "patch": true,
+    "read": true,
+    "replace": true
+   },
+   "veil": ""
   },
   {
    "class": "presentation",
+   "closed": false,
    "doc": "A heading in the building catalogue.",
    "fields": [
     {
      "doc": "",
      "name": "name",
+     "patch": "free",
      "required": true,
      "type": "i18n key"
     },
@@ -3739,13 +4094,24 @@
      "max": 9999,
      "min": 0,
      "name": "order",
+     "patch": "free",
      "type": "integer"
     }
    ],
-   "id": "core:build_category"
+   "id": "core:build_category",
+   "levels": {
+    "define": true,
+    "dynamic": false,
+    "list": true,
+    "patch": true,
+    "read": true,
+    "replace": true
+   },
+   "veil": ""
   },
   {
    "class": "simulation",
+   "closed": true,
    "doc": "The year: its length, the summer solstice, the sky's latitude and the sunrise and sunset of every day.",
    "fields": [
     {
@@ -3753,6 +4119,7 @@
      "max": 400,
      "min": 1,
      "name": "year_days",
+     "patch": "fixed",
      "required": true,
      "type": "integer"
     },
@@ -3761,6 +4128,7 @@
      "max": 400,
      "min": 1,
      "name": "solstice_day",
+     "patch": "fixed",
      "required": true,
      "type": "integer"
     },
@@ -3770,6 +4138,7 @@
      "max": 89,
      "min": -89,
      "name": "latitude_deg",
+     "patch": "fixed",
      "presentation": true,
      "type": "number"
     },
@@ -3779,6 +4148,7 @@
      "max": 45,
      "min": 0,
      "name": "axial_tilt_deg",
+     "patch": "fixed",
      "presentation": true,
      "type": "number"
     },
@@ -3788,6 +4158,7 @@
      "max": 399,
      "min": 0,
      "name": "warmest_lag_days",
+     "patch": "fixed",
      "type": "integer"
     },
     {
@@ -3796,6 +4167,7 @@
      "max": 40000,
      "min": 0,
      "name": "winter_cooling_mc",
+     "patch": "fixed",
      "type": "integer"
     },
     {
@@ -3804,36 +4176,51 @@
      "max": 500,
      "min": 0,
      "name": "winter_snowline_drop_m",
+     "patch": "fixed",
      "type": "integer"
     },
     {
      "doc": "minute of the day of each day's sunrise (one per day of the year)",
      "name": "sunrise_min",
+     "patch": "fixed",
      "required": true,
      "type": "any"
     },
     {
      "doc": "minute of the day of each day's sunset (one per day of the year)",
      "name": "sunset_min",
+     "patch": "fixed",
      "required": true,
      "type": "any"
     }
    ],
-   "id": "core:calendar"
+   "id": "core:calendar",
+   "levels": {
+    "define": false,
+    "dynamic": false,
+    "list": true,
+    "patch": false,
+    "read": true,
+    "replace": true
+   },
+   "veil": ""
   },
   {
    "class": "simulation",
+   "closed": false,
    "doc": "A dish cooked at a fire: utensil, time over a lit fire, ingredients, result, water, burning.",
    "fields": [
     {
      "doc": "display name",
      "name": "name",
+     "patch": "free",
      "required": true,
      "type": "i18n key"
     },
     {
      "doc": "",
      "name": "description",
+     "patch": "free",
      "type": "i18n key"
     },
     {
@@ -3843,6 +4230,7 @@
       "spit",
       "pot"
      ],
+     "patch": "free",
      "required": true,
      "type": "string"
     },
@@ -3851,6 +4239,7 @@
      "max": 3600,
      "min": 1,
      "name": "seconds",
+     "patch": "free",
      "required": true,
      "type": "integer"
     },
@@ -3860,6 +4249,7 @@
      "max": 600,
      "min": 0,
      "name": "seconds_per_sip",
+     "patch": "free",
      "type": "integer"
     },
     {
@@ -3868,18 +4258,25 @@
      "max": 3600,
      "min": 0,
      "name": "burn_s",
+     "patch": "free",
      "type": "integer"
     },
     {
      "default": [],
      "doc": "[{item, count}] put on the fire at the start",
      "name": "inputs",
+     "names": "core:item",
+     "names_by": "item",
+     "patch": "free",
      "type": "any"
     },
     {
      "default": [],
      "doc": "[{item, count}] taken off once done",
      "name": "outputs",
+     "names": "core:item",
+     "names_by": "item",
+     "patch": "free",
      "type": "any"
     },
     {
@@ -3888,36 +4285,51 @@
      "max": 16,
      "min": 0,
      "name": "water",
+     "patch": "free",
      "type": "integer"
     },
     {
      "default": false,
      "doc": "needs sea water: the fire stands near the sea; inputs may be empty",
      "name": "sea",
+     "patch": "free",
      "type": "bool"
     },
     {
      "default": false,
      "doc": "boils the water of a vessel clean instead of cooking items",
      "name": "boil",
+     "patch": "free",
      "type": "bool"
     }
    ],
-   "id": "core:dish"
+   "id": "core:dish",
+   "levels": {
+    "define": true,
+    "dynamic": false,
+    "list": true,
+    "patch": true,
+    "read": true,
+    "replace": true
+   },
+   "veil": ""
   },
   {
    "class": "simulation",
+   "closed": false,
    "doc": "A timed effect on a player (buff or debuff): its duration, stacking and vitals modifiers.",
    "fields": [
     {
      "doc": "display name",
      "name": "name",
+     "patch": "free",
      "required": true,
      "type": "i18n key"
     },
     {
      "doc": "",
      "name": "description",
+     "patch": "free",
      "type": "i18n key"
     },
     {
@@ -3925,6 +4337,7 @@
      "max": 864000,
      "min": 1,
      "name": "duration_s",
+     "patch": "free",
      "required": true,
      "type": "integer"
     },
@@ -3937,6 +4350,7 @@
       "replace",
       "stack"
      ],
+     "patch": "free",
      "type": "string"
     },
     {
@@ -3945,6 +4359,7 @@
      "max": 10,
      "min": 1,
      "name": "max_stacks",
+     "patch": "free",
      "type": "integer"
     },
     {
@@ -3952,30 +4367,35 @@
      "doc": "applying it ends the other effects of this group",
      "max": 64,
      "name": "group",
+     "patch": "free",
      "type": "string"
     },
     {
      "default": false,
      "doc": "a debuff (shown in rust, not gold)",
      "name": "harmful",
+     "patch": "free",
      "type": "bool"
     },
     {
      "default": false,
      "doc": "a death under it leaves no cairn: the bag stays with the player",
      "name": "spares_bag",
+     "patch": "free",
      "type": "bool"
     },
     {
      "default": false,
      "doc": "a wound dressing ends it",
      "name": "wound",
+     "patch": "free",
      "type": "bool"
     },
     {
      "default": false,
      "doc": "a blow ends it (hunger, thirst and cold do not)",
      "name": "blow_ends",
+     "patch": "free",
      "type": "bool"
     },
     {
@@ -3984,6 +4404,7 @@
      "max": 10000,
      "min": -10000,
      "name": "health_regen",
+     "patch": "free",
      "type": "integer"
     },
     {
@@ -3992,6 +4413,7 @@
      "max": 5000,
      "min": 0,
      "name": "stamina_regen_milli",
+     "patch": "free",
      "type": "integer"
     },
     {
@@ -4000,6 +4422,7 @@
      "max": 0,
      "min": -90000,
      "name": "stamina_max",
+     "patch": "free",
      "type": "integer"
     },
     {
@@ -4008,6 +4431,7 @@
      "max": 30000,
      "min": -30000,
      "name": "warmth_mc",
+     "patch": "free",
      "type": "integer"
     },
     {
@@ -4016,6 +4440,7 @@
      "max": 5000,
      "min": 0,
      "name": "satiety_drain_milli",
+     "patch": "free",
      "type": "integer"
     },
     {
@@ -4024,25 +4449,38 @@
      "max": 5000,
      "min": 0,
      "name": "land_find_milli",
+     "patch": "free",
      "type": "integer"
     },
     {
      "doc": "a picture of the game's: icons/effects/<name>.png (presentation only)",
      "max": 128,
      "name": "icon",
+     "patch": "free",
      "presentation": true,
      "type": "string"
     }
    ],
-   "id": "core:effect"
+   "id": "core:effect",
+   "levels": {
+    "define": true,
+    "dynamic": true,
+    "list": true,
+    "patch": true,
+    "read": true,
+    "replace": true
+   },
+   "veil": ""
   },
   {
    "class": "simulation",
+   "closed": false,
    "doc": "A favour a settlement's people ask for: goods wanted, the thanks given for them, and what they say.",
    "fields": [
     {
      "doc": "what the yard's trader says",
      "name": "text",
+     "patch": "free",
      "required": true,
      "type": "i18n key"
     },
@@ -4055,6 +4493,7 @@
       "coast",
       "inland"
      ],
+     "patch": "free",
      "type": "string"
     },
     {
@@ -4062,6 +4501,8 @@
      "doc": "season ids in which nobody asks it (nothing to be had then)",
      "max": 3,
      "name": "not_in",
+     "names": "core:season",
+     "patch": "free",
      "type": "string list"
     },
     {
@@ -4076,30 +4517,48 @@
       "cloth",
       "tools"
      ],
+     "patch": "free",
      "type": "string"
     },
     {
      "doc": "[{item, count}]: exactly one good, count 1..64",
      "name": "wanted",
+     "names": "core:item",
+     "names_by": "item",
+     "patch": "free",
      "required": true,
      "type": "any"
     },
     {
      "doc": "up to 4 {item, count} given in return, counts 1..64",
      "name": "reward",
+     "names": "core:item",
+     "names_by": "item",
+     "patch": "free",
      "required": true,
      "type": "any"
     }
    ],
-   "id": "core:errand"
+   "id": "core:errand",
+   "levels": {
+    "define": true,
+    "dynamic": false,
+    "list": true,
+    "patch": true,
+    "read": true,
+    "replace": true
+   },
+   "veil": ""
   },
   {
    "class": "simulation",
+   "closed": false,
    "doc": "An animal species: body, gait, senses, temper, where it spawns and what butchering yields.",
    "fields": [
     {
      "doc": "display name",
      "name": "name",
+     "patch": "free",
      "required": true,
      "type": "i18n key"
     },
@@ -4110,6 +4569,7 @@
       "prey",
       "predator"
      ],
+     "patch": "free",
      "required": true,
      "type": "string"
     },
@@ -4120,6 +4580,7 @@
       "ground",
       "bird"
      ],
+     "patch": "free",
      "type": "string"
     },
     {
@@ -4127,6 +4588,7 @@
      "max": 30000,
      "min": 1000,
      "name": "flight_min_mms",
+     "patch": "free",
      "type": "integer"
     },
     {
@@ -4134,6 +4596,7 @@
      "max": 30000,
      "min": 1000,
      "name": "flight_cruise_mms",
+     "patch": "free",
      "type": "integer"
     },
     {
@@ -4141,6 +4604,7 @@
      "max": 12000,
      "min": 500,
      "name": "flight_climb_mms",
+     "patch": "free",
      "type": "integer"
     },
     {
@@ -4148,6 +4612,7 @@
      "max": 12000,
      "min": 500,
      "name": "flight_descent_mms",
+     "patch": "free",
      "type": "integer"
     },
     {
@@ -4155,6 +4620,7 @@
      "max": 20000,
      "min": 1200,
      "name": "flight_clearance_mm",
+     "patch": "free",
      "type": "integer"
     },
     {
@@ -4163,6 +4629,7 @@
      "max": 1000000,
      "min": 1,
      "name": "health",
+     "patch": "free",
      "type": "integer"
     },
     {
@@ -4171,6 +4638,7 @@
      "max": 6000,
      "min": 100,
      "name": "length_mm",
+     "patch": "free",
      "type": "integer"
     },
     {
@@ -4179,6 +4647,7 @@
      "max": 3000,
      "min": 50,
      "name": "centre_mm",
+     "patch": "free",
      "type": "integer"
     },
     {
@@ -4187,6 +4656,7 @@
      "max": 2000,
      "min": 50,
      "name": "radius_mm",
+     "patch": "free",
      "type": "integer"
     },
     {
@@ -4195,6 +4665,7 @@
      "max": 20000,
      "min": 0,
      "name": "walk_mms",
+     "patch": "free",
      "type": "integer"
     },
     {
@@ -4203,6 +4674,7 @@
      "max": 30000,
      "min": 0,
      "name": "run_mms",
+     "patch": "free",
      "type": "integer"
     },
     {
@@ -4211,6 +4683,7 @@
      "max": 200000,
      "min": 1,
      "name": "accel_mms2",
+     "patch": "free",
      "type": "integer"
     },
     {
@@ -4219,6 +4692,7 @@
      "max": 2000,
      "min": 1,
      "name": "turn_dps",
+     "patch": "free",
      "type": "integer"
     },
     {
@@ -4227,6 +4701,7 @@
      "max": 10000,
      "min": 100,
      "name": "stride_mm",
+     "patch": "free",
      "type": "integer"
     },
     {
@@ -4235,6 +4710,7 @@
      "max": 100000,
      "min": 0,
      "name": "max_slope_milli",
+     "patch": "free",
      "type": "integer"
     },
     {
@@ -4243,6 +4719,7 @@
      "max": 3000,
      "min": 0,
      "name": "step_mm",
+     "patch": "free",
      "type": "integer"
     },
     {
@@ -4251,6 +4728,7 @@
      "max": 200000,
      "min": 0,
      "name": "sight_mm",
+     "patch": "free",
      "type": "integer"
     },
     {
@@ -4259,6 +4737,7 @@
      "max": 200000,
      "min": 0,
      "name": "flee_mm",
+     "patch": "free",
      "type": "integer"
     },
     {
@@ -4267,6 +4746,7 @@
      "max": 200000,
      "min": 0,
      "name": "noise_walk_mm",
+     "patch": "free",
      "type": "integer"
     },
     {
@@ -4275,6 +4755,7 @@
      "max": 200000,
      "min": 0,
      "name": "noise_run_mm",
+     "patch": "free",
      "type": "integer"
     },
     {
@@ -4283,6 +4764,7 @@
      "max": 1000,
      "min": 0,
      "name": "graze_milli",
+     "patch": "free",
      "type": "integer"
     },
     {
@@ -4291,6 +4773,7 @@
      "max": 200000,
      "min": 0,
      "name": "noise_sneak_mm",
+     "patch": "free",
      "type": "integer"
     },
     {
@@ -4299,6 +4782,7 @@
      "max": 50000,
      "min": 0,
      "name": "notice_mm",
+     "patch": "free",
      "type": "integer"
     },
     {
@@ -4307,6 +4791,7 @@
      "max": 360,
      "min": 0,
      "name": "fov_deg",
+     "patch": "free",
      "type": "integer"
     },
     {
@@ -4315,6 +4800,7 @@
      "max": 30000,
      "min": 1,
      "name": "calm_ticks",
+     "patch": "free",
      "type": "integer"
     },
     {
@@ -4323,6 +4809,7 @@
      "max": 30000,
      "min": 1,
      "name": "flee_ticks",
+     "patch": "free",
      "type": "integer"
     },
     {
@@ -4331,6 +4818,7 @@
      "max": 500000,
      "min": 0,
      "name": "safe_mm",
+     "patch": "free",
      "type": "integer"
     },
     {
@@ -4339,6 +4827,7 @@
      "max": 90,
      "min": 0,
      "name": "zigzag_deg",
+     "patch": "free",
      "type": "integer"
     },
     {
@@ -4347,6 +4836,7 @@
      "max": 500000,
      "min": 1000,
      "name": "home_mm",
+     "patch": "free",
      "type": "integer"
     },
     {
@@ -4355,6 +4845,7 @@
      "max": 1000,
      "min": 0,
      "name": "offer_milli",
+     "patch": "free",
      "type": "integer"
     },
     {
@@ -4363,6 +4854,7 @@
      "max": 200000,
      "min": 0,
      "name": "hunt_mm",
+     "patch": "free",
      "type": "integer"
     },
     {
@@ -4371,6 +4863,7 @@
      "max": 200000,
      "min": 0,
      "name": "guard_mm",
+     "patch": "free",
      "type": "integer"
     },
     {
@@ -4379,6 +4872,7 @@
      "max": 200000,
      "min": 0,
      "name": "quarry_mm",
+     "patch": "free",
      "type": "integer"
     },
     {
@@ -4387,6 +4881,7 @@
      "max": 1,
      "min": 0,
      "name": "quarry",
+     "patch": "free",
      "type": "integer"
     },
     {
@@ -4395,6 +4890,7 @@
      "max": 300,
      "min": 0,
      "name": "attack_windup_ticks",
+     "patch": "free",
      "type": "integer"
     },
     {
@@ -4403,6 +4899,7 @@
      "max": 100000,
      "min": 0,
      "name": "bite_damage",
+     "patch": "free",
      "type": "integer"
     },
     {
@@ -4411,6 +4908,7 @@
      "max": 10000,
      "min": 0,
      "name": "bite_reach_mm",
+     "patch": "free",
      "type": "integer"
     },
     {
@@ -4419,11 +4917,14 @@
      "max": 3000,
      "min": 1,
      "name": "bite_cooldown_ticks",
+     "patch": "free",
      "type": "integer"
     },
     {
      "doc": "timed effect a landed bite may leave (the draugr's rot)",
      "name": "bite_effect",
+     "names": "core:effect",
+     "patch": "free",
      "ref": "core:effect",
      "type": "id"
     },
@@ -4433,6 +4934,7 @@
      "max": 100,
      "min": 0,
      "name": "bite_effect_pct",
+     "patch": "free",
      "type": "integer"
     },
     {
@@ -4441,6 +4943,7 @@
      "max": 100,
      "min": 0,
      "name": "enrage_pct",
+     "patch": "free",
      "type": "integer"
     },
     {
@@ -4449,6 +4952,7 @@
      "max": 1000,
      "min": 1,
      "name": "enrage_below_milli",
+     "patch": "free",
      "type": "integer"
     },
     {
@@ -4457,6 +4961,7 @@
      "max": 5000,
      "min": 1000,
      "name": "enrage_damage_milli",
+     "patch": "free",
      "type": "integer"
     },
     {
@@ -4465,6 +4970,7 @@
      "max": 3000,
      "min": 1000,
      "name": "enrage_speed_milli",
+     "patch": "free",
      "type": "integer"
     },
     {
@@ -4473,6 +4979,7 @@
      "max": 2000,
      "min": 1000,
      "name": "enrage_scale_milli",
+     "patch": "free",
      "type": "integer"
     },
     {
@@ -4481,6 +4988,7 @@
      "max": 100000,
      "min": 0,
      "name": "regen_delay_ticks",
+     "patch": "free",
      "type": "integer"
     },
     {
@@ -4489,6 +4997,7 @@
      "max": 1000,
      "min": 0,
      "name": "regen_milli",
+     "patch": "free",
      "type": "integer"
     },
     {
@@ -4497,6 +5006,7 @@
      "max": 5000,
      "min": 0,
      "name": "vuln_chop_milli",
+     "patch": "free",
      "type": "integer"
     },
     {
@@ -4505,6 +5015,7 @@
      "max": 5000,
      "min": 0,
      "name": "vuln_blunt_milli",
+     "patch": "free",
      "type": "integer"
     },
     {
@@ -4513,6 +5024,7 @@
      "max": 5000,
      "min": 0,
      "name": "vuln_pierce_milli",
+     "patch": "free",
      "type": "integer"
     },
     {
@@ -4521,6 +5033,7 @@
      "max": 5000,
      "min": 0,
      "name": "vuln_iron_milli",
+     "patch": "free",
      "type": "integer"
     },
     {
@@ -4529,6 +5042,7 @@
      "max": 100000,
      "min": 0,
      "name": "slam_damage",
+     "patch": "free",
      "type": "integer"
     },
     {
@@ -4537,6 +5051,7 @@
      "max": 10000,
      "min": 0,
      "name": "slam_radius_mm",
+     "patch": "free",
      "type": "integer"
     },
     {
@@ -4545,6 +5060,7 @@
      "max": 20000,
      "min": 0,
      "name": "slam_leap_mm",
+     "patch": "free",
      "type": "integer"
     },
     {
@@ -4553,6 +5069,7 @@
      "max": 60,
      "min": 0,
      "name": "slam_air_ticks",
+     "patch": "free",
      "type": "integer"
     },
     {
@@ -4561,6 +5078,7 @@
      "max": 600,
      "min": 0,
      "name": "rush_daze_ticks",
+     "patch": "free",
      "type": "integer"
     },
     {
@@ -4569,6 +5087,7 @@
      "max": 10000,
      "min": 0,
      "name": "slam_ahead_mm",
+     "patch": "free",
      "type": "integer"
     },
     {
@@ -4577,6 +5096,7 @@
      "max": 300,
      "min": 0,
      "name": "slam_windup_ticks",
+     "patch": "free",
      "type": "integer"
     },
     {
@@ -4585,6 +5105,7 @@
      "max": 600,
      "min": 0,
      "name": "slam_ticks",
+     "patch": "free",
      "type": "integer"
     },
     {
@@ -4593,6 +5114,7 @@
      "max": 3000,
      "min": 0,
      "name": "slam_cooldown_ticks",
+     "patch": "free",
      "type": "integer"
     },
     {
@@ -4601,6 +5123,7 @@
      "max": 600,
      "min": 0,
      "name": "call_ticks",
+     "patch": "free",
      "type": "integer"
     },
     {
@@ -4609,6 +5132,7 @@
      "max": 1000,
      "min": 0,
      "name": "call_first_milli",
+     "patch": "free",
      "type": "integer"
     },
     {
@@ -4617,6 +5141,7 @@
      "max": 1000,
      "min": 0,
      "name": "call_second_milli",
+     "patch": "free",
      "type": "integer"
     },
     {
@@ -4625,6 +5150,7 @@
      "max": 1000,
      "min": 0,
      "name": "flee_health_milli",
+     "patch": "free",
      "type": "integer"
     },
     {
@@ -4633,6 +5159,7 @@
      "max": 1000000,
      "min": 0,
      "name": "hunger_ticks",
+     "patch": "free",
      "type": "integer"
     },
     {
@@ -4641,6 +5168,7 @@
      "max": 30000,
      "min": 0,
      "name": "provoked_ticks",
+     "patch": "free",
      "type": "integer"
     },
     {
@@ -4649,6 +5177,7 @@
      "max": 100000,
      "min": 0,
      "name": "pack_mm",
+     "patch": "free",
      "type": "integer"
     },
     {
@@ -4657,6 +5186,7 @@
      "max": 100000,
      "min": 0,
      "name": "charge_mm",
+     "patch": "free",
      "type": "integer"
     },
     {
@@ -4665,6 +5195,7 @@
      "max": 20000,
      "min": 0,
      "name": "overshoot_mm",
+     "patch": "free",
      "type": "integer"
     },
     {
@@ -4673,6 +5204,7 @@
      "max": 50000,
      "min": 0,
      "name": "ring_mm",
+     "patch": "free",
      "type": "integer"
     },
     {
@@ -4681,6 +5213,7 @@
      "max": 3000,
      "min": 1,
      "name": "dart_ticks",
+     "patch": "free",
      "type": "integer"
     },
     {
@@ -4689,6 +5222,7 @@
      "max": 1000,
      "min": 0,
      "name": "rout_alive_milli",
+     "patch": "free",
      "type": "integer"
     },
     {
@@ -4697,6 +5231,7 @@
      "max": 1000,
      "min": 0,
      "name": "rout_health_milli",
+     "patch": "free",
      "type": "integer"
     },
     {
@@ -4705,6 +5240,7 @@
      "max": 30000,
      "min": 0,
      "name": "rout_ticks",
+     "patch": "free",
      "type": "integer"
     },
     {
@@ -4713,6 +5249,7 @@
      "max": 50000,
      "min": 0,
      "name": "torch_mm",
+     "patch": "free",
      "type": "integer"
     },
     {
@@ -4721,6 +5258,7 @@
      "max": 100000,
      "min": 0,
      "name": "fire_mm",
+     "patch": "free",
      "type": "integer"
     },
     {
@@ -4729,6 +5267,7 @@
      "max": 30000,
      "min": 0,
      "name": "fire_test_ticks",
+     "patch": "free",
      "type": "integer"
     },
     {
@@ -4737,6 +5276,7 @@
      "max": 1000000,
      "min": 0,
      "name": "fire_test_hunger_ticks",
+     "patch": "free",
      "type": "integer"
     },
     {
@@ -4745,6 +5285,7 @@
      "max": 30000,
      "min": 0,
      "name": "fire_hold_ticks",
+     "patch": "free",
      "type": "integer"
     },
     {
@@ -4753,11 +5294,14 @@
      "max": 30000,
      "min": 0,
      "name": "fire_leave_ticks",
+     "patch": "free",
      "type": "integer"
     },
     {
      "doc": "species of the young an adult spawns with (none: no young)",
      "name": "young",
+     "names": "core:fauna",
+     "patch": "free",
      "ref": "core:fauna",
      "type": "id"
     },
@@ -4767,6 +5311,7 @@
      "max": 8,
      "min": 0,
      "name": "young_min",
+     "patch": "free",
      "type": "integer"
     },
     {
@@ -4775,6 +5320,7 @@
      "max": 8,
      "min": 0,
      "name": "young_max",
+     "patch": "free",
      "type": "integer"
     },
     {
@@ -4783,6 +5329,7 @@
      "max": 10000,
      "min": 0,
      "name": "spawn_weight",
+     "patch": "free",
      "type": "integer"
     },
     {
@@ -4791,6 +5338,7 @@
      "max": 1000,
      "min": 0,
      "name": "fallback_spawn_milli",
+     "patch": "free",
      "type": "integer"
     },
     {
@@ -4799,6 +5347,7 @@
      "max": 10000,
      "min": 0,
      "name": "night_weight_milli",
+     "patch": "free",
      "type": "integer"
     },
     {
@@ -4807,6 +5356,7 @@
      "max": 10000,
      "min": 0,
      "name": "winter_weight_milli",
+     "patch": "free",
      "type": "integer"
     },
     {
@@ -4815,6 +5365,7 @@
      "max": 1000,
      "min": 0,
      "name": "winter_young_milli",
+     "patch": "free",
      "type": "integer"
     },
     {
@@ -4823,6 +5374,7 @@
      "max": 12,
      "min": 1,
      "name": "group_min",
+     "patch": "free",
      "type": "integer"
     },
     {
@@ -4831,6 +5383,7 @@
      "max": 12,
      "min": 1,
      "name": "group_max",
+     "patch": "free",
      "type": "integer"
     },
     {
@@ -4839,12 +5392,14 @@
      "max": 64,
      "min": 0,
      "name": "max_near",
+     "patch": "free",
      "type": "integer"
     },
     {
      "doc": "top materials it spawns on",
      "max": 8,
      "name": "materials",
+     "patch": "free",
      "required": true,
      "type": "string list"
     },
@@ -4854,6 +5409,7 @@
      "max": 80000,
      "min": -5000,
      "name": "alt_min_cm",
+     "patch": "free",
      "type": "integer"
     },
     {
@@ -4862,6 +5418,7 @@
      "max": 80000,
      "min": -5000,
      "name": "alt_max_cm",
+     "patch": "free",
      "type": "integer"
     },
     {
@@ -4870,6 +5427,7 @@
      "max": 100000,
      "min": 0,
      "name": "slope_max_milli",
+     "patch": "free",
      "type": "integer"
     },
     {
@@ -4878,6 +5436,7 @@
      "max": 900,
      "min": 0,
      "name": "wander_milli",
+     "patch": "free",
      "type": "integer"
     },
     {
@@ -4886,6 +5445,7 @@
      "max": 80000,
      "min": -5000,
      "name": "wander_low_cm",
+     "patch": "free",
      "type": "integer"
     },
     {
@@ -4894,6 +5454,7 @@
      "max": 80000,
      "min": -5000,
      "name": "wander_high_cm",
+     "patch": "free",
      "type": "integer"
     },
     {
@@ -4902,6 +5463,7 @@
      "max": 1000,
      "min": 0,
      "name": "trees_min",
+     "patch": "free",
      "type": "integer"
     },
     {
@@ -4910,6 +5472,7 @@
      "max": 1000,
      "min": 0,
      "name": "trees_max",
+     "patch": "free",
      "type": "integer"
     },
     {
@@ -4918,6 +5481,7 @@
      "max": 1000,
      "min": 0,
      "name": "cover_min",
+     "patch": "free",
      "type": "integer"
     },
     {
@@ -4926,6 +5490,7 @@
      "max": 80000,
      "min": 0,
      "name": "upland_cm",
+     "patch": "free",
      "type": "integer"
     },
     {
@@ -4934,6 +5499,7 @@
      "max": 1000000,
      "min": 30,
      "name": "corpse_ticks",
+     "patch": "free",
      "type": "integer"
     },
     {
@@ -4941,17 +5507,24 @@
      "max": 3600,
      "min": 150,
      "name": "apparition_ticks",
+     "patch": "free",
      "type": "integer"
     },
     {
      "doc": "[{item, count}] given by butchering",
      "name": "yields",
+     "names": "core:item",
+     "names_by": "item",
+     "patch": "free",
      "required": true,
      "type": "any"
     },
     {
      "doc": "[{season, item, count}] added to the yields in that season",
      "name": "season_yields",
+     "names": "core:item",
+     "names_by": "item",
+     "patch": "free",
      "type": "any"
     },
     {
@@ -4959,31 +5532,45 @@
      "doc": "item tag the butcher must carry (\"\" = bare hands)",
      "max": 32,
      "name": "butcher_tag",
+     "patch": "free",
      "type": "string"
     },
     {
      "doc": "client mesh archetype (presentation only)",
      "max": 64,
      "name": "look",
+     "patch": "free",
      "presentation": true,
      "type": "string"
     }
    ],
-   "id": "core:fauna"
+   "id": "core:fauna",
+   "levels": {
+    "define": true,
+    "dynamic": false,
+    "list": true,
+    "patch": true,
+    "read": true,
+    "replace": true
+   },
+   "veil": ""
   },
   {
    "class": "simulation",
+   "closed": false,
    "doc": "A festival: a window of the year from a moment of one day to a moment of another (wrapping the year's end).",
    "fields": [
     {
      "doc": "display name",
      "name": "name",
+     "patch": "free",
      "required": true,
      "type": "i18n key"
     },
     {
      "doc": "one line for the notice when it begins",
      "name": "desc",
+     "patch": "free",
      "required": true,
      "type": "i18n key"
     },
@@ -4992,6 +5579,7 @@
      "doc": "its rune on the HUD chip and the notice",
      "max": 16,
      "name": "rune",
+     "patch": "free",
      "presentation": true,
      "type": "string"
     },
@@ -5000,6 +5588,7 @@
      "max": 400,
      "min": 1,
      "name": "from_day",
+     "patch": "free",
      "required": true,
      "type": "integer"
     },
@@ -5007,6 +5596,7 @@
      "doc": "HH:MM, sunrise or sunset of from_day",
      "max": 8,
      "name": "from",
+     "patch": "free",
      "required": true,
      "type": "string"
     },
@@ -5015,6 +5605,7 @@
      "max": 400,
      "min": 1,
      "name": "to_day",
+     "patch": "free",
      "required": true,
      "type": "integer"
     },
@@ -5022,26 +5613,42 @@
      "doc": "HH:MM (24:00 = the day's end), sunrise or sunset of to_day",
      "max": 8,
      "name": "to",
+     "patch": "free",
      "required": true,
      "type": "string"
     }
    ],
-   "id": "core:festival"
+   "id": "core:festival",
+   "levels": {
+    "define": true,
+    "dynamic": false,
+    "list": true,
+    "patch": true,
+    "read": true,
+    "replace": true
+   },
+   "veil": ""
   },
   {
    "class": "simulation",
+   "closed": false,
    "doc": "A fish species: the item caught, its waters and depths, how common, its size, how it gets away.",
    "fields": [
     {
      "doc": "the core:item a catch gives",
      "name": "item",
+     "names": "core:item",
+     "patch": "fixed",
      "ref": "core:item",
      "required": true,
+     "side": true,
      "type": "id"
     },
     {
      "doc": "what a heavy one gives besides, by its weight over the item's own",
      "name": "cut",
+     "names": "core:item",
+     "patch": "free",
      "ref": "core:item",
      "type": "id"
     },
@@ -5049,6 +5656,7 @@
      "doc": "river, lake, sea",
      "max": 3,
      "name": "waters",
+     "patch": "free",
      "required": true,
      "type": "string list"
     },
@@ -5058,6 +5666,7 @@
      "max": 100000,
      "min": 0,
      "name": "min_depth_mm",
+     "patch": "free",
      "type": "integer"
     },
     {
@@ -5066,6 +5675,7 @@
      "max": 1000000,
      "min": 0,
      "name": "max_depth_mm",
+     "patch": "free",
      "type": "integer"
     },
     {
@@ -5074,6 +5684,7 @@
      "max": 1000,
      "min": 0,
      "name": "weight_river",
+     "patch": "free",
      "type": "integer"
     },
     {
@@ -5082,6 +5693,7 @@
      "max": 1000,
      "min": 0,
      "name": "weight_lake",
+     "patch": "free",
      "type": "integer"
     },
     {
@@ -5090,6 +5702,7 @@
      "max": 1000,
      "min": 0,
      "name": "weight_sea",
+     "patch": "free",
      "type": "integer"
     },
     {
@@ -5097,6 +5710,7 @@
      "max": 100000,
      "min": 10,
      "name": "grams_min",
+     "patch": "free",
      "required": true,
      "type": "integer"
     },
@@ -5105,6 +5719,7 @@
      "max": 100000,
      "min": 10,
      "name": "grams_max",
+     "patch": "free",
      "required": true,
      "type": "integer"
     },
@@ -5114,6 +5729,7 @@
      "max": 3000,
      "min": 100,
      "name": "strength_milli",
+     "patch": "free",
      "type": "integer"
     },
     {
@@ -5126,12 +5742,16 @@
       "dawn_dusk",
       "night"
      ],
+     "patch": "free",
      "type": "string"
     },
     {
      "default": {},
      "doc": "{season id: weight percent 0 .. 400}; missing seasons 100",
      "name": "season_pct",
+     "names": "core:season",
+     "names_by": "*",
+     "patch": "free",
      "type": "any"
     },
     {
@@ -5140,6 +5760,7 @@
      "max": 32,
      "min": 1,
      "name": "shoal_least",
+     "patch": "free",
      "type": "integer"
     },
     {
@@ -5148,6 +5769,7 @@
      "max": 32,
      "min": 1,
      "name": "shoal_most",
+     "patch": "free",
      "type": "integer"
     },
     {
@@ -5156,6 +5778,7 @@
      "max": 12000,
      "min": 500,
      "name": "shoal_radius_mm",
+     "patch": "free",
      "type": "integer"
     },
     {
@@ -5164,6 +5787,7 @@
      "max": 100000,
      "min": 300,
      "name": "shoal_depth_mm",
+     "patch": "free",
      "type": "integer"
     },
     {
@@ -5172,12 +5796,14 @@
      "max": 500,
      "min": 10,
      "name": "shoal_pace_milli",
+     "patch": "free",
      "type": "integer"
     },
     {
      "default": false,
      "doc": "keeps near the bed",
      "name": "shoal_low",
+     "patch": "free",
      "type": "bool"
     },
     {
@@ -5186,6 +5812,7 @@
      "max": 5000,
      "min": 50,
      "name": "length_min_mm",
+     "patch": "free",
      "type": "integer"
     },
     {
@@ -5194,18 +5821,30 @@
      "max": 5000,
      "min": 50,
      "name": "length_max_mm",
+     "patch": "free",
      "type": "integer"
     }
    ],
-   "id": "core:fish"
+   "id": "core:fish",
+   "levels": {
+    "define": true,
+    "dynamic": true,
+    "list": true,
+    "patch": true,
+    "read": true,
+    "replace": true
+   },
+   "veil": ""
   },
   {
    "class": "simulation",
+   "closed": false,
    "doc": "A plant or natural prop scattered over the world (trees, shrubs, ground cover, rocks, driftwood).",
    "fields": [
     {
      "doc": "display name",
      "name": "name",
+     "patch": "free",
      "required": true,
      "type": "i18n key"
     },
@@ -5219,6 +5858,7 @@
       "rock",
       "driftwood"
      ],
+     "patch": "free",
      "required": true,
      "type": "string"
     },
@@ -5229,6 +5869,7 @@
       "large",
       "small"
      ],
+     "patch": "free",
      "required": true,
      "type": "string"
     },
@@ -5237,6 +5878,7 @@
      "max": 1000,
      "min": 0,
      "name": "density_milli",
+     "patch": "free",
      "required": true,
      "type": "integer"
     },
@@ -5246,6 +5888,7 @@
      "max": 80000,
      "min": -5000,
      "name": "alt_min_cm",
+     "patch": "free",
      "type": "integer"
     },
     {
@@ -5254,6 +5897,7 @@
      "max": 80000,
      "min": -5000,
      "name": "alt_max_cm",
+     "patch": "free",
      "type": "integer"
     },
     {
@@ -5262,6 +5906,7 @@
      "max": 100000,
      "min": 0,
      "name": "slope_min_milli",
+     "patch": "free",
      "type": "integer"
     },
     {
@@ -5270,12 +5915,14 @@
      "max": 100000,
      "min": 0,
      "name": "slope_max_milli",
+     "patch": "free",
      "type": "integer"
     },
     {
      "doc": "top materials it grows on",
      "max": 8,
      "name": "materials",
+     "patch": "free",
      "required": true,
      "type": "string list"
     },
@@ -5285,6 +5932,7 @@
      "max": 1000,
      "min": -1000,
      "name": "snow_margin_m",
+     "patch": "free",
      "type": "integer"
     },
     {
@@ -5293,6 +5941,7 @@
      "max": 1000,
      "min": 0,
      "name": "moisture_min_milli",
+     "patch": "free",
      "type": "integer"
     },
     {
@@ -5301,6 +5950,7 @@
      "max": 1000,
      "min": 0,
      "name": "moisture_max_milli",
+     "patch": "free",
      "type": "integer"
     },
     {
@@ -5309,6 +5959,7 @@
      "max": 15,
      "min": 0,
      "name": "shore_wetness_min",
+     "patch": "free",
      "type": "integer"
     },
     {
@@ -5317,6 +5968,7 @@
      "max": 1024,
      "min": 0,
      "name": "cluster_m",
+     "patch": "free",
      "type": "integer"
     },
     {
@@ -5325,6 +5977,7 @@
      "max": 999,
      "min": 0,
      "name": "cluster_cut_milli",
+     "patch": "free",
      "type": "integer"
     },
     {
@@ -5333,6 +5986,7 @@
      "max": 5000,
      "min": 100,
      "name": "scale_min_milli",
+     "patch": "free",
      "type": "integer"
     },
     {
@@ -5341,6 +5995,7 @@
      "max": 5000,
      "min": 100,
      "name": "scale_max_milli",
+     "patch": "free",
      "type": "integer"
     },
     {
@@ -5348,6 +6003,7 @@
      "max": 60000,
      "min": 50,
      "name": "height_mm",
+     "patch": "free",
      "required": true,
      "type": "integer"
     },
@@ -5356,6 +6012,7 @@
      "max": 10000,
      "min": 10,
      "name": "radius_mm",
+     "patch": "free",
      "required": true,
      "type": "integer"
     },
@@ -5364,6 +6021,8 @@
      "doc": "item ids a future gathering step gives",
      "max": 8,
      "name": "yields",
+     "names": "core:item",
+     "patch": "free",
      "type": "string list"
     },
     {
@@ -5372,6 +6031,7 @@
      "max": 1000000,
      "min": 0,
      "name": "strike_work",
+     "patch": "free",
      "type": "integer"
     },
     {
@@ -5384,6 +6044,7 @@
       "dig",
       "cut"
      ],
+     "patch": "free",
      "type": "string"
     },
     {
@@ -5391,6 +6052,8 @@
      "doc": "an item a break may add (core:item id)",
      "max": 128,
      "name": "strike_bonus",
+     "names": "core:item",
+     "patch": "free",
      "type": "string"
     },
     {
@@ -5399,6 +6062,7 @@
      "max": 1000,
      "min": 0,
      "name": "strike_bonus_milli",
+     "patch": "free",
      "type": "integer"
     },
     {
@@ -5406,6 +6070,8 @@
      "doc": "an item gathering may add (core:item id)",
      "max": 128,
      "name": "gather_bonus",
+     "names": "core:item",
+     "patch": "free",
      "type": "string"
     },
     {
@@ -5414,6 +6080,7 @@
      "max": 1000,
      "min": 0,
      "name": "gather_bonus_milli",
+     "patch": "free",
      "type": "integer"
     },
     {
@@ -5421,6 +6088,8 @@
      "doc": "a second item gathering may add (core:item id)",
      "max": 128,
      "name": "gather_second",
+     "names": "core:item",
+     "patch": "free",
      "type": "string"
     },
     {
@@ -5429,6 +6098,7 @@
      "max": 1000,
      "min": 0,
      "name": "gather_second_milli",
+     "patch": "free",
      "type": "integer"
     },
     {
@@ -5436,6 +6106,7 @@
      "doc": "item tag of the tool that reaps it",
      "max": 64,
      "name": "reap_tag",
+     "patch": "free",
      "type": "string"
     },
     {
@@ -5443,6 +6114,8 @@
      "doc": "what gathering adds with that tool in the bag, outside winter (core:item id)",
      "max": 128,
      "name": "reap_item",
+     "names": "core:item",
+     "patch": "free",
      "type": "string"
     },
     {
@@ -5451,12 +6124,16 @@
      "max": 8,
      "min": 0,
      "name": "reap_count",
+     "patch": "free",
      "type": "integer"
     },
     {
      "default": {},
      "doc": "{yielded item: {season id: times 0 .. 4}}; missing: once",
      "name": "season_times",
+     "names": "core:item",
+     "names_by": "*",
+     "patch": "free",
      "type": "any"
     },
     {
@@ -5465,6 +6142,7 @@
      "max": 1000,
      "min": 0,
      "name": "regrow_days",
+     "patch": "free",
      "type": "integer"
     },
     {
@@ -5472,6 +6150,8 @@
      "doc": "season ids it stands in; empty = all year",
      "max": 8,
      "name": "stands_in",
+     "names": "core:season",
+     "patch": "free",
      "type": "string list"
     },
     {
@@ -5480,27 +6160,42 @@
      "max": 2,
      "min": 0,
      "name": "overlay",
+     "patch": "free",
      "type": "integer"
     },
     {
      "doc": "client mesh archetype (presentation only)",
      "max": 64,
      "name": "look",
+     "patch": "free",
      "presentation": true,
      "type": "string"
     }
    ],
-   "id": "core:flora"
+   "id": "core:flora",
+   "levels": {
+    "define": true,
+    "dynamic": true,
+    "list": true,
+    "patch": true,
+    "read": true,
+    "replace": true
+   },
+   "veil": ""
   },
   {
    "class": "simulation",
+   "closed": false,
    "doc": "Something a player can eat: the item and what a unit gives (milli-points of satiety, health, hydration) and an optional timed effect.",
    "fields": [
     {
      "doc": "the core:item eaten",
      "name": "item",
+     "names": "core:item",
+     "patch": "fixed",
      "ref": "core:item",
      "required": true,
+     "side": true,
      "type": "id"
     },
     {
@@ -5508,6 +6203,7 @@
      "max": 100000,
      "min": 0,
      "name": "satiety",
+     "patch": "free",
      "required": true,
      "type": "integer"
     },
@@ -5517,6 +6213,7 @@
      "max": 100000,
      "min": 0,
      "name": "health",
+     "patch": "free",
      "type": "integer"
     },
     {
@@ -5525,19 +6222,32 @@
      "max": 100000,
      "min": 0,
      "name": "hydration",
+     "patch": "free",
      "type": "integer"
     },
     {
      "doc": "timed effect eating it grants (meals)",
      "name": "effect",
+     "names": "core:effect",
+     "patch": "free",
      "ref": "core:effect",
      "type": "id"
     }
    ],
-   "id": "core:food"
+   "id": "core:food",
+   "levels": {
+    "define": true,
+    "dynamic": true,
+    "list": true,
+    "patch": true,
+    "read": true,
+    "replace": true
+   },
+   "veil": ""
   },
   {
    "class": "simulation",
+   "closed": true,
    "doc": "A player's gaits and stance: walk, jog, sprint and crouch speeds, the crouched height, wading.",
    "fields": [
     {
@@ -5546,6 +6256,7 @@
      "max": 20000,
      "min": 0,
      "name": "walk_mms",
+     "patch": "fixed",
      "type": "integer"
     },
     {
@@ -5554,6 +6265,7 @@
      "max": 20000,
      "min": 0,
      "name": "jog_mms",
+     "patch": "fixed",
      "type": "integer"
     },
     {
@@ -5562,6 +6274,7 @@
      "max": 20000,
      "min": 0,
      "name": "sprint_mms",
+     "patch": "fixed",
      "type": "integer"
     },
     {
@@ -5570,6 +6283,7 @@
      "max": 20000,
      "min": 0,
      "name": "crouch_mms",
+     "patch": "fixed",
      "type": "integer"
     },
     {
@@ -5578,6 +6292,7 @@
      "max": 1800,
      "min": 700,
      "name": "crouch_height_mm",
+     "patch": "fixed",
      "type": "integer"
     },
     {
@@ -5586,6 +6301,7 @@
      "max": 2000,
      "min": 0,
      "name": "wade_milli",
+     "patch": "fixed",
      "type": "integer"
     },
     {
@@ -5594,6 +6310,7 @@
      "max": 2000,
      "min": 0,
      "name": "wade_depth_mm",
+     "patch": "fixed",
      "type": "integer"
     },
     {
@@ -5602,6 +6319,7 @@
      "max": 2000,
      "min": 0,
      "name": "winter_snow_milli",
+     "patch": "fixed",
      "type": "integer"
     },
     {
@@ -5610,6 +6328,7 @@
      "max": 20000,
      "min": 0,
      "name": "dodge_mms",
+     "patch": "fixed",
      "type": "integer"
     },
     {
@@ -5618,13 +6337,24 @@
      "max": 5000,
      "min": 0,
      "name": "dodge_rise_mms",
+     "patch": "fixed",
      "type": "integer"
     }
    ],
-   "id": "core:gait"
+   "id": "core:gait",
+   "levels": {
+    "define": false,
+    "dynamic": false,
+    "list": true,
+    "patch": false,
+    "read": true,
+    "replace": true
+   },
+   "veil": ""
   },
   {
    "class": "simulation",
+   "closed": false,
    "doc": "Ground that changes the gait speed: matched by biome, top material and fresh-water depth.",
    "fields": [
     {
@@ -5633,6 +6363,7 @@
      "max": 1000,
      "min": 0,
      "name": "priority",
+     "patch": "free",
      "type": "integer"
     },
     {
@@ -5650,6 +6381,7 @@
       "snowy_peaks",
       "archipelago_coast"
      ],
+     "patch": "free",
      "type": "string"
     },
     {
@@ -5666,12 +6398,14 @@
       "snow",
       "cliff_rock"
      ],
+     "patch": "free",
      "type": "string"
     },
     {
      "default": false,
      "doc": "true: needs fresh water over the ground within the depths",
      "name": "water",
+     "patch": "free",
      "type": "bool"
     },
     {
@@ -5680,6 +6414,7 @@
      "max": 10000,
      "min": 0,
      "name": "water_min_mm",
+     "patch": "free",
      "type": "integer"
     },
     {
@@ -5688,6 +6423,7 @@
      "max": 10000,
      "min": 0,
      "name": "water_max_mm",
+     "patch": "free",
      "type": "integer"
     },
     {
@@ -5695,6 +6431,7 @@
      "max": 2000,
      "min": 0,
      "name": "speed_milli",
+     "patch": "free",
      "required": true,
      "type": "integer"
     },
@@ -5704,24 +6441,37 @@
      "max": 2000,
      "min": 0,
      "name": "rain_speed_milli",
+     "patch": "free",
      "type": "integer"
     }
    ],
-   "id": "core:ground"
+   "id": "core:ground",
+   "levels": {
+    "define": true,
+    "dynamic": false,
+    "list": true,
+    "patch": true,
+    "read": true,
+    "replace": true
+   },
+   "veil": ""
   },
   {
    "class": "simulation",
+   "closed": false,
    "doc": "Something a player can carry: display name, stack size, weight, tags and durability.",
    "fields": [
     {
      "doc": "display name",
      "name": "name",
+     "patch": "free",
      "required": true,
      "type": "i18n key"
     },
     {
      "doc": "",
      "name": "description",
+     "patch": "free",
      "type": "i18n key"
     },
     {
@@ -5730,6 +6480,7 @@
      "max": 9999,
      "min": 1,
      "name": "stack_max",
+     "patch": "free",
      "type": "integer"
     },
     {
@@ -5738,6 +6489,7 @@
      "max": 1000000,
      "min": 0,
      "name": "weight_g",
+     "patch": "free",
      "type": "integer"
     },
     {
@@ -5752,6 +6504,7 @@
       "food",
       "misc"
      ],
+     "patch": "free",
      "type": "string"
     },
     {
@@ -5759,18 +6512,23 @@
      "doc": "lower-case labels, e.g. tool, stone",
      "max": 16,
      "name": "tags",
+     "patch": "free",
      "type": "string list"
     },
     {
      "doc": "icon asset path (presentation only)",
      "max": 128,
      "name": "icon",
+     "patch": "free",
      "presentation": true,
      "type": "string"
     },
     {
      "doc": "[{item, count}] recovered from one unworn unit, or absent",
      "name": "salvage_returns",
+     "names": "core:item",
+     "names_by": "item",
+     "patch": "free",
      "type": "any"
     },
     {
@@ -5782,6 +6540,7 @@
       "fire",
       "forge"
      ],
+     "patch": "free",
      "type": "string"
     },
     {
@@ -5790,6 +6549,7 @@
      "max": 100000,
      "min": 0,
      "name": "durability",
+     "patch": "free",
      "type": "integer"
     },
     {
@@ -5798,30 +6558,48 @@
      "max": 100000,
      "min": 0,
      "name": "fresh_hours",
+     "patch": "free",
      "type": "integer"
     },
     {
      "doc": "the item it turns into when fresh_hours are over",
      "name": "spoils_to",
+     "names": "core:item",
+     "patch": "free",
      "type": "id"
     }
    ],
-   "id": "core:item"
+   "id": "core:item",
+   "levels": {
+    "define": true,
+    "dynamic": true,
+    "list": true,
+    "patch": true,
+    "read": true,
+    "replace": true
+   },
+   "veil": ""
   },
   {
    "class": "simulation",
+   "closed": false,
    "doc": "An animal species that can be kept: its feed, its product and its young.",
    "fields": [
     {
      "doc": "the grown animal",
      "name": "species",
+     "names": "core:fauna",
+     "patch": "fixed",
      "ref": "core:fauna",
      "required": true,
+     "side": true,
      "type": "id"
     },
     {
      "doc": "its young (none: it never breeds)",
      "name": "young",
+     "names": "core:fauna",
+     "patch": "free",
      "ref": "core:fauna",
      "type": "id"
     },
@@ -5829,6 +6607,8 @@
      "doc": "items it eats",
      "max": 8,
      "name": "feed",
+     "names": "core:item",
+     "patch": "free",
      "required": true,
      "type": "string list"
     },
@@ -5838,17 +6618,21 @@
      "max": 20,
      "min": 1,
      "name": "tame_feeds",
+     "patch": "free",
      "type": "integer"
     },
     {
      "default": false,
      "doc": "feeds itself outside winter",
      "name": "grazes",
+     "patch": "free",
      "type": "bool"
     },
     {
      "doc": "the item a fed, grown one gives",
      "name": "product",
+     "names": "core:item",
+     "patch": "free",
      "type": "id"
     },
     {
@@ -5857,6 +6641,7 @@
      "max": 16,
      "min": 0,
      "name": "product_count",
+     "patch": "free",
      "type": "integer"
     },
     {
@@ -5865,11 +6650,14 @@
      "max": 60,
      "min": 0,
      "name": "product_days",
+     "patch": "free",
      "type": "integer"
     },
     {
      "doc": "what is raked up with the product, when the bag has room",
      "name": "litter",
+     "names": "core:item",
+     "patch": "free",
      "type": "id"
     },
     {
@@ -5878,6 +6666,7 @@
      "max": 16,
      "min": 0,
      "name": "litter_count",
+     "patch": "free",
      "type": "integer"
     },
     {
@@ -5885,6 +6674,7 @@
      "doc": "item tag of the tool that takes the product (\"\": bare hands)",
      "max": 32,
      "name": "tool_tag",
+     "patch": "free",
      "type": "string"
     },
     {
@@ -5892,11 +6682,14 @@
      "doc": "item tag of the tool that also takes it from a wild one (\"\": none does)",
      "max": 32,
      "name": "wild_tag",
+     "patch": "free",
      "type": "string"
     },
     {
      "doc": "the milk a fed, grown one gives each day outside winter",
      "name": "milk",
+     "names": "core:item",
+     "patch": "free",
      "type": "id"
     },
     {
@@ -5905,6 +6698,7 @@
      "max": 16,
      "min": 0,
      "name": "milk_count",
+     "patch": "free",
      "type": "integer"
     },
     {
@@ -5912,17 +6706,21 @@
      "doc": "item tag of the vessel it is milked into",
      "max": 32,
      "name": "milk_tag",
+     "patch": "free",
      "type": "string"
     },
     {
      "default": false,
      "doc": "grown, it goes for what attacks its keeper or its home",
      "name": "guards",
+     "patch": "free",
      "type": "bool"
     },
     {
      "doc": "what a grown one is again when it goes wild (none: what it is)",
      "name": "wild",
+     "names": "core:fauna",
+     "patch": "free",
      "ref": "core:fauna",
      "type": "id"
     },
@@ -5932,6 +6730,7 @@
      "max": 120,
      "min": 0,
      "name": "breed_days",
+     "patch": "free",
      "type": "integer"
     },
     {
@@ -5940,6 +6739,7 @@
      "max": 120,
      "min": 1,
      "name": "grow_days",
+     "patch": "free",
      "type": "integer"
     },
     {
@@ -5948,24 +6748,38 @@
      "max": 32,
      "min": 2,
      "name": "crowd",
+     "patch": "free",
      "type": "integer"
     }
    ],
-   "id": "core:livestock"
+   "id": "core:livestock",
+   "levels": {
+    "define": true,
+    "dynamic": false,
+    "list": true,
+    "patch": true,
+    "read": true,
+    "replace": true
+   },
+   "veil": ""
   },
   {
    "class": "presentation",
+   "closed": false,
    "doc": "A short on-screen notice shown when an event is raised.",
    "fields": [
     {
      "doc": "notice text",
      "name": "text",
+     "patch": "free",
      "required": true,
      "type": "i18n key"
     },
     {
      "doc": "event id that shows it",
      "name": "on",
+     "names": "core:event",
+     "patch": "free",
      "ref": "core:event",
      "required": true,
      "type": "id"
@@ -5978,6 +6792,7 @@
       "plain",
       "runic"
      ],
+     "patch": "free",
      "type": "string"
     },
     {
@@ -5986,24 +6801,37 @@
      "max": 60000,
      "min": 500,
      "name": "duration_ms",
+     "patch": "free",
      "type": "integer"
     }
    ],
-   "id": "core:notice_kind"
+   "id": "core:notice_kind",
+   "levels": {
+    "define": true,
+    "dynamic": false,
+    "list": true,
+    "patch": true,
+    "read": true,
+    "replace": true
+   },
+   "veil": ""
   },
   {
    "class": "simulation",
+   "closed": false,
    "doc": "A building piece or crafting station: shape, size, cost, refund, snapping and station.",
    "fields": [
     {
      "doc": "display name",
      "name": "name",
+     "patch": "free",
      "required": true,
      "type": "i18n key"
     },
     {
      "doc": "",
      "name": "description",
+     "patch": "free",
      "type": "i18n key"
     },
     {
@@ -6061,6 +6889,7 @@
       "arms_rack",
       "wall_hanging"
      ],
+     "patch": "free",
      "required": true,
      "type": "string"
     },
@@ -6069,6 +6898,7 @@
      "max": 16400,
      "min": 100,
      "name": "size_x_mm",
+     "patch": "free",
      "required": true,
      "type": "integer"
     },
@@ -6077,6 +6907,7 @@
      "max": 8000,
      "min": 50,
      "name": "size_y_mm",
+     "patch": "free",
      "required": true,
      "type": "integer"
     },
@@ -6085,12 +6916,16 @@
      "max": 10800,
      "min": 100,
      "name": "size_z_mm",
+     "patch": "free",
      "required": true,
      "type": "integer"
     },
     {
      "doc": "[{item, count}] taken from the placer's inventory",
      "name": "cost",
+     "names": "core:item",
+     "names_by": "item",
+     "patch": "free",
      "required": true,
      "type": "any"
     },
@@ -6100,6 +6935,7 @@
      "max": 1000,
      "min": 0,
      "name": "refund_milli",
+     "patch": "free",
      "type": "integer"
     },
     {
@@ -6108,6 +6944,7 @@
      "max": 4000,
      "min": 0,
      "name": "snap_mm",
+     "patch": "free",
      "type": "integer"
     },
     {
@@ -6120,6 +6957,7 @@
       "fire",
       "forge"
      ],
+     "patch": "free",
      "type": "string"
     },
     {
@@ -6128,6 +6966,7 @@
      "max": 20000,
      "min": 0,
      "name": "station_radius_mm",
+     "patch": "free",
      "type": "integer"
     },
     {
@@ -6136,18 +6975,22 @@
      "max": 99,
      "min": 0,
      "name": "order",
+     "patch": "free",
      "type": "integer"
     },
     {
      "doc": "client mesh look (presentation only)",
      "max": 64,
      "name": "look",
+     "patch": "free",
      "presentation": true,
      "type": "string"
     },
     {
      "doc": "building catalogue group",
      "name": "category",
+     "names": "core:build_category",
+     "patch": "free",
      "presentation": true,
      "ref": "core:build_category",
      "type": "id"
@@ -6155,6 +6998,8 @@
     {
      "doc": "item artwork used to identify the piece in the catalogue",
      "name": "catalogue_icon",
+     "names": "core:item",
+     "patch": "free",
      "presentation": true,
      "ref": "core:item",
      "type": "id"
@@ -6165,6 +7010,7 @@
      "max": 64,
      "min": 0,
      "name": "storage_slots",
+     "patch": "free",
      "type": "integer"
     },
     {
@@ -6173,6 +7019,7 @@
      "max": 1000,
      "min": 100,
      "name": "food_permille",
+     "patch": "free",
      "type": "integer"
     },
     {
@@ -6181,6 +7028,7 @@
      "max": 200000,
      "min": 0,
      "name": "ward_mm",
+     "patch": "free",
      "type": "integer"
     },
     {
@@ -6189,6 +7037,7 @@
      "max": 1,
      "min": 0,
      "name": "tent",
+     "patch": "free",
      "type": "integer"
     },
     {
@@ -6202,6 +7051,7 @@
       "midsummer",
       "winter_nights"
      ],
+     "patch": "free",
      "type": "string"
     },
     {
@@ -6210,6 +7060,7 @@
      "max": 1,
      "min": 0,
      "name": "carved",
+     "patch": "free",
      "type": "integer"
     },
     {
@@ -6227,24 +7078,38 @@
       "bedding",
       "hangings"
      ],
+     "patch": "free",
      "type": "string"
     }
    ],
-   "id": "core:piece"
+   "id": "core:piece",
+   "levels": {
+    "define": true,
+    "dynamic": false,
+    "list": true,
+    "patch": true,
+    "read": true,
+    "replace": true
+   },
+   "veil": ""
   },
   {
    "class": "simulation",
+   "closed": false,
    "doc": "A recipe a building piece makes over world time: inputs, outputs, time, capacity, season rates.",
    "fields": [
     {
      "doc": "display name of what it makes",
      "name": "name",
+     "patch": "free",
      "required": true,
      "type": "i18n key"
     },
     {
      "doc": "the core:piece that makes it",
      "name": "piece",
+     "names": "core:piece",
+     "patch": "free",
      "ref": "core:piece",
      "required": true,
      "type": "id"
@@ -6253,11 +7118,17 @@
      "default": [],
      "doc": "[{item, count}] put in per batch; none: it runs by itself",
      "name": "inputs",
+     "names": "core:item",
+     "names_by": "item",
+     "patch": "free",
      "type": "any"
     },
     {
      "doc": "[{item, count}] one batch gives",
      "name": "outputs",
+     "names": "core:item",
+     "names_by": "item",
+     "patch": "free",
      "required": true,
      "type": "any"
     },
@@ -6266,6 +7137,7 @@
      "max": 576000,
      "min": 1,
      "name": "minutes",
+     "patch": "free",
      "required": true,
      "type": "integer"
     },
@@ -6275,17 +7147,23 @@
      "max": 64,
      "min": 1,
      "name": "capacity",
+     "patch": "free",
      "type": "integer"
     },
     {
      "default": {},
      "doc": "{season id: rate percent 0 .. 400}; missing seasons 100",
      "name": "season_pct",
+     "names": "core:season",
+     "names_by": "*",
+     "patch": "free",
      "type": "any"
     },
     {
      "doc": "only accepts offerings while this festival is open",
      "name": "offering_at",
+     "names": "core:festival",
+     "patch": "free",
      "ref": "core:festival",
      "type": "id"
     },
@@ -6295,6 +7173,7 @@
      "max": 99,
      "min": 0,
      "name": "order",
+     "patch": "free",
      "type": "integer"
     },
     {
@@ -6303,29 +7182,45 @@
      "max": 32,
      "min": 0,
      "name": "water",
+     "patch": "free",
      "type": "integer"
     },
     {
      "doc": "{roll_minutes, permille, game, poor_pct, camp_mm, camp_pct, water}: a batch ends at a lucky roll (a snare); water: a fish trap",
      "name": "chance",
+     "names": "core:fauna",
+     "names_by": "game",
+     "patch": "free",
      "type": "any"
     }
    ],
-   "id": "core:producer"
+   "id": "core:producer",
+   "levels": {
+    "define": true,
+    "dynamic": false,
+    "list": true,
+    "patch": true,
+    "read": true,
+    "replace": true
+   },
+   "veil": ""
   },
   {
    "class": "simulation",
+   "closed": false,
    "doc": "A trade of a settlement's people: their hours, what they hold and do, and what they give a visitor.",
    "fields": [
     {
      "doc": "the trade's name",
      "name": "name",
+     "patch": "free",
      "required": true,
      "type": "i18n key"
     },
     {
      "doc": "what they say when spoken to",
      "name": "says",
+     "patch": "free",
      "required": true,
      "type": "i18n key"
     },
@@ -6338,6 +7233,7 @@
       "coast",
       "inland"
      ],
+     "patch": "free",
      "type": "string"
     },
     {
@@ -6352,6 +7248,7 @@
       "cloth",
       "tools"
      ],
+     "patch": "free",
      "type": "string"
     },
     {
@@ -6360,11 +7257,14 @@
      "max": 25,
      "min": 0,
      "name": "cost",
+     "patch": "free",
      "type": "integer"
     },
     {
      "doc": "the item in their hand",
      "name": "hand",
+     "names": "core:item",
+     "patch": "free",
      "required": true,
      "type": "id"
     },
@@ -6378,6 +7278,7 @@
       "chop",
       "tend"
      ],
+     "patch": "free",
      "type": "string"
     },
     {
@@ -6385,6 +7286,7 @@
      "max": 23,
      "min": 0,
      "name": "from",
+     "patch": "free",
      "required": true,
      "type": "integer"
     },
@@ -6393,6 +7295,7 @@
      "max": 24,
      "min": 1,
      "name": "to",
+     "patch": "free",
      "required": true,
      "type": "integer"
     },
@@ -6401,6 +7304,7 @@
      "max": 16,
      "min": 1,
      "name": "deals",
+     "patch": "free",
      "required": true,
      "type": "integer"
     },
@@ -6408,6 +7312,9 @@
      "default": [],
      "doc": "up to 3 {item, count, price, not_in}: count 1..32, price 1..32 fish",
      "name": "goods",
+     "names": "core:item",
+     "names_by": "item",
+     "patch": "free",
      "type": "any"
     },
     {
@@ -6419,6 +7326,7 @@
       "workbench",
       "forge"
      ],
+     "patch": "free",
      "type": "string"
     },
     {
@@ -6427,30 +7335,45 @@
      "max": 32,
      "min": 0,
      "name": "price",
+     "patch": "free",
      "type": "integer"
     },
     {
      "default": false,
      "doc": "tells where an old monument stands",
      "name": "news",
+     "patch": "free",
      "type": "bool"
     },
     {
      "default": false,
      "doc": "only comes to a yard that has grown by a longhouse",
      "name": "newcomer",
+     "patch": "free",
      "type": "bool"
     }
    ],
-   "id": "core:profession"
+   "id": "core:profession",
+   "levels": {
+    "define": true,
+    "dynamic": false,
+    "list": true,
+    "patch": true,
+    "read": true,
+    "replace": true
+   },
+   "veil": ""
   },
   {
    "class": "simulation",
+   "closed": false,
    "doc": "Something one of a settlement's people asks a player to give their word for, and the ways it can end.",
    "fields": [
     {
      "doc": "the core:profession of the person who asks",
      "name": "who",
+     "names": "core:profession",
+     "patch": "free",
      "ref": "core:profession",
      "required": true,
      "type": "id"
@@ -6458,12 +7381,14 @@
     {
      "doc": "",
      "name": "title",
+     "patch": "free",
      "required": true,
      "type": "i18n key"
     },
     {
      "doc": "what they ask, and why",
      "name": "says",
+     "patch": "free",
      "required": true,
      "type": "i18n key"
     },
@@ -6473,6 +7398,7 @@
      "max": 100,
      "min": 0,
      "name": "standing",
+     "patch": "free",
      "type": "integer"
     },
     {
@@ -6480,6 +7406,8 @@
      "doc": "promises that must have been kept first",
      "max": 4,
      "name": "after",
+     "names": "core:promise",
+     "patch": "free",
      "type": "string list"
     },
     {
@@ -6488,6 +7416,7 @@
      "max": 24,
      "min": 1,
      "name": "days",
+     "patch": "free",
      "type": "integer"
     },
     {
@@ -6502,41 +7431,61 @@
       "barrow",
       "ruin"
      ],
+     "patch": "free",
      "type": "string"
     },
     {
      "doc": "what the player reads there; needed with a place",
      "name": "found",
+     "patch": "free",
      "type": "i18n key"
     },
     {
      "doc": "1..3 ways to keep it",
      "name": "ends",
+     "patch": "free",
      "required": true,
      "type": "any"
     }
    ],
-   "id": "core:promise"
+   "id": "core:promise",
+   "levels": {
+    "define": true,
+    "dynamic": false,
+    "list": true,
+    "patch": true,
+    "read": true,
+    "replace": true
+   },
+   "veil": ""
   },
   {
    "class": "simulation",
+   "closed": false,
    "doc": "A crafting recipe: items consumed, items produced, the station it needs and its time.",
    "fields": [
     {
      "doc": "display name",
      "name": "name",
+     "patch": "free",
      "required": true,
      "type": "i18n key"
     },
     {
      "doc": "[{item, count}] consumed when the craft starts",
      "name": "inputs",
+     "names": "core:item",
+     "names_by": "item",
+     "patch": "free",
      "required": true,
      "type": "any"
     },
     {
      "doc": "[{item, count}] given when the craft completes",
      "name": "outputs",
+     "names": "core:item",
+     "names_by": "item",
+     "patch": "free",
      "required": true,
      "type": "any"
     },
@@ -6550,6 +7499,7 @@
       "fire",
       "forge"
      ],
+     "patch": "free",
      "type": "string"
     },
     {
@@ -6558,6 +7508,7 @@
      "max": 18000,
      "min": 1,
      "name": "ticks",
+     "patch": "free",
      "type": "integer"
     },
     {
@@ -6565,13 +7516,24 @@
      "doc": "item tag of a carried tool that does for the station, one use an order",
      "max": 64,
      "name": "stand_in",
+     "patch": "free",
      "type": "string"
     }
    ],
-   "id": "core:recipe"
+   "id": "core:recipe",
+   "levels": {
+    "define": true,
+    "dynamic": true,
+    "list": true,
+    "patch": true,
+    "read": true,
+    "replace": true
+   },
+   "veil": ""
   },
   {
    "class": "simulation",
+   "closed": true,
    "doc": "A biome as a land of its own: its name and what only its ground gives.",
    "fields": [
     {
@@ -6586,6 +7548,7 @@
       "snowy_peaks",
       "archipelago_coast"
      ],
+     "patch": "fixed",
      "required": true,
      "type": "string"
     },
@@ -6593,11 +7556,15 @@
      "doc": "flora species whose gathering may give the find",
      "max": 8,
      "name": "find_from",
+     "names": "core:flora",
+     "patch": "fixed",
      "type": "string list"
     },
     {
      "doc": "the item only this region's ground gives",
      "name": "find_item",
+     "names": "core:item",
+     "patch": "fixed",
      "type": "id"
     },
     {
@@ -6606,6 +7573,7 @@
      "max": 1000,
      "min": 0,
      "name": "find_milli",
+     "patch": "fixed",
      "type": "integer"
     },
     {
@@ -6614,6 +7582,7 @@
      "max": 20000,
      "min": -20000,
      "name": "air_mc",
+     "patch": "fixed",
      "type": "integer"
     },
     {
@@ -6622,6 +7591,7 @@
      "max": 3000,
      "min": 0,
      "name": "wind_milli",
+     "patch": "fixed",
      "type": "integer"
     },
     {
@@ -6630,12 +7600,16 @@
      "max": 1000,
      "min": 0,
      "name": "damp_milli",
+     "patch": "fixed",
      "type": "integer"
     },
     {
      "default": [],
      "doc": "{species, milli}: how often a species comes, against everywhere",
      "name": "beasts",
+     "names": "core:fauna",
+     "names_by": "species",
+     "patch": "fixed",
      "type": "any"
     },
     {
@@ -6644,6 +7618,7 @@
      "max": 1000,
      "min": 0,
      "name": "mist_milli",
+     "patch": "fixed",
      "type": "integer"
     },
     {
@@ -6655,6 +7630,7 @@
       "shower",
       "blizzard"
      ],
+     "patch": "fixed",
      "type": "string"
     },
     {
@@ -6663,39 +7639,51 @@
      "max": 1000,
      "min": 0,
      "name": "squall_milli",
+     "patch": "fixed",
      "type": "integer"
     },
     {
      "default": {},
      "doc": "birds, gulls, crickets, owls, ravens, wind: thousandths of what they are elsewhere; howls: far wolves, thousandths a minute",
      "name": "voices",
+     "patch": "fixed",
      "type": "any"
     },
     {
      "doc": "items its yards always pay well for",
      "max": 8,
      "name": "prized",
+     "names": "core:item",
+     "patch": "fixed",
      "type": "string list"
     },
     {
      "doc": "the piece for the land's own work in its travellers' camp",
      "name": "camp_piece",
+     "names": "core:piece",
+     "patch": "fixed",
      "type": "id"
     },
     {
      "doc": "items travellers leave in that camp for firewood",
      "max": 8,
      "name": "camp_leaves",
+     "names": "core:item",
+     "patch": "fixed",
      "type": "string list"
     },
     {
      "doc": "the piece its yards put up for the land's own craft",
      "name": "craft_piece",
+     "names": "core:piece",
+     "patch": "fixed",
      "type": "id"
     },
     {
      "doc": "what they make there and sell",
      "name": "craft_item",
+     "names": "core:item",
+     "patch": "fixed",
      "type": "id"
     },
     {
@@ -6704,6 +7692,7 @@
      "max": 16,
      "min": 0,
      "name": "craft_count",
+     "patch": "fixed",
      "type": "integer"
     },
     {
@@ -6712,20 +7701,34 @@
      "max": 60,
      "min": 0,
      "name": "craft_price",
+     "patch": "fixed",
      "type": "integer"
     }
    ],
-   "id": "core:region"
+   "id": "core:region",
+   "levels": {
+    "define": false,
+    "dynamic": false,
+    "list": true,
+    "patch": false,
+    "read": true,
+    "replace": true
+   },
+   "veil": ""
   },
   {
    "class": "simulation",
+   "closed": false,
    "doc": "A fishing rod: its item, how far it casts, the stamina of a cast and of a fight, wear of a snap.",
    "fields": [
     {
      "doc": "the core:item that is the rod (held in hand to cast)",
      "name": "item",
+     "names": "core:item",
+     "patch": "fixed",
      "ref": "core:item",
      "required": true,
+     "side": true,
      "type": "id"
     },
     {
@@ -6734,6 +7737,7 @@
      "max": 50000,
      "min": 500,
      "name": "min_cast_mm",
+     "patch": "free",
      "type": "integer"
     },
     {
@@ -6742,6 +7746,7 @@
      "max": 50000,
      "min": 500,
      "name": "max_cast_mm",
+     "patch": "free",
      "type": "integer"
     },
     {
@@ -6750,6 +7755,7 @@
      "max": 100000,
      "min": 0,
      "name": "cast_stamina",
+     "patch": "free",
      "type": "integer"
     },
     {
@@ -6758,6 +7764,7 @@
      "max": 10000,
      "min": 0,
      "name": "fight_stamina_per_kg",
+     "patch": "free",
      "type": "integer"
     },
     {
@@ -6766,18 +7773,30 @@
      "max": 1000,
      "min": 0,
      "name": "snap_wear",
+     "patch": "free",
      "type": "integer"
     }
    ],
-   "id": "core:rod"
+   "id": "core:rod",
+   "levels": {
+    "define": true,
+    "dynamic": false,
+    "list": true,
+    "patch": true,
+    "read": true,
+    "replace": true
+   },
+   "veil": ""
   },
   {
    "class": "simulation",
+   "closed": false,
    "doc": "A season of the year: it runs from its first day to the next season's first day.",
    "fields": [
     {
      "doc": "display name",
      "name": "name",
+     "patch": "free",
      "required": true,
      "type": "i18n key"
     },
@@ -6786,6 +7805,7 @@
      "doc": "its rune on the HUD",
      "max": 16,
      "name": "rune",
+     "patch": "free",
      "presentation": true,
      "type": "string"
     },
@@ -6794,25 +7814,38 @@
      "max": 400,
      "min": 1,
      "name": "first_day",
+     "patch": "free",
      "required": true,
      "type": "integer"
     }
    ],
-   "id": "core:season"
+   "id": "core:season",
+   "levels": {
+    "define": true,
+    "dynamic": false,
+    "list": true,
+    "patch": true,
+    "read": true,
+    "replace": true
+   },
+   "veil": ""
   },
   {
    "class": "simulation",
+   "closed": false,
    "doc": "A card a pack's script may have shown to a player for a moment: a title, a few lines and a sign.",
    "fields": [
     {
      "doc": "its title",
      "name": "title",
+     "patch": "free",
      "required": true,
      "type": "i18n key"
     },
     {
      "doc": "what it says: a sentence or two",
      "name": "text",
+     "patch": "free",
      "required": true,
      "type": "i18n key"
     },
@@ -6825,6 +7858,7 @@
       "omen",
       "blessing"
      ],
+     "patch": "free",
      "presentation": true,
      "type": "string"
     },
@@ -6832,12 +7866,15 @@
      "doc": "its sign, one rune (none: the tone's own)",
      "max": 4,
      "name": "rune",
+     "patch": "free",
      "presentation": true,
      "type": "string"
     },
     {
      "doc": "an item whose picture takes the rune's place",
      "name": "icon",
+     "names": "core:item",
+     "patch": "free",
      "presentation": true,
      "ref": "core:item",
      "type": "id"
@@ -6848,21 +7885,35 @@
      "max": 20,
      "min": 3,
      "name": "seconds",
+     "patch": "free",
      "presentation": true,
      "type": "integer"
     }
    ],
-   "id": "core:story"
+   "id": "core:story",
+   "levels": {
+    "define": true,
+    "dynamic": false,
+    "list": true,
+    "patch": true,
+    "read": true,
+    "replace": true
+   },
+   "veil": ""
   },
   {
    "class": "simulation",
+   "closed": false,
    "doc": "A hand tool's work: the item, chop, mine, dig and cut work per swing, swing time, stamina and reach.",
    "fields": [
     {
      "doc": "the core:item that is the tool",
      "name": "item",
+     "names": "core:item",
+     "patch": "fixed",
      "ref": "core:item",
      "required": true,
+     "side": true,
      "type": "id"
     },
     {
@@ -6870,6 +7921,7 @@
      "max": 10000,
      "min": 0,
      "name": "chop",
+     "patch": "free",
      "required": true,
      "type": "integer"
     },
@@ -6879,6 +7931,7 @@
      "max": 10000,
      "min": 0,
      "name": "mine",
+     "patch": "free",
      "type": "integer"
     },
     {
@@ -6887,6 +7940,7 @@
      "max": 10000,
      "min": 0,
      "name": "dig",
+     "patch": "free",
      "type": "integer"
     },
     {
@@ -6895,6 +7949,7 @@
      "max": 10000,
      "min": 0,
      "name": "cut",
+     "patch": "free",
      "type": "integer"
     },
     {
@@ -6902,6 +7957,7 @@
      "max": 600,
      "min": 1,
      "name": "swing_ticks",
+     "patch": "free",
      "required": true,
      "type": "integer"
     },
@@ -6911,6 +7967,7 @@
      "max": 100000,
      "min": 0,
      "name": "stamina",
+     "patch": "free",
      "type": "integer"
     },
     {
@@ -6919,20 +7976,34 @@
      "max": 6000,
      "min": 500,
      "name": "reach_mm",
+     "patch": "free",
      "type": "integer"
     }
    ],
-   "id": "core:tool"
+   "id": "core:tool",
+   "levels": {
+    "define": true,
+    "dynamic": false,
+    "list": true,
+    "patch": true,
+    "read": true,
+    "replace": true
+   },
+   "veil": ""
   },
   {
    "class": "simulation",
+   "closed": false,
    "doc": "An item that carries water (stack 1): how many sips it holds and what one gives.",
    "fields": [
     {
      "doc": "the core:item (stack_max 1) that holds the water",
      "name": "item",
+     "names": "core:item",
+     "patch": "fixed",
      "ref": "core:item",
      "required": true,
+     "side": true,
      "type": "id"
     },
     {
@@ -6940,6 +8011,7 @@
      "max": 255,
      "min": 1,
      "name": "sips",
+     "patch": "free",
      "required": true,
      "type": "integer"
     },
@@ -6948,6 +8020,7 @@
      "max": 100000,
      "min": 0,
      "name": "sip",
+     "patch": "free",
      "required": true,
      "type": "integer"
     },
@@ -6955,13 +8028,24 @@
      "default": false,
      "doc": "new players get one, and respawning players without one",
      "name": "starter",
+     "patch": "free",
      "type": "bool"
     }
    ],
-   "id": "core:vessel"
+   "id": "core:vessel",
+   "levels": {
+    "define": true,
+    "dynamic": false,
+    "list": true,
+    "patch": true,
+    "read": true,
+    "replace": true
+   },
+   "veil": ""
   },
   {
    "class": "simulation",
+   "closed": true,
    "doc": "Survival rules: stamina, hunger, body heat and health rates (record core:survival).",
    "fields": [
     {
@@ -6970,6 +8054,7 @@
      "max": 100000,
      "min": 0,
      "name": "start_satiety",
+     "patch": "fixed",
      "type": "integer"
     },
     {
@@ -6978,6 +8063,7 @@
      "max": 100000,
      "min": 0,
      "name": "start_warmth",
+     "patch": "fixed",
      "type": "integer"
     },
     {
@@ -6986,6 +8072,7 @@
      "max": 100000,
      "min": 0,
      "name": "run_drain",
+     "patch": "fixed",
      "type": "integer"
     },
     {
@@ -6994,6 +8081,7 @@
      "max": 100000,
      "min": 0,
      "name": "jump_cost",
+     "patch": "fixed",
      "type": "integer"
     },
     {
@@ -7002,6 +8090,7 @@
      "max": 100000,
      "min": 0,
      "name": "dodge_cost",
+     "patch": "fixed",
      "type": "integer"
     },
     {
@@ -7010,6 +8099,7 @@
      "max": 100000,
      "min": 0,
      "name": "stamina_regen",
+     "patch": "fixed",
      "type": "integer"
     },
     {
@@ -7018,6 +8108,7 @@
      "max": 3000,
      "min": 0,
      "name": "regen_delay_ticks",
+     "patch": "fixed",
      "type": "integer"
     },
     {
@@ -7026,6 +8117,7 @@
      "max": 100000,
      "min": 0,
      "name": "exhausted_recover",
+     "patch": "fixed",
      "type": "integer"
     },
     {
@@ -7034,6 +8126,7 @@
      "max": 100000,
      "min": 0,
      "name": "satiety_drain",
+     "patch": "fixed",
      "type": "integer"
     },
     {
@@ -7042,6 +8135,7 @@
      "max": 100000,
      "min": 0,
      "name": "run_hunger",
+     "patch": "fixed",
      "type": "integer"
     },
     {
@@ -7050,6 +8144,7 @@
      "max": 100000,
      "min": 0,
      "name": "hungry_below",
+     "patch": "fixed",
      "type": "integer"
     },
     {
@@ -7058,6 +8153,7 @@
      "max": 1000,
      "min": 0,
      "name": "hungry_regen_milli",
+     "patch": "fixed",
      "type": "integer"
     },
     {
@@ -7066,6 +8162,7 @@
      "max": 100000,
      "min": 0,
      "name": "starve_damage",
+     "patch": "fixed",
      "type": "integer"
     },
     {
@@ -7074,6 +8171,7 @@
      "max": 100000,
      "min": 0,
      "name": "cold_below",
+     "patch": "fixed",
      "type": "integer"
     },
     {
@@ -7082,6 +8180,7 @@
      "max": 100000,
      "min": 0,
      "name": "cold_damage",
+     "patch": "fixed",
      "type": "integer"
     },
     {
@@ -7090,6 +8189,7 @@
      "max": 100000,
      "min": 0,
      "name": "cold_stamina_cap",
+     "patch": "fixed",
      "type": "integer"
     },
     {
@@ -7098,6 +8198,7 @@
      "max": 100000,
      "min": 1,
      "name": "warm_rate",
+     "patch": "fixed",
      "type": "integer"
     },
     {
@@ -7106,6 +8207,7 @@
      "max": 100000,
      "min": 1,
      "name": "cool_rate",
+     "patch": "fixed",
      "type": "integer"
     },
     {
@@ -7114,6 +8216,7 @@
      "max": 60000,
      "min": -50000,
      "name": "comfort_mc",
+     "patch": "fixed",
      "type": "integer"
     },
     {
@@ -7122,6 +8225,7 @@
      "max": 50000,
      "min": -60000,
      "name": "freezing_mc",
+     "patch": "fixed",
      "type": "integer"
     },
     {
@@ -7130,6 +8234,7 @@
      "max": 20000,
      "min": 0,
      "name": "lapse_mc_per_km",
+     "patch": "fixed",
      "type": "integer"
     },
     {
@@ -7138,6 +8243,7 @@
      "max": 30000,
      "min": 0,
      "name": "night_chill_mc",
+     "patch": "fixed",
      "type": "integer"
     },
     {
@@ -7146,6 +8252,7 @@
      "max": 5000,
      "min": 0,
      "name": "wind_chill_mc_per_ms",
+     "patch": "fixed",
      "type": "integer"
     },
     {
@@ -7154,6 +8261,7 @@
      "max": 100000,
      "min": 0,
      "name": "wind_cap_mms",
+     "patch": "fixed",
      "type": "integer"
     },
     {
@@ -7162,6 +8270,7 @@
      "max": 30000,
      "min": 0,
      "name": "rain_chill_mc",
+     "patch": "fixed",
      "type": "integer"
     },
     {
@@ -7170,6 +8279,7 @@
      "max": 30000,
      "min": 0,
      "name": "heat_stone_mc",
+     "patch": "fixed",
      "type": "integer"
     },
     {
@@ -7178,6 +8288,7 @@
      "max": 30000,
      "min": 0,
      "name": "wet_chill_mc",
+     "patch": "fixed",
      "type": "integer"
     },
     {
@@ -7186,6 +8297,7 @@
      "max": 40000,
      "min": 0,
      "name": "water_chill_mc",
+     "patch": "fixed",
      "type": "integer"
     },
     {
@@ -7194,6 +8306,7 @@
      "max": 5000,
      "min": 0,
      "name": "water_depth_mm",
+     "patch": "fixed",
      "type": "integer"
     },
     {
@@ -7202,6 +8315,7 @@
      "max": 60000,
      "min": 0,
      "name": "fire_mc",
+     "patch": "fixed",
      "type": "integer"
     },
     {
@@ -7210,6 +8324,7 @@
      "max": 30000,
      "min": 0,
      "name": "shelter_mc",
+     "patch": "fixed",
      "type": "integer"
     },
     {
@@ -7218,6 +8333,7 @@
      "max": 1000,
      "min": 0,
      "name": "shelter_wind_milli",
+     "patch": "fixed",
      "type": "integer"
     },
     {
@@ -7226,6 +8342,7 @@
      "max": 30000,
      "min": 0,
      "name": "walls_mc",
+     "patch": "fixed",
      "type": "integer"
     },
     {
@@ -7234,6 +8351,7 @@
      "max": 30000,
      "min": 0,
      "name": "hangings_mc",
+     "patch": "fixed",
      "type": "integer"
     },
     {
@@ -7242,6 +8360,7 @@
      "max": 60000,
      "min": 0,
      "name": "room_fire_mc",
+     "patch": "fixed",
      "type": "integer"
     },
     {
@@ -7250,6 +8369,7 @@
      "max": 20000,
      "min": 1000,
      "name": "walls_reach_mm",
+     "patch": "fixed",
      "type": "integer"
     },
     {
@@ -7258,6 +8378,7 @@
      "max": 20000,
      "min": 100,
      "name": "shelter_reach_mm",
+     "patch": "fixed",
      "type": "integer"
     },
     {
@@ -7266,6 +8387,7 @@
      "max": 100000,
      "min": 0,
      "name": "rain_wet",
+     "patch": "fixed",
      "type": "integer"
     },
     {
@@ -7274,6 +8396,7 @@
      "max": 100000,
      "min": 0,
      "name": "water_wet",
+     "patch": "fixed",
      "type": "integer"
     },
     {
@@ -7282,6 +8405,7 @@
      "max": 100000,
      "min": 0,
      "name": "damp_wet",
+     "patch": "fixed",
      "type": "integer"
     },
     {
@@ -7290,6 +8414,7 @@
      "max": 100000,
      "min": 0,
      "name": "dry_rate",
+     "patch": "fixed",
      "type": "integer"
     },
     {
@@ -7298,6 +8423,7 @@
      "max": 100000,
      "min": 0,
      "name": "fire_dry_rate",
+     "patch": "fixed",
      "type": "integer"
     },
     {
@@ -7306,6 +8432,7 @@
      "max": 100000,
      "min": 0,
      "name": "wet_above",
+     "patch": "fixed",
      "type": "integer"
     },
     {
@@ -7314,6 +8441,7 @@
      "max": 100000,
      "min": 0,
      "name": "health_regen",
+     "patch": "fixed",
      "type": "integer"
     },
     {
@@ -7322,6 +8450,7 @@
      "max": 100000,
      "min": 0,
      "name": "fed_above",
+     "patch": "fixed",
      "type": "integer"
     },
     {
@@ -7330,6 +8459,7 @@
      "max": 100000,
      "min": 0,
      "name": "warm_above",
+     "patch": "fixed",
      "type": "integer"
     },
     {
@@ -7338,6 +8468,7 @@
      "max": 3000,
      "min": 0,
      "name": "eat_cooldown_ticks",
+     "patch": "fixed",
      "type": "integer"
     },
     {
@@ -7346,6 +8477,7 @@
      "max": 100000,
      "min": 0,
      "name": "start_hydration",
+     "patch": "fixed",
      "type": "integer"
     },
     {
@@ -7354,6 +8486,7 @@
      "max": 100000,
      "min": 0,
      "name": "respawn_hydration",
+     "patch": "fixed",
      "type": "integer"
     },
     {
@@ -7362,6 +8495,7 @@
      "max": 100000,
      "min": 0,
      "name": "thirst_drain",
+     "patch": "fixed",
      "type": "integer"
     },
     {
@@ -7370,6 +8504,7 @@
      "max": 100000,
      "min": 0,
      "name": "run_thirst",
+     "patch": "fixed",
      "type": "integer"
     },
     {
@@ -7378,6 +8513,7 @@
      "max": 100000,
      "min": 0,
      "name": "thirsty_below",
+     "patch": "fixed",
      "type": "integer"
     },
     {
@@ -7386,6 +8522,7 @@
      "max": 1000,
      "min": 0,
      "name": "thirsty_regen_milli",
+     "patch": "fixed",
      "type": "integer"
     },
     {
@@ -7394,6 +8531,7 @@
      "max": 100000,
      "min": 0,
      "name": "thirsty_stamina_cap",
+     "patch": "fixed",
      "type": "integer"
     },
     {
@@ -7402,6 +8540,7 @@
      "max": 100000,
      "min": 0,
      "name": "parched_damage",
+     "patch": "fixed",
      "type": "integer"
     },
     {
@@ -7410,6 +8549,7 @@
      "max": 100000,
      "min": 0,
      "name": "hydrated_above",
+     "patch": "fixed",
      "type": "integer"
     },
     {
@@ -7418,6 +8558,7 @@
      "max": 10000000,
      "min": 0,
      "name": "carry_g",
+     "patch": "fixed",
      "type": "integer"
     },
     {
@@ -7426,6 +8567,7 @@
      "max": 100000,
      "min": 0,
      "name": "encumbered_drain",
+     "patch": "fixed",
      "type": "integer"
     },
     {
@@ -7434,6 +8576,7 @@
      "max": 1000000,
      "min": 0,
      "name": "fall_safe_mm",
+     "patch": "fixed",
      "type": "integer"
     },
     {
@@ -7442,6 +8585,7 @@
      "max": 1000000,
      "min": 1,
      "name": "fall_lethal_mm",
+     "patch": "fixed",
      "type": "integer"
     },
     {
@@ -7450,6 +8594,7 @@
      "max": 1000,
      "min": 0,
      "name": "fall_min_milli",
+     "patch": "fixed",
      "type": "integer"
     },
     {
@@ -7458,6 +8603,7 @@
      "max": 10000,
      "min": 100,
      "name": "fall_exponent_milli",
+     "patch": "fixed",
      "type": "integer"
     },
     {
@@ -7466,19 +8612,33 @@
      "max": 100000,
      "min": 0,
      "name": "fall_water_mm",
+     "patch": "fixed",
      "type": "integer"
     }
    ],
-   "id": "core:vitals"
+   "id": "core:vitals",
+   "levels": {
+    "define": false,
+    "dynamic": false,
+    "list": true,
+    "patch": false,
+    "read": true,
+    "replace": true
+   },
+   "veil": ""
   },
   {
    "class": "simulation",
+   "closed": false,
    "doc": "Goods the settlements pay silver for, and what the travelling merchant carries between them.",
    "fields": [
     {
      "doc": "the goods",
      "name": "item",
+     "names": "core:item",
+     "patch": "fixed",
      "required": true,
+     "side": true,
      "type": "id"
     },
     {
@@ -7486,6 +8646,7 @@
      "max": 64,
      "min": 1,
      "name": "count",
+     "patch": "free",
      "required": true,
      "type": "integer"
     },
@@ -7495,6 +8656,7 @@
      "max": 8,
      "min": 1,
      "name": "silver",
+     "patch": "free",
      "type": "integer"
     },
     {
@@ -7509,6 +8671,7 @@
       "cloth",
       "tools"
      ],
+     "patch": "free",
      "type": "string"
     },
     {
@@ -7520,6 +8683,7 @@
       "coast",
       "inland"
      ],
+     "patch": "free",
      "type": "string"
     },
     {
@@ -7528,6 +8692,7 @@
      "max": 16,
      "min": 0,
      "name": "cargo",
+     "patch": "free",
      "type": "integer"
     },
     {
@@ -7536,6 +8701,7 @@
      "max": 32,
      "min": 0,
      "name": "price",
+     "patch": "free",
      "type": "integer"
     },
     {
@@ -7544,6 +8710,7 @@
      "max": 128,
      "min": 0,
      "name": "load",
+     "patch": "free",
      "type": "integer"
     },
     {
@@ -7552,13 +8719,24 @@
      "max": 32,
      "min": 0,
      "name": "load_price",
+     "patch": "free",
      "type": "integer"
     }
    ],
-   "id": "core:ware"
+   "id": "core:ware",
+   "levels": {
+    "define": true,
+    "dynamic": false,
+    "list": true,
+    "patch": true,
+    "read": true,
+    "replace": true
+   },
+   "veil": ""
   },
   {
    "class": "simulation",
+   "closed": true,
    "doc": "A kind of world water: where it is, whether it can be drunk and what a gulp gives.",
    "fields": [
     {
@@ -7568,6 +8746,7 @@
       "fresh",
       "sea"
      ],
+     "patch": "fixed",
      "required": true,
      "type": "string"
     },
@@ -7575,6 +8754,7 @@
      "default": true,
      "doc": "false: refused (salt water)",
      "name": "drinkable",
+     "patch": "fixed",
      "type": "bool"
     },
     {
@@ -7583,26 +8763,42 @@
      "max": 100000,
      "min": 0,
      "name": "gulp",
+     "patch": "fixed",
      "type": "integer"
     },
     {
      "doc": "timed effect of untreated water (a gulp, or an untreated sip)",
      "name": "effect",
+     "names": "core:effect",
+     "patch": "fixed",
      "ref": "core:effect",
      "type": "id"
     }
    ],
-   "id": "core:water"
+   "id": "core:water",
+   "levels": {
+    "define": false,
+    "dynamic": false,
+    "list": true,
+    "patch": false,
+    "read": true,
+    "replace": true
+   },
+   "veil": ""
   },
   {
    "class": "simulation",
+   "closed": false,
    "doc": "A held melee weapon with strike properties and optional damage reduction when guarding.",
    "fields": [
     {
      "doc": "the core:item held",
      "name": "item",
+     "names": "core:item",
+     "patch": "fixed",
      "ref": "core:item",
      "required": true,
+     "side": true,
      "type": "id"
     },
     {
@@ -7610,6 +8806,7 @@
      "max": 100000,
      "min": 0,
      "name": "damage",
+     "patch": "free",
      "required": true,
      "type": "integer"
     },
@@ -7618,6 +8815,7 @@
      "max": 64000,
      "min": 100,
      "name": "reach_mm",
+     "patch": "free",
      "required": true,
      "type": "integer"
     },
@@ -7626,6 +8824,7 @@
      "max": 3000,
      "min": 1,
      "name": "cooldown_ticks",
+     "patch": "free",
      "required": true,
      "type": "integer"
     },
@@ -7634,6 +8833,7 @@
      "max": 100000,
      "min": 0,
      "name": "stamina",
+     "patch": "free",
      "required": true,
      "type": "integer"
     },
@@ -7643,6 +8843,7 @@
      "max": 5000,
      "min": 0,
      "name": "knockback_mm",
+     "patch": "free",
      "type": "integer"
     },
     {
@@ -7651,6 +8852,7 @@
      "max": 1000,
      "min": 0,
      "name": "guard_milli",
+     "patch": "free",
      "type": "integer"
     },
     {
@@ -7659,6 +8861,7 @@
      "max": 1000,
      "min": 0,
      "name": "blunt_milli",
+     "patch": "free",
      "type": "integer"
     },
     {
@@ -7667,6 +8870,7 @@
      "max": 1000,
      "min": 0,
      "name": "pierce_milli",
+     "patch": "free",
      "type": "integer"
     },
     {
@@ -7675,6 +8879,7 @@
      "max": 1,
      "min": 0,
      "name": "iron",
+     "patch": "free",
      "type": "integer"
     },
     {
@@ -7683,6 +8888,7 @@
      "max": 180,
      "min": 0,
      "name": "sweep_deg",
+     "patch": "free",
      "type": "integer"
     },
     {
@@ -7691,6 +8897,7 @@
      "max": 60,
      "min": 0,
      "name": "parry_ticks",
+     "patch": "free",
      "type": "integer"
     },
     {
@@ -7699,6 +8906,7 @@
      "max": 90,
      "min": 0,
      "name": "stagger_ticks",
+     "patch": "free",
      "type": "integer"
     },
     {
@@ -7707,6 +8915,7 @@
      "max": 10000,
      "min": 0,
      "name": "surprise_milli",
+     "patch": "free",
      "type": "integer"
     },
     {
@@ -7715,20 +8924,34 @@
      "max": 10000,
      "min": 0,
      "name": "brace_milli",
+     "patch": "free",
      "type": "integer"
     }
    ],
-   "id": "core:weapon"
+   "id": "core:weapon",
+   "levels": {
+    "define": true,
+    "dynamic": false,
+    "list": true,
+    "patch": true,
+    "read": true,
+    "replace": true
+   },
+   "veil": ""
   },
   {
    "class": "simulation",
+   "closed": false,
    "doc": "Clothing worn in a body slot: the item, its slot and how much warmer it keeps the wearer.",
    "fields": [
     {
      "doc": "the core:item worn",
      "name": "item",
+     "names": "core:item",
+     "patch": "fixed",
      "ref": "core:item",
      "required": true,
+     "side": true,
      "type": "id"
     },
     {
@@ -7739,6 +8962,7 @@
       "body",
       "feet"
      ],
+     "patch": "free",
      "required": true,
      "type": "string"
     },
@@ -7747,6 +8971,7 @@
      "max": 40000,
      "min": 0,
      "name": "insulation_mc",
+     "patch": "free",
      "required": true,
      "type": "integer"
     },
@@ -7756,6 +8981,7 @@
      "max": 100,
      "min": 0,
      "name": "wet_insulation_pct",
+     "patch": "free",
      "type": "integer"
     },
     {
@@ -7764,6 +8990,7 @@
      "max": 60,
      "min": 0,
      "name": "protection_pct",
+     "patch": "free",
      "type": "integer"
     },
     {
@@ -7772,6 +8999,7 @@
      "max": 30000,
      "min": 0,
      "name": "burden_g",
+     "patch": "free",
      "type": "integer"
     },
     {
@@ -7780,6 +9008,7 @@
      "max": 100,
      "min": 0,
      "name": "footing_pct",
+     "patch": "free",
      "type": "integer"
     },
     {
@@ -7788,6 +9017,7 @@
      "max": 2000,
      "min": 0,
      "name": "glide_milli",
+     "patch": "free",
      "type": "integer"
     },
     {
@@ -7796,13 +9026,24 @@
      "max": 2000,
      "min": 0,
      "name": "ice_milli",
+     "patch": "free",
      "type": "integer"
     }
    ],
-   "id": "core:wearable"
+   "id": "core:wearable",
+   "levels": {
+    "define": true,
+    "dynamic": false,
+    "list": true,
+    "patch": true,
+    "read": true,
+    "replace": true
+   },
+   "veil": ""
   },
   {
    "class": "simulation",
+   "closed": true,
    "doc": "Wildlife rules: how many animals live around each player and the unarmed strike (record core:wilds).",
    "fields": [
     {
@@ -7811,6 +9052,7 @@
      "max": 30000,
      "min": 1,
      "name": "spawn_every_ticks",
+     "patch": "fixed",
      "type": "integer"
     },
     {
@@ -7819,6 +9061,7 @@
      "max": 500000,
      "min": 0,
      "name": "spawn_min_mm",
+     "patch": "fixed",
      "type": "integer"
     },
     {
@@ -7827,6 +9070,7 @@
      "max": 500000,
      "min": 0,
      "name": "spawn_max_mm",
+     "patch": "fixed",
      "type": "integer"
     },
     {
@@ -7835,6 +9079,7 @@
      "max": 1000000,
      "min": 0,
      "name": "despawn_mm",
+     "patch": "fixed",
      "type": "integer"
     },
     {
@@ -7843,6 +9088,7 @@
      "max": 64,
      "min": 0,
      "name": "max_near",
+     "patch": "fixed",
      "type": "integer"
     },
     {
@@ -7851,6 +9097,7 @@
      "max": 64000,
      "min": 1000,
      "name": "habitat_radius_mm",
+     "patch": "fixed",
      "type": "integer"
     },
     {
@@ -7859,6 +9106,7 @@
      "max": 100000,
      "min": 0,
      "name": "fist_damage",
+     "patch": "fixed",
      "type": "integer"
     },
     {
@@ -7867,6 +9115,7 @@
      "max": 8000,
      "min": 100,
      "name": "fist_reach_mm",
+     "patch": "fixed",
      "type": "integer"
     },
     {
@@ -7875,6 +9124,7 @@
      "max": 3000,
      "min": 1,
      "name": "fist_cooldown_ticks",
+     "patch": "fixed",
      "type": "integer"
     },
     {
@@ -7883,6 +9133,7 @@
      "max": 100000,
      "min": 0,
      "name": "fist_stamina",
+     "patch": "fixed",
      "type": "integer"
     },
     {
@@ -7891,14 +9142,115 @@
      "max": 2000,
      "min": 0,
      "name": "aim_slack_mm",
+     "patch": "fixed",
      "type": "integer"
     }
    ],
-   "id": "core:wilds"
+   "id": "core:wilds",
+   "levels": {
+    "define": false,
+    "dynamic": false,
+    "list": true,
+    "patch": false,
+    "read": true,
+    "replace": true
+   },
+   "veil": ""
   }
  ],
- "lua_api": "1.0.0-rc.5",
+ "lua_api": "1.0.0-rc.6",
  "pack_api": 1,
+ "points": [
+  {
+   "cancel": true,
+   "event": "food.before_consume",
+   "kind": "core:food"
+  },
+  {
+   "add_max": 20000,
+   "add_min": -20000,
+   "cancel": false,
+   "event": "food.modify_nutrition",
+   "kind": "core:food",
+   "max": 100000,
+   "min": 0,
+   "scale_max": 300,
+   "scale_min": 0,
+   "value": "value"
+  },
+  {
+   "add_max": 3,
+   "add_min": 0,
+   "cancel": false,
+   "event": "item.modify_durability_loss",
+   "kind": "core:item",
+   "max": 8,
+   "min": 0,
+   "scale_max": 400,
+   "scale_min": 0,
+   "value": "value"
+  },
+  {
+   "add_max": 0,
+   "add_min": 0,
+   "cancel": false,
+   "event": "recipes.timing",
+   "kind": "core:recipe",
+   "max": 2000000000,
+   "min": 1,
+   "scale_max": 200,
+   "scale_min": 50,
+   "value": "ticks"
+  },
+  {
+   "add_max": 4,
+   "add_min": -4,
+   "cancel": false,
+   "event": "gather.modify_yield",
+   "kind": "core:flora",
+   "max": 64,
+   "min": 0,
+   "scale_max": 300,
+   "scale_min": 0,
+   "value": "count"
+  },
+  {
+   "add_max": 2000,
+   "add_min": -2000,
+   "cancel": false,
+   "event": "fishing.modify_reward",
+   "kind": "core:fish",
+   "max": 200000,
+   "min": 1,
+   "scale_max": 200,
+   "scale_min": 50,
+   "value": "grams"
+  },
+  {
+   "add_max": 0,
+   "add_min": 0,
+   "cancel": true,
+   "event": "effect.before_apply",
+   "kind": "core:effect",
+   "max": 86400000,
+   "min": 0,
+   "scale_max": 400,
+   "scale_min": 25,
+   "value": "duration_ms"
+  },
+  {
+   "add_max": 0,
+   "add_min": 0,
+   "cancel": false,
+   "event": "flora.modify_regrowth",
+   "kind": "core:flora",
+   "max": 4000000000000,
+   "min": 1,
+   "scale_max": 400,
+   "scale_min": 25,
+   "value": "delay_ms"
+  }
+ ],
  "records": {
   "core:achievement": [
    {

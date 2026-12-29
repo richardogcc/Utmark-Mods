@@ -1,0 +1,106 @@
+---
+title: "New content, variants and changes"
+short: "New content and changes"
+text: "A mod adds records, makes variants of what exists and changes single values of the game as data, and the game tells when two mods clash."
+order: 3
+section: lua
+---
+
+A mod adds content, makes variants of what exists and changes the values of the game **as data**, in the JSON files of its `data` folder. The game applies them when it loads the packs, before any script starts, the same on every machine. It needs Utmark 0.2.0-alpha.31 or later; `utmark-mod validate` says so when a mod uses it.
+
+## A new record
+
+A record of any kind that takes them, with an id in the namespace of your pack. [The coverage page](/en/lua/coverage/#kind-by-kind) says which kinds do.
+
+```json file="data/records.json"
+{
+  "core:item": [{ "id": "pantry:stew", "name": "pantry:item.stew", "weight_g": 640, "tags": ["meat"] }],
+  "core:food": [{ "id": "pantry:food.stew", "item": "pantry:stew", "satiety": 9000 }]
+}
+```
+
+A thing with several sides (an axe is an item, a tool and a weapon) is one record of each kind, each naming the item. [The record editor](/en/tools/record/) writes them from a form.
+
+## A variant
+
+`"derive"` starts from another record of the same kind and writes your fields over it. `null` takes an optional field away.
+
+```json file="data/records.json"
+{ "core:item": [{ "id": "pantry:broth", "derive": "pantry:stew", "weight_g": 300 }] }
+```
+
+The variant is a record of its own: it keeps what the base has in the version of the game that loads it, and nothing ties them afterwards. The base may be the game's or another mod's; name that mod in `dependencies`. A ring of variants, or a base that is not there, leaves the pack out with the reason.
+
+## A change
+
+The key `"patches"` changes records of the game or of other mods without copying them. [The patch maker](/en/tools/patch/) writes this file for you.
+
+```json file="data/patches.json"
+{
+  "patches": [
+    {
+      "target_kind": "core:food",
+      "target_id": "core:food.raw_meat",
+      "operations": [{ "op": "add", "field": "satiety", "value": 500 }]
+    },
+    {
+      "target_kind": "core:item",
+      "target_id": "core:stone_axe",
+      "operations": [
+        { "op": "multiply", "field": "durability", "value": 1.5 },
+        { "op": "add_tag", "value": "sturdy" }
+      ]
+    }
+  ]
+}
+```
+
+| Operation | What it does | `value` |
+|---|---|---|
+| `set` | writes the field; `null` takes an optional one away | the new value |
+| `add`, `subtract`, `multiply` | arithmetic on a number; a whole number stays whole, rounded to the nearest | a number |
+| `clamp` | keeps a number between two bounds | `{ "min": 1, "max": 10 }`, either or both |
+| `append` | adds an entry to a list | the entry |
+| `remove` | takes entries out of a list; a table matches the entries that have its fields | the entry or a part of it |
+| `replace` | swaps an entry of a list | `{ "old": …, "new": … }` |
+| `add_tag`, `remove_tag` | the same for `tags`, or for the list that `field` names | the tag |
+
+At most 32 operations in a patch. After your patches the record must still be right for its kind, or the pack is left out with the reason. A patch on a record that is not loaded is left out with a note, so one pack can adjust a mod that may or may not be there.
+
+Not every field can be changed. The page of each kind says of every field whether a patch may change it freely, only add to it, or not touch it. Fixed are the id, the field that ties a food or a weapon to its item, and the kinds the game keeps one record of, such as the calendar or the vitals: those are replaced whole.
+
+## When two mods change the same thing
+
+The order is always the same: a mod goes after those it depends on, and then by id. Adding and subtracting, multiplying, adding entries and adding tags give the same result in any order, so two such mods simply add up.
+
+Anything else on the same field is a **conflict**. The later mod has the last word, and the game, the launcher and `utmark-mod content conflicts` say which mods, which field, both values and the one kept. To settle it, name the other mod in your `dependencies`, so that yours goes last on purpose, or take one of the two out.
+
+## Seeing what happened
+
+```sh
+utmark-mod content diff --mod FOLDER
+utmark-mod content explain core:item core:stone_axe --mod FOLDER
+utmark-mod content conflicts --mod FOLDER --beside OTHER
+```
+
+From a script, <F n="content.original" /> is the record before any change, <F n="content.changes" /> the changes one by one and <F n="content.conflicts" /> those of the session. <F n="content.get" /> always gives the value the game uses.
+
+```lua
+utmark.events.on("world.start", function()
+    local was = utmark.content.original("core:food", "core:food.raw_meat")
+    local is = utmark.content.get("core:food", "core:food.raw_meat")
+    if was and is and was.satiety ~= is.satiety then
+        utmark.log.info("raw meat went from " .. was.satiety .. " to " .. is.satiety)
+    end
+    local clashes = utmark.content.conflicts()
+    for i = 1, #clashes.rows do
+        utmark.log.info(clashes.rows[i].text)
+    end
+end)
+```
+
+## What a script cannot do
+
+A script cannot create or change a record while the game runs. The records are fixed and compared between the machines of a session before the scripts start, so that everyone plays with the same values. Write the record as data; to answer what happens in play, such as eating, crafting or wear, see [Adjusting while playing](/en/lua/adjusting/).
+
+Taking the mod out gives every value back: nothing is written into the game or into the saved world.

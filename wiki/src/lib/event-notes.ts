@@ -24,6 +24,8 @@ const ONLY: Record<string, string[]> = {
   'core:item.consumed': BODY,
   'core:fish.caught': BODY,
 };
+// The points where a number is adjusted: the game tells which they are, and what each of them takes.
+for (const p of engine.points) ONLY[p.event] = [...new Set([...(ONLY[p.event] ?? []), ...(p.value ? ['modify.scale', 'modify.add'] : []), ...(p.cancel ? ['modify.cancel'] : [])])];
 /** Functions that need this event, or one of a few like it. */
 export const onlyHere = (name: string): string[] => ONLY[name] ?? [];
 /** The same from the other side: the events inside which a function works, or none if it is not tied to any. */

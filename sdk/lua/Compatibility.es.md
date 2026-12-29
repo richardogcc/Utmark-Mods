@@ -8,6 +8,7 @@ Escribe en `lua.json` la API más antigua que tenga todo lo que usas. El paquete
 
 | API de Lua | Primer juego público | Qué añadió |
 |---|---|---|
+| 1.0.0-rc.6 | 0.2.0-alpha.31 | El contenido de la sesión: todos los tipos, definiciones y propiedades, con filtros, páginas y qué nombra a qué; y los números del juego que un script puede ajustar mientras se juega |
 | 1.0.0-rc.5 | 0.2.0-alpha.27 | Apariciones con figura, sonido y relato propios, el aire de un lugar y el presupuesto del mod |
 | 1.0.0-rc.4 | 0.2.0-alpha.26 | Trabajadores contratados y sus normas |
 | 1.0.0-rc.3 | 0.2.0-alpha.3 | Enlaces entre misiones, descubrimientos y poner o quitar piezas propias del mod |

@@ -1,0 +1,16 @@
+{
+  "format": 1,
+  "name": {
+    "en": "Food Guide",
+    "es": "Guía de alimentos"
+  },
+  "summary": {
+    "en": "Lists every food of the session, also those other mods add, without knowing their names beforehand.",
+    "es": "Lista todos los alimentos de la sesión, también los que añaden otros mods, sin conocer sus nombres de antemano."
+  },
+  "author": "Utmark",
+  "category": "other",
+  "multiplayer": "required",
+  "license": "CC0-1.0",
+  "gameVersion": ">=0.2.0"
+}

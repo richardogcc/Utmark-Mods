@@ -1,0 +1,35 @@
+---
+import Tool from '../../../components/Tool.astro';
+import { type Lang, LANGS, kindOf } from '../../../lib/data.ts';
+import { GROUPS, groupName, kindsOf } from '../../../lib/nav.ts';
+import { page } from '../../../lib/routes.ts';
+import { pick } from '../../../lib/ui.ts';
+export const getStaticPaths = () => LANGS.map((lang) => ({ params: { lang }, props: { lang } }));
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const p = (en: string, es: string): string => pick(lang, en, es);
+---
+
+<Tool
+  lang={lang}
+  path="tools/content"
+  title={p('Content explorer for Lua', 'Explorador de contenido para Lua')}
+  text={p('Any record of the game as a script reads it with utmark.content: its fields, what each holds, the records it names and the lines of Lua that read it. Nothing runs here; the values are those of the game with no mods.', 'Cualquier registro del juego tal como lo lee un script con utmark.content: sus campos, lo que guarda cada uno, los registros que nombra y las líneas de Lua que lo leen. Aquí no se ejecuta nada; los valores son los del juego sin mods.')}
+  instead={{ href: page(lang, 'lua/content'), text: p('The page about reading the content explains the same functions.', 'La página sobre leer el contenido explica las mismas funciones.') }}
+>
+  <form class="tool-bar">
+    <label>
+      <span>{p('Kind', 'Tipo')}</span>
+      <select class="field" name="kind">
+        {GROUPS.map((g) => <optgroup label={groupName(lang, g)}>{kindsOf(g).map((k) => <option value={k} selected={k === 'core:food'}>{kindOf(k)[lang].one}</option>)}</optgroup>)}
+      </select>
+    </label>
+    <div class="grow"><label for="record"><span>{p('Record', 'Registro')}</span></label><div data-pick></div></div>
+  </form>
+  <div class="tool-out tall" data-out></div>
+</Tool>
+<script>
+  import '../../../scripts/tools/content.ts';
+</script>

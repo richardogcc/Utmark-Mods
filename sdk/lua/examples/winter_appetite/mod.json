@@ -1,0 +1,16 @@
+{
+  "format": 1,
+  "name": {
+    "en": "Winter Appetite",
+    "es": "Hambre de invierno"
+  },
+  "summary": {
+    "en": "What a meal feeds depends on the moment: cooked food feeds a quarter more, any food a fifth less in winter, and nobody can eat raw meat.",
+    "es": "Lo que alimenta una comida depende del momento: lo cocinado alimenta un cuarto más, cualquier comida un quinto menos en invierno y nadie puede comer carne cruda."
+  },
+  "author": "Utmark",
+  "category": "other",
+  "multiplayer": "required",
+  "license": "CC0-1.0",
+  "gameVersion": ">=0.2.0"
+}

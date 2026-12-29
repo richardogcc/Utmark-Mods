@@ -1,6 +1,7 @@
-// What a mod can do with a record. Every row follows from a rule of the loader or from a function that exists in the
-// catalogue: a row that names a function the catalogue does not have stops the build.
-import { type Both, type Entry, entries, kindDecl, lua, spoiler } from './data.ts';
+// What a mod can do with a record. The rows about reading, listing, adding, changing and adjusting follow from what the
+// game itself tells of each kind (its levels, the fields a patch may change, its points); the rest from a rule of the loader
+// or from a function of the catalogue. A row that names a function the catalogue does not have stops the build.
+import { type Both, type Entry, entries, kindDecl, lua, pointsOf, spoiler } from './data.ts';
 
 export const STATES = [
   'yes', 'limits', 'read', 'declare', 'client', 'server', 'permission', 'engine', 'no', 'experimental', 'obsolete',
@@ -27,7 +28,7 @@ export interface Capability extends Both {
   uses: string[];
 }
 
-/** The function that tells a script what a record says, for the kinds that have one. */
+/** The older function that tells a script what a record of the kind says, for the kinds that have one. */
 export const DEFINITION: Record<string, string> = {
   'core:item': 'items.definition',
   'core:recipe': 'recipes.definition',
@@ -39,8 +40,12 @@ export const DEFINITION: Record<string, string> = {
   'core:profession': 'npcs.profession',
   'core:ware': 'economy.ware',
 };
-/** Kinds with one record of a fixed id, or a closed list: a pack can only replace what is there. */
-const FIXED = new Set(['core:calendar', 'core:gait', 'core:vitals', 'core:wilds', 'core:region', 'core:water']);
+/** How many fields of a kind a patch may change freely, only add to, or not touch. */
+export const patchCount = (kind: string): Record<'free' | 'extend' | 'fixed', number> => {
+  const n = { free: 0, extend: 0, fixed: 0 };
+  for (const f of kindDecl(kind).fields) n[f.patch]++;
+  return n;
+};
 
 const known = new Set(lua.functions.map((f) => f.name));
 const row = (id: string, title: Both, state: State, en: string, es: string, ...uses: string[]): Capability => {
@@ -51,7 +56,7 @@ const T = (en: string, es: string): Both => ({ en, es });
 
 export function capabilities(kind: string, e?: Entry): Capability[] {
   const decl = kindDecl(kind);
-  const fixed = FIXED.has(kind);
+  const { levels } = decl;
   const own = entries(kind).length === 0;
   const definition = DEFINITION[kind];
   const rows: Capability[] = [];
@@ -62,46 +67,70 @@ export function capabilities(kind: string, e?: Entry): Capability[] {
       'Your records may name this id. Every pack depends on core, so nothing else is needed.',
       'Tus registros pueden nombrar este id. Todos los paquetes dependen de core, así que no hace falta nada más.');
 
-  if (definition && e && spoiler(e))
+  if (e && spoiler(e))
     add('query', T('Read it from Lua', 'Consultarlo desde Lua'), 'no',
       'It is hidden from players, so the function returns nil. Read its data on this page.',
-      'Está oculto para los jugadores, así que la función devuelve nil. Lee sus datos en esta página.', definition);
-  else if (definition)
-    add('query', T('Read it from Lua', 'Consultarlo desde Lua'), definition.startsWith('quests') || definition.startsWith('npcs') ? 'permission' : 'server',
-      'It returns the public fields of the record. It works on the server.',
-      'Devuelve los campos públicos del registro. Funciona en el servidor.', definition);
-  else
-    add('query', T('Read it from Lua', 'Consultarlo desde Lua'), 'no',
-      'No function returns this kind of record. Copy the values you need from this page or from the JSON catalogue.',
-      'Ninguna función devuelve este tipo de registro. Copia los valores que necesites de esta página o del catálogo JSON.');
-  add('list', T('List them all from Lua', 'Enumerarlos desde Lua'), 'no',
-    'A script cannot ask for every record of a kind. Keep a list in your script, built from the JSON catalogue of this site.',
-    'Un script no puede pedir todos los registros de un tipo. Guarda una lista en tu script a partir del catálogo JSON de este sitio.');
+      'Está oculto para los jugadores, así que la función devuelve nil. Lee sus datos en esta página.', 'content.get');
+  else if (levels.read)
+    add('query', T('Read it from Lua', 'Consultarlo desde Lua'), 'yes',
+      'Every public field, as the session has it after the changes of the mods. No permission is needed, on the server and on the client.',
+      'Todos los campos públicos, tal como los tiene la sesión después de los cambios de los mods. No necesita permiso, en el servidor y en el cliente.',
+      'content.get', 'content.field', 'content.exists', ...(definition ? [definition] : []));
+  if (levels.list)
+    add('list', T('List and search them from Lua', 'Enumerarlos y buscarlos desde Lua'), 'yes',
+      'In pages of up to 64, with filters by field, by pack and by namespace, so a script finds what other mods add.',
+      'En páginas de hasta 64, con filtros por campo, por paquete y por espacio de nombres, de modo que un script encuentra lo que añaden otros mods.',
+      'content.list', 'content.find', 'content.count');
+  if (levels.read)
+    add('relations', T('Follow what it names and what names it', 'Seguir lo que nombra y lo que lo nombra'), 'yes',
+      'The relations come from what each kind declares, never from how an id is spelled.',
+      'Las relaciones salen de lo que declara cada tipo, nunca de cómo se escribe un id.',
+      'content.references', 'content.referenced_by', 'content.resolve');
 
-  if (fixed) {
-    add('create', T('Create new ones', 'Crear nuevos'), 'engine',
-      'The engine looks for the records it knows and ignores any other. Replace the existing one instead.',
-      'El motor busca los registros que conoce e ignora los demás. Sustituye el que ya existe.');
-  } else {
+  if (levels.define) {
     add('create', T('Create new ones', 'Crear nuevos'), 'declare',
       `Add a record to data/*.json with an id of your pack, and ${decl.class} to affects in pack.json.`,
       `Añade un registro a data/*.json con un id de tu paquete, y ${decl.class} a affects en pack.json.`);
     if (!own)
       add('variant', T('Create a variant', 'Crear una variante'), 'declare',
-        'Copy the JSON of this page, give it an id of your pack and change what you want.',
-        'Copia el JSON de esta página, ponle un id de tu paquete y cambia lo que quieras.');
+        'Write "derive" with the id of this record and only the fields that change. The variant is a record of its own.',
+        'Escribe "derive" con el id de este registro y solo los campos que cambian. La variante es un registro propio.');
+  } else {
+    add('create', T('Create new ones', 'Crear nuevos'), 'engine',
+      'The engine looks for the records it knows and ignores any other. Replace the existing one instead.',
+      'El motor busca los registros que conoce e ignora los demás. Sustituye el que ya existe.');
   }
   if (!own) {
-    add('extend', T('Change a single field', 'Cambiar un solo campo'), 'no',
-      'Records are never merged. To change one field, replace the whole record with a copy that has it changed.',
-      'Los registros nunca se mezclan. Para cambiar un campo, sustituye el registro entero por una copia con ese cambio.');
-    add('override', T('Replace the original', 'Sustituir el original'), 'limits',
-      'Name its id in overrides of pack.json and write the whole record again. If several packs replace it, the last one wins. A new world is needed when it changes the simulation.',
-      'Nombra su id en overrides de pack.json y escribe otra vez el registro entero. Si varios paquetes lo sustituyen, gana el último. Hace falta un mundo nuevo cuando cambia la simulación.');
+    const n = patchCount(kind);
+    if (levels.patch)
+      add('extend', T('Change a single field', 'Cambiar un solo campo'), 'declare',
+        `Write a patch in data/*.json: set, add, multiply, clamp, or add to a list. Of its ${decl.fields.length} fields, ${n.free} can be changed freely, ${n.extend} only added to and ${n.fixed} not at all. Two mods that add or multiply simply add up.`,
+        `Escribe un parche en data/*.json: set, add, multiply, clamp, o añadir a una lista. De sus ${decl.fields.length} campos, ${n.free} se cambian libremente, ${n.extend} solo admiten añadidos y ${n.fixed} no se tocan. Dos mods que suman o multiplican simplemente se acumulan.`,
+        'content.capabilities', 'content.changes', 'content.conflicts');
+    else
+      add('extend', T('Change a single field', 'Cambiar un solo campo'), 'no',
+        'The game keeps one record of this kind and a patch cannot touch it. Replace the whole record with a copy that has the change.',
+        'El juego mantiene un único registro de este tipo y un parche no puede tocarlo. Sustituye el registro entero por una copia con ese cambio.');
+    if (levels.replace)
+      add('override', T('Replace the original', 'Sustituir el original'), 'limits',
+        'Name its id in overrides of pack.json and write the whole record again. If several packs replace it, the last one wins. A new world is needed when it changes the simulation.',
+        'Nombra su id en overrides de pack.json y escribe otra vez el registro entero. Si varios paquetes lo sustituyen, gana el último. Hace falta un mundo nuevo cuando cambia la simulación.',
+        'content.origin', 'content.original');
     add('remove', T('Remove it from the game', 'Quitarlo del juego'), 'no',
       'A pack cannot delete records of another. Replace it with one that is not obtained or not used.',
       'Un paquete no puede borrar registros de otro. Sustitúyelo por uno que no se obtenga o no se use.');
   }
+  const points = pointsOf(kind);
+  if (levels.dynamic && points.length) {
+    const names = points.map((p) => p.event).join(', ');
+    add('dynamic', T('Adjust it while the game is played', 'Ajustarlo mientras se juega'), 'permission',
+      `A script with the permission balance answers during ${names}, within the limits of each. It only works on the machine that runs the world.`,
+      `Un script con el permiso balance responde durante ${names}, dentro de los límites de cada uno. Solo funciona en el equipo que lleva el mundo.`,
+      'modify.scale', 'modify.add', ...(points.some((p) => p.cancel) ? ['modify.cancel'] : []), 'modify.points');
+  } else
+    add('dynamic', T('Adjust it while the game is played', 'Ajustarlo mientras se juega'), 'no',
+      'The game does not ask scripts about this kind yet. A patch changes its values for the whole session.',
+      'El juego aún no pregunta a los scripts por este tipo. Un parche cambia sus valores para toda la sesión.');
 
   switch (kind) {
     case 'core:item':

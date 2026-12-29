@@ -1,0 +1,16 @@
+{
+  "format": 1,
+  "name": {
+    "en": "Gentle Tools",
+    "es": "Herramientas duraderas"
+  },
+  "summary": {
+    "en": "Finds the tools by their tags instead of a list of names, gives the stone axe half as many uses again as data, and makes every axe wear half as fast while the game is played..",
+    "es": "Encuentra las herramientas por sus etiquetas en vez de con una lista de nombres, da al hacha de piedra la mitad más de usos como dato y hace que todas las hachas se gasten la mitad de rápido mientras se juega.."
+  },
+  "author": "Utmark",
+  "category": "other",
+  "multiplayer": "required",
+  "license": "CC0-1.0",
+  "gameVersion": ">=0.2.0"
+}

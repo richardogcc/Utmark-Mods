@@ -1,0 +1,15 @@
+{
+  "patches": [
+    {
+      "target_kind": "core:food",
+      "target_id": "core:food.raw_meat",
+      "operations": [
+        {
+          "op": "set",
+          "field": "satiety",
+          "value": 5000
+        }
+      ]
+    }
+  ]
+}

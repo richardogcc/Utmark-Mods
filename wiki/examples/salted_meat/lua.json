@@ -1,0 +1,19 @@
+{
+  "api": "1.0.0-rc.6",
+  "scope": "server",
+  "revision": 1,
+  "entries": [
+    "scripts/main.lua"
+  ],
+  "permissions": [
+    "commands"
+  ],
+  "commands": {
+    "why": {
+      "role": "player",
+      "type": "none",
+      "help": "The conflicts of this session"
+    }
+  },
+  "settings": {}
+}

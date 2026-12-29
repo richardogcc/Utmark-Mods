@@ -1,5 +1,5 @@
 {
-  "api": "1.0.0-rc.5",
+  "api": "1.0.0-rc.6",
   "versions": [
     {"api": "0.1.0", "game": "0.2.0-alpha.3", "en": "Events, timers, settings, private storage, notices, gifts, states and trade", "es": "Eventos, temporizadores, ajustes, datos propios, avisos, regalos, estados y comercio"},
     {"api": "0.2.0", "game": "0.2.0-alpha.3", "en": "Random draws, filters, players, recipes, farms, settlements, nearby animals and channels between mods", "es": "Azar, filtros, jugadores, recetas, cultivos, poblados, animales cercanos y canales entre mods"},
@@ -9,7 +9,8 @@
     {"api": "1.0.0-rc.2", "game": "0.2.0-alpha.3", "en": "The journal, clothing, protection, offers in dialogue and tables", "es": "El diario, la ropa, la protección, las opciones de diálogo y las tablas"},
     {"api": "1.0.0-rc.3", "game": "0.2.0-alpha.3", "en": "Links between quests, discoveries, and placing or removing the mod's own pieces", "es": "Enlaces entre misiones, descubrimientos y poner o quitar piezas propias del mod"},
     {"api": "1.0.0-rc.4", "game": "0.2.0-alpha.26", "en": "Hired workers and their rules", "es": "Trabajadores contratados y sus normas"},
-    {"api": "1.0.0-rc.5", "game": "0.2.0-alpha.27", "en": "Apparitions with their own figure, sound and story, the air round a place, and the mod's budget", "es": "Apariciones con figura, sonido y relato propios, el aire de un lugar y el presupuesto del mod"}
+    {"api": "1.0.0-rc.5", "game": "0.2.0-alpha.27", "en": "Apparitions with their own figure, sound and story, the air round a place, and the mod's budget", "es": "Apariciones con figura, sonido y relato propios, el aire de un lugar y el presupuesto del mod"},
+    {"api": "1.0.0-rc.6", "game": "0.2.0-alpha.31", "en": "The content of the session: every kind, record and field, with filters, pages and what names what; and the numbers of the game a script may adjust while it is played", "es": "El contenido de la sesión: todos los tipos, definiciones y propiedades, con filtros, páginas y qué nombra a qué; y los números del juego que un script puede ajustar mientras se juega"}
   ],
   "platforms": [
     {"en": ["macOS (Apple silicon)", "yes", "yes", "run while it is developed"], "es": ["macOS (Apple Silicon)", "sí", "sí", "se ejecuta durante el desarrollo"]},
@@ -45,6 +46,13 @@
     "gather.before_bonus",
     "gather.reward",
     "fish.before_bite",
+    "food.before_consume",
+    "food.modify_nutrition",
+    "item.modify_durability_loss",
+    "gather.modify_yield",
+    "fishing.modify_reward",
+    "effect.before_apply",
+    "flora.modify_regrowth",
     "core:player.spawned",
     "core:player.left",
     "core:player.died",
@@ -1476,6 +1484,281 @@
       false,
       "What your script may spend in a tick beside the scripts of this session: instructions, calls, queries (reads of the world around a place), events, actions, writes (to saved data), timers and memory in bytes, with calls_left, queries_left and events_left. It shrinks when many scripts share a session.",
       "Lo que tu script puede gastar en un tick junto a los demás de la sesión: instructions, calls, queries (lecturas del mundo en torno a un lugar), events, actions, writes (en datos guardados), timers y memory en bytes, con calls_left, queries_left y events_left. Se reduce cuando muchos scripts comparten la sesión."
+    ],
+    [
+      "content.types",
+      "",
+      "string[]",
+      "B",
+      "",
+      "1.0.0-rc.6",
+      false,
+      "The ids of every kind of content of the session, in order.",
+      "Los ids de todos los tipos de contenido de la sesión, en orden."
+    ],
+    [
+      "content.kind",
+      "kind:string",
+      "table|nil",
+      "B",
+      "",
+      "1.0.0-rc.6",
+      false,
+      "One kind: id, class, count of records, number of fields, closed, and levels (read, list, define, replace, patch, dynamic). Nil when there is no such kind.",
+      "Un tipo: id, class, count de definiciones, número de campos, closed y levels (read, list, define, replace, patch, dynamic). Nil si no existe."
+    ],
+    [
+      "content.schema",
+      "kind:string",
+      "table",
+      "B",
+      "",
+      "1.0.0-rc.6",
+      false,
+      "The fields of a kind: name, type, required, min, max, one_of, default, names (the kind a field refers to), names_by and side.",
+      "Los campos de un tipo: name, type, required, min, max, one_of, default, names (el tipo al que se refiere un campo), names_by y side."
+    ],
+    [
+      "content.capabilities",
+      "kind:string",
+      "table",
+      "B",
+      "",
+      "1.0.0-rc.6",
+      false,
+      "What may be done with a kind and with each of its fields: the row of content.kind with fields as {name, read, patch}.",
+      "Lo que se puede hacer con un tipo y con cada campo: la fila de content.kind con fields como {name, read, patch}."
+    ],
+    [
+      "content.exists",
+      "kind:string,id:string",
+      "boolean",
+      "B",
+      "",
+      "1.0.0-rc.6",
+      false,
+      "Whether the session has that record. False for a kind that does not exist, so content of another mod can be probed.",
+      "Si la sesión tiene esa definición. False si el tipo no existe, para poder tantear contenido de otro mod."
+    ],
+    [
+      "content.get",
+      "kind:string,id:string",
+      "table|nil",
+      "B",
+      "",
+      "1.0.0-rc.6",
+      false,
+      "A record with all its public fields and its id, as the session has it. Nil when there is none or the game keeps it hidden until a player finds it.",
+      "Una definición con todos sus campos públicos y su id, como la tiene la sesión. Nil si no existe o el juego la oculta hasta que un jugador la descubre."
+    ],
+    [
+      "content.field",
+      "kind:string,id:string,name:string",
+      "any",
+      "B",
+      "",
+      "1.0.0-rc.6",
+      false,
+      "One field of a record; nil when the record has no value for it. A name the kind does not have is an error.",
+      "Un campo de una definición; nil si no tiene valor. Un nombre que el tipo no tiene es un error."
+    ],
+    [
+      "content.origin",
+      "kind:string,id:string",
+      "table|nil",
+      "B",
+      "",
+      "1.0.0-rc.6",
+      false,
+      "Where a record is from: pack, version, namespace, and replaced when another pack redefined it.",
+      "De dónde viene una definición: pack, version, namespace y replaced si otro paquete la redefinió."
+    ],
+    [
+      "content.count",
+      "kind:string,query?:table",
+      "integer",
+      "B",
+      "",
+      "1.0.0-rc.6",
+      false,
+      "How many records a kind has, or how many a query of content.find keeps.",
+      "Cuántas definiciones tiene un tipo, o cuántas conserva una consulta de content.find."
+    ],
+    [
+      "content.list",
+      "kind:string,page?:table",
+      "table",
+      "B",
+      "",
+      "1.0.0-rc.6",
+      false,
+      "The ids of a kind in order, a page at a time: page is {limit (1 to 64, 32 by default), cursor}. A page is {rows, total, next}: pass next as cursor for the following one.",
+      "Los ids de un tipo en orden, por páginas: page es {limit (de 1 a 64, 32 por defecto), cursor}. Una página es {rows, total, next}: pasa next como cursor para la siguiente."
+    ],
+    [
+      "content.find",
+      "kind:string,query:table",
+      "table",
+      "B",
+      "",
+      "1.0.0-rc.6",
+      false,
+      "Records kept by typed filters. query: where = {field = value or {is, not, min, max, any, has, present}} with up to 8 fields, pack, namespace, fields (up to 16 names, or \"all\"), sort, descending, limit, cursor. Each row has id and the fields asked for. A page is {rows, total, next}: pass next as cursor for the following one.",
+      "Definiciones filtradas con condiciones tipadas. query: where = {campo = valor o {is, not, min, max, any, has, present}} con hasta 8 campos, pack, namespace, fields (hasta 16 nombres, o \"all\"), sort, descending, limit, cursor. Cada fila trae id y los campos pedidos. Una página es {rows, total, next}: pasa next como cursor para la siguiente."
+    ],
+    [
+      "content.references",
+      "kind:string,id:string,page?:table",
+      "table|nil",
+      "B",
+      "",
+      "1.0.0-rc.6",
+      false,
+      "The records a record names, as rows {kind, id, field}; page may keep one kind. A page is {rows, total, next}: pass next as cursor for the following one.",
+      "Las definiciones que una definición nombra, como filas {kind, id, field}; page puede quedarse con un kind. Una página es {rows, total, next}: pasa next como cursor para la siguiente."
+    ],
+    [
+      "content.referenced_by",
+      "kind:string,id:string,page?:table",
+      "table|nil",
+      "B",
+      "",
+      "1.0.0-rc.6",
+      false,
+      "The records that name a record, as rows {kind, id, field}: the recipes that use an item, the food it is. page may keep one kind. A page is {rows, total, next}: pass next as cursor for the following one.",
+      "Las definiciones que nombran a una definición, como filas {kind, id, field}: las recetas que usan un objeto, el alimento que es. page puede quedarse con un kind. Una página es {rows, total, next}: pasa next como cursor para la siguiente."
+    ],
+    [
+      "content.related",
+      "kind:string,id:string,page?:table",
+      "table|nil",
+      "B",
+      "",
+      "1.0.0-rc.6",
+      false,
+      "Both of the above in one page, each row with direction \"out\" or \"in\".",
+      "Las dos anteriores en una página, cada fila con direction \"out\" o \"in\"."
+    ],
+    [
+      "content.resolve",
+      "kind:string,id:string",
+      "table|nil",
+      "B",
+      "",
+      "1.0.0-rc.6",
+      false,
+      "A record with the records that tell its other sides, by kind: {item = {...}, food = {...}, weapon = {...}}. Given a side it finds the item first.",
+      "Una definición con las que cuentan sus otras caras, por tipo: {item = {...}, food = {...}, weapon = {...}}. Si se le da una cara, encuentra primero el objeto."
+    ],
+    [
+      "content.packs",
+      "",
+      "table",
+      "B",
+      "",
+      "1.0.0-rc.6",
+      false,
+      "The packs of the session in load order, as {id, version}.",
+      "Los paquetes de la sesión en orden de carga, como {id, version}."
+    ],
+    [
+      "content.pack",
+      "id:string",
+      "table|nil",
+      "B",
+      "",
+      "1.0.0-rc.6",
+      false,
+      "One pack of the session: id, version, dependencies, kinds (how many records of each it gives), records, overrides and alters_world.",
+      "Un paquete de la sesión: id, version, dependencies, kinds (cuántas definiciones aporta de cada tipo), records, overrides y alters_world."
+    ],
+    [
+      "content.original",
+      "kind:string,id:string",
+      "table|nil",
+      "B",
+      "",
+      "1.0.0-rc.6",
+      false,
+      "A record as it was before any pack patched it; the same as content.get when none did.",
+      "Una definición como era antes de que ningún paquete la parcheara; igual que content.get si ninguno lo hizo."
+    ],
+    [
+      "content.changes",
+      "kind:string,id:string,page?:table",
+      "table|nil",
+      "B",
+      "",
+      "1.0.0-rc.6",
+      false,
+      "What the patches of the packs did to a record, in order, as rows {pack, field, op, value, before, after}. A page is {rows, total, next}: pass next as cursor for the following one.",
+      "Lo que los parches de los paquetes hicieron a una definición, en orden, como filas {pack, field, op, value, before, after}. Una página es {rows, total, next}: pasa next como cursor para la siguiente."
+    ],
+    [
+      "content.conflicts",
+      "page?:table",
+      "table",
+      "B",
+      "",
+      "1.0.0-rc.6",
+      false,
+      "The patches of different packs that change one field in ways whose order matters, as rows {kind, id, field, first, second, result, text}. A page is {rows, total, next}: pass next as cursor for the following one.",
+      "Los parches de paquetes distintos que cambian un mismo campo de formas cuyo orden importa, como filas {kind, id, field, first, second, result, text}. Una página es {rows, total, next}: pasa next como cursor para la siguiente."
+    ],
+    [
+      "modify.scale",
+      "percent:integer",
+      "boolean",
+      "S",
+      "balance",
+      "1.0.0-rc.6",
+      false,
+      "Only during one of the events modify.points lists. Multiplies the number the game is about to use by percent/100, within that event's limits. Once per event for a mod; the scales of all mods multiply, whatever their order.",
+      "Solo durante uno de los eventos que lista modify.points. Multiplica el número que el juego va a usar por percent/100, dentro de los límites de ese evento. Una vez por evento y mod; las escalas de todos los mods se multiplican, sea cual sea su orden."
+    ],
+    [
+      "modify.add",
+      "amount:integer",
+      "boolean",
+      "S",
+      "balance",
+      "1.0.0-rc.6",
+      false,
+      "Only during one of the events modify.points lists. Adds to the number before any scale, within that event's limits. Once per event for a mod.",
+      "Solo durante uno de los eventos que lista modify.points. Suma al número antes de cualquier escala, dentro de los límites de ese evento. Una vez por evento y mod."
+    ],
+    [
+      "modify.cancel",
+      "",
+      "boolean",
+      "S",
+      "balance",
+      "1.0.0-rc.6",
+      false,
+      "Only during food.before_consume or effect.before_apply. Refuses what is about to happen: the food is not eaten, the effect is not given.",
+      "Solo durante food.before_consume o effect.before_apply. Rechaza lo que va a ocurrir: la comida no se come, el efecto no se da."
+    ],
+    [
+      "modify.points",
+      "",
+      "table",
+      "S",
+      "",
+      "1.0.0-rc.6",
+      false,
+      "The events during which the game lets scripts adjust a number, as rows {event, kind, value, scale_min, scale_max, add_min, add_max, min, max, cancel}.",
+      "Los eventos durante los que el juego deja a los scripts ajustar un número, como filas {event, kind, value, scale_min, scale_max, add_min, add_max, min, max, cancel}."
+    ],
+    [
+      "modify.last",
+      "event:string",
+      "table|nil",
+      "S",
+      "",
+      "1.0.0-rc.6",
+      false,
+      "The last answer at one of those events: {base, value, cancelled, mods}, base as the content gives it, value as the game used it, mods those that spoke.",
+      "La última respuesta en uno de esos eventos: {base, value, cancelled, mods}; base como lo da el contenido, value como lo usó el juego, mods los que hablaron."
     ]
   ],
   "client": [

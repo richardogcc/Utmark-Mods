@@ -15,6 +15,7 @@ It is counted, never timed, so every machine agrees. All the scripts of a sessio
 | Lua instructions | 40000 | 640000 |
 | Engine calls | 64 | 1600 |
 | Readings of the world round a place | 64 | 400 |
+| Questions about the content | 32 | 800 |
 | Callbacks | 64 | 3200 |
 | Changes to the game | 8 | 200 |
 | Changes to saved data | 32 | 400 |

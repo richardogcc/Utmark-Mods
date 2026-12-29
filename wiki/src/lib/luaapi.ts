@@ -62,7 +62,7 @@ const QUERIES = new Set(
 const TIMERS = new Set(['time.after', 'time.every']);
 const SAYS = new Set(
   ('ui.notify players.notify ui.story ui.panel ui.table ui.indicator ui.clear dialogue.show dialogue.offer dialogue.submit map.mark map.remove audio.play audio.stop ' +
-    'commands.reply apparitions.spawn apparitions.spawn_near apparitions.fade apparitions.dismiss events.cancel recipes.duration fishing.window fishing.bonus time.cancel').split(' '),
+    'commands.reply apparitions.spawn apparitions.spawn_near apparitions.fade apparitions.dismiss events.cancel recipes.duration fishing.window fishing.bonus time.cancel modify.scale modify.add modify.cancel').split(' '),
 );
 const LOADING = /^(events|time)\.|^mods\.(api|supports|setting|context|budget)$/;
 
@@ -210,5 +210,7 @@ export const spaces: Record<string, Both> = {
   map: { en: 'Marks on the map', es: 'Marcas en el mapa' },
   audio: { en: 'Sounds of your pack', es: 'Sonidos de tu paquete' },
   models: { en: 'Models for the hand', es: 'Modelos para la mano' },
+  content: { en: 'Everything the session has loaded', es: 'Todo lo que ha cargado la sesión' },
+  modify: { en: 'Numbers adjusted while playing', es: 'Números que se ajustan al jugar' },
 };
 for (const f of lua.functions) if (!spaces[space(f.name)]) throw new Error(`no words for ${space(f.name)}`);

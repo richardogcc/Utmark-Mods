@@ -1,0 +1,52 @@
+---
+import Tool from '../../../components/Tool.astro';
+import { type Lang, LANGS, kindOf, kinds } from '../../../lib/data.ts';
+import { GROUPS, groupName, kindsOf } from '../../../lib/nav.ts';
+import { page } from '../../../lib/routes.ts';
+import { pick } from '../../../lib/ui.ts';
+export const getStaticPaths = () => LANGS.map((lang) => ({ params: { lang }, props: { lang } }));
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const p = (en: string, es: string): string => pick(lang, en, es);
+const open = new Set(kinds.filter((k) => k.levels.patch).map((k) => k.id));
+---
+
+<Tool
+  lang={lang}
+  path="tools/patch"
+  title={p('Patch maker', 'Generador de parches')}
+  text={p('Change one number or one list of a record of the game without replacing the record: choose it, say what to do to each field and take the files. Several mods can patch the same record.', 'Cambia un número o una lista de un registro del juego sin sustituir el registro: elígelo, di qué hacer con cada campo y llévate los archivos. Varios mods pueden parchear el mismo registro.')}
+  instead={{ href: page(lang, 'lua/changes'), text: p('The page about changes explains patches with examples.', 'La página sobre los cambios explica los parches con ejemplos.') }}
+>
+  <div class="bench">
+    <form class="form">
+      <fieldset>
+        <legend>{p('What is changed', 'Qué se cambia')}</legend>
+        <div class="pairs">
+          <label>{p('Kind', 'Tipo')}
+            <select class="field" name="kind">
+              {GROUPS.map((g) => kindsOf(g).some((k) => open.has(k)) && <optgroup label={groupName(lang, g)}>{kindsOf(g).filter((k) => open.has(k)).map((k) => <option value={k} selected={k === 'core:food'}>{kindOf(k)[lang].one}</option>)}</optgroup>)}
+            </select>
+          </label>
+          <div><label for="target">{p('Record', 'Registro')}</label><div data-pick></div></div>
+          <label>{p('Id of your mod', 'Id de tu mod')}<input class="field mono" name="mod" value={p('my_mod', 'mi_mod')} maxlength="64" spellcheck="false" autocomplete="off" /></label>
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend>{p('The operations, in order', 'Las operaciones, en orden')}</legend>
+        <div data-ops></div>
+        <p><button type="button" class="button" data-add>{p('Another operation', 'Otra operación')}</button></p>
+        <p class="hint">{p('Only the fields that a patch may change are offered. Each operation works on what the one before it left.', 'Solo se ofrecen los campos que un parche puede cambiar. Cada operación trabaja sobre lo que dejó la anterior.')}</p>
+      </fieldset>
+    </form>
+    <div class="outcome">
+      <div data-out></div>
+      <div data-state aria-live="polite"></div>
+    </div>
+  </div>
+</Tool>
+<script>
+  import '../../../scripts/tools/patch.ts';
+</script>

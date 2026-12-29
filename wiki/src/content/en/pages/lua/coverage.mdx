@@ -1,0 +1,48 @@
+---
+title: "How far the API reaches"
+short: "API coverage"
+text: "What a mod can read, create, change and adjust of the content of the game, counted level by level each time the site is built."
+order: 6
+section: lua
+---
+
+The figures of this page are not written by hand. They are counted, each time the site is built, from what the game itself tells of its kinds, of their fields and of its points: the same answers that <F n="content.kind" />, <F n="content.capabilities" /> and <F n="modify.points" /> give to a script, and `utmark-mod content coverage` to a terminal.
+
+There is no single percentage. Each level counts something different, out of something different, and adding them up would say nothing. Every row tells what is counted and out of what.
+
+## Read
+
+<Levels of="read" />
+
+[Reading the content](/en/lua/content/) shows how.
+
+## Create
+
+<Levels of="create" />
+
+The kinds that take no new records are those the game keeps a fixed list of, such as the calendar, the vitals or the regions: a pack replaces what is there. [New content, variants and changes](/en/lua/changes/) shows how.
+
+## Change as data
+
+<Levels of="change" />
+
+The fields that are neither free nor added to are fixed: the id of a record, the field that ties a food or a weapon to its item, and every field of the kinds with a fixed list. The page of each kind tells field by field.
+
+## Adjust while playing
+
+<Levels of="dynamic" />
+
+<Levels of="points" />
+
+This is the level that reaches least. What the game works out on every tick, prices and damage have no point, and most kinds have none either. [Adjusting while playing](/en/lua/adjusting/) tells the limits one by one.
+
+## Kind by kind
+
+<Levels of="kinds" />
+
+## What is not counted
+
+- The world itself (terrain, water, weather as it happens) is not content: scripts read it with other functions, by permission.
+- Models, sounds and pictures are files of a pack, with [limits of their own](/en/lua/limits/).
+- What a player has (the bag, the body, the journal) belongs to the saved world and is reached with the functions of each subject.
+- The functions of this page run in the game on macOS. The Windows version is built from a Mac and has not yet been run on a Windows computer by its developers.

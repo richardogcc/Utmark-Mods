@@ -21,12 +21,33 @@ export interface FieldDecl {
   ref?: string;
   one_of?: string[];
   presentation?: boolean;
+  /** What a patch of a pack may do to it: anything, only add to it, or nothing. */
+  patch: 'free' | 'extend' | 'fixed';
+}
+/** What may be done with a kind, as the game itself tells it. */
+export const LEVELS = ['read', 'list', 'define', 'replace', 'patch', 'dynamic'] as const;
+export type Level = (typeof LEVELS)[number];
+/** A moment at which the game lets scripts adjust a number, with its limits. */
+export interface Point {
+  event: string;
+  kind: string;
+  cancel: boolean;
+  value?: string;
+  scale_min?: number;
+  scale_max?: number;
+  add_min?: number;
+  add_max?: number;
+  min?: number;
+  max?: number;
 }
 export interface KindDecl {
   id: string;
   class: 'simulation' | 'presentation' | 'generation';
   doc: string;
   fields: FieldDecl[];
+  /** The game keeps a fixed list of these records: a pack replaces one, it does not add another. */
+  closed: boolean;
+  levels: Record<Level, boolean>;
 }
 export interface LuaFunction {
   name: string;
@@ -74,6 +95,7 @@ interface Engine {
   records: Record<string, Rec[]>;
   texts: Record<Lang, Record<string, string>>;
   events: { name: string; side: string }[];
+  points: Point[];
 }
 export const engine = read<Engine>('generated/engine.json');
 export const lua = read<{
@@ -134,6 +156,7 @@ for (const k of engine.kinds) {
 }
 
 export const kinds = engine.kinds;
+export const pointsOf = (kind: string): Point[] => engine.points.filter((p) => p.kind === kind);
 export const entries = (kind: string): Entry[] => byKind.get(kind) ?? [];
 export const allEntries = (): Entry[] => kinds.flatMap((k) => entries(k.id));
 export const withId = (id: string): Entry[] => byId.get(id) ?? [];

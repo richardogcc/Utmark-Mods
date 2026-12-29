@@ -1236,8 +1236,8 @@
  "recipes.timing": {
   "group": "crafting",
   "often": "sometimes",
-  "en": "A recipe of your own pack is about to start. The only moment when utmark.recipes.duration works.",
-  "es": "Va a empezar una receta de tu propio paquete. Es el único momento en que funciona utmark.recipes.duration.",
+  "en": "A recipe is about to start. A script with crafting may slow or hurry a recipe of its own pack with utmark.recipes.duration; one with balance may scale any recipe with utmark.modify.scale.",
+  "es": "Va a empezar una receta. Un script con crafting puede retrasar o acelerar una receta de su propio paquete con utmark.recipes.duration; uno con balance puede escalar cualquier receta con utmark.modify.scale.",
   "fields": [
    {
     "name": "player",
@@ -2374,6 +2374,188 @@
     "type": "string",
     "en": "Code of the new language",
     "es": "Código del nuevo idioma"
+   }
+  ]
+ },
+ "food.before_consume": {
+  "group": "survival",
+  "often": "sometimes",
+  "en": "A player is about to eat. A script with the permission balance may refuse it with utmark.modify.cancel.",
+  "es": "Un jugador va a comer. Un script con el permiso balance puede impedirlo con utmark.modify.cancel.",
+  "fields": [
+   {
+    "name": "player",
+    "type": "integer",
+    "en": "The player, by session id",
+    "es": "El jugador, por su id de sesión"
+   },
+   {
+    "name": "item",
+    "type": "id",
+    "en": "The item about to be eaten",
+    "es": "El objeto que se va a comer"
+   }
+  ]
+ },
+ "food.modify_nutrition": {
+  "group": "survival",
+  "often": "sometimes",
+  "en": "The game is about to give what a meal feeds. It asks once for each of satiety, health and hydration; a script with balance may scale it or add to it.",
+  "es": "El juego va a dar lo que alimenta una comida. Pregunta una vez por la saciedad, otra por la salud y otra por la hidratación; un script con balance puede escalarlo o sumarle.",
+  "fields": [
+   {
+    "name": "player",
+    "type": "integer",
+    "en": "The player, by session id",
+    "es": "El jugador, por su id de sesión"
+   },
+   {
+    "name": "item",
+    "type": "id",
+    "en": "The item eaten",
+    "es": "El objeto comido"
+   },
+   {
+    "name": "field",
+    "type": "string",
+    "en": "satiety, health or hydration",
+    "es": "satiety, health o hydration"
+   },
+   {
+    "name": "value",
+    "type": "integer",
+    "en": "What the food gives, in thousandths of a point, after the patches of the mods",
+    "es": "Lo que da el alimento, en milésimas de punto, después de los parches de los mods"
+   }
+  ]
+ },
+ "item.modify_durability_loss": {
+  "group": "inventory",
+  "often": "often",
+  "en": "A tool or a weapon is about to lose a use. A script with balance may scale that loss; a part of a use is a chance of losing one.",
+  "es": "Una herramienta o un arma va a perder un uso. Un script con balance puede escalar esa pérdida; una fracción de uso es una probabilidad de perder uno.",
+  "fields": [
+   {
+    "name": "player",
+    "type": "integer",
+    "en": "The player, by session id",
+    "es": "El jugador, por su id de sesión"
+   },
+   {
+    "name": "item",
+    "type": "id",
+    "en": "The item that wears",
+    "es": "El objeto que se desgasta"
+   },
+   {
+    "name": "value",
+    "type": "integer",
+    "en": "The uses it is about to lose: 1",
+    "es": "Los usos que va a perder: 1"
+   }
+  ]
+ },
+ "gather.modify_yield": {
+  "group": "gathering",
+  "often": "often",
+  "en": "A plant is about to give what a player gathered from it. It is raised once for each thing it gives; a script with balance may scale the count or add to it.",
+  "es": "Una planta va a dar lo que un jugador ha recogido de ella. Se lanza una vez por cada cosa que da; un script con balance puede escalar la cantidad o sumarle.",
+  "fields": [
+   {
+    "name": "player",
+    "type": "integer",
+    "en": "The player, by session id",
+    "es": "El jugador, por su id de sesión"
+   },
+   {
+    "name": "species",
+    "type": "id",
+    "en": "The plant",
+    "es": "La planta"
+   },
+   {
+    "name": "item",
+    "type": "id",
+    "en": "The item it gives",
+    "es": "El objeto que da"
+   },
+   {
+    "name": "count",
+    "type": "integer",
+    "en": "How many it gives",
+    "es": "Cuántos da"
+   }
+  ]
+ },
+ "fishing.modify_reward": {
+  "group": "fishing",
+  "often": "sometimes",
+  "en": "A fish is about to be landed. A script with balance may scale its weight or add to it.",
+  "es": "Un pez está a punto de salir del agua. Un script con balance puede escalar su peso o sumarle.",
+  "fields": [
+   {
+    "name": "player",
+    "type": "integer",
+    "en": "The player, by session id",
+    "es": "El jugador, por su id de sesión"
+   },
+   {
+    "name": "fish",
+    "type": "id",
+    "en": "The species",
+    "es": "La especie"
+   },
+   {
+    "name": "grams",
+    "type": "integer",
+    "en": "Its weight in grams",
+    "es": "Su peso en gramos"
+   }
+  ]
+ },
+ "effect.before_apply": {
+  "group": "survival",
+  "often": "sometimes",
+  "en": "An effect is about to be given to a player who does not have it. A script with balance may scale how long it lasts or refuse it. Effects that a script itself applies are not offered here.",
+  "es": "Se va a dar un efecto a un jugador que no lo tiene. Un script con balance puede escalar lo que dura o impedirlo. Los efectos que aplica un script no pasan por aquí.",
+  "fields": [
+   {
+    "name": "player",
+    "type": "integer",
+    "en": "The player, by session id",
+    "es": "El jugador, por su id de sesión"
+   },
+   {
+    "name": "effect",
+    "type": "id",
+    "en": "The effect",
+    "es": "El efecto"
+   },
+   {
+    "name": "duration_ms",
+    "type": "integer",
+    "en": "How long it would last, in milliseconds",
+    "es": "Lo que duraría, en milisegundos"
+   }
+  ]
+ },
+ "flora.modify_regrowth": {
+  "group": "gathering",
+  "often": "sometimes",
+  "en": "A plant has been picked and the game is about to decide when it grows back. A script with balance may scale that time.",
+  "es": "Se ha recogido una planta y el juego va a decidir cuándo vuelve a crecer. Un script con balance puede escalar ese tiempo.",
+  "fields": [
+   {
+    "name": "species",
+    "type": "id",
+    "en": "The plant",
+    "es": "La planta"
+   },
+   {
+    "name": "delay_ms",
+    "type": "integer",
+    "en": "The time until it grows back, in milliseconds",
+    "es": "El tiempo hasta que vuelve a crecer, en milisegundos"
    }
   ]
  }

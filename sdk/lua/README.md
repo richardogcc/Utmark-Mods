@@ -10,6 +10,9 @@ el juego.
 | [Quick start](Guide.en.md) | [Inicio rápido](Guide.es.md) |
 | [**Tutorials**, from a greeting to a whole encounter](tutorials/en/README.md) | [**Tutoriales**, de un saludo a un encuentro completo](tutorials/es/README.md) |
 | [Gameplay and resources](Advanced.en.md) | [Mecánicas y recursos](Advanced.es.md) |
+| [Reading the content: utmark.content](Content.en.md) | [Leer el contenido: utmark.content](Content.es.md) |
+| [New content, variants and changes](Changing.en.md) | [Contenido nuevo, variantes y cambios](Changing.es.md) |
+| [Changing numbers while the game is played: utmark.modify](Dynamic.en.md) | [Cambiar números mientras se juega: utmark.modify](Dynamic.es.md) |
 | [Functions and events](API.en.md) | [Funciones y eventos](API.es.md) |
 | [Which game runs what](Compatibility.en.md) | [Qué juego ejecuta qué](Compatibility.es.md) |
 | [Permissions](Permissions.en.md) | [Permisos](Permissions.es.md) |

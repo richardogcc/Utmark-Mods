@@ -1,0 +1,16 @@
+{
+  "format": 1,
+  "name": {
+    "en": "Lean Meat",
+    "es": "Carne magra"
+  },
+  "summary": {
+    "en": "Sets what raw meat feeds to 5000.",
+    "es": "Fija lo que alimenta la carne cruda en 5000."
+  },
+  "author": "Utmark",
+  "category": "other",
+  "multiplayer": "required",
+  "license": "CC0-1.0",
+  "gameVersion": ">=0.2.0"
+}

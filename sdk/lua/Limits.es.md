@@ -15,6 +15,7 @@ Se cuenta, no se cronometra, para que todos los equipos coincidan. Todos los scr
 | Instrucciones de Lua | 40000 | 640000 |
 | Llamadas al motor | 64 | 1600 |
 | Lecturas del mundo en torno a un lugar | 64 | 400 |
+| Preguntas sobre el contenido | 32 | 800 |
 | Avisos atendidos | 64 | 3200 |
 | Cambios en la partida | 8 | 200 |
 | Cambios en datos guardados | 32 | 400 |

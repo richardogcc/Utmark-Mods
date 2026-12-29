@@ -68,6 +68,19 @@
   grid-template-columns: minmax(0, 1fr) 6rem auto;
   gap: var(--s2);
 }
+.op-line {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr) minmax(0, 1.4fr) auto;
+  gap: var(--s2);
+}
+.op + .op {
+  margin-top: var(--s2);
+}
+@media (max-width: 40rem) {
+  .op-line {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+}
 .rows.deps > div {
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto;
 }

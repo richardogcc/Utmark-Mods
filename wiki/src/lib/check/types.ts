@@ -14,6 +14,8 @@ export interface FieldRule {
   max?: number;
   ref?: string;
   one_of?: string[];
+  /** What a patch may do to it; free when it is not told. */
+  patch?: 'free' | 'extend' | 'fixed';
 }
 export interface KindRule {
   id: string;
@@ -24,6 +26,10 @@ export interface KindRule {
   /** Its file in /reference/. */
   file: string;
   fields: FieldRule[];
+  /** The game keeps a fixed list of its records: none is added and none is derived. */
+  closed?: boolean;
+  /** False when no patch may touch its records. */
+  patch?: boolean;
 }
 /** What the documented version of the game knows. */
 export interface Rules {

@@ -1,0 +1,24 @@
+{
+  "api": "1.0.0-rc.6",
+  "scope": "server",
+  "revision": 1,
+  "entries": [
+    "scripts/main.lua"
+  ],
+  "permissions": [
+    "commands"
+  ],
+  "commands": {
+    "foods": {
+      "role": "player",
+      "type": "none",
+      "help": "Every food of the session"
+    },
+    "new": {
+      "role": "player",
+      "type": "none",
+      "help": "The foods other mods added"
+    }
+  },
+  "settings": {}
+}

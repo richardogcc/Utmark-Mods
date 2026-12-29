@@ -1,4 +1,5 @@
 // A written page as plain Markdown, for programs that read text: the pieces of the site become what they stand for.
+import { levels, percent } from './levels.ts';
 import { readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { rewritten } from './address.ts';
@@ -69,6 +70,10 @@ function piece(lang: Lang, tag: string, raw: string): string {
     case 'Veil': return `\n**${a.about}** (${lang === 'es' ? 'contiene spoilers' : 'contains spoilers'})\n`;
     case 'Flow': return `\n${(a.steps ?? '').split('|').map((s, i) => `${i + 1}. ${s.trim().replace('::', ': ')}`).join('\n')}\n`;
     case 'Picture': return a.alt ? `[${a.alt}]` : '';
+    case 'Levels': {
+      const level = levels().find((l) => l.id === a.of);
+      return level ? `\n${level.text[lang]}\n\n${level.rows.map((r) => `- ${r.title[lang]}: ${r.have} / ${r.total} (${percent(r)} %), ${r.of[lang]}`).join('\n')}\n` : `\n${more('coverage')}\n`;
+    }
     case 'Limits': return `\n${more('limits')}\n`;
     case 'Skills': return `\n${more('skills')}\n`;
     case 'Versions': return `\nGame ${meta.game}, Lua API ${meta.lua_api}, Pack API ${meta.pack_api}. ${more('compatibility')}\n`;

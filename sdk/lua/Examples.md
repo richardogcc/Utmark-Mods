@@ -21,18 +21,26 @@
 | [daily_reward](examples/daily_reward/README.md) | Daily Reward | Recompensa diaria | 0.4.0 | server |
 | [double_resources](examples/double_resources/README.md) | Double Resources | Recursos dobles | 0.3.0 | server |
 | [farming_expansion](examples/farming_expansion/README.md) | Early carrots | Zanahoria temprana | 0.3.0 | server |
+| [food_guide](examples/food_guide/README.md) | Food Guide | Guía de alimentos | 1.0.0-rc.6 | server |
+| [food_rebalance](examples/food_rebalance/README.md) | Food Rebalance | Reajuste de la comida | 1.0.0-rc.6 | server |
+| [gentle_tools](examples/gentle_tools/README.md) | Gentle Tools | Herramientas duraderas | 1.0.0-rc.6 | server |
 | [hardcore_rules](examples/hardcore_rules/README.md) | Hardcore Rules | Dificultad configurable | 0.3.0 | server |
+| [hearty_stew](examples/hearty_stew/README.md) | Hearty Stew | Guiso contundente | 1.0.0-rc.6 | server |
 | [hello_utmark](examples/hello_utmark/README.md) | Hello Utmark | Hola Utmark | 0.3.0 | client |
+| [lean_meat](examples/lean_meat/README.md) | Lean Meat | Carne magra | 1.0.0-rc.6 | server |
 | [merchant](examples/merchant/README.md) | Braid seller | Vendedor de trenzas | 0.3.0 | server |
 | [player_statistics](examples/player_statistics/README.md) | Player Statistics | Estadísticas | 0.3.0 | shared |
 | [quest_chain](examples/quest_chain/README.md) | First commission | Primer encargo | 0.3.0 | server |
+| [read_content](examples/read_content/README.md) | Read the Content | Leer el contenido | 1.0.0-rc.6 | server |
 | [reputation](examples/reputation/README.md) | Good standing | Buen nombre | 0.3.0 | server |
 | [river_guild](examples/river_guild/README.md) | River guild | Gremio de la ribera | 1.0.0-rc.3 | shared |
 | [rpg_progression](examples/rpg_progression/README.md) | Forager rank | Rango de recolector | 0.3.0 | server |
+| [salted_meat](examples/salted_meat/README.md) | Salted Meat | Carne en salazón | 1.0.0-rc.6 | server |
 | [seasonal_fishing](examples/seasonal_fishing/README.md) | Seasonal Fishing | Pesca estacional | 0.3.0 | server |
 | [server_welcome](examples/server_welcome/README.md) | Server Welcome | Saludo del servidor | 0.3.0 | server |
 | [sound_effects](examples/sound_effects/README.md) | Wood knock | Golpe de madera | 0.3.0 | client |
 | [weather_events](examples/weather_events/README.md) | Storm watch | Vigía de tormentas | 0.3.0 | server |
 | [welcome_player](examples/welcome_player/README.md) | Welcome Player | Bienvenida | 0.3.0 | client |
+| [winter_appetite](examples/winter_appetite/README.md) | Winter Appetite | Hambre de invierno | 1.0.0-rc.6 | server |
 | [winter_survival](examples/winter_survival/README.md) | Winter Survival | Invierno | 0.3.0 | server |
 | [world_events](examples/world_events/README.md) | World Events | Eventos del mundo | 0.3.0 | server |

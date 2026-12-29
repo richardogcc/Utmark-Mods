@@ -1,0 +1,16 @@
+{
+  "format": 1,
+  "name": {
+    "en": "Food Rebalance",
+    "es": "Reajuste de la comida"
+  },
+  "summary": {
+    "en": "Changes three foods of the game without copying them: raw meat feeds less, cooked meat a fifth more, berries a little more.",
+    "es": "Cambia tres alimentos del juego sin copiarlos: la carne cruda alimenta menos, la asada un quinto más y las bayas un poco más."
+  },
+  "author": "Utmark",
+  "category": "other",
+  "multiplayer": "required",
+  "license": "CC0-1.0",
+  "gameVersion": ">=0.2.0"
+}

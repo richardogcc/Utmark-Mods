@@ -1,5 +1,5 @@
 ---@meta
----Utmark Lua 1.0.0-rc.5 · editor only
+---Utmark Lua 1.0.0-rc.6 · editor only
 ---@alias UtScalar string|integer|boolean
 ---@alias UtScope integer|'world'|'global'|'profile'
 ---@alias UtEventName
@@ -28,6 +28,13 @@
 ---| 'gather.before_bonus'
 ---| 'gather.reward'
 ---| 'fish.before_bite'
+---| 'food.before_consume'
+---| 'food.modify_nutrition'
+---| 'item.modify_durability_loss'
+---| 'gather.modify_yield'
+---| 'fishing.modify_reward'
+---| 'effect.before_apply'
+---| 'flora.modify_regrowth'
 ---| 'core:player.spawned'
 ---| 'core:player.left'
 ---| 'core:player.died'
@@ -1080,3 +1087,194 @@ function utmark.ui.story(player, name) end
 ---B · base · 1.0.0-rc.5
 ---@return table
 function utmark.mods.budget() end
+utmark.content = {}
+
+---The ids of every kind of content of the session, in order.
+---Los ids de todos los tipos de contenido de la sesión, en orden.
+---B · base · 1.0.0-rc.6
+---@return string[]
+function utmark.content.types() end
+
+---One kind: id, class, count of records, number of fields, closed, and levels (read, list, define, replace, patch, dynamic). Nil when there is no such kind.
+---Un tipo: id, class, count de definiciones, número de campos, closed y levels (read, list, define, replace, patch, dynamic). Nil si no existe.
+---B · base · 1.0.0-rc.6
+---@param kind string
+---@return table|nil
+function utmark.content.kind(kind) end
+
+---The fields of a kind: name, type, required, min, max, one_of, default, names (the kind a field refers to), names_by and side.
+---Los campos de un tipo: name, type, required, min, max, one_of, default, names (el tipo al que se refiere un campo), names_by y side.
+---B · base · 1.0.0-rc.6
+---@param kind string
+---@return table
+function utmark.content.schema(kind) end
+
+---What may be done with a kind and with each of its fields: the row of content.kind with fields as {name, read, patch}.
+---Lo que se puede hacer con un tipo y con cada campo: la fila de content.kind con fields como {name, read, patch}.
+---B · base · 1.0.0-rc.6
+---@param kind string
+---@return table
+function utmark.content.capabilities(kind) end
+
+---Whether the session has that record. False for a kind that does not exist, so content of another mod can be probed.
+---Si la sesión tiene esa definición. False si el tipo no existe, para poder tantear contenido de otro mod.
+---B · base · 1.0.0-rc.6
+---@param kind string
+---@param id string
+---@return boolean
+function utmark.content.exists(kind, id) end
+
+---A record with all its public fields and its id, as the session has it. Nil when there is none or the game keeps it hidden until a player finds it.
+---Una definición con todos sus campos públicos y su id, como la tiene la sesión. Nil si no existe o el juego la oculta hasta que un jugador la descubre.
+---B · base · 1.0.0-rc.6
+---@param kind string
+---@param id string
+---@return table|nil
+function utmark.content.get(kind, id) end
+
+---One field of a record; nil when the record has no value for it. A name the kind does not have is an error.
+---Un campo de una definición; nil si no tiene valor. Un nombre que el tipo no tiene es un error.
+---B · base · 1.0.0-rc.6
+---@param kind string
+---@param id string
+---@param name string
+---@return any
+function utmark.content.field(kind, id, name) end
+
+---Where a record is from: pack, version, namespace, and replaced when another pack redefined it.
+---De dónde viene una definición: pack, version, namespace y replaced si otro paquete la redefinió.
+---B · base · 1.0.0-rc.6
+---@param kind string
+---@param id string
+---@return table|nil
+function utmark.content.origin(kind, id) end
+
+---How many records a kind has, or how many a query of content.find keeps.
+---Cuántas definiciones tiene un tipo, o cuántas conserva una consulta de content.find.
+---B · base · 1.0.0-rc.6
+---@param kind string
+---@param query? table
+---@return integer
+function utmark.content.count(kind, query) end
+
+---The ids of a kind in order, a page at a time: page is {limit (1 to 64, 32 by default), cursor}. A page is {rows, total, next}: pass next as cursor for the following one.
+---Los ids de un tipo en orden, por páginas: page es {limit (de 1 a 64, 32 por defecto), cursor}. Una página es {rows, total, next}: pasa next como cursor para la siguiente.
+---B · base · 1.0.0-rc.6
+---@param kind string
+---@param page? table
+---@return table
+function utmark.content.list(kind, page) end
+
+---Records kept by typed filters. query: where = {field = value or {is, not, min, max, any, has, present}} with up to 8 fields, pack, namespace, fields (up to 16 names, or "all"), sort, descending, limit, cursor. Each row has id and the fields asked for. A page is {rows, total, next}: pass next as cursor for the following one.
+---Definiciones filtradas con condiciones tipadas. query: where = {campo = valor o {is, not, min, max, any, has, present}} con hasta 8 campos, pack, namespace, fields (hasta 16 nombres, o "all"), sort, descending, limit, cursor. Cada fila trae id y los campos pedidos. Una página es {rows, total, next}: pasa next como cursor para la siguiente.
+---B · base · 1.0.0-rc.6
+---@param kind string
+---@param query table
+---@return table
+function utmark.content.find(kind, query) end
+
+---The records a record names, as rows {kind, id, field}; page may keep one kind. A page is {rows, total, next}: pass next as cursor for the following one.
+---Las definiciones que una definición nombra, como filas {kind, id, field}; page puede quedarse con un kind. Una página es {rows, total, next}: pasa next como cursor para la siguiente.
+---B · base · 1.0.0-rc.6
+---@param kind string
+---@param id string
+---@param page? table
+---@return table|nil
+function utmark.content.references(kind, id, page) end
+
+---The records that name a record, as rows {kind, id, field}: the recipes that use an item, the food it is. page may keep one kind. A page is {rows, total, next}: pass next as cursor for the following one.
+---Las definiciones que nombran a una definición, como filas {kind, id, field}: las recetas que usan un objeto, el alimento que es. page puede quedarse con un kind. Una página es {rows, total, next}: pasa next como cursor para la siguiente.
+---B · base · 1.0.0-rc.6
+---@param kind string
+---@param id string
+---@param page? table
+---@return table|nil
+function utmark.content.referenced_by(kind, id, page) end
+
+---Both of the above in one page, each row with direction "out" or "in".
+---Las dos anteriores en una página, cada fila con direction "out" o "in".
+---B · base · 1.0.0-rc.6
+---@param kind string
+---@param id string
+---@param page? table
+---@return table|nil
+function utmark.content.related(kind, id, page) end
+
+---A record with the records that tell its other sides, by kind: {item = {...}, food = {...}, weapon = {...}}. Given a side it finds the item first.
+---Una definición con las que cuentan sus otras caras, por tipo: {item = {...}, food = {...}, weapon = {...}}. Si se le da una cara, encuentra primero el objeto.
+---B · base · 1.0.0-rc.6
+---@param kind string
+---@param id string
+---@return table|nil
+function utmark.content.resolve(kind, id) end
+
+---The packs of the session in load order, as {id, version}.
+---Los paquetes de la sesión en orden de carga, como {id, version}.
+---B · base · 1.0.0-rc.6
+---@return table
+function utmark.content.packs() end
+
+---One pack of the session: id, version, dependencies, kinds (how many records of each it gives), records, overrides and alters_world.
+---Un paquete de la sesión: id, version, dependencies, kinds (cuántas definiciones aporta de cada tipo), records, overrides y alters_world.
+---B · base · 1.0.0-rc.6
+---@param id string
+---@return table|nil
+function utmark.content.pack(id) end
+
+---A record as it was before any pack patched it; the same as content.get when none did.
+---Una definición como era antes de que ningún paquete la parcheara; igual que content.get si ninguno lo hizo.
+---B · base · 1.0.0-rc.6
+---@param kind string
+---@param id string
+---@return table|nil
+function utmark.content.original(kind, id) end
+
+---What the patches of the packs did to a record, in order, as rows {pack, field, op, value, before, after}. A page is {rows, total, next}: pass next as cursor for the following one.
+---Lo que los parches de los paquetes hicieron a una definición, en orden, como filas {pack, field, op, value, before, after}. Una página es {rows, total, next}: pasa next como cursor para la siguiente.
+---B · base · 1.0.0-rc.6
+---@param kind string
+---@param id string
+---@param page? table
+---@return table|nil
+function utmark.content.changes(kind, id, page) end
+
+---The patches of different packs that change one field in ways whose order matters, as rows {kind, id, field, first, second, result, text}. A page is {rows, total, next}: pass next as cursor for the following one.
+---Los parches de paquetes distintos que cambian un mismo campo de formas cuyo orden importa, como filas {kind, id, field, first, second, result, text}. Una página es {rows, total, next}: pasa next como cursor para la siguiente.
+---B · base · 1.0.0-rc.6
+---@param page? table
+---@return table
+function utmark.content.conflicts(page) end
+utmark.modify = {}
+
+---Only during one of the events modify.points lists. Multiplies the number the game is about to use by percent/100, within that event's limits. Once per event for a mod; the scales of all mods multiply, whatever their order.
+---Solo durante uno de los eventos que lista modify.points. Multiplica el número que el juego va a usar por percent/100, dentro de los límites de ese evento. Una vez por evento y mod; las escalas de todos los mods se multiplican, sea cual sea su orden.
+---S · balance · 1.0.0-rc.6
+---@param percent integer
+---@return boolean
+function utmark.modify.scale(percent) end
+
+---Only during one of the events modify.points lists. Adds to the number before any scale, within that event's limits. Once per event for a mod.
+---Solo durante uno de los eventos que lista modify.points. Suma al número antes de cualquier escala, dentro de los límites de ese evento. Una vez por evento y mod.
+---S · balance · 1.0.0-rc.6
+---@param amount integer
+---@return boolean
+function utmark.modify.add(amount) end
+
+---Only during food.before_consume or effect.before_apply. Refuses what is about to happen: the food is not eaten, the effect is not given.
+---Solo durante food.before_consume o effect.before_apply. Rechaza lo que va a ocurrir: la comida no se come, el efecto no se da.
+---S · balance · 1.0.0-rc.6
+---@return boolean
+function utmark.modify.cancel() end
+
+---The events during which the game lets scripts adjust a number, as rows {event, kind, value, scale_min, scale_max, add_min, add_max, min, max, cancel}.
+---Los eventos durante los que el juego deja a los scripts ajustar un número, como filas {event, kind, value, scale_min, scale_max, add_min, add_max, min, max, cancel}.
+---S · base · 1.0.0-rc.6
+---@return table
+function utmark.modify.points() end
+
+---The last answer at one of those events: {base, value, cancelled, mods}, base as the content gives it, value as the game used it, mods those that spoke.
+---La última respuesta en uno de esos eventos: {base, value, cancelled, mods}; base como lo da el contenido, value como lo usó el juego, mods los que hablaron.
+---S · base · 1.0.0-rc.6
+---@param event string
+---@return table|nil
+function utmark.modify.last(event) end

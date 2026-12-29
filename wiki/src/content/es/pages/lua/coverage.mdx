@@ -1,0 +1,48 @@
+---
+title: "Hasta dónde llega la API"
+short: "Cobertura de la API"
+text: "Qué puede leer, crear, cambiar y ajustar un mod del contenido del juego, contado nivel a nivel cada vez que se construye el sitio."
+order: 6
+section: lua
+---
+
+Las cifras de esta página no están escritas a mano. Se cuentan, cada vez que se construye el sitio, a partir de lo que el propio juego dice de sus tipos, de sus campos y de sus puntos: las mismas respuestas que <F n="content.kind" />, <F n="content.capabilities" /> y <F n="modify.points" /> dan a un script, y `utmark-mod content coverage` a un terminal.
+
+No hay un porcentaje único. Cada nivel cuenta una cosa distinta, sobre un total distinto, y sumarlos no diría nada. Cada fila dice qué se cuenta y sobre qué.
+
+## Leer
+
+<Levels of="read" />
+
+[Leer el contenido](/es/lua/content/) enseña cómo.
+
+## Crear
+
+<Levels of="create" />
+
+Los tipos que no admiten registros nuevos son aquellos de los que el juego mantiene una lista fija, como el calendario, las constantes del cuerpo o las regiones: un paquete sustituye lo que hay. [Contenido nuevo, variantes y cambios](/es/lua/changes/) enseña cómo.
+
+## Cambiar como datos
+
+<Levels of="change" />
+
+Los campos que ni son libres ni admiten añadidos son fijos: el id de un registro, el campo que une un alimento o un arma con su objeto, y todos los campos de los tipos con lista fija. La página de cada tipo lo dice campo a campo.
+
+## Ajustar mientras se juega
+
+<Levels of="dynamic" />
+
+<Levels of="points" />
+
+Este es el nivel que menos alcanza. Lo que el juego calcula en cada tick, los precios y el daño no tienen punto, y la mayoría de los tipos tampoco. [Ajustar mientras se juega](/es/lua/adjusting/) cuenta los límites uno a uno.
+
+## Tipo a tipo
+
+<Levels of="kinds" />
+
+## Lo que no se cuenta
+
+- El mundo en sí (el terreno, el agua, el tiempo que hace) no es contenido: los scripts lo leen con otras funciones, con permiso.
+- Los modelos, los sonidos y las imágenes son archivos de un paquete, con [sus propios límites](/es/lua/limits/).
+- Lo que tiene un jugador (la bolsa, el cuerpo, el diario) pertenece al mundo guardado y se alcanza con las funciones de cada materia.
+- Las funciones de esta página se han ejecutado en el juego en macOS. La versión de Windows se compila desde un Mac y sus desarrolladores aún no la han ejecutado en un ordenador con Windows.

@@ -1,0 +1,19 @@
+{
+  "api": "1.0.0-rc.6",
+  "scope": "server",
+  "revision": 1,
+  "entries": [
+    "scripts/main.lua"
+  ],
+  "permissions": [
+    "commands"
+  ],
+  "commands": {
+    "meat": {
+      "role": "player",
+      "type": "none",
+      "help": "What raw meat is"
+    }
+  },
+  "settings": {}
+}

@@ -21,7 +21,8 @@
         "1.0.0-rc.2",
         "1.0.0-rc.3",
         "1.0.0-rc.4",
-        "1.0.0-rc.5"
+        "1.0.0-rc.5",
+        "1.0.0-rc.6"
       ]
     },
     "scope": {
@@ -55,6 +56,7 @@
           "apparitions",
           "audio",
           "bags",
+          "balance",
           "commands",
           "construction",
           "crafting",

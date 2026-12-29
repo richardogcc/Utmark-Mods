@@ -4,6 +4,7 @@ import { address } from './address.ts';
 import { capabilities, stateText } from './capabilities.ts';
 import { type Both, type Entry, type Lang, LANGS, description, engine, entries, eventText, fieldDoc, kindOf, kinds, lua, meta, name, picture, read, spoiler, stamp, structures } from './data.ts';
 import { onlyHere, sideOf, warning } from './event-notes.ts';
+import { levels } from './levels.ts';
 import { quoteEvent, quoteFunction } from './lua-examples.ts';
 import { moment, notes, params } from './luaapi.ts';
 import { entryUrl, eventUrl, fileOf, functionUrl, kindUrl, permissionUrl, structureUrl } from './routes.ts';
@@ -97,6 +98,16 @@ add('capabilities', 'What a mod can do with each kind', 'Qué puede hacer un mod
   ...head,
   states: stateText,
   kinds: kinds.map((k) => ({ kind: k.id, capabilities: capabilities(k.id).map((c) => ({ ...c, uses: c.uses.map((u) => `utmark.${u}`) })) })),
+}));
+add('coverage', 'How far the API reaches, level by level', 'Hasta dónde llega la API, nivel a nivel', kinds.length, () => ({
+  ...head,
+  text: {
+    en: 'Four levels, each counted apart and never added up: read, create, change as data, adjust while playing. "points" are the only moments at which a script may change a number.',
+    es: 'Cuatro niveles, cada uno contado aparte y nunca sumados: leer, crear, cambiar como datos, ajustar mientras se juega. Los "points" son los únicos momentos en que un script puede cambiar un número.',
+  },
+  levels: levels().map((l) => ({ id: l.id, title: l.title, text: l.text, rows: l.rows })),
+  kinds: kinds.map((k) => ({ kind: k.id, closed: k.closed, levels: k.levels, patch: Object.fromEntries(k.fields.map((f) => [f.name, k.levels.patch ? f.patch : 'fixed'])) })),
+  points: engine.points,
 }));
 const skills = read<{ skills: object[] }>('editorial/skills.json');
 add('skills', 'Skills', 'Habilidades', skills.skills.length, () => ({

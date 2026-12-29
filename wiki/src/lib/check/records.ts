@@ -1,6 +1,7 @@
 // data/*.json and i18n/*.json: every record against the fields of its kind, and the texts that they name.
 import type { Read } from './json.ts';
 import type { Pack } from './manifests.ts';
+import { type Target, checkPatches, checkTargets } from './patches.ts';
 import { type Desk, type FieldRule, type Fields, type Json, type KindRule, isId, isTable, size, spaceOf } from './types.ts';
 
 export interface Named {
@@ -44,12 +45,16 @@ export const AMOUNTS: Record<string, string[]> = {
 const EMPTY_TOO = ['core:producer/inputs', 'core:dish/inputs'];
 
 export function checkRecord(kind: KindRule, rec: Fields, no: No, item: (id: string) => boolean): void {
+  // A variant writes only what differs from its base, and null takes an optional field away: the rest is the base's.
+  const variant = rec.derive !== undefined;
   for (const [k, v] of Object.entries(rec)) {
-    if (k === 'id') continue;
+    if (k === 'id' || k === 'derive') continue;
     const f = kind.fields.find((x) => x.name === k);
-    if (f) checkField(f, v, no);
-    else no(k, `«${kind.one}» has no such field`, `«${kind.one}» no tiene ese campo`);
+    if (!f) no(k, `«${kind.one}» has no such field`, `«${kind.one}» no tiene ese campo`);
+    else if (variant && v === null) f.required && no(k, 'it is required and cannot be taken away', 'es obligatorio y no se puede quitar');
+    else checkField(f, v, no);
   }
+  if (variant) return;
   for (const f of kind.fields) if (f.required && rec[f.name] === undefined) no(f.name, 'it is required and is missing', 'es obligatorio y falta');
   for (const k of AMOUNTS[kind.id] ?? []) {
     const list = rec[k];
@@ -96,13 +101,17 @@ function together(kind: string, r: Fields, no: No): void {
 }
 
 /** The records of one data file. */
-export function checkData(d: Desk, file: string, read: Read, pack: Pack | undefined, seen: Set<string>): Named[] {
+export function checkData(d: Desk, file: string, read: Read, pack: Pack | undefined, seen: Set<string>, targets: Target[] = []): Named[] {
   const out: Named[] = [];
   if (!isTable(read.value)) {
     d.no(file, 1, 'it must be an object { "kind": [ records ] }', 'debe ser un objeto { "tipo": [ registros ] }');
     return out;
   }
   for (const [id, list] of Object.entries(read.value)) {
+    if (id === 'patches') {
+      targets.push(...checkPatches(d, file, read, pack, list));
+      continue;
+    }
     const kind = d.rules.kinds.find((k) => k.id === id);
     const line = read.line(id);
     if (!kind) d.no(file, line, `there is no kind of record «${id}»`, `no hay ningún tipo de registro «${id}»`);
@@ -139,11 +148,12 @@ export function checkRefs(d: Desk, kind: KindRule, rec: Fields, no: No, has: (ki
 }
 
 /** The fields of all the records, once every file has been read: a recipe may name an item of another file. */
-export function checkAll(d: Desk, all: Named[], reads: Map<string, Read>, pack: Pack | undefined, english: Set<string>): void {
+export function checkAll(d: Desk, all: Named[], reads: Map<string, Read>, pack: Pack | undefined, english: Set<string>, targets: Target[] = []): void {
   const has = (kind: string, id: string): boolean => !!d.rules.ids[kind]?.some(([x]) => x === id) || all.some((r) => r.kind === kind && r.id === id);
   // What belongs to a dependency cannot be known here.
   const others = (pack?.dependencies ?? []).filter((x) => x !== 'core');
   const far = (id: string): boolean => others.includes(spaceOf(id));
+  checkTargets(d, targets, has, far);
   for (const r of all) {
     const kind = d.rules.kinds.find((k) => k.id === r.kind);
     if (!kind) continue;
@@ -155,6 +165,13 @@ export function checkAll(d: Desk, all: Named[], reads: Map<string, Read>, pack: 
       d.no(r.file, line, `${r.id} · ${at}: ${en}`, `${r.id} · ${at}: ${es}`);
     };
     checkRecord(kind, r.rec, no, (id) => has('core:item', id) || far(id));
+    if (r.rec.derive !== undefined) {
+      const base = r.rec.derive;
+      if (kind.closed) no('derive', `the game keeps the records of «${kind.many}» it has and no more`, `el juego mantiene los registros de «${kind.many}» que tiene y ninguno más`);
+      else if (!isId(base) || base === r.id) no('derive', `"derive" names another record of ${kind.id}`, `"derive" nombra otro registro de ${kind.id}`);
+      else if (!has(r.kind, base) && !far(base)) no('derive', `there is no «${base}» among «${kind.many}» to start from`, `no hay ningún «${base}» entre «${kind.many}» del que partir`);
+      if (pack && spaceOf(r.id) !== pack.id) no('derive', 'a variant is a record of this mod: give it an id of your own', 'una variante es un registro de este mod: ponle un id propio');
+    }
     checkRefs(d, kind, r.rec, no, (k, id) => has(k, id) || far(id));
     for (const f of kind.fields) {
       const v = r.rec[f.name];

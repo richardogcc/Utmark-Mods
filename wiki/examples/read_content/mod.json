@@ -1,0 +1,16 @@
+{
+  "format": 1,
+  "name": {
+    "en": "Read the Content",
+    "es": "Leer el contenido"
+  },
+  "summary": {
+    "en": "Reads what the game knows about raw meat: the food, the item it belongs to and what uses it.",
+    "es": "Lee lo que el juego sabe de la carne cruda: el alimento, el objeto al que pertenece y qué lo usa."
+  },
+  "author": "Utmark",
+  "category": "other",
+  "multiplayer": "required",
+  "license": "CC0-1.0",
+  "gameVersion": ">=0.2.0"
+}

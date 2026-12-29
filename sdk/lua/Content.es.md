@@ -1,0 +1,109 @@
+# Leer el contenido · utmark.content
+
+[SDK](README.md) · [English](Content.en.md) · [API](API.es.md)
+
+Desde la API de Lua 1.0.0-rc.6 un script puede preguntar por todo lo que la sesión ha cargado: las definiciones del juego y
+las de cada paquete en uso. No necesita permiso. Las respuestas son las mismas para todos los jugadores y en todas las
+máquinas de una sesión.
+
+## Tipos, definiciones y campos
+
+El contenido se compone de **tipos** (`core:item`, `core:food`, `core:recipe`...). Cada tipo tiene **definiciones** con un
+id, y cada definición tiene los **campos** que su tipo declara.
+
+```lua
+local c = utmark.content
+
+local carne = c.get("core:food", "core:food.raw_meat")
+-- carne.item == "core:raw_meat", carne.satiety == 7000, carne.effect == "core:queasy"
+
+local gramos = c.field("core:item", "core:raw_meat", "weight_g")
+if c.exists("core:item", "otromod:queso") then ... end
+```
+
+`get` da nil si no existe la definición. Un campo que el tipo no tiene es un error del script y lo detiene, así que pregunta
+a `c.schema(tipo)` cuando no conozcas los nombres:
+
+```lua
+local campos = c.schema("core:food")
+for i = 1, #campos do
+  local f = campos[i]   -- f.name, f.type, f.required, f.min, f.max, f.one_of, f.default, f.names, f.side
+end
+```
+
+`c.types()` lista los tipos y `c.kind(id)` cuenta uno: cuántas definiciones, cuántos campos y qué se puede hacer con él.
+
+## Una cosa, varias definiciones
+
+Un objeto que se come son dos definiciones: el `core:item` y un `core:food` que lo nombra. `resolve` las reúne, se empiece
+por la que se empiece:
+
+```lua
+local carne = c.resolve("core:item", "core:raw_meat")
+-- carne.item.weight_g, carne.food.satiety, carne.bait.speed_milli
+```
+
+Las relaciones salen de lo que cada tipo declara, nunca de cómo se escribe un id:
+
+```lua
+local usos = c.referenced_by("core:item", "core:raw_meat", { kind = "core:recipe" })
+for i = 1, #usos.rows do
+  local fila = usos.rows[i]   -- fila.kind, fila.id, fila.field ("inputs")
+end
+local nombra = c.references("core:food", "core:food.raw_meat")   -- el objeto y el efecto
+```
+
+## Las listas vienen por páginas
+
+Nada entrega un tipo entero de una vez. Una página es `{ rows, total, next }`; pasa `next` como `cursor` para la siguiente.
+Una página trae 32 filas salvo que `limit` diga otra cosa, 64 como mucho.
+
+```lua
+local cursor
+repeat
+  local pagina = c.list("core:item", { limit = 64, cursor = cursor })
+  for i = 1, #pagina.rows do local id = pagina.rows[i] end
+  cursor = pagina.next
+until not cursor
+```
+
+## Encontrar sin una lista de ids
+
+```lua
+local ligeros = c.find("core:item", {
+  where = { category = "food", weight_g = { max = 500 }, tags = { has = "meat" } },
+  fields = { "weight_g", "fresh_hours" },
+  sort = "weight_g",
+  limit = 16,
+})
+```
+
+Una condición es un valor (el campo es igual a él) o una tabla con `is`, `not`, `min`, `max`, `any` (uno de una lista),
+`has` (una lista lo contiene) y `present`. `pack` y `namespace` se quedan con las definiciones de un paquete: así encuentra
+un mod lo que otro mod ha añadido. `fields = "all"` da las definiciones enteras. Las filas van por id, o por `sort` con los
+empates por id. `c.count(tipo, consulta)` solo cuenta.
+
+## De dónde viene una definición
+
+`c.origin(tipo, id)` da `{ pack, version, namespace, replaced }`. `c.packs()` lista los paquetes de la sesión y `c.pack(id)`
+dice cuántas definiciones de cada tipo aporta uno.
+
+## Límites
+
+- 32 preguntas por tic para un script y 800 para todos los scripts de una sesión juntos; `utmark.mods.budget().lookups_left`
+  dice cuántas quedan. Al pasarse, el script se detiene, como con cualquier otro límite. Pregunta una vez al cargar el script
+  o en `world.start` y guarda lo que necesites.
+- Como mucho 8 condiciones y 16 campos elegidos en una consulta.
+- Una definición que el juego oculta hasta que un jugador la descubre (algunas hazañas) no se cuenta, ni se lista, ni se da.
+- Un script lee; no cambia ninguna definición. Un mod las cambia como datos: [Contenido nuevo, variantes y cambios](Changing.es.md).
+
+## Desde una terminal
+
+`utmark-mod content` hace las mismas preguntas sin un script, sobre el juego solo o con tu mod (`--mod CARPETA`):
+
+    utmark-mod content types
+    utmark-mod content get core:food core:food.raw_meat
+    utmark-mod content resolve core:item core:raw_meat --json
+    utmark-mod content referenced_by core:item core:raw_meat
+    utmark-mod content find core:item --query '{"where":{"tags":{"has":"meat"}},"fields":["weight_g"],"sort":"weight_g"}'
+    utmark-mod content coverage

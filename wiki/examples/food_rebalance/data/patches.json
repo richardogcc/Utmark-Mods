@@ -1,0 +1,37 @@
+{
+  "patches": [
+    {
+      "target_kind": "core:food",
+      "target_id": "core:food.raw_meat",
+      "operations": [
+        {
+          "op": "subtract",
+          "field": "satiety",
+          "value": 2000
+        }
+      ]
+    },
+    {
+      "target_kind": "core:food",
+      "target_id": "core:food.cooked_meat",
+      "operations": [
+        {
+          "op": "multiply",
+          "field": "satiety",
+          "value": 1.2
+        }
+      ]
+    },
+    {
+      "target_kind": "core:food",
+      "target_id": "core:food.berries",
+      "operations": [
+        {
+          "op": "add",
+          "field": "satiety",
+          "value": 1000
+        }
+      ]
+    }
+  ]
+}

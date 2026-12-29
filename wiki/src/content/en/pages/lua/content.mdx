@@ -1,0 +1,107 @@
+---
+title: "Reading the content"
+short: "Reading the content"
+text: "A script can ask about every kind, record and field the session has loaded, the game's and those of every mod."
+order: 2
+section: lua
+---
+
+Since Lua API 1.0.0-rc.6 (Utmark 0.2.0-alpha.31) a script can ask about everything the session has loaded: the records of the game and those of every pack in use. It needs no permission, and the answers are the same for every player and on every machine of a session.
+
+## Kinds, records and fields
+
+The content is made of **kinds** (`core:item`, `core:food`, `core:recipe`…). Each kind has **records** with an id, and each record has the **fields** its kind declares. [The encyclopedia](/en/reference/) shows them all; a script reads the same.
+
+```lua
+utmark.events.on("world.start", function()
+    local meat = utmark.content.get("core:food", "core:food.raw_meat")
+    if meat then
+        utmark.log.info(meat.item .. " gives " .. meat.satiety .. " of satiety")
+    end
+    local grams = utmark.content.field("core:item", "core:raw_meat", "weight_g")
+    if grams and utmark.content.exists("core:item", "core:cooked_meat") then
+        utmark.log.info("raw meat weighs " .. grams .. " g")
+    end
+end)
+```
+
+<F n="content.get" /> gives nil when there is no such record. A field the kind does not have is a mistake of the script and stops it, so ask <F n="content.schema" /> when you do not know the names. <F n="content.types" /> lists the kinds and <F n="content.kind" /> tells one: how many records and fields it has and what may be done with it.
+
+## One thing, several records
+
+An item that can be eaten is two records: the `core:item` and a `core:food` that names it. <F n="content.resolve" /> brings them together, whichever of them you start from. The relations come from what each kind declares, never from how an id is spelled.
+
+```lua
+utmark.events.on("world.start", function()
+    local meat = utmark.content.resolve("core:item", "core:raw_meat")
+    if meat and meat.food then
+        utmark.log.info(meat.item.weight_g .. " g, " .. meat.food.satiety .. " of satiety")
+    end
+    local uses = utmark.content.referenced_by("core:item", "core:raw_meat", { kind = "core:recipe" })
+    if uses then
+        for i = 1, #uses.rows do
+            utmark.log.info(uses.rows[i].id .. " uses it in " .. uses.rows[i].field)
+        end
+    end
+end)
+```
+
+## Lists come in pages
+
+Nothing gives a whole kind at once. A page is `{ rows, total, next }`: pass `next` as `cursor` for the following one. A page has 32 rows unless `limit` says otherwise, and 64 at most.
+
+```lua
+utmark.events.on("world.start", function()
+    local cursor
+    repeat
+        local page = utmark.content.list("core:item", { limit = 64, cursor = cursor })
+        for i = 1, #page.rows do
+            utmark.log.info(page.rows[i])
+        end
+        cursor = page.next
+    until not cursor
+end)
+```
+
+## Finding without a list of ids
+
+```lua
+utmark.events.on("world.start", function()
+    local light = utmark.content.find("core:item", {
+        where = { category = "food", weight_g = { max = 500 }, tags = { has = "meat" } },
+        fields = { "weight_g", "fresh_hours" },
+        sort = "weight_g",
+        limit = 16,
+    })
+    for i = 1, #light.rows do
+        utmark.log.info(light.rows[i].id .. " " .. light.rows[i].weight_g .. " g")
+    end
+end)
+```
+
+A condition is a value (the field equals it) or a table of `is`, `not`, `min`, `max`, `any` (one of a list), `has` (a list holds it) and `present`. `pack` and `namespace` keep the records of one pack, which is how a mod finds what another mod added. `fields = "all"` gives whole records. Rows are ordered by id, or by `sort` with ties by id. <F n="content.count" /> only counts.
+
+## Where a record is from
+
+<F n="content.origin" /> tells the pack, its version and its namespace, and whether another pack replaced or changed the record. <F n="content.packs" /> lists the packs of the session and <F n="content.pack" /> tells how many records of each kind one of them gives.
+
+## Limits
+
+- 32 questions a tick for a script and 800 for all the scripts of a session together. <F n="mods.budget" /> tells what is left. Past it the script stops, as with [any other limit](/en/lua/limits/). Ask once on `world.start` and keep what you need.
+- At most 8 conditions and 16 chosen fields in a query.
+- A record the game keeps hidden until a player finds it is not told, listed or counted.
+- A script reads; it does not change a record. A mod changes records as data: [New content and changes](/en/lua/changes/).
+
+## From a terminal
+
+`utmark-mod content` asks the same questions without a script, over the game alone or with your mod (`--mod FOLDER`):
+
+```sh
+utmark-mod content types
+utmark-mod content get core:food core:food.raw_meat
+utmark-mod content resolve core:item core:raw_meat --json
+utmark-mod content referenced_by core:item core:raw_meat
+utmark-mod content coverage
+```
+
+[How far the API reaches](/en/lua/coverage/) counts it kind by kind.

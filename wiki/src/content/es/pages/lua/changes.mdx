@@ -1,0 +1,106 @@
+---
+title: "Contenido nuevo, variantes y cambios"
+short: "Contenido nuevo y cambios"
+text: "Un mod añade registros, hace variantes de lo que existe y cambia valores sueltos del juego como datos, y el juego avisa cuando dos mods chocan."
+order: 3
+section: lua
+---
+
+Un mod añade contenido, hace variantes de lo que existe y cambia los valores del juego **como datos**, en los archivos JSON de su carpeta `data`. El juego los aplica al cargar los paquetes, antes de que arranque ningún script, igual en todos los equipos. Necesita Utmark 0.2.0-alpha.31 o posterior; `utmark-mod validate` lo dice cuando un mod lo usa.
+
+## Un registro nuevo
+
+Un registro de cualquier tipo que los admita, con un id en el espacio de nombres de tu paquete. [La página de cobertura](/es/lua/coverage/#tipo-a-tipo) dice qué tipos los admiten.
+
+```json file="data/records.json"
+{
+  "core:item": [{ "id": "pantry:stew", "name": "pantry:item.stew", "weight_g": 640, "tags": ["meat"] }],
+  "core:food": [{ "id": "pantry:food.stew", "item": "pantry:stew", "satiety": 9000 }]
+}
+```
+
+Una cosa con varias caras (un hacha es un objeto, una herramienta y un arma) es un registro de cada tipo, y cada uno nombra el objeto. [El editor de registros](/es/tools/record/) los escribe a partir de un formulario.
+
+## Una variante
+
+`"derive"` parte de otro registro del mismo tipo y escribe tus campos encima. `null` quita un campo opcional.
+
+```json file="data/records.json"
+{ "core:item": [{ "id": "pantry:broth", "derive": "pantry:stew", "weight_g": 300 }] }
+```
+
+La variante es un registro propio: se queda con lo que tenga la base en la versión del juego que la carga, y después nada las une. La base puede ser del juego o de otro mod; nombra ese mod en `dependencies`. Un círculo de variantes, o una base que no está, deja el paquete fuera con el motivo.
+
+## Un cambio
+
+La clave `"patches"` cambia registros del juego o de otros mods sin copiarlos. [El generador de parches](/es/tools/patch/) escribe este archivo por ti.
+
+```json file="data/patches.json"
+{
+  "patches": [
+    {
+      "target_kind": "core:food",
+      "target_id": "core:food.raw_meat",
+      "operations": [{ "op": "add", "field": "satiety", "value": 500 }]
+    },
+    {
+      "target_kind": "core:item",
+      "target_id": "core:stone_axe",
+      "operations": [
+        { "op": "multiply", "field": "durability", "value": 1.5 },
+        { "op": "add_tag", "value": "sturdy" }
+      ]
+    }
+  ]
+}
+```
+
+| Operación | Qué hace | `value` |
+|---|---|---|
+| `set` | escribe el campo; `null` quita uno opcional | el valor nuevo |
+| `add`, `subtract`, `multiply` | aritmética sobre un número; un entero sigue siendo entero, redondeado al más cercano | un número |
+| `clamp` | mantiene un número entre dos límites | `{ "min": 1, "max": 10 }`, uno o los dos |
+| `append` | añade una entrada a una lista | la entrada |
+| `remove` | quita entradas de una lista; una tabla coincide con las entradas que tienen sus campos | la entrada o una parte de ella |
+| `replace` | cambia una entrada de una lista por otra | `{ "old": …, "new": … }` |
+| `add_tag`, `remove_tag` | lo mismo para `tags`, o para la lista que nombre `field` | la etiqueta |
+
+Como mucho 32 operaciones en un parche. Después de tus parches el registro tiene que seguir siendo válido para su tipo, o el paquete se queda fuera con el motivo. Un parche sobre un registro que no está cargado se omite con una nota, de modo que un paquete puede ajustar un mod que puede estar o no.
+
+No todos los campos se pueden cambiar. La página de cada tipo dice de cada campo si un parche puede cambiarlo libremente, solo añadirle, o no tocarlo. Son fijos el id, el campo que une un alimento o un arma con su objeto, y los tipos de los que el juego mantiene un único registro, como el calendario o las constantes del cuerpo: esos se sustituyen enteros.
+
+## Cuando dos mods cambian lo mismo
+
+El orden es siempre el mismo: un mod va detrás de aquellos de los que depende, y después por id. Sumar y restar, multiplicar, añadir entradas y añadir etiquetas dan el mismo resultado en cualquier orden, así que dos mods de ese tipo simplemente se acumulan.
+
+Cualquier otra cosa sobre el mismo campo es un **conflicto**. El mod posterior tiene la última palabra, y el juego, el launcher y `utmark-mod content conflicts` dicen qué mods, qué campo, los dos valores y el que queda. Para resolverlo, nombra el otro mod en tus `dependencies`, de modo que el tuyo vaya el último a propósito, o quita uno de los dos.
+
+## Ver qué ha pasado
+
+```sh
+utmark-mod content diff --mod CARPETA
+utmark-mod content explain core:item core:stone_axe --mod CARPETA
+utmark-mod content conflicts --mod CARPETA --beside OTRA
+```
+
+Desde un script, <F n="content.original" /> es el registro antes de cualquier cambio, <F n="content.changes" /> los cambios uno a uno y <F n="content.conflicts" /> los de la sesión. <F n="content.get" /> devuelve siempre el valor que usa el juego.
+
+```lua
+utmark.events.on("world.start", function()
+    local was = utmark.content.original("core:food", "core:food.raw_meat")
+    local is = utmark.content.get("core:food", "core:food.raw_meat")
+    if was and is and was.satiety ~= is.satiety then
+        utmark.log.info("raw meat went from " .. was.satiety .. " to " .. is.satiety)
+    end
+    local clashes = utmark.content.conflicts()
+    for i = 1, #clashes.rows do
+        utmark.log.info(clashes.rows[i].text)
+    end
+end)
+```
+
+## Lo que un script no puede hacer
+
+Un script no puede crear ni cambiar un registro mientras el juego está en marcha. Los registros quedan fijados y se comparan entre los equipos de una sesión antes de que arranquen los scripts, para que todos jueguen con los mismos valores. Escribe el registro como datos; para responder a lo que ocurre al jugar, como comer, fabricar o desgastar, mira [Ajustar mientras se juega](/es/lua/adjusting/).
+
+Al quitar el mod vuelven todos los valores: no se escribe nada en el juego ni en el mundo guardado.

@@ -1,0 +1,107 @@
+---
+title: "Leer el contenido"
+short: "Leer el contenido"
+text: "Un script puede preguntar por todos los tipos, registros y campos que ha cargado la sesión, los del juego y los de cada mod."
+order: 2
+section: lua
+---
+
+Desde la API de Lua 1.0.0-rc.6 (Utmark 0.2.0-alpha.31) un script puede preguntar por todo lo que ha cargado la sesión: los registros del juego y los de cada paquete en uso. No necesita permiso, y las respuestas son las mismas para todos los jugadores y en todos los equipos de una sesión.
+
+## Tipos, registros y campos
+
+El contenido se compone de **tipos** (`core:item`, `core:food`, `core:recipe`…). Cada tipo tiene **registros** con un id, y cada registro tiene los **campos** que declara su tipo. [La enciclopedia](/es/reference/) los muestra todos; un script lee lo mismo.
+
+```lua
+utmark.events.on("world.start", function()
+    local meat = utmark.content.get("core:food", "core:food.raw_meat")
+    if meat then
+        utmark.log.info(meat.item .. " gives " .. meat.satiety .. " of satiety")
+    end
+    local grams = utmark.content.field("core:item", "core:raw_meat", "weight_g")
+    if grams and utmark.content.exists("core:item", "core:cooked_meat") then
+        utmark.log.info("raw meat weighs " .. grams .. " g")
+    end
+end)
+```
+
+<F n="content.get" /> devuelve nil si no existe ese registro. Un campo que el tipo no tiene es un error del script y lo detiene, así que pregunta a <F n="content.schema" /> cuando no conozcas los nombres. <F n="content.types" /> enumera los tipos y <F n="content.kind" /> describe uno: cuántos registros y campos tiene y qué se puede hacer con él.
+
+## Una cosa, varios registros
+
+Un objeto que se come son dos registros: el `core:item` y un `core:food` que lo nombra. <F n="content.resolve" /> los reúne, empieces por el que empieces. Las relaciones salen de lo que declara cada tipo, nunca de cómo se escribe un id.
+
+```lua
+utmark.events.on("world.start", function()
+    local meat = utmark.content.resolve("core:item", "core:raw_meat")
+    if meat and meat.food then
+        utmark.log.info(meat.item.weight_g .. " g, " .. meat.food.satiety .. " of satiety")
+    end
+    local uses = utmark.content.referenced_by("core:item", "core:raw_meat", { kind = "core:recipe" })
+    if uses then
+        for i = 1, #uses.rows do
+            utmark.log.info(uses.rows[i].id .. " uses it in " .. uses.rows[i].field)
+        end
+    end
+end)
+```
+
+## Las listas vienen por páginas
+
+Nada devuelve un tipo entero de una vez. Una página es `{ rows, total, next }`: pasa `next` como `cursor` para la siguiente. Una página tiene 32 filas salvo que `limit` diga otra cosa, y 64 como mucho.
+
+```lua
+utmark.events.on("world.start", function()
+    local cursor
+    repeat
+        local page = utmark.content.list("core:item", { limit = 64, cursor = cursor })
+        for i = 1, #page.rows do
+            utmark.log.info(page.rows[i])
+        end
+        cursor = page.next
+    until not cursor
+end)
+```
+
+## Buscar sin una lista de ids
+
+```lua
+utmark.events.on("world.start", function()
+    local light = utmark.content.find("core:item", {
+        where = { category = "food", weight_g = { max = 500 }, tags = { has = "meat" } },
+        fields = { "weight_g", "fresh_hours" },
+        sort = "weight_g",
+        limit = 16,
+    })
+    for i = 1, #light.rows do
+        utmark.log.info(light.rows[i].id .. " " .. light.rows[i].weight_g .. " g")
+    end
+end)
+```
+
+Una condición es un valor (el campo es igual a él) o una tabla con `is`, `not`, `min`, `max`, `any` (uno de una lista), `has` (una lista lo contiene) y `present`. `pack` y `namespace` dejan solo los registros de un paquete, y así un mod encuentra lo que ha añadido otro. `fields = "all"` devuelve registros enteros. Las filas van ordenadas por id, o por `sort` con desempate por id. <F n="content.count" /> solo cuenta.
+
+## De dónde viene un registro
+
+<F n="content.origin" /> dice el paquete, su versión y su espacio de nombres, y si otro paquete ha sustituido o cambiado el registro. <F n="content.packs" /> enumera los paquetes de la sesión y <F n="content.pack" /> dice cuántos registros de cada tipo aporta uno de ellos.
+
+## Límites
+
+- 32 preguntas por tick para un script y 800 para todos los scripts de una sesión juntos. <F n="mods.budget" /> dice cuántas quedan. Pasado ese número el script se detiene, como con [cualquier otro límite](/es/lua/limits/). Pregunta una vez en `world.start` y guarda lo que necesites.
+- Como mucho 8 condiciones y 16 campos elegidos en una consulta.
+- Un registro que el juego mantiene oculto hasta que un jugador lo encuentra no se cuenta, ni se enumera, ni se devuelve.
+- Un script lee; no cambia un registro. Un mod cambia registros como datos: [Contenido nuevo y cambios](/es/lua/changes/).
+
+## Desde un terminal
+
+`utmark-mod content` hace las mismas preguntas sin un script, sobre el juego solo o con tu mod (`--mod CARPETA`):
+
+```sh
+utmark-mod content types
+utmark-mod content get core:food core:food.raw_meat
+utmark-mod content resolve core:item core:raw_meat --json
+utmark-mod content referenced_by core:item core:raw_meat
+utmark-mod content coverage
+```
+
+[Hasta dónde llega la API](/es/lua/coverage/) lo cuenta tipo a tipo.

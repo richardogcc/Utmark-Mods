@@ -55,6 +55,7 @@ const range = (min?: number, max?: number): string | undefined =>
               </td>
               <td>
                 {fieldDoc(lang, kind, f)}
+                {!e && <small>{t(lang, !decl.levels.patch || f.patch === 'fixed' ? 'patchFixed' : f.patch === 'extend' ? 'patchExtend' : 'patchFree')}</small>}
                 {!e && f.one_of && (
                   <small>
                     {f.one_of.map((o, i) => (

@@ -88,7 +88,7 @@ const raise = (what: string): never => {
 };
 
 const written = (title: string, says: string, paths: string[]): string => [head(title, says), ...paths.map((p) => plain('en', p))].join('\n\n');
-const guides = (): string[] => [...PAGES.start.map(([p]) => p), 'assistants', 'lua', 'lua/limits', ...PAGES.publish.map(([p]) => p)];
+const guides = (): string[] => [...PAGES.start.map(([p]) => p), 'assistants', 'lua', 'lua/content', 'lua/changes', 'lua/adjusting', 'lua/coverage', 'lua/limits', ...PAGES.publish.map(([p]) => p)];
 
 export const PARTS: Record<string, readonly [says: string, make: () => string]> = {
   api: ['every function, event, structure, permission and limit, compact', api],
@@ -114,6 +114,7 @@ Rules for whoever writes a mod with this site:
 - Use only ids that are in ${SITE}/reference/ids.json or in the mod itself. Never deduce one from a name.
 - Use only functions and events that are in ${SITE}/reference/functions.json and events.json. There is no string, table, math, os, io, print, pcall or pairs.
 - Ask in lua.json for the permission of each function that is used, and for no other.
+- To read what the game has, use utmark.content (no permission). To change a record, write a patch in data/patches.json; a script cannot write records. To change a number while the game runs, use utmark.modify inside one of the points of coverage.json, with the permission balance.
 - Respect side (server, client, both) and when (some functions work only inside certain events).
 - In data/*.json the lists are named by the whole kind: "core:item", not "item". The mod's own records take its own pack id.
 - pack.json: "api": 1 and "dependencies": {"core": "^0.1.0"}. mod.json: "gameVersion": ">=0.2.0", which cannot name an alpha. lua.json: "api" is the oldest version that has every function used.
@@ -137,6 +138,7 @@ ${Object.entries(PARTS).map(([id, [says]]) => `- [${id}](${SITE}/llms/${id}.txt)
 - [functions.json](${SITE}/reference/functions.json), [events.json](${SITE}/reference/events.json), [types.json](${SITE}/reference/types.json), [permissions.json](${SITE}/reference/permissions.json), [limits.json](${SITE}/reference/limits.json)
 - [ids.json](${SITE}/reference/ids.json): every id with its name
 - [capabilities.json](${SITE}/reference/capabilities.json): what a mod can do with each kind of record
+- [coverage.json](${SITE}/reference/coverage.json): for each kind, whether a script can read it, a pack add to it or patch it, which fields a patch may change, and the points at which a script may adjust a number
 - [compatibility.json](${SITE}/reference/compatibility.json): versions and platforms
 - [utmark.lua](${SITE}/reference/utmark.lua): the API as types for an editor
 - [data.schema.json](${SITE}/reference/schemas/data.schema.json), [pack](${SITE}/reference/schemas/pack.schema.json), [mod](${SITE}/reference/schemas/mod.schema.json), [lua](${SITE}/reference/schemas/lua.schema.json)

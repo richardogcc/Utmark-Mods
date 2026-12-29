@@ -17,6 +17,7 @@ const groups: [string, Row[]][] = [
     [
       ['tools/template', p('New mod', 'Mod nuevo'), p('The whole folder with your name, your licence and the first files, ready to download.', 'La carpeta entera con tu nombre, tu licencia y los primeros archivos, lista para descargar.')],
       ['tools/record', p('Record editor', 'Editor de registros'), p('Items, recipes, pieces, animals: a form for each kind, blank or starting from one of the game.', 'Objetos, recetas, piezas, animales: un formulario para cada tipo, en blanco o a partir de uno del juego.'), '?kind=core:recipe&from=core:bearded_axe', p('A recipe like that of the bearded axe', 'Una receta como la del hacha barbada')],
+      ['tools/patch', p('Patch maker', 'Generador de parches'), p('Change a number or a list of a record of the game without replacing it, operation by operation.', 'Cambia un número o una lista de un registro del juego sin sustituirlo, operación a operación.'), '?kind=core:food&id=core:food.raw_meat', p('Raw meat that feeds less', 'Carne cruda que alimenta menos')],
       ['tools/validator', p('File checker', 'Comprobador de archivos'), p('What is wrong in a file or in a folder, on which line, and what to write there.', 'Qué está mal en un archivo o en una carpeta, en qué línea, y qué escribir en su lugar.')],
     ],
   ],
@@ -28,6 +29,7 @@ const groups: [string, Row[]][] = [
       ['tools/relations', p('Relations', 'Relaciones'), p('What each thing comes from and where it goes, thread by thread.', 'De qué sale cada cosa y adónde va, hilo a hilo.'), '?id=core:cordage', p('Cordage', 'El cordel')],
       ['reference/recipes/explorer', p('Recipe explorer', 'Explorador de recetas'), p('What can be made with what you have.', 'Qué se puede hacer con lo que tienes.')],
       ['reference/items', p('Item explorer', 'Explorador de objetos'), p('Every item, sifted by what it is for, how it is got and what it weighs.', 'Todos los objetos, filtrados por su uso, por cómo se consiguen y por su peso.')],
+      ['tools/content', p('Content explorer for Lua', 'Explorador de contenido para Lua'), p('Any record as a script reads it with utmark.content, with the lines of Lua that read it.', 'Cualquier registro tal como lo lee un script con utmark.content, con las líneas de Lua que lo leen.'), '?kind=core:food&id=core:food.raw_meat', p('Raw meat', 'La carne cruda')],
       ['lua/functions', p('Functions of Lua', 'Funciones de Lua'), p('By permission, side, version and what they do.', 'Por permiso, lado, versión y lo que hacen.')],
     ],
   ],

@@ -1,5 +1,15 @@
 [
   {
+    "date": "2026-12-29", "to": "lua/content",
+    "en": { "title": "Lua reads all the content", "text": "From Utmark 0.2.0-alpha.31 (Lua API 1.0.0-rc.6), utmark.content reads every record the session has loaded, of the game and of the mods in use, with no permission. The content explorer writes the script for you." },
+    "es": { "title": "Lua lee todo el contenido", "text": "Desde Utmark 0.2.0-alpha.31 (API de Lua 1.0.0-rc.6), utmark.content lee cada registro que la partida tiene cargado, del juego y de los mods en uso, sin permiso. El explorador de contenido te escribe el script." }
+  },
+  {
+    "date": "2026-12-29", "to": "lua/changes",
+    "en": { "title": "Variants, patches and adjusting while playing", "text": "A mod can derive a record, patch single values and, with the permission balance, adjust numbers while the game is played. Two mods on one value are told as a conflict. The patch maker and the coverage page say what each field allows." },
+    "es": { "title": "Variantes, parches y ajustes en marcha", "text": "Un mod puede derivar un registro, cambiar valores sueltos y, con el permiso balance, ajustar números mientras se juega. Dos mods sobre un mismo valor se avisan como conflicto. El generador de parches y la página de cobertura dicen qué admite cada campo." }
+  },
+  {
     "date": "2026-12-29", "to": "tutorials/versions-and-migration",
     "en": { "title": "compare, for every mod", "text": "From Utmark 0.2.0-alpha.30, utmark-mod compare also works for mods without a script, and for folders as well as packages." },
     "es": { "title": "compare, para cualquier mod", "text": "Desde Utmark 0.2.0-alpha.30, utmark-mod compare sirve también para mods sin script, y para carpetas además de paquetes." }

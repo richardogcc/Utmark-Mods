@@ -45,7 +45,11 @@ export const PAGES = {
     ['lua/functions', 'Functions', 'Funciones'],
     ['lua/events', 'Events', 'Eventos'],
     ['lua/permissions', 'Permissions', 'Permisos'],
+    ['lua/content', 'Reading the content', 'Leer el contenido'],
+    ['lua/changes', 'New content and changes', 'Contenido nuevo y cambios'],
+    ['lua/adjusting', 'Adjusting while playing', 'Ajustar mientras se juega'],
     ['lua/limits', 'Limits', 'Límites'],
+    ['lua/coverage', 'API coverage', 'Cobertura de la API'],
     ['types', 'Types and structures', 'Tipos y estructuras'],
   ],
   tools: [
@@ -56,6 +60,8 @@ export const PAGES = {
     ['tools/template', 'New mod', 'Mod nuevo'],
     ['tools/record', 'Record editor', 'Editor de registros'],
     ['tools/validator', 'File checker', 'Comprobador de archivos'],
+    ['tools/patch', 'Patch maker', 'Generador de parches'],
+    ['tools/content', 'Content explorer for Lua', 'Explorador de contenido para Lua'],
   ],
   publish: [
     ['publishing', 'Publish your mod', 'Publica tu mod'],

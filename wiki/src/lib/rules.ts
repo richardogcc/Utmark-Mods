@@ -14,6 +14,8 @@ export const rules = (l: Lang): Rules => ({
     class: k.class,
     url: kindUrl(l, k.id),
     file: fileOf(k.id),
+    closed: k.closed,
+    patch: k.levels.patch,
     fields: k.fields.map(({ presentation: _, ...f }) => ({ ...f, doc: fieldDoc(l, k.id, f) })),
   })),
   ids: Object.fromEntries(kinds.map((k) => [k.id, entries(k.id).map((e) => [e.rec.id, name(l, e), picture(e) ?? 0])])),

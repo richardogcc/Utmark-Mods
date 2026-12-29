@@ -1,0 +1,16 @@
+{
+  "format": 1,
+  "name": {
+    "en": "Salted Meat",
+    "es": "Carne en salazón"
+  },
+  "summary": {
+    "en": "Sets what raw meat feeds to 9000.",
+    "es": "Fija lo que alimenta la carne cruda en 9000."
+  },
+  "author": "Utmark",
+  "category": "other",
+  "multiplayer": "required",
+  "license": "CC0-1.0",
+  "gameVersion": ">=0.2.0"
+}

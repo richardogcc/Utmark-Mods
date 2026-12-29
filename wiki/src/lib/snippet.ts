@@ -44,3 +44,16 @@ export function json(v: Json, indent = ''): string {
     return `{\n${Object.entries(v).map(([k, x]) => `${deeper}${JSON.stringify(k)}: ${json(x, deeper)}`).join(',\n')}\n${indent}}`;
   return one;
 }
+
+/** The lines of Lua that read a record, with a number of its own when it has one. */
+export function luaRead(e: Entry, note: string): string {
+  const decl = kindDecl(e.kind);
+  const f = decl.fields.find((x) => (x.type === 'integer' || x.type === 'number') && typeof e.rec[x.name] === 'number');
+  return [
+    `-- ${note}`,
+    'utmark.events.on("world.start", function()',
+    `    local rec = utmark.content.get(${JSON.stringify(e.kind)}, ${JSON.stringify(e.rec.id)})`,
+    f ? `    if rec then utmark.log.info(${JSON.stringify(`${f.name}: `)} .. rec.${f.name}) end` : `    if rec then utmark.log.info(${JSON.stringify(`${e.rec.id} is loaded`)}) end`,
+    'end)',
+  ].join('\n');
+}

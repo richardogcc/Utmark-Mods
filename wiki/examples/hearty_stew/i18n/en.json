@@ -1,0 +1,8 @@
+{
+  "hearty_stew:title": "Hearty Stew",
+  "hearty_stew:item.stew.name": "Hearty stew",
+  "hearty_stew:item.stew.description": "Thick, hot and heavy. It stays with you.",
+  "hearty_stew:effect.warmed.name": "Warmed through",
+  "hearty_stew:effect.warmed.description": "The stew keeps the cold out for a while.",
+  "hearty_stew:recipe.stew.name": "Hearty stew"
+}

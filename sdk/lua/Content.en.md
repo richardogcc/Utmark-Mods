@@ -1,0 +1,108 @@
+# Reading the content · utmark.content
+
+[SDK](README.md) · [Castellano](Content.es.md) · [API](API.en.md)
+
+Since Lua API 1.0.0-rc.6 a script can ask about everything the session has loaded: the game's records and those of every
+pack in use. It needs no permission. The answers are the same for every player and on every machine of a session.
+
+## Kinds, records and fields
+
+The content is made of **kinds** (`core:item`, `core:food`, `core:recipe`...). Each kind has **records** with an id, and each
+record has the **fields** its kind declares.
+
+```lua
+local c = utmark.content
+
+local meat = c.get("core:food", "core:food.raw_meat")
+-- meat.item == "core:raw_meat", meat.satiety == 7000, meat.effect == "core:queasy"
+
+local grams = c.field("core:item", "core:raw_meat", "weight_g")
+if c.exists("core:item", "othermod:cheese") then ... end
+```
+
+`get` gives nil when there is no such record. A field the kind does not have is a mistake in the script and stops it, so
+ask `c.schema(kind)` when you do not know the names:
+
+```lua
+local fields = c.schema("core:food")
+for i = 1, #fields do
+  local f = fields[i]   -- f.name, f.type, f.required, f.min, f.max, f.one_of, f.default, f.names, f.side
+end
+```
+
+`c.types()` lists the kinds and `c.kind(id)` tells one: how many records, how many fields and what may be done with it.
+
+## One thing, several records
+
+An item that can be eaten is two records: the `core:item` and a `core:food` that names it. `resolve` brings them together,
+whichever of them you start from:
+
+```lua
+local meat = c.resolve("core:item", "core:raw_meat")
+-- meat.item.weight_g, meat.food.satiety, meat.bait.speed_milli
+```
+
+The relations come from what each kind declares, never from how an id is spelled:
+
+```lua
+local uses = c.referenced_by("core:item", "core:raw_meat", { kind = "core:recipe" })
+for i = 1, #uses.rows do
+  local row = uses.rows[i]   -- row.kind, row.id, row.field ("inputs")
+end
+local names = c.references("core:food", "core:food.raw_meat")   -- the item and the effect
+```
+
+## Lists come in pages
+
+Nothing gives a whole kind at once. A page is `{ rows, total, next }`; pass `next` as `cursor` for the following one. A page
+has 32 rows unless `limit` says otherwise, 64 at most.
+
+```lua
+local cursor
+repeat
+  local page = c.list("core:item", { limit = 64, cursor = cursor })
+  for i = 1, #page.rows do local id = page.rows[i] end
+  cursor = page.next
+until not cursor
+```
+
+## Finding without a list of ids
+
+```lua
+local light = c.find("core:item", {
+  where = { category = "food", weight_g = { max = 500 }, tags = { has = "meat" } },
+  fields = { "weight_g", "fresh_hours" },
+  sort = "weight_g",
+  limit = 16,
+})
+```
+
+A condition is a value (the field equals it) or a table of `is`, `not`, `min`, `max`, `any` (one of a list), `has` (a list
+holds it) and `present`. `pack` and `namespace` keep the records of one pack, which is how a mod finds what another mod
+added. `fields = "all"` gives whole records. Rows are ordered by id, or by `sort` with ties by id. `c.count(kind, query)`
+only counts.
+
+## Where a record is from
+
+`c.origin(kind, id)` gives `{ pack, version, namespace, replaced }`. `c.packs()` lists the packs of the session and
+`c.pack(id)` tells how many records of each kind one of them gives.
+
+## Limits
+
+- 32 questions a tick for a script and 800 for all the scripts of a session together; `utmark.mods.budget().lookups_left`
+  tells what is left. Past it the script stops, as with any other limit. Ask once when the script loads or on `world.start`
+  and keep what you need.
+- At most 8 conditions and 16 chosen fields in a query.
+- A record the game keeps hidden until a player finds it (some deeds) is not told, listed or counted.
+- A script reads; it does not change a record. A mod changes records as data: [New content, variants and changes](Changing.en.md).
+
+## From a terminal
+
+`utmark-mod content` asks the same questions without a script, over the game alone or with your mod (`--mod FOLDER`):
+
+    utmark-mod content types
+    utmark-mod content get core:food core:food.raw_meat
+    utmark-mod content resolve core:item core:raw_meat --json
+    utmark-mod content referenced_by core:item core:raw_meat
+    utmark-mod content find core:item --query '{"where":{"tags":{"has":"meat"}},"fields":["weight_g"],"sort":"weight_g"}'
+    utmark-mod content coverage

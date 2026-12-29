@@ -1,6 +1,7 @@
 // The whole folder of a mod, or as much of it as there is.
 import { JsonError, type Read, readJson } from './json.ts';
 import { checkMod, checkPack } from './manifests.ts';
+import type { Target } from './patches.ts';
 import { type Named, checkAll, checkData, checkTexts } from './records.ts';
 import { checkLua, checkScripts } from './script.ts';
 import { Desk, type Files, type Lang, type Problem, type Rules } from './types.ts';
@@ -44,10 +45,11 @@ export function check(files: Files, rules: Rules, lang: Lang): Report {
   if (m) checkMod(d, ...m, pack);
   const script = l && checkLua(d, ...l, pack);
   const seen = new Set<string>();
-  const records: Named[] = [...reads].filter(([f]) => f.startsWith('data/')).flatMap(([f, r]) => checkData(d, f, r, pack, seen));
+  const targets: Target[] = [];
+  const records: Named[] = [...reads].filter(([f]) => f.startsWith('data/')).flatMap(([f, r]) => checkData(d, f, r, pack, seen, targets));
   const english = checkTexts(d, reads, pack);
   // Alone, a file cannot be blamed for texts that nobody has given.
-  checkAll(d, records, reads, files.has('i18n/en.json') || files.has('mod.json') ? pack : undefined, english);
+  checkAll(d, records, reads, files.has('i18n/en.json') || files.has('mod.json') ? pack : undefined, english, targets);
   checkScripts(d, files, script);
   if (files.has('mod.json') && !files.has('pack.json')) d.no('pack.json', undefined, 'it is missing: without it the game does not see the mod', 'falta: sin él, el juego no ve el mod');
   if (files.has('pack.json') && files.size > 1 && !files.has('mod.json')) d.look('mod.json', undefined, 'it is missing: the Launcher will show only the id, and it is needed to publish', 'falta: el Launcher solo mostrará el id, y hace falta para publicar');

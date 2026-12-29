@@ -1,0 +1,15 @@
+{
+  "patches": [
+    {
+      "target_kind": "core:item",
+      "target_id": "core:stone_axe",
+      "operations": [
+        {
+          "op": "multiply",
+          "field": "durability",
+          "value": 1.5
+        }
+      ]
+    }
+  ]
+}

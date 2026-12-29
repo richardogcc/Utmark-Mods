@@ -12,7 +12,7 @@ const { lang } = Astro.props;
 const title = pick(lang, 'Permissions', 'Permisos');
 const text = pick(lang, 'What a script may touch is written in lua.json, and the player reads it before accepting the mod.', 'Lo que un script puede tocar está escrito en lua.json, y el jugador lo lee antes de aceptar el mod.');
 const uses = (id: string): number => lua.functions.filter((f) => f.permission === id).length;
-const sample = '{\n  "api": "1.0.0-rc.5",\n  "scope": "server",\n  "revision": 1,\n  "entries": ["scripts/main.lua"],\n  "permissions": ["inventory", "storage"],\n  "settings": {}\n}';
+const sample = '{\n  "api": "' + lua.api + '",\n  "scope": "server",\n  "revision": 1,\n  "entries": ["scripts/main.lua"],\n  "permissions": ["inventory", "storage"],\n  "settings": {}\n}';
 ---
 
 <Base lang={lang} path="lua/permissions" title={title} text={text} shelf="lua" crumbs={[{ href: page(lang, 'lua'), text: pick(lang, 'Lua API', 'API de Lua') }]}>
