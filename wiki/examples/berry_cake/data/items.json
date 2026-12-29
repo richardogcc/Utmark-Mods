@@ -1,0 +1,26 @@
+{
+  "core:item": [
+    {
+      "id": "berry_cake:dough",
+      "name": "berry_cake:item.dough",
+      "description": "berry_cake:item.dough.info",
+      "category": "material",
+      "weight_g": 300,
+      "stack_max": 10,
+      "tags": ["ingredient"],
+      "fresh_hours": 48,
+      "spoils_to": "core:spoiled_food"
+    },
+    {
+      "id": "berry_cake:cake",
+      "name": "berry_cake:item.cake",
+      "description": "berry_cake:item.cake.info",
+      "category": "food",
+      "weight_g": 220,
+      "stack_max": 10,
+      "tags": ["food"],
+      "fresh_hours": 240,
+      "spoils_to": "core:spoiled_food"
+    }
+  ]
+}

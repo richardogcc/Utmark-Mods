@@ -1,0 +1,16 @@
+{
+  "format": 1,
+  "name": {
+    "en": "Four gods",
+    "es": "Cuatro dioses"
+  },
+  "summary": {
+    "en": "Small gifts when the favour of a god moves.",
+    "es": "Pequeños regalos cuando se mueve el favor de un dios."
+  },
+  "author": "Utmark",
+  "category": "mythology",
+  "multiplayer": "required",
+  "gameVersion": ">=0.2.0",
+  "license": "CC0-1.0"
+}

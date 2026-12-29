@@ -1,0 +1,61 @@
+---
+title: "Tala"
+text: "Derribar árboles golpe a golpe, trocear el tronco y llevar la madera a casa."
+alt: "Un tronco derribado y troceado en la linde del bosque"
+order: 3
+picture: survival-timber
+kinds: ["flora", "tool", "item"]
+functions: ["survival.exert", "combat.damage", "inventory.give", "inventory.wear", "random.chance"]
+events: ["core:flora.struck", "gather.before_bonus", "gather.reward", "core:pile.taken"]
+see: ["mining", "building", "crafting", "world-generation"]
+---
+
+Cada árbol del bosque es un registro de <K k="flora">flora</K> repartido por el generador. Unos ceden en pocos golpes y otros gastan un hacha.
+
+## Cómo funciona
+
+Cada golpe de una herramienta que tala suma trabajo al árbol. Cuando la suma llega a lo que pide su tamaño, cae y deja un tocón, ramas y un tronco que se vuelve a cortar.
+
+```text
+golpes = techo(strike_work × tamaño / chop)
+```
+
+`strike_work` es el trabajo de un árbol de tamaño 1, el tamaño cambia de un árbol a otro y `chop` es lo que hace la herramienta en cada golpe. La madera queda en el suelo, en montones que puede recoger cualquiera. A los pocos días salen brotes y plántulas donde se cortó un árbol.
+
+## Qué datos utiliza
+
+<Table k="tool" f="chop,swing_ticks,stamina,reach_mm" ids="tool.stone_axe,tool.bearded_axe" />
+
+<Table k="flora" f="height_mm,strike_work,strike_tools" ids="pine,spruce,birch" />
+
+## Qué puede hacer un mod
+
+- **Consultar** qué hizo cada golpe en <E n="core:flora.struck" />: especie, trabajo hecho y necesario, y si cedió.
+- **Añadir** hachas, dando a un objeto un registro de <K k="tool">herramienta</K> con `chop`, y árboles, con un registro de flora que diga dónde crecen.
+- **Dar un extra** en <E n="gather.reward" /> con <F n="inventory.give" />, o vetar los extras de todos los mods en <E n="gather.before_bonus" /> con <F n="events.cancel" />. La madera propia del juego no se toca nunca.
+- **Cansar o herir** un poco a quien trabaja, con <F n="survival.exert" /> y <F n="combat.damage" />.
+
+## Eventos y permisos
+
+`core:flora.struck` sirve igual para árboles, piedras, tierra y vetas: `tool_work` dice cuál. Las recompensas piden <P n="inventory" /> y el esfuerzo <P n="survival" />.
+
+## Restricciones
+
+- Los árboles nuevos solo aparecen en mundos creados con el mod, porque el bosque lo decide la semilla.
+- Un script no puede derribar un árbol ni hacer que crezca.
+- Los efectos sobre el cuerpo comparten un descanso: un cambio por segundo y jugador.
+
+## En cooperativo y en la partida guardada
+
+Dos jugadores pueden golpear el mismo árbol y su trabajo se suma. El mundo guarda los árboles caídos, los tocones y la madera cortada.
+
+## Ejemplo
+
+El trabajo cansa más a quien ya está agotado. De [Trabajo duro](https://github.com/richardogcc/Utmark-Mods/tree/main/wiki/examples/hard_work).
+
+<File of="hard_work" path="scripts/main.lua" lines="17-27" />
+
+## Errores frecuentes
+
+- **Premiar cada golpe.** `core:flora.struck` llega con todos; usa `gather.reward`, que llega cuando se consigue algo.
+- **Esperar siempre `core:log`.** De las ramas salen también palos y corteza: mira `item`.

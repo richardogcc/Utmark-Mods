@@ -1,0 +1,58 @@
+---
+title: "Audio"
+text: "How the island sounds and how a mod adds a sound of its own."
+alt: "The sea at the end of the day"
+order: 22
+picture: world-evening-sea
+kinds: ["apparition"]
+functions: ["audio.play", "audio.stop", "mods.context"]
+events: ["ui.choice", "apparition.spawned"]
+see: ["interface", "apparitions", "weather"]
+---
+
+Everything that sounds has a place. Distance, walls and shelter change it, and the wind, the birds and the night depend on the region and the hour.
+
+## How it works
+
+A mod has two ways to be heard:
+
+| Way | Where it sounds | What for |
+| --- | --- | --- |
+| <F n="audio.play" /> | At the ear of the player, without a place | A notice, an answer to a choice |
+| Sounds of an [apparition](/en/mechanics/apparitions/) | At the figure, with distance | A being, a place, an omen |
+
+## What data it uses
+
+Sounds are WAV files in the folder `sounds/` of the pack: PCM of 16 bits, one channel, from 8 to 48 kHz. Those of `audio.play` last up to 5 seconds; those of an apparition, up to 60 seconds and 4 MiB.
+
+## What a mod can do
+
+- **Sound** at the ear: `utmark.audio.play("knock", 60)` plays `sounds/knock.wav` at 60 % of the volume.
+- **Silence** its own voice with <F n="audio.stop" />.
+- **Sound in the world** with the sounds of arriving, being and leaving of an apparition, and those of its companions.
+
+## Events and permissions
+
+`audio.play` works **only in the client**, so it answers to client events such as <E n="ui.choice" /> or <E n="player.moved" />. It asks for <P n="audio" />.
+
+## Limits
+
+- One voice for each mod and four among all of them, with half a second between one and the next.
+- The sounds and the music of the game can be neither changed nor stopped.
+- Up to 4 media files for each pack outside apparitions.
+
+## In company and in the save
+
+`audio.play` is heard only by that player. The sounds of an apparition are heard by whoever is near. Nothing is saved.
+
+## Example
+
+The knock answers the choice of the player, and the other option silences it. From [Way signs](https://github.com/richardogcc/Utmark-Mods/tree/main/wiki/examples/way_signs).
+
+<File of="way_signs" path="scripts/main.lua" lines="35-47" />
+
+## Common mistakes
+
+- **Writing the folder or the extension.** It is `"knock"`, not `"sounds/knock.wav"`.
+- **Playing from the server.** In a shared mod, ask with `mods.context()`.
+- **A file in stereo.** Mix it down to one channel before packing.

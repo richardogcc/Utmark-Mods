@@ -1,0 +1,25 @@
+{
+  "api": "1.0.0-rc.5",
+  "scope": "server",
+  "revision": 1,
+  "entries": [
+    "scripts/main.lua"
+  ],
+  "permissions": [
+    "commands",
+    "quests"
+  ],
+  "settings": {},
+  "commands": {
+    "next": {
+      "type": "none",
+      "role": "player",
+      "help": "The next open step / El siguiente paso abierto"
+    },
+    "notes": {
+      "type": "none",
+      "role": "player",
+      "help": "Field notes / Notas de campo"
+    }
+  }
+}

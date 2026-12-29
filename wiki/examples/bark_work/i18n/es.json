@@ -1,0 +1,10 @@
+{
+  "bark_work:item.cured_bark": "Corteza curada",
+  "bark_work:item.cured_bark.info": "Secada en plano. Se dobla sin romperse.",
+  "bark_work:piece.bench": "Banco de corteza",
+  "bark_work:piece.bench.info": "Sirve para todo lo que se hace en un banco.",
+  "bark_work:piece.rack": "Secadero de corteza",
+  "bark_work:piece.rack.info": "Cura dos trozos de corteza en un cuarto de día.",
+  "bark_work:piece.basket": "Cesto de corteza",
+  "bark_work:piece.basket.info": "Guarda un puñado de cosas."
+}

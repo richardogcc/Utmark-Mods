@@ -1,0 +1,71 @@
+---
+title: "Minería"
+text: "Romper piedra, sacar mineral del suelo húmedo y convertirlo en hierro."
+alt: "Una cabaña al pie de las montañas, rodeada de roca desnuda"
+order: 4
+picture: building-hut-mountains
+kinds: ["flora", "tool", "item", "producer"]
+functions: ["random.chance", "random.unit", "inventory.give", "survival.exert"]
+events: ["core:flora.struck", "gather.reward", "core:pile.taken"]
+see: ["woodcutting", "crafting", "world-generation"]
+---
+
+No hay minas profundas. La piedra sale de los bloques, la esteatita de las vetas y el hierro de las turberas, como en el norte.
+
+## Cómo funciona
+
+Es el mismo sistema que la [tala](/es/mechanics/woodcutting/): cada golpe suma trabajo hasta que la cosa cede. Cambia la clase de trabajo que hace cada herramienta.
+
+| Trabajo | Campo | Qué cede |
+| --- | --- | --- |
+| Romper | `mine` | Bloques y afloramientos de granito |
+| Cavar | `dig` | Mineral de turbera, rezumaderos de óxido, suelo húmedo |
+| Cortar | `cut` | Vetas de esteatita |
+
+El hierro sigue una cadena: <R id="bog_iron" /> y <R id="charcoal" /> van al horno bajo, la <R id="iron_bloom" /> a la forja, y la <R id="iron_bar" /> se convierte en herramientas. Los pasos lentos son <K k="producer">producciones</K> y el último, una receta.
+
+## Qué datos utiliza
+
+<Table k="tool" f="mine,dig,cut,swing_ticks,stamina" />
+
+<Table k="producer" f="piece,minutes,capacity" ids="producer.charcoal,producer.iron_bloom,producer.iron_bar" />
+
+`minutes` son minutos del mundo: un día tiene 1440 y dura 40 minutos de juego, así que 36 minutos del mundo son uno de juego.
+
+## Qué puede hacer un mod
+
+- **Consultar** el golpe, su clase de trabajo y lo que falta en <E n="core:flora.struck" />.
+- **Añadir** picos, mazas y palas con su registro de <K k="tool">herramienta</K>, cosas nuevas que romper con `strike_work` y `strike_tools`, y pasos nuevos de la cadena con producciones de cualquier pieza.
+- **Dar** un hallazgo raro con <F n="random.chance" /> y <F n="inventory.give" /> en <E n="gather.reward" />.
+
+## Eventos y permisos
+
+Un bloque roto lanza `core:flora.struck` con `broken` y después la recompensa. Dar algo pide <P n="inventory" />.
+
+## Restricciones
+
+- El jugador puede cavar el terreno, pero no hay ninguna función que lo cambie.
+- Los yacimientos se colocan al crear el mundo. No aparecen otros nuevos en mundos antiguos.
+
+## En cooperativo y en la partida guardada
+
+El servidor cuenta el trabajo y hace los sorteos, así que todos ven el mismo resultado. Lo que se ha roto sigue roto en la partida guardada.
+
+## Ejemplo
+
+Una de cada cincuenta piedras esconde un trozo de ámbar. La clave hace que el sorteo se pueda repetir y que cada vez sea distinto.
+
+```lua
+utmark.events.on("gather.reward", function(e)
+    if e.item ~= "core:stone" then return end
+    local key = "find:" .. e.player .. ":" .. utmark.time.tick()
+    if utmark.random.chance(key, 20) then
+        utmark.inventory.give(e.player, "core:amber", 1)
+    end
+end)
+```
+
+## Errores frecuentes
+
+- **Usar siempre la misma clave.** `random` da la misma respuesta a la misma clave: añade algo que cambie, como el tick o el día.
+- **Un pico que lo hace todo.** Deja fuera `dig` y `cut` si no debe hacerlos: un campo que falta vale cero.

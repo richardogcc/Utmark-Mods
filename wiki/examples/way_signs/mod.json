@@ -1,0 +1,16 @@
+{
+  "format": 1,
+  "name": {
+    "en": "Way signs",
+    "es": "Señales del camino"
+  },
+  "summary": {
+    "en": "A panel, a question and a mark on the map.",
+    "es": "Un panel, una pregunta y una marca en el mapa."
+  },
+  "author": "Utmark",
+  "category": "interface",
+  "multiplayer": "required",
+  "gameVersion": ">=0.2.0",
+  "license": "CC0-1.0"
+}

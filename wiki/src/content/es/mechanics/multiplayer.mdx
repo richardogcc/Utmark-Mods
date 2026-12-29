@@ -1,0 +1,67 @@
+---
+title: "Multijugador"
+text: "Quién decide, quién solo muestra y qué cambia en un mod cuando hay más de uno."
+alt: "Varios jugadores alrededor de un fuego al anochecer"
+order: 24
+picture: multiplayer-company-at-dusk
+kinds: ["item", "piece"]
+functions: ["players.list", "players.get", "players.handle", "players.name", "mods.context", "mods.publish", "mods.channel", "mods.list", "mods.version", "mods.dependencies"]
+events: ["core:player.joined", "core:player.spawned", "core:player.left", "player.leaving", "player.renamed", "mods.message", "commands.run"]
+see: ["persistence", "interface", "trade"]
+---
+
+Jugar solo también tiene un servidor, dentro del propio juego. Un mod escrito con eso en mente funciona igual con un jugador que con varios.
+
+## Cómo funciona
+
+<Flow label="De la mano al mundo" steps="Cliente::el jugador actúa|Servidor::comprueba y decide, 30 veces por segundo|Mundo::cambia para todos|Clientes::dibujan lo que dice el servidor" />
+
+El campo `scope` de `lua.json` dice dónde corre un script:
+
+| Ámbito | Corre en | Puede |
+| --- | --- | --- |
+| `server` | El equipo del anfitrión | Cambiar el mundo y dar cosas |
+| `client` | El equipo de cada jugador | Dibujar, sonar, preguntar |
+| `shared` | Los dos, cada uno por su lado | Una cosa u otra, preguntando a <F n="mods.context" /> |
+
+## Qué datos utiliza
+
+En `mod.json`, `multiplayer` dice si todos necesitan el mod (`required`) o puede faltar (`optional`). Un mod con datos propios siempre lo necesitan todos.
+
+## Qué puede hacer un mod
+
+- **Consultar** los jugadores con <F n="players.list" /> y <F n="players.get" />. El número de un jugador dura lo que la sesión; <F n="players.handle" /> es el mismo cada vez que vuelve a este mundo.
+- **Ofrecer comandos** para jugadores, moderadores o administradores, contestados con <F n="commands.reply" />.
+- **Hablar con otros mods** por canales: <F n="mods.publish" /> envía un valor y <E n="mods.message" /> lo recibe.
+
+## Eventos y permisos
+
+Enumerar jugadores y leer su estado pide <P n="players" />, los canales <P n="messaging" /> y los comandos <P n="commands" />.
+
+## Restricciones
+
+- El cliente y el servidor de un mod no hablan libremente. Desde el cliente, el único camino es un comando ofrecido al jugador.
+- Los canales llevan un número entero, un sí o no, o un texto de hasta 96 bytes, con 16 mensajes por tick.
+- No hay cuentas, direcciones ni identidades que leer: solo el nombre y el identificador del mundo.
+
+## En cooperativo y en la partida guardada
+
+El anfitrión guarda el mundo. Antes de entrar, el launcher compara los mods y trae los que faltan del [catálogo oficial](/es/publishing/).
+
+Entrar entre Windows y macOS usa el mismo protocolo, pero aún no se ha comprobado con dos equipos reales.
+
+## Ejemplo
+
+Saluda y comparte con otros mods cuánta gente hay. De [Pregonero](https://github.com/richardogcc/Utmark-Mods/tree/main/wiki/examples/town_crier).
+
+<File of="town_crier" path="scripts/main.lua" lines="3-21" />
+
+Y el mod que escucha, que también funciona sin él:
+
+<File of="town_listener" path="scripts/main.lua" lines="4-19" />
+
+## Errores frecuentes
+
+- **Guardar con el número del jugador.** En la siguiente sesión será otra persona. `storage` ya se ocupa si le pasas el jugador como ámbito.
+- **Suponer un solo jugador.** Recorre `players.list()` y lleva un estado por cada uno.
+- **Fiarse del cliente.** Lo que pide puede estar mal o repetido: compruébalo en el servidor.

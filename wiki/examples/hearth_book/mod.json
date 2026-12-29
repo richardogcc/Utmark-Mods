@@ -1,0 +1,16 @@
+{
+  "format": 1,
+  "name": {
+    "en": "Hearth book",
+    "es": "Libro del hogar"
+  },
+  "summary": {
+    "en": "A meal by the fire warms for a while.",
+    "es": "Comer junto al fuego abriga un rato."
+  },
+  "author": "Utmark",
+  "category": "survival",
+  "multiplayer": "required",
+  "gameVersion": ">=0.2.0",
+  "license": "CC0-1.0"
+}

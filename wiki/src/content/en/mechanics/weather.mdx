@@ -1,0 +1,59 @@
+---
+title: "Weather"
+text: "Wind, rain, snow, mist and storms, and the year that turns behind them."
+alt: "A storm over the island"
+order: 19
+picture: world-storm
+kinds: ["season", "region", "calendar", "effect"]
+functions: ["weather.rain", "weather.at", "weather.player", "world.air", "world.season", "time.calendar"]
+events: ["core:weather.changed", "core:weather.lightning", "world.dawn", "world.night", "world.season"]
+see: ["survival", "regions", "farming", "world-generation"]
+---
+
+The weather comes from the seed, the hour and the place. It changes little by little, it is the same for everybody and it matters: it cools, soaks, hides and moves boats.
+
+## How it works
+
+- **Air** depends on the season, the hour and the height above the sea.
+- **Rain, snow and mist** depend on the region and on how damp the place is. Rain turns to snow with the cold.
+- **Squalls** are storms of each region, such as the blizzard of the peaks.
+- **Shelter** takes away wind and rain under a roof or behind a hill.
+- The year has <V k="calendar" f="year_days" /> days in four seasons, and the sun is that of a northern latitude: short days in winter and long ones in summer.
+
+## What data it uses
+
+<Table k="season" f="first_day" />
+
+<Table k="region" f="air_mc,wind_milli,damp_milli,mist_milli,squall" />
+
+The figures of a region are added to those of the sky: `air_mc` is thousandths of a degree more or less, and the others are parts in a thousand, where 1000 changes nothing.
+
+## What a mod can do
+
+- **Read** the sky at a point with <F n="weather.at" /> or over a player with <F n="weather.player" />: temperature, wind, rain, snow, storm and how far one can see. <F n="weather.rain" /> gives a single figure for the middle of the world.
+- **Add** <K k="season">seasons</K> or change the <K k="calendar">calendar</K> as data, replacing those of the game.
+- **React** with effects, notices or apparitions.
+
+## Events and permissions
+
+<E n="core:weather.changed" /> comes **only** when somebody orders the weather by hand. The natural sky changes without a jump, so look at it with a timer. <E n="core:weather.lightning" /> comes with each bolt. Reading asks for <P n="weather" />.
+
+## Limits
+
+- A script cannot make it rain. It is ordered from the administration panel.
+- Each look counts as a call: every 30 seconds is enough.
+
+## In company and in the save
+
+All the machines work out the same sky from the seed and the clock, so nothing has to be sent. A weather ordered by hand is a matter of the server.
+
+## Example
+
+Warns whoever is caught by a storm on a crest, once for each storm. From [Sky book](https://github.com/richardogcc/Utmark-Mods/tree/main/wiki/examples/sky_book).
+
+<File of="sky_book" path="scripts/main.lua" lines="4-22" />
+
+## Common mistakes
+
+- **Waiting for `core:weather.changed`.** In a normal game it never comes.
+- **Comparing with an exact figure.** Use two limits, one to enter and another to leave, as in the example: that way the notice does not blink.

@@ -1,0 +1,16 @@
+{
+  "format": 1,
+  "name": {
+    "en": "Angler’s book",
+    "es": "Libro del pescador"
+  },
+  "summary": {
+    "en": "More time at the bite for whoever waits.",
+    "es": "Más tiempo en la picada para quien espera."
+  },
+  "author": "Utmark",
+  "category": "fishing",
+  "multiplayer": "required",
+  "gameVersion": ">=0.2.0",
+  "license": "CC0-1.0"
+}

@@ -1,0 +1,77 @@
+---
+import Base from '../../../layouts/Base.astro';
+import { type Lang, LANGS, capture } from '../../../lib/data.ts';
+import { page } from '../../../lib/routes.ts';
+import { pick } from '../../../lib/ui.ts';
+import { shelf, slugOf } from '../../../lib/written.ts';
+export const getStaticPaths = () => LANGS.map((lang) => ({ params: { lang }, props: { lang } }));
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const list = await shelf(lang, 'mechanics');
+const title = pick(lang, 'Mechanics', 'Mecánicas');
+const text = pick(lang, 'How the systems of the game work, seen by somebody who is going to change them: what they read, what they do and where a mod comes in.', 'Cómo funcionan los sistemas del juego, vistos por quien los va a cambiar: qué leen, qué hacen y por dónde entra un mod.');
+---
+
+<Base lang={lang} path="mechanics" title={title} text={text} shelf="mechanics">
+  <h1>{title}</h1>
+  <p class="lead">{text}</p>
+  <ol class="plates">
+    {
+      list.map((e) => {
+        const shot = e.data.picture && capture(e.data.picture);
+        return (
+          <li class:list={[{ pictured: shot }]}>
+            {shot && <img src={shot.small} alt="" width="960" height={shot.height} loading="lazy" decoding="async" />}
+            <h2><a href={page(lang, `mechanics/${slugOf(e.id)}`)}>{e.data.title}</a></h2>
+            <p>{e.data.text}</p>
+          </li>
+        );
+      })
+    }
+  </ol>
+</Base>
+
+<style>
+  .plates {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    columns: 2 20rem;
+    column-gap: var(--s7);
+  }
+  li {
+    break-inside: avoid;
+    margin: 0;
+    padding: var(--s4) 0;
+    border-top: 1px solid var(--rule);
+  }
+  li:first-child {
+    border-top: 0;
+    padding-top: 0;
+  }
+  img {
+    display: block;
+    width: 100%;
+    height: auto;
+    margin-bottom: var(--s3);
+    border: 1px solid var(--rule-gold);
+  }
+  h2 {
+    margin: 0;
+    padding: 0;
+    border: 0;
+    font-size: var(--t-xl);
+  }
+  h2 a {
+    text-decoration: none;
+  }
+  h2 a:hover {
+    text-decoration: underline;
+  }
+  p {
+    margin: var(--s1) 0 0;
+    color: var(--ink-soft);
+  }
+</style>

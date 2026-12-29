@@ -1,0 +1,39 @@
+---
+import Base from '../../../layouts/Base.astro';
+import Shot from '../../../components/Shot.astro';
+import { type Lang, LANGS } from '../../../lib/data.ts';
+import { page } from '../../../lib/routes.ts';
+import { pick } from '../../../lib/ui.ts';
+import { shelf, slugOf } from '../../../lib/written.ts';
+export const getStaticPaths = () => LANGS.map((lang) => ({ params: { lang }, props: { lang } }));
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const list = await shelf(lang, 'mods');
+const title = pick(lang, 'Mods explained', 'Mods explicados');
+const text = pick(lang, 'The official mods, taken apart piece by piece. Their code and their assets are public, and you may learn from them, copy them and change them under their licence.', 'Los mods oficiales, desmontados pieza a pieza. Su código y sus recursos son públicos, y puedes aprender de ellos, copiarlos y cambiarlos según su licencia.');
+---
+
+<Base lang={lang} path="mods" title={title} text={text} shelf="mods">
+  <h1>{title}</h1>
+  <p class="lead">{text}</p>
+  {
+    list.map((e) => (
+      <article>
+        <h2><a href={page(lang, `mods/${slugOf(e.id)}`)}>{e.data.title}</a></h2>
+        <p class="prose">{e.data.text}</p>
+        <Shot lang={lang} name={e.data.picture} alt={e.data.alt} />
+      </article>
+    ))
+  }
+</Base>
+
+<style>
+  article {
+    max-width: 56rem;
+  }
+  h2 a {
+    text-decoration: none;
+  }
+</style>

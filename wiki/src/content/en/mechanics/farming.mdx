@@ -1,0 +1,63 @@
+---
+title: "Farming"
+text: "Beds, barrels and racks that work by themselves while the days go by."
+alt: "Autumn colours around the fields of a settlement"
+order: 5
+picture: seasons-autumn
+kinds: ["producer", "season", "piece", "item"]
+functions: ["farming.definition", "random.shuffle", "inventory.give", "world.season", "time.calendar"]
+events: ["core:producer.put_in", "core:producer.taken", "world.season", "world.day"]
+see: ["livestock", "cooking", "weather", "crafting"]
+---
+
+Sowing, brewing, drying and smelting are one system: the **producer**. Something is put into a piece, the world goes on, and later there is something to take out. The game has <N k="producer" />.
+
+## How it works
+
+<Flow label="A batch" steps="Put in::the ingredients leave the bag|Wait::minutes of the world, at the pace of the season|Ready::it stays until somebody comes|Take out::the outputs enter the bag" />
+
+- Time is that of the **world**: it goes on while the player walks, sleeps or is far away.
+- The **season** changes the pace. The garden does nothing in winter and refuses the seed.
+- A bed can be fed with manure or spoiled food held in the hand when sowing. In the data it is another producer, with more to reap.
+- Ripe beds draw crows. A <R id="scarecrow" kind="piece" /> keeps them away.
+
+## What data it uses
+
+<Table k="producer" f="piece,minutes,capacity" ids="producer.carrot,producer.barley,producer.mead,producer.dried_meat" />
+
+```text
+minutes at the table = minutes / 36 × 100 / season_pct
+```
+
+`season_pct` is the pace of each season in per cent, and a season that is not named is worth 100. A crop that crosses two seasons changes pace on the way.
+
+## What a mod can do
+
+- **Read** any producer with <F n="farming.definition" /> and the state of a real bed with <F n="entities.nearby" />, where `ready` and `rate_pct` say how it goes.
+- **Add** crops, drinks or cures for the pieces of the game or for a piece of your own. A crop is a seed, a producer and what is reaped.
+- **Change** the harvest with a gift in <E n="core:producer.taken" />. To change a producer of the game, publish it whole in `overrides`.
+
+## Events and permissions
+
+<E n="core:producer.put_in" /> and <E n="core:producer.taken" /> carry the player, the piece and the producer; the second also says how many `batches`. Reading asks for nothing and giving asks for <P n="inventory" />.
+
+## Limits
+
+- A script cannot ripen a bed nor change its pace.
+- What mods do on taking a harvest is added to it: the harvest itself is always the one of the record.
+
+## In company and in the save
+
+Any player can sow and any player can reap. The batches are saved with their piece, and go on from where they were.
+
+## Example
+
+A harvest gives some seed back, never the same twice on a day. From [Field book](https://github.com/richardogcc/Utmark-Mods/tree/main/wiki/examples/field_book).
+
+<File of="field_book" path="scripts/main.lua" lines="11-20" />
+
+## Common mistakes
+
+- **Taking `minutes` for real minutes.** A crop of 1440 is ready in 40 minutes of play.
+- **Forgetting winter.** Without `season_pct` a plant grows in the snow.
+- **Asking for more room than the bag has.** What does not fit stays in the piece until there is room.

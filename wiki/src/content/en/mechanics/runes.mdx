@@ -1,0 +1,63 @@
+---
+title: "Runes"
+text: "Reading the carved stones, casting the lots and cutting signs into iron."
+alt: "The page of skills in the journal"
+order: 16
+picture: journal-skills
+kinds: ["item", "piece", "effect", "achievement"]
+functions: ["inventory.count", "status.list", "status.apply", "quests.discoveries"]
+events: ["core:favour.changed", "core:effect.applied", "core:achievement.unlocked"]
+see: ["mythology", "quests", "cooking"]
+---
+
+Runes are writing before they are magic. Whoever learns to read them finds out who lies in a barrow; later they can ask the lots and mark their iron.
+
+## How it works
+
+- **Reading.** Carved stones tell who raised them and where the nearest barrow lies.
+- **Casting.** With a <R id="rune_set" kind="item" /> and something to offer, the stones answer: berries look for game, a bone for the dead and a flatbread for people. The last two are learnt from different carved stones.
+- **Cutting.** Need, Tyr and the sun can be cut into iron tools and weapons, for hacksilver.
+
+The answers of a cast are land, never living animals: they say where deer would be at ease, not where one is.
+
+## What data it uses
+
+The set is an <K k="item">item</K>, the stones are <K k="piece">pieces</K> and what a stone or a mark leaves is an <K k="effect">effect</K>. What has been read is noted in the journal, in the group `journal_runes`. The kinds of cast and of mark belong to the game and are not records.
+
+## What a mod can do
+
+- **Read** what the player carries with <F n="inventory.count" />, their active effects with <F n="status.list" /> and what they have found with <F n="quests.discoveries" />.
+- **Add** your own signs as an item that is made and used: a recipe, an item and an effect, or a script that listens to its use.
+- **Add** notes to the journal, with a group of your own `journal_yourpack`.
+
+## Events and permissions
+
+There is no event for a cast nor for a cut mark. What leaves an effect can be followed with <E n="core:effect.applied" />. Effects ask for <P n="survival" /> and the journal for <P n="quests" />.
+
+## Limits
+
+- New kinds of cast or new marks on iron cannot be added.
+- A script does not know which mark a tool carries.
+
+## In company and in the save
+
+Each player learns by themselves. The marks go with the tool: if it changes hands, so do they.
+
+## Example
+
+A charm of your own, made at the workbench and spent as food: the item brings its effect with it, so no script is needed.
+
+```json file="data/charm.json"
+{
+  "food": [
+    { "id": "rune_charm:food.charm", "item": "rune_charm:charm",
+      "satiety": 0, "health": 0, "hydration": 0,
+      "effect": "rune_charm:warded" }
+  ]
+}
+```
+
+## Common mistakes
+
+- **Promising what the game does not tell.** Without an event for the cast, a script cannot answer it.
+- **Using the runes as an alphabet for the interface.** Keep the text legible, and the sign as an ornament.

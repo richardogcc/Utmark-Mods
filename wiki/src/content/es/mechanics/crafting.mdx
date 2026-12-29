@@ -1,0 +1,71 @@
+---
+title: "Fabricación"
+text: "Convertir unos objetos en otros, a mano o junto a una estación, con una espera que se puede interrumpir."
+picture: "survival-crafting-es"
+alt: "El panel de fabricación con los materiales de una receta"
+order: 1
+kinds: ["recipe", "item", "tool", "piece"]
+functions: ["recipes.definition", "recipes.available", "recipes.duration", "inventory.count", "inventory.give", "items.definition", "items.exists"]
+events: ["core:craft.started", "core:craft.completed", "core:craft.cancelled", "core:craft.blocked", "recipes.timing", "core:item.repaired"]
+see: ["inventories", "cooking", "building", "farming"]
+---
+
+La fabricación es el sistema más fácil de ampliar: un registro es una receta nueva, y el juego se ocupa del menú, la espera, los materiales y la bolsa. El juego tiene <N k="recipe" /> recetas y todas se pueden [leer como una cadena](/es/reference/recipes/explorer/).
+
+## Cómo funciona
+
+Una receta nombra lo que **consume**, lo que **produce**, la **estación** que necesita y su **tiempo**. Cuando el jugador la encarga, el servidor retira los ingredientes en el acto y empieza un trabajo. Cuando termina, el resultado entra en la bolsa.
+
+<Flow label="Vida de un encargo" steps="Encargo::los ingredientes salen de la bolsa|Trabajo::pasan los ticks, 30 cada segundo|Terminado::el resultado entra en la bolsa|Bloqueado::no cabe y lo vuelve a intentar" />
+
+- La estación puede ser `none` (ninguna), `workbench` (banco), `fire` (fuego) o `forge` (forja). Hay que estar a su lado al hacer el encargo.
+- Los materiales cuentan desde la bolsa y desde los almacenes del jugador que estén cerca.
+- Si se cancela el trabajo, los materiales vuelven.
+- Algunas recetas admiten un <K k="recipe" f="stand_in" />: una herramienta de la bolsa que hace de estación y gasta un uso. Con un [eslabón](/es/reference/items/fire-striker/) se enciende una antorcha lejos del fuego.
+
+Los trabajos lentos, como fundir o secar, no son recetas. Pertenecen a una pieza de construcción y usan <K k="producer">producciones</K>, que avanzan con el tiempo del mundo: mira [agricultura](/es/mechanics/farming/).
+
+## Qué datos utiliza
+
+<Table k="recipe" f="station,ticks" ids="arrow,bearded_axe,campfire_kit,club" />
+
+`ticks` cuenta pasos de la simulación: 30 son un segundo de juego. El tiempo de una cadena es la suma de sus encargos, y el número de encargos se redondea hacia arriba, porque no se puede hacer media tanda:
+
+```text
+encargos = techo(deseadas / unidades_por_encargo)
+tiempo   = encargos × ticks / 30 segundos
+```
+
+La [calculadora](/es/tools/calculator/) lo hace con cadenas enteras, con alternativas y sobrantes.
+
+## Qué puede hacer un mod
+
+- **Consultar** cualquier receta con <F n="recipes.definition" />, saber si un jugador puede hacerla ahora con <F n="recipes.available" /> y contar lo que lleva.
+- **Añadir** recetas con objetos del juego o tuyos. Aparecen en el menú sin hacer nada más.
+- **Cambiar** el tiempo de *tus propias* recetas con <F n="recipes.duration" />, entre el 75 % y el 150 %, durante <E n="recipes.timing" />. Para cambiar una receta del juego, publica un registro completo con el mismo id y ponlo en `overrides`.
+
+## Eventos y permisos
+
+Los cuatro eventos `core:craft.*` siguen un trabajo de principio a fin, y `job` distingue unos de otros. Leer recetas no pide permiso. Mirar la bolsa pide <P n="bags" />, meter algo en ella pide <P n="inventory" /> y cambiar tiempos pide <P n="crafting" />.
+
+## Restricciones
+
+- Un script no puede inventar una receta con el juego en marcha: las recetas son registros que se cargan con el mundo.
+- Hay cuatro estaciones. Una pieza nueva puede hacer de una de ellas, pero no de una quinta clase.
+- `core:craft.blocked` llega **en cada tick** hasta que hay sitio. Responde al primero y olvida los demás.
+
+## En cooperativo y en la partida guardada
+
+El servidor retira y entrega los materiales, así que dos jugadores nunca gastan el mismo tronco. Todos necesitan las mismas recetas: un paquete que las añade es de `simulation` y se exige para entrar. Los objetos hechos con tu mod se quedan en las bolsas guardadas, y el mundo pide el mod al volver a abrirlo.
+
+## Ejemplo
+
+Este bloque averigua qué le falta a un jugador para una receta. Es parte de [Libro del taller](https://github.com/richardogcc/Utmark-Mods/tree/main/wiki/examples/workshop_book), un ejemplo que se carga tal cual.
+
+<File of="workshop_book" path="scripts/main.lua" lines="4-15" />
+
+## Errores frecuentes
+
+- **La receta no aparece.** Su objeto no tiene nombre en inglés, o a `affects` le falta `simulation`. `utmark-mod validate` dice cuál de las dos cosas es.
+- **Una receta que se alimenta a sí misma.** Si A da B y B da A con ganancia, los jugadores encuentran una fuente sin fin. El [explorador de recetas](/es/reference/recipes/explorer/) enseña los ciclos.
+- **Contar solo la bolsa.** Un jugador puede tener los materiales en un arcón: pregunta con `recipes.available` en vez de sumar tú.

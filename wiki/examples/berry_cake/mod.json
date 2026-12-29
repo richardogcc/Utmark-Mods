@@ -1,0 +1,13 @@
+{
+  "format": 1,
+  "name": { "en": "Berry cake", "es": "Torta de bayas" },
+  "summary": {
+    "en": "A dough, a cake baked at the fire and the strength it leaves.",
+    "es": "Una masa, una torta hecha al fuego y la fuerza que deja."
+  },
+  "author": "Utmark",
+  "category": "survival",
+  "gameVersion": ">=0.2.0",
+  "multiplayer": "required",
+  "license": "CC0-1.0"
+}

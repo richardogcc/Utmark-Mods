@@ -1,0 +1,66 @@
+---
+title: "Regions"
+text: "Seven lands with their own sky, animals, goods and customs."
+picture: "journal-progress"
+alt: "The progress of the regions in the journal"
+order: 21
+kinds: ["region", "flora", "fauna", "fish", "ware"]
+functions: ["world.at", "weather.at"]
+events: ["core:region.entered"]
+see: ["world-generation", "weather", "economy", "hunting"]
+---
+
+The island is divided into <N k="region" /> regions. Going from one to another changes the air, the forest, what is hunted and what the settlements value.
+
+## How it works
+
+The generator gives each point a region by its height, its cold, its damp and its distance to the sea. The records tell what that means:
+
+- its share of warmth, wind, damp and mist, and its own kind of storm,
+- which animals abound and which are rare,
+- something that is found there more easily,
+- what its people make and what they prize.
+
+## What data it uses
+
+<Table k="region" f="air_mc,wind_milli,squall,find_item" />
+
+Regions are a closed set. Many other kinds name them with `biome` or with weights by region.
+
+## What a mod can do
+
+- **Read** the region of any point with <F n="world.at" /> and follow the arrival of a player with <E n="core:region.entered" />.
+- **Place** your plants, animals, fish and grounds in the regions that suit them.
+- **Change** what a region is like by replacing its record whole, in `overrides`.
+
+## Events and permissions
+
+<E n="core:region.entered" /> says the region and the player, and comes on each crossing. Asking about a point needs <P n="terrain" />.
+
+## Limits
+
+- There is no eighth region: a mod changes the ones that exist.
+- Its borders come from the relief and cannot be drawn.
+
+## In company and in the save
+
+They are the same for everybody. The journal of each player notes the ones they have trodden.
+
+## Example
+
+A word on reaching the peaks, once a day.
+
+```lua
+local told = {}
+utmark.events.on("core:region.entered", function(e)
+    if e.region ~= "core:region.snowy_peaks" then return end
+    if told[e.player] == utmark.world.day() then return end
+    told[e.player] = utmark.world.day()
+    utmark.players.notify(e.player, "The wind never rests up here")
+end)
+```
+
+## Common mistakes
+
+- **A notice on each crossing.** Along a border one crosses many times: remember when you last spoke.
+- **Replacing a region to change one field.** The record is replaced whole: copy it all, and remember that another mod may do the same.

@@ -1,0 +1,16 @@
+{
+  "format": 1,
+  "name": {
+    "en": "Sky book",
+    "es": "Libro del cielo"
+  },
+  "summary": {
+    "en": "Warns of a storm on open ground.",
+    "es": "Avisa de una tormenta en terreno abierto."
+  },
+  "author": "Utmark",
+  "category": "weather",
+  "multiplayer": "required",
+  "gameVersion": ">=0.2.0",
+  "license": "CC0-1.0"
+}

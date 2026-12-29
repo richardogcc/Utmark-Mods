@@ -1,0 +1,16 @@
+{
+  "format": 1,
+  "name": {
+    "en": "House book",
+    "es": "Libro de la casa"
+  },
+  "summary": {
+    "en": "Reads the buildings nearby and moves its own gate.",
+    "es": "Lee las construcciones cercanas y mueve su propia puerta."
+  },
+  "author": "Utmark",
+  "category": "building",
+  "multiplayer": "required",
+  "gameVersion": ">=0.2.0",
+  "license": "CC0-1.0"
+}

@@ -1,0 +1,35 @@
+{
+  "core:effect": [
+    {
+      "id": "night_lantern:warmed",
+      "name": "night_lantern:warmed",
+      "description": "night_lantern:warmed.info",
+      "duration_s": 1800,
+      "stacking": "refresh",
+      "warmth_mc": 2000,
+      "stamina_regen_milli": 1100,
+      "icon": "icons/effects/warmed.png"
+    }
+  ],
+  "core:story": [
+    {
+      "id": "night_lantern:met",
+      "title": "night_lantern:met",
+      "text": "night_lantern:met.text",
+      "tone": "blessing",
+      "rune": "ᚲ",
+      "seconds": 10
+    }
+  ],
+  "core:achievement": [
+    {
+      "id": "night_lantern:journal.met",
+      "title": "night_lantern:met",
+      "description": "night_lantern:journal.met",
+      "icon": "ᚲ",
+      "group": "journal_night_lantern",
+      "hidden": true,
+      "condition": { "type": "count", "event": "core:story.told", "match": {"story": "night_lantern:met"} }
+    }
+  ]
+}

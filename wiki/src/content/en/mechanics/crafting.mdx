@@ -1,0 +1,71 @@
+---
+title: "Crafting"
+text: "Turning some items into others, by hand or beside a station, with a wait that can be interrupted."
+picture: "survival-crafting-en"
+alt: "The crafting panel with the materials of a recipe"
+order: 1
+kinds: ["recipe", "item", "tool", "piece"]
+functions: ["recipes.definition", "recipes.available", "recipes.duration", "inventory.count", "inventory.give", "items.definition", "items.exists"]
+events: ["core:craft.started", "core:craft.completed", "core:craft.cancelled", "core:craft.blocked", "recipes.timing", "core:item.repaired"]
+see: ["inventories", "cooking", "building", "farming"]
+---
+
+Crafting is the simplest system to extend: one record is a new recipe, and the game takes care of the menu, the wait, the materials and the bag. The game has <N k="recipe" /> recipes and every one of them can be [read as a chain](/en/reference/recipes/explorer/).
+
+## How it works
+
+A recipe names its **inputs**, its **outputs**, the **station** it needs and its **time**. When the player orders it, the server takes the inputs at once and starts a job. When the job ends, the outputs go into the bag.
+
+<Flow label="Life of an order" steps="Order::the inputs leave the bag|Work::ticks go by, 30 each second|Finished::the outputs enter the bag|Blocked::there is no room, it tries again" />
+
+- The station can be `none`, `workbench`, `fire` or `forge`. The player has to be beside it when they order.
+- Materials count from the bag and from the player's stores nearby.
+- A cancelled job gives the materials back.
+- Some recipes accept a <K k="recipe" f="stand_in" />: a carried tool that does for the station and spends one use. A [fire striker](/en/reference/items/fire-striker/) lights a torch away from any fire.
+
+Slow work, such as smelting or drying, is not a recipe. It belongs to a piece of building and uses <K k="producer">producers</K>, which run on the time of the world: see [farming](/en/mechanics/farming/).
+
+## What data it uses
+
+<Table k="recipe" f="station,ticks" ids="arrow,bearded_axe,campfire_kit,club" />
+
+`ticks` counts steps of the simulation: 30 are one second of play. The time of a chain is the sum of its orders, and the number of orders is rounded up, because half a batch cannot be made:
+
+```text
+orders = ceil(wanted / units_per_order)
+time   = orders × ticks / 30 seconds
+```
+
+The [calculator](/en/tools/calculator/) does this for whole chains, with alternatives and leftovers.
+
+## What a mod can do
+
+- **Read** any recipe with <F n="recipes.definition" />, know whether a player can make it now with <F n="recipes.available" />, and count what they carry.
+- **Add** recipes with items of the game or of your own. They appear in the menu with no further work.
+- **Change** the time of *your own* recipes with <F n="recipes.duration" />, between 75 % and 150 %, during <E n="recipes.timing" />. To change a recipe of the game, publish a whole record with the same id and list it in `overrides`.
+
+## Events and permissions
+
+The four `core:craft.*` events follow a job from beginning to end, and `job` tells one from another. Reading recipes needs no permission. Looking at the bag asks for <P n="bags" />, putting something in it asks for <P n="inventory" /> and changing times asks for <P n="crafting" />.
+
+## Limits
+
+- A script cannot invent a recipe while the game runs: recipes are records that load with the world.
+- There are four stations. A new building piece can act as one of them, but not as a fifth kind.
+- `core:craft.blocked` comes on **every tick** until there is room. Answer the first and ignore the rest.
+
+## In company and in the save
+
+The server takes and gives the materials, so two players never spend the same log. All the players need the same recipes: a pack that adds them is `simulation` and is required to join. Items made with your mod stay in the saved bags, and the world asks for the mod when it is opened again.
+
+## Example
+
+This block finds out what a player still needs for a recipe. It is part of [Workshop book](https://github.com/richardogcc/Utmark-Mods/tree/main/wiki/examples/workshop_book), an example that loads as it is.
+
+<File of="workshop_book" path="scripts/main.lua" lines="4-15" />
+
+## Common mistakes
+
+- **The recipe does not appear.** Its item has no name in English, or `affects` lacks `simulation`. `utmark-mod validate` says which.
+- **A recipe that feeds itself.** If A makes B and B makes A with a gain, players find an endless source. The [recipe explorer](/en/reference/recipes/explorer/) shows cycles.
+- **Counting only the bag.** A player may have the materials in a chest: ask with `recipes.available` instead of adding things up.

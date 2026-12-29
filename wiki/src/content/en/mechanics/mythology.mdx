@@ -1,0 +1,56 @@
+---
+title: "Mythology"
+text: "Four gods who notice, the dead who do not rest and the feasts of the year."
+alt: "Northern lights above the winter land"
+order: 17
+picture: world-aurora
+kinds: ["festival", "effect", "piece", "producer", "fauna"]
+functions: ["random.weighted", "random.pick", "world.day", "world.season", "status.apply"]
+events: ["core:favour.changed", "world.night", "core:combat.struck"]
+see: ["runes", "apparitions", "quests", "weather"]
+---
+
+Nothing here is certain to those who live it. The gods never speak: they are noticed in the luck of a hunt, in the wind or in what goes wrong.
+
+## How it works
+
+- **Favour.** Freyr, Thor, Odin and Njord each hold an opinion of every player. Offerings, deeds and offences move it, through the stages `stranger`, `known`, `heeded` and `dear`.
+- **Offerings.** They are left at stone circles, stone ships and carved posts, once a day. During a <K k="festival">festival</K> they count twice.
+- **The dead.** Barrows have keepers. Disturbing them feeds a wrath that belongs to the whole world, and that brings raids by night.
+- **Peace.** Dawns, the winter offerings and nailing a barrow shut calm the wrath. A ward-stone keeps raids off a camp.
+
+## What data it uses
+
+<Table k="festival" f="from_day,from,to_day,to" />
+
+The day is that of the year, which has 24. The offerings are <K k="producer">producers</K> of the sacred pieces, and the blessings are <K k="effect">effects</K>.
+
+## What a mod can do
+
+- **Read** each change of favour in <E n="core:favour.changed" />, with the god, the points, the stage and the reason.
+- **Add** festivals with their dates, offerings as producers of a piece, and blessings as effects.
+- **Bring** a being of your own with [apparitions](/en/mechanics/apparitions/): the two official mods do it.
+
+## Events and permissions
+
+Listening to the favour asks for nothing. Giving goods asks for <P n="inventory" /> and effects for <P n="survival" />.
+
+## Limits
+
+- Neither the favour nor the wrath can be changed or asked for: only heard when they change.
+- The gods are four. Another one can live in your data and your storage, without the game knowing them.
+
+## In company and in the save
+
+The favour belongs to each player and the wrath to the world. Both are saved.
+
+## Example
+
+A day after pleasing a god, sometimes something appears in the bag. From [Four gods](https://github.com/richardogcc/Utmark-Mods/tree/main/wiki/examples/four_gods).
+
+<File of="four_gods" path="scripts/main.lua" lines="3-15" />
+
+## Common mistakes
+
+- **Rewarding every change.** Favour also goes down: look at `points`.
+- **Explaining too much.** A thing left without a word fits the game better than a notice with a name and a figure.

@@ -1,0 +1,62 @@
+---
+title: "Construcción"
+text: "Levantar piezas que se sostienen unas a otras, resguardan a quien está dentro y hacen un trabajo en el mundo."
+picture: "building-catalogue-es"
+alt: "El catálogo de construcción, con sus piezas ordenadas por uso"
+order: 2
+kinds: ["piece", "build_category"]
+functions: ["buildings.definition", "entities.nearby", "entities.get", "entities.place", "entities.remove", "entities.hinge"]
+events: ["core:build.placed", "core:build.removed", "core:build.repaired", "core:build.hinge_changed", "core:build.fueled"]
+see: ["crafting", "woodcutting", "persistence", "multiplayer"]
+---
+
+Una pieza de construcción es un registro con una forma, un tamaño y un coste. El juego trae <N k="piece" />, desde un suelo de tablones hasta una forja, en <N k="build_category" /> grupos del catálogo.
+
+## Cómo funciona
+
+El jugador elige una pieza, la ve como una sombra delante de él y la coloca. El servidor comprueba el sitio, retira los materiales y crea la pieza. Al desmontarla vuelve parte del coste.
+
+<Flow label="Vida de una pieza" steps="Elegir::el catálogo muestra el coste|Colocar::el suelo u otra pieza debe sostenerla|Usar::puertas, fuegos, arcones, estaciones|Desgaste::el tiempo y los asaltos la dañan|Desmontar::vuelve parte del coste" />
+
+- La **forma** decide cómo se ve, choca y funciona: una `door` se abre, un `chest` guarda cosas, un `campfire` arde. Los mods eligen entre las formas del juego.
+- La **estación** hace que una pieza sirva de banco, fuego o forja para la [fabricación](/es/mechanics/crafting/).
+- El **encaje** permite que piezas de tamaños compatibles se unan por los bordes.
+- Una habitación cerrada, con paredes alrededor y techo, conserva el aire caliente: es lo que convierte unas piezas en una casa para la [supervivencia](/es/mechanics/survival/).
+
+## Qué datos utiliza
+
+<Table k="piece" f="size_x_mm,size_y_mm,size_z_mm,refund_milli,comfort" ids="plank_floor,wattle_wall,plank_door,bed" />
+
+Los tamaños van en milímetros. Lo que vuelve es `coste × refund_milli / 1000` de cada material. El coste es una lista, así que se muestra en la página de cada pieza.
+
+## Qué puede hacer un mod
+
+- **Consultar** un registro con <F n="buildings.definition" />, y las piezas reales a menos de 24 m de un jugador con <F n="entities.nearby" /> o una por su número con <F n="entities.get" />: desgaste, fuego, tandas listas.
+- **Añadir** piezas con cualquier forma del juego y su propio tamaño, coste y lugar en el catálogo.
+- **Modificar** el mundo solo a través de un comando del jugador: <F n="entities.place" />, <F n="entities.remove" /> y <F n="entities.hinge" /> funcionan durante <E n="commands.run" /> y solo con piezas de tu paquete.
+
+## Eventos y permisos
+
+Los eventos `core:build.*` llevan `issuer`, el jugador que lo hizo, e `id`, el número de la pieza en este mundo. Mirar lo que hay cerca pide <P n="entities" />; mover o colocar, <P n="construction" />.
+
+## Restricciones
+
+- No se puede traer una forma nueva con su propia colisión: un mod reutiliza las del juego.
+- `entities.nearby` responde con 16 resultados como máximo.
+- Colocar obedece las mismas reglas que el jugador: alcance, terreno, apoyo y materiales.
+
+## En cooperativo y en la partida guardada
+
+Las piezas viven en el servidor y todos las ven. Se guardan con el mundo: si se quita un mod que añade piezas, el mundo que las usa lo pide.
+
+## Ejemplo
+
+Busca la pieza en peor estado alrededor de quien pregunta. De [Libro de la casa](https://github.com/richardogcc/Utmark-Mods/tree/main/wiki/examples/house_book).
+
+<File of="house_book" path="scripts/main.lua" lines="4-21" />
+
+## Errores frecuentes
+
+- **Confundir `id` y `piece`.** El primero es esta puerta en este mundo; el segundo, el registro de todas las puertas.
+- **Usar `player` en estos eventos.** Los de construcción dicen `issuer`.
+- **Devolver más de lo que costó.** Con `refund_milli` a 1000 vuelve todo, y mudar una casa sale gratis.

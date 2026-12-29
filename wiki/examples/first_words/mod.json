@@ -1,0 +1,13 @@
+{
+  "format": 1,
+  "name": { "en": "First words", "es": "Primeras palabras" },
+  "summary": {
+    "en": "Greets whoever arrives and counts what they make.",
+    "es": "Saluda a quien llega y cuenta lo que fabrica."
+  },
+  "author": "Utmark",
+  "category": "comfort",
+  "gameVersion": ">=0.2.0",
+  "multiplayer": "required",
+  "license": "CC0-1.0"
+}

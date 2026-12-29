@@ -1,0 +1,13 @@
+{
+  "format": 1,
+  "name": { "en": "Night watch", "es": "Guardia de noche" },
+  "summary": {
+    "en": "Counts the nights that each player lives through, and remembers them.",
+    "es": "Cuenta las noches que vive cada jugador y las recuerda."
+  },
+  "author": "Utmark",
+  "category": "survival",
+  "gameVersion": ">=0.2.0",
+  "multiplayer": "required",
+  "license": "CC0-1.0"
+}

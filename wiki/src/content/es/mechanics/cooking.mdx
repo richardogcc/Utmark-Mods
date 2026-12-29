@@ -1,0 +1,59 @@
+---
+title: "Cocina"
+text: "Poner comida al fuego, sacarla a tiempo y salir con el estómago lleno."
+alt: "Un hogar encendido al anochecer"
+order: 9
+picture: survival-hearth-at-dusk
+kinds: ["dish", "food", "effect"]
+functions: ["status.apply", "status.remove", "status.list", "survival.get"]
+events: ["core:cook.started", "core:cook.taken", "core:item.consumed", "core:effect.applied", "core:effect.ended"]
+see: ["crafting", "farming", "hunting", "survival"]
+---
+
+La comida cruda llena poco. Un plato cocinado llena más y a menudo deja un <K k="effect">efecto</K> que dura un buen rato. Hay <N k="dish" /> platos y <N k="food" /> cosas que se pueden comer.
+
+## Cómo funciona
+
+<Flow label="Del fuego a la mesa" steps="Poner::espetón u olla, sobre un fuego encendido|Hacerse::se detiene si el fuego se apaga|Listo::hay que sacarlo a tiempo|Quemado::si se queda de más|Comer::saciedad, agua, salud y quizá un efecto" />
+
+- El **espetón** asa y no necesita nada más. La **olla** hierve y guisa, y pide un recipiente colgado sobre el fuego.
+- La comida se estropea en la bolsa. El frío, un techo, un sótano y un barril la conservan.
+- Una comida junto a una mesa puesta con dos platos distintos dura la mitad más.
+
+## Qué datos utiliza
+
+<Table k="dish" f="utensil,seconds,burn_s,water" ids="dish.cooked_meat,dish.meat_stew,dish.vegetable_stew,dish.mushroom_broth" />
+
+<Table k="food" f="satiety,health,hydration,effect" ids="food.cooked_meat,food.meat_stew,food.berries,food.raw_meat" />
+
+`seconds` son segundos sobre un fuego encendido al ritmo normal. La duración de un efecto, `duration_s`, se cuenta igual: 2400 son un día entero del mundo.
+
+## Qué puede hacer un mod
+
+- **Consultar** los efectos de un jugador con <F n="status.list" />.
+- **Añadir** platos, alimentos y efectos. Un plato nuevo necesita tres registros: el objeto, su <K k="food">alimento</K> y el <K k="dish">plato</K> que lo hace.
+- **Dar** un efecto con <F n="status.apply" />, del juego o tuyo, y quitar los tuyos con <F n="status.remove" />.
+
+## Eventos y permisos
+
+<E n="core:cook.taken" /> dice con `status` si salió hecho o quemado. <E n="core:item.consumed" /> llega con todo lo que se come o se bebe. Los efectos piden <P n="survival" />.
+
+## Restricciones
+
+- `status.remove` funciona solo en los eventos que tocan el cuerpo: comer, fabricar, recolectar, comerciar y sacar un pez.
+- Un efecto no puede ejecutar código. Cuando termina, te avisa <E n="core:effect.ended" />.
+
+## En cooperativo y en la partida guardada
+
+El fuego es del mundo: alguien puede poner la carne y otra persona sacarla. Los efectos activos se guardan con el personaje.
+
+## Ejemplo
+
+Una comida caliente reconforta y la bebida fuerte quita ese calor. De [Libro del hogar](https://github.com/richardogcc/Utmark-Mods/tree/main/wiki/examples/hearth_book).
+
+<File of="hearth_book" path="scripts/main.lua" lines="14-22" />
+
+## Errores frecuentes
+
+- **Un plato que nunca se quema sin querer.** `burn_s` a 0 significa que no se quema nunca. Deja unos segundos si debe quemarse.
+- **Efectos que se suman sin fin.** Elige `refresh` en `stacking` salvo que quieras que se acumulen, y entonces pon `max_stacks`.

@@ -1,0 +1,16 @@
+{
+  "format": 1,
+  "name": {
+    "en": "Workshop book",
+    "es": "Libro del taller"
+  },
+  "summary": {
+    "en": "Reads recipes and follows the work at the bench.",
+    "es": "Lee recetas y sigue el trabajo en el banco."
+  },
+  "author": "Utmark",
+  "category": "other",
+  "multiplayer": "required",
+  "gameVersion": ">=0.2.0",
+  "license": "CC0-1.0"
+}

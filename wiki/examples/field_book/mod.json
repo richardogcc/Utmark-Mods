@@ -1,0 +1,16 @@
+{
+  "format": 1,
+  "name": {
+    "en": "Field book",
+    "es": "Libro del campo"
+  },
+  "summary": {
+    "en": "Seed back with each harvest of the garden.",
+    "es": "Semillas de vuelta con cada cosecha del huerto."
+  },
+  "author": "Utmark",
+  "category": "farming",
+  "multiplayer": "required",
+  "gameVersion": ">=0.2.0",
+  "license": "CC0-1.0"
+}

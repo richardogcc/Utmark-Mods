@@ -1,0 +1,67 @@
+---
+title: "Economy"
+text: "What a thing is worth, who needs it and where the silver of the island comes from."
+alt: "A hamlet against the light at the end of the day"
+order: 12
+picture: settlements-hamlet-backlight
+kinds: ["ware", "errand", "profession", "item"]
+functions: ["economy.ware", "economy.market", "settlements.nearby", "npcs.hire_rules"]
+events: ["core:settlement.traded", "core:settlement.errand_done", "world.day"]
+see: ["trade", "hired-hands", "farming", "world-generation"]
+---
+
+There is no coin. The measure is **hacksilver**, silver cut by weight, and most of the life of the island still goes by exchange.
+
+## How it works
+
+Each settlement has five stores: food, firewood, materials, cloth and tools. They go down with the season and up with what players bring. What is short decides what the settlement asks for and how well it pays.
+
+<Flow label="From need to price" steps="Season::the stores go down|Need::the emptiest one asks|Price::what is lacking is worth more|Purse::the settlement pays while it has silver" />
+
+- The purse of a settlement fills by one piece each day. An empty purse buys nothing.
+- What comes from another land is worth more than what is made on the spot.
+- Work is also paid with silver: see [hired hands](/en/mechanics/hired-hands/).
+
+## What data it uses
+
+<Table k="ware" f="count,silver,price,need,made" />
+
+`silver` is what a lot of `count` units is worth in hacksilver, `need` the store that it fills and `made` the land where it is common.
+
+## What a mod can do
+
+- **Read** the worth of a ware with <F n="economy.ware" />, and the stock and silver at hand with <F n="economy.market" />. <F n="settlements.nearby" /> gives the five stores, from 0 to 100.
+- **Add** a <K k="ware">ware</K> for each item that should have a price. An item without one is not bought.
+- **Change** a price of the game by replacing its ware in `overrides`.
+
+## Events and permissions
+
+<E n="core:settlement.traded" /> serves to follow what is moving. <P n="economy" /> gives the market and <P n="npcs" /> the stores; the record of a ware asks for nothing.
+
+## Limits
+
+- There is no function to fill a store, add silver to a purse or set a rate.
+- The settlements do not trade among themselves. Their wanderers carry goods of other lands, and that is all.
+
+## In company and in the save
+
+The stores and the purses belong to the world: what one player sells is no longer needed by the next. All of it is saved.
+
+## Example
+
+A rough price for anything that has a ware, for a mod that shows it.
+
+```lua
+utmark.events.on("core:settlement.traded", function(e)
+    local ware = utmark.economy.ware("core:ware.amber")
+    local market = utmark.economy.market(e.player)
+    if ware and ware.silver and market and market.silver >= ware.silver then
+        utmark.players.notify(e.player, "They could still pay for amber")
+    end
+end)
+```
+
+## Common mistakes
+
+- **An exchange that makes silver.** Before publishing, check that what goes into a recipe is worth at least what comes out.
+- **Confusing `price` and `silver`.** The first counts what a trader asks for in goods; the second, hacksilver.

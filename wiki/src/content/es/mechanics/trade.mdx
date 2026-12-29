@@ -1,0 +1,57 @@
+---
+title: "Comercio"
+text: "Cambiar bienes con asentamientos que necesitan cosas y recuerdan quién se las lleva."
+alt: "Una casa de un asentamiento junto al mar"
+order: 11
+picture: settlements-house-by-the-sea
+kinds: ["ware", "profession", "errand"]
+functions: ["economy.market", "economy.ware", "economy.exchange", "settlements.nearby", "npcs.nearby", "npcs.profession", "inventory.swap"]
+events: ["core:settlement.traded", "core:settlement.errand_done"]
+see: ["economy", "quests", "hired-hands", "inventories"]
+---
+
+El comercio empieza por el trueque. Cada asentamiento ofrece lo que hace su gente y pide lo que le falta, y un mod puede añadir bienes, oficios y encargos a esa mesa.
+
+## Cómo funciona
+
+<Flow label="Un trato" steps="Encontrar::un adulto del lugar con oficio|Mirar::lo que ofrece y lo que pide|Acordar::el servidor mueve las dos partes a la vez|Recordar::sube el aprecio por el jugador" />
+
+- Cada persona tiene un <K k="profession">oficio</K> con horario, herramientas y algunos bienes propios.
+- Cada asentamiento pide una cosa al día: un <K k="errand">encargo</K>, con su recompensa.
+- El **aprecio** es lo que un lugar piensa de un jugador. Abre un trato mejor: una comida, una marca en el mapa, un jornalero.
+
+## Qué datos utiliza
+
+<Table k="profession" f="work,yard,from,to,deals,need" />
+
+`from` y `to` son horas del día y `deals`, las veces al día que esa persona comercia. `yard` dice en qué asentamientos vive.
+
+## Qué puede hacer un mod
+
+- **Consultar** el asentamiento más cercano con <F n="settlements.nearby" />, su mesa con <F n="economy.market" /> y su gente con <F n="npcs.nearby" /> y <F n="npcs.profession" />.
+- **Añadir** <K k="ware">mercancías</K>, oficios y encargos con registros propios.
+- **Sumar un cambio** a un trato con <F n="economy.exchange" />, uno por uno, o con <F n="inventory.swap" /> sobre un hueco de la bolsa.
+
+## Eventos y permisos
+
+<E n="core:settlement.traded" /> dice qué se dio, qué se recibió y cuánto. Es el único evento en el que responden `economy.exchange` e `inventory.swap`. Piden <P n="trade" />; leer el mercado, <P n="economy" />, y la gente, <P n="npcs" />.
+
+## Restricciones
+
+- Un script no puede abrir la mesa, fijar un precio ni cambiar el aprecio.
+- No hay tiendas propias: para vender algo, publica una mercancía y los asentamientos la ofrecerán.
+
+## En cooperativo y en la partida guardada
+
+Cada jugador tiene su propio aprecio y las existencias son de todos. El juego guarda a la vez la bolsa y las existencias, así que un trato nunca queda a medias.
+
+## Ejemplo
+
+Quien compra sal se lleva además un cordel a cambio de un trozo de corteza. De [Libro del mercado](https://github.com/richardogcc/Utmark-Mods/tree/main/wiki/examples/market_book).
+
+<File of="market_book" path="scripts/main.lua" lines="4-14" />
+
+## Errores frecuentes
+
+- **Llamar a `economy.exchange` desde un temporizador o un comando.** Fuera del trato no hace nada.
+- **Olvidar que al jugador puede faltarle su parte.** Mira lo que devuelve la llamada.

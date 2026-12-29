@@ -1,0 +1,13 @@
+{
+  "format": 1,
+  "name": { "en": "Way finder", "es": "Buscador de caminos" },
+  "summary": {
+    "en": "A command that tells where you stand, what the sky does and what you carry.",
+    "es": "Un comando que dice dónde estás, qué hace el cielo y qué llevas."
+  },
+  "author": "Utmark",
+  "category": "exploration",
+  "gameVersion": ">=0.2.0",
+  "multiplayer": "required",
+  "license": "CC0-1.0"
+}

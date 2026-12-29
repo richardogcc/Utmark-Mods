@@ -1,0 +1,16 @@
+{
+  "format": 1,
+  "name": {
+    "en": "Town listener",
+    "es": "Oyente del pregón"
+  },
+  "summary": {
+    "en": "Uses the count of the town crier when it is there.",
+    "es": "Usa la cuenta del pregonero cuando está."
+  },
+  "author": "Utmark",
+  "category": "multiplayer",
+  "multiplayer": "required",
+  "gameVersion": ">=0.2.0",
+  "license": "CC0-1.0"
+}

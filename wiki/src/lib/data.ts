@@ -255,3 +255,18 @@ function iconOf(item: Json | undefined): string | undefined {
 export const spoiler = (e: Entry): boolean => e.rec.hidden === true;
 
 export const isTable = (v: Json | undefined): v is Fields => typeof v === 'object' && v !== null && !Array.isArray(v);
+
+export interface Capture {
+  small: string;
+  large: string;
+  width: number;
+  height: number;
+}
+/** A real capture of the game, by its name. */
+export function capture(shot: string): Capture {
+  const widths = [1920, 1600, 1280].filter((w) => `captures/${shot}-${w}.webp` in media);
+  const width = widths[0];
+  if (!width || !(`captures/${shot}-960.webp` in media)) throw new Error(`no capture ${shot}`);
+  const height = Math.round((960 * (width === 1920 ? 1080 : width === 1600 ? 794 : 716)) / width);
+  return { small: `/media/captures/${shot}-960.webp`, large: `/media/captures/${shot}-${width}.webp`, width, height };
+}

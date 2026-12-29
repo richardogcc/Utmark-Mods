@@ -1,0 +1,14 @@
+{
+  "core:effect": [
+    {
+      "id": "cold_hands:numb",
+      "name": "cold_hands:numb",
+      "description": "cold_hands:numb.info",
+      "duration_s": 300,
+      "stacking": "refresh",
+      "harmful": true,
+      "stamina_regen_milli": 700,
+      "icon": "icons/effects/chilled.png"
+    }
+  ]
+}

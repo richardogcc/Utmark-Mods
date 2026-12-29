@@ -1,0 +1,8 @@
+{
+  "api": "1.0.0-rc.5",
+  "scope": "server",
+  "revision": 1,
+  "entries": ["scripts/main.lua"],
+  "permissions": ["bags", "commands", "entities", "players", "terrain", "weather"],
+  "commands": { "where": {"role": "player", "type": "none", "help": "Tell what is around me"} }
+}

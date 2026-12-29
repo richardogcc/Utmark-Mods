@@ -1,0 +1,14 @@
+{
+  "core:producer": [
+    {
+      "id": "bark_work:cured_bark",
+      "name": "bark_work:item.cured_bark",
+      "piece": "bark_work:rack",
+      "inputs": [{"item": "core:bark", "count": 2}],
+      "outputs": [{"item": "bark_work:cured_bark", "count": 2}],
+      "minutes": 360,
+      "capacity": 4,
+      "season_pct": { "core:season.vetr": 50 }
+    }
+  ]
+}

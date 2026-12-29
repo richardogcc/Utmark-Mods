@@ -1,0 +1,10 @@
+{
+  "format": 1,
+  "name": { "en": "Own hatchet", "es": "Hacha propia" },
+  "summary": { "en": "A hatchet with a model of its own.", "es": "Un hacha con su propio modelo." },
+  "author": "Utmark",
+  "category": "tools",
+  "gameVersion": ">=0.2.0",
+  "multiplayer": "required",
+  "license": "CC0-1.0"
+}

@@ -1,0 +1,24 @@
+{
+  "api": "1.0.0-rc.5",
+  "scope": "shared",
+  "revision": 1,
+  "entries": [
+    "scripts/main.lua"
+  ],
+  "permissions": [
+    "audio",
+    "commands",
+    "map",
+    "players",
+    "storage",
+    "ui"
+  ],
+  "settings": {},
+  "commands": {
+    "sign": {
+      "type": "integer",
+      "role": "player",
+      "help": "1 to mark, 0 to forget / 1 para marcar, 0 para olvidar"
+    }
+  }
+}

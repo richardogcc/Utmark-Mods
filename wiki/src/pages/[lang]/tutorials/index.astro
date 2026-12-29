@@ -1,0 +1,88 @@
+---
+import Base from '../../../layouts/Base.astro';
+import { type Lang, LANGS } from '../../../lib/data.ts';
+import { page } from '../../../lib/routes.ts';
+import { pick, t } from '../../../lib/ui.ts';
+import { LEVELS, shelf, slugOf } from '../../../lib/written.ts';
+export const getStaticPaths = () => LANGS.map((lang) => ({ params: { lang }, props: { lang } }));
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const list = await shelf(lang, 'tutorials');
+const title = pick(lang, 'Tutorials', 'Tutoriales');
+const text = pick(lang, 'A road from an empty folder to a published mod. Each step ends in something that works and can be downloaded finished.', 'Un camino desde una carpeta vacía hasta un mod publicado. Cada etapa termina en algo que funciona y que se puede descargar acabado.');
+const total = list.reduce((n, e) => n + e.data.minutes, 0);
+---
+
+<Base lang={lang} path="tutorials" title={title} text={text} shelf="tutorials" toc={LEVELS.map(([en, es], i) => ({ id: `level-${i + 1}`, text: pick(lang, en, es) }))}>
+  <h1>{title}</h1>
+  <p class="lead">{text}</p>
+  <p class="sans soft">{pick(lang, `${list.length} tutorials, about ${Math.round(total / 60)} hours in all. No knowledge of programming is needed for levels 1 and 2.`, `${list.length} tutoriales, unas ${Math.round(total / 60)} horas en total. Para los niveles 1 y 2 no hace falta saber programar.`)}</p>
+  {
+    LEVELS.map(([en, es], i) => (
+      <section>
+        <h2 id={`level-${i + 1}`}><small>{t(lang, 'level')} {i + 1}</small> {pick(lang, en, es)}</h2>
+        <ol>
+          {list.filter((e) => e.data.level === i + 1).map((e) => (
+            <li>
+              <a href={page(lang, `tutorials/${slugOf(e.id)}`)}>{e.data.title}</a>
+              <span class="num">{e.data.minutes} min</span>
+              <p>{e.data.text}</p>
+            </li>
+          ))}
+        </ol>
+      </section>
+    ))
+  }
+</Base>
+
+<style>
+  h2 small {
+    display: block;
+    font: 400 var(--t-s) / 1.4 var(--sans);
+    color: var(--gold);
+  }
+  ol {
+    max-width: 52rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  li {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 0 var(--s4);
+    margin: 0 0 0 0.3rem;
+    padding: 0 0 var(--s5) var(--s5);
+    border-left: 1px solid var(--rule-gold);
+    position: relative;
+  }
+  li::before {
+    content: '';
+    position: absolute;
+    left: -0.32rem;
+    top: 0.5rem;
+    width: 0.6rem;
+    height: 0.6rem;
+    background: var(--ground);
+    border: 1px solid var(--gold);
+    transform: rotate(45deg);
+  }
+  li a {
+    font: 700 var(--t-l) / 1.3 var(--title);
+    text-decoration: none;
+  }
+  li a:hover {
+    text-decoration: underline;
+  }
+  li span {
+    font: 400 var(--t-s) / 1.8 var(--sans);
+    color: var(--ink-faint);
+  }
+  li p {
+    grid-column: 1 / -1;
+    margin: 0;
+    color: var(--ink-soft);
+  }
+</style>

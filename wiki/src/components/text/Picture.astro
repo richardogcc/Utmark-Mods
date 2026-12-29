@@ -1,0 +1,11 @@
+---
+import Shot from '../Shot.astro';
+import { langOf } from './lang.ts';
+interface Props {
+  name: string;
+  alt: string;
+  caption?: string;
+}
+---
+
+<Shot lang={langOf(Astro.url)} {...Astro.props} />

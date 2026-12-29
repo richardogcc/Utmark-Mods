@@ -1,0 +1,10 @@
+{
+  "format": 1,
+  "name": { "en": "Bone tools", "es": "Herramientas de hueso" },
+  "summary": { "en": "Bone points and a pick made of antler.", "es": "Puntas de hueso y un pico de asta." },
+  "author": "Utmark",
+  "category": "tools",
+  "gameVersion": ">=0.2.0",
+  "multiplayer": "required",
+  "license": "CC0-1.0"
+}

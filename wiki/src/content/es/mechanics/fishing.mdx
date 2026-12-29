@@ -1,0 +1,57 @@
+---
+title: "Pesca"
+text: "Lanzar, esperar la picada y ganar la pelea, en ríos, lagos y mar."
+alt: "Un sedal lanzado desde una barca pequeña"
+order: 7
+picture: fishing-faering-line
+kinds: ["fish", "rod", "bait"]
+functions: ["fishing.species", "fishing.record", "fishing.window", "fishing.bonus"]
+events: ["core:fish.cast_out", "fish.before_bite", "core:fish.bite", "core:fish.caught", "core:fish.lost", "core:fish.reeled", "core:fish.speared"]
+see: ["cooking", "hunting", "weather", "regions"]
+---
+
+Qué pez pica depende del agua, la profundidad, la hora, la estación y el cebo. <N k="fish" /> especies se reparten las aguas de la isla.
+
+## Cómo funciona
+
+<Flow label="Un lance" steps="Lanzar::el anzuelo cae donde hay fondo|Tanteo::la espera, más corta con cebo|Picada::un momento breve para clavar|Pelea::recoger y descansar mientras aguanta el sedal|En la mano::pesa algo y puede ser un récord" />
+
+Hay otras maneras: una nasa que trabaja sola, una lanza para los peces que se ven y un agujero en el hielo del lago.
+
+## Qué datos utiliza
+
+<Table k="fish" f="waters,grams_min,grams_max,min_depth_mm,max_depth_mm,active" />
+
+<Table k="bait" f="speed_milli,automatic" />
+
+La espera con cebo es `espera normal × 1000 / speed_milli`. Un `max_depth_mm` de 0 significa sin límite. `season_pct` hace que una especie abunde o escasee en cada estación.
+
+## Qué puede hacer un mod
+
+- **Consultar** la especie con <F n="fishing.species" /> y lo que ha pescado un jugador con <F n="fishing.record" />.
+- **Añadir** peces, con su objeto y sus aguas; cebos, a partir de cualquier objeto; y cañas con su propio alcance.
+- **Modificar** la picada: <F n="fishing.bonus" /> suma seis ticks y <F n="fishing.window" /> hasta quince, solo durante <E n="fish.before_bite" />.
+
+## Eventos y permisos
+
+Los siete eventos de pesca siguen el sedal desde el lance hasta la mano. Leer las capturas pide <P n="players" /> y tocar la picada, <P n="fishing" />.
+
+## Restricciones
+
+- Entre todos los mods suman 15 ticks a una picada, medio segundo.
+- Un script no elige qué pez pica: se consigue añadiendo registros, con su peso por agua y estación.
+
+## En cooperativo y en la partida guardada
+
+El servidor decide la picada y el peso. El registro de capturas es del personaje y se guarda con el mundo. La pelea con la caña no se ha probado entre dos equipos.
+
+## Ejemplo
+
+Quien espera veinte segundos recibe algo más de tiempo. De [Libro del pescador](https://github.com/richardogcc/Utmark-Mods/tree/main/wiki/examples/angler_book).
+
+<File of="angler_book" path="scripts/main.lua" lines="5-14" />
+
+## Errores frecuentes
+
+- **Llamar a `fishing.bonus` en `core:fish.bite`.** Para entonces el tiempo ya está fijado. Tiene que ser `fish.before_bite`, sin `core:`.
+- **Un pez sin aguas.** Necesita `waters` y un peso mayor que cero para cada una.

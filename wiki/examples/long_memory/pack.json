@@ -1,0 +1,11 @@
+{
+  "id": "long_memory",
+  "version": "1.0.0",
+  "api": 1,
+  "affects": [
+    "simulation"
+  ],
+  "dependencies": {
+    "core": "^0.1.0"
+  }
+}

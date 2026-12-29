@@ -1,0 +1,13 @@
+{
+  "format": 1,
+  "name": { "en": "Bark work", "es": "Trabajo de corteza" },
+  "summary": {
+    "en": "A rack that cures bark, a bench of its own and a basket to keep things.",
+    "es": "Un secadero que cura corteza, un banco propio y un cesto para guardar cosas."
+  },
+  "author": "Utmark",
+  "category": "building",
+  "gameVersion": ">=0.2.0",
+  "multiplayer": "required",
+  "license": "CC0-1.0"
+}

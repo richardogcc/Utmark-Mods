@@ -1,0 +1,13 @@
+{
+  "format": 1,
+  "name": { "en": "Light among the trees", "es": "Luz entre los árboles" },
+  "summary": {
+    "en": "Some nights somebody with a lantern stands in the forest.",
+    "es": "Algunas noches hay alguien con un farol en el bosque."
+  },
+  "author": "Utmark",
+  "category": "mythology",
+  "gameVersion": ">=0.2.0",
+  "multiplayer": "required",
+  "license": "CC0-1.0"
+}

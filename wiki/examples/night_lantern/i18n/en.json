@@ -1,0 +1,8 @@
+{
+  "night_lantern:warmed": "Lantern warmth",
+  "night_lantern:warmed.info": "The cold bites less and your breath comes back sooner.",
+  "night_lantern:met": "Somebody with a light",
+  "night_lantern:met.text": "It held the lantern out until you had stopped shivering. Then there was only the smell of tallow.",
+  "night_lantern:journal.met": "A stranger lent you the warmth of a lantern.",
+  "night_lantern:achievement.group.journal_night_lantern": "Lights at night"
+}

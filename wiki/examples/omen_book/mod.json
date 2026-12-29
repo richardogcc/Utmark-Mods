@@ -1,0 +1,16 @@
+{
+  "format": 1,
+  "name": {
+    "en": "Omen book",
+    "es": "Libro de presagios"
+  },
+  "summary": {
+    "en": "Commands to call and dismiss a figure.",
+    "es": "Comandos para llamar y despedir una figura."
+  },
+  "author": "Utmark",
+  "category": "mythology",
+  "multiplayer": "required",
+  "gameVersion": ">=0.2.0",
+  "license": "CC0-1.0"
+}

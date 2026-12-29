@@ -1,0 +1,67 @@
+---
+title: "Economía"
+text: "Cuánto vale una cosa, quién la necesita y de dónde sale la plata de la isla."
+alt: "Una aldea a contraluz al final del día"
+order: 12
+picture: settlements-hamlet-backlight
+kinds: ["ware", "errand", "profession", "item"]
+functions: ["economy.ware", "economy.market", "settlements.nearby", "npcs.hire_rules"]
+events: ["core:settlement.traded", "core:settlement.errand_done", "world.day"]
+see: ["trade", "hired-hands", "farming", "world-generation"]
+---
+
+No hay moneda. La medida es la **plata picada**, plata cortada al peso, y buena parte de la vida de la isla sigue yendo por trueque.
+
+## Cómo funciona
+
+Cada asentamiento tiene cinco almacenes: comida, leña, materiales, paño y herramientas. Bajan con la estación y suben con lo que llevan los jugadores. Lo que escasea decide qué pide el asentamiento y cómo lo paga.
+
+<Flow label="De la necesidad al precio" steps="Estación::los almacenes bajan|Necesidad::pide el más vacío|Precio::lo que falta vale más|Bolsa::el asentamiento paga mientras tiene plata" />
+
+- La bolsa de un asentamiento gana una pieza cada día. Una bolsa vacía no compra nada.
+- Lo que viene de otra tierra vale más que lo que se hace allí mismo.
+- El trabajo también se paga con plata: mira los [jornaleros](/es/mechanics/hired-hands/).
+
+## Qué datos utiliza
+
+<Table k="ware" f="count,silver,price,need,made" />
+
+`silver` es lo que vale en plata picada un lote de `count` unidades, `need` el almacén que llena y `made` la tierra donde abunda.
+
+## Qué puede hacer un mod
+
+- **Consultar** el valor de una mercancía con <F n="economy.ware" />, y las existencias y la plata a mano con <F n="economy.market" />. <F n="settlements.nearby" /> da los cinco almacenes, de 0 a 100.
+- **Añadir** una <K k="ware">mercancía</K> por cada objeto que deba tener precio. Un objeto sin ella no se compra.
+- **Cambiar** un precio del juego sustituyendo su mercancía en `overrides`.
+
+## Eventos y permisos
+
+<E n="core:settlement.traded" /> sirve para seguir lo que se mueve. <P n="economy" /> da el mercado y <P n="npcs" />, los almacenes; el registro de una mercancía no pide nada.
+
+## Restricciones
+
+- No hay ninguna función que llene un almacén, añada plata a una bolsa o fije un cambio.
+- Los asentamientos no comercian entre sí. Sus caminantes llevan bienes de otras tierras, y nada más.
+
+## En cooperativo y en la partida guardada
+
+Los almacenes y las bolsas son del mundo: lo que vende un jugador ya no lo necesita el siguiente. Todo se guarda.
+
+## Ejemplo
+
+Avisa si al asentamiento aún le queda plata para comprar ámbar.
+
+```lua
+utmark.events.on("core:settlement.traded", function(e)
+    local ware = utmark.economy.ware("core:ware.amber")
+    local market = utmark.economy.market(e.player)
+    if ware and ware.silver and market and market.silver >= ware.silver then
+        utmark.players.notify(e.player, "They could still pay for amber")
+    end
+end)
+```
+
+## Errores frecuentes
+
+- **Un cambio que fabrica plata.** Antes de publicar, comprueba que lo que entra en una receta vale al menos lo que sale.
+- **Confundir `price` y `silver`.** El primero cuenta lo que pide un comerciante en bienes; el segundo, plata picada.

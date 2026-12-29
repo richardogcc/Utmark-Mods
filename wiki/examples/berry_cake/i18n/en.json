@@ -1,0 +1,8 @@
+{
+  "berry_cake:item.dough": "Berry dough",
+  "berry_cake:item.dough.info": "Flour and berries, kneaded by hand. It does not keep.",
+  "berry_cake:item.cake": "Berry cake",
+  "berry_cake:item.cake.info": "Dark at the edges and still soft inside.",
+  "berry_cake:effect.long_day": "A long day ahead",
+  "berry_cake:effect.long_day.info": "Your breath comes back sooner."
+}

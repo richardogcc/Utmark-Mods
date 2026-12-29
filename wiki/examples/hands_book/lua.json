@@ -1,0 +1,20 @@
+{
+  "api": "1.0.0-rc.5",
+  "scope": "server",
+  "revision": 1,
+  "entries": [
+    "scripts/main.lua"
+  ],
+  "permissions": [
+    "commands",
+    "npcs"
+  ],
+  "settings": {},
+  "commands": {
+    "hands": {
+      "type": "none",
+      "role": "player",
+      "help": "What your hands are doing / Qué hacen tus jornaleros"
+    }
+  }
+}

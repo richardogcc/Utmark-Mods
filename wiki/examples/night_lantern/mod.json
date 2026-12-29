@@ -1,0 +1,14 @@
+{
+  "format": 1,
+  "name": { "en": "Night lantern", "es": "Farol de noche" },
+  "summary": {
+    "en": "Somebody with a light lends their warmth to whoever dares to come near.",
+    "es": "Alguien con una luz presta su calor a quien se atreve a acercarse."
+  },
+  "author": "Utmark",
+  "category": "mythology",
+  "gameVersion": ">=0.2.0",
+  "multiplayer": "required",
+  "license": "CC0-1.0",
+  "changes": [{"version": "0.1.0", "text": {"en": ["First version."], "es": ["Primera versión."]}}]
+}

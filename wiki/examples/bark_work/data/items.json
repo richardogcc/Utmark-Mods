@@ -1,0 +1,13 @@
+{
+  "core:item": [
+    {
+      "id": "bark_work:cured_bark",
+      "name": "bark_work:item.cured_bark",
+      "description": "bark_work:item.cured_bark.info",
+      "category": "material",
+      "weight_g": 80,
+      "stack_max": 30,
+      "tags": ["bark"]
+    }
+  ]
+}

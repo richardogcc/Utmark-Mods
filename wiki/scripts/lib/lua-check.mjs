@@ -114,7 +114,7 @@ export function problems(code, side, permissions) {
     const rest = text.slice(m.index + m[0].length);
     const until = rest.search(new RegExp(`local\\s+${m[1]}\\b`));
     const scope = until < 0 ? rest : rest.slice(0, until);
-    for (const u of scope.matchAll(new RegExp(`(?<![\\w.])${m[1]}\\.(\\w+)`, 'g')))
+    for (const u of scope.matchAll(new RegExp(`(?<![\\w.:])${m[1]}\\.(\\w+)`, 'g')))
       if (!known.has(u[1])) out.push(`${m[2]} gives no ${u[1]}`);
   }
   for (const m of text.matchAll(/(?<![\w.:])(print|pairs|ipairs|tostring|tonumber|require|math|string|table|os|io|pcall|error|type)\s*[.(]/g))

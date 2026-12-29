@@ -1,0 +1,12 @@
+---
+import { lua } from '../../lib/data.ts';
+import { permissionUrl } from '../../lib/routes.ts';
+import { langOf } from './lang.ts';
+interface Props {
+  n: string;
+}
+const { n } = Astro.props;
+if (!lua.permissions.some((p) => p.id === n)) throw new Error(`no permission ${n}`);
+---
+
+<a href={permissionUrl(langOf(Astro.url), n)}><code>{n}</code></a>

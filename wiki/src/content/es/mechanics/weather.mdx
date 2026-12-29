@@ -1,0 +1,59 @@
+---
+title: "Meteorología"
+text: "Viento, lluvia, nieve, niebla y tormentas, y el año que gira detrás."
+alt: "Una tormenta sobre la isla"
+order: 19
+picture: world-storm
+kinds: ["season", "region", "calendar", "effect"]
+functions: ["weather.rain", "weather.at", "weather.player", "world.air", "world.season", "time.calendar"]
+events: ["core:weather.changed", "core:weather.lightning", "world.dawn", "world.night", "world.season"]
+see: ["survival", "regions", "farming", "world-generation"]
+---
+
+El tiempo sale de la semilla, la hora y el lugar. Cambia poco a poco, es el mismo para todos e importa: enfría, empapa, oculta y mueve las barcas.
+
+## Cómo funciona
+
+- El **aire** depende de la estación, la hora y la altura sobre el mar.
+- La **lluvia, la nieve y la niebla** dependen de la región y de lo húmedo que sea el sitio. Con el frío, la lluvia pasa a nieve.
+- Los **temporales** son propios de cada región, como la ventisca de las cumbres.
+- El **abrigo** quita viento y lluvia bajo un techo o detrás de una loma.
+- El año tiene <V k="calendar" f="year_days" /> días en cuatro estaciones, y el sol es el de una latitud del norte: días cortos en invierno y largos en verano.
+
+## Qué datos utiliza
+
+<Table k="season" f="first_day" />
+
+<Table k="region" f="air_mc,wind_milli,damp_milli,mist_milli,squall" />
+
+Las cifras de una región se aplican a las del cielo: `air_mc` son milésimas de grado de más o de menos, y las demás, partes de mil, donde 1000 no cambia nada.
+
+## Qué puede hacer un mod
+
+- **Consultar** el cielo en un punto con <F n="weather.at" /> o sobre un jugador con <F n="weather.player" />: temperatura, viento, lluvia, nieve, tormenta y hasta dónde se ve. <F n="weather.rain" /> da una sola cifra para el centro del mundo.
+- **Añadir** <K k="season">estaciones</K> o cambiar el <K k="calendar">calendario</K> como datos, sustituyendo los del juego.
+- **Reaccionar** con efectos, avisos o apariciones.
+
+## Eventos y permisos
+
+<E n="core:weather.changed" /> llega **solo** cuando alguien ordena el tiempo a mano. El cielo natural cambia sin saltos, así que míralo con un temporizador. <E n="core:weather.lightning" /> llega con cada rayo. Consultar pide <P n="weather" />.
+
+## Restricciones
+
+- Un script no puede hacer que llueva. Se ordena desde el panel de administración.
+- Cada consulta cuenta como una llamada: cada 30 segundos basta.
+
+## En cooperativo y en la partida guardada
+
+Todos los equipos calculan el mismo cielo a partir de la semilla y el reloj, así que no hay que enviar nada. Un tiempo ordenado a mano es cosa del servidor.
+
+## Ejemplo
+
+Avisa a quien le pilla una tormenta en una cresta, una vez por tormenta. De [Libro del cielo](https://github.com/richardogcc/Utmark-Mods/tree/main/wiki/examples/sky_book).
+
+<File of="sky_book" path="scripts/main.lua" lines="4-22" />
+
+## Errores frecuentes
+
+- **Esperar a `core:weather.changed`.** En una partida normal no llega nunca.
+- **Comparar con una cifra exacta.** Usa dos límites, uno para entrar y otro para salir, como en el ejemplo: así el aviso no parpadea.

@@ -1,0 +1,12 @@
+{
+  "core:recipe": [
+    {
+      "id": "first_item:spoon",
+      "name": "first_item:item.spoon",
+      "inputs": [{"item": "core:stick", "count": 1}],
+      "outputs": [{"item": "first_item:spoon", "count": 1}],
+      "station": "none",
+      "ticks": 120
+    }
+  ]
+}

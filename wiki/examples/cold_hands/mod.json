@@ -1,0 +1,13 @@
+{
+  "format": 1,
+  "name": { "en": "Cold hands", "es": "Manos frías" },
+  "summary": {
+    "en": "Working in the cold numbs the hands until something is eaten.",
+    "es": "Trabajar con frío entumece las manos hasta que se come algo."
+  },
+  "author": "Utmark",
+  "category": "survival",
+  "gameVersion": ">=0.2.0",
+  "multiplayer": "required",
+  "license": "CC0-1.0"
+}

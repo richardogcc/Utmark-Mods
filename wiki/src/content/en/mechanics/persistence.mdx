@@ -1,0 +1,58 @@
+---
+title: "Persistence"
+text: "What the world remembers, what a mod can keep and what happens when the mod changes or leaves."
+alt: "The forest under the snow"
+order: 25
+picture: seasons-winter-forest
+kinds: ["item"]
+functions: ["storage.get", "storage.set", "storage.remove", "storage.patch", "storage.keys", "mods.supports", "mods.budget", "events.off", "time.cancel"]
+events: ["storage.migrate", "world.load", "world.save", "session.end", "mod.load", "mod.init", "mod.unload"]
+see: ["multiplayer", "building", "inventories"]
+---
+
+The game saves by itself every so often and on leaving. A mod does not save files: it writes values, and the game keeps them inside the world.
+
+## How it works
+
+<Flow label="From a value to the disk" steps="Write::storage.set, at the moment of the change|Memory::the value belongs to the world|Save::everything together, or nothing|Load::the value is there again" />
+
+- Each script has **scopes**: `world`, one for each player and, in the client, `profile` and `global`.
+- Without a scope, the server writes in that of the world.
+- What is in Lua variables is lost on leaving.
+
+## What data it uses
+
+The `revision` of `lua.json` is the number of the form of your data. When it goes up, <E n="storage.migrate" /> comes once for each scope that has something kept.
+
+## What a mod can do
+
+- **Keep** numbers, texts, yes or no and small tables with <F n="storage.set" />, and read them with <F n="storage.get" />.
+- **Change part** of a table with <F n="storage.patch" />, and go through the keys with <F n="storage.keys" />.
+- **Migrate** what was written by an older version of the mod.
+
+## Events and permissions
+
+It asks for <P n="storage" />. During <E n="world.save" />, <E n="session.end" /> and <E n="mod.unload" /> the server can no longer write: only log.
+
+## Limits
+
+- 64 keys and 4096 bytes for each script and scope.
+- 32 writes for each tick.
+- Keys in lower case, with digits and `_`.
+- Only of your own mod: what another one keeps cannot be read.
+
+## In company and in the save
+
+The world also remembers which mods it was made with. If one with items or pieces is missing, it does not open until it returns. Mods with only apparitions, stories, achievements, effects or presentation can come and go.
+
+## Example
+
+A counter of days that passed from many keys to one, with its migration. From [Long memory](https://github.com/richardogcc/Utmark-Mods/tree/main/wiki/examples/long_memory).
+
+<File of="long_memory" path="scripts/main.lua" lines="9-31" />
+
+## Common mistakes
+
+- **Leaving the writing for `world.save`.** It is already late. Write when the value changes.
+- **Changing the form without raising `revision`.** The old data will arrive with the old form and nobody will have translated it.
+- **Keeping a list that only grows.** The 4096 bytes run out: keep a count or the last few.

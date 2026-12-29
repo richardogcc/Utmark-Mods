@@ -1,0 +1,16 @@
+{
+  "format": 1,
+  "name": {
+    "en": "Hard work",
+    "es": "Trabajo duro"
+  },
+  "summary": {
+    "en": "Gathering tires the body more, and may hurt it.",
+    "es": "Recolectar cansa más el cuerpo y puede dañarlo."
+  },
+  "author": "Utmark",
+  "category": "survival",
+  "multiplayer": "required",
+  "gameVersion": ">=0.2.0",
+  "license": "CC0-1.0"
+}

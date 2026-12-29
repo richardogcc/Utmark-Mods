@@ -1,0 +1,13 @@
+{
+  "format": 1,
+  "name": { "en": "Bone trade", "es": "Comercio de hueso" },
+  "summary": {
+    "en": "Settlements buy bone points and ask for them. Needs Bone tools.",
+    "es": "Los asentamientos compran puntas de hueso y las piden. Necesita Herramientas de hueso."
+  },
+  "author": "Utmark",
+  "category": "trade",
+  "gameVersion": ">=0.2.0",
+  "multiplayer": "required",
+  "license": "CC0-1.0"
+}

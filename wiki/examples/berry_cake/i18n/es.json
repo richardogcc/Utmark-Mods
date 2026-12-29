@@ -1,0 +1,8 @@
+{
+  "berry_cake:item.dough": "Masa de bayas",
+  "berry_cake:item.dough.info": "Harina y bayas amasadas a mano. No aguanta mucho.",
+  "berry_cake:item.cake": "Torta de bayas",
+  "berry_cake:item.cake.info": "Oscura por los bordes y todavía blanda por dentro.",
+  "berry_cake:effect.long_day": "Un largo día por delante",
+  "berry_cake:effect.long_day.info": "Recuperas antes el aliento."
+}

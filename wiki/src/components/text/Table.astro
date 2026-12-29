@@ -1,0 +1,47 @@
+---
+// Records side by side, with the fields that matter to the text.
+import { type Entry, find, entries, kindDecl, name, valueText, withId } from '../../lib/data.ts';
+import { columns } from '../../lib/facts.ts';
+import { entryUrl } from '../../lib/routes.ts';
+import { human, num } from '../../lib/units.ts';
+import { langOf } from './lang.ts';
+interface Props {
+  k: string;
+  f: string;
+  ids?: string;
+}
+const { k, f, ids } = Astro.props;
+const lang = langOf(Astro.url);
+const kind = kindDecl(`core:${k}`).id;
+const all = columns(lang, kind);
+const cols = f.split(',').map((x) => {
+  const c = all.find((y) => y.field === x);
+  if (!c) throw new Error(`${kind} has no column ${x}`);
+  return c;
+});
+const rows: Entry[] = ids
+  ? ids.split(',').map((x) => {
+      const e = find(kind, `core:${x}`);
+      if (!e) throw new Error(`no ${kind} ${x}`);
+      return e;
+    })
+  : entries(kind);
+const told = (e: Entry, field: string): string => {
+  const v = e.rec[field];
+  if (v === undefined || v === '' || v === 'none') return '—';
+  if (typeof v === 'number') return human(lang, kind, field, v) ?? num(lang, v);
+  if (typeof v === 'boolean') return v ? (lang === 'es' ? 'sí' : 'yes') : '—';
+  if (Array.isArray(v)) return v.map((x) => (typeof x === 'string' ? (valueText[x]?.[lang] ?? x) : '')).join(', ') || '—';
+  const at = withId(String(v))[0];
+  return at ? name(lang, at) : (valueText[String(v)]?.[lang] ?? String(v));
+};
+---
+
+<div class="scroll">
+  <table>
+    <thead><tr><th scope="col">{lang === 'es' ? 'Nombre' : 'Name'}</th>{cols.map((c) => <th scope="col">{c.label}</th>)}</tr></thead>
+    <tbody>
+      {rows.map((e) => <tr><th scope="row"><a href={entryUrl(lang, e)}>{name(lang, e)}</a></th>{cols.map((c) => <td class="num">{told(e, c.field)}</td>)}</tr>)}
+    </tbody>
+  </table>
+</div>

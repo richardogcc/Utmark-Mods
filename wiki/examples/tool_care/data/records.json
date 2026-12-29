@@ -1,0 +1,72 @@
+{
+  "core:item": [
+    {
+      "id": "tool_care:hook",
+      "name": "tool_care:hook.name",
+      "description": "tool_care:hook.info",
+      "stack_max": 1,
+      "weight_g": 600,
+      "category": "tool",
+      "tags": [
+        "tool"
+      ],
+      "durability": 120
+    },
+    {
+      "id": "tool_care:wax",
+      "name": "tool_care:wax.name",
+      "description": "tool_care:wax.info",
+      "stack_max": 10,
+      "weight_g": 80,
+      "category": "material"
+    }
+  ],
+  "core:recipe": [
+    {
+      "id": "tool_care:hook",
+      "name": "tool_care:hook.name",
+      "inputs": [
+        {
+          "item": "core:stick",
+          "count": 2
+        },
+        {
+          "item": "core:flint",
+          "count": 1
+        },
+        {
+          "item": "core:cordage",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "tool_care:hook",
+          "count": 1
+        }
+      ],
+      "ticks": 90
+    },
+    {
+      "id": "tool_care:wax",
+      "name": "tool_care:wax.name",
+      "inputs": [
+        {
+          "item": "core:beeswax",
+          "count": 1
+        },
+        {
+          "item": "core:resin",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "tool_care:wax",
+          "count": 2
+        }
+      ],
+      "ticks": 60
+    }
+  ]
+}

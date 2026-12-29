@@ -1,0 +1,58 @@
+---
+title: "Audio"
+text: "Cómo suena la isla y cómo añade un mod un sonido propio."
+alt: "El mar al final del día"
+order: 22
+picture: world-evening-sea
+kinds: ["apparition"]
+functions: ["audio.play", "audio.stop", "mods.context"]
+events: ["ui.choice", "apparition.spawned"]
+see: ["interface", "apparitions", "weather"]
+---
+
+Todo lo que suena tiene un lugar. La distancia, las paredes y el abrigo lo cambian, y el viento, los pájaros y la noche dependen de la región y la hora.
+
+## Cómo funciona
+
+Un mod tiene dos maneras de hacerse oír:
+
+| Manera | Dónde suena | Para qué |
+| --- | --- | --- |
+| <F n="audio.play" /> | En el oído del jugador, sin lugar | Un aviso, la respuesta a una elección |
+| Sonidos de una [aparición](/es/mechanics/apparitions/) | En la figura, con distancia | Un ser, un sitio, un presagio |
+
+## Qué datos utiliza
+
+Los sonidos son archivos WAV en la carpeta `sounds/` del paquete: PCM de 16 bits, un canal, de 8 a 48 kHz. Los de `audio.play` duran hasta 5 segundos; los de una aparición, hasta 60 segundos y 4 MiB.
+
+## Qué puede hacer un mod
+
+- **Sonar** al oído: `utmark.audio.play("knock", 60)` toca `sounds/knock.wav` al 60 % del volumen.
+- **Callar** su propia voz con <F n="audio.stop" />.
+- **Sonar en el mundo** con los sonidos de llegar, estar y marcharse de una aparición, y los de sus acompañantes.
+
+## Eventos y permisos
+
+`audio.play` funciona **solo en el cliente**, así que responde a eventos del cliente como <E n="ui.choice" /> o <E n="player.moved" />. Pide <P n="audio" />.
+
+## Restricciones
+
+- Una voz por mod y cuatro entre todos, con medio segundo entre una y la siguiente.
+- Los sonidos y la música del juego no se pueden cambiar ni parar.
+- Hasta 4 archivos de medios por paquete, aparte de las apariciones.
+
+## En cooperativo y en la partida guardada
+
+`audio.play` lo oye solo ese jugador. Los sonidos de una aparición los oye quien esté cerca. No se guarda nada.
+
+## Ejemplo
+
+El golpe responde a la elección del jugador, y la otra opción lo calla. De [Señales del camino](https://github.com/richardogcc/Utmark-Mods/tree/main/wiki/examples/way_signs).
+
+<File of="way_signs" path="scripts/main.lua" lines="35-47" />
+
+## Errores frecuentes
+
+- **Escribir la carpeta o la extensión.** Es `"knock"` y no `"sounds/knock.wav"`.
+- **Tocar desde el servidor.** En un mod compartido, pregunta con `mods.context()`.
+- **Un archivo en estéreo.** Mézclalo a un canal antes de empaquetar.

@@ -1,0 +1,56 @@
+---
+title: "Hired hands"
+text: "People of the settlements who come to live and work at the home of a player."
+alt: "People at work in a settlement"
+order: 13
+picture: settlements-hamlet-people
+kinds: ["profession", "piece", "item"]
+functions: ["npcs.hired", "npcs.hire_rules", "settlements.nearby"]
+events: ["core:settlement.errand_done", "core:settlement.traded", "commands.run"]
+see: ["economy", "trade", "farming", "building"]
+---
+
+Whoever is a friend of a settlement can hire some of its people. They sleep in a spare bed, use tools from a chest and work for silver.
+
+## How it works
+
+<Flow label="A day of work" steps="Hire::a friend of the yard, a free bed|Order::place, reach and what comes first|Pay::some jobs in advance|Work::fields, wood, fires, animals|Rest::at night, or when something is missing" />
+
+- They look for something to do around the place where they were told to stay.
+- When they cannot go on they say why: `bed`, `pay`, `tool`, `chest`, `full`, `night`, `storm`, `way` or `nothing`.
+- They are paid **by the job**, not by the day.
+
+## What data it uses
+
+They have no record of their own. The rules come from <F n="npcs.hire_rules" />: how many each player may have, the wage and what is asked of the settlement. Their trade comes from a <K k="profession">profession</K>.
+
+## What a mod can do
+
+- **Read** the hands of a player with <F n="npcs.hired" />: what they are doing, what they wait for and how many jobs are paid.
+- **Add** things for them to do, without a script: a crop of yours in the garden or a tree of yours is sown, reaped and felled like the others.
+- Neither add, dismiss nor order anybody.
+
+## Events and permissions
+
+There is no event of the hands themselves. Look now and then with a timer, or when the player asks. It needs <P n="npcs" />.
+
+## Limits
+
+- At most two for each player.
+- They walk in a straight line, and doors or water may stop them: then `waits` says `way`.
+- Mods read; the orders are given by the player from the panel.
+
+## In company and in the save
+
+Each hand answers to whoever hired them. They, their orders and what has been paid are saved with the world.
+
+## Example
+
+Tells in a line what each one is doing or what they are waiting for. From [Hands book](https://github.com/richardogcc/Utmark-Mods/tree/main/wiki/examples/hands_book).
+
+<File of="hands_book" path="scripts/main.lua" lines="3-21" />
+
+## Common mistakes
+
+- **Taking `job` for granted.** It is nil while they wait: then read `waits`.
+- **Looking at every tick.** Once every few seconds is more than enough.

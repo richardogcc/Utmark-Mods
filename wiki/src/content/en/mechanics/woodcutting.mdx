@@ -1,0 +1,61 @@
+---
+title: "Woodcutting"
+text: "Felling trees blow by blow, cutting the trunk and carrying the wood home."
+alt: "A felled trunk cut into pieces at the edge of the forest"
+order: 3
+picture: survival-timber
+kinds: ["flora", "tool", "item"]
+functions: ["survival.exert", "combat.damage", "inventory.give", "inventory.wear", "random.chance"]
+events: ["core:flora.struck", "gather.before_bonus", "gather.reward", "core:pile.taken"]
+see: ["mining", "building", "crafting", "world-generation"]
+---
+
+Every tree of the forest is a record of <K k="flora">flora</K> scattered by the generator. Some take a few blows and others wear out an axe.
+
+## How it works
+
+Each swing of a tool with chopping power adds work to the tree. When the sum reaches what its size asks for, it falls, and it leaves a stump, branches and a trunk that is cut again.
+
+```text
+blows = ceil(strike_work × size / chop)
+```
+
+`strike_work` is the work of a tree of size 1, `size` varies from tree to tree and `chop` is what the tool does in a swing. The wood lies on the ground in piles that anybody can pick up. After some days shoots and seedlings appear where a tree was cut.
+
+## What data it uses
+
+<Table k="tool" f="chop,swing_ticks,stamina,reach_mm" ids="tool.stone_axe,tool.bearded_axe" />
+
+<Table k="flora" f="height_mm,strike_work,strike_tools" ids="pine,spruce,birch" />
+
+## What a mod can do
+
+- **Read** what each blow did from <E n="core:flora.struck" />: species, work done and needed, and whether it gave way.
+- **Add** axes, by giving an item a <K k="tool">tool</K> record with `chop`, and trees, with a flora record that says where they grow.
+- **Give an extra** in <E n="gather.reward" /> with <F n="inventory.give" />, or veto the extras of all the mods in <E n="gather.before_bonus" /> with <F n="events.cancel" />. The wood of the game itself is never touched.
+- **Tire or hurt** a little whoever works, with <F n="survival.exert" /> and <F n="combat.damage" />.
+
+## Events and permissions
+
+`core:flora.struck` serves for trees, stones, earth and ledges alike: `tool_work` says which. The rewards ask for <P n="inventory" /> and the effort for <P n="survival" />.
+
+## Limits
+
+- New trees only appear in worlds created with the mod, because the forest is decided by the seed.
+- A script cannot fell a tree nor make one grow.
+- The bodily effects share a rest: one change each second for each player.
+
+## In company and in the save
+
+Two players may strike the same tree and their work adds up. The world keeps the felled trees, the stumps and the cut wood.
+
+## Example
+
+Work tires whoever is already spent. From [Hard work](https://github.com/richardogcc/Utmark-Mods/tree/main/wiki/examples/hard_work).
+
+<File of="hard_work" path="scripts/main.lua" lines="17-27" />
+
+## Common mistakes
+
+- **Rewarding each blow.** `core:flora.struck` comes with every swing; use `gather.reward`, which comes when something is obtained.
+- **Asking for `core:log` in all the woods.** Branches give sticks and bark too: look at `item`.

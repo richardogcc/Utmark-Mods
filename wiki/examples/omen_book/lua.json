@@ -1,0 +1,26 @@
+{
+  "api": "1.0.0-rc.5",
+  "scope": "server",
+  "revision": 1,
+  "entries": [
+    "scripts/main.lua"
+  ],
+  "permissions": [
+    "apparitions",
+    "commands",
+    "players"
+  ],
+  "settings": {},
+  "commands": {
+    "call": {
+      "type": "none",
+      "role": "admin",
+      "help": "Call the figure / Llamar a la figura"
+    },
+    "away": {
+      "type": "none",
+      "role": "admin",
+      "help": "Send it away / Que se vaya"
+    }
+  }
+}

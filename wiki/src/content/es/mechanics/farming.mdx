@@ -1,0 +1,63 @@
+---
+title: "Agricultura"
+text: "Bancales, barriles y secaderos que trabajan solos mientras pasan los días."
+alt: "Colores de otoño alrededor de los campos de un asentamiento"
+order: 5
+picture: seasons-autumn
+kinds: ["producer", "season", "piece", "item"]
+functions: ["farming.definition", "random.shuffle", "inventory.give", "world.season", "time.calendar"]
+events: ["core:producer.put_in", "core:producer.taken", "world.season", "world.day"]
+see: ["livestock", "cooking", "weather", "crafting"]
+---
+
+Sembrar, fermentar, secar y fundir son un mismo sistema: la **producción**. Se mete algo en una pieza, el mundo sigue y más tarde hay algo que sacar. El juego tiene <N k="producer" />.
+
+## Cómo funciona
+
+<Flow label="Una tanda" steps="Meter::los ingredientes salen de la bolsa|Esperar::minutos del mundo, al ritmo de la estación|Lista::se queda hasta que venga alguien|Sacar::el resultado entra en la bolsa" />
+
+- El tiempo es el del **mundo**: sigue mientras el jugador camina, duerme o está lejos.
+- La **estación** cambia el ritmo. El huerto no hace nada en invierno y rechaza la semilla.
+- Un bancal se puede abonar con estiércol o comida estropeada en la mano al sembrar. En los datos es otra producción, con más que cosechar.
+- Los bancales maduros atraen cuervos. Un <R id="scarecrow" kind="piece" /> los mantiene lejos.
+
+## Qué datos utiliza
+
+<Table k="producer" f="piece,minutes,capacity" ids="producer.carrot,producer.barley,producer.mead,producer.dried_meat" />
+
+```text
+minutos de juego = minutes / 36 × 100 / season_pct
+```
+
+`season_pct` es el ritmo de cada estación en tanto por ciento, y una estación que no se nombra vale 100. Un cultivo que pasa de una estación a otra cambia de ritmo por el camino.
+
+## Qué puede hacer un mod
+
+- **Consultar** cualquier producción con <F n="farming.definition" /> y el estado de un bancal real con <F n="entities.nearby" />, donde `ready` y `rate_pct` dicen cómo va.
+- **Añadir** cultivos, bebidas o curados para las piezas del juego o para una tuya. Un cultivo es una semilla, una producción y lo que se cosecha.
+- **Cambiar** la cosecha con un regalo en <E n="core:producer.taken" />. Para cambiar una producción del juego, publícala entera en `overrides`.
+
+## Eventos y permisos
+
+<E n="core:producer.put_in" /> y <E n="core:producer.taken" /> llevan el jugador, la pieza y la producción; el segundo dice además cuántas `batches` (tandas). Consultar no pide nada y dar pide <P n="inventory" />.
+
+## Restricciones
+
+- Un script no puede madurar un bancal ni cambiar su ritmo.
+- Lo que hacen los mods al recoger se suma: la cosecha en sí es siempre la del registro.
+
+## En cooperativo y en la partida guardada
+
+Cualquier jugador puede sembrar y cualquiera puede cosechar. Las tandas se guardan con su pieza y siguen por donde iban.
+
+## Ejemplo
+
+Una cosecha devuelve algo de semilla, repartida por sorteo. De [Libro del campo](https://github.com/richardogcc/Utmark-Mods/tree/main/wiki/examples/field_book).
+
+<File of="field_book" path="scripts/main.lua" lines="11-20" />
+
+## Errores frecuentes
+
+- **Tomar `minutes` por minutos reales.** Un cultivo de 1440 está listo en 40 minutos de juego.
+- **Olvidar el invierno.** Sin `season_pct` una planta crece en la nieve.
+- **Pedir más sitio del que hay en la bolsa.** Lo que no cabe se queda en la pieza hasta que haya hueco.

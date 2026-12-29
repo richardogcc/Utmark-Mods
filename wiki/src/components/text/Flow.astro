@@ -1,0 +1,48 @@
+---
+// Steps that follow one another, drawn as a line of marks. `steps` are separated by |, and a note goes after ::
+interface Props {
+  steps: string;
+  label: string;
+}
+const steps = Astro.props.steps.split('|').map((s) => s.trim().split('::').map((x) => x.trim()));
+---
+
+<ol class="flow" aria-label={Astro.props.label}>
+  {steps.map(([a, b]) => <li><b>{a}</b>{b && <span>{b}</span>}</li>)}
+</ol>
+
+<style>
+  .flow {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(8.5rem, 1fr));
+    gap: var(--s4) 0;
+    max-width: 56rem;
+    margin: var(--s5) 0;
+    padding: 0;
+    list-style: none;
+    font: 400 var(--t-s) / 1.35 var(--sans);
+  }
+  li {
+    position: relative;
+    margin: 0;
+    padding: 1.1rem var(--s4) 0 0;
+    border-top: 1px solid var(--rule-gold);
+    color: var(--ink-soft);
+  }
+  li::before {
+    content: '';
+    position: absolute;
+    top: -0.32rem;
+    left: 0;
+    width: 0.6rem;
+    height: 0.6rem;
+    background: var(--ground);
+    border: 1px solid var(--gold);
+    transform: rotate(45deg);
+  }
+  b {
+    display: block;
+    color: var(--ink-title);
+    font-size: 1.05rem;
+  }
+</style>

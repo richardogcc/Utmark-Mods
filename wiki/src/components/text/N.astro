@@ -1,0 +1,9 @@
+---
+// How many records of a kind the game has.
+import { entries, kindDecl } from '../../lib/data.ts';
+interface Props {
+  k: string;
+}
+---
+
+<span class="num">{entries(kindDecl(`core:${Astro.props.k}`).id).length}</span>

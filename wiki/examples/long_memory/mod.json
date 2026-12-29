@@ -1,0 +1,16 @@
+{
+  "format": 1,
+  "name": {
+    "en": "Long memory",
+    "es": "Memoria larga"
+  },
+  "summary": {
+    "en": "Stores a count and migrates its old data.",
+    "es": "Guarda una cuenta y migra sus datos antiguos."
+  },
+  "author": "Utmark",
+  "category": "other",
+  "multiplayer": "required",
+  "gameVersion": ">=0.2.0",
+  "license": "CC0-1.0"
+}

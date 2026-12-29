@@ -1,0 +1,57 @@
+---
+title: "Trade"
+text: "Exchanging goods with settlements that need things and remember who brings them."
+alt: "A settlement house by the sea"
+order: 11
+picture: settlements-house-by-the-sea
+kinds: ["ware", "profession", "errand"]
+functions: ["economy.market", "economy.ware", "economy.exchange", "settlements.nearby", "npcs.nearby", "npcs.profession", "inventory.swap"]
+events: ["core:settlement.traded", "core:settlement.errand_done"]
+see: ["economy", "quests", "hired-hands", "inventories"]
+---
+
+Trade starts with barter. Every settlement offers what its people make and asks for what it lacks, and a mod can add goods, trades and requests to that table.
+
+## How it works
+
+<Flow label="A deal" steps="Meet::an adult of the yard with a trade|Look::what they offer and what they ask for|Agree::the server moves both sides at once|Remember::the standing of the player goes up" />
+
+- Each person has a <K k="profession">trade</K> with hours, tools and up to a few goods of their own.
+- Each settlement asks for one good a day: an <K k="errand">errand</K>, with its reward.
+- **Standing** is what a yard thinks of a player. It opens better treatment: a meal, a mark on the map, a hand for hire.
+
+## What data it uses
+
+<Table k="profession" f="work,yard,from,to,deals,need" />
+
+`from` and `to` are hours of the day and `deals` how many times a day that person trades. `yard` says in which settlements they live.
+
+## What a mod can do
+
+- **Read** the nearest settlement with <F n="settlements.nearby" />, its table with <F n="economy.market" />, and its people with <F n="npcs.nearby" /> and <F n="npcs.profession" />.
+- **Add** <K k="ware">wares</K>, trades and errands with records of their own.
+- **Add a bargain** to a deal with <F n="economy.exchange" />, one unit for one, or with <F n="inventory.swap" /> on a place of the bag.
+
+## Events and permissions
+
+<E n="core:settlement.traded" /> says what was given, what was got and in what amount. It is the only event in which `economy.exchange` and `inventory.swap` answer. They ask for <P n="trade" />; reading the market, for <P n="economy" />, and the people, for <P n="npcs" />.
+
+## Limits
+
+- A script cannot open the table, set a price or change the standing.
+- No shop windows of your own: to sell something, publish a ware and the settlements will offer it.
+
+## In company and in the save
+
+Each player has their own standing, and the stock is shared by all. The game saves the bag and the stock together, so a deal is never half done.
+
+## Example
+
+Whoever buys salt also leaves with a cord for a piece of bark. From [Market book](https://github.com/richardogcc/Utmark-Mods/tree/main/wiki/examples/market_book).
+
+<File of="market_book" path="scripts/main.lua" lines="4-14" />
+
+## Common mistakes
+
+- **Calling `economy.exchange` from a timer or a command.** Outside the deal it does nothing.
+- **Forgetting that the player may lack the other side.** Look at what the call returns.

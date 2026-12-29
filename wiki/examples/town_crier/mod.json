@@ -1,0 +1,16 @@
+{
+  "format": 1,
+  "name": {
+    "en": "Town crier",
+    "es": "Pregonero"
+  },
+  "summary": {
+    "en": "Publishes how many players there are.",
+    "es": "Publica cuántos jugadores hay."
+  },
+  "author": "Utmark",
+  "category": "multiplayer",
+  "multiplayer": "required",
+  "gameVersion": ">=0.2.0",
+  "license": "CC0-1.0"
+}

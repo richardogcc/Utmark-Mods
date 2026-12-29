@@ -1,0 +1,17 @@
+---
+import type { CodeLang } from '../../lib/code.ts';
+import Code from '../Code.astro';
+import { langOf } from './lang.ts';
+interface Props {
+  as: string;
+  code: string;
+  file?: string;
+  mark?: string;
+}
+const { as, code, file, mark } = Astro.props;
+const known: Record<string, CodeLang> = { lua: 'lua', json: 'json', sh: 'sh', powershell: 'powershell', text: 'text' };
+const lang = known[as];
+if (!lang) throw new Error(`unknown language of a code block: ${as}`);
+---
+
+<Code lang={langOf(Astro.url)} as={lang} code={code} file={file} mark={mark?.split(',').map(Number) ?? []} />

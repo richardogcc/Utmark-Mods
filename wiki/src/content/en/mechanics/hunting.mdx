@@ -1,0 +1,66 @@
+---
+title: "Hunting and combat"
+short: "Hunting"
+text: "Coming close unnoticed, choosing the blow and surviving what answers back."
+alt: "A hunter draws a bow in the forest"
+order: 8
+picture: combat-bow
+kinds: ["fauna", "weapon", "bow", "wearable", "wilds"]
+functions: ["animals.species", "combat.weapon", "combat.protection", "entities.nearby"]
+events: ["core:combat.struck", "core:combat.assisted", "core:combat.equipped", "core:fauna.bit", "core:fauna.butchered", "core:arrow.taken", "core:fauna.spawned"]
+see: ["livestock", "cooking", "survival", "mythology"]
+---
+
+Animals and the walking dead are the same kind of record, <K k="fauna">fauna</K>. What makes one flee and the other attack is its behaviour and its distances.
+
+## How it works
+
+- **Noticing.** Each species sees and hears at its own distances. Crouching, walking slowly and staying out of its view shortens them.
+- **The blow.** The server checks the reach and the angle. Each species resists cutting, blunt and piercing blows in its own way.
+- **The answer.** Prey runs, a boar charges, a pack surrounds and takes turns to bite. A lit torch keeps wolves away.
+- **After it.** The body has to be butchered: some goods depend on the season.
+
+```text
+damage = weapon × resistance of the species × iron
+bite   = damage × (1 − guard) × (1 − armour)
+```
+
+The guard counts only from the front and with the shield raised; armour adds up from the clothes and stops at half.
+
+## What data it uses
+
+<Table k="weapon" f="damage,reach_mm,cooldown_ticks,stamina,guard_milli" ids="weapon.club,weapon.flint_knife,weapon.seax,weapon.iron_spear,weapon.iron_sword" />
+
+<Table k="fauna" f="behaviour,health,run_mms,sight_mm,bite_damage,group_max" ids="red_deer,mountain_hare,wild_boar,wolf" />
+
+## What a mod can do
+
+- **Read** the species, the weapon in the hand with <F n="combat.weapon" /> and what the armour would stop with <F n="combat.protection" />.
+- **Add** weapons, bows, arrows, shields and clothes, and species with a look of the game, with where they live and what they yield.
+- **Change** how many animals there are around each player by replacing `core:wilds`. It is the only record of its kind, so only one mod can win.
+
+## Events and permissions
+
+<E n="core:combat.struck" /> comes with every blow: `killed` tells whether it was the last and `how` with what. <E n="core:combat.assisted" /> goes to those who wounded the animal and did not finish it. Reading players asks for <P n="players" />.
+
+## Limits
+
+- A script cannot damage an animal nor create one. For a figure of your own, look at [apparitions](/en/mechanics/apparitions/).
+- <F n="combat.damage" /> is a small harm to the player while gathering or crafting. It is not a weapon.
+- New models for the hand: one weapon or tool without its own animation. New animal bodies are not possible yet.
+
+## In company and in the save
+
+The server decides every blow. The dead animals that lie on the ground are part of the world, but the wild ones that wander come and go with the players.
+
+## Example
+
+The tally of each hunter, kept with their character. From [Hunter’s book](https://github.com/richardogcc/Utmark-Mods/tree/main/wiki/examples/hunter_book).
+
+<File of="hunter_book" path="scripts/main.lua" lines="4-14" />
+
+## Common mistakes
+
+- **Counting blows as kills.** Look at `killed`.
+- **Not looking at `out_of_reach`.** A swing in the air also raises the event.
+- **Taking `health` for whole points.** 1000 units are one point: a wolf with 60000 has 60.

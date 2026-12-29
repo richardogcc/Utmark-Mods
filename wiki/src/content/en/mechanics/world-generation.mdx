@@ -1,0 +1,70 @@
+---
+title: "World generation"
+text: "How a number becomes mountains, rivers, forests and settlements."
+alt: "Mist between the trees of a forest"
+order: 20
+picture: world-forest-mist
+kinds: ["flora", "ground", "region"]
+functions: ["world.at", "world.air"]
+events: ["world.load", "world.start", "core:region.entered"]
+see: ["regions", "woodcutting", "weather", "persistence"]
+---
+
+A world comes from a **seed** and a few choices made when it is created. The same seed with the same choices and the same version gives the same land on any machine.
+
+## How it works
+
+<Flow label="From the seed to the land" steps="Relief::mountains and coasts|Water::rivers and lakes worn into it|Regions::each land by its height, cold and damp|Plants::scattered by their record|People::settlements, roads and barrows" />
+
+- What belongs to the land is not saved: it is worked out again when somebody comes near.
+- What people change, such as a felled tree or a dug hole, is saved on top.
+
+## What data it uses
+
+Mods take part through <K k="flora">flora</K>. A record says how many there are and where they like to live: region, height, slope, damp and closeness to others.
+
+<Table k="flora" f="kind,height_mm,strike_work,regrow_days" ids="pine,spruce,birch,boulder,wetland_ore,fern" />
+
+<K k="ground">Ground</K> records say what each soil is like to walk on.
+
+## What a mod can do
+
+- **Read** a point with <F n="world.at" />: height, region, slope, damp, water and exposure, and the air with <F n="world.air" />.
+- **Add** plants, trees, stones and ore, and kinds of ground.
+- **Change** the forests by replacing a flora record. It has to declare `generation` in `affects`.
+
+## Events and permissions
+
+<E n="world.load" /> comes only in worlds that already existed, and <E n="world.start" /> always. Reading the land asks for <P n="terrain" />.
+
+## Limits
+
+- The relief, the rivers, the settlements and the monuments belong to the game.
+- A mod that touches the generation asks for a **new world**. In one already begun the forest cannot be scattered again.
+- The land can be asked about, not modelled.
+
+## In company and in the save
+
+Each machine works out the land by itself, so all of them need the same mods of this kind. The launcher checks it before joining.
+
+## Example
+
+Is this a good place for a camp? Dry, flat and near water.
+
+```lua
+utmark.events.on("commands.run", function(e)
+    local me = utmark.players.get(e.player)
+    if not me then return end
+    local land = utmark.world.at(me.x // 1 | 0, me.z // 1 | 0)
+    if land.slope < 0.15 and land.exposure < 0.3 then
+        utmark.commands.reply("A good place to sleep")
+    else
+        utmark.commands.reply("Better go on")
+    end
+end)
+```
+
+## Common mistakes
+
+- **Filling the forest.** The density adds up with that of the other plants: begin with little and look at it.
+- **Trying it in an old world.** Create a new one for each change of flora.

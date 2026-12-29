@@ -1,0 +1,68 @@
+---
+// What takes part in a mechanic, taken from the catalogue: kinds of record, functions, events and the permissions they need.
+import { type Lang, engine, entries, kindDecl, kindOf, lua } from '../lib/data.ts';
+import { kindUrl, page, permissionUrl } from '../lib/routes.ts';
+import { pick, t } from '../lib/ui.ts';
+import { shelf, slugOf } from '../lib/written.ts';
+import Named from './Named.astro';
+interface Props {
+  lang: Lang;
+  kinds: string[];
+  functions: string[];
+  events: string[];
+  see: string[];
+}
+const { lang, kinds, functions, events, see } = Astro.props;
+const known = functions.map((f) => {
+  const x = lua.functions.find((y) => y.name === f);
+  if (!x) throw new Error(`no function ${f}`);
+  return x;
+});
+for (const e of events) if (!engine.events.some((x) => x.name === e)) throw new Error(`no event ${e}`);
+const permissions = [...new Set(known.map((f) => f.permission))].filter((p) => p && p !== 'none' && p !== 'base');
+const others = await shelf(lang, 'mechanics');
+const related = see.map((s) => {
+  const e = others.find((x) => slugOf(x.id) === s);
+  if (!e) throw new Error(`no mechanic ${s}`);
+  return e;
+});
+---
+
+<section>
+  <h2 id="elements">{pick(lang, 'Records, functions and events', 'Registros, funciones y eventos')}</h2>
+  {
+    kinds.length > 0 && (
+      <ul class="shelf-list">
+        {kinds.map((k) => {
+          const id = kindDecl(`core:${k}`).id;
+          return (
+            <li>
+              <a href={kindUrl(lang, id)}>{kindOf(id)[lang].many}</a>
+              <p>
+                <span class="num">{entries(id).length}</span> {pick(lang, 'in the game', 'en el juego')} · <code>{id}</code>
+              </p>
+            </li>
+          );
+        })}
+      </ul>
+    )
+  }
+  {known.length > 0 && <><h3>{t(lang, 'functions')}</h3><Named lang={lang} functions={functions} /></>}
+  {events.length > 0 && <><h3>{t(lang, 'events')}</h3><Named lang={lang} events={events} /></>}
+  {
+    permissions.length > 0 && (
+      <p class="sans">
+        {pick(lang, 'Permissions that these functions ask for:', 'Permisos que piden estas funciones:')}{' '}
+        {permissions.map((p, i) => <>{i > 0 && ', '}<a href={permissionUrl(lang, p)}><code>{p}</code></a></>)}.
+      </p>
+    )
+  }
+  {
+    related.length > 0 && (
+      <>
+        <h3>{t(lang, 'related')}</h3>
+        <ul class="refs">{related.map((e) => <li><a href={page(lang, `mechanics/${slugOf(e.id)}`)}>{e.data.title}</a></li>)}</ul>
+      </>
+    )
+  }
+</section>

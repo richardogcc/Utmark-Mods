@@ -1,0 +1,96 @@
+---
+// Every written page: mechanics, tutorials, explained mods and guides.
+import { type CollectionEntry, render } from 'astro:content';
+import Elements from '../../components/Elements.astro';
+import Lesson from '../../components/Lesson.astro';
+import { pieces } from '../../components/text/index.ts';
+import Shot from '../../components/Shot.astro';
+import Base, { type TocEntry } from '../../layouts/Base.astro';
+import { type Lang, LANGS, capture } from '../../lib/data.ts';
+import { downloadOf } from '../../lib/examples.ts';
+import { home, page } from '../../lib/routes.ts';
+import { pick } from '../../lib/ui.ts';
+import { type Shelf, shelf, slugOf } from '../../lib/written.ts';
+
+type Any = CollectionEntry<Shelf>;
+export async function getStaticPaths() {
+  const out: { params: { lang: Lang; path: string }; props: Props }[] = [];
+  const SHELVES: readonly Shelf[] = ['mechanics', 'tutorials', 'mods', 'pages'];
+  for (const lang of LANGS)
+    for (const kind of SHELVES) {
+      const list = (await shelf(lang, kind)) as Any[];
+      const at = (e: Any | undefined) => e && { href: page(lang, kind === 'pages' ? slugOf(e.id) : `${kind}/${slugOf(e.id)}`), text: e.data.title };
+      list.forEach((e, i) => {
+        const near = (x: Any | undefined): Any | undefined => (x && kind === 'pages' && (x.data as { section: string }).section !== (e.data as { section: string }).section ? undefined : x);
+        const before = at(near(list[i - 1]));
+        const after = at(near(list[i + 1]));
+        out.push({ params: { lang, path: kind === 'pages' ? slugOf(e.id) : `${kind}/${slugOf(e.id)}` }, props: { lang, kind, e, ...(before && { previous: before }), ...(after && { next: after }) } });
+      });
+    }
+  return out;
+}
+interface Props {
+  lang: Lang;
+  kind: Shelf;
+  e: Any;
+  previous?: { href: string; text: string };
+  next?: { href: string; text: string };
+}
+const { lang, kind, e, previous, next } = Astro.props;
+const { path } = Astro.params as { path: string };
+const { Content, headings } = await render(e);
+const words: Record<Shelf, string> = {
+  mechanics: pick(lang, 'Mechanics', 'Mecánicas'),
+  tutorials: pick(lang, 'Tutorials', 'Tutoriales'),
+  mods: pick(lang, 'Mods explained', 'Mods explicados'),
+  pages: '',
+};
+const SECTIONS: Record<string, [string, string, string]> = {
+  start: ['getting-started', 'First steps', 'Primeros pasos'],
+  publish: ['publishing', 'Publish', 'Publicar'],
+  lua: ['lua', 'Lua API', 'API de Lua'],
+  about: ['', '', ''],
+};
+const section = 'section' in e.data ? SECTIONS[e.data.section] : undefined;
+if ('section' in e.data && !section) throw new Error(`unknown section in ${e.id}`);
+const crumbs = section
+  ? section[0] && section[0] !== path ? [{ href: page(lang, section[0]), text: pick(lang, section[1], section[2]) }] : [{ href: home(lang), text: pick(lang, 'Home', 'Inicio') }]
+  : [{ href: page(lang, kind), text: words[kind] }];
+const toc: TocEntry[] = headings.filter((h) => h.depth === 2 || h.depth === 3).map((h) => ({ id: h.slug, text: h.text, depth: h.depth }));
+const told = 'kinds' in e.data ? e.data : undefined;
+if (told) toc.push({ id: 'elements', text: pick(lang, 'Records, functions and events', 'Registros, funciones y eventos') });
+const lesson = 'level' in e.data ? e.data : undefined;
+const { title, text, picture, alt } = e.data as { title: string; text: string; picture?: string; alt?: string };
+---
+
+<Base
+  lang={lang}
+  path={path}
+  title={title}
+  text={text}
+  shelf={'section' in e.data ? e.data.section : kind}
+  crumbs={crumbs}
+  toc={toc}
+  {...(previous && { previous })}
+  {...(next && { next })}
+  {...(picture && { picture: capture(picture).large })}
+  source={`wiki/src/content/${lang}/${kind}/${slugOf(e.id)}.mdx`}
+>
+  <h1>{title}</h1>
+  <p class="lead">{text}</p>
+  {lesson && <Lesson lang={lang} lesson={lesson} />}
+  {picture && <Shot lang={lang} name={picture} alt={alt ?? title} first />}
+  <div class="prose">
+    <Content components={pieces} />
+  </div>
+  {
+    lesson?.example && (
+      <p>
+        <a class="button" href={downloadOf(lesson.example)} download>
+          {pick(lang, 'Download the finished example', 'Descargar el ejemplo terminado')}
+        </a>
+      </p>
+    )
+  }
+  {told && <Elements lang={lang} kinds={told.kinds} functions={told.functions} events={told.events} see={told.see} />}
+</Base>

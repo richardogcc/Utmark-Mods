@@ -1,7 +1,8 @@
-// Checks the short example of every Lua function: first against the published contract and then, when UTMARK_MOD
+// Checks every short piece of Lua of the site (one for each function, one for each event that has its own, and those
+// written inside the pages): first against the published contract and then, when UTMARK_MOD
 // names the tool of an installed game, by wrapping it in a tiny mod and asking utmark-mod to validate it.
 import { execFileSync } from 'node:child_process';
-import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { globSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { functions, permissionsOf, problems, usedFunctions } from './lib/lua-check.mjs';
@@ -20,16 +21,26 @@ function declared(code) {
   return more;
 }
 
-for (const [name, note] of Object.entries(notes)) {
-  const code = note.code.join('\n');
+const snippets = Object.entries(notes).map(([name, note]) => ({ name, code: note.code.join('\n'), of: name }));
+const events = JSON.parse(readFileSync(join(import.meta.dirname, '../src/data/editorial/events.json'), 'utf8'));
+for (const [name, note] of Object.entries(events)) if (note.code) snippets.push({ name, code: [note.code].flat().join('\n') });
+const root = join(import.meta.dirname, '../src/content');
+for (const file of globSync('**/*.mdx', { cwd: root }).sort()) {
+  let n = 0;
+  // A fence with a file name of its own is a part of a longer file, checked with its example folder.
+  for (const m of readFileSync(join(root, file), 'utf8').matchAll(/^```lua(.*)\n([\s\S]*?)^```/gm))
+    if (!/\bpart\b/.test(m[1])) snippets.push({ name: `${file} #${++n}`, code: m[2].trim() });
+}
+
+for (const { name, code, of } of snippets) {
   const shared = /mods\.context\(\) == "client"/.test(code);
-  const own = usedFunctions(code).found.some((u) => functions.get(u.name)?.side === 'C') ? 'C' : functions.get(name).side;
+  const own = usedFunctions(code).found.some((u) => functions.get(u.name)?.side === 'C') ? 'C' : of ? functions.get(of).side : 'S';
   const side = shared ? 'B' : own === 'C' ? 'C' : 'S';
   const say = (text) => {
     wrong++;
     console.error(`${name}: ${text}`);
   };
-  if (!code.includes(`utmark.${name}(`)) say('its example does not use it');
+  if (of && !code.includes(`utmark.${of}(`)) say('its example does not use it');
   for (const p of problems(code, side)) say(p);
   if (!tool) continue;
   const dir = join(place, 'my_mod');
@@ -37,6 +48,7 @@ for (const [name, note] of Object.entries(notes)) {
   mkdirSync(join(dir, 'scripts'), { recursive: true });
   const write = (file, value) => writeFileSync(join(dir, file), typeof value === 'string' ? value : JSON.stringify(value));
   const more = declared(code);
+  if (/"commands\.run"/.test(code) && !more.commands) more.commands = { look: { role: 'player', type: 'none', help: 'Look around' } };
   const permissions = permissionsOf(code);
   if (more.commands && !permissions.includes('commands')) permissions.push('commands');
   if ((more.channels || more.listen) && !permissions.includes('messaging')) permissions.push('messaging');
@@ -51,5 +63,5 @@ for (const [name, note] of Object.entries(notes)) {
   }
 }
 if (place) rmSync(place, { recursive: true, force: true });
-console.log(`${Object.keys(notes).length} examples checked${tool ? ' with utmark-mod' : ''}, ${wrong} problems`);
+console.log(`${snippets.length} pieces of Lua checked${tool ? ' with utmark-mod' : ''}, ${wrong} problems`);
 process.exit(wrong ? 1 : 0);

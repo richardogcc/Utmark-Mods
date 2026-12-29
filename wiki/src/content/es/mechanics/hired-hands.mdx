@@ -1,0 +1,56 @@
+---
+title: "Jornaleros"
+text: "Gente de los asentamientos que viene a vivir y trabajar en casa de un jugador."
+alt: "Gente trabajando en un asentamiento"
+order: 13
+picture: settlements-hamlet-people
+kinds: ["profession", "piece", "item"]
+functions: ["npcs.hired", "npcs.hire_rules", "settlements.nearby"]
+events: ["core:settlement.errand_done", "core:settlement.traded", "commands.run"]
+see: ["economy", "trade", "farming", "building"]
+---
+
+Quien es amigo de un asentamiento puede contratar a algunos de sus vecinos. Duermen en una cama libre, usan herramientas de un arcón y trabajan por plata.
+
+## Cómo funciona
+
+<Flow label="Un día de trabajo" steps="Contratar::amigo del lugar, cama libre|Ordenar::sitio, alcance y qué va primero|Pagar::unos trabajos por adelantado|Trabajar::campos, leña, fuegos, animales|Descansar::de noche o cuando falta algo" />
+
+- Buscan algo que hacer alrededor del sitio donde se les dijo que se quedaran.
+- Cuando no pueden seguir dicen por qué: `bed` (cama), `pay` (paga), `tool` (herramienta), `chest` (arcón), `full` (lleno), `night` (noche), `storm` (tormenta), `way` (camino) o `nothing` (nada que hacer).
+- Se les paga **por trabajo** y no por día.
+
+## Qué datos utiliza
+
+No tienen un registro propio. Las reglas salen de <F n="npcs.hire_rules" />: cuántos puede tener cada jugador, el jornal y lo que se pide al asentamiento. Su oficio viene de una <K k="profession">profesión</K>.
+
+## Qué puede hacer un mod
+
+- **Consultar** los jornaleros de un jugador con <F n="npcs.hired" />: qué hacen, a qué esperan y cuántos trabajos hay pagados.
+- **Añadir** cosas que puedan hacer, sin ningún script: un cultivo tuyo del huerto o un árbol tuyo se siembra, se cosecha y se tala como los demás.
+- No puede traer, despedir ni mandar a nadie.
+
+## Eventos y permisos
+
+No hay un evento propio de los jornaleros. Mira de vez en cuando con un temporizador, o cuando el jugador pregunte. Necesita <P n="npcs" />.
+
+## Restricciones
+
+- Dos como máximo por jugador.
+- Andan en línea recta, y una puerta o el agua pueden pararlos: entonces `waits` dice `way`.
+- Los mods consultan; las órdenes las da el jugador desde el panel.
+
+## En cooperativo y en la partida guardada
+
+Cada uno responde ante quien lo contrató. Ellos, sus órdenes y lo pagado se guardan con el mundo.
+
+## Ejemplo
+
+Cuenta en una línea qué hace cada uno o a qué espera. De [Libro de los jornaleros](https://github.com/richardogcc/Utmark-Mods/tree/main/wiki/examples/hands_book).
+
+<File of="hands_book" path="scripts/main.lua" lines="3-21" />
+
+## Errores frecuentes
+
+- **Dar `job` por seguro.** Es nil mientras esperan: lee entonces `waits`.
+- **Mirar en cada tick.** Una vez cada varios segundos es más que suficiente.

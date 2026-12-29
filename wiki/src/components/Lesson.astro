@@ -1,0 +1,61 @@
+---
+// What a tutorial asks for before it starts.
+import type { Lang } from '../lib/data.ts';
+import { filesOf } from '../lib/examples.ts';
+import { pick, t } from '../lib/ui.ts';
+import { LEVELS } from '../lib/written.ts';
+interface Props {
+  lang: Lang;
+  lesson: { level: number; minutes: number; needs: string[]; example?: string | undefined };
+}
+const { lang, lesson } = Astro.props;
+const level = LEVELS[lesson.level - 1];
+const files = lesson.example ? filesOf(lesson.example) : [];
+---
+
+<dl class="lesson">
+  <div><dt>{t(lang, 'level')}</dt><dd>{lesson.level} · {level && pick(lang, ...level)}</dd></div>
+  <div><dt>{t(lang, 'time')}</dt><dd>{pick(lang, `about ${lesson.minutes} minutes`, `unos ${lesson.minutes} minutos`)}</dd></div>
+  <div><dt>{t(lang, 'requires')}</dt><dd><ul>{lesson.needs.map((n) => <li>{n}</li>)}</ul></dd></div>
+  {files.length > 0 && <div><dt>{t(lang, 'files')}</dt><dd class="files">{files.map((f) => <code>{f}</code>)}</dd></div>}
+</dl>
+
+<style>
+  .lesson {
+    max-width: var(--read);
+    margin: 0 0 var(--s6);
+    border-top: 1px solid var(--rule-gold);
+    font: 400 1.0625rem / 1.45 var(--sans);
+  }
+  .lesson > div {
+    display: grid;
+    grid-template-columns: 9rem 1fr;
+    gap: var(--s4);
+    padding: 0.55rem 0;
+    border-bottom: 1px solid var(--rule);
+  }
+  dt {
+    color: var(--gold);
+  }
+  dd {
+    margin: 0;
+  }
+  ul {
+    margin: 0;
+    padding-left: 1.1em;
+  }
+  li {
+    margin: 0;
+  }
+  .files {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.3rem 0.8rem;
+  }
+  @media (max-width: 560px) {
+    .lesson > div {
+      grid-template-columns: 1fr;
+      gap: 0;
+    }
+  }
+</style>

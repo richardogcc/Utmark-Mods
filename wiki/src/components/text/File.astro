@@ -1,0 +1,21 @@
+---
+// A file of an example folder, whole or from one line to another. What is read here is what is checked and downloaded.
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import type { CodeLang } from '../../lib/code.ts';
+import Code from '../Code.astro';
+import { langOf } from './lang.ts';
+interface Props {
+  /** The folder, from the root of the repository. */
+  of: string;
+  path: string;
+  lines?: string;
+  mark?: string;
+}
+const { of, path, lines, mark } = Astro.props;
+const whole = readFileSync(join(process.cwd(), '..', of.includes('/') ? of : `wiki/examples/${of}`, path), 'utf8').trimEnd().split('\n');
+const [from, to] = lines ? lines.split('-').map(Number) : [1, whole.length];
+const as: CodeLang = path.endsWith('.lua') ? 'lua' : path.endsWith('.json') ? 'json' : 'text';
+---
+
+<Code lang={langOf(Astro.url)} as={as} code={whole.slice((from ?? 1) - 1, to).join('\n')} file={path} mark={mark?.split(',').map((n) => Number(n) - (from ?? 1) + 1) ?? []} />

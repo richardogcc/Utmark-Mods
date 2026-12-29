@@ -1,0 +1,65 @@
+---
+title: "Apariciones"
+text: "Figuras propias que vienen al mundo un rato, las ven todos y se marchan."
+alt: "Una figura alta entre los árboles, en la niebla"
+order: 18
+picture: mod-odin-mist-woods
+kinds: ["apparition", "story"]
+functions: ["apparitions.spawn_near", "apparitions.spawn", "apparitions.get", "apparitions.list", "apparitions.fade", "apparitions.dismiss", "apparitions.cooldown", "ui.story"]
+events: ["apparition.spawned", "apparition.visible", "apparition.approached", "apparition.fading", "apparition.expired", "apparition.rejected"]
+see: ["mythology", "weather", "audio", "persistence"]
+---
+
+Una aparición es una figura con tu propio modelo, movimientos y sonidos que el servidor coloca en el mundo durante un tiempo. Es la manera de que un mod traiga un ser que el juego no tiene.
+
+## Cómo funciona
+
+<Flow label="Vida de una aparición" steps="Pedida::el script la solicita cerca de un jugador|Colocada::el servidor busca un sitio adecuado|Llegando::aparece poco a poco con su sonido|Activa::mira, se mueve, tiene acompañantes|Yéndose::acaba el tiempo, alguien se acerca o todos se van" />
+
+El registro de la clase <K k="apparition">aparición</K> dice cómo se ve y cuándo se va. El **script** dice cuándo viene y qué significa.
+
+- El sitio se busca en suelo seco, sin mucha pendiente, fuera de los edificios y a la distancia que des.
+- Se va cuando acaba su tiempo, cuando alguien se acerca más que su distancia `vanish` o cuando no queda nadie cerca.
+- Los **acompañantes** giran a su alrededor con su propio modelo, como una pareja de cuervos.
+- No toca a nadie y nadie puede golpearla.
+
+## Qué datos utiliza
+
+El juego no trae ninguna, así que aquí no hay nada que enumerar: los campos están en la página de la <K k="apparition">clase</K>. Junto al registro van el modelo en GLB y los sonidos en WAV, dentro del paquete.
+
+Una <K k="story">historia</K> es la tarjeta de texto que <F n="ui.story" /> enseña después a un jugador.
+
+## Qué puede hacer un mod
+
+- **Llamarla** cerca de un jugador con <F n="apparitions.spawn_near" /> o en un punto con <F n="apparitions.spawn" />.
+- **Seguirla** con <F n="apparitions.get" /> y <F n="apparitions.list" />: edad, estado y lugar.
+- **Terminarla** con <F n="apparitions.fade" />, que se va con su propio movimiento, o <F n="apparitions.dismiss" />, de golpe.
+- **Esperar** entre una y otra con <F n="apparitions.cooldown" />.
+
+## Eventos y permisos
+
+Los seis eventos `apparition` cuentan su vida. <E n="apparition.rejected" /> da el motivo cuando no vino: `unknown`, `player`, `cooldown`, `limit`, `no_place` o `busy`. Todo ello pide <P n="apparitions" />, y la tarjeta de texto, <P n="ui" />.
+
+## Restricciones
+
+- Dos a la vez por paquete y seis en el mundo.
+- Modelos de hasta 60000 vértices y 8 MiB, con 64 articulaciones; 32 MiB en todo el paquete.
+- No caminan ni luchan. Para eso todavía no hay manera.
+
+## En cooperativo y en la partida guardada
+
+El servidor la coloca y todos los que están cerca ven lo mismo. Solo se guarda la espera, nunca la figura: al cargar no hay nadie. Un mod que solo tiene apariciones puede entrar y salir de un mundo ya empezado.
+
+## Ejemplo
+
+Llama a la figura, la sigue y la despide: un buen banco para probar un modelo. De [Libro de presagios](https://github.com/richardogcc/Utmark-Mods/tree/main/wiki/examples/omen_book).
+
+<File of="omen_book" path="scripts/main.lua" lines="4-31" />
+
+Los dos mods oficiales lo muestran completo: [Odín de la Niebla](/es/mods/odin-mist/) y [El corro callado](/es/mods/elf-ring/).
+
+## Errores frecuentes
+
+- **Dar la recompensa al aparecer.** Quizá no la vea nadie. Espera a `apparition.visible` o `apparition.approached`.
+- **Volver a pedirla en cada tick tras un rechazo.** Lee el motivo y espera.
+- **Confiar en que sigue ahí.** `apparitions.get` da nil cuando ya se ha ido.

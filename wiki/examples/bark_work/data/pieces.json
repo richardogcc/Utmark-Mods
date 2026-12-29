@@ -1,0 +1,49 @@
+{
+  "core:piece": [
+    {
+      "id": "bark_work:bench",
+      "name": "bark_work:piece.bench",
+      "description": "bark_work:piece.bench.info",
+      "shape": "workbench",
+      "category": "core:build.production",
+      "catalogue_icon": "core:workbench_kit",
+      "size_x_mm": 1600,
+      "size_y_mm": 900,
+      "size_z_mm": 800,
+      "cost": [{"item": "core:log", "count": 2}, {"item": "core:stick", "count": 4}],
+      "refund_milli": 500,
+      "station": "workbench",
+      "station_radius_mm": 2500,
+      "order": 70
+    },
+    {
+      "id": "bark_work:rack",
+      "name": "bark_work:piece.rack",
+      "description": "bark_work:piece.rack.info",
+      "shape": "drying_rack",
+      "category": "core:build.production",
+      "catalogue_icon": "core:bark",
+      "size_x_mm": 1900,
+      "size_y_mm": 1700,
+      "size_z_mm": 900,
+      "cost": [{"item": "core:stick", "count": 8}, {"item": "core:cordage", "count": 2}],
+      "refund_milli": 500,
+      "order": 71
+    },
+    {
+      "id": "bark_work:basket",
+      "name": "bark_work:piece.basket",
+      "description": "bark_work:piece.basket.info",
+      "shape": "chest",
+      "category": "core:build.storage",
+      "catalogue_icon": "core:bark",
+      "size_x_mm": 700,
+      "size_y_mm": 450,
+      "size_z_mm": 500,
+      "cost": [{"item": "bark_work:cured_bark", "count": 6}, {"item": "core:cordage", "count": 2}],
+      "refund_milli": 0,
+      "storage_slots": 6,
+      "order": 72
+    }
+  ]
+}

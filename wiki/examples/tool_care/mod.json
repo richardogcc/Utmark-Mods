@@ -1,0 +1,16 @@
+{
+  "format": 1,
+  "name": {
+    "en": "Tool care",
+    "es": "Cuidado de herramientas"
+  },
+  "summary": {
+    "en": "A tool that is mended with its own wax.",
+    "es": "Una herramienta que se repara con su propia cera."
+  },
+  "author": "Utmark",
+  "category": "tools",
+  "multiplayer": "required",
+  "gameVersion": ">=0.2.0",
+  "license": "CC0-1.0"
+}

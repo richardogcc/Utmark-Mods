@@ -1,0 +1,27 @@
+{
+  "core:piece": [
+    {
+      "id": "house_book:garden_gate",
+      "name": "house_book:gate.name",
+      "description": "house_book:gate.info",
+      "shape": "door",
+      "category": "core:build.walls",
+      "catalogue_icon": "core:stick",
+      "size_x_mm": 1000,
+      "size_y_mm": 2000,
+      "size_z_mm": 120,
+      "cost": [
+        {
+          "item": "core:stick",
+          "count": 8
+        },
+        {
+          "item": "core:cordage",
+          "count": 2
+        }
+      ],
+      "refund_milli": 500,
+      "order": 61
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "night_lantern:warmed": "Calor del farol",
+  "night_lantern:warmed.info": "El frío muerde menos y recuperas antes el aliento.",
+  "night_lantern:met": "Alguien con una luz",
+  "night_lantern:met.text": "Tendió el farol hasta que dejaste de tiritar. Después solo quedaba el olor a sebo.",
+  "night_lantern:journal.met": "Alguien te prestó el calor de un farol.",
+  "night_lantern:achievement.group.journal_night_lantern": "Luces de noche"
+}

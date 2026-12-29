@@ -1,0 +1,24 @@
+{
+  "core:ware": [
+    {
+      "id": "bone_trade:ware.point",
+      "item": "bone_tools:point",
+      "count": 8,
+      "silver": 1,
+      "need": "tools",
+      "made": "inland",
+      "cargo": 8,
+      "price": 2
+    }
+  ],
+  "core:errand": [
+    {
+      "id": "bone_trade:errand.points",
+      "text": "bone_trade:errand.points",
+      "yard": "any",
+      "need": "tools",
+      "wanted": [{"item": "bone_tools:point", "count": 6}],
+      "reward": [{"item": "core:flatbread", "count": 2}, {"item": "core:cordage", "count": 2}]
+    }
+  ]
+}

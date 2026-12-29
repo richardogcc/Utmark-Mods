@@ -1,0 +1,56 @@
+---
+title: "Mitología"
+text: "Cuatro dioses que se fijan, muertos que no descansan y las fiestas del año."
+alt: "Auroras sobre la tierra en invierno"
+order: 17
+picture: world-aurora
+kinds: ["festival", "effect", "piece", "producer", "fauna"]
+functions: ["random.weighted", "random.pick", "world.day", "world.season", "status.apply"]
+events: ["core:favour.changed", "world.night", "core:combat.struck"]
+see: ["runes", "apparitions", "quests", "weather"]
+---
+
+Aquí nada es seguro para quien lo vive. Los dioses nunca hablan: se notan en la suerte de una caza, en el viento o en lo que sale mal.
+
+## Cómo funciona
+
+- **Favor.** Freyr, Thor, Odín y Njord tienen cada uno su opinión de cada jugador. La mueven las ofrendas, las hazañas y las ofensas, por las etapas `stranger` (extraño), `known` (conocido), `heeded` (escuchado) y `dear` (querido).
+- **Ofrendas.** Se dejan en círculos de piedra, barcos de piedra y postes tallados, una vez al día. Durante una <K k="festival">fiesta</K> cuentan el doble.
+- **Los muertos.** Los túmulos tienen guardianes. Molestarlos alimenta una ira que es de todo el mundo y que trae asaltos de noche.
+- **La paz.** Los amaneceres, las ofrendas de invierno y clavar un túmulo calman la ira. Una piedra de guarda libra a un campamento de los asaltos.
+
+## Qué datos utiliza
+
+<Table k="festival" f="from_day,from,to_day,to" />
+
+El día es el del año, que tiene 24. Las ofrendas son <K k="producer">producciones</K> de las piezas sagradas, y las bendiciones son <K k="effect">efectos</K>.
+
+## Qué puede hacer un mod
+
+- **Consultar** cada cambio de favor en <E n="core:favour.changed" />, con el dios, los puntos, la etapa y el motivo.
+- **Añadir** fiestas con sus fechas, ofrendas como producciones de una pieza y bendiciones como efectos.
+- **Traer** un ser propio con las [apariciones](/es/mechanics/apparitions/): lo hacen los dos mods oficiales.
+
+## Eventos y permisos
+
+Escuchar el favor no pide nada. Dar bienes pide <P n="inventory" /> y los efectos, <P n="survival" />.
+
+## Restricciones
+
+- Ni el favor ni la ira se pueden cambiar o preguntar: solo escuchar cuando cambia el primero.
+- Los dioses son cuatro. Otro puede vivir en tus datos y tu almacenamiento, sin que el juego lo conozca.
+
+## En cooperativo y en la partida guardada
+
+El favor es de cada jugador y la ira, del mundo. Ambos se guardan.
+
+## Ejemplo
+
+Tras agradar a un dios, a veces aparece algo en la bolsa. De [Cuatro dioses](https://github.com/richardogcc/Utmark-Mods/tree/main/wiki/examples/four_gods).
+
+<File of="four_gods" path="scripts/main.lua" lines="3-15" />
+
+## Errores frecuentes
+
+- **Premiar cualquier cambio.** El favor también baja: mira `points`.
+- **Explicar demasiado.** Una cosa dejada sin una palabra encaja mejor en el juego que un aviso con un nombre y una cifra.

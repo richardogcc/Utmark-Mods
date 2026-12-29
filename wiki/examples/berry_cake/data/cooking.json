@@ -1,0 +1,45 @@
+{
+  "core:recipe": [
+    {
+      "id": "berry_cake:dough",
+      "name": "berry_cake:item.dough",
+      "inputs": [{"item": "core:barley_flour", "count": 1}, {"item": "core:berries", "count": 4}],
+      "outputs": [{"item": "berry_cake:dough", "count": 1}],
+      "station": "none",
+      "ticks": 90
+    }
+  ],
+  "core:dish": [
+    {
+      "id": "berry_cake:cake",
+      "name": "berry_cake:item.cake",
+      "description": "berry_cake:item.cake.info",
+      "utensil": "spit",
+      "seconds": 75,
+      "burn_s": 90,
+      "inputs": [{"item": "berry_cake:dough", "count": 1}],
+      "outputs": [{"item": "berry_cake:cake", "count": 1}]
+    }
+  ],
+  "core:food": [
+    {
+      "id": "berry_cake:food.cake",
+      "item": "berry_cake:cake",
+      "satiety": 26000,
+      "health": 3000,
+      "hydration": 2000,
+      "effect": "berry_cake:long_day"
+    }
+  ],
+  "core:effect": [
+    {
+      "id": "berry_cake:long_day",
+      "name": "berry_cake:effect.long_day",
+      "description": "berry_cake:effect.long_day.info",
+      "duration_s": 900,
+      "stacking": "refresh",
+      "stamina_regen_milli": 1150,
+      "icon": "icons/effects/well_fed.png"
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "api": "1.0.0-rc.5",
+  "scope": "shared",
+  "revision": 1,
+  "entries": ["scripts/main.lua"],
+  "permissions": ["audio", "commands", "players", "ui"],
+  "commands": { "vote": {"role": "player", "type": "integer", "help": "1 for the coast, 2 for the hills"} }
+}

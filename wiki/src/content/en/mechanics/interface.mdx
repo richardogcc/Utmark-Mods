@@ -1,0 +1,68 @@
+---
+title: "Interface"
+text: "Notices, panels, questions, map marks and cards of text that belong to a mod."
+picture: "journal-notices"
+alt: "Notices of the game in the journal"
+order: 23
+kinds: ["story", "notice_kind"]
+functions: ["ui.notify", "ui.indicator", "ui.panel", "ui.table", "ui.clear", "ui.story", "dialogue.show", "dialogue.offer", "dialogue.submit", "map.mark", "map.remove", "players.notify", "localization.text", "localization.plural", "localization.language", "players.local_view"]
+events: ["ui.choice", "localization.changed", "player.moved"]
+see: ["audio", "multiplayer", "quests"]
+---
+
+A mod does not draw its own windows. It has a handful of pieces with the look of the game, enough to tell, to ask and to point.
+
+## How it works
+
+| Piece | Function | What for |
+| --- | --- | --- |
+| Notice | <F n="ui.notify" />, <F n="players.notify" /> | One line that passes |
+| Indicator | <F n="ui.indicator" /> | A figure that stays |
+| Panel | <F n="ui.panel" />, <F n="ui.table" /> | Up to five rows |
+| Question | <F n="dialogue.show" />, <F n="dialogue.offer" /> | Up to four answers |
+| Mark | <F n="map.mark" /> | A place on the map |
+| Card | <F n="ui.story" /> | A text to read at ease |
+
+Almost all of them live in the **client**. From the server, <F n="players.notify" /> writes to one player and <F n="ui.story" /> shows them a card.
+
+## What data it uses
+
+The texts live in `i18n/en.json` and `i18n/es.json` and are asked for with <F n="localization.text" />. A <K k="story">story</K> is a record with its title and its text.
+
+## What a mod can do
+
+- **Tell** with notices, panels, indicators and cards.
+- **Ask** and answer to <E n="ui.choice" />. The player picks with Alt and a number.
+- **Bring the answer to the server** with `dialogue.offer` and <F n="dialogue.submit" />, which runs a command of your pack.
+- **Point** to places on the map, for a time or until they are removed.
+
+## Events and permissions
+
+Panels, questions and notices ask for <P n="ui" />, the marks for <P n="map" /> and the offers for <P n="commands" />.
+
+## Limits
+
+- Texts of up to 128 bytes in a notice and 80 in a row of a panel, on one line and without `<` or `>`.
+- Eight marks for each pack.
+- One second between two notices to the same player.
+- No windows, buttons, images or fonts of your own.
+
+## In company and in the save
+
+What one player sees is not seen by the others. The panels and marks do not outlive the session: draw them again on starting.
+
+## Example
+
+A panel with the position, that follows the player and changes language with the game. From [Way signs](https://github.com/richardogcc/Utmark-Mods/tree/main/wiki/examples/way_signs).
+
+<File of="way_signs" path="scripts/main.lua" lines="4-22" />
+
+And the question whose answer reaches the server:
+
+<File of="way_signs" path="scripts/main.lua" lines="24-33" />
+
+## Common mistakes
+
+- **Texts written in the script.** Take them from `i18n`, or only one language will see them.
+- **Cutting words by hand.** A letter with an accent takes two bytes: keep the text well under the limit.
+- **Panels that never leave.** Use `ui.clear` when they no longer serve.

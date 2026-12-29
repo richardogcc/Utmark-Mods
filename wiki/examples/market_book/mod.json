@@ -1,0 +1,16 @@
+{
+  "format": 1,
+  "name": {
+    "en": "Market book",
+    "es": "Libro del mercado"
+  },
+  "summary": {
+    "en": "A small bargain with each purchase of salt.",
+    "es": "Un pequeño trato con cada compra de sal."
+  },
+  "author": "Utmark",
+  "category": "trade",
+  "multiplayer": "required",
+  "gameVersion": ">=0.2.0",
+  "license": "CC0-1.0"
+}

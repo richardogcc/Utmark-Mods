@@ -1,0 +1,63 @@
+---
+title: "Runas"
+text: "Leer las piedras grabadas, echar las suertes y grabar signos en el hierro."
+alt: "La página de habilidades del diario"
+order: 16
+picture: journal-skills
+kinds: ["item", "piece", "effect", "achievement"]
+functions: ["inventory.count", "status.list", "status.apply", "quests.discoveries"]
+events: ["core:favour.changed", "core:effect.applied", "core:achievement.unlocked"]
+see: ["mythology", "quests", "cooking"]
+---
+
+Las runas son escritura antes que magia. Quien aprende a leerlas descubre quién yace en un túmulo; después puede preguntar a las suertes y marcar su hierro.
+
+## Cómo funciona
+
+- **Leer.** Las piedras grabadas cuentan quién las levantó y dónde queda el túmulo más cercano.
+- **Echar las suertes.** Con un <R id="rune_set" kind="item" /> y algo que ofrecer, las piedras responden: las bayas buscan caza, un hueso busca a los muertos y un pan plano, gente. Las dos últimas se aprenden de piedras grabadas distintas.
+- **Grabar.** Necesidad, Tyr y el sol se pueden grabar en herramientas y armas de hierro, a cambio de plata picada.
+
+Las suertes responden con tierra y nunca con animales vivos: dicen dónde estaría a gusto un ciervo, no dónde hay uno.
+
+## Qué datos utiliza
+
+El juego de runas es un <K k="item">objeto</K>, las piedras son <K k="piece">piezas</K> y lo que deja una piedra o una marca es un <K k="effect">efecto</K>. Lo leído se anota en el diario, en el grupo `journal_runes`. Las clases de suerte y de marca son del juego y no son registros.
+
+## Qué puede hacer un mod
+
+- **Consultar** lo que lleva el jugador con <F n="inventory.count" />, sus efectos activos con <F n="status.list" /> y lo que ha descubierto con <F n="quests.discoveries" />.
+- **Añadir** signos propios como un objeto que se hace y se usa: una receta, un objeto y un efecto, o un script que escuche su uso.
+- **Añadir** notas al diario, con un grupo propio `journal_tupaquete`.
+
+## Eventos y permisos
+
+No hay un evento para una suerte ni para una marca grabada. Lo que deja un efecto se puede seguir con <E n="core:effect.applied" />. Los efectos piden <P n="survival" /> y el diario, <P n="quests" />.
+
+## Restricciones
+
+- No se pueden añadir clases nuevas de suerte ni marcas nuevas en el hierro.
+- Un script no sabe qué marca lleva una herramienta.
+
+## En cooperativo y en la partida guardada
+
+Cada jugador aprende por su cuenta. Las marcas van con la herramienta: si cambia de manos, ellas también.
+
+## Ejemplo
+
+Un amuleto propio, hecho en el banco y que se gasta como un alimento: el objeto trae su efecto, así que no hace falta ningún script.
+
+```json file="data/charm.json"
+{
+  "food": [
+    { "id": "rune_charm:food.charm", "item": "rune_charm:charm",
+      "satiety": 0, "health": 0, "hydration": 0,
+      "effect": "rune_charm:warded" }
+  ]
+}
+```
+
+## Errores frecuentes
+
+- **Prometer lo que el juego no cuenta.** Sin un evento para la suerte, un script no puede responderla.
+- **Usar las runas como alfabeto de la interfaz.** Que el texto se lea bien, y el signo quede de adorno.

@@ -1,0 +1,16 @@
+---
+// A kind of record named inside a sentence, optionally at one of its fields.
+import { kindDecl, kindOf } from '../../lib/data.ts';
+import { kindUrl } from '../../lib/routes.ts';
+import { langOf } from './lang.ts';
+interface Props {
+  k: string;
+  f?: string;
+}
+const { k, f } = Astro.props;
+const decl = kindDecl(`core:${k}`);
+if (f && !decl.fields.some((x) => x.name === f)) throw new Error(`no field ${f} in ${k}`);
+const lang = langOf(Astro.url);
+---
+
+<a href={`${kindUrl(lang, decl.id)}${f ? `#field-${f}` : ''}`}>{f ? <code>{f}</code> : Astro.slots.has('default') ? <slot /> : kindOf(decl.id)[lang].many.toLowerCase()}</a>

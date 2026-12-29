@@ -1,0 +1,13 @@
+{
+  "core:item": [
+    {
+      "id": "first_item:spoon",
+      "name": "first_item:item.spoon",
+      "description": "first_item:item.spoon.info",
+      "category": "misc",
+      "weight_g": 60,
+      "stack_max": 10,
+      "tags": ["wood"]
+    }
+  ]
+}

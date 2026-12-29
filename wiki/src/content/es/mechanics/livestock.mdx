@@ -1,0 +1,57 @@
+---
+title: "Ganadería"
+text: "Ganarse la confianza de un animal, alimentarlo y vivir de lo que da."
+alt: "Gente y casas en un asentamiento pequeño"
+order: 6
+picture: settlements-hamlet-people
+kinds: ["livestock", "fauna", "item"]
+functions: ["animals.species", "entities.nearby", "entities.get"]
+events: ["core:livestock.tended", "world.day"]
+see: ["farming", "hunting", "cooking"]
+---
+
+Un animal pasa a ser de la casa cuando ha comido bastante de la mano de alguien. Desde entonces tiene un hogar, pide comida y da algo a cambio.
+
+## Cómo funciona
+
+<Flow label="De salvaje a criado" steps="Ofrecer::agachado, con su comida en la mano|Amansar::tras unas tomas se queda|Alimentar::a mano, con hierba o con un arcón cercano|Dar::huevos, lana, leche|Criar::con pareja y bastantes días comidos" />
+
+- Las ovejas pastan solas fuera del invierno. En invierno viven de lo guardado.
+- La lana pide una herramienta y la leche un recipiente: el registro nombra su **etiqueta**, no el objeto, así que tus propias tijeras también sirven.
+- Un animal sin comida no da nada y acaba volviéndose salvaje.
+
+## Qué datos utiliza
+
+<Table k="livestock" f="product,product_days,tame_feeds,breed_days,grow_days" />
+
+Los campos `_days` cuentan solo los días en que el animal **comió**. `crowd` frena los nacimientos cuando hay muchos de su clase alrededor.
+
+## Qué puede hacer un mod
+
+- **Consultar** la especie con <F n="animals.species" /> y los animales a menos de 24 m con <F n="entities.nearby" />; `tended` distingue los criados de los salvajes.
+- **Añadir** una especie que se pueda criar: un registro de <K k="fauna">fauna</K> que usa un aspecto del juego y uno de <K k="livestock">ganado</K> con su comida y lo que da.
+- **Cambiar** lo que da un animal sustituyendo su registro en `overrides`.
+
+## Eventos y permisos
+
+<E n="core:livestock.tended" /> llega cada vez que alguien alimenta, esquila, ordeña o recoge; `did` dice qué. Mirar alrededor pide <P n="entities" />.
+
+## Restricciones
+
+- Los scripts leen animales, pero no los mueven, crean ni matan.
+- El cuerpo y los movimientos son los del juego: un mod todavía no puede traer su propio modelo de animal.
+
+## En cooperativo y en la partida guardada
+
+Los animales criados son de la casa y no de una sesión: se guardan con el mundo. Cualquier jugador puede cuidarlos.
+
+## Ejemplo
+
+Un comando que cuenta el rebaño. De [Libro del rebaño](https://github.com/richardogcc/Utmark-Mods/tree/main/wiki/examples/herd_book).
+
+<File of="herd_book" path="scripts/main.lua" lines="4-11" />
+
+## Errores frecuentes
+
+- **Contar días del calendario.** Un `product_days` de 3 son tres días con comida.
+- **Guardar para siempre el número de un animal.** Úsalo mientras responda: `entities.get` da nil cuando ya no está o queda lejos.

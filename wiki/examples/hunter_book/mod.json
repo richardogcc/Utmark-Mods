@@ -1,0 +1,16 @@
+{
+  "format": 1,
+  "name": {
+    "en": "Hunter’s book",
+    "es": "Libro del cazador"
+  },
+  "summary": {
+    "en": "A tally of what each player hunts.",
+    "es": "La cuenta de lo que caza cada jugador."
+  },
+  "author": "Utmark",
+  "category": "animals",
+  "multiplayer": "required",
+  "gameVersion": ">=0.2.0",
+  "license": "CC0-1.0"
+}

@@ -1,0 +1,10 @@
+{
+  "bark_work:item.cured_bark": "Cured bark",
+  "bark_work:item.cured_bark.info": "Dried flat. It bends without breaking.",
+  "bark_work:piece.bench": "Bark bench",
+  "bark_work:piece.bench.info": "Does for anything made at a workbench.",
+  "bark_work:piece.rack": "Bark rack",
+  "bark_work:piece.rack.info": "Cures two pieces of bark in a quarter of a day.",
+  "bark_work:piece.basket": "Bark basket",
+  "bark_work:piece.basket.info": "Holds a handful of things."
+}

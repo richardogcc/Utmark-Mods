@@ -1,0 +1,70 @@
+---
+title: "Generación del mundo"
+text: "Cómo un número se convierte en montañas, ríos, bosques y asentamientos."
+alt: "Niebla entre los árboles de un bosque"
+order: 20
+picture: world-forest-mist
+kinds: ["flora", "ground", "region"]
+functions: ["world.at", "world.air"]
+events: ["world.load", "world.start", "core:region.entered"]
+see: ["regions", "woodcutting", "weather", "persistence"]
+---
+
+Un mundo sale de una **semilla** y de unas pocas elecciones hechas al crearlo. La misma semilla con las mismas elecciones y la misma versión da la misma tierra en cualquier equipo.
+
+## Cómo funciona
+
+<Flow label="De la semilla a la tierra" steps="Relieve::montañas y costas|Agua::ríos y lagos que lo gastan|Regiones::cada tierra por su altura, frío y humedad|Plantas::repartidas según su registro|Gente::asentamientos, caminos y túmulos" />
+
+- Lo que es de la tierra no se guarda: se vuelve a calcular cuando alguien se acerca.
+- Lo que cambia la gente, como un árbol talado o un hoyo, se guarda encima.
+
+## Qué datos utiliza
+
+Los mods participan mediante la <K k="flora">flora</K>. Un registro dice cuánta hay y dónde le gusta vivir: región, altura, pendiente, humedad y cercanía a otras.
+
+<Table k="flora" f="kind,height_mm,strike_work,regrow_days" ids="pine,spruce,birch,boulder,wetland_ore,fern" />
+
+Los registros de <K k="ground">suelo</K> dicen cómo es andar por cada terreno.
+
+## Qué puede hacer un mod
+
+- **Consultar** un punto con <F n="world.at" />: altura, región, pendiente, humedad, agua y exposición, y el aire con <F n="world.air" />.
+- **Añadir** plantas, árboles, piedras y mineral, y clases de suelo.
+- **Cambiar** los bosques sustituyendo un registro de flora. Hay que declarar `generation` en `affects`.
+
+## Eventos y permisos
+
+<E n="world.load" /> llega solo en mundos que ya existían, y <E n="world.start" /> siempre. Consultar la tierra pide <P n="terrain" />.
+
+## Restricciones
+
+- El relieve, los ríos, los asentamientos y los monumentos son del juego.
+- Un mod que toca la generación pide un **mundo nuevo**. En uno empezado no se puede volver a repartir el bosque.
+- La tierra se puede consultar, no modelar.
+
+## En cooperativo y en la partida guardada
+
+Cada equipo calcula la tierra por su cuenta, así que todos necesitan los mismos mods de este tipo. El launcher lo comprueba antes de entrar.
+
+## Ejemplo
+
+¿Es un buen sitio para acampar? Llano y resguardado.
+
+```lua
+utmark.events.on("commands.run", function(e)
+    local me = utmark.players.get(e.player)
+    if not me then return end
+    local land = utmark.world.at(me.x // 1 | 0, me.z // 1 | 0)
+    if land.slope < 0.15 and land.exposure < 0.3 then
+        utmark.commands.reply("A good place to sleep")
+    else
+        utmark.commands.reply("Better go on")
+    end
+end)
+```
+
+## Errores frecuentes
+
+- **Llenar el bosque.** La densidad se suma a la de las otras plantas: empieza con poco y míralo.
+- **Probarlo en un mundo viejo.** Crea uno nuevo para cada cambio de flora.

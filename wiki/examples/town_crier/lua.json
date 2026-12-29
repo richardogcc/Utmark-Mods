@@ -1,0 +1,17 @@
+{
+  "api": "1.0.0-rc.5",
+  "scope": "server",
+  "revision": 1,
+  "entries": [
+    "scripts/main.lua"
+  ],
+  "permissions": [
+    "messaging",
+    "players",
+    "ui"
+  ],
+  "settings": {},
+  "channels": {
+    "people_v1": "integer"
+  }
+}

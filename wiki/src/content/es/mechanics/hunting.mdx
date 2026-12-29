@@ -1,0 +1,66 @@
+---
+title: "Caza y combate"
+short: "Caza"
+text: "Acercarse sin que te noten, elegir el golpe y sobrevivir a la respuesta."
+alt: "Un cazador tensa el arco en el bosque"
+order: 8
+picture: combat-bow
+kinds: ["fauna", "weapon", "bow", "wearable", "wilds"]
+functions: ["animals.species", "combat.weapon", "combat.protection", "entities.nearby"]
+events: ["core:combat.struck", "core:combat.assisted", "core:combat.equipped", "core:fauna.bit", "core:fauna.butchered", "core:arrow.taken", "core:fauna.spawned"]
+see: ["livestock", "cooking", "survival", "mythology"]
+---
+
+Los animales y los muertos que andan son la misma clase de registro, <K k="fauna">fauna</K>. Lo que hace huir a uno y atacar a otro es su comportamiento y sus distancias.
+
+## Cómo funciona
+
+- **Notar.** Cada especie ve y oye a sus propias distancias. Agacharse, andar despacio y quedar fuera de su vista las acorta.
+- **El golpe.** El servidor comprueba el alcance y el ángulo. Cada especie resiste a su manera los golpes de corte, contundentes y de punta.
+- **La respuesta.** La presa corre, el jabalí carga, la manada rodea y muerde por turnos. Una antorcha encendida aleja a los lobos.
+- **Después.** Hay que despiezar el cuerpo: algunas cosas dependen de la estación.
+
+```text
+daño     = arma × resistencia de la especie × hierro
+mordisco = daño × (1 − guardia) × (1 − armadura)
+```
+
+La guardia cuenta solo de frente y con el escudo en alto; la armadura suma lo que da cada prenda y no pasa de la mitad.
+
+## Qué datos utiliza
+
+<Table k="weapon" f="damage,reach_mm,cooldown_ticks,stamina,guard_milli" ids="weapon.club,weapon.flint_knife,weapon.seax,weapon.iron_spear,weapon.iron_sword" />
+
+<Table k="fauna" f="behaviour,health,run_mms,sight_mm,bite_damage,group_max" ids="red_deer,mountain_hare,wild_boar,wolf" />
+
+## Qué puede hacer un mod
+
+- **Consultar** la especie, el arma en la mano con <F n="combat.weapon" /> y lo que pararía la armadura con <F n="combat.protection" />.
+- **Añadir** armas, arcos, flechas, escudos y ropa, y especies con un aspecto del juego, con el lugar donde viven y lo que dan.
+- **Cambiar** cuántos animales hay alrededor de cada jugador sustituyendo `core:wilds`. Es el único registro de su clase, así que solo puede ganar un mod.
+
+## Eventos y permisos
+
+<E n="core:combat.struck" /> llega con cada golpe: `killed` dice si fue el último y `how` con qué. <E n="core:combat.assisted" /> va a quienes hirieron al animal sin rematarlo. Consultar jugadores pide <P n="players" />.
+
+## Restricciones
+
+- Un script no puede herir a un animal ni crearlo. Para una figura propia, mira las [apariciones](/es/mechanics/apparitions/).
+- <F n="combat.damage" /> es un daño pequeño al jugador mientras recolecta o fabrica. No es un arma.
+- Modelos nuevos para la mano: un arma o herramienta sin animación propia. Los cuerpos de animales nuevos todavía no son posibles.
+
+## En cooperativo y en la partida guardada
+
+El servidor decide todos los golpes. Los animales muertos en el suelo son parte del mundo, pero los salvajes que andan sueltos vienen y van con los jugadores.
+
+## Ejemplo
+
+La cuenta de cada cazador, guardada con su personaje. De [Libro del cazador](https://github.com/richardogcc/Utmark-Mods/tree/main/wiki/examples/hunter_book).
+
+<File of="hunter_book" path="scripts/main.lua" lines="4-14" />
+
+## Errores frecuentes
+
+- **Contar golpes como muertes.** Mira `killed`.
+- **No mirar `out_of_reach`.** Un golpe al aire también lanza el evento.
+- **Tomar `health` por puntos enteros.** 1000 unidades son un punto: un lobo con 60000 tiene 60.

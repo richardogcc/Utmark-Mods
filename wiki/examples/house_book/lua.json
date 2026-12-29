@@ -1,0 +1,31 @@
+{
+  "api": "1.0.0-rc.5",
+  "scope": "server",
+  "revision": 1,
+  "entries": [
+    "scripts/main.lua"
+  ],
+  "permissions": [
+    "commands",
+    "construction",
+    "entities"
+  ],
+  "settings": {},
+  "commands": {
+    "worn": {
+      "type": "none",
+      "role": "player",
+      "help": "The most worn piece / La pieza más gastada"
+    },
+    "open": {
+      "type": "integer",
+      "role": "player",
+      "help": "Gate number / Número de la puerta"
+    },
+    "close": {
+      "type": "integer",
+      "role": "player",
+      "help": "Gate number / Número de la puerta"
+    }
+  }
+}

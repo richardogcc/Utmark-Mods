@@ -102,7 +102,7 @@ samp {
 :not(pre) > code {
   color: var(--ink-title);
   background: var(--code-ground);
-  padding: 0.1em 0.32em;
+  padding: 0.08em 0.16em;
   overflow-wrap: anywhere;
 }
 a > code {

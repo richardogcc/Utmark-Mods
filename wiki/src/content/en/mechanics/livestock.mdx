@@ -1,0 +1,57 @@
+---
+title: "Livestock"
+text: "Winning the trust of an animal, feeding it and living from what it gives."
+alt: "People and their houses in a small settlement"
+order: 6
+picture: settlements-hamlet-people
+kinds: ["livestock", "fauna", "item"]
+functions: ["animals.species", "entities.nearby", "entities.get"]
+events: ["core:livestock.tended", "world.day"]
+see: ["farming", "hunting", "cooking"]
+---
+
+An animal is kept when it has eaten enough from somebody's hand. From then on it has a home, asks for food and gives something in return.
+
+## How it works
+
+<Flow label="From wild to kept" steps="Offer::crouched, with its food in the hand|Tame::after a few feeds it stays|Feed::by hand, grass or a chest nearby|Give::eggs, wool, milk|Breed::with a mate and enough days fed" />
+
+- Sheep graze by themselves outside winter. In winter they live on what is stored.
+- Wool asks for a tool, and milk for a vessel: the record names their **tag**, not the item, so your own shears also serve.
+- An animal left without food gives nothing and in the end goes wild again.
+
+## What data it uses
+
+<Table k="livestock" f="product,product_days,tame_feeds,breed_days,grow_days" />
+
+The `_days` count only days on which the animal was **fed**. `crowd` stops births when there are many of its kind around.
+
+## What a mod can do
+
+- **Read** the species with <F n="animals.species" /> and the animals within 24 m with <F n="entities.nearby" />; `tended` tells the kept ones from the wild ones.
+- **Add** a species that can be kept: a <K k="fauna">fauna</K> record that lends its body to a look of the game, and a <K k="livestock">livestock</K> record with its food and what it gives.
+- **Change** what an animal gives by replacing its record in `overrides`.
+
+## Events and permissions
+
+<E n="core:livestock.tended" /> comes whenever somebody feeds, shears, milks or gathers; `did` says what. Looking around asks for <P n="entities" />.
+
+## Limits
+
+- Scripts read animals and never move, create or kill them.
+- The body and the movements are those of the game: a mod cannot bring its own animal model yet.
+
+## In company and in the save
+
+Kept animals belong to the home and not to a session: they are saved with the world. Any player can tend them.
+
+## Example
+
+A command that counts the herd. From [Herd book](https://github.com/richardogcc/Utmark-Mods/tree/main/wiki/examples/herd_book).
+
+<File of="herd_book" path="scripts/main.lua" lines="4-11" />
+
+## Common mistakes
+
+- **Counting calendar days.** A `product_days` of 3 is three days with food.
+- **Storing the number of an animal for ever.** Use it while it answers: `entities.get` gives nil when it is gone or far away.

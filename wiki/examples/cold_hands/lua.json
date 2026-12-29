@@ -1,0 +1,18 @@
+{
+  "api": "1.0.0-rc.5",
+  "scope": "server",
+  "revision": 1,
+  "entries": ["scripts/main.lua"],
+  "permissions": ["players", "survival"],
+  "settings": {
+    "below": {
+      "default": 35,
+      "min": 5,
+      "max": 90,
+      "description": {
+        "en": "Warmth, in per cent, below which hands go numb",
+        "es": "Calor, en tanto por ciento, por debajo del cual se entumecen las manos"
+      }
+    }
+  }
+}

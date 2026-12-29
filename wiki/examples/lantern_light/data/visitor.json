@@ -1,0 +1,26 @@
+{
+  "core:apparition": [
+    {
+      "id": "lantern_light:visitor",
+      "model": "models/visitor.glb",
+      "max_seconds": 40,
+      "fade_in_ms": 2500,
+      "fade_out_ms": 3000,
+      "clip_appear": "appear",
+      "clip_idle": "idle",
+      "facing": "nearest",
+      "vanish_within_m": 5,
+      "vanish_beyond_m": 90,
+      "clear_m": 4,
+      "cooldown_hours": 24,
+      "sound_loop": "sounds/hum.wav",
+      "sound_gain_milli": 400,
+      "sound_range_m": 30,
+      "light_range_m": 7,
+      "light_color": "#ffb066",
+      "light_milli": 1200,
+      "light_height_dm": 10,
+      "light_flicker_milli": 200
+    }
+  ]
+}

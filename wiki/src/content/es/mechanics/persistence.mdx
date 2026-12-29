@@ -1,0 +1,58 @@
+---
+title: "Persistencia"
+text: "Qué recuerda el mundo, qué puede guardar un mod y qué pasa cuando el mod cambia o se va."
+alt: "El bosque bajo la nieve"
+order: 25
+picture: seasons-winter-forest
+kinds: ["item"]
+functions: ["storage.get", "storage.set", "storage.remove", "storage.patch", "storage.keys", "mods.supports", "mods.budget", "events.off", "time.cancel"]
+events: ["storage.migrate", "world.load", "world.save", "session.end", "mod.load", "mod.init", "mod.unload"]
+see: ["multiplayer", "building", "inventories"]
+---
+
+El juego guarda solo cada cierto tiempo y al salir. Un mod no guarda archivos: escribe valores, y el juego los conserva dentro del mundo.
+
+## Cómo funciona
+
+<Flow label="De un valor al disco" steps="Escribir::storage.set, en el momento del cambio|Memoria::el valor es del mundo|Guardar::todo a la vez, o nada|Cargar::el valor vuelve a estar ahí" />
+
+- Cada script tiene **ámbitos**: `world`, uno por cada jugador y, en el cliente, `profile` y `global`.
+- Sin indicar ámbito, el servidor escribe en el del mundo.
+- Lo que está en variables de Lua se pierde al salir.
+
+## Qué datos utiliza
+
+La `revision` de `lua.json` es el número de la forma de tus datos. Cuando sube, <E n="storage.migrate" /> llega una vez por cada ámbito que tenga algo guardado.
+
+## Qué puede hacer un mod
+
+- **Guardar** números, textos, sí o no y tablas pequeñas con <F n="storage.set" />, y leerlos con <F n="storage.get" />.
+- **Cambiar una parte** de una tabla con <F n="storage.patch" /> y recorrer las claves con <F n="storage.keys" />.
+- **Migrar** lo que escribió una versión anterior del mod.
+
+## Eventos y permisos
+
+Pide <P n="storage" />. Durante <E n="world.save" />, <E n="session.end" /> y <E n="mod.unload" /> el servidor ya no puede escribir: solo registrar mensajes.
+
+## Restricciones
+
+- 64 claves y 4096 bytes por script y ámbito.
+- 32 escrituras por tick.
+- Claves en minúsculas, con cifras y `_`.
+- Solo lo de tu propio mod: lo que guarda otro no se puede leer.
+
+## En cooperativo y en la partida guardada
+
+El mundo recuerda además con qué mods se hizo. Si falta uno con objetos o piezas, no se abre hasta que vuelva. Los mods que solo tienen apariciones, historias, logros, efectos o presentación pueden entrar y salir.
+
+## Ejemplo
+
+Un contador de días que pasó de muchas claves a una, con su migración. De [Memoria larga](https://github.com/richardogcc/Utmark-Mods/tree/main/wiki/examples/long_memory).
+
+<File of="long_memory" path="scripts/main.lua" lines="9-31" />
+
+## Errores frecuentes
+
+- **Dejar la escritura para `world.save`.** Ya es tarde. Escribe cuando cambia el valor.
+- **Cambiar la forma sin subir `revision`.** Los datos viejos llegarán con la forma vieja y nadie los habrá traducido.
+- **Guardar una lista que solo crece.** Los 4096 bytes se acaban: guarda una cuenta o los últimos valores.

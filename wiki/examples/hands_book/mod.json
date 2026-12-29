@@ -1,0 +1,16 @@
+{
+  "format": 1,
+  "name": {
+    "en": "Hands book",
+    "es": "Libro de los jornaleros"
+  },
+  "summary": {
+    "en": "A command that tells what the hired hands do.",
+    "es": "Un comando que dice qué hacen los jornaleros."
+  },
+  "author": "Utmark",
+  "category": "settlements",
+  "multiplayer": "required",
+  "gameVersion": ">=0.2.0",
+  "license": "CC0-1.0"
+}

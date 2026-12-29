@@ -1,0 +1,13 @@
+{
+  "core:effect": [
+    {
+      "id": "hearth_book:comfort",
+      "name": "hearth_book:comfort.name",
+      "description": "hearth_book:comfort.info",
+      "icon": "icons/effects/warm_belly.png",
+      "duration_s": 600,
+      "stacking": "refresh",
+      "warmth_mc": 2000
+    }
+  ]
+}

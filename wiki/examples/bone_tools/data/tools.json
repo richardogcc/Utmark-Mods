@@ -1,0 +1,14 @@
+{
+  "core:tool": [
+    {
+      "id": "bone_tools:tool.pick",
+      "item": "bone_tools:pick",
+      "chop": 0,
+      "mine": 60,
+      "dig": 80,
+      "swing_ticks": 30,
+      "stamina": 6000,
+      "reach_mm": 2200
+    }
+  ]
+}

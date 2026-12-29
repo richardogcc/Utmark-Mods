@@ -1,0 +1,66 @@
+---
+title: "Regiones"
+text: "Siete tierras con su propio cielo, animales, bienes y costumbres."
+picture: "journal-progress"
+alt: "El avance de las regiones en el diario"
+order: 21
+kinds: ["region", "flora", "fauna", "fish", "ware"]
+functions: ["world.at", "weather.at"]
+events: ["core:region.entered"]
+see: ["world-generation", "weather", "economy", "hunting"]
+---
+
+La isla se reparte en <N k="region" /> regiones. Pasar de una a otra cambia el aire, el bosque, la caza y lo que aprecian los asentamientos.
+
+## Cómo funciona
+
+El generador da a cada punto una región según su altura, su frío, su humedad y su distancia al mar. Los registros cuentan qué significa eso:
+
+- su parte de calor, viento, humedad y niebla, y su propia clase de temporal,
+- qué animales abundan y cuáles escasean,
+- algo que allí se encuentra con más facilidad,
+- qué hace su gente y qué valora.
+
+## Qué datos utiliza
+
+<Table k="region" f="air_mc,wind_milli,squall,find_item" />
+
+Las regiones son un conjunto cerrado. Muchas otras clases las nombran con `biome` o con pesos por región.
+
+## Qué puede hacer un mod
+
+- **Consultar** la región de cualquier punto con <F n="world.at" /> y seguir la llegada de un jugador con <E n="core:region.entered" />.
+- **Situar** tus plantas, animales, peces y suelos en las regiones que les convengan.
+- **Cambiar** cómo es una región sustituyendo su registro entero, en `overrides`.
+
+## Eventos y permisos
+
+<E n="core:region.entered" /> dice la región y el jugador, y llega en cada cruce. Preguntar por un punto necesita <P n="terrain" />.
+
+## Restricciones
+
+- No hay una octava región: un mod cambia las que existen.
+- Sus fronteras salen del relieve y no se pueden dibujar.
+
+## En cooperativo y en la partida guardada
+
+Son las mismas para todos. El diario de cada jugador anota las que ha pisado.
+
+## Ejemplo
+
+Una palabra al llegar a las cumbres, una vez al día.
+
+```lua
+local told = {}
+utmark.events.on("core:region.entered", function(e)
+    if e.region ~= "core:region.snowy_peaks" then return end
+    if told[e.player] == utmark.world.day() then return end
+    told[e.player] = utmark.world.day()
+    utmark.players.notify(e.player, "The wind never rests up here")
+end)
+```
+
+## Errores frecuentes
+
+- **Un aviso en cada cruce.** Junto a una frontera se cruza muchas veces: recuerda cuándo hablaste por última vez.
+- **Sustituir una región para cambiar un campo.** El registro se cambia entero: cópialo completo, y piensa que otro mod puede hacer lo mismo.

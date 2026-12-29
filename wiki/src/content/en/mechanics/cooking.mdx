@@ -1,0 +1,59 @@
+---
+title: "Cooking"
+text: "Putting food on a fire, taking it off in time and going out with a full belly."
+alt: "A hearth lit at dusk"
+order: 9
+picture: survival-hearth-at-dusk
+kinds: ["dish", "food", "effect"]
+functions: ["status.apply", "status.remove", "status.list", "survival.get"]
+events: ["core:cook.started", "core:cook.taken", "core:item.consumed", "core:effect.applied", "core:effect.ended"]
+see: ["crafting", "farming", "hunting", "survival"]
+---
+
+Raw food fills little. A cooked dish fills more and often leaves an <K k="effect">effect</K> that lasts a good while. There are <N k="dish" /> dishes and <N k="food" /> things that can be eaten.
+
+## How it works
+
+<Flow label="From the fire to the table" steps="Put on::spit or pot, over a lit fire|Cook::it stops if the fire goes out|Done::take it off in time|Burnt::if it stays too long|Eat::food, water, health and perhaps an effect" />
+
+- The **spit** roasts and needs nothing else. The **pot** boils and stews, and asks for a vessel hung on the fire.
+- Food spoils in the bag. The cold, a roof, a cellar and a barrel make it last.
+- A meal eaten beside a laid table with two different dishes lasts half as long again.
+
+## What data it uses
+
+<Table k="dish" f="utensil,seconds,burn_s,water" ids="dish.cooked_meat,dish.meat_stew,dish.vegetable_stew,dish.mushroom_broth" />
+
+<Table k="food" f="satiety,health,hydration,effect" ids="food.cooked_meat,food.meat_stew,food.berries,food.raw_meat" />
+
+`seconds` are seconds over a lit fire at the usual pace. The time of an effect, `duration_s`, counts in the same way: 2400 are a whole day of the world.
+
+## What a mod can do
+
+- **Read** the effects of a player with <F n="status.list" />.
+- **Add** dishes, food and effects. A new dish needs three records: the item, its <K k="food">food</K> and the <K k="dish">dish</K> that makes it.
+- **Give** an effect with <F n="status.apply" />, of the game or of your own, and take away your own with <F n="status.remove" />.
+
+## Events and permissions
+
+<E n="core:cook.taken" /> says with `status` whether it came off done or burnt. <E n="core:item.consumed" /> comes with anything that is eaten or drunk. Effects ask for <P n="survival" />.
+
+## Limits
+
+- `status.remove` works only in the events that touch the body: eating, crafting, gathering, trading and landing a fish.
+- An effect cannot run code. When it ends, <E n="core:effect.ended" /> tells you.
+
+## In company and in the save
+
+The fire belongs to the world: somebody can put the meat on and somebody else take it off. The active effects are saved with the character.
+
+## Example
+
+A hot meal comforts, and strong drink takes the comfort away. From [Hearth book](https://github.com/richardogcc/Utmark-Mods/tree/main/wiki/examples/hearth_book).
+
+<File of="hearth_book" path="scripts/main.lua" lines="14-22" />
+
+## Common mistakes
+
+- **A dish that never burns by accident.** `burn_s` at 0 means that it never burns. Leave some seconds if it should.
+- **Effects that add up without end.** Choose `refresh` in `stacking` unless you want them to stack, and then give `max_stacks`.

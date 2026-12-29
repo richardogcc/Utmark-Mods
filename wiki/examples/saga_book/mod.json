@@ -1,0 +1,16 @@
+{
+  "format": 1,
+  "name": {
+    "en": "Saga book",
+    "es": "Libro de las sagas"
+  },
+  "summary": {
+    "en": "Commands that read the journal.",
+    "es": "Comandos que leen el diario."
+  },
+  "author": "Utmark",
+  "category": "quests",
+  "multiplayer": "required",
+  "gameVersion": ">=0.2.0",
+  "license": "CC0-1.0"
+}

@@ -1,0 +1,36 @@
+{
+  "core:recipe": [
+    {
+      "id": "bone_tools:point",
+      "name": "bone_tools:item.point",
+      "inputs": [{"item": "core:bone", "count": 1}],
+      "outputs": [{"item": "bone_tools:point", "count": 2}],
+      "station": "none",
+      "ticks": 150
+    },
+    {
+      "id": "bone_tools:pick",
+      "name": "bone_tools:item.pick",
+      "inputs": [
+        { "item": "core:antler", "count": 1 },
+        { "item": "core:stick", "count": 2 },
+        { "item": "core:cordage", "count": 1 }
+      ],
+      "outputs": [{"item": "bone_tools:pick", "count": 1}],
+      "station": "workbench",
+      "ticks": 300
+    },
+    {
+      "id": "bone_tools:arrow",
+      "name": "core:item.arrow.name",
+      "inputs": [
+        { "item": "bone_tools:point", "count": 4 },
+        { "item": "core:stick", "count": 2 },
+        { "item": "core:raven_feather", "count": 1 }
+      ],
+      "outputs": [{"item": "core:arrow", "count": 4}],
+      "station": "workbench",
+      "ticks": 240
+    }
+  ]
+}

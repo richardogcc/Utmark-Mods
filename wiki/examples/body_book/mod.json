@@ -1,0 +1,16 @@
+{
+  "format": 1,
+  "name": {
+    "en": "Body book",
+    "es": "Libro del cuerpo"
+  },
+  "summary": {
+    "en": "Warnings of hunger, thirst and cold.",
+    "es": "Avisos de hambre, sed y frío."
+  },
+  "author": "Utmark",
+  "category": "survival",
+  "multiplayer": "required",
+  "gameVersion": ">=0.2.0",
+  "license": "CC0-1.0"
+}

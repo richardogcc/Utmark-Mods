@@ -1,0 +1,16 @@
+{
+  "format": 1,
+  "name": {
+    "en": "Herd book",
+    "es": "Libro del rebaño"
+  },
+  "summary": {
+    "en": "How many animals are kept nearby.",
+    "es": "Cuántos animales criados hay cerca."
+  },
+  "author": "Utmark",
+  "category": "animals",
+  "multiplayer": "required",
+  "gameVersion": ">=0.2.0",
+  "license": "CC0-1.0"
+}

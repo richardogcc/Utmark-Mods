@@ -1,0 +1,58 @@
+---
+title: "Inventarios"
+text: "Qué cabe en la bolsa, cuánto pesa y cómo se gastan las cosas."
+alt: "La bolsa de un jugador con bienes y ropa"
+order: 15
+picture: equipment-pack
+kinds: ["item", "wearable", "piece"]
+functions: ["inventory.count", "inventory.give", "inventory.remove", "inventory.summary", "inventory.slot", "inventory.wear", "inventory.mend", "inventory.swap", "items.definition"]
+events: ["core:inventory.changed", "core:item.dropped", "core:item.consumed", "core:item.repaired", "core:pile.taken"]
+see: ["crafting", "trade", "building", "persistence"]
+---
+
+Un jugador lleva una bolsa de huecos numerados. Importan dos límites: los huecos y el peso.
+
+## Cómo funciona
+
+- Los bienes iguales se apilan en un hueco hasta el `stack_max` del <K k="item">objeto</K>. Las herramientas van de una en una.
+- El **peso** no molesta hasta acercarse al límite. Más allá, el jugador va más lento.
+- El **desgaste** se guarda en cada cosa: una nueva tiene 0 y se rompe al llegar a su `durability`.
+- La **comida** guarda además su frescura, y dos piezas de distinta edad pueden compartir hueco.
+- Los arcones, las barcas y los trineos también son inventarios, pero del mundo.
+
+## Qué datos utiliza
+
+<Table k="item" f="category,weight_g,stack_max,durability,fresh_hours" ids="log,stone,arrow,stone_axe,raw_meat,round_shield" />
+
+## Qué puede hacer un mod
+
+- **Consultar** cuántos tiene el jugador con <F n="inventory.count" />, la bolsa entera con <F n="inventory.summary" /> y cada hueco con <F n="inventory.slot" />. Los huecos se cuentan desde 1.
+- **Dar** cualquier objeto con <F n="inventory.give" />.
+- **Quitar** solo objetos de tu propio paquete, con <F n="inventory.remove" />.
+- **Desgastar y reparar** cosas de la bolsa con <F n="inventory.wear" /> y <F n="inventory.mend" />, durante los eventos que tocan el cuerpo.
+
+## Eventos y permisos
+
+<E n="core:inventory.changed" /> llega con cualquier cambio, así que haz poco trabajo en él. Contar no pide nada, mirar dentro pide <P n="bags" /> y dar o quitar, <P n="inventory" />.
+
+## Restricciones
+
+- Un mod no puede leer lo que hay en los arcones ni meter nada en ellos.
+- No puede quitar bienes del juego ni de otro mod: solo cambiarlos en un trato.
+- Dar falla cuando no hay hueco. Nada cae al suelo por sí solo.
+
+## En cooperativo y en la partida guardada
+
+El servidor guarda todas las bolsas. El cliente muestra una copia, y lo que lleva un jugador no se enseña a los demás. Cada bolsa se guarda con su personaje.
+
+## Ejemplo
+
+Una herramienta que se gasta un poco con la piedra y se repara con cera. De [Cuidado de herramientas](https://github.com/richardogcc/Utmark-Mods/tree/main/wiki/examples/tool_care).
+
+<File of="tool_care" path="scripts/main.lua" lines="5-27" />
+
+## Errores frecuentes
+
+- **Fiarse del hueco para más tarde.** El jugador puede haber movido la cosa. Búscala de nuevo cada vez.
+- **No mirar lo que devuelve `inventory.give`.** Si es false, no se dio nada.
+- **Dar algo dentro de `core:inventory.changed`.** Ahí la bolsa se puede leer, pero no cambiar.

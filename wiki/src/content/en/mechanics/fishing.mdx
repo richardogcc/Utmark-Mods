@@ -1,0 +1,57 @@
+---
+title: "Fishing"
+text: "Casting, waiting for the nibble and winning the fight, in rivers, lakes and the sea."
+alt: "A fishing line cast from a small boat"
+order: 7
+picture: fishing-faering-line
+kinds: ["fish", "rod", "bait"]
+functions: ["fishing.species", "fishing.record", "fishing.window", "fishing.bonus"]
+events: ["core:fish.cast_out", "fish.before_bite", "core:fish.bite", "core:fish.caught", "core:fish.lost", "core:fish.reeled", "core:fish.speared"]
+see: ["cooking", "hunting", "weather", "regions"]
+---
+
+Which fish bites depends on the water, its depth, the hour, the season and the bait. <N k="fish" /> species share the waters of the island.
+
+## How it works
+
+<Flow label="A cast" steps="Cast::the hook lands in water deep enough|Nibble::the wait, shorter with bait|Bite::a short window to strike|Fight::reel and rest while the line holds|Landed::it weighs something and may be a record" />
+
+There are other ways: a fish trap that works by itself, a spear for the fish that can be seen, and a hole in the lake ice.
+
+## What data it uses
+
+<Table k="fish" f="waters,grams_min,grams_max,min_depth_mm,max_depth_mm,active" />
+
+<Table k="bait" f="speed_milli,automatic" />
+
+The wait with bait is `usual wait × 1000 / speed_milli`. A `max_depth_mm` of 0 means no limit. `season_pct` makes a species common or rare in each season.
+
+## What a mod can do
+
+- **Read** the species with <F n="fishing.species" /> and what a player has caught with <F n="fishing.record" />.
+- **Add** fish, with their item and their waters; bait, from any item; and rods with their own reach.
+- **Change** the bite: <F n="fishing.bonus" /> adds six ticks to the window and <F n="fishing.window" /> up to fifteen, only during <E n="fish.before_bite" />.
+
+## Events and permissions
+
+The seven `fish` events follow the line from the cast to the hand. Reading a record of catches asks for <P n="players" /> and touching the bite, for <P n="fishing" />.
+
+## Limits
+
+- All the mods together add 15 ticks to a bite, half a second.
+- A script does not choose which fish bites: it does so by adding records, with their weights by water and season.
+
+## In company and in the save
+
+The server decides the bite and the weight. The record of catches belongs to the character and is saved with the world. The fight by rod has not been tried between two machines.
+
+## Example
+
+Whoever waits twenty seconds gets a little more time. From [Angler’s book](https://github.com/richardogcc/Utmark-Mods/tree/main/wiki/examples/angler_book).
+
+<File of="angler_book" path="scripts/main.lua" lines="5-14" />
+
+## Common mistakes
+
+- **Calling `fishing.bonus` in `core:fish.bite`.** By then the window is already set. It has to be `fish.before_bite`, without `core:`.
+- **A fish without waters.** It needs `waters` and a weight above zero for each of them.

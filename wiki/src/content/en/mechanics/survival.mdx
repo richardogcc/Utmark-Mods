@@ -1,0 +1,65 @@
+---
+title: "Survival"
+text: "Health, stamina, food, water and warmth, and what the land does with them."
+alt: "A traveller crosses open ground"
+order: 10
+picture: survival-exploring
+kinds: ["vitals", "gait", "wearable", "effect", "vessel"]
+functions: ["survival.get", "survival.clothing", "survival.exert", "players.health", "players.heal", "status.apply"]
+events: ["player.hunger", "player.thirst", "player.warmth", "player.damage", "player.heal", "core:player.died", "player.respawn", "core:clothing.changed", "core:water.drunk", "core:flask.filled", "core:bed.claimed", "core:bed.slept", "core:bed.morning"]
+see: ["cooking", "weather", "hunting", "building"]
+---
+
+Five values say how a body is doing. They all go from 0 to 100000 units: 1000 are one point of the bar.
+
+## How it works
+
+- **Food and water** go down little by little, faster when running. At zero they take health.
+- **Stamina** is spent by running, jumping, fighting and working, and comes back at rest. Hunger, thirst and cold hold it back.
+- **Warmth** moves towards what the body feels, which is not the temperature of the air.
+- **Health** comes back by itself only when fed, watered and warm.
+
+What is felt is a sum of what warms and what cools:
+
+```text
+felt = air − height × lapse − night − rain − wind × chill
+       − wetness + roof + walls + fire + clothes + effects
+```
+
+Each term is a field of the record <K k="vitals">core:survival</K>, in thousandths of a degree. The body reaches full warmth at <V k="vitals" f="comfort_mc" /> and none at <V k="vitals" f="freezing_mc" />. Wet clothes keep only part of their warmth.
+
+## What data it uses
+
+<Table k="wearable" f="slot,insulation_mc,wet_insulation_pct,protection_pct,burden_g" />
+
+## What a mod can do
+
+- **Read** the five values and the felt temperature with <F n="survival.get" />, and what is worn with <F n="survival.clothing" />.
+- **Add** clothes, vessels, food and effects that warm, cool, tire or heal.
+- **Change** a body in small steps, during the events that allow it: <F n="players.heal" />, <F n="survival.exert" /> and <F n="combat.damage" />, up to 5000 units and once a second.
+- **Replace** the rules by overriding `core:survival`. It has to be the whole record, and only the last mod counts.
+
+## Events and permissions
+
+<E n="player.hunger" />, <E n="player.thirst" /> and <E n="player.warmth" /> come when the value crosses a step of 10 %, not all the time. Reading asks for <P n="players" />, healing for <P n="healing" /> and the effects for <P n="survival" />.
+
+## Limits
+
+- There is no function that sets a value. To make somebody hungry, give them an effect that drains.
+- `players.heal` never works from a timer: it needs an action of the player.
+
+## In company and in the save
+
+Each body is saved with its character. Sleeping goes faster when everybody in the world lies down, and <E n="core:bed.morning" /> tells how much time has gone.
+
+## Example
+
+Only warns when the value goes down and is already low. From [Body book](https://github.com/richardogcc/Utmark-Mods/tree/main/wiki/examples/body_book).
+
+<File of="body_book" path="scripts/main.lua" lines="4-10" />
+
+## Common mistakes
+
+- **Comparing with 100.** Full is 100000.
+- **Looking at every player on every tick.** The step events already tell you, and cost nothing while nothing happens.
+- **Taking `felt_mc` for degrees.** Divide by 1000.

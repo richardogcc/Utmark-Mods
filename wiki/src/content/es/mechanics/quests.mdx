@@ -1,0 +1,62 @@
+---
+title: "Misiones y diario"
+short: "Misiones"
+text: "Logros, sagas, promesas y encargos, y el diario que los guarda."
+picture: "journal-quests"
+alt: "El diario abierto por la página de las sagas"
+order: 14
+kinds: ["achievement", "promise", "errand"]
+functions: ["quests.definition", "quests.progress", "quests.journal", "quests.entry", "quests.links", "quests.rewards", "quests.discoveries"]
+events: ["core:achievement.changed", "core:achievement.unlocked", "core:achievement.rewarded", "core:promise.changed", "core:settlement.errand_done"]
+see: ["trade", "mythology", "interface", "persistence"]
+---
+
+Tres cosas dan rumbo a una vida en la isla: las **sagas**, historias largas hechas de pasos; las **promesas**, dadas a una persona; y los **encargos** de cada asentamiento.
+
+## Cómo funciona
+
+Un paso de una saga, un logro y una nota del diario son el mismo registro, <K k="achievement">logro</K>. El grupo (`group`) decide dónde se ve:
+
+| Grupo | Dónde aparece |
+| --- | --- |
+| `saga`, `saga_…` | Pasos de una historia, en la página de sagas |
+| `journal_…` | Notas que se descubren, en el diario |
+| los demás | Logros |
+
+Cada uno tiene una **condición** que cuenta un evento del juego. `requires` pone un paso detrás de otro, `closes` hace que elegir un camino cierre otro y `rewards` da bienes.
+
+<Flow label="Un paso" steps="Abierto::lo que requiere está hecho|Contar::ocurre su evento|Hecho::sale la tarjeta|Recompensa::bienes, ahora o cuando quepan" />
+
+## Qué datos utiliza
+
+<N k="achievement" /> logros, pasos y notas, <N k="promise" /> promesas y <N k="errand" /> encargos. Los campos que forman un paso son `condition`, `requires`, `closes`, `rewards`, `group` y `hidden`.
+
+## Qué puede hacer un mod
+
+- **Consultar** el diario por páginas con <F n="quests.journal" />, un paso con <F n="quests.progress" />, sus elecciones con <F n="quests.links" /> y lo que aún se debe con <F n="quests.rewards" />.
+- **Añadir** sagas enteras sin una línea de Lua: pasos con condiciones sobre cualquier evento del juego, sus textos y recompensas.
+- **Añadir** promesas, con dos finales cada una, y encargos.
+
+## Eventos y permisos
+
+<E n="core:achievement.changed" /> llega con cada avance, <E n="core:achievement.unlocked" /> cuando se completa y <E n="core:achievement.rewarded" /> cuando llegan los bienes. Consultar pide <P n="quests" />.
+
+## Restricciones
+
+- Ninguna función completa un paso. Si lo tiene que decidir tu script, haz que la condición cuente algo que el script provoque, como una [aparición](/es/mechanics/apparitions/) o un efecto.
+- Un jugador mantiene una sola promesa a la vez.
+
+## En cooperativo y en la partida guardada
+
+Cada jugador tiene su diario y su progreso. Se guardan con el personaje, y un mod que solo añade historias puede entrar en un mundo ya empezado.
+
+## Ejemplo
+
+Busca el primer paso abierto y cuenta cómo va. De [Libro de las sagas](https://github.com/richardogcc/Utmark-Mods/tree/main/wiki/examples/saga_book).
+
+<File of="saga_book" path="scripts/main.lua" lines="4-31" />
+
+## Errores frecuentes
+
+- **Leer solo la primera página.** El diario da hasta ocho filas cada vez; `next` es 0 en la última.
+- **Recompensas que no caben.** Esperan a que haya hueco. No las des otra vez.

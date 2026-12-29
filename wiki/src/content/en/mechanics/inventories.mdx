@@ -1,0 +1,58 @@
+---
+title: "Inventories"
+text: "What fits in the bag, what it weighs and how things wear out."
+alt: "The bag of a player with goods and clothes"
+order: 15
+picture: equipment-pack
+kinds: ["item", "wearable", "piece"]
+functions: ["inventory.count", "inventory.give", "inventory.remove", "inventory.summary", "inventory.slot", "inventory.wear", "inventory.mend", "inventory.swap", "items.definition"]
+events: ["core:inventory.changed", "core:item.dropped", "core:item.consumed", "core:item.repaired", "core:pile.taken"]
+see: ["crafting", "trade", "building", "persistence"]
+---
+
+A player carries a bag of numbered places. Two limits matter: the places and the weight.
+
+## How it works
+
+- Equal goods pile up in one place up to the `stack_max` of the <K k="item">item</K>. Tools go one by one.
+- **Weight** is free until the limit is near. Beyond it the player slows down.
+- **Wear** is kept in each thing: a new one has 0 and it breaks when it reaches its `durability`.
+- **Food** also keeps its freshness, and two pieces of different age may share a place.
+- Chests, boats and sledges are inventories too, but belong to the world.
+
+## What data it uses
+
+<Table k="item" f="category,weight_g,stack_max,durability,fresh_hours" ids="log,stone,arrow,stone_axe,raw_meat,round_shield" />
+
+## What a mod can do
+
+- **Read** how many the player has with <F n="inventory.count" />, the whole bag with <F n="inventory.summary" /> and each place with <F n="inventory.slot" />. Places are counted from 1.
+- **Give** any item with <F n="inventory.give" />.
+- **Take away** only items of your own pack, with <F n="inventory.remove" />.
+- **Wear and mend** things in the bag with <F n="inventory.wear" /> and <F n="inventory.mend" />, during the events that touch the body.
+
+## Events and permissions
+
+<E n="core:inventory.changed" /> comes with any change, so keep its work short. Counting asks for nothing, looking inside for <P n="bags" /> and giving or taking for <P n="inventory" />.
+
+## Limits
+
+- A mod cannot read what is in chests, nor put anything in them.
+- It cannot take away goods of the game or of another mod: only exchange them in a deal.
+- Giving fails when there is no room. Nothing falls to the ground by itself.
+
+## In company and in the save
+
+The server keeps every bag. The client shows a copy, and what one player carries is not shown to the others. Each bag is saved with its character.
+
+## Example
+
+A tool that wears a little with stone and is mended with wax. From [Tool care](https://github.com/richardogcc/Utmark-Mods/tree/main/wiki/examples/tool_care).
+
+<File of="tool_care" path="scripts/main.lua" lines="5-27" />
+
+## Common mistakes
+
+- **Counting on the place for later.** The player may have moved the thing. Look for it again each time.
+- **Not looking at what `inventory.give` returns.** If it is false, nothing was given.
+- **Giving inside `core:inventory.changed`.** The bag can be read there, but not changed.

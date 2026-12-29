@@ -7,7 +7,17 @@ const common = { title: z.string(), short: z.string().optional(), text: z.string
 const from = (folder: string) => glob({ pattern: `{en,es}/${folder}/**/*.mdx`, base: './src/content', generateId: ({ entry }) => entry.replace(/\.mdx$/, '').replace(`/${folder}/`, '/') });
 
 export const collections = {
-  mechanics: defineCollection({ loader: from('mechanics'), schema: z.object({ ...common, picture: z.string().optional(), plate: z.string().optional() }) }),
+  mechanics: defineCollection({ loader: from('mechanics'), 
+    schema: z.object({
+      ...common,
+      picture: z.string().optional(),
+      alt: z.string().optional(),
+      kinds: z.array(z.string()).default([]),
+      functions: z.array(z.string()).default([]),
+      events: z.array(z.string()).default([]),
+      see: z.array(z.string()).default([]),
+    }),
+  }),
   tutorials: defineCollection({
     loader: from('tutorials'),
     schema: z.object({
@@ -17,8 +27,9 @@ export const collections = {
       needs: z.array(z.string()),
       example: z.string().optional(),
       picture: z.string().optional(),
+      alt: z.string().optional(),
     }),
   }),
-  mods: defineCollection({ loader: from('mods'), schema: z.object({ ...common, mod: z.string(), picture: z.string() }) }),
-  pages: defineCollection({ loader: from('pages'), schema: z.object({ ...common, section: z.string(), picture: z.string().optional() }) }),
+  mods: defineCollection({ loader: from('mods'), schema: z.object({ ...common, mod: z.string(), picture: z.string(), alt: z.string() }) }),
+  pages: defineCollection({ loader: from('pages'), schema: z.object({ ...common, section: z.string(), picture: z.string().optional(), alt: z.string().optional() }) }),
 };

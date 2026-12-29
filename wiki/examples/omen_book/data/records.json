@@ -1,0 +1,21 @@
+{
+  "core:apparition": [
+    {
+      "id": "omen_book:visitor",
+      "model": "models/visitor.glb",
+      "max_seconds": 40,
+      "fade_in_ms": 2500,
+      "fade_out_ms": 3000,
+      "clip_appear": "appear",
+      "clip_idle": "idle",
+      "facing": "nearest",
+      "vanish_within_m": 4,
+      "vanish_beyond_m": 90,
+      "clear_m": 4,
+      "cooldown_hours": 0,
+      "sound_loop": "sounds/hum.wav",
+      "sound_gain_milli": 400,
+      "sound_range_m": 30
+    }
+  ]
+}

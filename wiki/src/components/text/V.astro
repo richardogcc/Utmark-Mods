@@ -1,0 +1,19 @@
+---
+// A figure of the game taken from its record, so that a text never keeps an old one.
+import { entries, find, kindDecl } from '../../lib/data.ts';
+import { human, num } from '../../lib/units.ts';
+import { langOf } from './lang.ts';
+interface Props {
+  k: string;
+  f: string;
+  id?: string;
+}
+const { k, f, id } = Astro.props;
+const kind = kindDecl(`core:${k}`).id;
+const e = id ? find(kind, `core:${id}`) : entries(kind)[0];
+const v = e?.rec[f];
+if (typeof v !== 'number') throw new Error(`no figure ${k} ${id ?? ''} ${f}`);
+const lang = langOf(Astro.url);
+---
+
+<span class="num">{human(lang, kind, f, v) ?? num(lang, v)}</span>

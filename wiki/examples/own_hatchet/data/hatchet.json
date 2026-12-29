@@ -1,0 +1,38 @@
+{
+  "core:item": [
+    {
+      "id": "own_hatchet:hatchet",
+      "name": "own_hatchet:hatchet",
+      "description": "own_hatchet:hatchet.info",
+      "category": "tool",
+      "weight_g": 990,
+      "stack_max": 1,
+      "tags": ["tool", "axe"],
+      "durability": 120
+    }
+  ],
+  "core:tool": [
+    {
+      "id": "own_hatchet:tool.hatchet",
+      "item": "own_hatchet:hatchet",
+      "chop": 85,
+      "swing_ticks": 24,
+      "stamina": 5000,
+      "reach_mm": 2300
+    }
+  ],
+  "core:recipe": [
+    {
+      "id": "own_hatchet:hatchet",
+      "name": "own_hatchet:hatchet",
+      "inputs": [
+        { "item": "core:stick", "count": 1 },
+        { "item": "core:flint", "count": 2 },
+        { "item": "core:cordage", "count": 1 }
+      ],
+      "outputs": [{"item": "own_hatchet:hatchet", "count": 1}],
+      "station": "none",
+      "ticks": 150
+    }
+  ]
+}

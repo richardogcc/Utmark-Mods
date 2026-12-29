@@ -1,0 +1,65 @@
+---
+title: "Supervivencia"
+text: "Salud, resistencia, saciedad, agua y calor, y lo que hace con ellos la tierra."
+alt: "Un viajero cruza terreno abierto"
+order: 10
+picture: survival-exploring
+kinds: ["vitals", "gait", "wearable", "effect", "vessel"]
+functions: ["survival.get", "survival.clothing", "survival.exert", "players.health", "players.heal", "status.apply"]
+events: ["player.hunger", "player.thirst", "player.warmth", "player.damage", "player.heal", "core:player.died", "player.respawn", "core:clothing.changed", "core:water.drunk", "core:flask.filled", "core:bed.claimed", "core:bed.slept", "core:bed.morning"]
+see: ["cooking", "weather", "hunting", "building"]
+---
+
+Cinco valores dicen cómo está un cuerpo. Todos van de 0 a 100000 unidades: 1000 son un punto de la barra.
+
+## Cómo funciona
+
+- La **saciedad y el agua** bajan poco a poco, y más deprisa al correr. A cero quitan salud.
+- La **resistencia** se gasta al correr, saltar, luchar y trabajar, y vuelve al descansar. El hambre, la sed y el frío la frenan.
+- El **calor** se mueve hacia lo que siente el cuerpo, que no es la temperatura del aire.
+- La **salud** vuelve sola únicamente con comida, agua y calor.
+
+Lo que se siente es una suma de lo que abriga y lo que enfría:
+
+```text
+sentida = aire − altura × gradiente − noche − lluvia − viento × enfriamiento
+          − mojado + techo + paredes + fuego + ropa + efectos
+```
+
+Cada término es un campo del registro <K k="vitals">core:survival</K>, en milésimas de grado. El cuerpo llega al calor completo con <V k="vitals" f="comfort_mc" /> y se queda sin nada a <V k="vitals" f="freezing_mc" />. La ropa mojada conserva solo una parte de su abrigo.
+
+## Qué datos utiliza
+
+<Table k="wearable" f="slot,insulation_mc,wet_insulation_pct,protection_pct,burden_g" />
+
+## Qué puede hacer un mod
+
+- **Consultar** los cinco valores y la temperatura sentida con <F n="survival.get" />, y lo que se lleva puesto con <F n="survival.clothing" />.
+- **Añadir** ropa, recipientes, comida y efectos que abrigan, enfrían, cansan o curan.
+- **Modificar** un cuerpo en pasos pequeños, durante los eventos que lo permiten: <F n="players.heal" />, <F n="survival.exert" /> y <F n="combat.damage" />, hasta 5000 unidades y una vez por segundo.
+- **Sustituir** las reglas poniendo `core:survival` en `overrides`. Tiene que ser el registro entero, y solo cuenta el último mod.
+
+## Eventos y permisos
+
+<E n="player.hunger" />, <E n="player.thirst" /> y <E n="player.warmth" /> llegan cuando el valor cruza un escalón del 10 %, no continuamente. Consultar pide <P n="players" />, curar <P n="healing" /> y los efectos <P n="survival" />.
+
+## Restricciones
+
+- No hay ninguna función que fije un valor. Para dar hambre a alguien, aplica un efecto que la gaste.
+- `players.heal` nunca funciona desde un temporizador: necesita una acción del jugador.
+
+## En cooperativo y en la partida guardada
+
+Cada cuerpo se guarda con su personaje. La noche pasa más deprisa cuando se acuestan todos los del mundo, y <E n="core:bed.morning" /> dice cuánto tiempo ha pasado.
+
+## Ejemplo
+
+Avisa solo cuando el valor baja y ya es escaso. De [Libro del cuerpo](https://github.com/richardogcc/Utmark-Mods/tree/main/wiki/examples/body_book).
+
+<File of="body_book" path="scripts/main.lua" lines="4-10" />
+
+## Errores frecuentes
+
+- **Comparar con 100.** Lleno es 100000.
+- **Mirar a todos los jugadores en cada tick.** Los eventos de escalón ya te avisan, y no cuestan nada mientras no pasa nada.
+- **Tomar `felt_mc` por grados.** Divide entre 1000.

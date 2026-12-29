@@ -1,0 +1,13 @@
+{
+  "api": "1.0.0-rc.5",
+  "scope": "server",
+  "revision": 1,
+  "entries": [
+    "scripts/main.lua"
+  ],
+  "permissions": [
+    "bags",
+    "ui"
+  ],
+  "settings": {}
+}

@@ -1,0 +1,10 @@
+{
+  "format": 1,
+  "name": { "en": "First item", "es": "Primer objeto" },
+  "summary": { "en": "A wooden spoon and how to make it.", "es": "Una cuchara de madera y cómo hacerla." },
+  "author": "Utmark",
+  "category": "items",
+  "gameVersion": ">=0.2.0",
+  "multiplayer": "required",
+  "license": "CC0-1.0"
+}

@@ -1,0 +1,62 @@
+---
+title: "Quests and journal"
+short: "Quests"
+text: "Achievements, sagas, promises and errands, and the journal that keeps them."
+picture: "journal-quests"
+alt: "The journal open at the page of the sagas"
+order: 14
+kinds: ["achievement", "promise", "errand"]
+functions: ["quests.definition", "quests.progress", "quests.journal", "quests.entry", "quests.links", "quests.rewards", "quests.discoveries"]
+events: ["core:achievement.changed", "core:achievement.unlocked", "core:achievement.rewarded", "core:promise.changed", "core:settlement.errand_done"]
+see: ["trade", "mythology", "interface", "persistence"]
+---
+
+Three things give direction to a life on the island: the **sagas**, long stories made of steps; the **promises**, given to one person; and the **errands** of each settlement.
+
+## How it works
+
+A step of a saga, an achievement and a note of the journal are the same record, <K k="achievement">achievement</K>. The `group` decides where it is seen:
+
+| Group | Where it appears |
+| --- | --- |
+| `saga`, `saga_…` | Steps of a story, in the sagas page |
+| `journal_…` | Notes that are found, in the journal |
+| the others | Achievements |
+
+Each one has a **condition** that counts an event of the game. `requires` puts one step after another, `closes` makes choosing one way shut another, and `rewards` gives goods.
+
+<Flow label="One step" steps="Open::what it requires is done|Count::its event happens|Done::the card comes out|Reward::goods, now or when they fit" />
+
+## What data it uses
+
+<N k="achievement" /> achievements, steps and notes, <N k="promise" /> promises and <N k="errand" /> errands. The fields that make a step are `condition`, `requires`, `closes`, `rewards`, `group` and `hidden`.
+
+## What a mod can do
+
+- **Read** the journal by pages with <F n="quests.journal" />, a step with <F n="quests.progress" />, its choices with <F n="quests.links" /> and what is still owed with <F n="quests.rewards" />.
+- **Add** whole sagas without a line of Lua: steps with conditions on any event of the game, their texts and rewards.
+- **Add** promises, with two endings each, and errands.
+
+## Events and permissions
+
+<E n="core:achievement.changed" /> comes with each advance, <E n="core:achievement.unlocked" /> when it is done and <E n="core:achievement.rewarded" /> when the goods arrive. Reading asks for <P n="quests" />.
+
+## Limits
+
+- No function completes a step. If your script has to decide it, let the condition count something that the script provokes, such as an [apparition](/en/mechanics/apparitions/) or an effect.
+- A player keeps one promise at a time.
+
+## In company and in the save
+
+Each player has their own journal and progress. They are saved with the character, and a mod that only adds stories can join a world already begun.
+
+## Example
+
+Finds the first open step and tells how it goes. From [Saga book](https://github.com/richardogcc/Utmark-Mods/tree/main/wiki/examples/saga_book).
+
+<File of="saga_book" path="scripts/main.lua" lines="4-31" />
+
+## Common mistakes
+
+- **Reading only the first page.** The journal gives up to eight rows at a time; `next` is 0 on the last page.
+- **Rewards that do not fit.** They wait until there is room. Do not give them again.

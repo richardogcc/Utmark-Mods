@@ -1,0 +1,71 @@
+---
+title: "Mining"
+text: "Breaking stone, digging ore out of wet ground and turning it into iron."
+alt: "A hut under the mountains, with bare rock around"
+order: 4
+picture: building-hut-mountains
+kinds: ["flora", "tool", "item", "producer"]
+functions: ["random.chance", "random.unit", "inventory.give", "survival.exert"]
+events: ["core:flora.struck", "gather.reward", "core:pile.taken"]
+see: ["woodcutting", "crafting", "world-generation"]
+---
+
+There are no deep mines. Stone comes from boulders, soapstone from ledges, and iron from the bogs, as it did in the north.
+
+## How it works
+
+It is the same system as [woodcutting](/en/mechanics/woodcutting/): each blow adds work until the thing gives way. What changes is the kind of work a tool does.
+
+| Work | Field | What yields to it |
+| --- | --- | --- |
+| Break | `mine` | Boulders and granite outcrops |
+| Dig | `dig` | Bog ore, rust seeps, wet ground |
+| Cut | `cut` | Ledges of soapstone |
+
+The iron follows a chain: <R id="bog_iron" /> and <R id="charcoal" /> go into the bloomery, the <R id="iron_bloom" /> into the forge, and the <R id="iron_bar" /> becomes tools. The slow steps are <K k="producer">producers</K> and the last one a recipe.
+
+## What data it uses
+
+<Table k="tool" f="mine,dig,cut,swing_ticks,stamina" />
+
+<Table k="producer" f="piece,minutes,capacity" ids="producer.charcoal,producer.iron_bloom,producer.iron_bar" />
+
+`minutes` are minutes of the world: a day has 1440 and lasts 40 minutes of play, so 36 minutes of the world are one of play.
+
+## What a mod can do
+
+- **Read** the blow, its kind of work and what is missing from <E n="core:flora.struck" />.
+- **Add** picks, mauls and shovels with their <K k="tool">tool</K> record, new things to break with `strike_work` and `strike_tools`, and new steps of the chain with producers of any piece.
+- **Give** a rare find with <F n="random.chance" /> and <F n="inventory.give" /> in <E n="gather.reward" />.
+
+## Events and permissions
+
+A broken boulder raises `core:flora.struck` with `broken`, then the reward. Giving asks for <P n="inventory" />.
+
+## Limits
+
+- The ground itself can be dug by the player, but there is no function that changes it.
+- Deposits are placed when the world is made. New ones do not appear in old worlds.
+
+## In company and in the save
+
+The server counts the work and draws the chances, so everybody sees the same result. What has been broken stays broken in the save.
+
+## Example
+
+One in fifty stones hides a piece of amber. The key makes the draw repeatable and different each time.
+
+```lua
+utmark.events.on("gather.reward", function(e)
+    if e.item ~= "core:stone" then return end
+    local key = "find:" .. e.player .. ":" .. utmark.time.tick()
+    if utmark.random.chance(key, 20) then
+        utmark.inventory.give(e.player, "core:amber", 1)
+    end
+end)
+```
+
+## Common mistakes
+
+- **Using the same key always.** `random` gives the same answer for the same key: add something that changes, such as the tick or the day.
+- **A pick that does everything.** Leave `dig` and `cut` out if it should not do them: a field that is missing is worth zero.

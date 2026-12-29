@@ -1,0 +1,18 @@
+{
+  "api": "1.0.0-rc.5",
+  "scope": "server",
+  "revision": 1,
+  "entries": ["scripts/main.lua"],
+  "permissions": ["apparitions", "players", "storage", "survival", "ui", "weather"],
+  "settings": {
+    "chance": {
+      "default": 100,
+      "min": 1,
+      "max": 1000,
+      "description": {
+        "en": "Chance that it comes, in a thousand, every 20 s of night",
+        "es": "Probabilidad de que venga, entre mil, cada 20 s de noche"
+      }
+    }
+  }
+}

@@ -1,0 +1,62 @@
+---
+title: "Building"
+text: "Raising pieces that hold each other up, shelter whoever is inside and do a job in the world."
+picture: "building-catalogue-en"
+alt: "The building catalogue, with its pieces sorted by use"
+order: 2
+kinds: ["piece", "build_category"]
+functions: ["buildings.definition", "entities.nearby", "entities.get", "entities.place", "entities.remove", "entities.hinge"]
+events: ["core:build.placed", "core:build.removed", "core:build.repaired", "core:build.hinge_changed", "core:build.fueled"]
+see: ["crafting", "woodcutting", "persistence", "multiplayer"]
+---
+
+A building piece is a record with a shape, a size and a cost. The game brings <N k="piece" /> of them, from a floor of planks to a smithy, in <N k="build_category" /> groups of the catalogue.
+
+## How it works
+
+The player chooses a piece, sees it as a shade in front of them and places it. The server checks the place, takes the materials and creates the piece. Taking it down gives back part of the cost.
+
+<Flow label="Life of a piece" steps="Choose::the catalogue shows the cost|Place::the ground or another piece must hold it|Use::doors, fires, chests, stations|Wear::weather and raids damage it|Take down::part of the cost comes back" />
+
+- **Shape** decides how a piece looks, collides and works: a `door` opens, a `chest` keeps things, a `campfire` burns. Mods choose among the shapes of the game.
+- **Station** makes a piece serve as a workbench, fire or forge for [crafting](/en/mechanics/crafting/).
+- **Snapping** lets pieces of compatible sizes meet at their edges.
+- A closed room, with walls all round and a roof, keeps warm air: it is what turns pieces into a house for [survival](/en/mechanics/survival/).
+
+## What data it uses
+
+<Table k="piece" f="size_x_mm,size_y_mm,size_z_mm,refund_milli,comfort" ids="plank_floor,wattle_wall,plank_door,bed" />
+
+Sizes are in millimetres. What comes back is `cost × refund_milli / 1000`, for each material. The cost itself is a list, so it is shown in the page of each piece.
+
+## What a mod can do
+
+- **Read** a record with <F n="buildings.definition" />, and the real pieces within 24 m of a player with <F n="entities.nearby" /> or one by its number with <F n="entities.get" />: wear, fire, batches ready.
+- **Add** pieces with any shape of the game, their own size, cost and place in the catalogue.
+- **Change** the world only through a command of the player: <F n="entities.place" />, <F n="entities.remove" /> and <F n="entities.hinge" /> work during <E n="commands.run" /> and only with pieces of your own pack.
+
+## Events and permissions
+
+The `core:build.*` events carry `issuer`, the player who did it, and `id`, the number of the piece in this world. Looking at what stands nearby asks for <P n="entities" />; moving or placing, for <P n="construction" />.
+
+## Limits
+
+- There is no way to bring a new shape with its own collision: a mod reuses those of the game.
+- `entities.nearby` answers with up to 16 results.
+- Placing obeys the same rules as the player: reach, ground, support and materials.
+
+## In company and in the save
+
+Pieces live on the server and everybody sees them. They are saved with the world: if a mod that adds pieces is taken away, a world that uses them asks for it.
+
+## Example
+
+It finds the piece in the worst state around whoever asks. From [House book](https://github.com/richardogcc/Utmark-Mods/tree/main/wiki/examples/house_book).
+
+<File of="house_book" path="scripts/main.lua" lines="4-21" />
+
+## Common mistakes
+
+- **Mixing up `id` and `piece`.** The first is this gate in this world; the second, the record of all the gates.
+- **Using `player` in these events.** Building events say `issuer`.
+- **Giving back more than it cost.** With `refund_milli` at 1000 everything comes back, which makes moving a house free.

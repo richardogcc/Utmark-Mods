@@ -1,0 +1,17 @@
+---
+// A record of the game named inside a sentence.
+import { find, kindDecl, name, withId } from '../../lib/data.ts';
+import { entryUrl } from '../../lib/routes.ts';
+import { langOf } from './lang.ts';
+interface Props {
+  id: string;
+  kind?: string;
+}
+const { id, kind } = Astro.props;
+const full = id.includes(':') ? id : `core:${id}`;
+const e = kind ? find(kindDecl(`core:${kind}`).id, full) : (withId(full).find((x) => x.kind === 'core:item') ?? withId(full)[0]);
+if (!e) throw new Error(`no record ${full}`);
+const lang = langOf(Astro.url);
+---
+
+<a href={entryUrl(lang, e)}>{Astro.slots.has('default') ? <slot /> : name(lang, e)}</a>

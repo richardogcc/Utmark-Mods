@@ -1,0 +1,65 @@
+---
+title: "Apparitions"
+text: "Figures of your own that come to the world for a while, are seen by everybody and leave."
+alt: "A tall figure among trees in the mist"
+order: 18
+picture: mod-odin-mist-woods
+kinds: ["apparition", "story"]
+functions: ["apparitions.spawn_near", "apparitions.spawn", "apparitions.get", "apparitions.list", "apparitions.fade", "apparitions.dismiss", "apparitions.cooldown", "ui.story"]
+events: ["apparition.spawned", "apparition.visible", "apparition.approached", "apparition.fading", "apparition.expired", "apparition.rejected"]
+see: ["mythology", "weather", "audio", "persistence"]
+---
+
+An apparition is a figure with your own model, movements and sounds that the server places in the world for a time. It is the way for a mod to bring a being that the game does not have.
+
+## How it works
+
+<Flow label="Life of an apparition" steps="Asked::the script requests it near a player|Placed::the server looks for a fair spot|Appearing::it fades in with its sound|Active::it looks, moves its clips, has companions|Fading::time is up, somebody comes near or everybody leaves" />
+
+The record of the kind <K k="apparition">apparition</K> says how it looks and when it goes. The **script** says when it comes and what it means.
+
+- The place is looked for on dry ground, not too steep, out of buildings and at the distance that you give.
+- It goes when its time ends, when somebody comes nearer than its `vanish` distance or when nobody is around.
+- **Companions** go round it with their own model, such as a pair of ravens.
+- It touches nobody and nobody can hit it.
+
+## What data it uses
+
+The game brings none of its own, so there is nothing to list here: the fields are in the page of the <K k="apparition">kind</K>. Next to the record go the model in GLB and the sounds in WAV, inside the pack.
+
+A <K k="story">story</K> is the card of text that <F n="ui.story" /> shows to a player afterwards.
+
+## What a mod can do
+
+- **Call** it near a player with <F n="apparitions.spawn_near" /> or at a spot with <F n="apparitions.spawn" />.
+- **Follow** it with <F n="apparitions.get" /> and <F n="apparitions.list" />: age, state and place.
+- **End** it with <F n="apparitions.fade" />, which leaves with its own movement, or <F n="apparitions.dismiss" />, at once.
+- **Wait** between one and another with <F n="apparitions.cooldown" />.
+
+## Events and permissions
+
+The six `apparition` events tell its life. <E n="apparition.rejected" /> gives the reason when it did not come: `unknown`, `player`, `cooldown`, `limit`, `no_place` or `busy`. All of it asks for <P n="apparitions" />, and the card of text for <P n="ui" />.
+
+## Limits
+
+- Two at a time for each pack and six in the world.
+- Models of up to 60000 vertices and 8 MiB, with 64 joints; 32 MiB for the whole pack.
+- They do not walk around nor fight. For that there is no way yet.
+
+## In company and in the save
+
+The server places it and everybody nearby sees the same. Only the wait is saved, never the figure: after loading, there is nobody. A mod with only apparitions can join and leave a world already begun.
+
+## Example
+
+Calls the figure, follows it and sends it away: a good bench to try a model. From [Omen book](https://github.com/richardogcc/Utmark-Mods/tree/main/wiki/examples/omen_book).
+
+<File of="omen_book" path="scripts/main.lua" lines="4-31" />
+
+The two official mods show it whole: [Odin of the Mist](/en/mods/odin-mist/) and [The Quiet Ring](/en/mods/elf-ring/).
+
+## Common mistakes
+
+- **Giving the reward on spawning.** Perhaps nobody sees it. Wait for `apparition.visible` or `apparition.approached`.
+- **Asking again on each tick after a rejection.** Read the reason and wait.
+- **Trusting that it is still there.** `apparitions.get` gives nil once it has gone.

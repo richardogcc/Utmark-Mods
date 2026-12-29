@@ -1,0 +1,13 @@
+{
+  "format": 1,
+  "name": { "en": "Crossroads", "es": "Encrucijada" },
+  "summary": {
+    "en": "Asks everybody where to go and tells what most of them chose.",
+    "es": "Pregunta a todos adónde ir y cuenta qué eligió la mayoría."
+  },
+  "author": "Utmark",
+  "category": "interface",
+  "gameVersion": ">=0.2.0",
+  "multiplayer": "required",
+  "license": "CC0-1.0"
+}
