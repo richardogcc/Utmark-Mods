@@ -9,6 +9,8 @@ there is only wet grass.
 - Looks every 20 seconds. At night, or in fog that hides the far trees, there is a small chance of a meeting, on
   open ground 30 to 60 metres from a player and in sight of them. In fog it stands nearer, so that it can be made out.
 - The figure stays up to 38 seconds. It leaves sooner when somebody comes within 10 metres.
+- **What you hear:** one sound as he arrives and another when he goes, a steady hum while he stays, and now and then
+  his ravens. They come from where he stands and carry some 70 metres: turn towards them.
 - **You let him look at you:** for one world day you find more on the ground and get your breath back sooner.
 - **You walked up to him:** for one world day you keep what you carry if you die, and you get hungry sooner.
 - Meeting him again soon tells you a line and gives nothing. By default a player can be given something every

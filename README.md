@@ -10,7 +10,7 @@ compilador. La herramienta, `utmark-mod`, viene con el juego.
 
 | To play | Para jugar | |
 |---|---|---|
-| Odin Among the Mist | Odín entre la niebla | [`mods/odin_mist`](mods/odin_mist/README.md) · [castellano](mods/odin_mist/README.es.md) · [`.utmod`](https://github.com/richardogcc/Utmark-Mods/releases/tag/odin_mist-v1.0.0) |
+| Odin Among the Mist | Odín entre la niebla | [`mods/odin_mist`](mods/odin_mist/README.md) · [castellano](mods/odin_mist/README.es.md) · [`.utmod`](https://github.com/richardogcc/Utmark-Mods/releases/tag/odin_mist-v1.0.1) |
 | The Quiet Ring | El corro callado | [`mods/elf_ring`](mods/elf_ring/README.md) · [castellano](mods/elf_ring/README.es.md) · [`.utmod`](https://github.com/richardogcc/Utmark-Mods/releases/tag/elf_ring-v1.0.0) |
 
 | To make mods | Para hacer mods |

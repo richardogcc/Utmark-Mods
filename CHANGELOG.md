@@ -2,6 +2,7 @@
 
 ## 2026-12-29
 
+- *Odin Among the Mist* 1.0.1: its page says what you hear. · *Odín entre la niebla* 1.0.1: su ficha cuenta qué se oye.
 - The signed catalogue is open. From [Launcher 1.6.0](https://github.com/richardogcc/Utmark/releases/tag/launcher-v1.6.0) both mods are found, installed and updated inside the Launcher.
 - How to contribute, policies, and the list a reviewer follows. The schema of `mod.json` has 31 categories. The eight new ones
   need Utmark 0.2.0-alpha.29: an earlier game may refuse the mod.

@@ -4,7 +4,7 @@ Each folder is a whole mod, as its author edits it. · Cada carpeta es un mod co
 
 | | Version | Needs · Necesita | |
 |---|---|---|---|
-| [Odin Among the Mist](odin_mist/README.md) · [Odín entre la niebla](odin_mist/README.es.md) | 1.0.0 | 0.2.0-alpha.27 | [Download · Descargar](https://github.com/richardogcc/Utmark-Mods/releases/tag/odin_mist-v1.0.0) |
+| [Odin Among the Mist](odin_mist/README.md) · [Odín entre la niebla](odin_mist/README.es.md) | 1.0.1 | 0.2.0-alpha.27 | [Download · Descargar](https://github.com/richardogcc/Utmark-Mods/releases/tag/odin_mist-v1.0.1) |
 | [The Quiet Ring](elf_ring/README.md) · [El corro callado](elf_ring/README.es.md) | 1.0.0 | 0.2.0-alpha.27 | [Download · Descargar](https://github.com/richardogcc/Utmark-Mods/releases/tag/elf_ring-v1.0.0) |
 
 To try a change · Para probar un cambio:

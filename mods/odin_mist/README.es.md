@@ -10,6 +10,8 @@ acercas, solo queda hierba mojada.
   encuentro, en terreno despejado, a entre 30 y 60 metros de un jugador y a su vista. Con niebla aparece más cerca,
   para que se pueda distinguir.
 - La figura se queda hasta 38 segundos. Se va antes si alguien se acerca a menos de 10 metros.
+- **Lo que se oye:** un sonido cuando llega y otro cuando se va, un zumbido constante mientras está y, de vez en cuando,
+  sus cuervos. Vienen de donde está él y alcanzan unos 70 metros: gírate hacia ellos.
 - **Si dejas que te mire:** durante un día del mundo encuentras más cosas en el suelo y recuperas antes el aliento.
 - **Si vas hacia él:** durante un día del mundo conservas lo que llevas si mueres, y el hambre te llega antes.
 - Si lo encuentras otra vez pronto, te deja una frase y nada más. Por defecto, cada jugador puede recibir algo cada

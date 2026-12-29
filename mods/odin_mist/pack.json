@@ -1,6 +1,6 @@
 {
   "id": "odin_mist",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "api": 1,
   "affects": ["simulation", "presentation"],
   "dependencies": { "core": "^0.1.0" }

@@ -24,5 +24,15 @@
     "media/night.jpg",
     "media/woods.jpg"
   ],
-  "gameVersion": ">=0.2.0"
+  "gameVersion": ">=0.2.0",
+  "changes": [
+    {
+      "version": "1.0.1",
+      "date": "2026-12-29",
+      "text": {
+        "en": ["Its page now says what you hear when he is near. Nothing changes in the game."],
+        "es": ["Su ficha cuenta ahora qué se oye cuando está cerca. En el juego no cambia nada."]
+      }
+    }
+  ]
 }
