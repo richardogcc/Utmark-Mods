@@ -1,6 +1,6 @@
 # Publicar tu mod
 
-[English](../en/PUBLISHING.md) · [Contribuir](../../CONTRIBUTING.md) · [Normas](POLICIES.md)
+[English](../en/PUBLISHING.md) · [Contribuir](../../CONTRIBUTING.md) · [Normas](POLICIES.md) · [Wiki](https://utmark-wiki.vercel.app/es/publishing/)
 
 `GAME_FOLDER` y dónde está `utmark-mod` se explican en [Tu primera receta](README.md).
 

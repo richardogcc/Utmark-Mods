@@ -21,6 +21,10 @@ con una carpeta de datos aparte, nunca con mundos que importen.
 Write in the pull request what was tried, on which system and with which game, and what was not. · Escribe en el pull request qué se ha probado, en qué sistema y
 con qué juego, y qué no.
 
+**The wiki.** If a change touches what [`wiki`](../wiki/README.md) explains, its pages change with it, in both languages, and `npm run verify` passes. It is
+sent by hand and its public address is opened afterwards. · **La wiki.** Si un cambio toca lo que explica [`wiki`](../wiki/README.md), sus páginas cambian con
+él, en los dos idiomas, y pasa `npm run verify`. Se envía a mano y después se abre su dirección pública.
+
 **Accepting is not publishing.** Merging runs, signs and publishes nothing. Later a maintainer packages the mod from `main`, makes the release, downloads it
 again, adds it to the catalogue, signs it and installs it with the Launcher. · **Aceptar no es publicar.** Incorporar el pull request no ejecuta, no firma y no
 publica nada. Más tarde alguien del equipo empaqueta el mod desde `main`, hace la publicación, la vuelve a descargar, la añade al catálogo, lo firma y lo instala

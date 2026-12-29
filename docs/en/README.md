@@ -1,5 +1,7 @@
 # Your first recipe
 
+More, with every field and id: [your first hour](https://utmark-wiki.vercel.app/en/getting-started/), [items](https://utmark-wiki.vercel.app/en/reference/items/), [recipes](https://utmark-wiki.vercel.app/en/reference/recipes/) · [checker](https://utmark-wiki.vercel.app/en/tools/).
+
 Install [Utmark 0.2.0-alpha.27](https://github.com/richardogcc/Utmark/releases/tag/game-v0.2.0-alpha.27) with [Launcher 1.6.0](https://github.com/richardogcc/Utmark/releases/tag/launcher-v1.6.0) and choose Alpha for the game.
 On Windows use utmark-mod.exe beside the game. On macOS use Utmark.app/Contents/MacOS/utmark-mod.
 Put that folder on PATH or give its full path. GAME_FOLDER is the directory containing content, inside

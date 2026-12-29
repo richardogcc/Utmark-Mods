@@ -6,3 +6,5 @@ el [SDK](../sdk/lua/Examples.md).
 - [Bark cord · Cuerda de corteza](birch_cord): a recipe · una receta
 - [Garden fence · Valla del huerto](garden_fence): a building piece · una pieza de construcción
 - [Late harvest · Cosecha tardía](autumn_carrot): a crop · un cultivo
+
+The wiki has more, each one explained: [tutorials](https://utmark-wiki.vercel.app/en/tutorials/). · La wiki tiene más, explicados uno a uno: [tutoriales](https://utmark-wiki.vercel.app/es/tutorials/).

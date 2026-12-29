@@ -6,6 +6,10 @@ compiler. The tool, `utmark-mod`, comes with the game.
 Mods para Utmark y todo lo necesario para hacer uno: guías, tutoriales, ejemplos y el SDK de Lua. Sin código del motor ni
 compilador. La herramienta, `utmark-mod`, viene con el juego.
 
+**[Utmark Wiki](https://utmark-wiki.vercel.app/en/)**: every object, field, function and event of the game, tutorials, and tools that check your mod in the
+browser. · **[Utmark Wiki](https://utmark-wiki.vercel.app/es/)**: todos los objetos, campos, funciones y eventos del juego, tutoriales y herramientas que
+comprueban tu mod en el navegador.
+
 ![](mods/odin_mist/media/fog.jpg)
 
 | To play | Para jugar | |
@@ -15,6 +19,9 @@ compilador. La herramienta, `utmark-mod`, viene con el juego.
 
 | To make mods | Para hacer mods |
 |---|---|
+| [Your first hour](https://utmark-wiki.vercel.app/en/getting-started/) | [Tu primera hora](https://utmark-wiki.vercel.app/es/getting-started/) |
+| [Lua functions](https://utmark-wiki.vercel.app/en/lua/functions/), [events](https://utmark-wiki.vercel.app/en/lua/events/) and [permissions](https://utmark-wiki.vercel.app/en/lua/permissions/) | [Funciones](https://utmark-wiki.vercel.app/es/lua/functions/), [eventos](https://utmark-wiki.vercel.app/es/lua/events/) y [permisos](https://utmark-wiki.vercel.app/es/lua/permissions/) de Lua |
+| [Everything the game has, by id](https://utmark-wiki.vercel.app/en/reference/) | [Todo lo que hay en el juego, por su id](https://utmark-wiki.vercel.app/es/reference/) |
 | [Your first recipe](docs/en/README.md) | [Tu primera receta](docs/es/README.md) |
 | [Tutorials, from a greeting to a whole encounter](sdk/lua/tutorials/en/README.md) | [Tutoriales, de un saludo a un encuentro completo](sdk/lua/tutorials/es/README.md) |
 | [Lua SDK 1.0.0-rc.5](sdk/lua/README.md) | [SDK de Lua 1.0.0-rc.5](sdk/lua/README.md) |
