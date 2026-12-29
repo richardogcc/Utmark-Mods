@@ -1,6 +1,6 @@
 # Your first recipe
 
-Install [Utmark 0.2.0-alpha.27](https://github.com/richardogcc/Utmark/releases/tag/game-v0.2.0-alpha.27) with [Launcher 1.5.0](https://github.com/richardogcc/Utmark/releases/tag/launcher-v1.5.0) and choose Alpha for the game.
+Install [Utmark 0.2.0-alpha.27](https://github.com/richardogcc/Utmark/releases/tag/game-v0.2.0-alpha.27) with [Launcher 1.6.0](https://github.com/richardogcc/Utmark/releases/tag/launcher-v1.6.0) and choose Alpha for the game.
 On Windows use utmark-mod.exe beside the game. On macOS use Utmark.app/Contents/MacOS/utmark-mod.
 Put that folder on PATH or give its full path. GAME_FOLDER is the directory containing content, inside
 Utmark.app/Contents/Resources on macOS. Run these commands in a new directory. Edit the two names, author, summary and licence in mod.json before packaging. Use your own identifier and increment the version after each published change.
@@ -22,6 +22,6 @@ Use mod.json format 1 for names, description, author, licence, category (e.g. su
 
 ## Co-op and review
 
-Use multiplayer required for gameplay. All players need the same versions and files for shared content. An independent presentation pack can be optional. Share a profile by exporting .utprofile and importing it in Mods. The file lists references. Obtain missing packages separately while the catalogue is closed.
+Use multiplayer required for gameplay. All players need the same versions and files for shared content. An independent presentation pack can be optional. Share a profile by exporting .utprofile and importing it in Mods. The file lists references: the Launcher offers to download from the catalogue what is missing. Packages that are not in it have to be passed on by hand.
 
 Submit a pull request with source data, licence, rights to redistribute, dependencies, game version, test steps and a changelog. Review covers paths, file types, manifests, compatibility and provenance. Acceptance does not guarantee publication. Published versions are immutable. Catalogue signing and publication are manual. Report problems in Issues with versions and steps. Remove paths, credentials, saves and personal details.

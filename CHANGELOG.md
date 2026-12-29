@@ -2,6 +2,15 @@
 
 ## 2026-12-29
 
+- The signed catalogue is open. From [Launcher 1.6.0](https://github.com/richardogcc/Utmark/releases/tag/launcher-v1.6.0) both mods are found, installed and updated inside the Launcher.
+- How to contribute, policies, and the list a reviewer follows. The schema of `mod.json` has 31 categories. The eight new ones
+  need Utmark 0.2.0-alpha.29: an earlier game may refuse the mod.
+
+- El catálogo firmado está abierto. Desde el [Launcher 1.6.0](https://github.com/richardogcc/Utmark/releases/tag/launcher-v1.6.0) los dos mods se encuentran, se instalan y se actualizan en el propio
+  Launcher.
+- Cómo contribuir, normas y la lista que sigue quien revisa. El esquema de `mod.json` tiene 31 categorías. Las ocho nuevas
+  necesitan Utmark 0.2.0-alpha.29: un juego anterior puede rechazar el mod.
+
 - Lua SDK 1.0.0-rc.5, from the 0.1.0 preview: 121 functions, 32 examples, eleven tutorials, schemas for an editor, and
   pages on compatibility, permissions, limits, migration and troubleshooting. Mods written for 0.1.0 keep working. It needs
   [Utmark 0.2.0-alpha.27](https://github.com/richardogcc/Utmark/releases/tag/game-v0.2.0-alpha.27).

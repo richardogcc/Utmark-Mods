@@ -21,24 +21,34 @@ compilador. La herramienta, `utmark-mod`, viene con el juego.
 | [Which game runs what](sdk/lua/Compatibility.en.md) | [Qué juego ejecuta qué](sdk/lua/Compatibility.es.md) |
 | [Data examples](examples/README.md) and [templates](templates/README.md) | [Ejemplos de datos](examples/README.md) y [plantillas](templates/README.md) |
 
-## Requirements · Requisitos
+## Playing · Jugar
 
-[Utmark 0.2.0-alpha.27](https://github.com/richardogcc/Utmark/releases/tag/game-v0.2.0-alpha.27) or later and [Launcher 1.5.0](https://github.com/richardogcc/Utmark/releases/tag/launcher-v1.5.0) or later, on macOS (Apple silicon) or Windows 10 and 11 (x64). They are test versions. The Windows
+In [Launcher 1.6.0](https://github.com/richardogcc/Utmark/releases/tag/launcher-v1.6.0) or later open **Mods → Explore**, choose one and press **Install**. You see what its script may do before
+anything is downloaded, and decide. Then start a new world. Step by step: [mod guide](https://github.com/richardogcc/Utmark/blob/main/docs/en/mods.md).
+
+En el [Launcher 1.6.0](https://github.com/richardogcc/Utmark/releases/tag/launcher-v1.6.0) o posterior abre **Mods → Explorar**, elige uno y pulsa **Instalar**. Antes de descargar nada ves qué podrá
+hacer su script, y decides. Después empieza un mundo nuevo. Paso a paso: [guía de mods](https://github.com/richardogcc/Utmark/blob/main/docs/es/mods.md).
+
+![The catalogue in the Launcher](docs/media/explore-en.webp)
+
+They need [Utmark 0.2.0-alpha.27](https://github.com/richardogcc/Utmark/releases/tag/game-v0.2.0-alpha.27) or later, on macOS (Apple silicon) or Windows 10 and 11 (x64). They are test versions. The Windows
 builds are made on a Mac and their developers have not yet run them on a Windows computer.
 
-[Utmark 0.2.0-alpha.27](https://github.com/richardogcc/Utmark/releases/tag/game-v0.2.0-alpha.27) o posterior y [Launcher 1.5.0](https://github.com/richardogcc/Utmark/releases/tag/launcher-v1.5.0) o posterior, en macOS (Apple Silicon) o Windows 10 y 11 (x64). Son versiones de prueba. Las de
-Windows se compilan desde un Mac y sus autores aún no las han ejecutado en un equipo con Windows.
+Necesitan [Utmark 0.2.0-alpha.27](https://github.com/richardogcc/Utmark/releases/tag/game-v0.2.0-alpha.27) o posterior, en macOS (Apple Silicon) o Windows 10 y 11 (x64). Son versiones de prueba. Las de Windows
+se compilan desde un Mac y sus autores aún no las han ejecutado en un equipo con Windows.
 
-## Installing · Instalación
+The catalogue is in [`catalog`](catalog), signed. The Launcher checks the signature and every package before it installs one. The
+`.utmod` files of the releases can also be installed from **Mods → Install by hand**. · El catálogo está en [`catalog`](catalog), firmado.
+El Launcher comprueba la firma y cada paquete antes de instalarlo. Los `.utmod` de las publicaciones también se pueden instalar
+desde **Mods → Instalación manual**.
 
-Download the `.utmod`. In the Launcher: Mods, Install by hand, From a file. Read what it asks for, allow its script,
-enable it in a profile and enter a world made for trying. Every player of a shared game needs the same file.
+## Sending yours · Proponer el tuyo
 
-Descarga el `.utmod`. En el Launcher: Mods, Instalación manual, Desde un archivo. Lee lo que pide, autoriza su script,
-actívalo en un perfil y entra en un mundo hecho para probar. En una partida compartida todos necesitan el mismo archivo.
+[How to contribute](CONTRIBUTING.md), [what to prepare](docs/en/PUBLISHING.md) and [the policies](docs/en/POLICIES.md). A person reviews each
+proposal. Once published, it appears in everybody's Launcher without updating it.
 
-The online catalogue is empty and unsigned: the Launcher downloads nothing from here by itself. · El catálogo en línea está
-vacío y sin firmar: el Launcher no descarga nada de aquí por su cuenta.
+[Cómo contribuir](CONTRIBUTING.md), [qué preparar](docs/es/PUBLISHING.md) y [las normas](docs/es/POLICIES.md). Una persona revisa cada
+propuesta. Una vez publicada, aparece en el Launcher de todos sin actualizarlo.
 
 ## Licence · Licencia
 

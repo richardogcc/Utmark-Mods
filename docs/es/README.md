@@ -1,6 +1,6 @@
 # Tu primera receta
 
-Instala [Utmark 0.2.0-alpha.27](https://github.com/richardogcc/Utmark/releases/tag/game-v0.2.0-alpha.27) con [Launcher 1.5.0](https://github.com/richardogcc/Utmark/releases/tag/launcher-v1.5.0) y elige Alfa para el juego.
+Instala [Utmark 0.2.0-alpha.27](https://github.com/richardogcc/Utmark/releases/tag/game-v0.2.0-alpha.27) con [Launcher 1.6.0](https://github.com/richardogcc/Utmark/releases/tag/launcher-v1.6.0) y elige Alfa para el juego.
 Usa utmark-mod.exe junto al juego en Windows o Utmark.app/Contents/MacOS/utmark-mod en macOS.
 Añade esa carpeta a PATH o indica la ruta completa. Sustituye GAME_FOLDER por la carpeta que contiene
 content, que en macOS es Utmark.app/Contents/Resources. Ejecuta los comandos en una carpeta nueva. Antes de empaquetar, edita los nombres, autor, resumen y licencia en mod.json. Usa un identificador propio y sube la versión en cada cambio publicado.
@@ -22,6 +22,6 @@ Usa mod.json de formato 1 para nombres, descripción, autor, licencia, categorí
 
 ## Cooperativo y revisión
 
-Usa multiplayer required para las mecánicas. Todos necesitan las mismas versiones y archivos del contenido compartido. Un paquete independiente de presentación puede ser opcional. Exporta un perfil .utprofile e impórtalo desde Mods. Contiene referencias. Mientras el catálogo esté cerrado, consigue por separado los paquetes que falten.
+Usa multiplayer required para las mecánicas. Todos necesitan las mismas versiones y archivos del contenido compartido. Un paquete independiente de presentación puede ser opcional. Exporta un perfil .utprofile e impórtalo desde Mods. Contiene referencias: el Launcher ofrece descargar del catálogo lo que falte. Los paquetes que no están en él hay que pasarlos a mano.
 
 Envía una propuesta con datos editables, licencia, derechos de redistribución, dependencias, versión del juego, pasos de prueba y cambios. Se revisan rutas, tipos de archivo, manifiestos, compatibilidad y procedencia. La aceptación no garantiza la publicación. Las versiones publicadas son inmutables. La firma y publicación son manuales. Informa de fallos en Issues con versiones y pasos. Omite rutas, credenciales, partidas y datos personales.
