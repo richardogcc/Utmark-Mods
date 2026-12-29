@@ -1,0 +1,44 @@
+---
+title: "Cobertura"
+short: "Cobertura"
+text: "Cuánto de lo que el juego hace público está explicado aquí, contado cada vez que se construye la web."
+order: 2
+section: about
+---
+
+Las cifras de esta página no se escriben a mano. Salen de comparar los registros públicos del juego con las explicaciones de la web. Si una versión nueva trae algo que nadie ha explicado, la comprobación local del repositorio dice qué es y no pasa.
+
+## Lo que tiene que estar entero
+
+<Coverage of="all" />
+
+Un registro es cualquier cosa que el juego define con datos: un hacha, una receta, un lobo, una estación. Las explicaciones de la API están escritas para esta web y no son los comentarios del programa.
+
+## Lo que se cuenta sin ser una falta
+
+<Coverage of="told" />
+
+Algunos registros no tienen imagen, porque el juego nunca los enseña, como una regla de la fauna, o porque aún no los ha dibujado. Otros no tienen descripción porque el juego tampoco se la escribe. En lugar de rellenar el hueco con algo inventado, la página muestra lo que se sabe.
+
+## Tipo por tipo
+
+<Coverage of="kinds" />
+
+Los tipos sin registros son para los mods: el juego pone la maquinaria y deja el contenido a quien haga uno.
+
+## Cómo se comprueba
+
+- Cada ejemplo que se puede descargar pasa `utmark-mod validate`, el programa que viene con el juego.
+- Cada fragmento de Lua se contrasta con la lista publicada de funciones, eventos y permisos.
+- Cada función y cada evento se citan de un mod entero, con un enlace a la línea.
+- Los dos idiomas tienen las mismas páginas, con las mismas partes, el mismo código y las mismas tablas.
+- El comprobador del navegador y `utmark-mod` se comparan con los mismos archivos equivocados, para que digan lo mismo.
+
+## Lo que no se sabe
+
+- Los scripts se han ejecutado en el juego en macOS. La versión de Windows se compila desde un Mac y sus autores aún no la han ejecutado en un equipo con Windows.
+- Los mods para varios jugadores se han probado con varias copias del juego en un ordenador, y todavía no entre dos.
+- Algunos ejemplos necesitan que alguien ande, recoja o hable. Se han validado y puesto en marcha, pero no se han jugado todas sus ramas.
+- La API es candidata a la 1.0 y aún puede cambiar. Lo cuenta [Versiones y cambios](/es/versions/).
+
+Si encuentras algo que falta o está mal, [dínoslo](/es/publishing/community/).

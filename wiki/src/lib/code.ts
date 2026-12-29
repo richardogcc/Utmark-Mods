@@ -2,10 +2,10 @@
 import { createHighlighter, type DecorationItem } from 'shiki';
 import { type Lang, engine, lua, withId } from './data.ts';
 import { entryUrl, eventUrl, functionUrl } from './routes.ts';
-import { ink, parchment } from './code-theme.ts';
+import { classed, theme } from './code-theme.ts';
 
 const highlighter = await createHighlighter({
-  themes: [ink, parchment],
+  themes: [theme],
   langs: ['lua', 'json', 'shellscript', 'powershell'],
 });
 export type CodeLang = 'lua' | 'json' | 'sh' | 'powershell' | 'text';
@@ -38,10 +38,9 @@ const best = (id: string): ReturnType<typeof withId>[number] => {
 
 export function highlight(code: string, as: CodeLang, lang: Lang, marked: number[] = [], self?: string): string {
   const clean = code.replace(/\s+$/, '');
-  return highlighter.codeToHtml(clean, {
+  const html = highlighter.codeToHtml(clean, {
     lang: as === 'sh' ? 'shellscript' : as,
-    themes: { dark: 'utmark-ink', light: 'utmark-parchment' },
-    defaultColor: false,
+    theme: 'utmark',
     decorations: as === 'lua' || as === 'json' ? links(lang, clean, self) : [],
     transformers: [
       {
@@ -51,4 +50,5 @@ export function highlight(code: string, as: CodeLang, lang: Lang, marked: number
       },
     ],
   });
+  return classed(html);
 }

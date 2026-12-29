@@ -94,7 +94,7 @@ const data = {
     <meta property="og:site_name" content="Utmark Wiki" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={text} />
-    <meta property="og:url" content={url(lang)} />
+    {!quiet && <meta property="og:url" content={url(lang)} />}
     <meta property="og:image" content={image} />
     <meta property="og:locale" content={lang === 'es' ? 'es_ES' : 'en_GB'} />
     <meta name="twitter:card" content="summary_large_image" />
@@ -102,7 +102,7 @@ const data = {
     <link rel="icon" href="/icons/favicon-32.png" sizes="32x32" type="image/png" />
     <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
     <script is:inline src="/theme.js"></script>
-    <script type="application/ld+json" set:html={JSON.stringify(data)} />
+    {!quiet && <script type="application/ld+json" set:html={JSON.stringify(data)} />}
   </head>
   <body data-lang={lang}>
     <a class="skip" href="#content">{t(lang, 'skip')}</a>

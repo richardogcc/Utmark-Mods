@@ -8,6 +8,15 @@
   --panel: #18201b;
   --panel-raised: #1e2721;
   --code-ground: #0f1512;
+  /* code */
+  --code-ink: #e8dcc2;
+  --code-note: #8f8a72;
+  --code-text: #b8c48c;
+  --code-num: #e2a27b;
+  --code-word: #d3a75a;
+  --code-key: #e6c88a;
+  --code-call: #f1e6cd;
+  --code-sign: #a99e88;
   /* inks */
   --ink: #e6dcc6;
   --ink-title: #f3e7cc;
@@ -80,6 +89,14 @@
   --panel: #ece1c7;
   --panel-raised: #f8f1df;
   --code-ground: #efe4c9;
+  --code-ink: #33271a;
+  --code-note: #6f6248;
+  --code-text: #4b5d24;
+  --code-num: #94401f;
+  --code-word: #7c4f0c;
+  --code-key: #694816;
+  --code-call: #33271a;
+  --code-sign: #6b5c44;
   --ink: #33291c;
   --ink-title: #251b10;
   --ink-soft: #594c38;

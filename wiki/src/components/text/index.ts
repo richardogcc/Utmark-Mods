@@ -1,5 +1,6 @@
 // The pieces that a written page may use.
 import Block from './Block.astro';
+import Coverage from './Coverage.astro';
 import E from './E.astro';
 import F from './F.astro';
 import File from './File.astro';
@@ -8,10 +9,14 @@ import K from './K.astro';
 import Limits from './Limits.astro';
 import N from './N.astro';
 import Note from './Note.astro';
+import Open from './Open.astro';
 import P from './P.astro';
 import Picture from './Picture.astro';
+import Pictures from './Pictures.astro';
 import R from './R.astro';
 import Skills from './Skills.astro';
 import Table from './Table.astro';
+import Tokens from './Tokens.astro';
 import V from './V.astro';
-export const pieces = { Block, E, F, File, Flow, K, Limits, N, Note, P, Picture, R, Skills, Table, V };
+import Versions from './Versions.astro';
+export const pieces = { Block, Coverage, E, F, File, Flow, K, Limits, N, Note, Open, P, Picture, Pictures, R, Skills, Table, Tokens, V, Versions };

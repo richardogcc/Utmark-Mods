@@ -1,0 +1,57 @@
+---
+title: "Sistema de diseño"
+short: "Sistema de diseño"
+text: "Los colores, las letras, las medidas y las costumbres con que está dibujada esta web, para quien le añada una página."
+order: 4
+section: about
+---
+
+La web es una biblioteca pequeña: estantes, libros de cuentas, estampas y notas al margen. El tema oscuro es una sala alumbrada por un fuego. El claro es el mismo libro a la luz del día.
+
+Los valores de abajo se leen de [`tokens.css`](https://github.com/richardogcc/Utmark-Mods/blob/main/wiki/src/styles/tokens.css), el archivo que usan las páginas. Ninguna página escribe un color o un tamaño propio.
+
+## Color
+
+A la izquierda de cada muestra, el tema oscuro. A la derecha, el pergamino.
+
+<Tokens of="colours" />
+
+Todo texto alcanza un contraste de 4,5 a 1 sobre su fondo, en los dos temas. Un estado nunca se dice solo con el color: va con un signo y una palabra.
+
+## Letras
+
+<Tokens of="type" />
+
+Las versalitas son para los títulos. Nada largo va en ellas, y en el texto no hay runas ni letra gótica.
+
+## Espacio
+
+<Tokens of="space" />
+
+El texto ocupa 44 rem como mucho, unas 75 letras. Las esquinas tienen 2 px de radio.
+
+## Costumbres
+
+- **Líneas antes que cajas.** Un filete separa. El marco es para lo que es una cosa en sí: una captura, un archivo.
+- **Libro de cuentas para los datos, tabla para comparar, prosa para entender.** Tarjetas en cuadrícula, no.
+- **Cada imagen enseña algo del juego** de lo que habla el texto. No hay adornos que parezcan contenido.
+- **El movimiento dura 120 o 220 ms** y sirve para seguir un cambio. Con movimiento reducido no hay ninguno.
+- **Todo se lee sin scripts.** Los scripts añaden búsqueda, filtros y herramientas.
+- **Nada de emojis como iconos.** Los iconos se dibujan con una línea en una cuadrícula de 20.
+
+## Piezas
+
+| Pieza | Para qué |
+|---|---|
+| `Code` | un archivo con su nombre, copiar, ampliar y enlaces de cada identificador a su página |
+| `Shot` | una captura que se abre a tamaño completo |
+| `Capabilities` | qué puede hacer un mod, con signo, palabra y explicación |
+| `Explorer` | una lista que se filtra y se ordena, y sin scripts es una tabla |
+| `Flow` | pasos que van uno detrás de otro |
+| `Note` | lo que conviene saber al lado del texto |
+
+Están en [`src/components`](https://github.com/richardogcc/Utmark-Mods/tree/main/wiki/src/components). [`wiki/README.md`](https://github.com/richardogcc/Utmark-Mods/blob/main/wiki/README.md) explica cómo añadir una página.
+
+## Qué tamaños se miran
+
+1440 × 900, 1920 × 1080, 1280 × 720, 1024 × 768 y 390 × 844, en los dos temas. Por debajo de 1180 px se pliega el índice de la página. Por debajo de 900 px los estantes pasan a un menú y las tablas se vuelven listas.

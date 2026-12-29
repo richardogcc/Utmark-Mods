@@ -1,0 +1,31 @@
+---
+// What the site explains out of what the game makes public, counted at this build.
+import { kindOf } from '../../lib/data.ts';
+import { byKind, rows } from '../../lib/coverage.ts';
+import { kindUrl } from '../../lib/routes.ts';
+import { pick } from '../../lib/ui.ts';
+import { langOf } from './lang.ts';
+interface Props {
+  /** all: what must be whole; told: what is only counted; kinds: one line for each kind of record. */
+  of: 'all' | 'told' | 'kinds';
+}
+const { of } = Astro.props;
+const lang = langOf(Astro.url);
+const list = of === 'kinds' ? [] : rows().filter((r) => r.must === (of === 'all'));
+---
+
+<div class="scroll">
+  {
+    of === 'kinds' ? (
+      <table>
+        <thead><tr><th scope="col">{pick(lang, 'Kind', 'Tipo')}</th><th scope="col" class="num">{pick(lang, 'Records', 'Registros')}</th><th scope="col" class="num">{pick(lang, 'Fields', 'Campos')}</th><th scope="col" class="num">{pick(lang, 'With a picture', 'Con imagen')}</th></tr></thead>
+        <tbody>{byKind().map((k) => <tr><th scope="row"><a href={kindUrl(lang, k.kind)}>{kindOf(k.kind)[lang].many}</a></th><td class="num">{k.records}</td><td class="num">{k.fields}</td><td class="num">{k.pictures}</td></tr>)}</tbody>
+      </table>
+    ) : (
+      <table>
+        <thead><tr><th scope="col">{pick(lang, 'What', 'Qué')}</th><th scope="col" class="num">{pick(lang, 'There are', 'Hay')}</th><th scope="col" class="num">{pick(lang, 'In English', 'En inglés')}</th><th scope="col" class="num">{pick(lang, 'In Spanish', 'En español')}</th></tr></thead>
+        <tbody>{list.map((r) => <tr><th scope="row">{r.title[lang]}</th><td class="num">{r.of}</td><td class="num">{r.have.en}</td><td class="num">{r.have.es}</td></tr>)}</tbody>
+      </table>
+    )
+  }
+</div>

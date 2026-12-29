@@ -1,0 +1,30 @@
+---
+// Every group of pictures of the site: how many there are, what they are and whose.
+import { media } from '../../lib/data.ts';
+import { pick } from '../../lib/ui.ts';
+import { langOf } from './lang.ts';
+const lang = langOf(Astro.url);
+const names = Object.keys(media);
+const p = (en: string, es: string): string => pick(lang, en, es);
+const captures = names.filter((n) => n.startsWith('captures/')).map((n) => n.replace(/-\d+\.webp$/, ''));
+const unique = [...new Set(captures)];
+const mods = unique.filter((n) => n.startsWith('captures/mod-'));
+const within = (folder: string): number => names.filter((n) => n.startsWith(`${folder}/`)).length;
+const groups: [string, number, string][] = [
+  [p('Captures of the game', 'Capturas del juego'), unique.length - mods.length, p('Taken in Utmark, without retouching. Only their size changes.', 'Hechas en Utmark, sin retocar. Solo cambia su tamaño.')],
+  [p('Captures of the official mods', 'Capturas de los mods oficiales'), mods.length, p('Those that each mod publishes in its own folder. CC0 1.0.', 'Las que publica cada mod en su carpeta. CC0 1.0.')],
+  [p('Icons of items', 'Iconos de objetos'), within('items'), p('Painted for the game.', 'Pintados para el juego.')],
+  [p('Icons of effects', 'Iconos de efectos'), within('effects'), p('Painted for the game.', 'Pintados para el juego.')],
+  [p('Pictures of pieces', 'Imágenes de piezas'), within('pieces'), p('Photographed inside the game, one by one.', 'Fotografiadas dentro del juego, una a una.')],
+  [p('Prints of the journal', 'Estampas del diario'), within('field'), p('Pressed for the game. Some of the animals start from CC0 models by CDmir, TinyWorlds, Quaternius and Grab3D.', 'Estampadas para el juego. Algunos animales parten de modelos CC0 de CDmir, TinyWorlds, Quaternius y Grab3D.')],
+  [p('Logo and grain of the panels', 'Logotipo y grano de los paneles'), within('brand'), p('Made for Utmark.', 'Hechos para Utmark.')],
+];
+if (groups.reduce((n, g) => n + g[1], 0) !== names.length - captures.length + unique.length) throw new Error('a group of pictures is not told');
+---
+
+<div class="scroll">
+  <table>
+    <thead><tr><th scope="col">{p('Which', 'Cuáles')}</th><th scope="col" class="num">{p('How many', 'Cuántas')}</th><th scope="col">{p('Where they come from', 'De dónde vienen')}</th></tr></thead>
+    <tbody>{groups.map(([title, n, says]) => <tr><th scope="row">{title}</th><td class="num">{n}</td><td>{says}</td></tr>)}</tbody>
+  </table>
+</div>

@@ -1,0 +1,30 @@
+---
+// The files of the open reference: those of the API one by one, those of the records folded.
+import { listed } from '../../lib/open.ts';
+import { pick } from '../../lib/ui.ts';
+import { langOf } from './lang.ts';
+const lang = langOf(Astro.url);
+const all = listed();
+const groups = [
+  { title: pick(lang, 'The API and its rules', 'La API y sus reglas'), files: all.filter((f) => !f.kind) },
+  { title: pick(lang, 'The records of the game', 'Los registros del juego'), files: all.filter((f) => f.kind) },
+];
+---
+
+{
+  groups.map((g) => (
+    <details open={!g.files[0]?.kind}>
+      <summary>{g.title}</summary>
+      <div class="scroll">
+        <table>
+          <thead><tr><th scope="col">{pick(lang, 'File', 'Archivo')}</th><th scope="col">{pick(lang, 'What it holds', 'Qué contiene')}</th><th scope="col" class="num">{pick(lang, 'How many', 'Cuántos')}</th></tr></thead>
+          <tbody>
+            {g.files.map((f) => (
+              <tr><th scope="row"><a href={`/reference/${f.file}.json`}><code>{f.file}.json</code></a></th><td>{f.title[lang]}</td><td class="num">{f.count || '—'}</td></tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </details>
+  ))
+}

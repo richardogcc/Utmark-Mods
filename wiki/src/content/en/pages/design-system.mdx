@@ -1,0 +1,57 @@
+---
+title: "Design system"
+short: "Design system"
+text: "The colours, letters, measures and habits with which this site is drawn, for whoever adds a page to it."
+order: 4
+section: about
+---
+
+The site is a small library: shelves, ledgers, prints and notes in the margin. Dark is a room lit by a fire. Light is the same book by day.
+
+The values below are read from [`tokens.css`](https://github.com/richardogcc/Utmark-Mods/blob/main/wiki/src/styles/tokens.css), the file that the pages use. No page writes a colour or a size of its own.
+
+## Colour
+
+On the left of each sample, the dark theme. On the right, parchment.
+
+<Tokens of="colours" />
+
+Every text reaches a contrast of 4.5 to 1 on its ground, in both themes. A state is never told by colour alone: it goes with a sign and a word.
+
+## Letters
+
+<Tokens of="type" />
+
+Small capitals are for titles. Nothing long is set in them, and there are no runes or blackletter in the text.
+
+## Space
+
+<Tokens of="space" />
+
+Text runs to 44 rem at most, some 75 letters. Corners are 2 px round.
+
+## Habits
+
+- **Lines before boxes.** A hairline separates. A frame is for what is a thing on its own: a capture, a file.
+- **A ledger for facts, a table for comparing, prose for understanding.** Cards in a grid, no.
+- **Each picture shows something of the game** that the text is speaking of. There are no ornaments that look like content.
+- **Movement lasts 120 or 220 ms** and serves to follow a change. With reduced movement there is none.
+- **Everything is read without scripts.** Scripts add search, filters and tools.
+- **No emoji as icons.** The icons are drawn with one line on a grid of 20.
+
+## Pieces
+
+| Piece | For what |
+|---|---|
+| `Code` | a file with its name, copying, enlarging and links from each identifier to its page |
+| `Shot` | a capture that opens at full size |
+| `Capabilities` | what a mod can do, with sign, word and explanation |
+| `Explorer` | a list that is filtered and put in order, and is a table without scripts |
+| `Flow` | steps that follow one another |
+| `Note` | what is good to know beside the text |
+
+They are in [`src/components`](https://github.com/richardogcc/Utmark-Mods/tree/main/wiki/src/components). [`wiki/README.md`](https://github.com/richardogcc/Utmark-Mods/blob/main/wiki/README.md) explains how to add a page.
+
+## Which sizes are looked at
+
+1440 × 900, 1920 × 1080, 1280 × 720, 1024 × 768 and 390 × 844, in both themes. Below 1180 px the index of the page folds. Below 900 px the shelves go into a menu and tables become lists.

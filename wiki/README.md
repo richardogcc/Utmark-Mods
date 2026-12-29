@@ -1,0 +1,89 @@
+# Utmark Wiki
+
+The developer portal and modding encyclopedia of Utmark: https://utmark-wiki.vercel.app. In English and Spanish.
+
+It is a site of finished files. There is no server, no database, no accounts and no measuring of visits. Everything it needs
+is in this folder: it builds without the source of the game, and it works with GitHub down.
+
+El portal para desarrolladores y la enciclopedia de modding de Utmark, en inglés y en castellano. Es un sitio de archivos
+terminados y se construye solo con esta carpeta.
+
+## Run it
+
+Node 22.12 or later.
+
+```
+npm ci
+npm run dev        # to write: http://localhost:4321
+npm run build      # the finished site, in dist
+npm run preview    # serves dist with the headers of the real host
+npm run verify     # everything that must be right before sending it
+```
+
+`npm run dev` has no text search: its index is made by `npm run build`. `WIKI_ONLY=x npm run dev` leaves the pages of the
+records out, for speed.
+
+`npm run check` tries the examples with the real tool when it knows where it is:
+`UTMARK_MOD=/path/to/utmark-mod npm run check`. It comes with the game. Without it, that part is skipped and says so.
+
+## What is where
+
+| Folder | What |
+|---|---|
+| `src/content/en`, `src/content/es` | The written pages, one file per page, with the same path in both |
+| `src/data/generated` | What the game says of itself: kinds, fields, records, functions, events. **Never edit it by hand** |
+| `src/data/editorial` | What a person has written about that data: explanations, names, groups, other words for the search |
+| `src/data/snapshots` | Earlier versions, for the page that compares them |
+| `src/lib` | How everything is related. No page works anything out by itself |
+| `src/lib/check` | The checker of mods of the browser |
+| `src/components`, `src/layouts`, `src/styles` | The look. Colours and sizes only in `src/styles/tokens.css` |
+| `src/scripts` | What runs in the browser: search, tools, theme |
+| `src/pages` | Addresses, including `/reference/*.json`, `/llms*.txt` and `/downloads/*.zip` |
+| `examples` | Whole mods that the pages quote and that can be downloaded |
+| `scripts` | Checks, the work after the build, and sending |
+| `tests` | Tests, with Node alone |
+
+## Add or change a page
+
+1. Write `src/content/en/<shelf>/<name>.mdx` and `src/content/es/<shelf>/<name>.mdx`. The shelves are `mechanics`,
+   `tutorials`, `mods` and `pages`; the last holds the guides, and `section` in their header says where they go in the menu.
+   Look at a neighbour for the header.
+2. Never type a number, a name or an id that the data has. The components bring them: `<N>` a count, `<V>` a value, `<R>` a
+   record, `<F>` a function, `<E>` an event, `<P>` a permission, `<File>` a file of an example. They are in
+   `src/components/text`.
+3. Code that a reader may copy goes in `examples`, whole, and the page quotes it. A piece that is wrong on purpose is marked
+   `bad`, and one that is only part of a file, `part`.
+4. `npm run verify`. It fails if a page is missing in one language, if both do not have the same parts, if an example is
+   not valid or if a link leads nowhere.
+5. Look at it: wide, on a phone and in both themes.
+
+Do not write what you have not seen in the data or in the game. If something is not known, say that it is not known.
+
+## When the game changes
+
+The maintainers export the public data from the game into `src/data/generated` and `public/media`. If you see something wrong
+there, open an issue: a change by hand would be lost. After an export:
+
+1. `npm run check` names every new record, field, function or event that nobody has explained yet.
+2. Explain it in `src/data/editorial`, in both languages, and add what is new to `news.json`.
+3. Review the pages that quote it, and `npm run verify`.
+
+## Send it
+
+By hand, by a maintainer. The host receives finished files and has no access to any repository. There are no automatic
+deployments: `vercel.json` turns them off.
+
+```
+vercel login
+vercel link --project utmark-wiki
+npm run send                    # a preview, to be looked at
+npm run send -- --production    # the public site
+```
+
+The free plan takes 100 MB in one go. The site is sent as one compressed archive, and the build says how much it is and stops
+if it comes near.
+
+## Licence
+
+The examples are [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/). The names, texts and pictures of the game belong
+to Utmark. In full: [PROVENANCE.md](PROVENANCE.md).

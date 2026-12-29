@@ -1,5 +1,6 @@
 // What the contract of a Lua function or event means for somebody who is going to write a script.
 import { kindEvents, kindFunctions } from './context.ts';
+import { onlyIn } from './event-notes.ts';
 import { type Both, type Lang, type LuaFunction, type Structure, eventText, kinds, lua, read, structures } from './data.ts';
 
 export interface Note {
@@ -127,6 +128,13 @@ export function moment(lang: Lang, f: LuaFunction): string {
   const es = lang === 'es';
   if (/^events\.(on|once|filter)$/.test(f.name))
     return es ? 'Solo mientras se carga el archivo, fuera de cualquier función.' : 'Only while the file loads, outside any function.';
+  const inside = onlyIn(f.name);
+  if (inside.length) {
+    const [last, ...rest] = inside.toReversed();
+    const list = rest.length ? `${rest.toReversed().join(', ')} ${es ? 'o' : 'or'} ${last}` : last;
+    const who = f.args.startsWith('player') ? (es ? ', y para el jugador del evento' : ', and for the player of the event') : '';
+    return es ? `Solo dentro de ${list}${who}.` : `Only inside ${list}${who}.`;
+  }
   if (LOADING.test(f.name) && f.name !== 'events.cancel') return es ? 'En cualquier momento, también mientras se carga el archivo.' : 'At any time, also while the file loads.';
   if (f.name === 'log.info') return es ? 'Dentro de un evento o un temporizador, incluso en world.save.' : 'Inside an event or a timer, even in world.save.';
   if (f.name.startsWith('storage.'))

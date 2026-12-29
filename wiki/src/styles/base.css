@@ -242,3 +242,19 @@ thead th {
     display: none !important;
   }
 }
+/* folded parts of a written page */
+.prose > details {
+  margin-bottom: var(--s5);
+}
+.prose > details > summary {
+  padding-block: var(--s2);
+  cursor: pointer;
+  font: 700 var(--t-m) / 1.4 var(--sans);
+}
+/* the line icons of components/Icon.astro */
+.i {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: square;
+}

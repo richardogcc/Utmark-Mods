@@ -11,7 +11,7 @@ export const eventNamed = (name: string): EventText => {
   return e;
 };
 
-const BODY = ['players.heal', 'combat.damage', 'survival.exert', 'inventory.wear', 'inventory.mend', 'status.remove'];
+const BODY = ['players.heal', 'survival.exert', 'inventory.wear', 'inventory.mend', 'status.remove'];
 const ONLY: Record<string, string[]> = {
   'gather.before_bonus': ['events.cancel'],
   'fish.before_bite': ['fishing.window', 'fishing.bonus'],
@@ -19,13 +19,15 @@ const ONLY: Record<string, string[]> = {
   'core:settlement.traded': ['economy.exchange', 'inventory.swap', ...BODY],
   'commands.run': ['commands.reply', 'entities.place', 'entities.remove', 'entities.hinge'],
   'ui.choice': ['dialogue.submit'],
-  'gather.reward': BODY,
-  'core:craft.completed': BODY,
+  'gather.reward': [...BODY, 'combat.damage'],
+  'core:craft.completed': [...BODY, 'combat.damage'],
   'core:item.consumed': BODY,
   'core:fish.caught': BODY,
 };
 /** Functions that need this event, or one of a few like it. */
 export const onlyHere = (name: string): string[] => ONLY[name] ?? [];
+/** The same from the other side: the events inside which a function works, or none if it is not tied to any. */
+export const onlyIn = (name: string): string[] => Object.keys(ONLY).filter((e) => ONLY[e]?.includes(name));
 
 const QUIET: Both = {
   en: 'On the server only log.info works here. Any other function that needs a live world stops the script.',

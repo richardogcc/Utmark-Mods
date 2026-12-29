@@ -1,17 +1,11 @@
 // A file as the site shows code, written in the browser: name, colours, copy and save.
-import { INK, PARCHMENT } from '../../lib/code-theme.ts';
+import type { Ink } from '../../lib/code-theme.ts';
 import { button, el, save, say } from './kit.ts';
 
-type Ink = keyof typeof INK;
 const JSON_WORDS = /("(?:\\.|[^"\\\n])*"?)(\s*:)?|\/\/[^\n]*|\/\*[\s\S]*?\*\/|-?\d[\w.+-]*|\b(?:true|false|null)\b/g;
 const LUA_WORDS = /--\[\[[\s\S]*?\]\]|--[^\n]*|"(?:\\.|[^"\\\n])*"?|'(?:\\.|[^'\\\n])*'?|\b\d[\w.]*|\b(?:and|break|do|else|elseif|end|for|function|goto|if|in|local|not|or|repeat|return|then|until|while|true|false|nil)\b|\b[A-Za-z_]\w*(?=\()/g;
 
-const inked = (text: string, ink: Ink): HTMLElement => {
-  const s = el('span', '', text);
-  s.style.setProperty('--shiki-dark', INK[ink]);
-  s.style.setProperty('--shiki-light', PARCHMENT[ink]);
-  return s;
-};
+const inked = (text: string, ink: Ink): HTMLElement => el('span', `k-${ink}`, text);
 function colour(text: string, lua: boolean): Node[] {
   const out: Node[] = [];
   let at = 0;

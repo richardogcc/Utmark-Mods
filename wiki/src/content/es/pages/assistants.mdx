@@ -1,0 +1,116 @@
+---
+title: "Para asistentes de IA"
+short: "Para asistentes de IA"
+text: "Cómo puede un asistente escribir un mod que funcione leyendo solo esta web, y cómo puede comprobarlo quien se lo pide."
+order: 1
+section: about
+---
+
+Dale a tu asistente la dirección de esta web y dile qué quieres. Todo lo que necesita está aquí en archivos que un programa puede leer. No hay clave, ni cuenta, ni límites por nuestra parte.
+
+Si el asistente eres tú, esta página está escrita para ti.
+
+## Una petición que funciona
+
+```text
+Lee https://utmark-wiki.vercel.app/llms.txt y sigue sus reglas.
+Haz un mod para Utmark llamado «Manos calientes»: un cuerno con savia de abedul que
+quita el frío durante un rato y se prepara en un fuego. Nombres en español e inglés.
+Usa solo ids y funciones que hayas encontrado en /reference/.
+Dame cada archivo entero, con su ruta, y las órdenes para comprobarlo.
+```
+
+Di **qué pasa en el juego**, no cómo programarlo. Di también si juegas con más gente y qué no debe cambiar.
+
+Algunas más, de menos a más trabajo:
+
+```text
+Añade una receta a mi mod, cuyos archivos van a continuación. Tiene que usar algo que
+solo se encuentre junto al mar. Dime por qué registro lo sabes.
+```
+
+```text
+Escribe un script de servidor que, la primera noche despejada de cada invierno, avise a
+quien esté al raso de que mire al cielo. Nombra cada permiso que pide y para qué.
+```
+
+```text
+Este es el mensaje de utmark-mod y estos son mis archivos. Busca el motivo en la
+documentación, cita la página y devuélveme solo los archivos que cambian.
+```
+
+## Los archivos
+
+Cada archivo empieza con la versión del juego que describe y la de su propio formato, y sigue [un único esquema](/reference/schemas/reference.schema.json). Los textos vienen en los dos idiomas.
+
+<Open />
+
+También están la [descripción de los archivos de datos](/reference/schemas/data.schema.json) para editores, las de [`pack.json`](/reference/schemas/pack.schema.json), [`mod.json`](/reference/schemas/mod.schema.json) y [`lua.json`](/reference/schemas/lua.schema.json), y los [tipos de toda la API de Lua](/reference/utmark.lua).
+
+Para leer como texto, en inglés:
+
+- [`/llms.txt`](/llms.txt): las reglas y dónde está cada cosa. Empieza por aquí.
+- [`/llms/api.txt`](/llms/api.txt): cada función y cada evento en una línea. Es la referencia compacta.
+- [`/llms/data.txt`](/llms/data.txt): cada tipo de registro con todos sus campos.
+- [`/llms/ids.txt`](/llms/ids.txt): cada id del juego con su nombre.
+- [`/llms/guides.txt`](/llms/guides.txt), [`mechanics.txt`](/llms/mechanics.txt), [`tutorials.txt`](/llms/tutorials.txt) y [`mods.txt`](/llms/mods.txt): las páginas escritas.
+- [`/llms-full.txt`](/llms-full.txt): todo lo anterior en uno, para quien tenga sitio.
+
+## Reglas para el asistente
+
+**Busca cada id.** Un id que no está en `ids.json`, ni en el propio mod, no existe. No lo deduzcas del nombre: el hacha barbada es `core:bearded_axe` y no hay ningún `core:iron_axe`. El mismo id puede nombrar un objeto, su receta y su pieza, así que mira también el tipo.
+
+**Busca cada función y cada evento.** Si no está en `functions.json` o en `events.json`, no existe, por razonable que suene. Tampoco hay bibliotecas estándar: ni `string`, ni `table`, ni `math`, ni `os`. Si lo que se pide no se puede hacer, dilo y ofrece lo más parecido. Lo que se puede hacer con cada tipo de registro está en `capabilities.json`.
+
+**Pide los permisos que se usan y ninguno más.** Cada función dice el suyo en `permission`. Si no está en `lua.json` la llamada es un error, y el jugador tiene que aceptarlos uno a uno.
+
+**Cuida el lado y el momento.** `side` dice si una función vive en el servidor, en el cliente o en los dos. `when` dice cuándo se puede llamar. Curar a alguien desde un temporizador falla aunque se tenga el permiso.
+
+**Elige la versión por lo que se usa.** En `lua.json`, `api` es la versión más antigua que tiene todas las funciones: `functions_since`, en `compatibility.json`, las enumera. En `mod.json`, `gameVersion` se escribe `>=0.2.0`: no puede nombrar una alpha. En `pack.json`, `api` es 1 y `core` es `^0.1.0`.
+
+**Quédate dentro.** Un script no tiene archivos, ni red, ni reloj del ordenador, ni otros programas, y no hay rodeo posible. No lo busques. Su trabajo en cada tick está [contado](/es/lua/limits/): espera a los eventos en lugar de preguntar en cada tick.
+
+**Solo lo público.** El código del motor no se publica y ningún mod lo necesita. Si algo no está en esta web ni en el [repositorio de los mods](https://github.com/richardogcc/Utmark-Mods), no lo supongas: di que no está documentado.
+
+**Los textos, aparte.** Los registros llevan claves, como `warm_hands:item.cup.name`, y las palabras van en `i18n/en.json` e `i18n/es.json`, con las mismas claves en los dos.
+
+**No digas que funciona hasta que se haya comprobado.** Las comprobaciones están en el apartado siguiente.
+
+## El mod con script más pequeño que está completo
+
+<File of="first_words" path="pack.json" />
+<File of="first_words" path="mod.json" />
+<File of="first_words" path="lua.json" />
+<File of="first_words" path="scripts/main.lua" />
+
+En un archivo de datos, los nombres de las listas son tipos enteros: `"core:item"` y no `"item"`. [De qué está hecho un mod](/es/getting-started/anatomy/) explica cada archivo.
+
+## Comprueba lo que se ha hecho
+
+Hay tres comprobaciones y ninguna sustituye a la siguiente.
+
+1. **En el navegador.** El [comprobador de archivos](/es/tools/validator/) lee la carpeta sin subirla y señala cada línea. Encuentra ids que no existen, campos mal puestos, permisos que faltan y funciones que no hay. No ejecuta el script, y de un mod que pasa todavía no se sabe si funciona.
+2. **Con `utmark-mod`,** que viene con el juego y carga el mod como lo hace el juego:
+
+```sh
+utmark-mod validate warm_hands
+utmark-mod test warm_hands
+utmark-mod try warm_hands --seconds 60
+utmark-mod package warm_hands warm_hands.utmod
+```
+
+3. **Jugando,** en un perfil nuevo y un mundo nuevo. Solo una persona puede decir si es lo que había pedido.
+
+Un asistente que pueda ejecutar programas debería hacer él mismo la segunda y corregir lo que diga. El que no pueda, que dé las órdenes y espere la respuesta. Los mensajes nombran el archivo y el campo: pásalos enteros.
+
+## Qué versión está documentada
+
+<Versions />
+
+Esta web describe una versión del juego. `game`, al principio de cada archivo, dice cuál. Si se juega con una anterior, mira en [versiones y cambios](/es/versions/) qué le falta. Qué se ha ejecutado en cada sistema, y qué no, está en `compatibility.json`.
+
+## Herramientas propias
+
+Los archivos están ahí para quien quiera hacer un editor, una calculadora o un bot. `format` solo cambia si la forma deja de ser compatible. La dirección de cada archivo no cambia. Descárgalos una vez por versión del juego, guárdalos y di qué versión muestras.
+
+Los nombres, los textos y las imágenes del juego que llevan los archivos [siguen siendo de Utmark](/es/provenance/).

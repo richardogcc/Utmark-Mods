@@ -1,0 +1,44 @@
+---
+title: "Coverage"
+short: "Coverage"
+text: "How much of what the game makes public is explained here, counted each time the site is built."
+order: 2
+section: about
+---
+
+The figures of this page are not written by hand. They come from comparing the public registries of the game with the explanations of the site. If a new version brings something that nobody has explained, the local check of the repository says which and does not pass.
+
+## What must be whole
+
+<Coverage of="all" />
+
+A record is any thing that the game defines in data: an axe, a recipe, a wolf, a season. The explanations of the API are written for this site, and they are not the comments of the program.
+
+## What is counted, without being a fault
+
+<Coverage of="told" />
+
+Some records have no picture, because the game never shows them, such as a wildlife rule, or has not drawn them yet. Others have no description because the game does not write one for them either. In place of filling the gap with something invented, the page shows what is known.
+
+## Kind by kind
+
+<Coverage of="kinds" />
+
+The kinds without records are for mods: the game brings the machinery and leaves the content to whoever makes one.
+
+## How it is checked
+
+- Each example that can be downloaded passes `utmark-mod validate`, the program that comes with the game.
+- Each short piece of Lua is checked against the published list of functions, events and permissions.
+- Each function and each event is quoted from a whole mod, with a link to the line.
+- Both languages have the same pages, with the same parts, the same code and the same tables.
+- The browser's checker and `utmark-mod` are compared with the same wrong files, so that they say the same.
+
+## What is not known
+
+- The scripts have been run in the game on macOS. The Windows version is built from a Mac, and its developers have not yet run it on a Windows computer.
+- The mods for several players have been tried with several copies of the game on one computer, and not yet between two.
+- Some examples need somebody to walk, gather or talk. They have been validated and started, but not every one of their branches has been played.
+- The API is a candidate for 1.0 and may still change. [Versions and changes](/en/versions/) tells it.
+
+If you find something that is wrong or missing, [tell us](/en/publishing/community/).

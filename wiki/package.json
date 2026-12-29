@@ -9,11 +9,12 @@
   },
   "scripts": {
     "dev": "astro dev",
-    "assets": "node scripts/assets.mjs",
-    "build": "node scripts/assets.mjs && astro build && node scripts/after-build.mjs",
-    "preview": "astro preview",
-    "check": "astro check && node --test tests/ && node scripts/coverage.mjs",
-    "links": "node scripts/links.mjs"
+    "build": "astro build && node --no-warnings scripts/after-build.mjs",
+    "preview": "node scripts/serve.mjs",
+    "check": "astro check && node --no-warnings --test 'tests/*.test.ts' && node --no-warnings scripts/check-examples.mjs && node --no-warnings scripts/check-snippets.mjs && node --no-warnings scripts/coverage.mjs",
+    "links": "node scripts/links.mjs",
+    "verify": "npm run check && npm run build && npm run links",
+    "send": "node scripts/send.mjs"
   },
   "dependencies": {
     "@astrojs/markdown-remark": "7.4.0",

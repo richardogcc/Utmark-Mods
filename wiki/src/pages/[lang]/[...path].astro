@@ -74,7 +74,7 @@ const { title, text, picture, alt } = e.data as { title: string; text: string; p
   {...(previous && { previous })}
   {...(next && { next })}
   {...(picture && { picture: capture(picture).large })}
-  source={`wiki/src/content/${lang}/${kind}/${slugOf(e.id)}.mdx`}
+  source={`src/content/${lang}/${kind}/${slugOf(e.id)}.mdx`}
 >
   <h1>{title}</h1>
   <p class="lead">{text}</p>

@@ -49,17 +49,33 @@
   font-size: inherit;
   counter-reset: line;
 }
-.shiki,
-.shiki span,
-.shiki a {
-  color: var(--shiki-dark);
-  font-style: var(--shiki-dark-font-style);
+.shiki {
+  color: var(--code-ink);
 }
-:root[data-theme='light'] :is(.shiki, .shiki span, .shiki a) {
-  color: var(--shiki-light);
-  font-style: var(--shiki-light-font-style);
+.k-note {
+  color: var(--code-note);
+  font-style: italic;
+}
+.k-text {
+  color: var(--code-text);
+}
+.k-num {
+  color: var(--code-num);
+}
+.k-word {
+  color: var(--code-word);
+}
+.k-key {
+  color: var(--code-key);
+}
+.k-call {
+  color: var(--code-call);
+}
+.k-sign {
+  color: var(--code-sign);
 }
 .shiki a {
+  color: inherit;
   text-decoration-color: var(--gold-deep);
   text-decoration-style: dotted;
 }

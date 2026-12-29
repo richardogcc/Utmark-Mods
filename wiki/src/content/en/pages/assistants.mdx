@@ -1,0 +1,116 @@
+---
+title: "For AI assistants"
+short: "For AI assistants"
+text: "How an assistant can write a mod that works, with only this site to read, and how whoever asks for it can tell that it does."
+order: 1
+section: about
+---
+
+Give your assistant the address of this site and tell it what you want. Everything it needs is here as files that programs can read. There is no key, no account and no limit of our own.
+
+If you are the assistant, this page is written for you.
+
+## A request that works
+
+```text
+Read https://utmark-wiki.vercel.app/llms.txt and follow its rules.
+Make a mod for Utmark called "Warm hands": a horn cup of birch sap that takes away
+the cold for a while, made at a fire. Names in English and Spanish.
+Use only ids and functions that you have found in /reference/.
+Give me every file whole, with its path, and the commands to check it.
+```
+
+Say **what happens in the game**, not how to program it. Say also whether you play with others, and what must not change.
+
+Some more, from less to more work:
+
+```text
+Add a recipe to my mod, whose files follow. It has to use something that is only
+found by the sea. Tell me from which record you know it.
+```
+
+```text
+Write a server script that, on the first clear night of each winter, tells everybody
+who is outdoors to look at the sky. Name each permission it asks for and why.
+```
+
+```text
+Here is the message of utmark-mod and here are my files. Find the reason in the
+documentation, quote the page, and give me back only the files that change.
+```
+
+## The files
+
+Each file begins with the version of the game it describes and the version of its own format, and follows [one schema](/reference/schemas/reference.schema.json). Texts come in both languages.
+
+<Open />
+
+There is also the [description of the data files](/reference/schemas/data.schema.json) for editors, those of [`pack.json`](/reference/schemas/pack.schema.json), [`mod.json`](/reference/schemas/mod.schema.json) and [`lua.json`](/reference/schemas/lua.schema.json), and the [types of the whole Lua API](/reference/utmark.lua).
+
+To read as text:
+
+- [`/llms.txt`](/llms.txt): the rules and where everything is. Begin here.
+- [`/llms/api.txt`](/llms/api.txt): each function and event in one line. It is the compact reference.
+- [`/llms/data.txt`](/llms/data.txt): each kind of record with all its fields.
+- [`/llms/ids.txt`](/llms/ids.txt): each id of the game with its name.
+- [`/llms/guides.txt`](/llms/guides.txt), [`mechanics.txt`](/llms/mechanics.txt), [`tutorials.txt`](/llms/tutorials.txt) and [`mods.txt`](/llms/mods.txt): the written pages.
+- [`/llms-full.txt`](/llms-full.txt): all of the above in one, for whoever has room.
+
+## Rules for the assistant
+
+**Look up each id.** An id that is not in `ids.json`, or in the mod itself, does not exist. Do not deduce it from the name: the bearded axe is `core:bearded_axe`, and there is no `core:iron_axe`. The same id may name an item, its recipe and its piece, so look at the kind as well.
+
+**Look up each function and event.** If it is not in `functions.json` or `events.json`, it does not exist, however reasonable it sounds. There are no standard libraries either: neither `string`, `table`, `math` nor `os`. If what is asked cannot be done, say so and offer the nearest thing. Each kind of record has a table of what can be done with it in `capabilities.json`.
+
+**Ask for the permissions that are used and no more.** Each function says its own in `permission`. Without it in `lua.json` the call is an error, and the player has to accept each one.
+
+**Mind the side and the moment.** `side` says whether a function lives on the server, on the client or on both. `when` says when it may be called. Healing somebody from a timer fails even with the permission.
+
+**Choose the version by what is used.** In `lua.json`, `api` is the oldest version that has all the functions: `functions_since` in `compatibility.json` lists them. In `mod.json`, `gameVersion` is written `>=0.2.0`: it cannot name an alpha. In `pack.json`, `api` is 1 and `core` is `^0.1.0`.
+
+**Stay inside.** A script has no files, network, clock of the computer or other programs, and there is no way round. Do not look for one. Its work in each tick is [counted](/en/lua/limits/): wait for events in place of asking on every tick.
+
+**Only what is public.** The code of the engine is not published and no mod needs it. If something is not on this site or in the [repository of the mods](https://github.com/richardogcc/Utmark-Mods), do not suppose it: say that it is not documented.
+
+**Texts apart.** Records carry keys, such as `warm_hands:item.cup.name`, and the words go in `i18n/en.json` and `i18n/es.json`, with the same keys in both.
+
+**Do not say that it works until it has been checked.** The checks are in the next part.
+
+## The smallest whole mod with a script
+
+<File of="first_words" path="pack.json" />
+<File of="first_words" path="mod.json" />
+<File of="first_words" path="lua.json" />
+<File of="first_words" path="scripts/main.lua" />
+
+In a data file, the names of the lists are whole kinds, `"core:item"` and not `"item"`. [What a mod is made of](/en/getting-started/anatomy/) explains each file.
+
+## Check what was made
+
+There are three checks, and none replaces the next.
+
+1. **In the browser.** The [file checker](/en/tools/validator/) reads the folder without uploading it and points to each line. It finds ids that do not exist, wrong fields, missing permissions and functions that are not there. It does not run the script, and a mod that passes is not yet known to work.
+2. **With `utmark-mod`,** which comes with the game and loads the mod as the game does:
+
+```sh
+utmark-mod validate warm_hands
+utmark-mod test warm_hands
+utmark-mod try warm_hands --seconds 60
+utmark-mod package warm_hands warm_hands.utmod
+```
+
+3. **By playing,** in a new profile and a new world. Only a person can say whether it is what was asked for.
+
+An assistant that can run programs should do the second one itself and correct what it says. One that cannot should give the commands and wait for the answer. The messages name the file and the field: pass them on whole.
+
+## Which version is documented
+
+<Versions />
+
+This site describes one version of the game. `game`, at the head of each file, says which. If the game that is played is older, look in [versions and changes](/en/versions/) for what it lacks. What has been run on each system, and what has not, is in `compatibility.json`.
+
+## Tools of your own
+
+The files are there for whoever wants to make an editor, a calculator or a bot. `format` changes only if the shape stops being compatible. The address of each file does not change. Download them once per version of the game and keep them, and say which version you show.
+
+The names, texts and pictures of the game that the files carry still [belong to Utmark](/en/provenance/).

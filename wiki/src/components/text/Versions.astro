@@ -1,0 +1,17 @@
+---
+// Which game, launcher and API these pages describe, and where that game has been run.
+import { lua, meta } from '../../lib/data.ts';
+import { pick } from '../../lib/ui.ts';
+import { langOf } from './lang.ts';
+const lang = langOf(Astro.url);
+const now = [[pick(lang, 'Game', 'Juego'), meta.game], ['Launcher', meta.launcher], [pick(lang, 'Lua API', 'API de Lua'), meta.lua_api], ['Pack API', String(meta.pack_api)]];
+const heads = [pick(lang, 'System', 'Sistema'), pick(lang, 'Scripts of the world', 'Scripts del mundo'), pick(lang, 'Scripts of the screen', 'Scripts de pantalla'), pick(lang, 'How far it has been tried', 'Hasta dónde se ha probado')];
+---
+
+<dl class="ledger">{now.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
+<div class="scroll">
+  <table>
+    <thead><tr>{heads.map((h) => <th scope="col">{h}</th>)}</tr></thead>
+    <tbody>{lua.platforms.map((p) => <tr>{p[lang].map((c, i) => (i ? <td>{c}</td> : <th scope="row">{c}</th>))}</tr>)}</tbody>
+  </table>
+</div>

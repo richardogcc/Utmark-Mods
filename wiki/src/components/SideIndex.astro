@@ -17,8 +17,8 @@ const first = here === `/${lang}/`;
 <nav id="side-index" class:list={['side', { first }]} aria-label={t(lang, 'menu')} data-pagefind-ignore>
   <div class="top"><button type="button" class="shut" data-menu-close>{t(lang, 'close')}</button></div>
   {
-    all.map((s) => (
-      <details open={s.id === shelf} name="shelf">
+    all.map((s) => s.id !== shelf ? <a class="shelf" href={s.href}>{s.text}</a> : (
+      <details open>
         <summary>{s.text}</summary>
         <ul>
           {!s.groups.some((g) => g.links.some((k) => k.href === s.href)) && (
@@ -73,10 +73,12 @@ const first = here === `/${lang}/`;
   .top {
     display: none;
   }
-  details {
+  details,
+  .shelf {
     border-bottom: 1px solid var(--rule);
   }
-  summary {
+  summary,
+  .shelf {
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -89,7 +91,8 @@ const first = here === `/${lang}/`;
   summary::-webkit-details-marker {
     display: none;
   }
-  summary::after {
+  summary::after,
+  .shelf::after {
     content: '';
     width: 0.45rem;
     height: 0.45rem;
@@ -99,10 +102,14 @@ const first = here === `/${lang}/`;
     transform: rotate(-45deg);
     transition: transform var(--quick);
   }
+  .shelf {
+    text-decoration: none;
+  }
   details[open] > summary::after {
     transform: rotate(45deg);
   }
-  summary:hover {
+  summary:hover,
+  .shelf:hover {
     color: var(--gold-bright);
   }
   p {
@@ -121,13 +128,13 @@ const first = here === `/${lang}/`;
   li {
     margin: 0;
   }
-  a {
+  li a {
     display: block;
     padding: 0.28rem 0.5rem 0.28rem 0.7rem;
     color: var(--ink-soft);
     text-decoration: none;
   }
-  a:hover {
+  li a:hover {
     color: var(--ink-title);
   }
   a[aria-current] {
@@ -169,7 +176,7 @@ const first = here === `/${lang}/`;
       border: 0;
       color: var(--gold-bright);
     }
-    a {
+    li a {
       padding-block: 0.5rem;
     }
   }

@@ -1,0 +1,138 @@
+---
+// The values of the design system, read from the file that the pages use, so that this page cannot say others.
+import { readFileSync } from 'node:fs';
+import { pick } from '../../lib/ui.ts';
+import { langOf } from './lang.ts';
+interface Props {
+  of: 'colours' | 'type' | 'space';
+}
+const { of } = Astro.props;
+const lang = langOf(Astro.url);
+const p = (en: string, es: string): string => pick(lang, en, es);
+const css = readFileSync('src/styles/tokens.css', 'utf8');
+const [darkCss = '', lightCss = ''] = css.split(":root[data-theme='light']");
+const values = (part: string): Map<string, string> => new Map([...part.matchAll(/--([\w-]+): ([^;]+);/g)].map((m) => [m[1] ?? '', m[2] ?? '']));
+const [dark, light] = [values(darkCss), values(lightCss)];
+const need = (from: Map<string, string>, n: string): string => {
+  const v = from.get(n);
+  if (!v) throw new Error(`no token ${n}`);
+  return v;
+};
+const COLOURS: [string, string[]][] = [
+  [p('Grounds', 'Fondos'), ['ground', 'ground-deep', 'panel', 'panel-raised', 'code-ground']],
+  [p('Inks', 'Tintas'), ['ink', 'ink-title', 'ink-soft', 'ink-faint']],
+  [p('Metals and accents', 'Metales y acentos'), ['gold', 'gold-bright', 'gold-deep', 'bronze', 'ember', 'moss']],
+  [p('Lines', 'Líneas'), ['rule', 'rule-gold']],
+  [p('States of a capability', 'Estados de una capacidad'), ['state-yes', 'state-limits', 'state-read', 'state-no', 'state-engine']],
+];
+const SIZES = ['t-xs', 't-s', 't-m', 't-l', 't-xl', 't-2xl', 't-3xl'];
+const FACES: [string, string, string][] = [
+  ['title', 'Alegreya SC', p('Titles, in small capitals', 'Títulos, en versalitas')],
+  ['serif', 'Alegreya', p('Long text', 'Texto largo')],
+  ['sans', 'Alegreya Sans', p('Tables, menus and controls', 'Tablas, menús y controles')],
+  ['mono', 'IBM Plex Mono', p('Code and names of the API', 'Código y nombres de la API')],
+  ['rune', 'Noto Sans Runic', p('The mark at the foot', 'La marca del pie')],
+];
+---
+
+{
+  of === 'colours' &&
+    COLOURS.map(([title, list]) => (
+      <>
+        <h3>{title}</h3>
+        <ul class="swatches">
+          {list.map((n) => (
+            <li>
+              <span class="pair-of" aria-hidden="true"><i style={`background:${need(dark, n)}`}></i><i style={`background:${need(light, n)}`}></i></span>
+              <code>{n}</code>
+              <small>{need(dark, n)} · {need(light, n)}</small>
+            </li>
+          ))}
+        </ul>
+      </>
+    ))
+}
+{
+  of === 'type' && (
+    <>
+      <dl class="faces">
+        {FACES.map(([n, face, says]) => (
+          <div>
+            <dt style={`font-family:var(--${n})`}>{n === 'rune' ? 'ᚢᛏᛘᛅᚱᚴ' : n === 'mono' ? 'utmark.events.on' : p('Frost on the moor', 'Escarcha en el páramo')}</dt>
+            <dd>{face} · {says}</dd>
+          </div>
+        ))}
+      </dl>
+      <ul class="sizes">{SIZES.map((n) => <li><span style={`font-size:var(--${n})`}>{p('Moor', 'Páramo')}</span><code>{n}</code></li>)}</ul>
+    </>
+  )
+}
+{of === 'space' && <ul class="spaces">{[1, 2, 3, 4, 5, 6, 7, 8].map((n) => <li><i style={`width:var(--s${n})`} aria-hidden="true"></i><code>s{n}</code><small>{need(dark, `s${n}`)}</small></li>)}</ul>}
+
+<style>
+  ul {
+    list-style: none;
+    margin: 0 0 var(--s5);
+    padding: 0;
+    font-family: var(--sans);
+  }
+  li {
+    margin: 0;
+  }
+  small {
+    color: var(--ink-faint);
+    font-size: var(--t-xs);
+  }
+  .swatches {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(11.5rem, 1fr));
+    gap: var(--s4);
+  }
+  .swatches code,
+  .swatches small {
+    display: block;
+  }
+  .pair-of {
+    display: flex;
+    height: 3rem;
+    margin-bottom: var(--s2);
+    border: 1px solid var(--rule-gold);
+  }
+  .pair-of i {
+    flex: 1;
+  }
+  .faces div {
+    padding: var(--s3) 0;
+    border-bottom: 1px solid var(--rule);
+  }
+  .faces dt {
+    font-size: var(--t-xl);
+    color: var(--ink-title);
+  }
+  .faces dd {
+    margin: 0;
+    font-family: var(--sans);
+    color: var(--ink-soft);
+  }
+  .sizes {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: var(--s4) var(--s5);
+    font-family: var(--serif);
+  }
+  .sizes code {
+    display: block;
+    color: var(--ink-faint);
+  }
+  .spaces li {
+    display: flex;
+    align-items: center;
+    gap: var(--s3);
+    padding-block: var(--s1);
+  }
+  .spaces i {
+    height: 0.6rem;
+    background: var(--gold);
+  }
+</style>
