@@ -27,7 +27,6 @@ for (const box of document.querySelectorAll<HTMLElement>('[data-explorer]')) {
     history.replaceState(null, '', p.size ? `?${p}` : location.pathname);
   };
   if (form) {
-    form.hidden = false;
     const p = new URLSearchParams(location.search);
     if (input && p.get('q')) input.value = p.get('q') ?? '';
     for (const f of fields) if (p.get(f.name)) f.value = p.get(f.name) ?? '';

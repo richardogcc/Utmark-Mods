@@ -43,7 +43,7 @@ const choices: { name: string; label: string; values: [string, string][] }[] = [
   )}
 >
   <div class="explorer makers" data-explorer>
-    <form class="bar" role="search" data-controls hidden>
+    <form class="bar" role="search" data-controls>
       <label>
         <span>{t(lang, 'filter')}</span>
         <input class="field" type="search" name="q" placeholder={pick(lang, 'Any name or id', 'Cualquier nombre o id')} autocomplete="off" />

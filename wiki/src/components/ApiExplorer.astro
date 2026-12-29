@@ -20,7 +20,7 @@ const { lang, rows, choices, heads } = Astro.props;
 ---
 
 <div class="explorer api" data-explorer>
-  <form class="bar" role="search" data-controls hidden>
+  <form class="bar" role="search" data-controls>
     <label>
       <span>{t(lang, 'filter')}</span>
       <input class="field" type="search" name="q" placeholder={lang === 'es' ? 'Nombre o para qué sirve' : 'Name or what it is for'} autocomplete="off" />

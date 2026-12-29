@@ -178,3 +178,13 @@
     width: 100%;
   }
 }
+/* The boxes that filter need a program: without one they are not there. */
+@media (scripting: none) {
+  [data-controls] {
+    display: none;
+  }
+}
+/* The answer comes a moment later: its place is kept. */
+.tool-out.tall {
+  min-height: 75vh;
+}

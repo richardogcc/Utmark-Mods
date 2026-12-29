@@ -1,5 +1,9 @@
 ---
 // The frame of every page: head, header, side index, content, index of the page and foot.
+import heading from '@fontsource/alegreya-sc/files/alegreya-sc-latin-700-normal.woff2?url';
+import reading from '@fontsource/alegreya/files/alegreya-latin-400-normal.woff2?url';
+import strong from '@fontsource/alegreya-sans/files/alegreya-sans-latin-700-normal.woff2?url';
+import plain from '@fontsource/alegreya-sans/files/alegreya-sans-latin-400-normal.woff2?url';
 import '../styles/fonts.css';
 import '../styles/tokens.css';
 import '../styles/base.css';
@@ -83,6 +87,7 @@ const data = {
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{full}</title>
+    {[reading, plain, heading, ...(path ? [] : [strong])].map((href) => <link rel="preload" as="font" type="font/woff2" crossorigin href={href} />)}
     <meta name="description" content={text} />
     <meta name="theme-color" content="#121714" />
     {quiet && <meta name="robots" content="noindex" />}

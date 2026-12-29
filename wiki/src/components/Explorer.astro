@@ -40,7 +40,7 @@ const pictures = list.some((e) => picture(e) && !picture(e)?.includes('/field/')
 <div class="explorer" data-explorer>
   {
     list.length > 7 && (
-      <form class="bar" role="search" data-controls hidden>
+      <form class="bar" role="search" data-controls>
         <label>
           <span>{t(lang, 'filter')}</span>
           <input class="field" type="search" name="q" placeholder={t(lang, 'searchHint')} autocomplete="off" />
