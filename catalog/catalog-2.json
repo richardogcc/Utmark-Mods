@@ -1,0 +1,228 @@
+{
+   "schema": 3,
+   "serial": 2,
+   "made": "2026-12-29",
+   "expires": "2027-03-29",
+   "mods": [
+      {
+         "id": "elf_ring",
+         "official": true,
+         "featured": false,
+         "source": "mods/elf_ring",
+         "contributors": [],
+         "about": {
+            "en": {
+               "path": "mods/elf_ring/README.md",
+               "sha256": "e56318161bfecc320b86f4db58f906fef44d395d52f2d6f118635cf3db01def6",
+               "size": 1795
+            },
+            "es": {
+               "path": "mods/elf_ring/README.es.md",
+               "sha256": "4525d0cc109fd7234d758e74e20afd173bf05fd4cd1bdbf0cd543dbc06add136",
+               "size": 1935
+            }
+         },
+         "icon": {
+            "path": "mods/elf_ring/media/icon.png",
+            "sha256": "ed4c44346368ef0d511a092106cbfda82400a06f3a7499f8ac4f7427809783f3",
+            "size": 147434
+         },
+         "cover": {
+            "path": "mods/elf_ring/media/cover.jpg",
+            "sha256": "fdf880bf7d181305cdf0bc3abdfa950284ee9bf6b2be97e73c56668ccc336fc9",
+            "size": 235864
+         },
+         "gallery": [
+            {
+               "path": "mods/elf_ring/media/dusk.jpg",
+               "sha256": "79248703cdca9ec9e7fe5c01827cd63ed7f2f2e75ff3faa52da8903ed98ce5c4",
+               "size": 356019
+            },
+            {
+               "path": "mods/elf_ring/media/woods.jpg",
+               "sha256": "a0116a811145b11de653ffdd313f37af881ed274fa7d454d53b21ba5bb673a33",
+               "size": 292502
+            }
+         ],
+         "releases": [
+            {
+               "version": "1.0.0",
+               "date": "2026-12-29",
+               "channel": "stable",
+               "withdrawn": "",
+               "withdrawn_es": "",
+               "revoked": false,
+               "file": "elf_ring.utmod",
+               "size": 1465408,
+               "sha256": "a84b0773f0c2b077b8037475bb72476d093344e45aa7330e296ef5f9930b18af",
+               "content": "c5bcf2570894801f004697e7f47b276e6d5e274a8fc8f9751f68bab3373250fd",
+               "unpacked": 1947762,
+               "script": {
+                  "scope": "server",
+                  "api": "1.0.0-rc.5",
+                  "first_game": "0.2.0-alpha.27",
+                  "permissions": [
+                     "apparitions",
+                     "inventory",
+                     "players",
+                     "storage",
+                     "survival",
+                     "ui",
+                     "weather"
+                  ],
+                  "memory": 10120028,
+                  "triangles": 9296
+               },
+               "pack": {"id":"elf_ring","version":"1.0.0","api":1,"affects":["simulation","presentation"],"dependencies":{"core":"^0.1.0"},"after":[],"before":[],"conflicts":[],"overrides":[]},
+               "mod": {
+   "format": 1,
+   "name": {
+      "en": "The Quiet Ring",
+      "es": "El corro callado"
+   },
+   "summary": {},
+   "description": {
+      "en": "On clear nights, seven lanterns go round among the trees and nobody carries them. Stand still and they leave you something. Walk in and they go out.",
+      "es": "Algunas noches claras, siete faroles dan vueltas entre los árboles y nadie los lleva. Quédate quieto y te dejan algo. Entra en el corro y se apagan."
+   },
+   "features": {},
+   "author": "Utmark",
+   "category": "creatures",
+   "tags": [
+      "apparition",
+      "norse",
+      "lua",
+      "example"
+   ],
+   "gameVersion": ">=0.2.0",
+   "multiplayer": "required",
+   "optional": {},
+   "permissions": [],
+   "license": "CC0-1.0",
+   "links": {},
+   "icon": "media/icon.png",
+   "cover": "media/cover.jpg",
+   "gallery": [
+      "media/dusk.jpg",
+      "media/woods.jpg"
+   ],
+   "changes": []
+}
+
+            }
+         ]
+      },
+      {
+         "id": "odin_mist",
+         "official": true,
+         "featured": false,
+         "source": "mods/odin_mist",
+         "contributors": [],
+         "about": {
+            "en": {
+               "path": "mods/odin_mist/README.md",
+               "sha256": "d71ae17f510cd003c5383c07ae12ff463596111996185427567edcd69285f4ff",
+               "size": 2179
+            },
+            "es": {
+               "path": "mods/odin_mist/README.es.md",
+               "sha256": "5295ee8b312aaade0b8f8a339c606efe9c5ab30d3dfb9184ccf04e052fe91c0a",
+               "size": 2323
+            }
+         },
+         "icon": {
+            "path": "mods/odin_mist/media/icon.png",
+            "sha256": "3cd5ccac11e5682e1959b4e9866f182085e54ace57473fdae97954fb80b284f9",
+            "size": 88032
+         },
+         "cover": {
+            "path": "mods/odin_mist/media/cover.jpg",
+            "sha256": "bcfb50316a767aea32977d3f96957f94a5a0f441ce9af352917eb5ee55eaf6a9",
+            "size": 58420
+         },
+         "gallery": [
+            {
+               "path": "mods/odin_mist/media/fog.jpg",
+               "sha256": "82ef4ed7fe8ca7153663541036716fd02fe522b82e21bbeba5653ae48f5d8b74",
+               "size": 114551
+            },
+            {
+               "path": "mods/odin_mist/media/night.jpg",
+               "sha256": "63d78c5b7dabd883357135c8cc5f74c9e1e307f7cb554a1a8a531bcf4f1d1f5d",
+               "size": 222091
+            },
+            {
+               "path": "mods/odin_mist/media/woods.jpg",
+               "sha256": "4ffbe521ffe336e7e95ea781da2cea9e89ac638c829b121075912b3839c9fe7f",
+               "size": 156249
+            }
+         ],
+         "releases": [
+            {
+               "version": "1.0.0",
+               "date": "2026-12-29",
+               "channel": "stable",
+               "withdrawn": "",
+               "withdrawn_es": "",
+               "revoked": false,
+               "file": "odin_mist.utmod",
+               "size": 4551638,
+               "sha256": "85d7709d65b796dab189e05ad04196f0c53198f76c91eb51b6c4a60b824923f4",
+               "content": "96cd08485290cd2d6244faa060a2c7707372574b117792b495a7a07b00c59079",
+               "unpacked": 6609447,
+               "script": {
+                  "scope": "server",
+                  "api": "1.0.0-rc.5",
+                  "first_game": "0.2.0-alpha.27",
+                  "permissions": [
+                     "apparitions",
+                     "players",
+                     "storage",
+                     "survival",
+                     "ui",
+                     "weather"
+                  ],
+                  "memory": 43873991,
+                  "triangles": 69862
+               },
+               "pack": {"id":"odin_mist","version":"1.0.0","api":1,"affects":["simulation","presentation"],"dependencies":{"core":"^0.1.0"},"after":[],"before":[],"conflicts":[],"overrides":[]},
+               "mod": {
+   "format": 1,
+   "name": {
+      "en": "Odin Among the Mist",
+      "es": "Odín entre la niebla"
+   },
+   "summary": {},
+   "description": {
+      "en": "On some nights, and in thick fog, a tall figure stands where nobody stood before. Two ravens circle it. How you meet it decides what it leaves you.",
+      "es": "Algunas noches, y con niebla espesa, hay una figura alta donde antes no había nadie. Dos cuervos vuelan a su alrededor. Lo que te deje depende de cómo lo recibas."
+   },
+   "features": {},
+   "author": "Utmark",
+   "category": "creatures",
+   "tags": [
+      "apparition",
+      "norse",
+      "lua"
+   ],
+   "gameVersion": ">=0.2.0",
+   "multiplayer": "required",
+   "optional": {},
+   "permissions": [],
+   "license": "CC0-1.0",
+   "links": {},
+   "icon": "media/icon.png",
+   "cover": "media/cover.jpg",
+   "gallery": [
+      "media/fog.jpg",
+      "media/night.jpg",
+      "media/woods.jpg"
+   ],
+   "changes": []
+}
+
+            }
+         ]
+      }
+   ]
+}
