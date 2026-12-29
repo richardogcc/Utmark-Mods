@@ -28,4 +28,11 @@ test('a whole question is answered by the words that say something', { skip }, (
   assert.ok(urls('es', 'que no se pasen de frio por la noche').length > 0);
   assert.ok(urls('en', 'how do I make a fish bite more often').length > 0);
 });
+test('what is called otherwise in the game is found by its everyday name', { skip }, () => {
+  for (const q of ['cuerda', 'soga', 'hilo']) top('es', q, /items\/cordage\//, 6);
+  for (const q of ['rope', 'string']) top('en', q, /items\/cordage\//, 6);
+  top('es', 'cuerda de corteza', /items\/(bark|cordage)\//, 12);
+  top('es', 'lingote', /iron-bar/, 12);
+  top('en', 'zombie', /draugr/, 6);
+});
 test('nonsense has no answers', { skip }, () => assert.equal(urls('en', 'qwxzkjv').length, 0));

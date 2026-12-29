@@ -151,8 +151,15 @@ export function search(p: Prepared, typed: string, most = 60): Hit[] {
     const known = new Set(hits.map((h) => h.e));
     hits = [...hits, ...run(true).filter((h) => !known.has(h.e))];
   }
-  // A whole question: what answers most of it is better than nothing.
-  if (!hits.length && words.length > 1) hits = run(false, Math.floor(words.length / 2));
+  // A whole question, or two words that few things have together: what answers most of it comes after.
+  if (hits.length < 8 && words.length > 1) {
+    const known = new Set(hits.map((h) => h.e));
+    const least = Math.min(...hits.map((h) => h.score));
+    const partial = run(false, Math.floor(words.length / 2)).filter((h) => !known.has(h.e));
+    const best = Math.max(...partial.map((h) => h.score));
+    const down = hits.length && best >= least ? best - least + 1 : 0;
+    hits = [...hits, ...partial.map((h) => ({ e: h.e, score: h.score - down }))];
+  }
   return hits.sort((a, b) => b.score - a.score || a.e.t.localeCompare(b.e.t)).slice(0, most);
 }
 
