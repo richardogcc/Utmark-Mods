@@ -17,13 +17,9 @@ includes archive SHA-256, byte length, permissions and advisory warnings about d
 calls, multiline strings and comments can defeat the hints. There are no current deprecated names.
 Runtime permission checks remain authoritative. Review all source and media separately.
 
-Submit only original or redistributable source, rights, compatible game range, dependencies,
-test steps and a changelog. Keep releases immutable. A reviewer repeats the build, checks origin,
-permission changes, hashes, byte lengths and gameplay, and records the reviewed author and licence.
-The maintainer must enrol a dedicated public catalogue key in a reviewed game build, retain the
-private key offline, increase the index serial, sign the exact catalogue bytes and re-open the file
-with the trusted key. Verify the detached signature, package and installed content using the Launcher.
-No key in this kit can do that. Publication is manual. Never accept a server-supplied URL.
+To have it in the catalogue of the Launcher, send the folder as a pull request:
+[publishing your mod](https://github.com/richardogcc/Utmark-Mods/blob/main/docs/en/PUBLISHING.md). A person reviews it, packages it again and compares. Published versions never change. The
+keys that sign the catalogue are not in this kit, and accepting a mod neither signs nor publishes it.
 
 ## Preparar una distribución local
 
@@ -41,11 +37,6 @@ directas. Las llamadas indirectas, los textos multilínea y los comentarios pued
 Actualmente no hay funciones obsoletas. Los controles en ejecución siguen siendo obligatorios.
 Revisa por separado todas las fuentes y recursos.
 
-Entrega únicamente material original o redistribuible, licencias, versiones del juego, dependencias,
-pasos de prueba e historial de cambios. Las versiones publicadas son inmutables. Quien revise debe
-repetir el empaquetado y comprobar procedencia, permisos, huellas, tamaños, jugabilidad y autoría.
-El responsable debe incorporar la clave pública específica del catálogo a una compilación revisada,
-custodiar la clave privada fuera de línea, aumentar el número de serie, firmar los bytes exactos del índice
-y abrirlo de nuevo con la clave de confianza. Verifica la firma separada, el paquete y el contenido
-instalado en el Launcher. Este SDK carece de claves de producción. La publicación es manual. Nunca
-aceptes una URL proporcionada por un servidor.
+Para que esté en el catálogo del Launcher, envía la carpeta como pull request:
+[publicar tu mod](https://github.com/richardogcc/Utmark-Mods/blob/main/docs/es/PUBLISHING.md). Una persona lo revisa, lo empaqueta de nuevo y compara. Las versiones publicadas no cambian
+nunca. Las claves que firman el catálogo no están en este kit, y aceptar un mod ni lo firma ni lo publica.
