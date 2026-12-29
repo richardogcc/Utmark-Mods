@@ -1,0 +1,10 @@
+{
+  "elf_ring:effect.unlit.name": "La luz que apagaste",
+  "elf_ring:effect.unlit.description": "Entraste en el corro. El frío se te queda cerca y la tierra te enseña menos.",
+  "elf_ring:story.gift.title": "Te dejaron mirar",
+  "elf_ring:story.gift.text": "Siete luces y ninguna mano. No te moviste, y no les importó. En tu bolsa hay cera que antes no estaba, todavía blanda.",
+  "elf_ring:story.broken.title": "Apagadas, las siete",
+  "elf_ring:story.broken.text": "Un paso de más. Alguien pellizcó las mechas, una aquí, otra allá. Huele a humo y ha empezado a hacer frío.",
+  "elf_ring:journal.gift": "Te quedaste quieto mientras siete faroles daban vueltas, y nadie los llevaba.",
+  "elf_ring:achievement.group.journal_elf_ring": "El corro callado"
+}

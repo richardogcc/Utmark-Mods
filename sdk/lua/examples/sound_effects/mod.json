@@ -1,0 +1,11 @@
+{
+  "format": 1,
+  "name": {
+    "en": "Wood knock",
+    "es": "Golpe de madera"
+  },
+  "author": "Utmark",
+  "category": "interface",
+  "multiplayer": "optional",
+  "license": "CC0-1.0"
+}

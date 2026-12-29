@@ -1,5 +1,5 @@
 {
-  "api": "0.1.0",
+  "api": "0.3.0",
   "scope": "server",
   "revision": 1,
   "entries": [
@@ -8,5 +8,11 @@
   "permissions": [
     "inventory"
   ],
-  "settings": {}
+  "settings": {
+    "duration": {
+      "default": 900,
+      "min": 90,
+      "max": 1800
+    }
+  }
 }

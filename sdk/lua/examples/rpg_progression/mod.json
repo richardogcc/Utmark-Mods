@@ -1,0 +1,11 @@
+{
+  "format": 1,
+  "name": {
+    "en": "Forager rank",
+    "es": "Rango de recolector"
+  },
+  "author": "Utmark",
+  "category": "other",
+  "multiplayer": "required",
+  "license": "CC0-1.0"
+}

@@ -1,0 +1,237 @@
+# Cómo crear un mod jugable
+
+[SDK](README.md) · [Guía](Guide.es.md) · [Funciones y eventos](API.es.md) · [Ejemplos](Examples.md) · [English](Advanced.en.md)
+
+## Un proyecto completo
+
+Usa Python 3.10 o posterior y las herramientas compatibles del juego. En el directorio del SDK ejecuta
+`python3 project.py complete mi_gremio --out TRABAJO`. Elige una carpeta vacía para TRABAJO.
+Edita el autor y el título traducido en mod.json. Comprueba las licencias. Sigue los pasos de
+[validación e instalación](Guide.es.md) con TRABAJO/mi_gremio. El id del mod identifica sus registros
+y su almacenamiento. Cambiarlo separa los datos y rompe las referencias anteriores.
+También puedes elegir basic, item, recipe, quest, npc, interface, economy, server, multiplayer,
+graphics, audio, building, farm, dialogue o apparition. El generador rechaza carpetas ya existentes.
+
+En Gremio de la ribera, recolecta una planta y fabrica el hacha con dos palos y una piedra.
+Equípala en primera persona. Consulta el diario de sagas y tu plata. El motor distribuye a los
+comerciantes entre los asentamientos aptos. Su presencia depende del lugar y la hora. El puesto
+del gremio puede aparecer de 6 a 19. El motor elige quién lo ocupa. El panel permite elegir una
+ruta. El servidor comprueba la respuesta y guarda la ruta del personaje. Al caminar sobre terreno
+explorado aparece una marca temporal. En cooperativo prueba `/mod river_guild:standing`.
+
+## Reglas del juego
+
+- Registra datos estáticos en data/*.json antes de crear el mundo. Consulta tipos, campos y límites
+  con `utmark-mod fields TIPO`. Hay ejemplos de core:item, core:tool, core:recipe, core:piece,
+  core:fauna, core:profession, core:producer y core:achievement. El cargador valida las referencias.
+  El motor gestiona rutas, colisiones, construcción, impactos y compraventa. settlements.nearby
+  devuelve a 12 m standing, guest cuando procede y store_food, store_fuel, store_materials,
+  store_cloth y store_tools.
+- Los jornaleros son de solo lectura (1.0.0-rc.4, permiso npcs). npcs.hired(player) lista los de ese jugador
+  con id, clave del nombre, job o nil, waits, jobs_left, owed, done, goods y share; no da lugar ni objetivo.
+  npcs.hire_rules() cuenta las reglas del anfitrión: per_player, works_away, resting y world_limit. Un script
+  no puede contratar, mandar, mover ni despedir a un jornalero, llevar al personaje del jugador ni cambiar esas reglas.
+- Apariciones (1.0.0-rc.5, permiso apparitions, servidor). Declara un registro core:apparition en data/*.json
+  (`utmark-mod fields core:apparition`): su modelo, cuánto permanece, sus fundidos, hacia dónde mira, dónde
+  puede estar y su espera en horas del mundo. apparitions.spawn_near(player, name, min_m, max_m) pide al
+  anfitrión un sitio (tus registros se nombran con o sin el nombre de tu paquete delante) que el mundo permita, fuera del agua, sin edificios y a la vista; devuelve un id opaco, o
+  nil y un evento apparition.rejected con reason unknown, player, cooldown, limit, no_place o busy. El estado es
+  del anfitrión: apparition.spawned, visible, approached, fading y expired avisan al pack dueño. fade y dismiss
+  la terminan antes; cooldown(name) da los segundos que faltan. Dos a la vez por pack, seis por mundo. De una
+  aparición viva no se guarda nada, solo su espera. world.air(x, z) (permiso weather) da fog, fog_top,
+  visibility_m, light y night del anfitrión. Las dibuja y hace sonar cada cliente que haya aprobado los bytes
+  exactos del pack; quien no lo haya hecho juega igual, sin verlas ni oírlas.
+- El modelo de una aparición es un .glb autocontenido en metros: pies a la altura 0, frente hacia +Z (en Blender,
+  la vista frontal le mira a la cara), un esqueleto o ninguno, sin cámaras ni shape keys y sin más extensión
+  que KHR_materials_emissive_strength (de 0 a 50: la Emission Strength de Blender), para lo que deba brillar de noche. En un
+  archivo con esqueleto todas las mallas dependen de él; los clips necesitan esqueleto y toman el nombre de las
+  acciones de Blender. Los sonidos se ligan en el registro: sound_loop mientras está, sound_appear y
+  sound_vanish una vez, companion_sound de cuando en cuando.
+  companion_other da a uno de cada dos acompañantes otro modelo con el mismo clip. Son .ogg mono o .wav de 16 bits, de
+  60 s y 4 MiB como mucho; un pack trae 16 archivos de estos, 32 MiB entre todos. Límites de un modelo: 8 MiB,
+  60000 vértices y 180000 índices tal como se dibujan (una malla usada por dos nodos cuenta dos veces, y una de doble
+  cara sin esqueleto también), 64 nodos, 64 huesos, 8 mallas, materiales, clips e imágenes de hasta 1024 px, 20000
+  claves, 1024 buffer views y accessors, clips de 30 s. Un solo mapa UV y un color como mucho. El panel de
+  administración del anfitrión invoca un registro para probarlo.
+  light_range_m, light_color (#rrggbb), light_milli, light_height_dm y light_flicker_milli hacen que la figura ilumine lo
+  que la rodea; solo se ve, y se desvanece con ella.
+- Historias (1.0.0-rc.5, permiso ui, servidor). Declara un registro core:story: claves de título y texto, tono (tale,
+  omen o blessing), una runa en `rune` o el id de un objeto en `icon` y de 3 a 20 segundos. ui.story(player, name) lo muestra a ese
+  jugador entre los avisos del juego, en su idioma y firmado con el id de tu pack. Devuelve false si el jugador no
+  está, o si no han pasado 3 s desde cualquier tarjeta y 10 s desde otra tuya: guárdalas para un momento que importe.
+  No bloquea nada y no se repite al recargar. Para una entrada de diario añade un core:achievement oculto en un grupo
+  journal_TUPACK cuya condición cuente core:story.told con match {"story": "tupack:nombre"}, y nombra el grupo con la
+  clave tupack:achievement.group.journal_TUPACK. Para un presagio o bendición que dure usa core:effect y status.apply.
+- Define misiones como core:achievement del grupo saga, con title, description, icon, condition y reward.
+  Cuenta eventos por nombre y filtra sus campos. Para recolectar usa issuer en player y para un objetivo
+  colectivo usa *. Combina after, after_any, fresh y closes. El diario conserva progreso y pagos pendientes.
+  Observa core:achievement.unlocked. core:achievement.rewarded cubre cobros posteriores. Evita duplicar el pago.
+  Consulta have, need, open, done y pending mediante quests.progress.
+- events.on, once y filter devuelven un id local para events.off. La prioridad más alta se ejecuta primero
+  dentro del mod. El filtro compara un escalar. Solo gather.before_bonus acepta events.cancel para suprimir
+  la recompensa opcional gather.reward. fish.before_bite admite fishing.window hasta 15 ticks en total.
+  recipes.timing admite recipes.duration para recetas propias después del ajuste de habilidad.
+- inventory.swap recibe dos listas de una a ocho filas {item,count}, entre 1 y 16 unidades por fila.
+  Admite bienes apilables de core o propios para el actor de un intercambio aceptado en el asentamiento.
+  inventory.remove retira artículos propios apilables. El desgaste y la reparación afectan a herramientas
+  propias sin préstamo. Las ranuras empiezan en 1. En la candidata, las entregas, los efectos y el
+  intercambio se limitan a core y al mod. Un intercambio rechazado conserva intacta la mochila.
+  Las operaciones de salud, esfuerzo, desgaste y retirada de efectos propios requieren al actor de un
+  evento de recolección, fabricación, consumo, pesca o comercio. El daño se restringe a los dos primeros.
+  Salud y esfuerzo comparten una espera de 30 ticks y se miden en milésimas. Los comandos respetan estos
+  límites. survival.get admite health, stamina, satiety, hydration, warmth y wetness.
+- Las posiciones se miden en metros. Las consultas de building o animal aceptan un radio de 1 a 24 y
+  devuelven hasta 16 resultados. Vuelve a validar cada id. Los números de jugador caducan. players.handle
+  identifica al personaje dentro del mod y la semilla. Nunca lo uses como credencial. La temperatura se
+  expresa en grados Celsius y la lluvia y nieve como fracción. Consulta wind_x y wind_z para el viento.
+  weather.rain mide en el origen en milésimas. time.calendar devuelve amanecer y ocaso en minutos.
+  Usa un contador persistente como clave para sorteos reproducibles.
+
+## Canales, comandos y diálogos
+
+En lua.json del anfitrión declara los emisores y receptores. El prefijo identifica al emisor.
+Ambos necesitan messaging. El receptor indica el servicio en listen. Comprueba el tipo mediante
+mods.channel. Usa enteros, booleanos o texto de hasta 96 bytes. Cambia la versión del canal si
+cambian las reglas de interpretación.
+
+```json
+{
+  "channels": {"score_v1": "integer"},
+  "listen": {"neighbour:score_v1": "integer"},
+  "commands": {"score": {"role":"player","type":"none","help":"Ver puntos"}}
+}
+```
+
+Solicita commands para los comandos. Publica con mods.publish en el canal local. mods.message recibe
+channel, type, value y version al tick siguiente. Hay 16 mensajes por tick en la sesión. Son efímeros,
+permanecen en el anfitrión y el receptor no puede volver a publicar durante el evento.
+Usa `/mod` o `/mod prefijo` para buscar y `/mod paquete:nombre ?` para pedir ayuda.
+Un solo argumento none, text, integer o boolean. El servidor comprueba los roles player,
+moderator (admin.players) y admin (admin.world). commands.run recibe player, name y value.
+commands.reply envía una respuesta privada. En un mod shared, dialogue.submit puede enviar una vez
+el índice elegido desde ui.choice a un comando entero de tipo player del propio mod. Valídalo siempre
+en el anfitrión. La API carece de acceso al resto del chat y de evaluación de código por texto.
+
+## Presentación y recursos
+
+- ui.panel recibe un título, hasta cinco textos o filas {label,percent} y left o right. Retíralo con
+  ui.clear. Usa texto plano de hasta 80 bytes. dialogue.show admite de una a cuatro etiquetas. Alt+1
+  a Alt+4 eligen y Alt+5 descarta. map.mark recibe id, etiqueta, metros enteros y duración en ticks.
+  Hay ocho marcas por mod y 32 por sesión. El mapa respeta la exploración y conserva aparte los pines.
+- Usa prefijos propios en i18n/en.json e i18n/es.json. localization.text sustituye {name} por texto o
+  entero. plural elige .one para 1 y .other en los demás casos con {count}. Actualiza al recibir
+  localization.changed. Si falta un texto se busca en inglés y después se muestra la clave.
+- Para un hacha, maza minera, pala o arma cuerpo a cuerpo en la mano usa models/NOMBRE.glb
+  con el objeto paquete:NOMBRE, permiso models y ámbito client o shared. El registro de herramienta
+  o arma define el agarre, el trabajo o el ataque. Un arma sin herramienta usa el agarre del garrote.
+  Hay tres recetas en custom_object. Se ve en primera persona y en la mano de cualquier jugador que
+  lleve el objeto, hasta 16 a la vez. Un cliente sin el modelo muestra geometría del juego.
+  Trabaja en metros alrededor de la mano con +Y a lo largo del mango. Una escena, un nodo, una malla y
+  un búfer. Hasta cuatro primitivas, materiales e imágenes PNG incrustadas de 512×512, 2 MiB por archivo,
+  8192 vértices, 4096 triángulos y límites de ±1 m. Incluye posiciones y normales. El renderizador
+  estático admite color, textura, metalicidad y rugosidad. Se excluyen archivos externos, sombreadores
+  personalizados, esqueletos y clips nuevos. El agarre y el movimiento nativos animan la herramienta.
+  Si falla la carga, se usa geometría del juego.
+- Guarda PCM16 mono little-endian en sounds/NOMBRE.wav, con permiso audio, de 8 a 48 kHz, máximo
+  cinco segundos y cabecera simple de 44 bytes. audio.play acepta ganancia de 1 a 100 y posición opcional
+  a los pies del personaje. El mezclador respeta el volumen de efectos. Una voz por mod y cuatro en total
+  con al menos 15 ticks de separación. Usa audio.stop. Los bucles indefinidos quedan excluidos.
+  Máximo de cuatro GLB/WAV de estos por paquete (los 16 de una aparición se cuentan aparte). Un hilo verifica los bytes autorizados y decodifica una vez por
+  sesión con un presupuesto de admisión de 48 MiB. El servidor dedicado valida sin recursos gráficos.
+  media.py reconstruye los dos recursos originales CC0. Evita redistribuir recursos privados del juego.
+
+## Datos y compatibilidad
+
+En settings indica valores escalares u objetos con default, min, max, choices, group, description
+y kind opcional color (#RRGGBB) o key (solo un valor de configuración). Los ajustes se aplican al
+reiniciar la sesión y son locales a la huella del paquete. En la candidata, group y description admiten
+traducciones con respaldo en en. requires nombra un interruptor booleano independiente. Mientras esté
+apagado se aplica el valor predeterminado. Consulta custom_hud. Los ámbitos de mundo y personaje
+pertenecen a storage. Falta un editor de ajustes por mundo.
+
+storage.patch aplica un mapa de forma atómica. Hasta 32 campos o posiciones consecutivas desde 1,
+cuatro niveles y 128 nodos. Usa claves en minúsculas, enteros, booleanos y texto. Una migración recibe
+from, to y scope. Aplica en orden cada paso intermedio dentro de una misma función. Un fallo conserva
+el registro anterior. Haz copias antes de cambiar paquetes. La versión guardada y la huella de simulación
+siguen determinando el acceso al mundo.
+
+Ejecuta `utmark-mod compare ANTERIOR NUEVO` con dos carpetas para revisar cambios de contenido y permisos
+sin ejecutar scripts. Las versiones 0.1.0 a 0.4.0 conservan sus funciones. Fija 1.0.0-rc.5 para la
+candidata. Se rechaza 1.0.0 estable. Conserva los paquetes antiguos para recuperar partidas. Tras la
+estabilización, un cambio incompatible requerirá versión mayor, nota de migración y, cuando sea seguro,
+un alias obsoleto durante al menos una versión menor. Actualmente no hay retiradas previstas.
+
+### Lo que dura y lo que pasa
+
+Las figuras, las tarjetas, las variables de Lua y los temporizadores acaban con la sesión. La espera de una aparición,
+storage, los objetos, los efectos y el diario se guardan juntos. Un mundo guardado con una figura presente se carga sin
+ella y con su espera empezada. apparition.visible llega una vez por jugador y figura, y otra vez para quien se fue y
+volvió. Anota lo que diste en los datos de ese jugador y dentro de la misma función:
+
+```lua
+utmark.events.on("apparition.visible", function(e)
+  if utmark.storage.get("gift", e.player) then return end
+  if utmark.inventory.give(e.player, "core:mead", 1) then utmark.storage.set("gift", true, e.player) end
+end)
+```
+
+apparition.approached nombra a un solo jugador, el más cercano. Para dar algo a todos los presentes, anótalos en visible.
+Un mundo guardado puede incorporar, actualizar o dejar un mod cuyos datos solo tengan apariciones, historias, logros,
+efectos y presentación: Partidas, Mods de la partida. El cambio se hace en una copia y con copia de seguridad. Tus datos
+de storage esperan en el mundo mientras el mod falta. Un mod con objetos, piezas o criaturas necesita un mundo nuevo.
+
+## Revisión y dudas frecuentes
+
+Revisa procedencia, licencias, huellas y capacidades. Valida contra la versión de juego correcta, prueba
+en aislamiento y abre el [ejemplo](Examples.md) en un perfil temporal. Después guarda, carga y vuelve a mirar: ninguna
+herramienta dice si se ve bien o si divierte. En Control Center consulta memoria, duración
+media y máxima y las últimas 128 muestras. Lo que un script puede gastar se cuenta, no se
+cronometra. Por tick: 40000 instrucciones, 64 llamadas, 64 lecturas del mundo en torno a un lugar, 64
+ejecuciones, 8 acciones y 32 MiB tomados; además, 16 temporizadores y 1 MiB retenidos. Muchos scripts comparten
+los totales de la sesión (640000 instrucciones, 1600 llamadas, 400 lecturas, 3200 ejecuciones, 200 acciones, 800
+temporizadores): consulta `mods.budget()` (1.0.0-rc.5) en vez de suponerlo. Gastada la mitad del presupuesto de un
+tick, un evento corriente se omite y un temporizador vencido espera al siguiente; cargar, guardar y terminar nunca
+se omiten. Una sola ejecución que supere el presupuesto entero detiene el script. El informe cuenta `missed` y
+`slow`, y nombra lo rechazado en `incidents`. El límite de memoria excluye reservas del motor. Activa solo fuentes revisadas.
+
+¿Por qué no hay descargas? El catálogo de producción carece de clave de confianza.
+¿Por qué falta el panel? Revisa consentimiento local, ámbito, perfil, visibilidad del HUD y diagnóstico.
+¿Por qué se rechaza una partida? Recupera sus versiones y usa el editor con copia para cambios compatibles.
+Si retiras un paquete, revoca el consentimiento, marca la entrada como retirada, firma un índice posterior, conserva
+huella y copia de recuperación para los propietarios y publica instrucciones. La distribución del SDK
+y del juego requiere una decisión manual independiente.
+
+## Segunda candidata
+
+Fija rc.2 para las novedades. Los manifiestos de rc.1 conservan sus funciones anteriores.
+En cliente, ui.table(title, rows, side) recibe entre uno y cinco pares de textos breves.
+Elige left o right. Cada celda ocupa hasta tres líneas. Usa textos cortos para pantallas estrechas.
+
+En un paquete shared con ui y commands, dialogue.offer recibe título, comando declarado de
+tipo player y de uno a cuatro registros como `{label="Río",value=2}`. El argumento debe coincidir
+con el tipo del comando. Se aceptan enteros y booleanos. El texto se limita a un identificador
+de paquete de hasta 32 bytes. En ui.choice llama una sola vez a dialogue.submit con el nombre
+del comando. El servidor valida el valor enviado. Comprueba el resultado en la respuesta.
+Alt+1 a Alt+4 eligen y Alt+5 descarta. Con mando, pulsa arriba o abajo en la cruceta y
+confirma con el botón inferior. El derecho descarta. Consulta Gremio de la ribera.
+
+En servidor con quests, llama a quests.journal(player,1) y sigue next hasta cero. Cada
+paso examina ocho definiciones nativas y omite las ocultas. Puede haber páginas vacías
+antes de la última. quests.rewards(player,id) devuelve hasta 32 registros de item, count
+y owed. Con survival, survival.clothing(player) muestra hueco, objeto y desgaste de cada
+prenda y el aislamiento efectivo insulation_mc. Con players, combat.protection(player,damage)
+devuelve percent y remaining para daños de 1 a 100000 antes de la armadura. No aplica el golpe.
+
+## Tercera candidata
+
+Consulta quests.entry y quests.links para el personaje actual. Usa quests.discoveries
+para las notas desbloqueadas. Sigue next hasta cero, incluso si una página viene vacía.
+El Gremio de la ribera incluye una nota oculta y una saga que concede una recompensa.
+
+Para gestionar construcciones consulta [Cobertizo de abedul](examples/custom_building/README.md).
+Declara el ámbito server, los permisos commands y construction y las órdenes tipadas.
+Usa entities.place desde place con el identificador local como texto. Para entities.remove
+y entities.hinge usa remove, open o close con el número exacto de la pieza. El jugador
+debe escribir la orden. El valor true reserva una operación. Al terminar la función el
+servidor aplica sus reglas y comunica el resultado. Comprueba la respuesta o el evento.
+Solo se admiten las piezas de tu paquete. Cada jugador conserva sus permisos habituales.

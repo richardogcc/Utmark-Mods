@@ -1,0 +1,17 @@
+{
+  "river_guild:title": "River guild",
+  "river_guild:adze.name": "River axe",
+  "river_guild:adze.info": "A short haft for cutting wood.",
+  "river_guild:supplies.name": "First bundle",
+  "river_guild:supplies.info": "Gather a plant.",
+  "river_guild:work.name": "Apprentice",
+  "river_guild:work.info": "Craft the river axe.",
+  "river_guild:worker.name": "River guild carver",
+  "river_guild:worker.words": "Cut along the grain.",
+  "river_guild:choose": "Choose a trail",
+  "river_guild:wood": "Forest",
+  "river_guild:bank": "River bank",
+  "river_guild:achievement.group.journal_guild": "River Guild",
+  "river_guild:grain.name": "Reading the grain",
+  "river_guild:grain.info": "The new adze left a smooth face along the grain. Ask the riverside carver about trade before making another."
+}

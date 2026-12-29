@@ -1,0 +1,12 @@
+{
+  "api": "0.4.0",
+  "scope": "server",
+  "revision": 1,
+  "entries": [
+    "scripts/main.lua"
+  ],
+  "permissions": [
+    "storage","crafting","weather"
+  ],
+  "settings": {}
+}

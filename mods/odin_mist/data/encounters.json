@@ -1,0 +1,19 @@
+{
+  "core:story": [
+    { "id": "odin_mist:counsel", "title": "odin_mist:story.counsel.title", "text": "odin_mist:story.counsel.text", "tone": "blessing", "rune": "ᚨ", "seconds": 14 },
+    { "id": "odin_mist:wager", "title": "odin_mist:story.wager.title", "text": "odin_mist:story.wager.text", "tone": "omen", "rune": "ᚷ", "seconds": 14 },
+    { "id": "odin_mist:again", "title": "odin_mist:story.again.title", "text": "odin_mist:story.again.text", "tone": "tale", "icon": "core:raven_feather", "seconds": 11 }
+  ],
+  "core:achievement": [
+    {
+      "id": "odin_mist:journal.counsel", "title": "odin_mist:story.counsel.title", "description": "odin_mist:journal.counsel",
+      "icon": "ᚨ", "group": "journal_odin_mist", "hidden": true,
+      "condition": { "type": "count", "event": "core:story.told", "match": { "story": "odin_mist:counsel" } }
+    },
+    {
+      "id": "odin_mist:journal.wager", "title": "odin_mist:story.wager.title", "description": "odin_mist:journal.wager",
+      "icon": "ᚷ", "group": "journal_odin_mist", "hidden": true,
+      "condition": { "type": "count", "event": "core:story.told", "match": { "story": "odin_mist:wager" } }
+    }
+  ]
+}

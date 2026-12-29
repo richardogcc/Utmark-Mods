@@ -1,0 +1,151 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "title": "mod.json",
+  "properties": {
+    "format": {
+      "const": 1
+    },
+    "name": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "string"
+      },
+      "description": "language -> text, for example en and es"
+    },
+    "summary": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "string"
+      },
+      "description": "language -> text, for example en and es"
+    },
+    "description": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "string"
+      },
+      "description": "language -> text, for example en and es"
+    },
+    "features": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      }
+    },
+    "author": {
+      "type": "string"
+    },
+    "category": {
+      "enum": [
+        "building",
+        "architecture",
+        "furniture",
+        "survival",
+        "farming",
+        "animals",
+        "creatures",
+        "weapons",
+        "armour",
+        "items",
+        "gear",
+        "trade",
+        "settlements",
+        "generation",
+        "biomes",
+        "quests",
+        "interface",
+        "sound",
+        "visuals",
+        "comfort",
+        "administration",
+        "translations",
+        "other"
+      ]
+    },
+    "tags": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "gameVersion": {
+      "type": "string",
+      "description": "a range of plain versions, for example >=0.2.0"
+    },
+    "multiplayer": {
+      "enum": [
+        "required",
+        "optional"
+      ]
+    },
+    "optional": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "string"
+      },
+      "description": "id -> range, for example ^0.1.0"
+    },
+    "permissions": {
+      "type": "array",
+      "items": {
+        "enum": [
+          "rules"
+        ]
+      }
+    },
+    "license": {
+      "type": "string"
+    },
+    "links": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "string",
+        "pattern": "^https://"
+      }
+    },
+    "icon": {
+      "type": "string"
+    },
+    "cover": {
+      "type": "string"
+    },
+    "gallery": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "changes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "version"
+        ],
+        "properties": {
+          "version": {
+            "type": "string",
+            "pattern": "^\\d+\\.\\d+\\.\\d+$"
+          },
+          "date": {
+            "type": "string"
+          },
+          "text": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "api": "0.3.0",
+  "scope": "server",
+  "revision": 1,
+  "entries": [
+    "scripts/main.lua"
+  ],
+  "permissions": [
+    "storage",
+    "commands"
+  ],
+  "settings": {},
+  "commands": {
+    "score": {
+      "type": "none",
+      "role": "player",
+      "help": "Standing / Reputación"
+    }
+  }
+}

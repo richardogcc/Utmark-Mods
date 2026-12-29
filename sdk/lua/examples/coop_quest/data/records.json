@@ -1,0 +1,23 @@
+{
+  "core:achievement": [
+    {
+      "id": "coop_quest:team",
+      "title": "coop_quest:team.name",
+      "description": "coop_quest:team.info",
+      "icon": "core:hacksilver",
+      "group": "saga",
+      "reward": [
+        {
+          "item": "core:hacksilver",
+          "count": 1
+        }
+      ],
+      "condition": {
+        "type": "count",
+        "event": "core:flora.gathered",
+        "n": 4,
+        "player": "*"
+      }
+    }
+  ]
+}

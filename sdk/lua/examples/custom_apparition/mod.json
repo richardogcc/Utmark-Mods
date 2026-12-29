@@ -1,0 +1,16 @@
+{
+  "format": 1,
+  "name": {
+    "en": "A light in the trees",
+    "es": "Una luz entre los árboles"
+  },
+  "summary": {
+    "en": "A figure with a lantern comes at night and tells a short story.",
+    "es": "Una figura con un farol viene de noche y cuenta una historia breve."
+  },
+  "author": "Utmark",
+  "category": "other",
+  "gameVersion": ">=0.2.0",
+  "multiplayer": "required",
+  "license": "CC0-1.0"
+}

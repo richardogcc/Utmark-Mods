@@ -1,0 +1,10 @@
+{
+  "elf_ring:effect.unlit.name": "The light you put out",
+  "elf_ring:effect.unlit.description": "You walked into the ring. The cold stays close and the ground shows you less.",
+  "elf_ring:story.gift.title": "They let you watch",
+  "elf_ring:story.gift.text": "Seven lights, and no hands. You did not move, and they did not mind. In your bag there is wax that was not there, still soft.",
+  "elf_ring:story.broken.title": "Out, all seven",
+  "elf_ring:story.broken.text": "One step too many. Someone pinched the wicks, one here, one there. It smells of smoke, and it has turned cold.",
+  "elf_ring:journal.gift": "You stood still while seven lanterns went round, and nobody carried them.",
+  "elf_ring:achievement.group.journal_elf_ring": "The quiet ring"
+}

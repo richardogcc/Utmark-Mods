@@ -1,5 +1,5 @@
 ---@meta
----Utmark Lua 0.1.0. Editor metadata only. Never include this file in a package.
+---Utmark Lua 1.0.0-rc.5 · editor only
 ---@alias UtScalar string|integer|boolean
 ---@alias UtScope integer|'world'|'global'|'profile'
 ---@alias UtEventName
@@ -7,12 +7,13 @@
 ---| 'mod.init'
 ---| 'mod.unload'
 ---| 'world.start'
----| 'world.load'
----| 'world.save'
 ---| 'session.end'
 ---| 'storage.migrate'
----| 'player.leaving'
 ---| 'player.renamed'
+---| 'core:player.joined'
+---| 'world.load'
+---| 'world.save'
+---| 'player.leaving'
 ---| 'player.respawn'
 ---| 'player.day'
 ---| 'player.damage'
@@ -27,7 +28,6 @@
 ---| 'gather.before_bonus'
 ---| 'gather.reward'
 ---| 'fish.before_bite'
----| 'core:player.joined'
 ---| 'core:player.spawned'
 ---| 'core:player.left'
 ---| 'core:player.died'
@@ -79,6 +79,23 @@
 ---| 'core:cook.started'
 ---| 'core:cook.taken'
 ---| 'core:arrow.taken'
+---| 'core:water.drunk'
+---| 'core:flask.filled'
+---| 'core:producer.put_in'
+---| 'core:achievement.unlocked'
+---| 'core:achievement.rewarded'
+---| 'commands.run'
+---| 'mods.message'
+---| 'recipes.timing'
+---| 'apparition.spawned'
+---| 'apparition.visible'
+---| 'apparition.approached'
+---| 'apparition.fading'
+---| 'apparition.expired'
+---| 'apparition.rejected'
+---| 'ui.choice'
+---| 'localization.changed'
+---| 'player.moved'
 ---@class UtEvent
 ---@field player? integer
 ---@field issuer? integer
@@ -97,6 +114,19 @@
 ---@field scope? UtScope
 ---@field from? integer
 ---@field to? integer
+---@field index? integer
+---@field value? UtScalar
+---@field achievement? string
+---@field language? string
+---@field channel? string
+---@field version? string
+---@field type? string
+---@field id? integer
+---@field distance? number
+---@field reason? string
+---@field x? number
+---@field y? number
+---@field z? number
 ---@field [string] any
 
 utmark = {}
@@ -104,22 +134,23 @@ utmark.events = {}
 
 ---Subscribe at registration. Priority −10…10, default 0. Unknown or private event stops the script.
 ---Suscribe al registrar. Prioridad de −10 a 10, por defecto 0. Un evento desconocido o privado detiene el script.
----Both · base · 0.1.0
+---B · base · 0.1.0
 ---@param name UtEventName
 ---@param callback fun(event: UtEvent)
 ---@param priority? integer
+---@return integer
 function utmark.events.on(name, callback, priority) end
 
 ---Veto the optional gathering bonus during gather.before_bonus only. Base yield remains.
 ---Veta solo la bonificación durante gather.before_bonus. Mantiene el rendimiento original.
----Server · inventory · 0.1.0
+---S · inventory · 0.1.0
 ---@return boolean
 function utmark.events.cancel() end
 utmark.time = {}
 
 ---Schedule once in 1…2592000 ticks. Returns a timer ID.
 ---Ejecuta una vez en 1…2592000 ticks. Devuelve el ID.
----Both · base · 0.1.0
+---B · base · 0.1.0
 ---@param ticks integer
 ---@param callback fun(id: integer)
 ---@return integer
@@ -127,7 +158,7 @@ function utmark.time.after(ticks, callback) end
 
 ---Repeat after the same interval. Missed intervals coalesce.
 ---Repite con el mismo intervalo. Agrupa vencimientos atrasados.
----Both · base · 0.1.0
+---B · base · 0.1.0
 ---@param ticks integer
 ---@param callback fun(id: integer)
 ---@return integer
@@ -135,42 +166,42 @@ function utmark.time.every(ticks, callback) end
 
 ---Remove a timer. False if already gone.
 ---Elimina el temporizador. Falso si ya no existe.
----Both · base · 0.1.0
+---B · base · 0.1.0
 ---@param timer integer
 ---@return boolean
 function utmark.time.cancel(timer) end
 
 ---Ticks since this instance started, including restored sessions.
 ---Ticks desde que arrancó esta instancia, también al restaurar.
----Both · base · 0.1.0
+---B · base · 0.1.0
 ---@return integer
 function utmark.time.tick() end
 utmark.localization = {}
 
 ---Selected language code for local text.
 ---Código del idioma elegido para el texto local.
----Client · base · 0.1.0
+---C · base · 0.1.0
 ---@return string
 function utmark.localization.language() end
 utmark.mods = {}
 
 ---Current side. A shared package runs separately on each side.
 ---Lado actual. Un paquete compartido se ejecuta por separado en cada lado.
----Both · base · 0.1.0
+---B · base · 0.1.0
 ---@return 'client'|'server'
 function utmark.mods.context() end
 
 ---Read a declared setting. Unknown key is an error.
 ---Lee un ajuste declarado. Una clave desconocida produce un error.
----Both · base · 0.1.0
+---B · base · 0.1.0
 ---@param key string
----@return UtScalar
+---@return string|number|boolean
 function utmark.mods.setting(key) end
 utmark.log = {}
 
 ---Write a short tagged log line. False when throttled. Do not log secrets.
 ---Escribe una línea corta identificada. Falso al alcanzar el límite. Evita datos privados.
----Both · base · 0.1.0
+---B · base · 0.1.0
 ---@param text string
 ---@return boolean
 function utmark.log.info(text) end
@@ -178,39 +209,39 @@ utmark.ui = {}
 
 ---Local notice or a tagged host announcement to all peers. Throttled. Host notices require a networked session.
 ---Aviso local o anuncio del anfitrión a todos. Frecuencia limitada. El anuncio requiere una sesión de red.
----Both · ui · 0.1.0
+---B · ui · 0.1.0
 ---@param text string
 ---@return boolean
 function utmark.ui.notify(text) end
 
 ---Replace one clipped HUD label. Empty text hides it.
 ---Reemplaza un indicador acotado del HUD. El texto vacío lo oculta.
----Client · ui · 0.1.0
+---C · ui · 0.1.0
 ---@param text string
 ---@return boolean
 function utmark.ui.indicator(text) end
 utmark.storage = {}
 
----Read only your own scalar. Missing keys return nil.
----Lee solo un valor propio. Devuelve nil si falta.
----Both · storage · 0.1.0
+---Read only your own scalar or plain table. Missing keys return nil.
+---Lee solo un valor o una tabla simple propios. Devuelve nil si falta.
+---B · storage · 0.1.0
 ---@param key string
 ---@param scope? UtScope
----@return UtScalar|nil
+---@return UtScalar|table|nil
 function utmark.storage.get(key, scope) end
 
----Persist a scalar. Quota, version or scope errors stop the script.
----Guarda un valor. Los errores de cuota, versión o ámbito detienen el script.
----Both · storage · 0.1.0
+---Persist a scalar or plain table. A player who has left is an error too: ask players.get first. Quota, version or scope errors stop the script.
+---Guarda un valor o una tabla simple. Un jugador que ya se ha ido también es un error: consulta antes players.get. Los errores de cuota, versión o ámbito detienen el script.
+---B · storage · 0.1.0
 ---@param key string
----@param value UtScalar
+---@param value UtScalar|table
 ---@param scope? UtScope
 ---@return boolean
 function utmark.storage.set(key, value, scope) end
 
 ---Remove a key. Idempotent. Persisted.
 ---Borra una clave. Es idempotente y persiste.
----Both · storage · 0.1.0
+---B · storage · 0.1.0
 ---@param key string
 ---@param scope? UtScope
 ---@return boolean
@@ -219,34 +250,34 @@ utmark.world = {}
 
 ---Current game day starting at zero. Add one for display.
 ---Día del juego desde cero. Suma uno para mostrarlo.
----Both · base · 0.1.0
+---B · base · 0.1.0
 ---@return integer
 function utmark.world.day() end
 
 ---Calendar season ID, for example core:season.vetr.
 ---ID de estación del calendario, por ejemplo core:season.vetr.
----Server · base · 0.1.0
+---S · base · 0.1.0
 ---@return string
 function utmark.world.season() end
 utmark.weather = {}
 
 ---Precipitation at the world origin, 0…1000.
 ---Precipitación en el origen del mundo, de 0 a 1000.
----Server · base · 0.1.0
+---S · base · 0.1.0
 ---@return integer
 function utmark.weather.rain() end
 utmark.players = {}
 
 ---Current display name. Client can query only itself. Never use as a key.
 ---Nombre visible actual. El cliente solo puede consultar el suyo. No lo uses como clave.
----Both · base · 0.1.0
+---B · base · 0.1.0
 ---@param player integer
 ---@return string
 function utmark.players.name(player) end
 
 ---Health in native units, 100000 at full. Nil if vitals are unavailable.
 ---Salud en unidades del juego, 100000 al máximo. Nil si no hay constantes vitales.
----Server · base · 0.1.0
+---S · base · 0.1.0
 ---@param player integer
 ---@return integer|nil
 function utmark.players.health(player) end
@@ -254,7 +285,7 @@ utmark.items = {}
 
 ---Check a namespaced item ID.
 ---Comprueba un ID de objeto con espacio de nombres.
----Server · base · 0.1.0
+---S · base · 0.1.0
 ---@param item string
 ---@return boolean
 function utmark.items.exists(item) end
@@ -262,7 +293,7 @@ utmark.inventory = {}
 
 ---Units in the bag. Unknown item is an error.
 ---Unidades en la bolsa. Un objeto desconocido produce un error.
----Server · base · 0.1.0
+---S · base · 0.1.0
 ---@param player integer
 ---@param item string
 ---@return integer
@@ -270,7 +301,7 @@ function utmark.inventory.count(player, item) end
 
 ---Give 1…16 units through the inventory. False if full or throttled. Saved.
 ---Entrega de 1 a 16 unidades mediante el inventario. Falso si falta espacio o se alcanza el límite. Persiste.
----Server · inventory · 0.1.0
+---S · inventory · 0.1.0
 ---@param player integer
 ---@param item string
 ---@param count integer
@@ -280,7 +311,7 @@ utmark.status = {}
 
 ---Apply a declared timed effect. False if unknown, unavailable or throttled. Normal save rules.
 ---Aplica un efecto temporal declarado. Falso si es desconocido, no está disponible o se alcanza el límite. Guardado normal.
----Server · survival · 0.1.0
+---S · survival · 0.1.0
 ---@param player integer
 ---@param effect string
 ---@return boolean
@@ -289,7 +320,7 @@ utmark.economy = {}
 
 ---Exchange one unit for one in the trading player's bag during core:settlement.traded only. Atomic and saved. False on refusal.
 ---Intercambia una unidad por otra en la bolsa del comprador solo durante core:settlement.traded. Es atómico y persiste. Falso al rechazarse.
----Server · trade · 0.1.0
+---S · trade · 0.1.0
 ---@param player integer
 ---@param paid string
 ---@param received string
@@ -299,7 +330,753 @@ utmark.fishing = {}
 
 ---Only during fish.before_bite for that player. Adds six ticks to this bite window, total bonus capped at 15.
 ---Solo durante fish.before_bite y para ese jugador. Añade seis ticks a esta picada, con un máximo conjunto de 15.
----Server · fishing · 0.1.0
+---S · fishing · 0.1.0
 ---@param player integer
 ---@return boolean
 function utmark.fishing.bonus(player) end
+
+---Run once on first matching event.
+---Ejecuta una vez en el primer evento.
+---B · base · 0.2.0
+---@param name UtEventName
+---@param callback fun(event: UtEvent)
+---@param priority? integer
+---@return integer
+function utmark.events.once(name, callback, priority) end
+
+---Deactivate a subscription in this VM.
+---Desactiva una suscripción de esta VM.
+---B · base · 0.2.0
+---@param id integer
+---@return boolean
+function utmark.events.off(id) end
+
+---Match one scalar payload field.
+---Filtra por un campo escalar.
+---B · base · 0.2.0
+---@param name UtEventName
+---@param key string
+---@param value UtScalar
+---@param callback fun(event: UtEvent)
+---@param priority? integer
+---@return integer
+function utmark.events.filter(name, key, value, callback, priority) end
+
+---Requested API version.
+---Versión solicitada de la API.
+---B · base · 0.2.0
+---@return string
+function utmark.mods.api() end
+
+---Function available here with current permissions.
+---Función accesible con los permisos actuales.
+---B · base · 0.2.0
+---@param name string
+---@return boolean
+function utmark.mods.supports(name) end
+utmark.random = {}
+
+---Inclusive range within ±1000000000.
+---Intervalo inclusivo entre ±1000000000.
+---S · base · 0.2.0
+---@param key string
+---@param low integer
+---@param high integer
+---@return integer
+function utmark.random.integer(key, low, high) end
+
+---Keyed draw in [0,1).
+---Sorteo por clave en [0,1).
+---S · base · 0.2.0
+---@param key string
+---@return number
+function utmark.random.unit(key) end
+
+---Probability per thousand.
+---Probabilidad por mil.
+---S · base · 0.2.0
+---@param key string
+---@param permille integer
+---@return boolean
+function utmark.random.chance(key, permille) end
+
+---Select from a dense list of 1–32 values.
+---Elige entre 1 y 32 valores consecutivos.
+---S · base · 0.2.0
+---@param key string
+---@param list table
+---@return any
+function utmark.random.pick(key, list) end
+
+---Index for nonnegative weights up to 1000000.
+---Índice según pesos no negativos de hasta 1000000.
+---S · base · 0.2.0
+---@param key string
+---@param weights table
+---@return integer
+function utmark.random.weighted(key, weights) end
+
+---Return a shuffled copy.
+---Devuelve una copia barajada.
+---S · base · 0.2.0
+---@param key string
+---@param list table
+---@return table
+function utmark.random.shuffle(key, list) end
+
+---Apply up to 32 key changes atomically.
+---Aplica hasta 32 cambios de clave de forma atómica.
+---B · storage · 0.2.0
+---@param values table
+---@param scope? UtScope
+---@return boolean
+function utmark.storage.patch(values, scope) end
+
+---Up to 32 live session IDs in order.
+---Hasta 32 identificadores de sesión en orden.
+---S · players · 0.2.0
+---@return table
+function utmark.players.list() end
+
+---Position in metres, movement, look, region, hand and rest.
+---Posición en metros, movimiento, orientación, región, mano y descanso.
+---S · players · 0.2.0
+---@param player integer
+---@return table|nil
+function utmark.players.get(player) end
+utmark.survival = {}
+
+---Vital signs in native units and felt temperature in millidegrees.
+---Constantes en unidades nativas y sensación térmica en milésimas de grado.
+---S · players · 0.2.0
+---@param player integer
+---@return table|nil
+function utmark.survival.get(player) end
+
+---Active effects, stacks and remaining milliseconds at the usual pace (2400000: one world day).
+---Efectos activos, acumulación y milisegundos restantes al ritmo habitual (2400000: un día del mundo).
+---S · players · 0.2.0
+---@param player integer
+---@return table
+function utmark.status.list(player) end
+utmark.combat = {}
+
+---Current attack, guard and reach from the native weapon.
+---Ataque, defensa y alcance del arma actual.
+---S · players · 0.2.0
+---@param player integer
+---@return table
+function utmark.combat.weapon(player) end
+
+---Weight, capacity and free slots.
+---Peso, capacidad y espacios libres.
+---S · bags · 0.2.0
+---@param player integer
+---@return table
+function utmark.inventory.summary(player) end
+
+---Stack and wear by one-based slot.
+---Pila y desgaste desde la posición 1.
+---S · bags · 0.2.0
+---@param player integer
+---@param slot integer
+---@return table|nil
+function utmark.inventory.slot(player, slot) end
+
+---Exchange plain stack lists at a real trade with the issuer. Each entry has item and count.
+---Intercambia pilas en una operación comercial real del emisor. Cada entrada lleva item y count.
+---S · trade · 0.2.0
+---@param player integer
+---@param paid table
+---@param received table
+---@return boolean
+function utmark.inventory.swap(player, paid, received) end
+
+---Remove up to 16 ordinary units from the caller pack on its player's event.
+---Retira hasta 16 unidades simples del propio paquete durante un evento del jugador.
+---S · inventory · 0.2.0
+---@param player integer
+---@param item string
+---@param count integer
+---@return boolean
+function utmark.inventory.remove(player, item, count) end
+
+---Static item fields including weight, category, stack and durability.
+---Definición de objeto con peso, categoría, pila y durabilidad.
+---S · base · 0.2.0
+---@param id string
+---@return table|nil
+function utmark.items.definition(id) end
+utmark.recipes = {}
+
+---Inputs, outputs, station and duration.
+---Ingredientes, productos, estación y duración.
+---S · base · 0.2.0
+---@param id string
+---@return table|nil
+function utmark.recipes.definition(id) end
+
+---Use native crafting availability including nearby stores.
+---Comprueba la receta con el inventario y los almacenes cercanos.
+---S · bags · 0.2.0
+---@param player integer
+---@param id string
+---@return boolean
+function utmark.recipes.available(player, id) end
+utmark.buildings = {}
+
+---Piece cost, geometry and station.
+---Coste, forma y estación de la pieza.
+---S · base · 0.2.0
+---@param id string
+---@return table|nil
+function utmark.buildings.definition(id) end
+utmark.animals = {}
+
+---Public species traits and yields.
+---Rasgos y productos de la especie.
+---S · base · 0.2.0
+---@param id string
+---@return table|nil
+function utmark.animals.species(id) end
+
+---Fish definition and habitat.
+---Definición y hábitat del pez.
+---S · base · 0.2.0
+---@param id string
+---@return table|nil
+function utmark.fishing.species(id) end
+
+---Catch count and best weight in grams.
+---Capturas y récord en gramos.
+---S · players · 0.2.0
+---@param player integer
+---@param item string
+---@return table
+function utmark.fishing.record(player, item) end
+utmark.farming = {}
+
+---Producer inputs, outputs, seasons and timing.
+---Ingredientes, productos, estaciones y duración.
+---S · base · 0.2.0
+---@param id string
+---@return table|nil
+function utmark.farming.definition(id) end
+utmark.quests = {}
+
+---Visible achievement or Saga step, dependencies and rewards.
+---Logro o paso visible de la saga, dependencias y recompensas.
+---S · quests · 0.2.0
+---@param id string
+---@return table|nil
+function utmark.quests.definition(id) end
+
+---Native progress, opening, completion and pending reward.
+---Progreso, disponibilidad, finalización y recompensa pendiente.
+---S · quests · 0.2.0
+---@param player integer
+---@param id string
+---@return table|nil
+function utmark.quests.progress(player, id) end
+utmark.npcs = {}
+
+---Declared profession and goods.
+---Profesión declarada y mercancías.
+---S · npcs · 0.2.0
+---@param id string
+---@return table|nil
+function utmark.npcs.profession(id) end
+
+---People and seasonal offer masks at the nearest yard within 12 m.
+---Habitantes y ofertas estacionales en el poblado más cercano a 12 m.
+---S · npcs · 0.2.0
+---@param player integer
+---@return table
+function utmark.npcs.nearby(player) end
+utmark.settlements = {}
+
+---Nearest yard within 12 m.
+---Poblado más cercano a 12 m.
+---S · npcs · 0.2.0
+---@param player integer
+---@return table|nil
+function utmark.settlements.nearby(player) end
+
+---Local staple, base price, stock and purse.
+---Mercancía local, precio base, existencias y fondos.
+---S · economy · 0.2.0
+---@param player integer
+---@return table|nil
+function utmark.economy.market(player) end
+
+---Trade unit, base cost and demand category.
+---Unidad comercial, coste base y demanda.
+---S · base · 0.2.0
+---@param id string
+---@return table|nil
+function utmark.economy.ware(id) end
+
+---Seed terrain at integer metres without streaming.
+---Terreno de la semilla en metros enteros sin cargar regiones.
+---S · terrain · 0.2.0
+---@param x integer
+---@param z integer
+---@return table
+function utmark.world.at(x, z) end
+
+---Local weather at integer metres.
+---Clima local en metros enteros.
+---S · weather · 0.2.0
+---@param x integer
+---@param z integer
+---@return table
+function utmark.weather.at(x, z) end
+
+---Current weather at player position.
+---Clima en la posición del jugador.
+---S · weather · 0.2.0
+---@param player integer
+---@return table|nil
+function utmark.weather.player(player) end
+
+---World milliseconds, day, minute, year and pace.
+---Milisegundos del mundo, día, minuto, año y ritmo.
+---S · base · 0.2.0
+---@return table
+function utmark.time.calendar() end
+
+---Up to 32 approved authority scripts and their status.
+---Hasta 32 scripts aprobados en el servidor y su estado.
+---S · base · 0.2.0
+---@return table
+function utmark.mods.list() end
+
+---Loaded content pack version.
+---Versión del paquete de contenido cargado.
+---S · base · 0.2.0
+---@param id string
+---@return string|nil
+function utmark.mods.version(id) end
+
+---Requirements of this pack.
+---Requisitos del paquete actual.
+---S · base · 0.2.0
+---@return table
+function utmark.mods.dependencies() end
+utmark.entities = {}
+
+---Up to 16 pieces or animals within 1–24 m. Categories building and animal.
+---Hasta 16 piezas o animales a 1–24 m. Categorías building y animal.
+---S · entities · 0.2.0
+---@param player integer
+---@param category string
+---@param radius integer
+---@return table
+function utmark.entities.nearby(player, category, radius) end
+
+---Look up a live nearby ID, nil if retired or out of range.
+---Consulta un ID cercano activo. Devuelve nil si desaparece o queda lejos.
+---S · entities · 0.2.0
+---@param player integer
+---@param category string
+---@param id integer
+---@return table|nil
+function utmark.entities.get(player, category, id) end
+utmark.commands = {}
+
+---Reply privately to the current command once.
+---Responde en privado una vez al comando actual.
+---S · commands · 0.2.0
+---@param text string
+---@return boolean
+function utmark.commands.reply(text) end
+
+---Send a declared scalar to explicit subscribers on the next tick.
+---Envía un escalar declarado a suscriptores explícitos en el siguiente tick.
+---S · messaging · 0.2.0
+---@param channel string
+---@param value UtScalar
+---@return boolean
+function utmark.mods.publish(channel, value) end
+
+---Get a compatible declared channel type by pack:name.
+---Consulta el tipo de un canal compatible por pack:nombre.
+---S · messaging · 0.2.0
+---@param name string
+---@return string|nil
+function utmark.mods.channel(name) end
+
+---Extend a bite by 0 to 15 ticks, capped across mods.
+---Amplía la picada de 0 a 15 ticks con límite compartido.
+---S · fishing · 0.2.0
+---@param player integer
+---@param ticks integer
+---@return boolean
+function utmark.fishing.window(player, ticks) end
+
+---Set a named HUD card of text rows and progress bars.
+---Muestra una tarjeta con texto y barras de progreso.
+---C · ui · 0.3.0
+---@param title string
+---@param rows table
+---@param anchor? string
+---@return boolean
+function utmark.ui.panel(title, rows, anchor) end
+
+---Clear this script's HUD and dialogue.
+---Retira el panel y el diálogo del mod.
+---C · ui · 0.3.0
+---@return boolean
+function utmark.ui.clear() end
+utmark.dialogue = {}
+
+---Offer choices on the HUD without taking focus.
+---Presenta opciones en el HUD sin capturar el foco.
+---C · ui · 0.3.0
+---@param title string
+---@param options table
+---@return boolean
+function utmark.dialogue.show(title, options) end
+
+---Resolve an own translation with named parameters.
+---Traduce una clave propia con parámetros.
+---C · base · 0.3.0
+---@param key string
+---@param values? table
+---@return string
+function utmark.localization.text(key, values) end
+
+---Resolve key.one or key.other with count.
+---Resuelve key.one o key.other con count.
+---C · base · 0.3.0
+---@param key string
+---@param count integer
+---@return string
+function utmark.localization.plural(key, count) end
+utmark.map = {}
+
+---Mark explored ground in metres for a limited time.
+---Marca terreno explorado en metros por tiempo limitado.
+---C · map · 0.3.0
+---@param name string
+---@param label string
+---@param x integer
+---@param z integer
+---@param ticks integer
+---@return boolean
+function utmark.map.mark(name, label, x, z, ticks) end
+
+---Remove one of this script's map markers.
+---Retira un marcador de este mod.
+---C · map · 0.3.0
+---@param name string
+---@return boolean
+function utmark.map.remove(name) end
+
+---Read own position in metres and the local HUD vitals.
+---Consulta posición en metros y estado local.
+---C · players · 0.3.0
+---@return table
+function utmark.players.local_view() end
+utmark.audio = {}
+
+---Play a validated local mono effect at 1 to 100 percent.
+---Reproduce un efecto mono validado al 1–100 por ciento.
+---C · audio · 0.3.0
+---@param name string
+---@param volume integer
+---@param spatial? boolean
+---@return boolean
+function utmark.audio.play(name, volume, spatial) end
+
+---Stop this script's active voice.
+---Detiene la voz activa del mod.
+---C · audio · 0.3.0
+---@return boolean
+function utmark.audio.stop() end
+utmark.models = {}
+
+---Check a loaded own static tool model.
+---Comprueba un modelo estático propio cargado.
+---C · models · 0.3.0
+---@param name string
+---@return boolean
+function utmark.models.has(name) end
+
+---Read a world and pack scoped handle for a keyed character.
+---Obtiene un alias por mundo y mod para el personaje.
+---S · players · 0.4.0
+---@param player integer
+---@return string|nil
+function utmark.players.handle(player) end
+
+---Send a bounded notice to a single connected player.
+---Envía un aviso limitado a un jugador conectado.
+---S · ui · 0.4.0
+---@param player integer
+---@param text string
+---@return boolean
+function utmark.players.notify(player, text) end
+
+---Restore 1 to 5000 health units for the current actor.
+---Restaura de 1 a 5000 unidades de salud al actor actual.
+---S · healing · 0.4.0
+---@param player integer
+---@param amount integer
+---@return boolean
+function utmark.players.heal(player, amount) end
+
+---Request nonlethal native damage during gathering or crafting.
+---Solicita daño no letal al recolectar o fabricar.
+---S · damage · 0.4.0
+---@param player integer
+---@param amount integer
+---@return boolean
+function utmark.combat.damage(player, amount) end
+
+---Spend up to 5000 stamina units for the current actor.
+---Gasta hasta 5000 unidades de energía del actor.
+---S · survival · 0.4.0
+---@param player integer
+---@param amount integer
+---@return integer
+function utmark.survival.exert(player, amount) end
+
+---Remove an own effect from this event actor.
+---Retira un efecto propio del actor del evento.
+---S · survival · 0.4.0
+---@param player integer
+---@param effect string
+---@return boolean
+function utmark.status.remove(player, effect) end
+
+---Apply up to 10 wear to a mod tool in a one-based slot.
+---Desgasta hasta 10 puntos una herramienta propia en una casilla desde 1.
+---S · inventory · 0.4.0
+---@param player integer
+---@param slot integer
+---@param amount integer
+---@return boolean
+function utmark.inventory.wear(player, slot, amount) end
+
+---Mend up to 10 points on an own tool.
+---Repara hasta 10 puntos de una herramienta propia.
+---S · inventory · 0.4.0
+---@param player integer
+---@param slot integer
+---@param amount integer
+---@return boolean
+function utmark.inventory.mend(player, slot, amount) end
+
+---Set own craft duration to 75–150 percent during recipes.timing.
+---Ajusta el tiempo de una receta propia al 75–150 % en recipes.timing.
+---S · crafting · 0.4.0
+---@param percent integer
+---@return boolean
+function utmark.recipes.duration(percent) end
+
+---List the first 32 keys of one scope.
+---Lista las primeras 32 claves de un ámbito.
+---B · storage · 0.4.0
+---@param scope? UtScope
+---@return table
+function utmark.storage.keys(scope) end
+
+---Submit the visible choice once to a declared player command. Send the index for dialogue.show or the selected value for dialogue.offer.
+---Envía una sola vez la elección a un comando declarado de jugador. Usa el índice en dialogue.show o el valor elegido en dialogue.offer.
+---C · commands · 0.4.0
+---@param command string
+---@return boolean
+function utmark.dialogue.submit(command) end
+
+---Read up to eight visible native journal rows with done, open, closed and pending flags. Start at 1 and follow next until 0.
+---Lee hasta ocho entradas visibles del diario nativo con marcas done, open, closed y pending. Empieza en 1 y sigue next hasta 0.
+---S · quests · 1.0.0-rc.2
+---@param player integer
+---@param start integer
+---@return table|nil
+function utmark.quests.journal(player, start) end
+
+---Read declared item counts and the amounts still owed to this character for a visible step.
+---Consulta las cantidades previstas y pendientes de entregar al personaje por un paso visible.
+---S · quests · 1.0.0-rc.2
+---@param player integer
+---@param id string
+---@return table|nil
+function utmark.quests.rewards(player, id) end
+
+---Worn items, slot indices, wear and wetness-adjusted insulation in thousandths of a degree.
+---Prendas, índices de ranura, desgaste y aislamiento efectivo con humedad en milésimas de grado.
+---S · survival · 1.0.0-rc.2
+---@param player integer
+---@return table|nil
+function utmark.survival.clothing(player) end
+
+---Preview armour percentage and damage after armour for a hit of 1 to 100000 units without dealing it.
+---Consulta el porcentaje de armadura y el daño restante para golpes de 1 a 100000 unidades sin aplicarlos.
+---S · players · 1.0.0-rc.2
+---@param player integer
+---@param damage integer
+---@return table|nil
+function utmark.combat.protection(player, damage) end
+
+---Needs ui too and a shared script. Offers up to four labelled player command values. Only an explicit choice permits dialogue.submit for that command.
+---Necesita también ui y un script compartido. Ofrece hasta cuatro valores etiquetados de un comando de jugador. Solo una elección explícita autoriza dialogue.submit para ese comando.
+---C · commands · 1.0.0-rc.2
+---@param title string
+---@param command string
+---@param options table
+---@return boolean
+function utmark.dialogue.offer(title, command, options) end
+
+---Show up to five pairs of labels in a two-column overlay on the left or right.
+---Muestra hasta cinco parejas de etiquetas en dos columnas a la izquierda o a la derecha.
+---C · ui · 1.0.0-rc.2
+---@param title string
+---@param rows table
+---@param side? string
+---@return boolean
+function utmark.ui.table(title, rows, side) end
+
+---Read a visible step or an unlocked discovery. Returns title and description keys, icon, group, done, closed, fresh and at_ms in world time.
+---Lee una etapa visible o un hallazgo desbloqueado. Devuelve claves de título y descripción, icono, grupo, done, closed, fresh y at_ms en tiempo del mundo.
+---S · quests · 1.0.0-rc.3
+---@param player integer
+---@param id string
+---@return table|nil
+function utmark.quests.entry(player, id) end
+
+---Visible prerequisites and alternatives for a step. Each of all, any, closes and closed_by holds at most 16 ids.
+---Requisitos y alternativas visibles de una etapa. Cada lista all, any, closes y closed_by admite hasta 16 identificadores.
+---S · quests · 1.0.0-rc.3
+---@param player integer
+---@param id string
+---@return table|nil
+function utmark.quests.links(player, id) end
+
+---Page through unlocked field notes. Start at 1 and follow next even across empty pages. Zero ends the list. At most eight records per page.
+---Consulta las notas de campo desbloqueadas. Empieza en 1 y sigue next incluso en páginas vacías. Cero indica el final. Hasta ocho registros por página.
+---S · quests · 1.0.0-rc.3
+---@param player integer
+---@param start integer
+---@return table|nil
+function utmark.quests.discoveries(player, start) end
+
+---Propose your pack's piece in /mod pack:place local_id. Use millimetres and yaw 0–23. The host checks normal placement after the callback.
+---Propón una pieza de tu paquete en /mod pack:place id_local. Usa milímetros y giro 0–23. El anfitrión valida la construcción al terminar la función.
+---S · construction · 1.0.0-rc.3
+---@param player integer
+---@param piece string
+---@param x_mm integer
+---@param y_mm integer
+---@param z_mm integer
+---@param yaw integer
+---@return boolean
+function utmark.entities.place(player, piece, x_mm, y_mm, z_mm, yaw) end
+
+---Propose dismantling your pack's piece in /mod pack:remove id. Native support and refund rules apply.
+---Propón desmontar una pieza de tu paquete en /mod pack:remove id. Se aplican las reglas de soporte y devolución.
+---S · construction · 1.0.0-rc.3
+---@param player integer
+---@param id integer
+---@return boolean
+function utmark.entities.remove(player, id) end
+
+---Propose opening or closing your pack's hinged piece in /mod pack:open id or /mod pack:close id.
+---Propón abrir o cerrar una pieza de tu paquete en /mod pack:open id o /mod pack:close id.
+---S · construction · 1.0.0-rc.3
+---@param player integer
+---@param id integer
+---@param open boolean
+---@return boolean
+function utmark.entities.hinge(player, id, open) end
+
+---That player's hired hands, read only: id, name key, job or nil, waits (reason id), jobs_left, owed, done, goods, share. The engine alone gives them orders.
+---Los jornaleros de ese jugador, solo lectura: id, clave del nombre, job o nil, waits (motivo), jobs_left, owed, done, goods, share. Solo el motor les da órdenes.
+---S · npcs · 1.0.0-rc.4
+---@param player integer
+---@return table
+function utmark.npcs.hired(player) end
+
+---The host's rules for hired hands: per_player, works_away, resting and the world's limit. A mod cannot change them.
+---Las reglas del anfitrión para los jornaleros: per_player, works_away, resting y el tope del mundo. Un mod no puede cambiarlas.
+---S · npcs · 1.0.0-rc.4
+---@return table
+function utmark.npcs.hire_rules() end
+utmark.apparitions = {}
+
+---Ask the world to show your pack's core:apparition record `name` 4…200 m from that player (default 30…60), in sight and on fit ground. Returns the instance id, or nil and raises apparition.rejected with a reason: unknown, player, cooldown, limit, no_place or busy.
+---Pide al mundo que muestre el registro core:apparition `name` de tu paquete a 4…200 m de ese jugador (por defecto 30…60), a la vista y en suelo apto. Devuelve el id de la instancia, o nil y lanza apparition.rejected con el motivo: unknown, player, cooldown, limit, no_place o busy.
+---S · apparitions · 1.0.0-rc.5
+---@param player integer
+---@param name string
+---@param min_m? integer
+---@param max_m? integer
+---@return integer|nil
+function utmark.apparitions.spawn_near(player, name, min_m, max_m) end
+
+---Ask for the record at whole metres x, z for that player, if the ground there fits. Returns the instance id, or nil and raises apparition.rejected.
+---Pide el registro en los metros enteros x, z para ese jugador, si el suelo es apto. Devuelve el id de la instancia, o nil y lanza apparition.rejected.
+---S · apparitions · 1.0.0-rc.5
+---@param name string
+---@param x integer
+---@param z integer
+---@param player integer
+---@return integer|nil
+function utmark.apparitions.spawn(name, x, z, player) end
+
+---One of your pack's instances: id, name, state (pending, appearing, active, fading), x, y, z, yaw, player, age_s. Nil once it is gone.
+---Una instancia de tu paquete: id, name, state (pending, appearing, active, fading), x, y, z, yaw, player, age_s. Nil cuando ya no está.
+---S · apparitions · 1.0.0-rc.5
+---@param id integer
+---@return table|nil
+function utmark.apparitions.get(id) end
+
+---Your pack's instances that are there now, as apparitions.get gives them, by ascending id.
+---Las instancias de tu paquete que están ahora, como las da apparitions.get, por id ascendente.
+---S · apparitions · 1.0.0-rc.5
+---@return table
+function utmark.apparitions.list() end
+
+---Send one of your instances away with its fade. False if it is not yours or already gone.
+---Despide una de tus instancias con su desvanecimiento. False si no es tuya o ya no está.
+---S · apparitions · 1.0.0-rc.5
+---@param id integer
+---@return boolean
+function utmark.apparitions.fade(id) end
+
+---Remove one of your instances at once, without a fade.
+---Retira una de tus instancias al instante, sin desvanecimiento.
+---S · apparitions · 1.0.0-rc.5
+---@param id integer
+---@return boolean
+function utmark.apparitions.dismiss(id) end
+
+---World seconds before your record may appear again (0: now). The wait starts when it appears and is saved with the world. Nil for an unknown record.
+---Segundos del mundo hasta que tu registro pueda volver a aparecer (0: ya). La espera empieza al aparecer y se guarda con el mundo. Nil si el registro no existe.
+---S · apparitions · 1.0.0-rc.5
+---@param name string
+---@return integer|nil
+function utmark.apparitions.cooldown(name) end
+
+---The air at whole metres as the simulation measures it: fog (extinction per metre), fog_top (height), visibility_m (20…20000, how far a figure is made out), light (0 night…1000 day), night (boolean).
+---El aire en metros enteros tal como lo mide la simulación: fog (extinción por metro), fog_top (altura), visibility_m (20…20000, hasta dónde se distingue una figura), light (0 noche…1000 día), night (booleano).
+---S · weather · 1.0.0-rc.5
+---@param x integer
+---@param z integer
+---@return table
+function utmark.world.air(x, z) end
+
+---Tell one player a core:story record of your pack, by its name with or without the pack's before it, as a HUD card, in the player's language. False when the player is away or was told a story too recently (3 s for a player, 10 s for your pack to the same player).
+---Cuenta a un jugador un registro core:story de tu paquete, por su nombre con o sin el del paquete delante, como tarjeta del HUD, en su idioma. False si el jugador no está o se le contó una historia hace muy poco (3 s por jugador, 10 s de tu paquete al mismo jugador).
+---S · ui · 1.0.0-rc.5
+---@param player integer
+---@param name string
+---@return boolean
+function utmark.ui.story(player, name) end
+
+---What your script may spend in a tick beside the scripts of this session: instructions, calls, queries (reads of the world around a place), events, actions, writes (to saved data), timers and memory in bytes, with calls_left, queries_left and events_left. It shrinks when many scripts share a session.
+---Lo que tu script puede gastar en un tick junto a los demás de la sesión: instructions, calls, queries (lecturas del mundo en torno a un lugar), events, actions, writes (en datos guardados), timers y memory en bytes, con calls_left, queries_left y events_left. Se reduce cuando muchos scripts comparten la sesión.
+---B · base · 1.0.0-rc.5
+---@return table
+function utmark.mods.budget() end

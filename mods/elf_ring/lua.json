@@ -1,0 +1,21 @@
+{
+  "api": "1.0.0-rc.5",
+  "scope": "server",
+  "revision": 1,
+  "entries": ["scripts/main.lua"],
+  "permissions": ["apparitions", "inventory", "players", "storage", "survival", "ui", "weather"],
+  "settings": {
+    "chance": {
+      "default": 30, "min": 1, "max": 1000,
+      "description": { "en": "Chance of the ring, per thousand, each time the mod looks (every 25 s)", "es": "Probabilidad del corro, por mil, cada vez que el mod mira (cada 25 s)" }
+    },
+    "still_s": {
+      "default": 12, "min": 3, "max": 30,
+      "description": { "en": "Seconds a player must keep still near the ring", "es": "Segundos que hay que quedarse quieto cerca del corro" }
+    },
+    "gift_days": {
+      "default": 3, "min": 1, "max": 60,
+      "description": { "en": "World days before the same player can be given something again", "es": "Días del mundo antes de que el mismo jugador pueda recibir algo otra vez" }
+    }
+  }
+}

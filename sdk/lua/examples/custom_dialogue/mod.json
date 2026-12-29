@@ -1,0 +1,11 @@
+{
+  "format": 1,
+  "name": {
+    "en": "Two paths",
+    "es": "Dos caminos"
+  },
+  "author": "Utmark",
+  "category": "interface",
+  "multiplayer": "optional",
+  "license": "CC0-1.0"
+}

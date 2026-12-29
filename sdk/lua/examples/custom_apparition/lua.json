@@ -1,0 +1,13 @@
+{
+  "api": "1.0.0-rc.5",
+  "scope": "server",
+  "revision": 1,
+  "entries": ["scripts/main.lua"],
+  "permissions": ["apparitions", "players", "storage", "ui", "weather"],
+  "settings": {
+    "chance": {
+      "default": 100, "min": 1, "max": 1000,
+      "description": { "en": "Chance that it comes, per thousand, each time the mod looks (every 20 s at night)", "es": "Probabilidad de que venga, por mil, cada vez que el mod mira (cada 20 s de noche)" }
+    }
+  }
+}

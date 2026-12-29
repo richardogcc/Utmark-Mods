@@ -1,0 +1,20 @@
+{
+  "core:apparition": [
+    {
+      "id": "odin_mist:wanderer",
+      "model": "models/odin.glb",
+      "max_seconds": 38,
+      "fade_in_ms": 3500, "fade_out_ms": 3500,
+      "clip_appear": "appear", "clip_idle": "idle", "clip_vanish": "vanish",
+      "facing": "nearest", "turn_deg_s": 14,
+      "interest_m": 75, "vanish_within_m": 10, "vanish_beyond_m": 130,
+      "needs_dry": true, "max_slope_milli": 420, "clear_m": 14,
+      "cooldown_hours": 72,
+      "sound_loop": "sounds/presence.ogg", "sound_appear": "sounds/arrive.ogg", "sound_vanish": "sounds/leave.ogg",
+      "sound_gain_milli": 620, "sound_range_m": 70,
+      "companion_model": "models/raven_young.glb", "companion_other": "models/raven_old.glb", "companions": 2,
+      "companion_clip": "fly", "companion_orbit_dm": 34, "companion_height_dm": 33, "companion_period_ds": 95,
+      "companion_sound": "sounds/ravens.ogg", "companion_sound_s": 17
+    }
+  ]
+}

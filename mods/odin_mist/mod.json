@@ -1,0 +1,28 @@
+{
+  "format": 1,
+  "name": {
+    "en": "Odin Among the Mist",
+    "es": "Odín entre la niebla"
+  },
+  "description": {
+    "en": "On some nights, and in thick fog, a tall figure stands where nobody stood before. Two ravens circle it. How you meet it decides what it leaves you.",
+    "es": "Algunas noches, y con niebla espesa, hay una figura alta donde antes no había nadie. Dos cuervos vuelan a su alrededor. Lo que te deje depende de cómo lo recibas."
+  },
+  "author": "Utmark",
+  "category": "creatures",
+  "multiplayer": "required",
+  "license": "CC0-1.0",
+  "tags": [
+    "apparition",
+    "norse",
+    "lua"
+  ],
+  "icon": "media/icon.png",
+  "cover": "media/cover.jpg",
+  "gallery": [
+    "media/fog.jpg",
+    "media/night.jpg",
+    "media/woods.jpg"
+  ],
+  "gameVersion": ">=0.2.0"
+}

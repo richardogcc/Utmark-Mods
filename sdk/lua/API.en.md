@@ -1,68 +1,137 @@
-# Utmark Lua 0.1.0 reference
+# Utmark Lua API 1.0.0-rc.5
 
-B means both sides, C the client and S the authoritative host or server. All functions entered in 0.1.0. Nothing persists unless stated. Calls require a callback except registration, timers and mod queries. An invalid type, permission, scope, argument or player ID stops that instance. Player IDs are session integers.
+MP shows where a call runs in multiplayer. B means both, C client and S listen host or dedicated server. The server decides in multiplayer. Invalid arguments, scope or permissions stop that instance. Numeric player IDs last one session.
 
-| Function | Return | Side | Permission | Behaviour and errors |
-|---|---|---|---|---|
-| `utmark.events.on(name:UtEventName,callback:fun(event: UtEvent),priority?:integer)` | — | B | — | Subscribe at registration. Priority −10…10, default 0. Unknown or private event stops the script. |
-| `utmark.events.cancel()` | `boolean` | S | inventory | Veto the optional gathering bonus during gather.before_bonus only. Base yield remains. |
-| `utmark.time.after(ticks:integer,callback:fun(id: integer))` | `integer` | B | — | Schedule once in 1…2592000 ticks. Returns a timer ID. |
-| `utmark.time.every(ticks:integer,callback:fun(id: integer))` | `integer` | B | — | Repeat after the same interval. Missed intervals coalesce. |
-| `utmark.time.cancel(timer:integer)` | `boolean` | B | — | Remove a timer. False if already gone. |
-| `utmark.time.tick()` | `integer` | B | — | Ticks since this instance started, including restored sessions. |
-| `utmark.localization.language()` | `string` | C | — | Selected language code for local text. |
-| `utmark.mods.context()` | `'client'\|'server'` | B | — | Current side. A shared package runs separately on each side. |
-| `utmark.mods.setting(key:string)` | `UtScalar` | B | — | Read a declared setting. Unknown key is an error. |
-| `utmark.log.info(text:string)` | `boolean` | B | — | Write a short tagged log line. False when throttled. Do not log secrets. |
-| `utmark.ui.notify(text:string)` | `boolean` | B | ui | Local notice or a tagged host announcement to all peers. Throttled. Host notices require a networked session. |
-| `utmark.ui.indicator(text:string)` | `boolean` | C | ui | Replace one clipped HUD label. Empty text hides it. |
-| `utmark.storage.get(key:string,scope?:UtScope)` | `UtScalar\|nil` | B | storage | Read only your own scalar. Missing keys return nil. |
-| `utmark.storage.set(key:string,value:UtScalar,scope?:UtScope)` | `boolean` | B | storage | Persist a scalar. Quota, version or scope errors stop the script. |
-| `utmark.storage.remove(key:string,scope?:UtScope)` | `boolean` | B | storage | Remove a key. Idempotent. Persisted. |
-| `utmark.world.day()` | `integer` | B | — | Current game day starting at zero. Add one for display. |
-| `utmark.world.season()` | `string` | S | — | Calendar season ID, for example core:season.vetr. |
-| `utmark.weather.rain()` | `integer` | S | — | Precipitation at the world origin, 0…1000. |
-| `utmark.players.name(player:integer)` | `string` | B | — | Current display name. Client can query only itself. Never use as a key. |
-| `utmark.players.health(player:integer)` | `integer\|nil` | S | — | Health in native units, 100000 at full. Nil if vitals are unavailable. |
-| `utmark.items.exists(item:string)` | `boolean` | S | — | Check a namespaced item ID. |
-| `utmark.inventory.count(player:integer,item:string)` | `integer` | S | — | Units in the bag. Unknown item is an error. |
-| `utmark.inventory.give(player:integer,item:string,count:integer)` | `boolean` | S | inventory | Give 1…16 units through the inventory. False if full or throttled. Saved. |
-| `utmark.status.apply(player:integer,effect:string)` | `boolean` | S | survival | Apply a declared timed effect. False if unknown, unavailable or throttled. Normal save rules. |
-| `utmark.economy.exchange(player:integer,paid:string,received:string)` | `boolean` | S | trade | Exchange one unit for one in the trading player's bag during core:settlement.traded only. Atomic and saved. False on refusal. |
-| `utmark.fishing.bonus(player:integer)` | `boolean` | S | fishing | Only during fish.before_bite for that player. Adds six ticks to this bite window, total bonus capped at 15. |
+| Function | Result | Client | Host | Dedicated | MP | Permission | Since | Saved | Usage |
+|---|---|---|---|---|---|---|---|---|---|
+| `utmark.events.on(name:UtEventName,callback:fun(event: UtEvent),priority?:integer)` | `integer` | ✓ | ✓ | ✓ | B | — | 0.1.0 | — | Subscribe at registration. Priority −10…10, default 0. Unknown or private event stops the script. |
+| `utmark.events.cancel()` | `boolean` | — | ✓ | ✓ | S | inventory | 0.1.0 | — | Veto the optional gathering bonus during gather.before_bonus only. Base yield remains. |
+| `utmark.time.after(ticks:integer,callback:fun(id: integer))` | `integer` | ✓ | ✓ | ✓ | B | — | 0.1.0 | — | Schedule once in 1…2592000 ticks. Returns a timer ID. |
+| `utmark.time.every(ticks:integer,callback:fun(id: integer))` | `integer` | ✓ | ✓ | ✓ | B | — | 0.1.0 | — | Repeat after the same interval. Missed intervals coalesce. |
+| `utmark.time.cancel(timer:integer)` | `boolean` | ✓ | ✓ | ✓ | B | — | 0.1.0 | — | Remove a timer. False if already gone. |
+| `utmark.time.tick()` | `integer` | ✓ | ✓ | ✓ | B | — | 0.1.0 | — | Ticks since this instance started, including restored sessions. |
+| `utmark.localization.language()` | `string` | ✓ | — | — | C | — | 0.1.0 | — | Selected language code for local text. |
+| `utmark.mods.context()` | `'client'\|'server'` | ✓ | ✓ | ✓ | B | — | 0.1.0 | — | Current side. A shared package runs separately on each side. |
+| `utmark.mods.setting(key:string)` | `string\|number\|boolean` | ✓ | ✓ | ✓ | B | — | 0.1.0 | — | Read a declared setting. Unknown key is an error. |
+| `utmark.log.info(text:string)` | `boolean` | ✓ | ✓ | ✓ | B | — | 0.1.0 | — | Write a short tagged log line. False when throttled. Do not log secrets. |
+| `utmark.ui.notify(text:string)` | `boolean` | ✓ | ✓ | ✓ | B | ui | 0.1.0 | — | Local notice or a tagged host announcement to all peers. Throttled. Host notices require a networked session. |
+| `utmark.ui.indicator(text:string)` | `boolean` | ✓ | — | — | C | ui | 0.1.0 | — | Replace one clipped HUD label. Empty text hides it. |
+| `utmark.storage.get(key:string,scope?:UtScope)` | `UtScalar\|table\|nil` | ✓ | ✓ | ✓ | B | storage | 0.1.0 | — | Read only your own scalar or plain table. Missing keys return nil. |
+| `utmark.storage.set(key:string,value:UtScalar\|table,scope?:UtScope)` | `boolean` | ✓ | ✓ | ✓ | B | storage | 0.1.0 | ✓ | Persist a scalar or plain table. A player who has left is an error too: ask players.get first. Quota, version or scope errors stop the script. |
+| `utmark.storage.remove(key:string,scope?:UtScope)` | `boolean` | ✓ | ✓ | ✓ | B | storage | 0.1.0 | ✓ | Remove a key. Idempotent. Persisted. |
+| `utmark.world.day()` | `integer` | ✓ | ✓ | ✓ | B | — | 0.1.0 | — | Current game day starting at zero. Add one for display. |
+| `utmark.world.season()` | `string` | — | ✓ | ✓ | S | — | 0.1.0 | — | Calendar season ID, for example core:season.vetr. |
+| `utmark.weather.rain()` | `integer` | — | ✓ | ✓ | S | — | 0.1.0 | — | Precipitation at the world origin, 0…1000. |
+| `utmark.players.name(player:integer)` | `string` | ✓ | ✓ | ✓ | B | — | 0.1.0 | — | Current display name. Client can query only itself. Never use as a key. |
+| `utmark.players.health(player:integer)` | `integer\|nil` | — | ✓ | ✓ | S | — | 0.1.0 | — | Health in native units, 100000 at full. Nil if vitals are unavailable. |
+| `utmark.items.exists(item:string)` | `boolean` | — | ✓ | ✓ | S | — | 0.1.0 | — | Check a namespaced item ID. |
+| `utmark.inventory.count(player:integer,item:string)` | `integer` | — | ✓ | ✓ | S | — | 0.1.0 | — | Units in the bag. Unknown item is an error. |
+| `utmark.inventory.give(player:integer,item:string,count:integer)` | `boolean` | — | ✓ | ✓ | S | inventory | 0.1.0 | ✓ | Give 1…16 units through the inventory. False if full or throttled. Saved. |
+| `utmark.status.apply(player:integer,effect:string)` | `boolean` | — | ✓ | ✓ | S | survival | 0.1.0 | ✓ | Apply a declared timed effect. False if unknown, unavailable or throttled. Normal save rules. |
+| `utmark.economy.exchange(player:integer,paid:string,received:string)` | `boolean` | — | ✓ | ✓ | S | trade | 0.1.0 | ✓ | Exchange one unit for one in the trading player's bag during core:settlement.traded only. Atomic and saved. False on refusal. |
+| `utmark.fishing.bonus(player:integer)` | `boolean` | — | ✓ | ✓ | S | fishing | 0.1.0 | — | Only during fish.before_bite for that player. Adds six ticks to this bite window, total bonus capped at 15. |
+| `utmark.events.once(name:UtEventName,callback:fun(event: UtEvent),priority?:integer)` | `integer` | ✓ | ✓ | ✓ | B | — | 0.2.0 | — | Run once on first matching event. |
+| `utmark.events.off(id:integer)` | `boolean` | ✓ | ✓ | ✓ | B | — | 0.2.0 | — | Deactivate a subscription in this VM. |
+| `utmark.events.filter(name:UtEventName,key:string,value:UtScalar,callback:fun(event: UtEvent),priority?:integer)` | `integer` | ✓ | ✓ | ✓ | B | — | 0.2.0 | — | Match one scalar payload field. |
+| `utmark.mods.api()` | `string` | ✓ | ✓ | ✓ | B | — | 0.2.0 | — | Requested API version. |
+| `utmark.mods.supports(name:string)` | `boolean` | ✓ | ✓ | ✓ | B | — | 0.2.0 | — | Function available here with current permissions. |
+| `utmark.random.integer(key:string,low:integer,high:integer)` | `integer` | — | ✓ | ✓ | S | — | 0.2.0 | — | Inclusive range within ±1000000000. |
+| `utmark.random.unit(key:string)` | `number` | — | ✓ | ✓ | S | — | 0.2.0 | — | Keyed draw in [0,1). |
+| `utmark.random.chance(key:string,permille:integer)` | `boolean` | — | ✓ | ✓ | S | — | 0.2.0 | — | Probability per thousand. |
+| `utmark.random.pick(key:string,list:table)` | `any` | — | ✓ | ✓ | S | — | 0.2.0 | — | Select from a dense list of 1–32 values. |
+| `utmark.random.weighted(key:string,weights:table)` | `integer` | — | ✓ | ✓ | S | — | 0.2.0 | — | Index for nonnegative weights up to 1000000. |
+| `utmark.random.shuffle(key:string,list:table)` | `table` | — | ✓ | ✓ | S | — | 0.2.0 | — | Return a shuffled copy. |
+| `utmark.storage.patch(values:table,scope?:UtScope)` | `boolean` | ✓ | ✓ | ✓ | B | storage | 0.2.0 | ✓ | Apply up to 32 key changes atomically. |
+| `utmark.players.list()` | `table` | — | ✓ | ✓ | S | players | 0.2.0 | — | Up to 32 live session IDs in order. |
+| `utmark.players.get(player:integer)` | `table\|nil` | — | ✓ | ✓ | S | players | 0.2.0 | — | Position in metres, movement, look, region, hand and rest. |
+| `utmark.survival.get(player:integer)` | `table\|nil` | — | ✓ | ✓ | S | players | 0.2.0 | — | Vital signs in native units and felt temperature in millidegrees. |
+| `utmark.status.list(player:integer)` | `table` | — | ✓ | ✓ | S | players | 0.2.0 | — | Active effects, stacks and remaining milliseconds at the usual pace (2400000: one world day). |
+| `utmark.combat.weapon(player:integer)` | `table` | — | ✓ | ✓ | S | players | 0.2.0 | — | Current attack, guard and reach from the native weapon. |
+| `utmark.inventory.summary(player:integer)` | `table` | — | ✓ | ✓ | S | bags | 0.2.0 | — | Weight, capacity and free slots. |
+| `utmark.inventory.slot(player:integer,slot:integer)` | `table\|nil` | — | ✓ | ✓ | S | bags | 0.2.0 | — | Stack and wear by one-based slot. |
+| `utmark.inventory.swap(player:integer,paid:table,received:table)` | `boolean` | — | ✓ | ✓ | S | trade | 0.2.0 | ✓ | Exchange plain stack lists at a real trade with the issuer. Each entry has item and count. |
+| `utmark.inventory.remove(player:integer,item:string,count:integer)` | `boolean` | — | ✓ | ✓ | S | inventory | 0.2.0 | ✓ | Remove up to 16 ordinary units from the caller pack on its player's event. |
+| `utmark.items.definition(id:string)` | `table\|nil` | — | ✓ | ✓ | S | — | 0.2.0 | — | Static item fields including weight, category, stack and durability. |
+| `utmark.recipes.definition(id:string)` | `table\|nil` | — | ✓ | ✓ | S | — | 0.2.0 | — | Inputs, outputs, station and duration. |
+| `utmark.recipes.available(player:integer,id:string)` | `boolean` | — | ✓ | ✓ | S | bags | 0.2.0 | — | Use native crafting availability including nearby stores. |
+| `utmark.buildings.definition(id:string)` | `table\|nil` | — | ✓ | ✓ | S | — | 0.2.0 | — | Piece cost, geometry and station. |
+| `utmark.animals.species(id:string)` | `table\|nil` | — | ✓ | ✓ | S | — | 0.2.0 | — | Public species traits and yields. |
+| `utmark.fishing.species(id:string)` | `table\|nil` | — | ✓ | ✓ | S | — | 0.2.0 | — | Fish definition and habitat. |
+| `utmark.fishing.record(player:integer,item:string)` | `table` | — | ✓ | ✓ | S | players | 0.2.0 | — | Catch count and best weight in grams. |
+| `utmark.farming.definition(id:string)` | `table\|nil` | — | ✓ | ✓ | S | — | 0.2.0 | — | Producer inputs, outputs, seasons and timing. |
+| `utmark.quests.definition(id:string)` | `table\|nil` | — | ✓ | ✓ | S | quests | 0.2.0 | — | Visible achievement or Saga step, dependencies and rewards. |
+| `utmark.quests.progress(player:integer,id:string)` | `table\|nil` | — | ✓ | ✓ | S | quests | 0.2.0 | — | Native progress, opening, completion and pending reward. |
+| `utmark.npcs.profession(id:string)` | `table\|nil` | — | ✓ | ✓ | S | npcs | 0.2.0 | — | Declared profession and goods. |
+| `utmark.npcs.nearby(player:integer)` | `table` | — | ✓ | ✓ | S | npcs | 0.2.0 | — | People and seasonal offer masks at the nearest yard within 12 m. |
+| `utmark.settlements.nearby(player:integer)` | `table\|nil` | — | ✓ | ✓ | S | npcs | 0.2.0 | — | Nearest yard within 12 m. |
+| `utmark.economy.market(player:integer)` | `table\|nil` | — | ✓ | ✓ | S | economy | 0.2.0 | — | Local staple, base price, stock and purse. |
+| `utmark.economy.ware(id:string)` | `table\|nil` | — | ✓ | ✓ | S | — | 0.2.0 | — | Trade unit, base cost and demand category. |
+| `utmark.world.at(x:integer,z:integer)` | `table` | — | ✓ | ✓ | S | terrain | 0.2.0 | — | Seed terrain at integer metres without streaming. |
+| `utmark.weather.at(x:integer,z:integer)` | `table` | — | ✓ | ✓ | S | weather | 0.2.0 | — | Local weather at integer metres. |
+| `utmark.weather.player(player:integer)` | `table\|nil` | — | ✓ | ✓ | S | weather | 0.2.0 | — | Current weather at player position. |
+| `utmark.time.calendar()` | `table` | — | ✓ | ✓ | S | — | 0.2.0 | — | World milliseconds, day, minute, year and pace. |
+| `utmark.mods.list()` | `table` | — | ✓ | ✓ | S | — | 0.2.0 | — | Up to 32 approved authority scripts and their status. |
+| `utmark.mods.version(id:string)` | `string\|nil` | — | ✓ | ✓ | S | — | 0.2.0 | — | Loaded content pack version. |
+| `utmark.mods.dependencies()` | `table` | — | ✓ | ✓ | S | — | 0.2.0 | — | Requirements of this pack. |
+| `utmark.entities.nearby(player:integer,category:string,radius:integer)` | `table` | — | ✓ | ✓ | S | entities | 0.2.0 | — | Up to 16 pieces or animals within 1–24 m. Categories building and animal. |
+| `utmark.entities.get(player:integer,category:string,id:integer)` | `table\|nil` | — | ✓ | ✓ | S | entities | 0.2.0 | — | Look up a live nearby ID, nil if retired or out of range. |
+| `utmark.commands.reply(text:string)` | `boolean` | — | ✓ | ✓ | S | commands | 0.2.0 | — | Reply privately to the current command once. |
+| `utmark.mods.publish(channel:string,value:UtScalar)` | `boolean` | — | ✓ | ✓ | S | messaging | 0.2.0 | — | Send a declared scalar to explicit subscribers on the next tick. |
+| `utmark.mods.channel(name:string)` | `string\|nil` | — | ✓ | ✓ | S | messaging | 0.2.0 | — | Get a compatible declared channel type by pack:name. |
+| `utmark.fishing.window(player:integer,ticks:integer)` | `boolean` | — | ✓ | ✓ | S | fishing | 0.2.0 | — | Extend a bite by 0 to 15 ticks, capped across mods. |
+| `utmark.ui.panel(title:string,rows:table,anchor?:string)` | `boolean` | ✓ | — | — | C | ui | 0.3.0 | — | Set a named HUD card of text rows and progress bars. |
+| `utmark.ui.clear()` | `boolean` | ✓ | — | — | C | ui | 0.3.0 | — | Clear this script's HUD and dialogue. |
+| `utmark.dialogue.show(title:string,options:table)` | `boolean` | ✓ | — | — | C | ui | 0.3.0 | — | Offer choices on the HUD without taking focus. |
+| `utmark.localization.text(key:string,values?:table)` | `string` | ✓ | — | — | C | — | 0.3.0 | — | Resolve an own translation with named parameters. |
+| `utmark.localization.plural(key:string,count:integer)` | `string` | ✓ | — | — | C | — | 0.3.0 | — | Resolve key.one or key.other with count. |
+| `utmark.map.mark(name:string,label:string,x:integer,z:integer,ticks:integer)` | `boolean` | ✓ | — | — | C | map | 0.3.0 | — | Mark explored ground in metres for a limited time. |
+| `utmark.map.remove(name:string)` | `boolean` | ✓ | — | — | C | map | 0.3.0 | — | Remove one of this script's map markers. |
+| `utmark.players.local_view()` | `table` | ✓ | — | — | C | players | 0.3.0 | — | Read own position in metres and the local HUD vitals. |
+| `utmark.audio.play(name:string,volume:integer,spatial?:boolean)` | `boolean` | ✓ | — | — | C | audio | 0.3.0 | — | Play a validated local mono effect at 1 to 100 percent. |
+| `utmark.audio.stop()` | `boolean` | ✓ | — | — | C | audio | 0.3.0 | — | Stop this script's active voice. |
+| `utmark.models.has(name:string)` | `boolean` | ✓ | — | — | C | models | 0.3.0 | — | Check a loaded own static tool model. |
+| `utmark.players.handle(player:integer)` | `string\|nil` | — | ✓ | ✓ | S | players | 0.4.0 | — | Read a world and pack scoped handle for a keyed character. |
+| `utmark.players.notify(player:integer,text:string)` | `boolean` | — | ✓ | ✓ | S | ui | 0.4.0 | — | Send a bounded notice to a single connected player. |
+| `utmark.players.heal(player:integer,amount:integer)` | `boolean` | — | ✓ | ✓ | S | healing | 0.4.0 | — | Restore 1 to 5000 health units for the current actor. |
+| `utmark.combat.damage(player:integer,amount:integer)` | `boolean` | — | ✓ | ✓ | S | damage | 0.4.0 | — | Request nonlethal native damage during gathering or crafting. |
+| `utmark.survival.exert(player:integer,amount:integer)` | `integer` | — | ✓ | ✓ | S | survival | 0.4.0 | — | Spend up to 5000 stamina units for the current actor. |
+| `utmark.status.remove(player:integer,effect:string)` | `boolean` | — | ✓ | ✓ | S | survival | 0.4.0 | — | Remove an own effect from this event actor. |
+| `utmark.inventory.wear(player:integer,slot:integer,amount:integer)` | `boolean` | — | ✓ | ✓ | S | inventory | 0.4.0 | — | Apply up to 10 wear to a mod tool in a one-based slot. |
+| `utmark.inventory.mend(player:integer,slot:integer,amount:integer)` | `boolean` | — | ✓ | ✓ | S | inventory | 0.4.0 | — | Mend up to 10 points on an own tool. |
+| `utmark.recipes.duration(percent:integer)` | `boolean` | — | ✓ | ✓ | S | crafting | 0.4.0 | — | Set own craft duration to 75–150 percent during recipes.timing. |
+| `utmark.storage.keys(scope?:UtScope)` | `table` | ✓ | ✓ | ✓ | B | storage | 0.4.0 | — | List the first 32 keys of one scope. |
+| `utmark.dialogue.submit(command:string)` | `boolean` | ✓ | — | — | C | commands | 0.4.0 | — | Submit the visible choice once to a declared player command. Send the index for dialogue.show or the selected value for dialogue.offer. |
+| `utmark.quests.journal(player:integer,start:integer)` | `table\|nil` | — | ✓ | ✓ | S | quests | 1.0.0-rc.2 | — | Read up to eight visible native journal rows with done, open, closed and pending flags. Start at 1 and follow next until 0. |
+| `utmark.quests.rewards(player:integer,id:string)` | `table\|nil` | — | ✓ | ✓ | S | quests | 1.0.0-rc.2 | — | Read declared item counts and the amounts still owed to this character for a visible step. |
+| `utmark.survival.clothing(player:integer)` | `table\|nil` | — | ✓ | ✓ | S | survival | 1.0.0-rc.2 | — | Worn items, slot indices, wear and wetness-adjusted insulation in thousandths of a degree. |
+| `utmark.combat.protection(player:integer,damage:integer)` | `table\|nil` | — | ✓ | ✓ | S | players | 1.0.0-rc.2 | — | Preview armour percentage and damage after armour for a hit of 1 to 100000 units without dealing it. |
+| `utmark.dialogue.offer(title:string,command:string,options:table)` | `boolean` | ✓ | — | — | C | commands | 1.0.0-rc.2 | — | Needs ui too and a shared script. Offers up to four labelled player command values. Only an explicit choice permits dialogue.submit for that command. |
+| `utmark.ui.table(title:string,rows:table,side?:string)` | `boolean` | ✓ | — | — | C | ui | 1.0.0-rc.2 | — | Show up to five pairs of labels in a two-column overlay on the left or right. |
+| `utmark.quests.entry(player:integer,id:string)` | `table\|nil` | — | ✓ | ✓ | S | quests | 1.0.0-rc.3 | — | Read a visible step or an unlocked discovery. Returns title and description keys, icon, group, done, closed, fresh and at_ms in world time. |
+| `utmark.quests.links(player:integer,id:string)` | `table\|nil` | — | ✓ | ✓ | S | quests | 1.0.0-rc.3 | — | Visible prerequisites and alternatives for a step. Each of all, any, closes and closed_by holds at most 16 ids. |
+| `utmark.quests.discoveries(player:integer,start:integer)` | `table\|nil` | — | ✓ | ✓ | S | quests | 1.0.0-rc.3 | — | Page through unlocked field notes. Start at 1 and follow next even across empty pages. Zero ends the list. At most eight records per page. |
+| `utmark.entities.place(player:integer,piece:string,x_mm:integer,y_mm:integer,z_mm:integer,yaw:integer)` | `boolean` | — | ✓ | ✓ | S | construction | 1.0.0-rc.3 | — | Propose your pack's piece in /mod pack:place local_id. Use millimetres and yaw 0–23. The host checks normal placement after the callback. |
+| `utmark.entities.remove(player:integer,id:integer)` | `boolean` | — | ✓ | ✓ | S | construction | 1.0.0-rc.3 | — | Propose dismantling your pack's piece in /mod pack:remove id. Native support and refund rules apply. |
+| `utmark.entities.hinge(player:integer,id:integer,open:boolean)` | `boolean` | — | ✓ | ✓ | S | construction | 1.0.0-rc.3 | — | Propose opening or closing your pack's hinged piece in /mod pack:open id or /mod pack:close id. |
+| `utmark.npcs.hired(player:integer)` | `table` | — | ✓ | ✓ | S | npcs | 1.0.0-rc.4 | — | That player's hired hands, read only: id, name key, job or nil, waits (reason id), jobs_left, owed, done, goods, share. The engine alone gives them orders. |
+| `utmark.npcs.hire_rules()` | `table` | — | ✓ | ✓ | S | npcs | 1.0.0-rc.4 | — | The host's rules for hired hands: per_player, works_away, resting and the world's limit. A mod cannot change them. |
+| `utmark.apparitions.spawn_near(player:integer,name:string,min_m?:integer,max_m?:integer)` | `integer\|nil` | — | ✓ | ✓ | S | apparitions | 1.0.0-rc.5 | ✓ | Ask the world to show your pack's core:apparition record `name` 4…200 m from that player (default 30…60), in sight and on fit ground. Returns the instance id, or nil and raises apparition.rejected with a reason: unknown, player, cooldown, limit, no_place or busy. |
+| `utmark.apparitions.spawn(name:string,x:integer,z:integer,player:integer)` | `integer\|nil` | — | ✓ | ✓ | S | apparitions | 1.0.0-rc.5 | ✓ | Ask for the record at whole metres x, z for that player, if the ground there fits. Returns the instance id, or nil and raises apparition.rejected. |
+| `utmark.apparitions.get(id:integer)` | `table\|nil` | — | ✓ | ✓ | S | apparitions | 1.0.0-rc.5 | — | One of your pack's instances: id, name, state (pending, appearing, active, fading), x, y, z, yaw, player, age_s. Nil once it is gone. |
+| `utmark.apparitions.list()` | `table` | — | ✓ | ✓ | S | apparitions | 1.0.0-rc.5 | — | Your pack's instances that are there now, as apparitions.get gives them, by ascending id. |
+| `utmark.apparitions.fade(id:integer)` | `boolean` | — | ✓ | ✓ | S | apparitions | 1.0.0-rc.5 | — | Send one of your instances away with its fade. False if it is not yours or already gone. |
+| `utmark.apparitions.dismiss(id:integer)` | `boolean` | — | ✓ | ✓ | S | apparitions | 1.0.0-rc.5 | — | Remove one of your instances at once, without a fade. |
+| `utmark.apparitions.cooldown(name:string)` | `integer\|nil` | — | ✓ | ✓ | S | apparitions | 1.0.0-rc.5 | — | World seconds before your record may appear again (0: now). The wait starts when it appears and is saved with the world. Nil for an unknown record. |
+| `utmark.world.air(x:integer,z:integer)` | `table` | — | ✓ | ✓ | S | weather | 1.0.0-rc.5 | — | The air at whole metres as the simulation measures it: fog (extinction per metre), fog_top (height), visibility_m (20…20000, how far a figure is made out), light (0 night…1000 day), night (boolean). |
+| `utmark.ui.story(player:integer,name:string)` | `boolean` | — | ✓ | ✓ | S | ui | 1.0.0-rc.5 | — | Tell one player a core:story record of your pack, by its name with or without the pack's before it, as a HUD card, in the player's language. False when the player is away or was told a story too recently (3 s for a player, 10 s for your pack to the same player). |
+| `utmark.mods.budget()` | `table` | ✓ | ✓ | ✓ | B | — | 1.0.0-rc.5 | — | What your script may spend in a tick beside the scripts of this session: instructions, calls, queries (reads of the world around a place), events, actions, writes (to saved data), timers and memory in bytes, with calls_left, queries_left and events_left. It shrinks when many scripts share a session. |
 
 ## Events
 
-Handlers receive a data table or nil for signals without fields. Timers receive their ID. Core events are informational after the action. The engine passes a bounded copy of public fields. Optional fields can be absent.
+B · `mod.load`, `mod.init`, `mod.unload`, `world.start`, `session.end`, `storage.migrate`, `player.renamed`, `core:player.joined`
 
-### Both
+S · `world.load`, `world.save`, `player.leaving`, `player.respawn`, `player.day`, `player.damage`, `player.heal`, `player.hunger`, `player.thirst`, `player.warmth`, `world.day`, `world.dawn`, `world.night`, `world.season`, `gather.before_bonus`, `gather.reward`, `fish.before_bite`, `core:player.spawned`, `core:player.left`, `core:player.died`, `core:region.entered`, `core:item.consumed`, `core:clothing.changed`, `core:effect.applied`, `core:effect.ended`, `core:bed.claimed`, `core:bed.slept`, `core:bed.morning`, `core:inventory.changed`, `core:craft.started`, `core:craft.completed`, `core:craft.cancelled`, `core:craft.blocked`, `core:flora.gathered`, `core:flora.struck`, `core:pile.taken`, `core:item.repaired`, `core:item.dropped`, `core:combat.equipped`, `core:combat.struck`, `core:combat.assisted`, `core:build.placed`, `core:build.removed`, `core:build.repaired`, `core:build.hinge_changed`, `core:build.fueled`, `core:fauna.spawned`, `core:fauna.bit`, `core:fauna.butchered`, `core:livestock.tended`, `core:settlement.traded`, `core:settlement.errand_done`, `core:favour.changed`, `core:promise.changed`, `core:achievement.changed`, `core:fish.cast_out`, `core:fish.reeled`, `core:fish.bite`, `core:fish.caught`, `core:fish.lost`, `core:fish.speared`, `core:weather.changed`, `core:weather.lightning`, `core:time.jumped`, `core:producer.taken`, `core:cook.started`, `core:cook.taken`, `core:arrow.taken`, `core:water.drunk`, `core:flask.filled`, `core:producer.put_in`, `core:achievement.unlocked`, `core:achievement.rewarded`, `commands.run`, `mods.message`, `recipes.timing`, `apparition.spawned`, `apparition.visible`, `apparition.approached`, `apparition.fading`, `apparition.expired`, `apparition.rejected`
 
-`mod.load`, `mod.init`, `world.start`, `session.end`, `mod.unload`, `storage.migrate`, `core:player.joined`, `player.renamed`.
+C · `ui.choice`, `localization.changed`, `player.moved`
 
-### Server signals
-
-`world.load`, `world.save`, `player.leaving`, `player.respawn`, `player.day`, `player.damage`, `player.heal`, `player.hunger`, `player.thirst`, `player.warmth`, `world.day`, `world.dawn`, `world.night`, `world.season`, `gather.before_bonus`, `gather.reward`, `fish.before_bite`.
-
-### Server native events
-
-`core:player.spawned`, `core:player.left`, `core:player.died`, `core:region.entered`, `core:item.consumed`, `core:clothing.changed`, `core:effect.applied`, `core:effect.ended`, `core:bed.claimed`, `core:bed.slept`, `core:bed.morning`, `core:inventory.changed`, `core:craft.started`, `core:craft.completed`, `core:craft.cancelled`, `core:craft.blocked`, `core:flora.gathered`, `core:flora.struck`, `core:pile.taken`, `core:item.repaired`, `core:item.dropped`, `core:combat.equipped`, `core:combat.struck`, `core:combat.assisted`, `core:build.placed`, `core:build.removed`, `core:build.repaired`, `core:build.hinge_changed`, `core:build.fueled`, `core:fauna.spawned`, `core:fauna.bit`, `core:fauna.butchered`, `core:livestock.tended`, `core:settlement.traded`, `core:settlement.errand_done`, `core:favour.changed`, `core:promise.changed`, `core:achievement.changed`, `core:fish.cast_out`, `core:fish.reeled`, `core:fish.bite`, `core:fish.caught`, `core:fish.lost`, `core:fish.speared`, `core:weather.changed`, `core:weather.lightning`, `core:time.jumped`, `core:producer.taken`, `core:cook.started`, `core:cook.taken`, `core:arrow.taken`.
-
-Player events use player, or issuer for native gathering. player.day fires for each present player when the day changes. Health changes and hunger, thirst and warmth threshold crossings at tenths carry before and after. Catches carry fish and grams, crafting carries recipe and trade carries got. gather.reward carries player, item and count. A veto at gather.before_bonus suppresses only that bonus. fish.before_bite opens the bounded extension. storage.migrate has from, to and scope. Authority save and shutdown handlers can only log and perform internal operations.
-
-## Examples
-
-1. [Hello Utmark](examples/hello_utmark/scripts/main.lua) · client
-2. [Welcome Player](examples/welcome_player/scripts/main.lua) · client
-3. [Better Fishing](examples/better_fishing/scripts/main.lua) · server
-4. [Double Resources](examples/double_resources/scripts/main.lua) · server
-5. [Daily Reward](examples/daily_reward/scripts/main.lua) · server
-6. [Winter Survival](examples/winter_survival/scripts/main.lua) · server
-7. [Custom Recipe](examples/custom_recipe/scripts/main.lua) · server
-8. [Custom Quest](examples/custom_quest/scripts/main.lua) · server
-9. [Merchant](examples/merchant/scripts/main.lua) · server
-10. [Custom HUD](examples/custom_hud/scripts/main.lua) · client
-11. [Server Welcome](examples/server_welcome/scripts/main.lua) · server
-12. [Seasonal Fishing](examples/seasonal_fishing/scripts/main.lua) · server
-13. [Player Statistics](examples/player_statistics/scripts/main.lua) · server
-14. [World Events](examples/world_events/scripts/main.lua) · server
-15. [Hardcore Rules](examples/hardcore_rules/scripts/main.lua) · server
+[Guide](Guide.en.md) · [SDK](README.md)

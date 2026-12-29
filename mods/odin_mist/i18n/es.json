@@ -1,0 +1,15 @@
+{
+  "odin_mist:effect.counsel.name": "El consejo del Caminante",
+  "odin_mist:effect.counsel.description": "Dejaste que te mirara. La tierra te enseña más de lo que esconde y recuperas antes el aliento.",
+  "odin_mist:effect.wager.name": "La apuesta de los cuervos",
+  "odin_mist:effect.wager.description": "Fuiste hacia él. Si mueres, conservas lo que llevas. Los cuervos quieren comer: el hambre te llega antes.",
+  "odin_mist:story.counsel.title": "Un solo ojo, y te vio",
+  "odin_mist:story.counsel.text": "Él no preguntó nada y tú tampoco. Cuando se cerró la niebla había otras huellas junto a las tuyas, y venían desde tu puerta.",
+  "odin_mist:story.wager.title": "Demasiado cerca",
+  "odin_mist:story.wager.text": "Diez pasos más y solo quedaba hierba mojada. Un cuervo se rio. El otro dijo un nombre, y era el tuyo.",
+  "odin_mist:story.again.title": "El mismo sombrero, el mismo bastón",
+  "odin_mist:story.again.text": "Ya te conoce. Hoy no tiene nada nuevo que decirte.",
+  "odin_mist:journal.counsel": "Un viejo en la niebla te miró hasta que tuvo bastante.",
+  "odin_mist:journal.wager": "Fuiste al encuentro del viejo de la niebla, y ya no estaba.",
+  "odin_mist:achievement.group.journal_odin_mist": "Entre la niebla"
+}

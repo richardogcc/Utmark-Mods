@@ -1,3 +1,4 @@
 {
-  "custom_recipe:recipe.cordage_from_bark.name": "Cordage from much bark"
+  "custom_recipe:title": "Custom Recipe",
+  "custom_recipe:recipe.cordage_from_bark.name": "Bark cord"
 }

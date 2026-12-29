@@ -1,0 +1,15 @@
+{
+  "odin_mist:effect.counsel.name": "The Wanderer's counsel",
+  "odin_mist:effect.counsel.description": "You let him look at you. The land shows you more of what it hides, and your breath comes back sooner.",
+  "odin_mist:effect.wager.name": "The ravens' wager",
+  "odin_mist:effect.wager.description": "You walked up to him. If you die, you keep what you carry. The ravens want feeding: you hunger sooner.",
+  "odin_mist:story.counsel.title": "One eye, and it saw you",
+  "odin_mist:story.counsel.text": "He asked nothing and you asked nothing. When the fog closed there was a second track beside yours, and it had come all the way from your door.",
+  "odin_mist:story.wager.title": "Too near",
+  "odin_mist:story.wager.text": "Ten steps more and there was only wet grass. One raven laughed. The other said a name, and it was yours.",
+  "odin_mist:story.again.title": "The same hat, the same staff",
+  "odin_mist:story.again.text": "He knows you by now. He has nothing new to say to you today.",
+  "odin_mist:journal.counsel": "An old man in the mist watched you until he had seen enough.",
+  "odin_mist:journal.wager": "You went to meet the old man in the mist, and he was not there.",
+  "odin_mist:achievement.group.journal_odin_mist": "Among the mist"
+}

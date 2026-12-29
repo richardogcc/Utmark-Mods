@@ -1,0 +1,5 @@
+{
+  "player_statistics:title": "Estadísticas",
+  "player_statistics:leg.one": "{count} tramo",
+  "player_statistics:leg.other": "{count} tramos"
+}

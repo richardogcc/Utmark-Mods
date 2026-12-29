@@ -1,0 +1,13 @@
+{
+  "api": "0.3.0",
+  "scope": "client",
+  "revision": 1,
+  "entries": [
+    "scripts/main.lua"
+  ],
+  "permissions": [
+    "ui",
+    "storage"
+  ],
+  "settings": {}
+}

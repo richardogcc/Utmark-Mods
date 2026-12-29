@@ -1,0 +1,4124 @@
+{
+   "$schema": "https://json-schema.org/draft/2020-12/schema",
+   "title": "A file of data/ in a mod of Utmark",
+   "type": "object",
+   "additionalProperties": false,
+   "properties": {
+      "core:achievement": {
+         "type": "array",
+         "description": "A per-character milestone: a condition over the authority's events, unlocked once.",
+         "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+               "id": {
+                  "type": "string",
+                  "pattern": "^[a-z0-9_]+:[a-z0-9_.]+$"
+               },
+               "title": {
+                  "type": "string",
+                  "pattern": "^[a-z0-9_]+:[a-z0-9_.]+$",
+                  "description": "its name in the menu and the notice. A key of i18n/en.json"
+               },
+               "description": {
+                  "type": "string",
+                  "pattern": "^[a-z0-9_]+:[a-z0-9_.]+$",
+                  "description": "one line: what earns it. A key of i18n/en.json"
+               },
+               "icon": {
+                  "type": "string",
+                  "maxLength": 96,
+                  "description": "an item id (its inventory icon) or one rune"
+               },
+               "group": {
+                  "type": "string",
+                  "maxLength": 32,
+                  "description": "menu heading, named by the text <pack>:achievement.group.<group>"
+               },
+               "hidden": {
+                  "type": "boolean",
+                  "description": "shown as ??? until unlocked"
+               },
+               "condition": {
+                  "description": "what unlocks it: count, distinct, skill, all or any"
+               },
+               "after": {
+                  "description": "the achievement, or a list of up to 4, that must be unlocked before this one can be"
+               },
+               "after_any": {
+                  "description": "a list of up to 4: one of them must be unlocked before this one can be"
+               },
+               "closes": {
+                  "description": "a list of up to 4 steps that unlocking this one shuts for good"
+               },
+               "fresh": {
+                  "type": "boolean",
+                  "description": "counts only from the moment the step is open"
+               },
+               "reward": {
+                  "description": "up to 4 {item, count}: given once when it unlocks"
+               }
+            },
+            "required": [
+               "id",
+               "title",
+               "description",
+               "condition"
+            ]
+         }
+      },
+      "core:apparition": {
+         "type": "array",
+         "description": "A figure a pack's script may ask the world to show for a while: where it may stand, how long, what it looks and sounds like.",
+         "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+               "id": {
+                  "type": "string",
+                  "pattern": "^[a-z0-9_]+:[a-z0-9_.]+$"
+               },
+               "model": {
+                  "type": "string",
+                  "maxLength": 64,
+                  "description": "the figure: models/<name>.glb of this pack"
+               },
+               "scale_milli": {
+                  "type": "integer",
+                  "minimum": 250,
+                  "maximum": 4000,
+                  "description": "its size, thousandths of the model's"
+               },
+               "lift_mm": {
+                  "type": "integer",
+                  "minimum": -2000,
+                  "maximum": 20000,
+                  "description": "how far over the ground its feet are"
+               },
+               "max_seconds": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 600,
+                  "description": "how long it stays at most, appearing and fading included"
+               },
+               "fade_in_ms": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 20000,
+                  "description": "how long it takes to appear"
+               },
+               "fade_out_ms": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 20000,
+                  "description": "how long it takes to go"
+               },
+               "interest_m": {
+                  "type": "integer",
+                  "minimum": 4,
+                  "maximum": 200,
+                  "description": "how far a player counts as seeing it"
+               },
+               "vanish_within_m": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 100,
+                  "description": "it goes when a player comes this near (0: never)"
+               },
+               "vanish_beyond_m": {
+                  "type": "integer",
+                  "minimum": 20,
+                  "maximum": 400,
+                  "description": "it goes when no player is this near"
+               },
+               "facing": {
+                  "type": "string",
+                  "enum": [
+                     "fixed",
+                     "nearest",
+                     "target",
+                     "drift"
+                  ],
+                  "description": "what it turns to: nothing, the nearest player, the one it came for, or slowly round"
+               },
+               "turn_deg_s": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 360,
+                  "description": "how fast it turns"
+               },
+               "needs_dry": {
+                  "type": "boolean",
+                  "description": "never over water"
+               },
+               "max_slope_milli": {
+                  "type": "integer",
+                  "minimum": 50,
+                  "maximum": 4000,
+                  "description": "the steepest ground it stands on, thousandths of rise over run"
+               },
+               "clear_m": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 30,
+                  "description": "how far from any built piece it keeps"
+               },
+               "cooldown_hours": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 9600,
+                  "description": "world hours before it may appear again, counted from its appearing"
+               },
+               "clip_idle": {
+                  "type": "string",
+                  "maxLength": 32,
+                  "description": "the model's clip while it stands"
+               },
+               "clip_appear": {
+                  "type": "string",
+                  "maxLength": 32,
+                  "description": "the clip while it appears"
+               },
+               "clip_vanish": {
+                  "type": "string",
+                  "maxLength": 32,
+                  "description": "the clip while it goes"
+               },
+               "sound_loop": {
+                  "type": "string",
+                  "maxLength": 64,
+                  "description": "sounds/<name>.ogg|.wav heard from it while it is there"
+               },
+               "sound_appear": {
+                  "type": "string",
+                  "maxLength": 64,
+                  "description": "heard once as it appears"
+               },
+               "sound_vanish": {
+                  "type": "string",
+                  "maxLength": 64,
+                  "description": "heard once as it goes"
+               },
+               "sound_gain_milli": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 1000,
+                  "description": "how loud, thousandths"
+               },
+               "sound_range_m": {
+                  "type": "integer",
+                  "minimum": 4,
+                  "maximum": 120,
+                  "description": "how far it is heard"
+               },
+               "companion_model": {
+                  "type": "string",
+                  "maxLength": 64,
+                  "description": "a model that circles it (seen only)"
+               },
+               "companion_other": {
+                  "type": "string",
+                  "maxLength": 64,
+                  "description": "another model for every second companion, with the same clip"
+               },
+               "companions": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 6,
+                  "description": "how many circle it"
+               },
+               "companion_orbit_dm": {
+                  "type": "integer",
+                  "minimum": 5,
+                  "maximum": 300,
+                  "description": "their circle's radius, tenths of a metre"
+               },
+               "companion_height_dm": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 300,
+                  "description": "how high over its feet they circle"
+               },
+               "companion_period_ds": {
+                  "type": "integer",
+                  "minimum": 20,
+                  "maximum": 1200,
+                  "description": "one round, tenths of a second"
+               },
+               "companion_clip": {
+                  "type": "string",
+                  "maxLength": 32,
+                  "description": "the companions' clip"
+               },
+               "companion_sound": {
+                  "type": "string",
+                  "maxLength": 64,
+                  "description": "heard from a companion now and then"
+               },
+               "companion_sound_s": {
+                  "type": "integer",
+                  "minimum": 2,
+                  "maximum": 120,
+                  "description": "about every so many seconds"
+               },
+               "light_range_m": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 20,
+                  "description": "how far the light it gives off reaches (0: none)"
+               },
+               "light_color": {
+                  "type": "string",
+                  "maxLength": 7,
+                  "description": "the light's colour, #rrggbb"
+               },
+               "light_milli": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 4000,
+                  "description": "how strong, thousandths; a hand torch is about 1500"
+               },
+               "light_height_dm": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 100,
+                  "description": "how high over its feet the light is"
+               },
+               "light_flicker_milli": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 1000,
+                  "description": "0 steady, 1000 a lively fire"
+               }
+            },
+            "required": [
+               "id",
+               "model",
+               "max_seconds"
+            ]
+         }
+      },
+      "core:bait": {
+         "type": "array",
+         "description": "A bait: an item taken from the bag onto the hook; it makes fish bite sooner.",
+         "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+               "id": {
+                  "type": "string",
+                  "pattern": "^[a-z0-9_]+:[a-z0-9_.]+$"
+               },
+               "item": {
+                  "type": "string",
+                  "pattern": "^[a-z0-9_]+:[a-z0-9_.]+$",
+                  "description": "the core:item put on the hook. The id of a core:item"
+               },
+               "speed_milli": {
+                  "type": "integer",
+                  "minimum": 1000,
+                  "maximum": 10000,
+                  "description": "bite wait divided by this / 1000"
+               },
+               "order": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 1000,
+                  "description": "which bait the bag gives first: the lowest (ties by id)"
+               },
+               "automatic": {
+                  "type": "boolean",
+                  "description": "goes on the hook without being chosen"
+               },
+               "favours": {
+                  "description": "{fish id: weight percent 0 .. 400}; missing fish 100"
+               }
+            },
+            "required": [
+               "id",
+               "item"
+            ]
+         }
+      },
+      "core:bow": {
+         "type": "array",
+         "description": "A bow: its item, the arrow it looses, the draw, arrow speed and damage by draw, stamina, drag, breakage.",
+         "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+               "id": {
+                  "type": "string",
+                  "pattern": "^[a-z0-9_]+:[a-z0-9_.]+$"
+               },
+               "item": {
+                  "type": "string",
+                  "pattern": "^[a-z0-9_]+:[a-z0-9_.]+$",
+                  "description": "the core:item that is the bow. The id of a core:item"
+               },
+               "arrow": {
+                  "type": "string",
+                  "pattern": "^[a-z0-9_]+:[a-z0-9_.]+$",
+                  "description": "the core:item it shoots (taken from the bag per shot). The id of a core:item"
+               },
+               "draw_ticks": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 300,
+                  "description": "30 Hz ticks to a full draw"
+               },
+               "min_draw_ticks": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 300,
+                  "description": "the shortest draw that looses an arrow"
+               },
+               "speed_min_mms": {
+                  "type": "integer",
+                  "minimum": 1000,
+                  "maximum": 150000,
+                  "description": "arrow speed at the shortest draw, mm/s"
+               },
+               "speed_max_mms": {
+                  "type": "integer",
+                  "minimum": 1000,
+                  "maximum": 150000,
+                  "description": "arrow speed at a full draw, mm/s"
+               },
+               "damage_min": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 1000000,
+                  "description": "milli-points of health at the shortest draw"
+               },
+               "damage_max": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 1000000,
+                  "description": "milli-points of health at a full draw"
+               },
+               "stamina": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 100000,
+                  "description": "stamina milli-points per shot"
+               },
+               "cooldown_ticks": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 600,
+                  "description": "ticks after a shot before the next draw"
+               },
+               "drag_micro": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 100000,
+                  "description": "quadratic drag, millionths per metre"
+               },
+               "break_milli": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 1000,
+                  "description": "thousandths of arrows that break when they strike"
+               },
+               "other_arrows": {
+                  "description": "[{item, damage_milli, break_milli, iron}]: more arrows it takes"
+               },
+               "thrown": {
+                  "type": "boolean",
+                  "description": "the item throws itself (a spear): arrow must equal item"
+               }
+            },
+            "required": [
+               "id",
+               "item",
+               "arrow",
+               "draw_ticks",
+               "speed_min_mms",
+               "speed_max_mms",
+               "damage_min",
+               "damage_max"
+            ]
+         }
+      },
+      "core:build_category": {
+         "type": "array",
+         "description": "A heading in the building catalogue.",
+         "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+               "id": {
+                  "type": "string",
+                  "pattern": "^[a-z0-9_]+:[a-z0-9_.]+$"
+               },
+               "name": {
+                  "type": "string",
+                  "pattern": "^[a-z0-9_]+:[a-z0-9_.]+$",
+                  "description": "A key of i18n/en.json"
+               },
+               "order": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 9999
+               }
+            },
+            "required": [
+               "id",
+               "name"
+            ]
+         }
+      },
+      "core:calendar": {
+         "type": "array",
+         "description": "The year: its length, the summer solstice, the sky's latitude and the sunrise and sunset of every day.",
+         "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+               "id": {
+                  "type": "string",
+                  "pattern": "^[a-z0-9_]+:[a-z0-9_.]+$"
+               },
+               "year_days": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 400,
+                  "description": "days in a year (24 h of world time each)"
+               },
+               "solstice_day": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 400,
+                  "description": "the day whose noon is the summer solstice (the sky)"
+               },
+               "latitude_deg": {
+                  "type": "number",
+                  "minimum": -89,
+                  "maximum": 89,
+                  "description": "the sky's latitude, north positive"
+               },
+               "axial_tilt_deg": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 45,
+                  "description": "the sky's axial tilt"
+               },
+               "warmest_lag_days": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 399,
+                  "description": "delay of warmest noon after the summer solstice"
+               },
+               "winter_cooling_mc": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 40000,
+                  "description": "midwinter cooling relative to summer, in millicelsius"
+               },
+               "winter_snowline_drop_m": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 500,
+                  "description": "maximum seasonal lowering of the snowline, in metres"
+               },
+               "sunrise_min": {
+                  "description": "minute of the day of each day's sunrise (one per day of the year)"
+               },
+               "sunset_min": {
+                  "description": "minute of the day of each day's sunset (one per day of the year)"
+               }
+            },
+            "required": [
+               "id",
+               "year_days",
+               "solstice_day",
+               "sunrise_min",
+               "sunset_min"
+            ]
+         }
+      },
+      "core:dish": {
+         "type": "array",
+         "description": "A dish cooked at a fire: utensil, time over a lit fire, ingredients, result, water, burning.",
+         "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+               "id": {
+                  "type": "string",
+                  "pattern": "^[a-z0-9_]+:[a-z0-9_.]+$"
+               },
+               "name": {
+                  "type": "string",
+                  "pattern": "^[a-z0-9_]+:[a-z0-9_.]+$",
+                  "description": "display name. A key of i18n/en.json"
+               },
+               "description": {
+                  "type": "string",
+                  "pattern": "^[a-z0-9_]+:[a-z0-9_.]+$",
+                  "description": "A key of i18n/en.json"
+               },
+               "utensil": {
+                  "type": "string",
+                  "enum": [
+                     "spit",
+                     "pot"
+                  ],
+                  "description": "spit (roasts) or pot (boils and stews; needs a pot hung on the fire)"
+               },
+               "seconds": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 3600,
+                  "description": "world seconds over a lit fire until it is done"
+               },
+               "seconds_per_sip": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 600,
+                  "description": "boiling: extra world seconds per sip of water"
+               },
+               "burn_s": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 3600,
+                  "description": "world seconds a done dish may stay before it burns (0: never)"
+               },
+               "inputs": {
+                  "description": "[{item, count}] put on the fire at the start"
+               },
+               "outputs": {
+                  "description": "[{item, count}] taken off once done"
+               },
+               "water": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 16,
+                  "description": "sips of fresh water it needs"
+               },
+               "sea": {
+                  "type": "boolean",
+                  "description": "needs sea water: the fire stands near the sea; inputs may be empty"
+               },
+               "boil": {
+                  "type": "boolean",
+                  "description": "boils the water of a vessel clean instead of cooking items"
+               }
+            },
+            "required": [
+               "id",
+               "name",
+               "utensil",
+               "seconds"
+            ]
+         }
+      },
+      "core:effect": {
+         "type": "array",
+         "description": "A timed effect on a player (buff or debuff): its duration, stacking and vitals modifiers.",
+         "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+               "id": {
+                  "type": "string",
+                  "pattern": "^[a-z0-9_]+:[a-z0-9_.]+$"
+               },
+               "name": {
+                  "type": "string",
+                  "pattern": "^[a-z0-9_]+:[a-z0-9_.]+$",
+                  "description": "display name. A key of i18n/en.json"
+               },
+               "description": {
+                  "type": "string",
+                  "pattern": "^[a-z0-9_]+:[a-z0-9_.]+$",
+                  "description": "A key of i18n/en.json"
+               },
+               "duration_s": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 864000,
+                  "description": "seconds one application lasts at the usual pace (2400: one world day)"
+               },
+               "stacking": {
+                  "type": "string",
+                  "enum": [
+                     "refresh",
+                     "replace",
+                     "stack"
+                  ],
+                  "description": "applied again while active: refresh the time, replace the application, or stack"
+               },
+               "max_stacks": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 10,
+                  "description": "most stacks (stacking: stack)"
+               },
+               "group": {
+                  "type": "string",
+                  "maxLength": 64,
+                  "description": "applying it ends the other effects of this group"
+               },
+               "harmful": {
+                  "type": "boolean",
+                  "description": "a debuff (shown in rust, not gold)"
+               },
+               "spares_bag": {
+                  "type": "boolean",
+                  "description": "a death under it leaves no cairn: the bag stays with the player"
+               },
+               "wound": {
+                  "type": "boolean",
+                  "description": "a wound dressing ends it"
+               },
+               "blow_ends": {
+                  "type": "boolean",
+                  "description": "a blow ends it (hunger, thirst and cold do not)"
+               },
+               "health_regen": {
+                  "type": "integer",
+                  "minimum": -10000,
+                  "maximum": 10000,
+                  "description": "health per tick (negative drains)"
+               },
+               "stamina_regen_milli": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 5000,
+                  "description": "share of the stamina regen, 1000 = unchanged"
+               },
+               "stamina_max": {
+                  "type": "integer",
+                  "minimum": -90000,
+                  "maximum": 0,
+                  "description": "stamina ceiling lowered by this much"
+               },
+               "warmth_mc": {
+                  "type": "integer",
+                  "minimum": -30000,
+                  "maximum": 30000,
+                  "description": "milli-degrees C added to the felt temperature"
+               },
+               "satiety_drain_milli": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 5000,
+                  "description": "share of the hunger drain, 1000 = unchanged"
+               },
+               "land_find_milli": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 5000,
+                  "description": "share of the chance of a land's find when gathering, 1000 = unchanged"
+               },
+               "icon": {
+                  "type": "string",
+                  "maxLength": 128,
+                  "description": "a picture of the game's: icons/effects/<name>.png (presentation only)"
+               }
+            },
+            "required": [
+               "id",
+               "name",
+               "duration_s"
+            ]
+         }
+      },
+      "core:errand": {
+         "type": "array",
+         "description": "A favour a settlement's people ask for: goods wanted, the thanks given for them, and what they say.",
+         "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+               "id": {
+                  "type": "string",
+                  "pattern": "^[a-z0-9_]+:[a-z0-9_.]+$"
+               },
+               "text": {
+                  "type": "string",
+                  "pattern": "^[a-z0-9_]+:[a-z0-9_.]+$",
+                  "description": "what the yard's trader says. A key of i18n/en.json"
+               },
+               "yard": {
+                  "type": "string",
+                  "enum": [
+                     "any",
+                     "coast",
+                     "inland"
+                  ],
+                  "description": "the yards that ask it"
+               },
+               "not_in": {
+                  "type": "array",
+                  "items": {
+                     "type": "string"
+                  },
+                  "maxItems": 3,
+                  "description": "season ids in which nobody asks it (nothing to be had then)"
+               },
+               "need": {
+                  "type": "string",
+                  "enum": [
+                     "none",
+                     "food",
+                     "fuel",
+                     "materials",
+                     "cloth",
+                     "tools"
+                  ],
+                  "description": "the yard's store it fills; asked first when that store is low"
+               },
+               "wanted": {
+                  "description": "[{item, count}]: exactly one good, count 1..64"
+               },
+               "reward": {
+                  "description": "up to 4 {item, count} given in return, counts 1..64"
+               }
+            },
+            "required": [
+               "id",
+               "text",
+               "wanted",
+               "reward"
+            ]
+         }
+      },
+      "core:fauna": {
+         "type": "array",
+         "description": "An animal species: body, gait, senses, temper, where it spawns and what butchering yields.",
+         "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+               "id": {
+                  "type": "string",
+                  "pattern": "^[a-z0-9_]+:[a-z0-9_.]+$"
+               },
+               "name": {
+                  "type": "string",
+                  "pattern": "^[a-z0-9_]+:[a-z0-9_.]+$",
+                  "description": "display name. A key of i18n/en.json"
+               },
+               "behaviour": {
+                  "type": "string",
+                  "enum": [
+                     "prey",
+                     "predator"
+                  ],
+                  "description": "prey flees; a predator may hunt players"
+               },
+               "body_plan": {
+                  "type": "string",
+                  "enum": [
+                     "ground",
+                     "bird"
+                  ],
+                  "description": "ground or aerial locomotion"
+               },
+               "flight_min_mms": {
+                  "type": "integer",
+                  "minimum": 1000,
+                  "maximum": 30000,
+                  "description": "minimum forward flight speed in mm/s"
+               },
+               "flight_cruise_mms": {
+                  "type": "integer",
+                  "minimum": 1000,
+                  "maximum": 30000,
+                  "description": "cruise flight speed in mm/s"
+               },
+               "flight_climb_mms": {
+                  "type": "integer",
+                  "minimum": 500,
+                  "maximum": 12000,
+                  "description": "maximum climb speed in mm/s"
+               },
+               "flight_descent_mms": {
+                  "type": "integer",
+                  "minimum": 500,
+                  "maximum": 12000,
+                  "description": "maximum planned descent speed in mm/s"
+               },
+               "flight_clearance_mm": {
+                  "type": "integer",
+                  "minimum": 1200,
+                  "maximum": 20000,
+                  "description": "preferred height above ground in mm"
+               },
+               "health": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 1000000,
+                  "description": "milli-points of health"
+               },
+               "length_mm": {
+                  "type": "integer",
+                  "minimum": 100,
+                  "maximum": 6000,
+                  "description": "body length along the yaw"
+               },
+               "centre_mm": {
+                  "type": "integer",
+                  "minimum": 50,
+                  "maximum": 3000,
+                  "description": "body centre above the feet"
+               },
+               "radius_mm": {
+                  "type": "integer",
+                  "minimum": 50,
+                  "maximum": 2000,
+                  "description": "body radius"
+               },
+               "walk_mms": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 20000,
+                  "description": "walking speed (mm/s)"
+               },
+               "run_mms": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 30000,
+                  "description": "running speed (mm/s)"
+               },
+               "accel_mms2": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 200000,
+                  "description": "acceleration (mm/s^2)"
+               },
+               "turn_dps": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 2000,
+                  "description": "turn rate (degrees/s)"
+               },
+               "stride_mm": {
+                  "type": "integer",
+                  "minimum": 100,
+                  "maximum": 10000,
+                  "description": "one gait cycle (the client animates by it)"
+               },
+               "max_slope_milli": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 100000,
+                  "description": "steepest ground it walks onto (tan x 1000)"
+               },
+               "step_mm": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 3000,
+                  "description": "any rise or drop up to this is fine"
+               },
+               "sight_mm": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 200000,
+                  "description": "sees a player this close (alert)"
+               },
+               "flee_mm": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 200000,
+                  "description": "flees from a player this close"
+               },
+               "noise_walk_mm": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 200000,
+                  "description": "hears a walking player this close"
+               },
+               "noise_run_mm": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 200000,
+                  "description": "hears a sprinting player this close"
+               },
+               "graze_milli": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 1000,
+                  "description": "share of every sense radius while grazing"
+               },
+               "noise_sneak_mm": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 200000,
+                  "description": "hears a crouched player moving this close"
+               },
+               "notice_mm": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 50000,
+                  "description": "always notices a crouched player this close"
+               },
+               "fov_deg": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 360,
+                  "description": "sees a crouched player only inside this view cone"
+               },
+               "calm_ticks": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 30000,
+                  "description": "alert ticks before it calms down"
+               },
+               "flee_ticks": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 30000,
+                  "description": "least ticks of a flight"
+               },
+               "safe_mm": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 500000,
+                  "description": "a flight ends this far from every player"
+               },
+               "zigzag_deg": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 90,
+                  "description": "a flight weaves this many degrees either side"
+               },
+               "home_mm": {
+                  "type": "integer",
+                  "minimum": 1000,
+                  "maximum": 500000,
+                  "description": "wandering stays this close to where it spawned"
+               },
+               "offer_milli": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 1000,
+                  "description": "share of its flee and hearing radii for a crouched player offering feed"
+               },
+               "hunt_mm": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 200000,
+                  "description": "predator: hunts a player this close"
+               },
+               "guard_mm": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 200000,
+                  "description": "predator: hunts all day and returns inside this home radius"
+               },
+               "quarry_mm": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 200000,
+                  "description": "predator: while it hunts, wild animals with quarry this close are its prey too"
+               },
+               "quarry": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 1,
+                  "description": "1: hunting predators with quarry_mm take it for prey, and it runs from them"
+               },
+               "attack_windup_ticks": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 300,
+                  "description": "warning ticks before an attack by a lone predator"
+               },
+               "bite_damage": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 100000,
+                  "description": "predator or charger: health taken per bite or gore"
+               },
+               "bite_reach_mm": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 10000,
+                  "description": "predator or charger: reach from the body centre"
+               },
+               "bite_cooldown_ticks": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 3000,
+                  "description": "predator or charger: ticks between bites"
+               },
+               "bite_effect": {
+                  "type": "string",
+                  "pattern": "^[a-z0-9_]+:[a-z0-9_.]+$",
+                  "description": "timed effect a landed bite may leave (the draugr's rot). The id of a core:effect"
+               },
+               "bite_effect_pct": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 100,
+                  "description": "chance in 100 that a bite that did damage leaves bite_effect"
+               },
+               "enrage_pct": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 100,
+                  "description": "share in 100 of its individuals that enrage when wounded"
+               },
+               "enrage_below_milli": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 1000,
+                  "description": "enraged below this share of its health"
+               },
+               "enrage_damage_milli": {
+                  "type": "integer",
+                  "minimum": 1000,
+                  "maximum": 5000,
+                  "description": "enraged: bite damage multiplier"
+               },
+               "enrage_speed_milli": {
+                  "type": "integer",
+                  "minimum": 1000,
+                  "maximum": 3000,
+                  "description": "enraged: hunting run speed multiplier"
+               },
+               "enrage_scale_milli": {
+                  "type": "integer",
+                  "minimum": 1000,
+                  "maximum": 2000,
+                  "description": "enraged: drawn size multiplier"
+               },
+               "regen_delay_ticks": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 100000,
+                  "description": "mends itself after this long unhurt (with regen_milli)"
+               },
+               "regen_milli": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 1000,
+                  "description": "share of its health mended each second once unhurt that long (0 = never)"
+               },
+               "vuln_chop_milli": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 5000,
+                  "description": "what a cutting blow keeps of its damage"
+               },
+               "vuln_blunt_milli": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 5000,
+                  "description": "what a blunt blow keeps of its damage"
+               },
+               "vuln_pierce_milli": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 5000,
+                  "description": "what a piercing blow, an arrow or a thrown spear keeps"
+               },
+               "vuln_iron_milli": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 5000,
+                  "description": "multiplier of an iron weapon's blow on top (the barrow dead)"
+               },
+               "slam_damage": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 100000,
+                  "description": "boss: health a slam takes from everyone in its circle (0 = no boss)"
+               },
+               "slam_radius_mm": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 10000,
+                  "description": "boss: radius of the slam's circle"
+               },
+               "slam_leap_mm": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 20000,
+                  "description": "boss: the farthest it springs before the slam lands (0 = none)"
+               },
+               "slam_air_ticks": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 60,
+                  "description": "boss: ticks in the air of that spring"
+               },
+               "rush_daze_ticks": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 600,
+                  "description": "boss: the leap is a rush along the ground, and running into something solid dazes it this long (0 = it springs)"
+               },
+               "slam_ahead_mm": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 10000,
+                  "description": "boss: the circle's centre before the body"
+               },
+               "slam_windup_ticks": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 300,
+                  "description": "boss: warning ticks before the slam meets the ground"
+               },
+               "slam_ticks": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 600,
+                  "description": "boss: ticks of the whole slam, windup and recovery"
+               },
+               "slam_cooldown_ticks": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 3000,
+                  "description": "boss: ticks between slams"
+               },
+               "call_ticks": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 600,
+                  "description": "boss: ticks it stands calling the dead (0 = never calls)"
+               },
+               "call_first_milli": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 1000,
+                  "description": "boss: the first call comes below this share of its health"
+               },
+               "call_second_milli": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 1000,
+                  "description": "boss: and the second below this one"
+               },
+               "flee_health_milli": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 1000,
+                  "description": "flees below this share of its health"
+               },
+               "hunger_ticks": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 1000000,
+                  "description": "predator: hunts by day too after this long unfed (0 = never)"
+               },
+               "provoked_ticks": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 30000,
+                  "description": "predator or charger: chases whoever hit it for this long"
+               },
+               "pack_mm": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 100000,
+                  "description": "an alarm or a hunt spreads to its kind (or its group) this close"
+               },
+               "charge_mm": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 100000,
+                  "description": "prey: charges a player this close who hit or cornered it (0 = never)"
+               },
+               "overshoot_mm": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 20000,
+                  "description": "charger: runs on this far past the player after a gore"
+               },
+               "ring_mm": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 50000,
+                  "description": "pack: a hunting pack rings its target at this radius (0 = no pack)"
+               },
+               "dart_ticks": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 3000,
+                  "description": "pack: ticks between two members darting in to bite"
+               },
+               "rout_alive_milli": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 1000,
+                  "description": "pack: routs once fewer than this share of its members live"
+               },
+               "rout_health_milli": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 1000,
+                  "description": "pack: routs once its health falls under this share of full"
+               },
+               "rout_ticks": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 30000,
+                  "description": "pack: a routed pack leaves players alone this long"
+               },
+               "torch_mm": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 50000,
+                  "description": "pack: keeps this far off a player holding a lit torch (0 = no fear)"
+               },
+               "fire_mm": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 100000,
+                  "description": "predator: backs away from a lit fire this close (0 = no fear)"
+               },
+               "fire_test_ticks": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 30000,
+                  "description": "pack: at night a hungry pack tests a torch about this often (0 = never)"
+               },
+               "fire_test_hunger_ticks": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 1000000,
+                  "description": "pack: ticks without a bite before it tests a torch (0 = any)"
+               },
+               "fire_hold_ticks": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 30000,
+                  "description": "pack: leaves a ring round a fire or torch after this long (0 = never; by day at once)"
+               },
+               "fire_leave_ticks": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 30000,
+                  "description": "pack: having left a fire or torch it stays away this long"
+               },
+               "young": {
+                  "type": "string",
+                  "pattern": "^[a-z0-9_]+:[a-z0-9_.]+$",
+                  "description": "species of the young an adult spawns with (none: no young). The id of a core:fauna"
+               },
+               "young_min": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 8,
+                  "description": "fewest young an adult spawns with"
+               },
+               "young_max": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 8,
+                  "description": "most young an adult spawns with"
+               },
+               "spawn_weight": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 10000,
+                  "description": "relative chance to spawn where the habitat fits"
+               },
+               "fallback_spawn_milli": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 1000,
+                  "description": "spawn chance on suitable ground when the primary roll is empty, per thousand"
+               },
+               "night_weight_milli": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 10000,
+                  "description": "weight multiplier at night"
+               },
+               "winter_weight_milli": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 10000,
+                  "description": "weight multiplier in the deepest winter"
+               },
+               "winter_young_milli": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 1000,
+                  "description": "fraction of the usual litter in the deepest winter"
+               },
+               "group_min": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 12,
+                  "description": "smallest herd or pack"
+               },
+               "group_max": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 12,
+                  "description": "largest herd or pack"
+               },
+               "max_near": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 64,
+                  "description": "at most this many alive near one player (0 = no own cap)"
+               },
+               "materials": {
+                  "type": "array",
+                  "items": {
+                     "type": "string"
+                  },
+                  "maxItems": 8,
+                  "description": "top materials it spawns on"
+               },
+               "alt_min_cm": {
+                  "type": "integer",
+                  "minimum": -5000,
+                  "maximum": 80000,
+                  "description": "lowest spawn ground above sea level"
+               },
+               "alt_max_cm": {
+                  "type": "integer",
+                  "minimum": -5000,
+                  "maximum": 80000,
+                  "description": "highest spawn ground"
+               },
+               "slope_max_milli": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 100000,
+                  "description": "steepest spawn ground"
+               },
+               "wander_milli": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 900,
+                  "description": "summers high and winters low: this much commoner there, and rarer at the other end (0 = stays)"
+               },
+               "wander_low_cm": {
+                  "type": "integer",
+                  "minimum": -5000,
+                  "maximum": 80000,
+                  "description": "the winter ground: this high and below"
+               },
+               "wander_high_cm": {
+                  "type": "integer",
+                  "minimum": -5000,
+                  "maximum": 80000,
+                  "description": "the summer ground: this high and above"
+               },
+               "trees_min": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 1000,
+                  "description": "trees within the habitat radius, at least"
+               },
+               "trees_max": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 1000,
+                  "description": "trees within the habitat radius, at most"
+               },
+               "cover_min": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 1000,
+                  "description": "shrubs and ground cover within the habitat radius, at least"
+               },
+               "upland_cm": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 80000,
+                  "description": "also spawns without trees at or above this altitude (0 = no)"
+               },
+               "corpse_ticks": {
+                  "type": "integer",
+                  "minimum": 30,
+                  "maximum": 1000000,
+                  "description": "a corpse lasts this long unbutchered"
+               },
+               "apparition_ticks": {
+                  "type": "integer",
+                  "minimum": 150,
+                  "maximum": 3600,
+                  "description": "lifespan of an authored bird apparition"
+               },
+               "yields": {
+                  "description": "[{item, count}] given by butchering"
+               },
+               "season_yields": {
+                  "description": "[{season, item, count}] added to the yields in that season"
+               },
+               "butcher_tag": {
+                  "type": "string",
+                  "maxLength": 32,
+                  "description": "item tag the butcher must carry (\"\" = bare hands)"
+               },
+               "look": {
+                  "type": "string",
+                  "maxLength": 64,
+                  "description": "client mesh archetype (presentation only)"
+               }
+            },
+            "required": [
+               "id",
+               "name",
+               "behaviour",
+               "materials",
+               "yields"
+            ]
+         }
+      },
+      "core:festival": {
+         "type": "array",
+         "description": "A festival: a window of the year from a moment of one day to a moment of another (wrapping the year's end).",
+         "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+               "id": {
+                  "type": "string",
+                  "pattern": "^[a-z0-9_]+:[a-z0-9_.]+$"
+               },
+               "name": {
+                  "type": "string",
+                  "pattern": "^[a-z0-9_]+:[a-z0-9_.]+$",
+                  "description": "display name. A key of i18n/en.json"
+               },
+               "desc": {
+                  "type": "string",
+                  "pattern": "^[a-z0-9_]+:[a-z0-9_.]+$",
+                  "description": "one line for the notice when it begins. A key of i18n/en.json"
+               },
+               "rune": {
+                  "type": "string",
+                  "maxLength": 16,
+                  "description": "its rune on the HUD chip and the notice"
+               },
+               "from_day": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 400,
+                  "description": "the day of the year it opens"
+               },
+               "from": {
+                  "type": "string",
+                  "maxLength": 8,
+                  "description": "HH:MM, sunrise or sunset of from_day"
+               },
+               "to_day": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 400,
+                  "description": "the day of the year it closes"
+               },
+               "to": {
+                  "type": "string",
+                  "maxLength": 8,
+                  "description": "HH:MM (24:00 = the day's end), sunrise or sunset of to_day"
+               }
+            },
+            "required": [
+               "id",
+               "name",
+               "desc",
+               "from_day",
+               "from",
+               "to_day",
+               "to"
+            ]
+         }
+      },
+      "core:fish": {
+         "type": "array",
+         "description": "A fish species: the item caught, its waters and depths, how common, its size, how it gets away.",
+         "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+               "id": {
+                  "type": "string",
+                  "pattern": "^[a-z0-9_]+:[a-z0-9_.]+$"
+               },
+               "item": {
+                  "type": "string",
+                  "pattern": "^[a-z0-9_]+:[a-z0-9_.]+$",
+                  "description": "the core:item a catch gives. The id of a core:item"
+               },
+               "cut": {
+                  "type": "string",
+                  "pattern": "^[a-z0-9_]+:[a-z0-9_.]+$",
+                  "description": "what a heavy one gives besides, by its weight over the item's own. The id of a core:item"
+               },
+               "waters": {
+                  "type": "array",
+                  "items": {
+                     "type": "string"
+                  },
+                  "maxItems": 3,
+                  "description": "river, lake, sea"
+               },
+               "min_depth_mm": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 100000,
+                  "description": "bites only over this much water"
+               },
+               "max_depth_mm": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 1000000,
+                  "description": "and at most this much (0: no limit)"
+               },
+               "weight_river": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 1000,
+                  "description": "how common in rivers"
+               },
+               "weight_lake": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 1000,
+                  "description": "how common in lakes"
+               },
+               "weight_sea": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 1000,
+                  "description": "how common in the sea"
+               },
+               "grams_min": {
+                  "type": "integer",
+                  "minimum": 10,
+                  "maximum": 100000,
+                  "description": "the smallest catch"
+               },
+               "grams_max": {
+                  "type": "integer",
+                  "minimum": 10,
+                  "maximum": 100000,
+                  "description": "the largest catch"
+               },
+               "strength_milli": {
+                  "type": "integer",
+                  "minimum": 100,
+                  "maximum": 3000,
+                  "description": "how hard it pulls for its weight"
+               },
+               "active": {
+                  "type": "string",
+                  "enum": [
+                     "any",
+                     "day",
+                     "dawn_dusk",
+                     "night"
+                  ],
+                  "description": "the hours it bites best"
+               },
+               "season_pct": {
+                  "description": "{season id: weight percent 0 .. 400}; missing seasons 100"
+               },
+               "shoal_least": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 32,
+                  "description": "fish in the smallest school seen"
+               },
+               "shoal_most": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 32,
+                  "description": "and in the largest"
+               },
+               "shoal_radius_mm": {
+                  "type": "integer",
+                  "minimum": 500,
+                  "maximum": 12000,
+                  "description": "the circle a school roams"
+               },
+               "shoal_depth_mm": {
+                  "type": "integer",
+                  "minimum": 300,
+                  "maximum": 100000,
+                  "description": "the least water a school swims in"
+               },
+               "shoal_pace_milli": {
+                  "type": "integer",
+                  "minimum": 10,
+                  "maximum": 500,
+                  "description": "how fast it goes round, thousandths of a radian per second"
+               },
+               "shoal_low": {
+                  "type": "boolean",
+                  "description": "keeps near the bed"
+               },
+               "length_min_mm": {
+                  "type": "integer",
+                  "minimum": 50,
+                  "maximum": 5000,
+                  "description": "the shortest fish of a school"
+               },
+               "length_max_mm": {
+                  "type": "integer",
+                  "minimum": 50,
+                  "maximum": 5000,
+                  "description": "the longest"
+               }
+            },
+            "required": [
+               "id",
+               "item",
+               "waters",
+               "grams_min",
+               "grams_max"
+            ]
+         }
+      },
+      "core:flora": {
+         "type": "array",
+         "description": "A plant or natural prop scattered over the world (trees, shrubs, ground cover, rocks, driftwood).",
+         "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+               "id": {
+                  "type": "string",
+                  "pattern": "^[a-z0-9_]+:[a-z0-9_.]+$"
+               },
+               "name": {
+                  "type": "string",
+                  "pattern": "^[a-z0-9_]+:[a-z0-9_.]+$",
+                  "description": "display name. A key of i18n/en.json"
+               },
+               "kind": {
+                  "type": "string",
+                  "enum": [
+                     "tree",
+                     "shrub",
+                     "ground",
+                     "rock",
+                     "driftwood"
+                  ]
+               },
+               "layer": {
+                  "type": "string",
+                  "enum": [
+                     "large",
+                     "small"
+                  ],
+                  "description": "large: 3.2 m slot grid, small: 1.6 m grid"
+               },
+               "density_milli": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 1000,
+                  "description": "chance per slot where every rule holds"
+               },
+               "alt_min_cm": {
+                  "type": "integer",
+                  "minimum": -5000,
+                  "maximum": 80000,
+                  "description": "lowest ground above sea level"
+               },
+               "alt_max_cm": {
+                  "type": "integer",
+                  "minimum": -5000,
+                  "maximum": 80000
+               },
+               "slope_min_milli": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 100000,
+                  "description": "ground slope as tan x 1000"
+               },
+               "slope_max_milli": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 100000
+               },
+               "materials": {
+                  "type": "array",
+                  "items": {
+                     "type": "string"
+                  },
+                  "maxItems": 8,
+                  "description": "top materials it grows on"
+               },
+               "snow_margin_m": {
+                  "type": "integer",
+                  "minimum": -1000,
+                  "maximum": 1000,
+                  "description": "must lie this far below the snow line"
+               },
+               "moisture_min_milli": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 1000,
+                  "description": "normalised drainage x 1000"
+               },
+               "moisture_max_milli": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 1000
+               },
+               "shore_wetness_min": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 15,
+                  "description": "minimum riverbank or lake-shore contact; 0 = any"
+               },
+               "cluster_m": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 1024,
+                  "description": "patch noise wavelength; 0 = no patches"
+               },
+               "cluster_cut_milli": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 999,
+                  "description": "patch noise below this is empty"
+               },
+               "scale_min_milli": {
+                  "type": "integer",
+                  "minimum": 100,
+                  "maximum": 5000
+               },
+               "scale_max_milli": {
+                  "type": "integer",
+                  "minimum": 100,
+                  "maximum": 5000
+               },
+               "height_mm": {
+                  "type": "integer",
+                  "minimum": 50,
+                  "maximum": 60000,
+                  "description": "nominal height at scale 1"
+               },
+               "radius_mm": {
+                  "type": "integer",
+                  "minimum": 10,
+                  "maximum": 10000,
+                  "description": "trunk or footprint radius at scale 1"
+               },
+               "yields": {
+                  "type": "array",
+                  "items": {
+                     "type": "string"
+                  },
+                  "maxItems": 8,
+                  "description": "item ids a future gathering step gives"
+               },
+               "strike_work": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 1000000,
+                  "description": "work to extract it at scale 1; 0 = no strike"
+               },
+               "strike_tools": {
+                  "type": "string",
+                  "enum": [
+                     "mine",
+                     "mine_or_dig",
+                     "dig",
+                     "cut"
+                  ],
+                  "description": "tool work accepted for extraction"
+               },
+               "strike_bonus": {
+                  "type": "string",
+                  "maxLength": 128,
+                  "description": "an item a break may add (core:item id)"
+               },
+               "strike_bonus_milli": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 1000,
+                  "description": "chance per roll (two rolls) of the bonus item"
+               },
+               "gather_bonus": {
+                  "type": "string",
+                  "maxLength": 128,
+                  "description": "an item gathering may add (core:item id)"
+               },
+               "gather_bonus_milli": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 1000,
+                  "description": "chance, fixed per prop, of the gather bonus"
+               },
+               "gather_second": {
+                  "type": "string",
+                  "maxLength": 128,
+                  "description": "a second item gathering may add (core:item id)"
+               },
+               "gather_second_milli": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 1000,
+                  "description": "chance, fixed per prop, of the second item"
+               },
+               "reap_tag": {
+                  "type": "string",
+                  "maxLength": 64,
+                  "description": "item tag of the tool that reaps it"
+               },
+               "reap_item": {
+                  "type": "string",
+                  "maxLength": 128,
+                  "description": "what gathering adds with that tool in the bag, outside winter (core:item id)"
+               },
+               "reap_count": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 8,
+                  "description": "how many of it"
+               },
+               "season_times": {
+                  "description": "{yielded item: {season id: times 0 .. 4}}; missing: once"
+               },
+               "regrow_days": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 1000,
+                  "description": "days until a gathered one is back; 0 = never"
+               },
+               "stands_in": {
+                  "type": "array",
+                  "items": {
+                     "type": "string"
+                  },
+                  "maxItems": 8,
+                  "description": "season ids it stands in; empty = all year"
+               },
+               "overlay": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 2,
+                  "description": "1: legacy overlay roll; 2: separate roll for still-vacant small slots"
+               },
+               "look": {
+                  "type": "string",
+                  "maxLength": 64,
+                  "description": "client mesh archetype (presentation only)"
+               }
+            },
+            "required": [
+               "id",
+               "name",
+               "kind",
+               "layer",
+               "density_milli",
+               "materials",
+               "height_mm",
+               "radius_mm"
+            ]
+         }
+      },
+      "core:food": {
+         "type": "array",
+         "description": "Something a player can eat: the item and what a unit gives (milli-points of satiety, health, hydration) and an optional timed effect.",
+         "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+               "id": {
+                  "type": "string",
+                  "pattern": "^[a-z0-9_]+:[a-z0-9_.]+$"
+               },
+               "item": {
+                  "type": "string",
+                  "pattern": "^[a-z0-9_]+:[a-z0-9_.]+$",
+                  "description": "the core:item eaten. The id of a core:item"
+               },
+               "satiety": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 100000,
+                  "description": "satiety per unit"
+               },
+               "health": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 100000,
+                  "description": "health per unit"
+               },
+               "hydration": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 100000,
+                  "description": "hydration per unit (broths and stews)"
+               },
+               "effect": {
+                  "type": "string",
+                  "pattern": "^[a-z0-9_]+:[a-z0-9_.]+$",
+                  "description": "timed effect eating it grants (meals). The id of a core:effect"
+               }
+            },
+            "required": [
+               "id",
+               "item",
+               "satiety"
+            ]
+         }
+      },
+      "core:gait": {
+         "type": "array",
+         "description": "A player's gaits and stance: walk, jog, sprint and crouch speeds, the crouched height, wading.",
+         "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+               "id": {
+                  "type": "string",
+                  "pattern": "^[a-z0-9_]+:[a-z0-9_.]+$"
+               },
+               "walk_mms": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 20000,
+                  "description": "walk speed (walk toggle), mm/s"
+               },
+               "jog_mms": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 20000,
+                  "description": "jog speed (the default gait), mm/s"
+               },
+               "sprint_mms": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 20000,
+                  "description": "sprint speed (spends stamina), mm/s"
+               },
+               "crouch_mms": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 20000,
+                  "description": "crouched speed, mm/s"
+               },
+               "crouch_height_mm": {
+                  "type": "integer",
+                  "minimum": 700,
+                  "maximum": 1800,
+                  "description": "height of the crouched body (standing is 1800)"
+               },
+               "wade_milli": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 2000,
+                  "description": "speed share while wading on plain ground"
+               },
+               "wade_depth_mm": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 2000,
+                  "description": "feet this far under a water surface wade"
+               },
+               "winter_snow_milli": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 2000,
+                  "description": "speed share where the winter's snow lies deep"
+               },
+               "dodge_mms": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 20000,
+                  "description": "speed of a spring aside, mm/s"
+               },
+               "dodge_rise_mms": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 5000,
+                  "description": "upward speed of it, which sets how long it lasts, mm/s"
+               }
+            },
+            "required": [
+               "id"
+            ]
+         }
+      },
+      "core:ground": {
+         "type": "array",
+         "description": "Ground that changes the gait speed: matched by biome, top material and fresh-water depth.",
+         "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+               "id": {
+                  "type": "string",
+                  "pattern": "^[a-z0-9_]+:[a-z0-9_.]+$"
+               },
+               "priority": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 1000,
+                  "description": "lower is tried first (ties: id order)"
+               },
+               "biome": {
+                  "type": "string",
+                  "enum": [
+                     "any",
+                     "ocean",
+                     "coastal_plains",
+                     "temperate_forest",
+                     "boreal_forest",
+                     "wetland_valley",
+                     "alpine_tundra",
+                     "snowy_peaks",
+                     "archipelago_coast"
+                  ],
+                  "description": "the biome under the feet, or any"
+               },
+               "material": {
+                  "type": "string",
+                  "enum": [
+                     "any",
+                     "stone",
+                     "dirt",
+                     "grass",
+                     "sand",
+                     "gravel",
+                     "snow",
+                     "cliff_rock"
+                  ],
+                  "description": "the top material of the column, or any"
+               },
+               "water": {
+                  "type": "boolean",
+                  "description": "true: needs fresh water over the ground within the depths"
+               },
+               "water_min_mm": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 10000,
+                  "description": "least water depth over the ground (with water)"
+               },
+               "water_max_mm": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 10000,
+                  "description": "most water depth over the ground (with water)"
+               },
+               "speed_milli": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 2000,
+                  "description": "gait speed share on this ground"
+               },
+               "rain_speed_milli": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 2000,
+                  "description": "gait speed in heavy rain, or zero to keep dry footing speed"
+               }
+            },
+            "required": [
+               "id",
+               "speed_milli"
+            ]
+         }
+      },
+      "core:item": {
+         "type": "array",
+         "description": "Something a player can carry: display name, stack size, weight, tags and durability.",
+         "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+               "id": {
+                  "type": "string",
+                  "pattern": "^[a-z0-9_]+:[a-z0-9_.]+$"
+               },
+               "name": {
+                  "type": "string",
+                  "pattern": "^[a-z0-9_]+:[a-z0-9_.]+$",
+                  "description": "display name. A key of i18n/en.json"
+               },
+               "description": {
+                  "type": "string",
+                  "pattern": "^[a-z0-9_]+:[a-z0-9_.]+$",
+                  "description": "A key of i18n/en.json"
+               },
+               "stack_max": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 9999,
+                  "description": "largest stack in one slot"
+               },
+               "weight_g": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 1000000,
+                  "description": "grams per unit"
+               },
+               "category": {
+                  "type": "string",
+                  "enum": [
+                     "material",
+                     "tool",
+                     "light",
+                     "placeable",
+                     "food",
+                     "misc"
+                  ],
+                  "description": "inventory grouping: material, tool, light, placeable, food, misc"
+               },
+               "tags": {
+                  "type": "array",
+                  "items": {
+                     "type": "string"
+                  },
+                  "maxItems": 16,
+                  "description": "lower-case labels, e.g. tool, stone"
+               },
+               "icon": {
+                  "type": "string",
+                  "maxLength": 128,
+                  "description": "icon asset path (presentation only)"
+               },
+               "salvage_returns": {
+                  "description": "[{item, count}] recovered from one unworn unit, or absent"
+               },
+               "salvage_station": {
+                  "type": "string",
+                  "enum": [
+                     "none",
+                     "workbench",
+                     "fire",
+                     "forge"
+                  ],
+                  "description": "required station for salvage, defaults to none"
+               },
+               "durability": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 100000,
+                  "description": "uses (swings, strikes, cuts) until it is worn out and needs mending; 0 never wears"
+               },
+               "fresh_hours": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 100000,
+                  "description": "world hours it keeps in a bag in summer; 0 never spoils"
+               },
+               "spoils_to": {
+                  "type": "string",
+                  "pattern": "^[a-z0-9_]+:[a-z0-9_.]+$",
+                  "description": "the item it turns into when fresh_hours are over"
+               }
+            },
+            "required": [
+               "id",
+               "name"
+            ]
+         }
+      },
+      "core:kit": {
+         "type": "array",
+         "description": "An admin kit: a named list of items given at once, all or nothing (core:admin.kit).",
+         "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+               "id": {
+                  "type": "string",
+                  "pattern": "^[a-z0-9_]+:[a-z0-9_.]+$"
+               },
+               "name": {
+                  "type": "string",
+                  "pattern": "^[a-z0-9_]+:[a-z0-9_.]+$",
+                  "description": "display name. A key of i18n/en.json"
+               },
+               "items": {
+                  "description": "[{item, count}] given by core:admin.kit"
+               }
+            },
+            "required": [
+               "id",
+               "name",
+               "items"
+            ]
+         }
+      },
+      "core:livestock": {
+         "type": "array",
+         "description": "An animal species that can be kept: its feed, its product and its young.",
+         "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+               "id": {
+                  "type": "string",
+                  "pattern": "^[a-z0-9_]+:[a-z0-9_.]+$"
+               },
+               "species": {
+                  "type": "string",
+                  "pattern": "^[a-z0-9_]+:[a-z0-9_.]+$",
+                  "description": "the grown animal. The id of a core:fauna"
+               },
+               "young": {
+                  "type": "string",
+                  "pattern": "^[a-z0-9_]+:[a-z0-9_.]+$",
+                  "description": "its young (none: it never breeds). The id of a core:fauna"
+               },
+               "feed": {
+                  "type": "array",
+                  "items": {
+                     "type": "string"
+                  },
+                  "maxItems": 8,
+                  "description": "items it eats"
+               },
+               "tame_feeds": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 20,
+                  "description": "feeds from the hand before a wild one is kept"
+               },
+               "grazes": {
+                  "type": "boolean",
+                  "description": "feeds itself outside winter"
+               },
+               "product": {
+                  "type": "string",
+                  "pattern": "^[a-z0-9_]+:[a-z0-9_.]+$",
+                  "description": "the item a fed, grown one gives"
+               },
+               "product_count": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 16,
+                  "description": "how many at a time"
+               },
+               "product_days": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 60,
+                  "description": "fed days between two"
+               },
+               "litter": {
+                  "type": "string",
+                  "pattern": "^[a-z0-9_]+:[a-z0-9_.]+$",
+                  "description": "what is raked up with the product, when the bag has room"
+               },
+               "litter_count": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 16,
+                  "description": "how many of it"
+               },
+               "tool_tag": {
+                  "type": "string",
+                  "maxLength": 32,
+                  "description": "item tag of the tool that takes the product (\"\": bare hands)"
+               },
+               "wild_tag": {
+                  "type": "string",
+                  "maxLength": 32,
+                  "description": "item tag of the tool that also takes it from a wild one (\"\": none does)"
+               },
+               "milk": {
+                  "type": "string",
+                  "pattern": "^[a-z0-9_]+:[a-z0-9_.]+$",
+                  "description": "the milk a fed, grown one gives each day outside winter"
+               },
+               "milk_count": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 16,
+                  "description": "how much of it"
+               },
+               "milk_tag": {
+                  "type": "string",
+                  "maxLength": 32,
+                  "description": "item tag of the vessel it is milked into"
+               },
+               "guards": {
+                  "type": "boolean",
+                  "description": "grown, it goes for what attacks its keeper or its home"
+               },
+               "wild": {
+                  "type": "string",
+                  "pattern": "^[a-z0-9_]+:[a-z0-9_.]+$",
+                  "description": "what a grown one is again when it goes wild (none: what it is). The id of a core:fauna"
+               },
+               "breed_days": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 120,
+                  "description": "fed days with a mate before young (0: never)"
+               },
+               "grow_days": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 120,
+                  "description": "fed days before a young one is grown"
+               },
+               "crowd": {
+                  "type": "integer",
+                  "minimum": 2,
+                  "maximum": 32,
+                  "description": "no young while this many of its kind are kept around it"
+               }
+            },
+            "required": [
+               "id",
+               "species",
+               "feed"
+            ]
+         }
+      },
+      "core:notice_kind": {
+         "type": "array",
+         "description": "A short on-screen notice shown when an event is raised.",
+         "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+               "id": {
+                  "type": "string",
+                  "pattern": "^[a-z0-9_]+:[a-z0-9_.]+$"
+               },
+               "text": {
+                  "type": "string",
+                  "pattern": "^[a-z0-9_]+:[a-z0-9_.]+$",
+                  "description": "notice text. A key of i18n/en.json"
+               },
+               "on": {
+                  "type": "string",
+                  "pattern": "^[a-z0-9_]+:[a-z0-9_.]+$",
+                  "description": "event id that shows it. The id of a core:event"
+               },
+               "look": {
+                  "type": "string",
+                  "enum": [
+                     "plain",
+                     "runic"
+                  ]
+               },
+               "duration_ms": {
+                  "type": "integer",
+                  "minimum": 500,
+                  "maximum": 60000
+               }
+            },
+            "required": [
+               "id",
+               "text",
+               "on"
+            ]
+         }
+      },
+      "core:piece": {
+         "type": "array",
+         "description": "A building piece or crafting station: shape, size, cost, refund, snapping and station.",
+         "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+               "id": {
+                  "type": "string",
+                  "pattern": "^[a-z0-9_]+:[a-z0-9_.]+$"
+               },
+               "name": {
+                  "type": "string",
+                  "pattern": "^[a-z0-9_]+:[a-z0-9_.]+$",
+                  "description": "display name. A key of i18n/en.json"
+               },
+               "description": {
+                  "type": "string",
+                  "pattern": "^[a-z0-9_]+:[a-z0-9_.]+$",
+                  "description": "A key of i18n/en.json"
+               },
+               "shape": {
+                  "type": "string",
+                  "enum": [
+                     "floor",
+                     "wall",
+                     "doorway",
+                     "roof",
+                     "post",
+                     "beam",
+                     "campfire",
+                     "workbench",
+                     "chest",
+                     "bed",
+                     "garden",
+                     "hive",
+                     "snare",
+                     "barrel",
+                     "bloomery",
+                     "forge",
+                     "stone_foundation",
+                     "stairs",
+                     "window",
+                     "fence",
+                     "bench",
+                     "lean_to",
+                     "door",
+                     "gate",
+                     "standing_torch",
+                     "wall_torch",
+                     "chimney_hearth",
+                     "gable",
+                     "charcoal_clamp",
+                     "loom",
+                     "rain_catcher",
+                     "settlement_house",
+                     "monument",
+                     "well",
+                     "trough",
+                     "ward_stone",
+                     "ornament",
+                     "quern",
+                     "drying_rack",
+                     "tafl_table",
+                     "half_gable",
+                     "lamp",
+                     "table",
+                     "archery_butt",
+                     "fish_trap",
+                     "lifting_stones",
+                     "beacon",
+                     "scarecrow",
+                     "arms_rack",
+                     "wall_hanging"
+                  ],
+                  "description": "geometry archetype shared by rendering and collision"
+               },
+               "size_x_mm": {
+                  "type": "integer",
+                  "minimum": 100,
+                  "maximum": 16400,
+                  "description": "local width (across)"
+               },
+               "size_y_mm": {
+                  "type": "integer",
+                  "minimum": 50,
+                  "maximum": 8000,
+                  "description": "local height (up)"
+               },
+               "size_z_mm": {
+                  "type": "integer",
+                  "minimum": 100,
+                  "maximum": 10800,
+                  "description": "local depth"
+               },
+               "cost": {
+                  "description": "[{item, count}] taken from the placer's inventory"
+               },
+               "refund_milli": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 1000,
+                  "description": "share of each cost entry a deconstruct returns"
+               },
+               "snap_mm": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 4000,
+                  "description": "grid step relative to a neighbouring piece; 0 = free"
+               },
+               "station": {
+                  "type": "string",
+                  "enum": [
+                     "none",
+                     "workbench",
+                     "fire",
+                     "forge"
+                  ],
+                  "description": "crafting station the piece provides"
+               },
+               "station_radius_mm": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 20000,
+                  "description": "how near its centre a crafter must be"
+               },
+               "order": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 99,
+                  "description": "build hotbar position"
+               },
+               "look": {
+                  "type": "string",
+                  "maxLength": 64,
+                  "description": "client mesh look (presentation only)"
+               },
+               "category": {
+                  "type": "string",
+                  "pattern": "^[a-z0-9_]+:[a-z0-9_.]+$",
+                  "description": "building catalogue group. The id of a core:build_category"
+               },
+               "catalogue_icon": {
+                  "type": "string",
+                  "pattern": "^[a-z0-9_]+:[a-z0-9_.]+$",
+                  "description": "item artwork used to identify the piece in the catalogue. The id of a core:item"
+               },
+               "storage_slots": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 64,
+                  "description": "a chest's inventory slots; 0 = not a chest"
+               },
+               "food_permille": {
+                  "type": "integer",
+                  "minimum": 100,
+                  "maximum": 1000,
+                  "description": "how fast food ages in it, 1000 as in a plain chest there"
+               },
+               "ward_mm": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 200000,
+                  "description": "a ward-stone's radius: no barrow raid on a camp within it"
+               },
+               "tent": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 1,
+                  "description": "1: a bed that is a travel tent: keeps the rain off its sleeper, no sleep in a storm"
+               },
+               "season": {
+                  "type": "string",
+                  "enum": [
+                     "none",
+                     "jol",
+                     "easter",
+                     "midsummer",
+                     "winter_nights"
+                  ],
+                  "description": "festive decoration: placeable only in this window of the real year, taken away when it closes"
+               },
+               "carved": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 1,
+                  "description": "1: a player can carve a name on it, shown when aimed at"
+               },
+               "comfort": {
+                  "type": "string",
+                  "enum": [
+                     "none",
+                     "fire",
+                     "seat",
+                     "storage",
+                     "craft",
+                     "light",
+                     "table",
+                     "bedding",
+                     "hangings"
+                  ],
+                  "description": "what the piece adds to a home's comfort near a bed"
+               }
+            },
+            "required": [
+               "id",
+               "name",
+               "shape",
+               "size_x_mm",
+               "size_y_mm",
+               "size_z_mm",
+               "cost"
+            ]
+         }
+      },
+      "core:producer": {
+         "type": "array",
+         "description": "A recipe a building piece makes over world time: inputs, outputs, time, capacity, season rates.",
+         "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+               "id": {
+                  "type": "string",
+                  "pattern": "^[a-z0-9_]+:[a-z0-9_.]+$"
+               },
+               "name": {
+                  "type": "string",
+                  "pattern": "^[a-z0-9_]+:[a-z0-9_.]+$",
+                  "description": "display name of what it makes. A key of i18n/en.json"
+               },
+               "piece": {
+                  "type": "string",
+                  "pattern": "^[a-z0-9_]+:[a-z0-9_.]+$",
+                  "description": "the core:piece that makes it. The id of a core:piece"
+               },
+               "inputs": {
+                  "description": "[{item, count}] put in per batch; none: it runs by itself"
+               },
+               "outputs": {
+                  "description": "[{item, count}] one batch gives"
+               },
+               "minutes": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 576000,
+                  "description": "world minutes per batch at a 100 % rate"
+               },
+               "capacity": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 64,
+                  "description": "batches held at once (put in and ready)"
+               },
+               "season_pct": {
+                  "description": "{season id: rate percent 0 .. 400}; missing seasons 100"
+               },
+               "offering_at": {
+                  "type": "string",
+                  "pattern": "^[a-z0-9_]+:[a-z0-9_.]+$",
+                  "description": "only accepts offerings while this festival is open. The id of a core:festival"
+               },
+               "order": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 99,
+                  "description": "the order a piece offers its recipes in"
+               },
+               "water": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 32,
+                  "description": "sips of fresh water a batch also needs"
+               },
+               "chance": {
+                  "description": "{roll_minutes, permille, game, poor_pct, camp_mm, camp_pct, water}: a batch ends at a lucky roll (a snare); water: a fish trap"
+               }
+            },
+            "required": [
+               "id",
+               "name",
+               "piece",
+               "outputs",
+               "minutes"
+            ]
+         }
+      },
+      "core:profession": {
+         "type": "array",
+         "description": "A trade of a settlement's people: their hours, what they hold and do, and what they give a visitor.",
+         "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+               "id": {
+                  "type": "string",
+                  "pattern": "^[a-z0-9_]+:[a-z0-9_.]+$"
+               },
+               "name": {
+                  "type": "string",
+                  "pattern": "^[a-z0-9_]+:[a-z0-9_.]+$",
+                  "description": "the trade's name. A key of i18n/en.json"
+               },
+               "says": {
+                  "type": "string",
+                  "pattern": "^[a-z0-9_]+:[a-z0-9_.]+$",
+                  "description": "what they say when spoken to. A key of i18n/en.json"
+               },
+               "yard": {
+                  "type": "string",
+                  "enum": [
+                     "any",
+                     "coast",
+                     "inland"
+                  ],
+                  "description": "the yards they live at"
+               },
+               "need": {
+                  "type": "string",
+                  "enum": [
+                     "none",
+                     "food",
+                     "fuel",
+                     "materials",
+                     "cloth",
+                     "tools"
+                  ],
+                  "description": "the yard's store a deal draws on"
+               },
+               "cost": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 25,
+                  "description": "how much of it"
+               },
+               "hand": {
+                  "type": "string",
+                  "pattern": "^[a-z0-9_]+:[a-z0-9_.]+$",
+                  "description": "the item in their hand"
+               },
+               "work": {
+                  "type": "string",
+                  "enum": [
+                     "hold",
+                     "whittle",
+                     "chop",
+                     "tend"
+                  ],
+                  "description": "what they are seen doing"
+               },
+               "from": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 23,
+                  "description": "the hour they come out"
+               },
+               "to": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 24,
+                  "description": "the hour they go in"
+               },
+               "deals": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 16,
+                  "description": "deals a day"
+               },
+               "goods": {
+                  "description": "up to 3 {item, count, price, not_in}: count 1..32, price 1..32 fish"
+               },
+               "mends": {
+                  "type": "string",
+                  "enum": [
+                     "none",
+                     "workbench",
+                     "forge"
+                  ],
+                  "description": "the station whose tools they mend"
+               },
+               "price": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 32,
+                  "description": "what a mending costs, in fish"
+               },
+               "news": {
+                  "type": "boolean",
+                  "description": "tells where an old monument stands"
+               },
+               "newcomer": {
+                  "type": "boolean",
+                  "description": "only comes to a yard that has grown by a longhouse"
+               }
+            },
+            "required": [
+               "id",
+               "name",
+               "says",
+               "hand",
+               "from",
+               "to",
+               "deals"
+            ]
+         }
+      },
+      "core:promise": {
+         "type": "array",
+         "description": "Something one of a settlement's people asks a player to give their word for, and the ways it can end.",
+         "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+               "id": {
+                  "type": "string",
+                  "pattern": "^[a-z0-9_]+:[a-z0-9_.]+$"
+               },
+               "who": {
+                  "type": "string",
+                  "pattern": "^[a-z0-9_]+:[a-z0-9_.]+$",
+                  "description": "the core:profession of the person who asks. The id of a core:profession"
+               },
+               "title": {
+                  "type": "string",
+                  "pattern": "^[a-z0-9_]+:[a-z0-9_.]+$",
+                  "description": "A key of i18n/en.json"
+               },
+               "says": {
+                  "type": "string",
+                  "pattern": "^[a-z0-9_]+:[a-z0-9_.]+$",
+                  "description": "what they ask, and why. A key of i18n/en.json"
+               },
+               "standing": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 100,
+                  "description": "the standing with the yard it takes to be asked"
+               },
+               "after": {
+                  "type": "array",
+                  "items": {
+                     "type": "string"
+                  },
+                  "maxItems": 4,
+                  "description": "promises that must have been kept first"
+               },
+               "days": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 24,
+                  "description": "days to keep it"
+               },
+               "place": {
+                  "type": "string",
+                  "enum": [
+                     "none",
+                     "runestone",
+                     "stone_ship",
+                     "sacred_circle",
+                     "barrow",
+                     "ruin"
+                  ],
+                  "description": "the kind of monument to go to first"
+               },
+               "found": {
+                  "type": "string",
+                  "pattern": "^[a-z0-9_]+:[a-z0-9_.]+$",
+                  "description": "what the player reads there; needed with a place. A key of i18n/en.json"
+               },
+               "ends": {
+                  "description": "1..3 ways to keep it"
+               }
+            },
+            "required": [
+               "id",
+               "who",
+               "title",
+               "says",
+               "ends"
+            ]
+         }
+      },
+      "core:recipe": {
+         "type": "array",
+         "description": "A crafting recipe: items consumed, items produced, the station it needs and its time.",
+         "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+               "id": {
+                  "type": "string",
+                  "pattern": "^[a-z0-9_]+:[a-z0-9_.]+$"
+               },
+               "name": {
+                  "type": "string",
+                  "pattern": "^[a-z0-9_]+:[a-z0-9_.]+$",
+                  "description": "display name. A key of i18n/en.json"
+               },
+               "inputs": {
+                  "description": "[{item, count}] consumed when the craft starts"
+               },
+               "outputs": {
+                  "description": "[{item, count}] given when the craft completes"
+               },
+               "station": {
+                  "type": "string",
+                  "enum": [
+                     "none",
+                     "workbench",
+                     "fire",
+                     "forge"
+                  ],
+                  "description": "station the player must be at: none, workbench, fire, forge"
+               },
+               "ticks": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 18000,
+                  "description": "craft time in 30 Hz sim ticks"
+               },
+               "stand_in": {
+                  "type": "string",
+                  "maxLength": 64,
+                  "description": "item tag of a carried tool that does for the station, one use an order"
+               }
+            },
+            "required": [
+               "id",
+               "name",
+               "inputs",
+               "outputs"
+            ]
+         }
+      },
+      "core:region": {
+         "type": "array",
+         "description": "A biome as a land of its own: its name and what only its ground gives.",
+         "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+               "id": {
+                  "type": "string",
+                  "pattern": "^[a-z0-9_]+:[a-z0-9_.]+$"
+               },
+               "biome": {
+                  "type": "string",
+                  "enum": [
+                     "coastal_plains",
+                     "temperate_forest",
+                     "boreal_forest",
+                     "wetland_valley",
+                     "alpine_tundra",
+                     "snowy_peaks",
+                     "archipelago_coast"
+                  ],
+                  "description": "the biome it is"
+               },
+               "find_from": {
+                  "type": "array",
+                  "items": {
+                     "type": "string"
+                  },
+                  "maxItems": 8,
+                  "description": "flora species whose gathering may give the find"
+               },
+               "find_item": {
+                  "type": "string",
+                  "pattern": "^[a-z0-9_]+:[a-z0-9_.]+$",
+                  "description": "the item only this region's ground gives"
+               },
+               "find_milli": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 1000,
+                  "description": "how many in a thousand of those props hold it"
+               },
+               "air_mc": {
+                  "type": "integer",
+                  "minimum": -20000,
+                  "maximum": 20000,
+                  "description": "added to the weather's temperature, thousandths of a degree"
+               },
+               "wind_milli": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 3000,
+                  "description": "share of the wind that reaches a body there"
+               },
+               "damp_milli": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 1000,
+                  "description": "night mist, against full rain"
+               },
+               "beasts": {
+                  "description": "{species, milli}: how often a species comes, against everywhere"
+               },
+               "mist_milli": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 1000,
+                  "description": "mist its level ground gives on a still night, as seen"
+               },
+               "squall": {
+                  "type": "string",
+                  "enum": [
+                     "none",
+                     "shower",
+                     "blizzard"
+                  ],
+                  "description": "short bad weather of its own"
+               },
+               "squall_milli": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 1000,
+                  "description": "chance of one a square kilometre and six hours"
+               },
+               "voices": {
+                  "description": "birds, gulls, crickets, owls, ravens, wind: thousandths of what they are elsewhere; howls: far wolves, thousandths a minute"
+               },
+               "prized": {
+                  "type": "array",
+                  "items": {
+                     "type": "string"
+                  },
+                  "maxItems": 8,
+                  "description": "items its yards always pay well for"
+               },
+               "camp_piece": {
+                  "type": "string",
+                  "pattern": "^[a-z0-9_]+:[a-z0-9_.]+$",
+                  "description": "the piece for the land's own work in its travellers' camp"
+               },
+               "camp_leaves": {
+                  "type": "array",
+                  "items": {
+                     "type": "string"
+                  },
+                  "maxItems": 8,
+                  "description": "items travellers leave in that camp for firewood"
+               },
+               "craft_piece": {
+                  "type": "string",
+                  "pattern": "^[a-z0-9_]+:[a-z0-9_.]+$",
+                  "description": "the piece its yards put up for the land's own craft"
+               },
+               "craft_item": {
+                  "type": "string",
+                  "pattern": "^[a-z0-9_]+:[a-z0-9_.]+$",
+                  "description": "what they make there and sell"
+               },
+               "craft_count": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 16,
+                  "description": "of it, sold at once"
+               },
+               "craft_price": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 60,
+                  "description": "in fish, for that many"
+               }
+            },
+            "required": [
+               "id",
+               "biome"
+            ]
+         }
+      },
+      "core:rod": {
+         "type": "array",
+         "description": "A fishing rod: its item, how far it casts, the stamina of a cast and of a fight, wear of a snap.",
+         "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+               "id": {
+                  "type": "string",
+                  "pattern": "^[a-z0-9_]+:[a-z0-9_.]+$"
+               },
+               "item": {
+                  "type": "string",
+                  "pattern": "^[a-z0-9_]+:[a-z0-9_.]+$",
+                  "description": "the core:item that is the rod (held in hand to cast). The id of a core:item"
+               },
+               "min_cast_mm": {
+                  "type": "integer",
+                  "minimum": 500,
+                  "maximum": 50000,
+                  "description": "the shortest cast, horizontal from the body"
+               },
+               "max_cast_mm": {
+                  "type": "integer",
+                  "minimum": 500,
+                  "maximum": 50000,
+                  "description": "the longest cast"
+               },
+               "cast_stamina": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 100000,
+                  "description": "stamina milli-points per cast"
+               },
+               "fight_stamina_per_kg": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 10000,
+                  "description": "stamina milli-points a tick of reeling, per kg on the hook"
+               },
+               "snap_wear": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 1000,
+                  "description": "extra uses of wear when the line breaks (re-rigging)"
+               }
+            },
+            "required": [
+               "id",
+               "item"
+            ]
+         }
+      },
+      "core:season": {
+         "type": "array",
+         "description": "A season of the year: it runs from its first day to the next season's first day.",
+         "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+               "id": {
+                  "type": "string",
+                  "pattern": "^[a-z0-9_]+:[a-z0-9_.]+$"
+               },
+               "name": {
+                  "type": "string",
+                  "pattern": "^[a-z0-9_]+:[a-z0-9_.]+$",
+                  "description": "display name. A key of i18n/en.json"
+               },
+               "rune": {
+                  "type": "string",
+                  "maxLength": 16,
+                  "description": "its rune on the HUD"
+               },
+               "first_day": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 400,
+                  "description": "its first day of the year (the first season starts on day 1)"
+               }
+            },
+            "required": [
+               "id",
+               "name",
+               "first_day"
+            ]
+         }
+      },
+      "core:story": {
+         "type": "array",
+         "description": "A card a pack's script may have shown to a player for a moment: a title, a few lines and a sign.",
+         "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+               "id": {
+                  "type": "string",
+                  "pattern": "^[a-z0-9_]+:[a-z0-9_.]+$"
+               },
+               "title": {
+                  "type": "string",
+                  "pattern": "^[a-z0-9_]+:[a-z0-9_.]+$",
+                  "description": "its title. A key of i18n/en.json"
+               },
+               "text": {
+                  "type": "string",
+                  "pattern": "^[a-z0-9_]+:[a-z0-9_.]+$",
+                  "description": "what it says: a sentence or two. A key of i18n/en.json"
+               },
+               "tone": {
+                  "type": "string",
+                  "enum": [
+                     "tale",
+                     "omen",
+                     "blessing"
+                  ],
+                  "description": "how the card looks"
+               },
+               "rune": {
+                  "type": "string",
+                  "maxLength": 4,
+                  "description": "its sign, one rune (none: the tone's own)"
+               },
+               "icon": {
+                  "type": "string",
+                  "pattern": "^[a-z0-9_]+:[a-z0-9_.]+$",
+                  "description": "an item whose picture takes the rune's place. The id of a core:item"
+               },
+               "seconds": {
+                  "type": "integer",
+                  "minimum": 3,
+                  "maximum": 20,
+                  "description": "how long it stays; the player's own setting stretches it"
+               }
+            },
+            "required": [
+               "id",
+               "title",
+               "text"
+            ]
+         }
+      },
+      "core:tool": {
+         "type": "array",
+         "description": "A hand tool's work: the item, chop, mine, dig and cut work per swing, swing time, stamina and reach.",
+         "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+               "id": {
+                  "type": "string",
+                  "pattern": "^[a-z0-9_]+:[a-z0-9_.]+$"
+               },
+               "item": {
+                  "type": "string",
+                  "pattern": "^[a-z0-9_]+:[a-z0-9_.]+$",
+                  "description": "the core:item that is the tool. The id of a core:item"
+               },
+               "chop": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 10000,
+                  "description": "felling work per swing (hand axe 100)"
+               },
+               "mine": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 10000,
+                  "description": "rock-breaking work per swing (stone maul 100)"
+               },
+               "dig": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 10000,
+                  "description": "ore-digging work per swing (iron shovel 160)"
+               },
+               "cut": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 10000,
+                  "description": "work per swing cutting stone out of a ledge (iron pick 100)"
+               },
+               "swing_ticks": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 600,
+                  "description": "30 Hz ticks between two swings"
+               },
+               "stamina": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 100000,
+                  "description": "stamina milli-points per swing"
+               },
+               "reach_mm": {
+                  "type": "integer",
+                  "minimum": 500,
+                  "maximum": 6000,
+                  "description": "from the body centre to the work's surface"
+               }
+            },
+            "required": [
+               "id",
+               "item",
+               "chop",
+               "swing_ticks"
+            ]
+         }
+      },
+      "core:vessel": {
+         "type": "array",
+         "description": "An item that carries water (stack 1): how many sips it holds and what one gives.",
+         "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+               "id": {
+                  "type": "string",
+                  "pattern": "^[a-z0-9_]+:[a-z0-9_.]+$"
+               },
+               "item": {
+                  "type": "string",
+                  "pattern": "^[a-z0-9_]+:[a-z0-9_.]+$",
+                  "description": "the core:item (stack_max 1) that holds the water. The id of a core:item"
+               },
+               "sips": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 255,
+                  "description": "sips when full"
+               },
+               "sip": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 100000,
+                  "description": "hydration per sip"
+               },
+               "starter": {
+                  "type": "boolean",
+                  "description": "new players get one, and respawning players without one"
+               }
+            },
+            "required": [
+               "id",
+               "item",
+               "sips",
+               "sip"
+            ]
+         }
+      },
+      "core:vitals": {
+         "type": "array",
+         "description": "Survival rules: stamina, hunger, body heat and health rates (record core:survival).",
+         "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+               "id": {
+                  "type": "string",
+                  "pattern": "^[a-z0-9_]+:[a-z0-9_.]+$"
+               },
+               "start_satiety": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 100000,
+                  "description": "satiety at join and respawn"
+               },
+               "start_warmth": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 100000,
+                  "description": "warmth at join and respawn"
+               },
+               "run_drain": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 100000,
+                  "description": "stamina per tick while running"
+               },
+               "jump_cost": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 100000,
+                  "description": "stamina per jump"
+               },
+               "dodge_cost": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 100000,
+                  "description": "stamina per spring aside"
+               },
+               "stamina_regen": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 100000,
+                  "description": "stamina per tick at rest"
+               },
+               "regen_delay_ticks": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 3000,
+                  "description": "ticks after effort before stamina comes back"
+               },
+               "exhausted_recover": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 100000,
+                  "description": "stamina that ends exhaustion (no running below it)"
+               },
+               "satiety_drain": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 100000,
+                  "description": "satiety per tick"
+               },
+               "run_hunger": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 100000,
+                  "description": "extra satiety per tick while running"
+               },
+               "hungry_below": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 100000,
+                  "description": "hungry under this satiety"
+               },
+               "hungry_regen_milli": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 1000,
+                  "description": "share of stamina regen while hungry"
+               },
+               "starve_damage": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 100000,
+                  "description": "health per tick at zero satiety"
+               },
+               "cold_below": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 100000,
+                  "description": "cold under this warmth"
+               },
+               "cold_damage": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 100000,
+                  "description": "health per tick while cold"
+               },
+               "cold_stamina_cap": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 100000,
+                  "description": "stamina ceiling while cold"
+               },
+               "warm_rate": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 100000,
+                  "description": "warmth per tick towards a warmer target"
+               },
+               "cool_rate": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 100000,
+                  "description": "warmth per tick towards a colder target"
+               },
+               "comfort_mc": {
+                  "type": "integer",
+                  "minimum": -50000,
+                  "maximum": 60000,
+                  "description": "felt temperature of full warmth"
+               },
+               "freezing_mc": {
+                  "type": "integer",
+                  "minimum": -60000,
+                  "maximum": 50000,
+                  "description": "felt temperature of zero warmth"
+               },
+               "lapse_mc_per_km": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 20000,
+                  "description": "cooling per km above sea level"
+               },
+               "night_chill_mc": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 30000,
+                  "description": "extra cooling in the dark hours"
+               },
+               "wind_chill_mc_per_ms": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 5000,
+                  "description": "cooling per m/s of wind"
+               },
+               "wind_cap_mms": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 100000,
+                  "description": "wind above this does not chill more (mm/s)"
+               },
+               "rain_chill_mc": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 30000,
+                  "description": "cooling in full rain"
+               },
+               "heat_stone_mc": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 30000,
+                  "description": "warming by a hot stone in the bag"
+               },
+               "wet_chill_mc": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 30000,
+                  "description": "cooling when soaked"
+               },
+               "water_chill_mc": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 40000,
+                  "description": "cooling while in the sea"
+               },
+               "water_depth_mm": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 5000,
+                  "description": "feet this far under sea level count as in the water"
+               },
+               "fire_mc": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 60000,
+                  "description": "warming within a lit fire's radius"
+               },
+               "shelter_mc": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 30000,
+                  "description": "warming under a roof"
+               },
+               "shelter_wind_milli": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 1000,
+                  "description": "share of the wind felt under a roof"
+               },
+               "walls_mc": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 30000,
+                  "description": "warming of a room's still air, walls all round and a roof"
+               },
+               "hangings_mc": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 30000,
+                  "description": "warming more by cloth hung on half the walls of a closed room"
+               },
+               "room_fire_mc": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 60000,
+                  "description": "warming by a lit fire elsewhere in a closed room"
+               },
+               "walls_reach_mm": {
+                  "type": "integer",
+                  "minimum": 1000,
+                  "maximum": 20000,
+                  "description": "how far off a wall still closes the room"
+               },
+               "shelter_reach_mm": {
+                  "type": "integer",
+                  "minimum": 100,
+                  "maximum": 20000,
+                  "description": "how far above the head a roof still shelters"
+               },
+               "rain_wet": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 100000,
+                  "description": "wetness per tick in full rain"
+               },
+               "water_wet": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 100000,
+                  "description": "wetness per tick in the water"
+               },
+               "damp_wet": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 100000,
+                  "description": "as wet as the night mist of soaked ground makes anyone"
+               },
+               "dry_rate": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 100000,
+                  "description": "wetness lost per tick when dry"
+               },
+               "fire_dry_rate": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 100000,
+                  "description": "wetness lost per tick by a fire"
+               },
+               "wet_above": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 100000,
+                  "description": "wet (status) above this wetness"
+               },
+               "health_regen": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 100000,
+                  "description": "health per tick when fed and warm"
+               },
+               "fed_above": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 100000,
+                  "description": "fed for regen at or above this satiety"
+               },
+               "warm_above": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 100000,
+                  "description": "warm for regen at or above this warmth"
+               },
+               "eat_cooldown_ticks": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 3000,
+                  "description": "ticks between two meals"
+               },
+               "start_hydration": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 100000,
+                  "description": "hydration at join"
+               },
+               "respawn_hydration": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 100000,
+                  "description": "hydration after a death"
+               },
+               "thirst_drain": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 100000,
+                  "description": "hydration per tick"
+               },
+               "run_thirst": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 100000,
+                  "description": "extra hydration per tick while running"
+               },
+               "thirsty_below": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 100000,
+                  "description": "thirsty under this hydration"
+               },
+               "thirsty_regen_milli": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 1000,
+                  "description": "share of stamina regen while thirsty"
+               },
+               "thirsty_stamina_cap": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 100000,
+                  "description": "stamina ceiling while thirsty"
+               },
+               "parched_damage": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 100000,
+                  "description": "health per tick at zero hydration"
+               },
+               "hydrated_above": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 100000,
+                  "description": "watered for regen at or above this hydration"
+               },
+               "carry_g": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 10000000,
+                  "description": "bag weight (grams) above which the player is encumbered; 0 = never"
+               },
+               "encumbered_drain": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 100000,
+                  "description": "stamina per tick while moving encumbered (running is refused)"
+               },
+               "fall_safe_mm": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 1000000,
+                  "description": "fall height (mm) that never hurts"
+               },
+               "fall_lethal_mm": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 1000000,
+                  "description": "fall height (mm) that takes a full health"
+               },
+               "fall_min_milli": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 1000,
+                  "description": "share of a full health (thousandths) just past the safe height"
+               },
+               "fall_exponent_milli": {
+                  "type": "integer",
+                  "minimum": 100,
+                  "maximum": 10000,
+                  "description": "curve exponent (thousandths) between safe and lethal"
+               },
+               "fall_water_mm": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 100000,
+                  "description": "water (mm) over the feet at a landing that negates the fall"
+               }
+            },
+            "required": [
+               "id"
+            ]
+         }
+      },
+      "core:ware": {
+         "type": "array",
+         "description": "Goods the settlements pay silver for, and what the travelling merchant carries between them.",
+         "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+               "id": {
+                  "type": "string",
+                  "pattern": "^[a-z0-9_]+:[a-z0-9_.]+$"
+               },
+               "item": {
+                  "type": "string",
+                  "pattern": "^[a-z0-9_]+:[a-z0-9_.]+$",
+                  "description": "the goods"
+               },
+               "count": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 64,
+                  "description": "how many make a piece of silver, usually"
+               },
+               "silver": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 8,
+                  "description": "the pieces usually paid for them, when worth more than one"
+               },
+               "need": {
+                  "type": "string",
+                  "enum": [
+                     "none",
+                     "food",
+                     "fuel",
+                     "materials",
+                     "cloth",
+                     "tools"
+                  ],
+                  "description": "the yard's store they fill"
+               },
+               "made": {
+                  "type": "string",
+                  "enum": [
+                     "none",
+                     "coast",
+                     "inland"
+                  ],
+                  "description": "the yards that have them of their own"
+               },
+               "cargo": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 16,
+                  "description": "how many the travelling merchant gives at a time; 0: not carried"
+               },
+               "price": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 32,
+                  "description": "what those cost, in fish"
+               },
+               "load": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 128,
+                  "description": "a whole load a yard by the sea may wait for; 0: never"
+               },
+               "load_price": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 32,
+                  "description": "what it pays for that load, in pieces of silver"
+               }
+            },
+            "required": [
+               "id",
+               "item",
+               "count"
+            ]
+         }
+      },
+      "core:water": {
+         "type": "array",
+         "description": "A kind of world water: where it is, whether it can be drunk and what a gulp gives.",
+         "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+               "id": {
+                  "type": "string",
+                  "pattern": "^[a-z0-9_]+:[a-z0-9_.]+$"
+               },
+               "source": {
+                  "type": "string",
+                  "enum": [
+                     "fresh",
+                     "sea"
+                  ],
+                  "description": "fresh (rivers and lakes) or sea"
+               },
+               "drinkable": {
+                  "type": "boolean",
+                  "description": "false: refused (salt water)"
+               },
+               "gulp": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 100000,
+                  "description": "hydration of one gulp drunk straight from it"
+               },
+               "effect": {
+                  "type": "string",
+                  "pattern": "^[a-z0-9_]+:[a-z0-9_.]+$",
+                  "description": "timed effect of untreated water (a gulp, or an untreated sip). The id of a core:effect"
+               }
+            },
+            "required": [
+               "id",
+               "source"
+            ]
+         }
+      },
+      "core:weapon": {
+         "type": "array",
+         "description": "A held melee weapon with strike properties and optional damage reduction when guarding.",
+         "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+               "id": {
+                  "type": "string",
+                  "pattern": "^[a-z0-9_]+:[a-z0-9_.]+$"
+               },
+               "item": {
+                  "type": "string",
+                  "pattern": "^[a-z0-9_]+:[a-z0-9_.]+$",
+                  "description": "the core:item held. The id of a core:item"
+               },
+               "damage": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 100000,
+                  "description": "milli-points of health per hit"
+               },
+               "reach_mm": {
+                  "type": "integer",
+                  "minimum": 100,
+                  "maximum": 64000,
+                  "description": "reach from the eye (past 8000: Thor's lightning only)"
+               },
+               "cooldown_ticks": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 3000,
+                  "description": "ticks between two strikes"
+               },
+               "stamina": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 100000,
+                  "description": "stamina per strike"
+               },
+               "knockback_mm": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 5000,
+                  "description": "how far a hit pushes the animal"
+               },
+               "guard_milli": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 1000,
+                  "description": "share of damage blocked with a raised guard (1000: all)"
+               },
+               "blunt_milli": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 1000,
+                  "description": "blunt share of the blow; what is neither blunt nor piercing cuts"
+               },
+               "pierce_milli": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 1000,
+                  "description": "piercing share of the blow"
+               },
+               "iron": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 1,
+                  "description": "1: an iron weapon (a species' vuln_iron_milli applies)"
+               },
+               "sweep_deg": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 180,
+                  "description": "a landed blow also takes the nearest other body within reach in this arc (0: one body)"
+               },
+               "parry_ticks": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 60,
+                  "description": "a guard raised at most this long before a blow turns it aside whole (needs guard_milli)"
+               },
+               "stagger_ticks": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 90,
+                  "description": "a struck survivor's swing breaks off and its next attack waits this long"
+               },
+               "surprise_milli": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 10000,
+                  "description": "damage times this / 1000 from a crouch on an animal off its guard (0: no more than any blow)"
+               },
+               "brace_milli": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 10000,
+                  "description": "damage times this / 1000 on an animal that runs onto it, held crouched and still (0: cannot be braced)"
+               }
+            },
+            "required": [
+               "id",
+               "item",
+               "damage",
+               "reach_mm",
+               "cooldown_ticks",
+               "stamina"
+            ]
+         }
+      },
+      "core:wearable": {
+         "type": "array",
+         "description": "Clothing worn in a body slot: the item, its slot and how much warmer it keeps the wearer.",
+         "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+               "id": {
+                  "type": "string",
+                  "pattern": "^[a-z0-9_]+:[a-z0-9_.]+$"
+               },
+               "item": {
+                  "type": "string",
+                  "pattern": "^[a-z0-9_]+:[a-z0-9_.]+$",
+                  "description": "the core:item worn. The id of a core:item"
+               },
+               "slot": {
+                  "type": "string",
+                  "enum": [
+                     "head",
+                     "body",
+                     "feet"
+                  ],
+                  "description": "head, body or feet"
+               },
+               "insulation_mc": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 40000,
+                  "description": "milli-degrees C added by the dry garment"
+               },
+               "wet_insulation_pct": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 100,
+                  "description": "percentage of that warmth retained at full wetness"
+               },
+               "protection_pct": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 60,
+                  "description": "percentage of a bite or blow the garment takes; the worn pieces add up"
+               },
+               "burden_g": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 30000,
+                  "description": "grams it counts against the carry weight while worn"
+               },
+               "footing_pct": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 100,
+                  "description": "share of what snow, sand or mud slows a walker by that it gives back; not in water"
+               },
+               "glide_milli": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 2000,
+                  "description": "skis: the speed on level snow, per thousand of that on firm ground; faster down a slope, slower up it and clumsy off the snow; 0: not skis"
+               },
+               "ice_milli": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 2000,
+                  "description": "skates: the speed on the ice of a lake, per thousand of that on firm ground; clumsy off it; 0: not skates"
+               }
+            },
+            "required": [
+               "id",
+               "item",
+               "slot",
+               "insulation_mc"
+            ]
+         }
+      },
+      "core:wilds": {
+         "type": "array",
+         "description": "Wildlife rules: how many animals live around each player and the unarmed strike (record core:wilds).",
+         "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+               "id": {
+                  "type": "string",
+                  "pattern": "^[a-z0-9_]+:[a-z0-9_.]+$"
+               },
+               "spawn_every_ticks": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 30000,
+                  "description": "ticks between two spawn attempts per player"
+               },
+               "spawn_min_mm": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 500000,
+                  "description": "spawn ring inner radius (outside view)"
+               },
+               "spawn_max_mm": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 500000,
+                  "description": "spawn ring outer radius"
+               },
+               "despawn_mm": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 1000000,
+                  "description": "alive animals this far from every player go away"
+               },
+               "max_near": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 64,
+                  "description": "alive animals per player at most"
+               },
+               "habitat_radius_mm": {
+                  "type": "integer",
+                  "minimum": 1000,
+                  "maximum": 64000,
+                  "description": "flora counted around a spawn point"
+               },
+               "fist_damage": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 100000,
+                  "description": "unarmed damage"
+               },
+               "fist_reach_mm": {
+                  "type": "integer",
+                  "minimum": 100,
+                  "maximum": 8000,
+                  "description": "unarmed reach from the eye"
+               },
+               "fist_cooldown_ticks": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 3000,
+                  "description": "unarmed ticks between strikes"
+               },
+               "fist_stamina": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 100000,
+                  "description": "unarmed stamina per strike"
+               },
+               "aim_slack_mm": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 2000,
+                  "description": "added to an animal's body radius for the hit test"
+               }
+            },
+            "required": [
+               "id"
+            ]
+         }
+      }
+   }
+}

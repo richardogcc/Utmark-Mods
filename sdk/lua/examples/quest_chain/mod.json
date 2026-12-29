@@ -1,0 +1,11 @@
+{
+  "format": 1,
+  "name": {
+    "en": "First commission",
+    "es": "Primer encargo"
+  },
+  "author": "Utmark",
+  "category": "other",
+  "multiplayer": "required",
+  "license": "CC0-1.0"
+}

@@ -1,0 +1,138 @@
+{
+  "core:item": [
+    {
+      "id": "custom_object:adze",
+      "name": "custom_object:adze.name",
+      "description": "custom_object:adze.info",
+      "stack_max": 1,
+      "weight_g": 990,
+      "category": "tool",
+      "tags": [
+        "tool",
+        "axe"
+      ],
+      "durability": 135
+    },
+    {
+      "id": "custom_object:mallet",
+      "name": "custom_object:mallet.name",
+      "description": "custom_object:mallet.info",
+      "stack_max": 1,
+      "weight_g": 1650,
+      "category": "tool",
+      "tags": [
+        "tool",
+        "maul"
+      ],
+      "durability": 135
+    },
+    {
+      "id": "custom_object:cudgel",
+      "name": "custom_object:cudgel.name",
+      "description": "custom_object:cudgel.info",
+      "stack_max": 1,
+      "weight_g": 1300,
+      "category": "tool",
+      "tags": [
+        "tool",
+        "weapon"
+      ],
+      "durability": 135
+    }
+  ],
+  "core:tool": [
+    {
+      "id": "custom_object:edge",
+      "item": "custom_object:adze",
+      "chop": 85,
+      "swing_ticks": 24,
+      "stamina": 5100,
+      "reach_mm": 2350
+    },
+    {
+      "id": "custom_object:hammer",
+      "item": "custom_object:mallet",
+      "chop": 0,
+      "mine": 80,
+      "swing_ticks": 30,
+      "stamina": 6000,
+      "reach_mm": 2100
+    }
+  ],
+  "core:recipe": [
+    {
+      "id": "custom_object:adze",
+      "name": "custom_object:adze.name",
+      "inputs": [
+        {
+          "item": "core:stick",
+          "count": 2
+        },
+        {
+          "item": "core:stone",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "custom_object:adze",
+          "count": 1
+        }
+      ],
+      "ticks": 65
+    },
+    {
+      "id": "custom_object:mallet",
+      "name": "custom_object:mallet.name",
+      "inputs": [
+        {
+          "item": "core:stick",
+          "count": 2
+        },
+        {
+          "item": "core:stone",
+          "count": 2
+        }
+      ],
+      "outputs": [
+        {
+          "item": "custom_object:mallet",
+          "count": 1
+        }
+      ],
+      "ticks": 65
+    },
+    {
+      "id": "custom_object:cudgel",
+      "name": "custom_object:cudgel.name",
+      "inputs": [
+        {
+          "item": "core:stick",
+          "count": 3
+        },
+        {
+          "item": "core:cordage",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "custom_object:cudgel",
+          "count": 1
+        }
+      ],
+      "ticks": 65
+    }
+  ],
+  "core:weapon": [
+    {
+      "id": "custom_object:club",
+      "item": "custom_object:cudgel",
+      "damage": 16000,
+      "reach_mm": 2100,
+      "cooldown_ticks": 24,
+      "stamina": 8000,
+      "blunt_milli": 1000
+    }
+  ]
+}

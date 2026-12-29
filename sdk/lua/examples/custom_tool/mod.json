@@ -1,0 +1,11 @@
+{
+  "format": 1,
+  "name": {
+    "en": "Wood cutter",
+    "es": "Leñador"
+  },
+  "author": "Utmark",
+  "category": "other",
+  "multiplayer": "required",
+  "license": "CC0-1.0"
+}

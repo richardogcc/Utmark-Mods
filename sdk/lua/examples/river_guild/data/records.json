@@ -1,0 +1,134 @@
+{
+  "core:item": [
+    {
+      "id": "river_guild:adze",
+      "name": "river_guild:adze.name",
+      "description": "river_guild:adze.info",
+      "stack_max": 1,
+      "weight_g": 990,
+      "category": "tool",
+      "tags": [
+        "tool",
+        "axe"
+      ],
+      "durability": 135
+    }
+  ],
+  "core:tool": [
+    {
+      "id": "river_guild:edge",
+      "item": "river_guild:adze",
+      "chop": 85,
+      "swing_ticks": 24,
+      "stamina": 5100,
+      "reach_mm": 2350
+    }
+  ],
+  "core:recipe": [
+    {
+      "id": "river_guild:adze",
+      "name": "river_guild:adze.name",
+      "inputs": [
+        {
+          "item": "core:stick",
+          "count": 2
+        },
+        {
+          "item": "core:stone",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "river_guild:adze",
+          "count": 1
+        }
+      ],
+      "ticks": 65
+    }
+  ],
+  "core:achievement": [
+    {
+      "id": "river_guild:supplies",
+      "title": "river_guild:supplies.name",
+      "description": "river_guild:supplies.info",
+      "icon": "core:hacksilver",
+      "group": "saga",
+      "reward": [
+        {
+          "item": "core:stick",
+          "count": 1
+        }
+      ],
+      "condition": {
+        "type": "count",
+        "event": "core:flora.gathered",
+        "n": 1,
+        "player": "issuer"
+      }
+    },
+    {
+      "id": "river_guild:work",
+      "title": "river_guild:work.name",
+      "description": "river_guild:work.info",
+      "icon": "core:hacksilver",
+      "group": "saga",
+      "reward": [
+        {
+          "item": "core:hacksilver",
+          "count": 1
+        }
+      ],
+      "condition": {
+        "type": "count",
+        "event": "core:craft.completed",
+        "n": 1,
+        "player": "player",
+        "match": {
+          "recipe": "river_guild:adze"
+        }
+      },
+      "after": "river_guild:supplies",
+      "fresh": true
+    },
+    {
+      "id": "river_guild:grain",
+      "title": "river_guild:grain.name",
+      "description": "river_guild:grain.info",
+      "icon": "river_guild:adze",
+      "group": "journal_guild",
+      "hidden": true,
+      "condition": {
+        "type": "count",
+        "event": "core:craft.completed",
+        "n": 1,
+        "player": "player",
+        "match": {
+          "recipe": "river_guild:adze"
+        }
+      }
+    }
+  ],
+  "core:profession": [
+    {
+      "id": "river_guild:worker",
+      "name": "river_guild:worker.name",
+      "says": "river_guild:worker.words",
+      "yard": "any",
+      "need": "food",
+      "cost": 3,
+      "hand": "core:flint_knife",
+      "work": "whittle",
+      "from": 6,
+      "to": 19,
+      "deals": 3,
+      "goods": [
+        {
+          "item": "river_guild:adze",
+          "count": 1,
+          "price": 2
+        }
+      ]
+    }
+  ]
+}

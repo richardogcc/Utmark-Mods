@@ -1,0 +1,37 @@
+{
+  "core:apparition": [
+    {
+      "id": "elf_ring:ring",
+      "model": "models/ring.glb",
+      "max_seconds": 44,
+      "fade_in_ms": 2500, "fade_out_ms": 4500,
+      "clip_appear": "appear", "clip_idle": "idle", "clip_vanish": "vanish",
+      "facing": "fixed",
+      "interest_m": 50, "vanish_within_m": 5, "vanish_beyond_m": 90,
+      "needs_dry": true, "max_slope_milli": 200, "clear_m": 18,
+      "cooldown_hours": 48,
+      "sound_loop": "sounds/ring.ogg", "sound_appear": "sounds/lit.ogg", "sound_vanish": "sounds/out.ogg",
+      "sound_gain_milli": 500, "sound_range_m": 45,
+      "light_range_m": 12, "light_color": "#ffb766", "light_milli": 2000, "light_height_dm": 14, "light_flicker_milli": 250
+    }
+  ],
+  "core:effect": [
+    {
+      "id": "elf_ring:unlit", "name": "elf_ring:effect.unlit.name", "description": "elf_ring:effect.unlit.description",
+      "duration_s": 900, "stacking": "refresh", "harmful": true,
+      "warmth_mc": -2000, "land_find_milli": 700,
+      "icon": "icons/effects/chilled.png"
+    }
+  ],
+  "core:story": [
+    { "id": "elf_ring:gift", "title": "elf_ring:story.gift.title", "text": "elf_ring:story.gift.text", "tone": "blessing", "icon": "core:beeswax", "seconds": 12 },
+    { "id": "elf_ring:broken", "title": "elf_ring:story.broken.title", "text": "elf_ring:story.broken.text", "tone": "omen", "rune": "ᚾ", "seconds": 12 }
+  ],
+  "core:achievement": [
+    {
+      "id": "elf_ring:journal.gift", "title": "elf_ring:story.gift.title", "description": "elf_ring:journal.gift",
+      "icon": "ᛚ", "group": "journal_elf_ring", "hidden": true,
+      "condition": { "type": "count", "event": "core:story.told", "match": { "story": "elf_ring:gift" } }
+    }
+  ]
+}

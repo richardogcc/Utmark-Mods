@@ -1,0 +1,90 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "title": "lua.json",
+  "required": [
+    "api",
+    "scope",
+    "revision",
+    "entries",
+    "permissions"
+  ],
+  "properties": {
+    "api": {
+      "enum": [
+        "0.1.0",
+        "0.2.0",
+        "0.3.0",
+        "0.4.0",
+        "1.0.0-rc.1",
+        "1.0.0-rc.2",
+        "1.0.0-rc.3",
+        "1.0.0-rc.4",
+        "1.0.0-rc.5"
+      ]
+    },
+    "scope": {
+      "enum": [
+        "server",
+        "client",
+        "shared"
+      ]
+    },
+    "revision": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 65535
+    },
+    "entries": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 8,
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "pattern": "^scripts/[a-z0-9_]+\\.lua$",
+        "maxLength": 80
+      }
+    },
+    "permissions": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "enum": [
+          "apparitions",
+          "audio",
+          "bags",
+          "commands",
+          "construction",
+          "crafting",
+          "damage",
+          "economy",
+          "entities",
+          "fishing",
+          "healing",
+          "inventory",
+          "map",
+          "messaging",
+          "models",
+          "npcs",
+          "players",
+          "quests",
+          "storage",
+          "survival",
+          "terrain",
+          "trade",
+          "ui",
+          "weather"
+        ]
+      }
+    },
+    "settings": {
+      "type": "object",
+      "maxProperties": 16
+    },
+    "commands": {},
+    "channels": {},
+    "listen": {}
+  }
+}

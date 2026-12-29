@@ -1,0 +1,11 @@
+{
+  "format": 1,
+  "name": {
+    "en": "Meadow deer",
+    "es": "Ciervo de pradera"
+  },
+  "author": "Utmark",
+  "category": "other",
+  "multiplayer": "required",
+  "license": "CC0-1.0"
+}

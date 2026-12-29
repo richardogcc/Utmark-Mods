@@ -1,0 +1,5 @@
+{
+  "player_statistics:title": "Player Statistics",
+  "player_statistics:leg.one": "{count} segment",
+  "player_statistics:leg.other": "{count} segments"
+}

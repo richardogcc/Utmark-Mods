@@ -1,14 +1,38 @@
-# Utmark Lua SDK · 0.1.0 preview
+# Utmark Lua SDK · 1.0.0-rc.5
 
-[English](Guide.en.md) · [Castellano](Guide.es.md) · [API EN](API.en.md) · [API ES](API.es.md)
+Everything needed to make a mod for Utmark: no engine source, no compiler. The tool, `utmark-mod`, comes with the game.
 
-This kit contains source examples and editor metadata. It requires a matching Utmark development build
-with Lua support and its bundled utmark-mod utility. The published game 0.2.0-alpha.2 predates this API.
-No public game build, credentials or signing keys are included.
+Todo lo necesario para hacer un mod de Utmark: sin código del motor ni compilador. La herramienta, `utmark-mod`, viene con
+el juego.
 
-Este kit contiene ejemplos y anotaciones de editor. Requiere una compilación de desarrollo de Utmark
-compatible con Lua y su herramienta utmark-mod. La versión pública 0.2.0-alpha.2 es anterior a esta API.
-No se incluyen ejecutables del juego, credenciales ni claves de firma.
+| English | Castellano |
+|---|---|
+| [Quick start](Guide.en.md) | [Inicio rápido](Guide.es.md) |
+| [**Tutorials**, from a greeting to a whole encounter](tutorials/en/README.md) | [**Tutoriales**, de un saludo a un encuentro completo](tutorials/es/README.md) |
+| [Gameplay and resources](Advanced.en.md) | [Mecánicas y recursos](Advanced.es.md) |
+| [Functions and events](API.en.md) | [Funciones y eventos](API.es.md) |
+| [Which game runs what](Compatibility.en.md) | [Qué juego ejecuta qué](Compatibility.es.md) |
+| [Permissions](Permissions.en.md) | [Permisos](Permissions.es.md) |
+| [Limits](Limits.en.md) | [Límites](Limits.es.md) |
+| [Moving to a newer version](Migration.en.md) | [Pasar a una versión más nueva](Migration.es.md) |
+| [When something goes wrong](Troubleshooting.en.md) | [Cuando algo va mal](Troubleshooting.es.md) |
+| [Examples](Examples.md) | [Ejemplos](Examples.md) |
+| [Distribution and review](Distribution.md) | [Distribución y revisión](Distribution.md) |
 
-The original Lua examples, their data and editor annotations are offered under
+For an editor: `types/utmark.lua` (Lua Language Server) and `schemas/` (`pack.json`, `mod.json`, `lua.json` and
+`data/*.json`). `contract.json` is the source of the reference, the permissions and the compatibility table.
+
+Para un editor: `types/utmark.lua` (Lua Language Server) y `schemas/` (`pack.json`, `mod.json`, `lua.json` y
+`data/*.json`). `contract.json` es la fuente de la referencia, los permisos y la tabla de compatibilidad.
+
+This API is a candidate: it can still change before 1.0.0. A mod keeps the version it names. The helper scripts are
+optional and need Python 3.10 or later. The kit holds no game, credentials or signing keys.
+
+Esta API es una candidata: todavía puede cambiar antes de la 1.0.0. Un mod conserva la versión que nombra. Los scripts
+auxiliares son opcionales y necesitan Python 3.10 o posterior. El kit no contiene el juego, credenciales ni claves de firma.
+
+The examples, tutorials, their data and the editor annotations are offered under
 [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/). This does not cover game assets or trademarks.
+
+Los ejemplos, los tutoriales, sus datos y las anotaciones de editor se ofrecen con
+[CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/deed.es). No incluye los recursos ni las marcas del juego.

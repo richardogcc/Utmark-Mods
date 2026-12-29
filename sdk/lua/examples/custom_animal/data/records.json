@@ -1,0 +1,31 @@
+{
+  "core:fauna": [
+    {
+      "id": "custom_animal:roe",
+      "name": "custom_animal:title",
+      "behaviour": "prey",
+      "look": "deer",
+      "health": 54000,
+      "length_mm": 1450,
+      "centre_mm": 850,
+      "radius_mm": 285,
+      "materials": [
+        "grass"
+      ],
+      "group_min": 1,
+      "group_max": 2,
+      "max_near": 3,
+      "spawn_weight": 32,
+      "yields": [
+        {
+          "item": "core:hide",
+          "count": 1
+        },
+        {
+          "item": "core:raw_meat",
+          "count": 2
+        }
+      ]
+    }
+  ]
+}

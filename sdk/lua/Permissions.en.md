@@ -1,0 +1,39 @@
+# Permissions
+
+Generated from the engine's own tables. Do not edit by hand.
+
+[SDK](README.md) · [Functions](API.en.md) · [Limits](Limits.en.md)
+
+List in `lua.json` only what you call: the player reads these words before allowing your mod. A new version of your mod always waits for a new consent. Joining a server never gives it.
+
+S runs with the world, C on each player's machine, B on both.
+
+| Permission | The player reads | Functions | Since |
+|---|---|---|---|
+| none | Follow what happens in the game and use its own settings and timers. | `events.on` B, `time.after` B, `time.every` B, `time.cancel` B, `time.tick` B, `localization.language` C, `mods.context` B, `mods.setting` B, `log.info` B, `world.day` B, `world.season` S, `weather.rain` S, `players.name` B, `players.health` S, `items.exists` S, `inventory.count` S, `events.once` B, `events.off` B, `events.filter` B, `mods.api` B, `mods.supports` B, `random.integer` S, `random.unit` S, `random.chance` S, `random.pick` S, `random.weighted` S, `random.shuffle` S, `items.definition` S, `recipes.definition` S, `buildings.definition` S, `animals.species` S, `fishing.species` S, `farming.definition` S, `economy.ware` S, `time.calendar` S, `mods.list` S, `mods.version` S, `mods.dependencies` S, `localization.text` C, `localization.plural` C, `mods.budget` B | 0.1.0 |
+| `apparitions` | Make figures of its own appear near players, with their sounds, and take them away. | `apparitions.spawn_near` S, `apparitions.spawn` S, `apparitions.get` S, `apparitions.list` S, `apparitions.fade` S, `apparitions.dismiss` S, `apparitions.cooldown` S | 1.0.0-rc.5 |
+| `audio` | Play the sounds it brings. | `audio.play` C, `audio.stop` C | 0.3.0 |
+| `bags` | See what players carry and what they can make. | `inventory.summary` S, `inventory.slot` S, `recipes.available` S | 0.2.0 |
+| `commands` | Answer the chat commands it adds and its own conversations. | `commands.reply` S, `dialogue.submit` C, `dialogue.offer` C | 0.2.0 |
+| `construction` | Place and remove building pieces, and open or close doors. | `entities.place` S, `entities.remove` S, `entities.hinge` S | 1.0.0-rc.3 |
+| `crafting` | Change how long making things takes. | `recipes.duration` S | 0.4.0 |
+| `damage` | Hurt players. | `combat.damage` S | 0.4.0 |
+| `economy` | See the prices and stock of the settlements. | `economy.market` S | 0.2.0 |
+| `entities` | See the animals, objects and buildings near a place. | `entities.nearby` S, `entities.get` S | 0.2.0 |
+| `fishing` | Change the odds and timing of fishing. | `fishing.bonus` S, `fishing.window` S | 0.1.0 |
+| `healing` | Heal players. | `players.heal` S | 0.4.0 |
+| `inventory` | Give, take, wear out and mend what players carry, and cancel extra gathering finds. | `events.cancel` S, `inventory.give` S, `inventory.remove` S, `inventory.wear` S, `inventory.mend` S | 0.1.0 |
+| `map` | Add marks to your map and remove them. | `map.mark` C, `map.remove` C | 0.3.0 |
+| `messaging` | Exchange messages with the other mods it names. | `mods.publish` S, `mods.channel` S | 0.2.0 |
+| `models` | Check the 3D models it brings. | `models.has` C | 0.3.0 |
+| `npcs` | See the settlements, their people and who works for whom. | `npcs.profession` S, `npcs.nearby` S, `settlements.nearby` S, `npcs.hired` S, `npcs.hire_rules` S | 0.2.0 |
+| `players` | See who is playing, where they are, and their health and effects. | `players.list` S, `players.get` S, `survival.get` S, `status.list` S, `combat.weapon` S, `fishing.record` S, `players.local_view` C, `players.handle` S, `combat.protection` S | 0.2.0 |
+| `quests` | See players' tasks and journal. | `quests.definition` S, `quests.progress` S, `quests.journal` S, `quests.rewards` S, `quests.entry` S, `quests.links` S, `quests.discoveries` S | 0.2.0 |
+| `storage` | Keep its own data, with a size limit. | `storage.get` B, `storage.set` B, `storage.remove` B, `storage.patch` B, `storage.keys` B | 0.1.0 |
+| `survival` | Apply and remove effects, tire players and see what they wear. | `status.apply` S, `survival.exert` S, `status.remove` S, `survival.clothing` S | 0.1.0 |
+| `terrain` | See the shape of the ground, the water and the vegetation. | `world.at` S | 0.2.0 |
+| `trade` | Exchange goods and money for players. | `economy.exchange` S, `inventory.swap` S | 0.1.0 |
+| `ui` | Show notices, stories and panels on screen. | `ui.notify` B, `ui.indicator` C, `ui.panel` C, `ui.clear` C, `dialogue.show` C, `players.notify` S, `ui.table` C, `ui.story` S | 0.1.0 |
+| `weather` | See the weather, the fog and the light. | `weather.at` S, `weather.player` S, `world.air` S | 0.2.0 |
+
+No script can read your files, use the network, or start programs. The game limits the work and memory of each, and of all together.

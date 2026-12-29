@@ -1,0 +1,27 @@
+{
+  "api": "1.0.0-rc.3",
+  "scope": "server",
+  "revision": 1,
+  "entries": [
+    "scripts/main.lua"
+  ],
+  "permissions": [
+    "storage",
+    "players",
+    "commands",
+    "construction"
+  ],
+  "settings": {},
+  "commands": {
+    "place": {
+      "role": "player",
+      "type": "text",
+      "help": "blind (3 sticks / 3 palos)"
+    },
+    "remove": {
+      "role": "player",
+      "type": "integer",
+      "help": "piece id / número de pieza"
+    }
+  }
+}

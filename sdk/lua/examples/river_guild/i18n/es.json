@@ -1,0 +1,17 @@
+{
+  "river_guild:title": "Gremio de la ribera",
+  "river_guild:adze.name": "Hacha de río",
+  "river_guild:adze.info": "Mango corto para cortar madera.",
+  "river_guild:supplies.name": "Primer manojo",
+  "river_guild:supplies.info": "Recolecta una planta.",
+  "river_guild:work.name": "Aprendiz",
+  "river_guild:work.info": "Fabrica el hacha de río.",
+  "river_guild:worker.name": "Tallista de la ribera",
+  "river_guild:worker.words": "Corta siguiendo la veta.",
+  "river_guild:choose": "Escoge un camino",
+  "river_guild:wood": "Bosque",
+  "river_guild:bank": "Ribera",
+  "river_guild:achievement.group.journal_guild": "Gremio de la ribera",
+  "river_guild:grain.name": "La veta de la madera",
+  "river_guild:grain.info": "El hacha dejó una cara lisa al seguir la veta. Consulta las ofertas del tallista de la ribera antes de fabricar otra."
+}

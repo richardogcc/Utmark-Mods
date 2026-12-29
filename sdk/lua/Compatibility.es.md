@@ -1,0 +1,30 @@
+# Compatibilidad
+
+Generado a partir de las tablas del propio motor. No lo edites a mano.
+
+[SDK](README.md) · [Límites](Limits.es.md) · [Permisos](Permissions.es.md)
+
+Escribe en `lua.json` la API más antigua que tenga todo lo que usas. El paquete funciona en el juego de su fila y en todos los posteriores, con las funciones de su propia versión.
+
+| API de Lua | Primer juego público | Qué añadió |
+|---|---|---|
+| 1.0.0-rc.5 | 0.2.0-alpha.27 | Apariciones con figura, sonido y relato propios, el aire de un lugar y el presupuesto del mod |
+| 1.0.0-rc.4 | 0.2.0-alpha.26 | Trabajadores contratados y sus normas |
+| 1.0.0-rc.3 | 0.2.0-alpha.3 | Enlaces entre misiones, descubrimientos y poner o quitar piezas propias del mod |
+| 1.0.0-rc.2 | 0.2.0-alpha.3 | El diario, la ropa, la protección, las opciones de diálogo y las tablas |
+| 1.0.0-rc.1 | 0.2.0-alpha.3 | Las mismas funciones, como primera candidata |
+| 0.4.0 | 0.2.0-alpha.3 | Daño, curación, esfuerzo, desgaste y reparación, decididos por el mundo |
+| 0.3.0 | 0.2.0-alpha.3 | Paneles, diálogo, marcas del mapa, sonidos y un modelo en la mano, en el equipo del jugador |
+| 0.2.0 | 0.2.0-alpha.3 | Azar, filtros, jugadores, recetas, cultivos, poblados, animales cercanos y canales entre mods |
+| 0.1.0 | 0.2.0-alpha.3 | Eventos, temporizadores, ajustes, datos propios, avisos, regalos, estados y comercio |
+
+`gameVersion` en `mod.json` es un intervalo de versiones simples: no puede nombrar una Alfa. Escribe `>=0.2.0`. El juego exacto sale de la tabla y `utmark-mod inspect` lo dice.
+
+## Plataformas
+
+| | Scripts | Figuras, sonidos y relatos | Comprobado |
+|---|---|---|---|
+| macOS (Apple Silicon) | sí | sí | se ejecuta durante el desarrollo |
+| Windows 10 y 11 (x64) | sí | sí | compilado desde un Mac; sus autores aún no lo han ejecutado en un equipo con Windows |
+| Servidor dedicado | server y shared | no se cargan: no tiene imagen ni sonido | se ejecuta en macOS |
+| Linux | sin versión pública | sin versión pública | no |

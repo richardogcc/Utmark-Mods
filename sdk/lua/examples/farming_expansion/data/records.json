@@ -1,0 +1,24 @@
+{
+  "core:producer": [
+    {
+      "id": "farming_expansion:early",
+      "name": "farming_expansion:title",
+      "piece": "core:garden_plot",
+      "inputs": [
+        {
+          "item": "core:carrot_seed",
+          "count": 2
+        }
+      ],
+      "outputs": [
+        {
+          "item": "core:carrot",
+          "count": 3
+        }
+      ],
+      "minutes": 900,
+      "capacity": 1,
+      "order": 72
+    }
+  ]
+}

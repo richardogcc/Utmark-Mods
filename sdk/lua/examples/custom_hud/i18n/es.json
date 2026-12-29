@@ -1,0 +1,5 @@
+{
+  "custom_hud:title": "Estado del personaje",
+  "custom_hud:life": "Salud",
+  "custom_hud:energy": "Energía"
+}

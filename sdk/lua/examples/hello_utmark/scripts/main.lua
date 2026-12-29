@@ -1,3 +1,2 @@
-utmark.events.on("core:player.joined", function()
-    utmark.ui.notify("Hello Utmark!")
-end)
+local u = utmark
+u.events.once("core:player.joined",function() u.ui.notify(u.localization.text("hello_utmark:title")) end)

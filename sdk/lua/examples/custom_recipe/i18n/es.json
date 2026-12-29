@@ -1,3 +1,4 @@
 {
-  "custom_recipe:recipe.cordage_from_bark.name": "Cordaje con mucha corteza"
+  "custom_recipe:title": "Receta de cordaje",
+  "custom_recipe:recipe.cordage_from_bark.name": "Cuerda de corteza"
 }

@@ -1,0 +1,50 @@
+{
+  "core:item": [
+    {
+      "id": "custom_tool:adze",
+      "name": "custom_tool:adze.name",
+      "description": "custom_tool:adze.info",
+      "stack_max": 1,
+      "weight_g": 990,
+      "category": "tool",
+      "tags": [
+        "tool",
+        "axe"
+      ],
+      "durability": 135
+    }
+  ],
+  "core:tool": [
+    {
+      "id": "custom_tool:edge",
+      "item": "custom_tool:adze",
+      "chop": 85,
+      "swing_ticks": 24,
+      "stamina": 5100,
+      "reach_mm": 2350
+    }
+  ],
+  "core:recipe": [
+    {
+      "id": "custom_tool:adze",
+      "name": "custom_tool:adze.name",
+      "inputs": [
+        {
+          "item": "core:stick",
+          "count": 2
+        },
+        {
+          "item": "core:stone",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "custom_tool:adze",
+          "count": 1
+        }
+      ],
+      "ticks": 65
+    }
+  ]
+}

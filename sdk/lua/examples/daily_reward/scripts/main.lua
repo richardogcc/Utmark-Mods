@@ -1,8 +1,10 @@
+local u = utmark
 local function reward(player)
     local today = utmark.world.day()
     if utmark.storage.get("last", player) ~= today then
-        if utmark.inventory.give(player, "core:stick", 1) then
-            utmark.storage.set("last", today, player)
+        if utmark.inventory.give(player, "core:stick", u.mods.setting("sticks")) then
+            u.storage.set("last", today, player)
+            u.players.notify(player,"+" .. u.mods.setting("sticks") .. " core:stick")
         end
     end
 end

@@ -1,0 +1,23 @@
+{
+  "core:achievement": [
+    {
+      "id": "custom_quest:catch",
+      "title": "custom_quest:catch.name",
+      "description": "custom_quest:catch.info",
+      "icon": "core:hacksilver",
+      "group": "saga",
+      "reward": [
+        {
+          "item": "core:hacksilver",
+          "count": 1
+        }
+      ],
+      "condition": {
+        "type": "count",
+        "event": "core:fish.caught",
+        "n": 3,
+        "player": "player"
+      }
+    }
+  ]
+}

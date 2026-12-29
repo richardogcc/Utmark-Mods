@@ -1,0 +1,11 @@
+{
+  "format": 1,
+  "name": {
+    "en": "Trail",
+    "es": "Rastro"
+  },
+  "author": "Utmark",
+  "category": "interface",
+  "multiplayer": "optional",
+  "license": "CC0-1.0"
+}

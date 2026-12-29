@@ -1,12 +1,21 @@
 {
-  "api": "0.1.0",
-  "scope": "server",
+  "api": "0.3.0",
+  "scope": "shared",
   "revision": 1,
   "entries": [
     "scripts/main.lua"
   ],
   "permissions": [
-    "storage"
+    "storage",
+    "ui",
+    "commands"
   ],
-  "settings": {}
+  "settings": {},
+  "commands": {
+    "catch": {
+      "role": "player",
+      "type": "none",
+      "help": "Catch in grams / Peso pescado en gramos"
+    }
+  }
 }

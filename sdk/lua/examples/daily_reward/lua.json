@@ -1,13 +1,20 @@
 {
-  "api": "0.1.0",
+  "api": "0.4.0",
   "scope": "server",
   "revision": 1,
   "entries": [
     "scripts/main.lua"
   ],
   "permissions": [
+    "inventory",
     "storage",
-    "inventory"
+    "ui"
   ],
-  "settings": {}
+  "settings": {
+    "sticks": {
+      "default": 1,
+      "min": 1,
+      "max": 8
+    }
+  }
 }

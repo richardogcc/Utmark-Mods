@@ -1,0 +1,28 @@
+{
+  "format": 1,
+  "name": {
+    "en": "The Quiet Ring",
+    "es": "El corro callado"
+  },
+  "description": {
+    "en": "On clear nights, seven lanterns go round among the trees and nobody carries them. Stand still and they leave you something. Walk in and they go out.",
+    "es": "Algunas noches claras, siete faroles dan vueltas entre los árboles y nadie los lleva. Quédate quieto y te dejan algo. Entra en el corro y se apagan."
+  },
+  "author": "Utmark",
+  "category": "creatures",
+  "tags": [
+    "apparition",
+    "norse",
+    "lua",
+    "example"
+  ],
+  "multiplayer": "required",
+  "license": "CC0-1.0",
+  "icon": "media/icon.png",
+  "cover": "media/cover.jpg",
+  "gallery": [
+    "media/dusk.jpg",
+    "media/woods.jpg"
+  ],
+  "gameVersion": ">=0.2.0"
+}

@@ -1,0 +1,11 @@
+{
+  "format": 1,
+  "name": {
+    "en": "Storm watch",
+    "es": "Vigía de tormentas"
+  },
+  "author": "Utmark",
+  "category": "other",
+  "multiplayer": "required",
+  "license": "CC0-1.0"
+}

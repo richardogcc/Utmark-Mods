@@ -1,0 +1,27 @@
+{
+  "api": "1.0.0-rc.3",
+  "scope": "shared",
+  "revision": 1,
+  "entries": [
+    "scripts/main.lua"
+  ],
+  "permissions": [
+    "storage",
+    "commands",
+    "quests",
+    "players",
+    "ui",
+    "audio",
+    "map",
+    "models"
+  ],
+  "settings": {},
+  "commands": {
+    "trail": {"role":"player","type":"integer","help":"Trail 1 or 2 / Ruta 1 o 2"},
+    "standing": {
+      "type": "none",
+      "role": "player",
+      "help": "Standing / Reputación"
+    }
+  }
+}

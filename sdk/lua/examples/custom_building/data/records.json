@@ -1,0 +1,24 @@
+{
+  "core:piece": [
+    {
+      "id": "custom_building:blind",
+      "name": "custom_building:title",
+      "description": "custom_building:info",
+      "shape": "lean_to",
+      "category": "core:build.roofs",
+      "catalogue_icon": "core:stick",
+      "size_x_mm": 1800,
+      "size_y_mm": 720,
+      "size_z_mm": 1800,
+      "cost": [
+        {
+          "item": "core:stick",
+          "count": 3
+        }
+      ],
+      "snap_mm": 1000,
+      "order": 15,
+      "look": "bark"
+    }
+  ]
+}

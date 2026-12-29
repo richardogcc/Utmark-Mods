@@ -1,0 +1,4 @@
+{
+  "welcome_player:title": "Welcome Player",
+  "welcome_player:hello": "Welcome {name}"
+}

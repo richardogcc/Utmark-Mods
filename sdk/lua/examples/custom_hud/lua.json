@@ -1,15 +1,37 @@
 {
-  "api": "0.1.0",
+  "api": "1.0.0-rc.1",
   "scope": "client",
   "revision": 1,
   "entries": [
     "scripts/main.lua"
   ],
   "permissions": [
-    "ui"
+    "ui",
+    "players"
   ],
   "settings": {
-    "visible": true,
-    "label": "Day"
+    "custom": {
+      "default": false,
+      "description": {
+        "en": "Custom placement",
+        "es": "Posición personalizada"
+      }
+    },
+    "side": {
+      "default": "left",
+      "choices": [
+        "left",
+        "right"
+      ],
+      "requires": "custom",
+      "group": {
+        "en": "Display",
+        "es": "Pantalla"
+      },
+      "description": {
+        "en": "Card side",
+        "es": "Lado del panel"
+      }
+    }
   }
 }

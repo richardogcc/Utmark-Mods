@@ -1,0 +1,44 @@
+{
+  "core:achievement": [
+    {
+      "id": "quest_chain:supplies",
+      "title": "quest_chain:supplies.name",
+      "description": "quest_chain:supplies.info",
+      "icon": "core:hacksilver",
+      "group": "saga",
+      "reward": [
+        {
+          "item": "core:stick",
+          "count": 1
+        }
+      ],
+      "condition": {
+        "type": "count",
+        "event": "core:flora.gathered",
+        "n": 1,
+        "player": "issuer"
+      }
+    },
+    {
+      "id": "quest_chain:work",
+      "title": "quest_chain:work.name",
+      "description": "quest_chain:work.info",
+      "icon": "core:hacksilver",
+      "group": "saga",
+      "reward": [
+        {
+          "item": "core:hacksilver",
+          "count": 1
+        }
+      ],
+      "condition": {
+        "type": "count",
+        "event": "core:craft.completed",
+        "n": 1,
+        "player": "player"
+      },
+      "after": "quest_chain:supplies",
+      "fresh": true
+    }
+  ]
+}

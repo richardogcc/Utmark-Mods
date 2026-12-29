@@ -1,0 +1,16 @@
+{
+  "core:effect": [
+    {
+      "id": "odin_mist:counsel", "name": "odin_mist:effect.counsel.name", "description": "odin_mist:effect.counsel.description",
+      "duration_s": 2400, "stacking": "refresh", "group": "odin_mist",
+      "land_find_milli": 1500, "stamina_regen_milli": 1100,
+      "icon": "icons/effects/road_bundle.png"
+    },
+    {
+      "id": "odin_mist:wager", "name": "odin_mist:effect.wager.name", "description": "odin_mist:effect.wager.description",
+      "duration_s": 2400, "stacking": "refresh", "group": "odin_mist",
+      "spares_bag": true, "satiety_drain_milli": 1200,
+      "icon": "icons/effects/disir_ward.png"
+    }
+  ]
+}

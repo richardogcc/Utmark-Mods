@@ -1,0 +1,39 @@
+{
+  "api": "1.0.0-rc.5",
+  "scope": "server",
+  "revision": 1,
+  "entries": ["scripts/main.lua"],
+  "permissions": ["apparitions", "players", "storage", "survival", "ui", "weather"],
+  "settings": {
+    "chance": {
+      "default": 45, "min": 1, "max": 1000,
+      "group": { "en": "Encounter", "es": "Encuentro" },
+      "description": { "en": "Chance of an encounter, per thousand, each time the mod looks (every 20 s)", "es": "Probabilidad de encuentro, por mil, cada vez que el mod mira (cada 20 s)" }
+    },
+    "fog_m": {
+      "default": 140, "min": 30, "max": 2000,
+      "group": { "en": "Encounter", "es": "Encuentro" },
+      "description": { "en": "By day: fog thick enough to see no further than this, in metres", "es": "De día: niebla que no deje ver más allá de estos metros" }
+    },
+    "near_m": {
+      "default": 30, "min": 14, "max": 60,
+      "group": { "en": "Encounter", "es": "Encuentro" },
+      "description": { "en": "Nearest it may appear, in metres", "es": "Lo más cerca que puede aparecer, en metros" }
+    },
+    "far_m": {
+      "default": 60, "min": 20, "max": 120,
+      "group": { "en": "Encounter", "es": "Encuentro" },
+      "description": { "en": "Farthest it may appear, in metres", "es": "Lo más lejos que puede aparecer, en metros" }
+    },
+    "gift_days": {
+      "default": 4, "min": 1, "max": 60,
+      "group": { "en": "What it leaves", "es": "Lo que deja" },
+      "description": { "en": "World days before the same player can be given something again", "es": "Días del mundo antes de que el mismo jugador pueda recibir algo otra vez" }
+    },
+    "demo": {
+      "default": false,
+      "group": { "en": "Demonstration", "es": "Demostración" },
+      "description": { "en": "Appear at the first chance, by day and in clear air. Use it only in a world made for trying the mod", "es": "Aparece en cuanto puede, de día y sin niebla. Úsalo solo en un mundo hecho para probar el mod" }
+    }
+  }
+}

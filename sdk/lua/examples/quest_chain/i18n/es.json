@@ -1,0 +1,7 @@
+{
+  "quest_chain:title": "Primer encargo",
+  "quest_chain:supplies.name": "Primer manojo",
+  "quest_chain:supplies.info": "Recolecta una planta.",
+  "quest_chain:work.name": "Aprendiz",
+  "quest_chain:work.info": "Fabrica un objeto."
+}

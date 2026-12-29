@@ -1,0 +1,24 @@
+{
+  "core:profession": [
+    {
+      "id": "custom_merchant:worker",
+      "name": "custom_merchant:worker.name",
+      "says": "custom_merchant:worker.words",
+      "yard": "any",
+      "need": "food",
+      "cost": 3,
+      "hand": "core:flint_knife",
+      "work": "whittle",
+      "from": 6,
+      "to": 19,
+      "deals": 3,
+      "goods": [
+        {
+          "item": "core:flint",
+          "count": 1,
+          "price": 2
+        }
+      ]
+    }
+  ]
+}

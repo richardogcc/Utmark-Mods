@@ -1,0 +1,11 @@
+{
+  "format": 1,
+  "name": {
+    "en": "Painted river axe",
+    "es": "Hacha de río pintada"
+  },
+  "author": "Utmark",
+  "category": "other",
+  "multiplayer": "required",
+  "license": "CC0-1.0"
+}
