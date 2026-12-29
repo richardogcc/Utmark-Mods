@@ -1,0 +1,51 @@
+---
+import { type State, stateText } from '../lib/capabilities.ts';
+import type { Lang } from '../lib/data.ts';
+import Icon from './Icon.astro';
+interface Props {
+  lang: Lang;
+  state: State;
+}
+const { lang, state } = Astro.props;
+const look: Record<State, [tone: string, icon: 'yes' | 'part' | 'read' | 'data' | 'lock' | 'no']> = {
+  yes: ['yes', 'yes'],
+  limits: ['limits', 'part'],
+  read: ['read', 'read'],
+  declare: ['yes', 'data'],
+  client: ['read', 'part'],
+  server: ['yes', 'yes'],
+  permission: ['limits', 'lock'],
+  engine: ['engine', 'lock'],
+  no: ['no', 'no'],
+  experimental: ['limits', 'part'],
+  obsolete: ['no', 'no'],
+};
+const [tone, icon] = look[state];
+---
+
+<span class={`state ${tone}`}><Icon name={icon} size={16} />{stateText[state][lang]}</span>
+
+<style>
+  .state {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4em;
+    font: 700 var(--t-s) / 1.3 var(--sans);
+    white-space: nowrap;
+  }
+  .yes {
+    color: var(--state-yes);
+  }
+  .limits {
+    color: var(--state-limits);
+  }
+  .read {
+    color: var(--state-read);
+  }
+  .no {
+    color: var(--state-no);
+  }
+  .engine {
+    color: var(--state-engine);
+  }
+</style>

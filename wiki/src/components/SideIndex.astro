@@ -1,0 +1,176 @@
+---
+import type { Lang } from '../lib/data.ts';
+import { shelves } from '../lib/nav.ts';
+import { page } from '../lib/routes.ts';
+import { t } from '../lib/ui.ts';
+import { written } from '../lib/written.ts';
+interface Props {
+  lang: Lang;
+  here: string;
+  shelf?: string | undefined;
+}
+const { lang, here, shelf } = Astro.props;
+const all = shelves(lang, await written(lang));
+const first = here === `/${lang}/`;
+---
+
+<nav id="side-index" class:list={['side', { first }]} aria-label={t(lang, 'menu')} data-pagefind-ignore>
+  <div class="top"><button type="button" class="shut" data-menu-close>{t(lang, 'close')}</button></div>
+  {
+    all.map((s) => (
+      <details open={s.id === shelf} name="shelf">
+        <summary>{s.text}</summary>
+        <ul>
+          {!s.groups.some((g) => g.links.some((k) => k.href === s.href)) && (
+            <li>
+              <a href={s.href} aria-current={s.href === here ? 'page' : undefined}>
+                {lang === 'es' ? 'Vista general' : 'Overview'}
+              </a>
+            </li>
+          )}
+          {s.id === 'reference' && (
+            <li>
+              <a href={page(lang, 'reference/recipes/explorer')} aria-current={here === page(lang, 'reference/recipes/explorer') ? 'page' : undefined}>
+                {lang === 'es' ? 'Explorador de recetas' : 'Recipe explorer'}
+              </a>
+            </li>
+          )}
+        </ul>
+        {s.groups.map(
+          (g) =>
+            g.links.length > 0 && (
+              <>
+                {g.title && <p>{g.title}</p>}
+                <ul>
+                  {g.links.map((k) => (
+                    <li>
+                      <a href={k.href} aria-current={k.href === here ? 'page' : here.startsWith(k.href) && s.id === 'reference' ? 'true' : undefined}>
+                        {k.text}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </>
+            ),
+        )}
+      </details>
+    ))
+  }
+</nav>
+
+<style>
+  .side {
+    position: sticky;
+    top: var(--head);
+    align-self: start;
+    height: calc(100vh - var(--head));
+    overflow-y: auto;
+    padding: var(--s5) var(--s4) var(--s7);
+    border-right: 1px solid var(--rule);
+    font: 400 var(--t-s) / 1.3 var(--sans);
+    scrollbar-width: thin;
+  }
+  .top {
+    display: none;
+  }
+  details {
+    border-bottom: 1px solid var(--rule);
+  }
+  summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.6rem 0;
+    cursor: pointer;
+    list-style: none;
+    color: var(--ink-title);
+    font: 700 1.125rem / 1.2 var(--title);
+  }
+  summary::-webkit-details-marker {
+    display: none;
+  }
+  summary::after {
+    content: '';
+    width: 0.45rem;
+    height: 0.45rem;
+    margin-right: 0.3rem;
+    border: solid var(--gold-deep);
+    border-width: 0 1.5px 1.5px 0;
+    transform: rotate(-45deg);
+    transition: transform var(--quick);
+  }
+  details[open] > summary::after {
+    transform: rotate(45deg);
+  }
+  summary:hover {
+    color: var(--gold-bright);
+  }
+  p {
+    margin: var(--s3) 0 var(--s1);
+    color: var(--ink-faint);
+    font-weight: 700;
+  }
+  ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  details > ul:last-child {
+    padding-bottom: var(--s4);
+  }
+  li {
+    margin: 0;
+  }
+  a {
+    display: block;
+    padding: 0.28rem 0.5rem 0.28rem 0.7rem;
+    color: var(--ink-soft);
+    text-decoration: none;
+  }
+  a:hover {
+    color: var(--ink-title);
+  }
+  a[aria-current] {
+    color: var(--gold-bright);
+    background: linear-gradient(90deg, var(--select), transparent);
+    box-shadow: inset 2px 0 0 var(--gold);
+  }
+  .first {
+    display: none;
+  }
+  @media (max-width: 900px) {
+    .side {
+      display: none;
+      position: fixed;
+      z-index: var(--z-drawer);
+      inset: 0 auto 0 0;
+      width: min(20rem, 88vw);
+      height: 100dvh;
+      padding-top: 0;
+      background: var(--ground-deep);
+      border-right: 1px solid var(--rule-gold);
+      box-shadow: 0 0 0 100vmax var(--shade);
+      font-size: 1.05rem;
+    }
+    .side:global(.open) {
+      display: block;
+    }
+    .top {
+      display: flex;
+      justify-content: flex-end;
+      position: sticky;
+      top: 0;
+      background: var(--ground-deep);
+    }
+    .shut {
+      min-height: 3rem;
+      padding-inline: var(--s3);
+      background: none;
+      border: 0;
+      color: var(--gold-bright);
+    }
+    a {
+      padding-block: 0.5rem;
+    }
+  }
+</style>

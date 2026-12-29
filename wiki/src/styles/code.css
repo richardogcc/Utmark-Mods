@@ -1,0 +1,119 @@
+.code {
+  margin: 0 0 var(--s5);
+  background: var(--code-ground);
+  border: 1px solid var(--rule);
+  border-top-color: var(--rule-gold);
+}
+.code figcaption {
+  display: flex;
+  align-items: center;
+  gap: var(--s1);
+  min-height: 2.4rem;
+  padding-left: var(--s4);
+  border-bottom: 1px solid var(--rule);
+  font: 400 var(--t-s) / 1 var(--sans);
+  color: var(--ink-soft);
+}
+.code .name {
+  margin-right: auto;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.code figcaption button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  min-width: 2.4rem;
+  min-height: 2.4rem;
+  justify-content: center;
+  padding-inline: 0.6rem;
+  background: none;
+  border: 0;
+  color: var(--ink-soft);
+}
+.code figcaption button:hover,
+.code figcaption button[aria-pressed='true'] {
+  color: var(--gold-bright);
+}
+.shiki {
+  margin: 0;
+  padding: 0.85rem var(--s4);
+  overflow-x: auto;
+  font: 400 0.875rem / 1.62 var(--mono);
+  tab-size: 2;
+}
+.shiki code {
+  display: block;
+  width: max-content;
+  min-width: 100%;
+  font-size: inherit;
+  counter-reset: line;
+}
+.shiki,
+.shiki span,
+.shiki a {
+  color: var(--shiki-dark);
+  font-style: var(--shiki-dark-font-style);
+}
+:root[data-theme='light'] :is(.shiki, .shiki span, .shiki a) {
+  color: var(--shiki-light);
+  font-style: var(--shiki-light-font-style);
+}
+.shiki a {
+  text-decoration-color: var(--gold-deep);
+  text-decoration-style: dotted;
+}
+.shiki a:hover {
+  text-decoration-style: solid;
+}
+.numbered .line::before,
+.enlarged .line::before {
+  counter-increment: line;
+  content: counter(line);
+  display: inline-block;
+  width: 1.6rem;
+  margin-right: 1.1rem;
+  text-align: right;
+  color: var(--ink-faint);
+  opacity: 0.75;
+  user-select: none;
+}
+.shiki .marked {
+  display: inline-block;
+  min-width: 100%;
+  background: var(--select);
+  box-shadow: -1rem 0 0 var(--select), inset 2px 0 0 var(--gold);
+}
+.wrapped .shiki code {
+  width: auto;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.enlarged {
+  width: min(96vw, 110rem);
+  max-width: none;
+  max-height: 96dvh;
+  padding: var(--s4);
+  color: var(--ink);
+  background: var(--ground-deep);
+  border: 1px solid var(--rule-gold);
+}
+.enlarged::backdrop {
+  background: rgb(0 0 0 / 0.75);
+}
+.enlarged .button {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  margin-bottom: var(--s3);
+  background: var(--ground-deep);
+}
+.enlarged img {
+  display: block;
+  margin: 0 auto;
+  max-height: calc(96dvh - 6rem);
+  width: auto;
+}
+.enlarged .shiki {
+  font-size: 1rem;
+}

@@ -1,0 +1,22 @@
+---
+// What the search dialog is made of. It stays in a template until somebody searches.
+import type { Lang } from '../lib/data.ts';
+import { t } from '../lib/ui.ts';
+import Icon from './Icon.astro';
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+---
+
+<template id="search-box">
+  <dialog class="search" aria-label={t(lang, 'search')}>
+    <form>
+      <Icon name="search" size={20} />
+      <input type="search" name="q" role="combobox" aria-expanded="true" aria-controls="search-answers" aria-autocomplete="list" aria-label={t(lang, 'searchLong')} placeholder={t(lang, 'searchLong')} autocomplete="off" spellcheck="false" enterkeyhint="search" />
+      <button type="button" class="quiet" data-leave><Icon name="close" /><span class="hidden-text">{t(lang, 'close')}</span></button>
+    </form>
+    <div class="found" id="search-answers" role="listbox" aria-label={t(lang, 'search')} data-answers></div>
+    <p class="keys" aria-hidden="true"><kbd>↑</kbd><kbd>↓</kbd> {t(lang, 'searchMove')} <kbd>↵</kbd> {t(lang, 'searchOpen')} <kbd>esc</kbd> {t(lang, 'searchLeave')}</p>
+  </dialog>
+</template>

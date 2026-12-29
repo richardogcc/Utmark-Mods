@@ -1,0 +1,56 @@
+---
+import ApiExplorer from '../../../../components/ApiExplorer.astro';
+import Lifecycle from '../../../../components/Lifecycle.astro';
+import Base from '../../../../layouts/Base.astro';
+import { type Lang, LANGS, engine } from '../../../../lib/data.ts';
+import { eventNamed, sideOf } from '../../../../lib/event-notes.ts';
+import { groups, oftenText, sideText } from '../../../../lib/luaapi.ts';
+import { eventSlug, eventUrl, functionUrl, page } from '../../../../lib/routes.ts';
+import { pick, t } from '../../../../lib/ui.ts';
+export const getStaticPaths = () => LANGS.map((lang) => ({ params: { lang }, props: { lang } }));
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const list = engine.events.map((e) => e.name).toSorted((a, b) => eventSlug(a).localeCompare(eventSlug(b)));
+const group = (n: string): string => groups[eventNamed(n).group]?.[lang] ?? '';
+const rows = list.map((n) => ({
+  name: n,
+  href: eventUrl(lang, n),
+  text: eventNamed(n)[lang],
+  group: group(n),
+  cells: [
+    { label: pick(lang, 'Subject', 'Tema'), text: group(n) },
+    { label: t(lang, 'side'), text: sideText[sideOf(n)]?.[lang] ?? '' },
+  ],
+  filters: { group: eventNamed(n).group, side: sideOf(n), often: eventNamed(n).often },
+}));
+const choices = [
+  { name: 'group', label: pick(lang, 'Subject', 'Tema'), values: Object.entries(groups).map(([id, g]): [string, string] => [id, g[lang]]) },
+  { name: 'side', label: t(lang, 'side'), values: ['S', 'C', 'B'].map((s): [string, string] => [s, sideText[s]?.[lang] ?? s]) },
+  { name: 'often', label: t(lang, 'how'), values: Object.entries(oftenText).map(([id, x]): [string, string] => [id, x[lang].split(':')[0] ?? x[lang]]) },
+];
+const title = pick(lang, 'Events', 'Eventos');
+const text = pick(lang, `The ${list.length} moments that a script can hear about, and what each one brings.`, `Los ${list.length} momentos de los que puede enterarse un script, y lo que trae cada uno.`);
+---
+
+<Base
+  lang={lang}
+  path="lua/events"
+  title={title}
+  text={text}
+  shelf="lua"
+  crumbs={[{ href: page(lang, 'lua'), text: pick(lang, 'Lua API', 'API de Lua') }]}
+  toc={[{ id: 'all', text: pick(lang, 'All the events', 'Todos los eventos') }, { id: 'life', text: pick(lang, 'The life of a script', 'La vida de un script') }]}
+>
+  <h1>{title}</h1>
+  <p class="lead">
+    {text} {pick(lang, 'Listen to them with', 'Escúchalos con')} <a href={functionUrl(lang, 'events.on')}><code>events.on</code></a>.
+  </p>
+  <section><h2 id="all">{pick(lang, 'All the events', 'Todos los eventos')}</h2><ApiExplorer lang={lang} rows={rows} choices={choices} heads={[pick(lang, 'Subject', 'Tema'), t(lang, 'side')]} /></section>
+  <section>
+    <h2 id="life">{pick(lang, 'The life of a script', 'La vida de un script')}</h2>
+    <p>{pick(lang, 'A world that opens and closes calls every script in this order.', 'Un mundo que se abre y se cierra llama a cada script en este orden.')}</p>
+    <Lifecycle lang={lang} />
+  </section>
+</Base>

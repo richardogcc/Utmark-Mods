@@ -1,0 +1,72 @@
+---
+import { type Lang, meta, stamp } from '../lib/data.ts';
+import { page } from '../lib/routes.ts';
+import { pick, t } from '../lib/ui.ts';
+interface Props {
+  lang: Lang;
+  source?: string | undefined;
+}
+const { lang, source } = Astro.props;
+const repo = 'https://github.com/richardogcc/Utmark-Mods';
+const edit = source ? `${repo}/blob/main/wiki/${source}` : `${repo}/tree/main/wiki`;
+---
+
+<footer class="foot" data-pagefind-ignore>
+  <div class="row">
+    <p class="runes" aria-hidden="true">ᚢᛏᛘᛅᚱᚴ</p>
+    <p>
+      {t(lang, 'footNote')}
+      <br />
+      <span class="faint">
+        {pick(lang, 'Game', 'Juego')} {meta.game} · API {meta.lua_api} · Pack API {meta.pack_api} · {stamp.date}
+      </span>
+    </p>
+    <ul>
+      <li><a href={edit}>{t(lang, 'editPage')}</a></li>
+      <li><a href={repo}>GitHub · Utmark-Mods</a></li>
+      <li><a href="https://github.com/richardogcc/Utmark/releases">{pick(lang, 'Download Utmark', 'Descargar Utmark')}</a></li>
+      <li><a href={page(lang, 'provenance')}>{pick(lang, 'Pictures and licences', 'Imágenes y licencias')}</a></li>
+    </ul>
+  </div>
+</footer>
+
+<style>
+  .foot {
+    border-top: 1px solid var(--rule-gold);
+    background: var(--ground-deep);
+    font: 400 var(--t-s) / 1.5 var(--sans);
+    color: var(--ink-soft);
+  }
+  .row {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    gap: var(--s6);
+    max-width: var(--wide);
+    margin-inline: auto;
+    padding: var(--s6) var(--s5);
+  }
+  .runes {
+    font: 400 1.6rem / 1.2 var(--rune);
+    letter-spacing: 0.25em;
+    color: var(--gold-deep);
+  }
+  p {
+    margin: 0;
+    max-width: 38rem;
+  }
+  ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  @media (max-width: 800px) {
+    .row {
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--s4);
+    }
+    li a {
+      display: inline-block;
+      padding-block: 0.3rem;
+    }
+  }
+</style>

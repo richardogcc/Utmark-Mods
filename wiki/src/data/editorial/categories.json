@@ -1,0 +1,278 @@
+[
+ {
+  "en": "Items",
+  "es": "Objetos",
+  "to": "reference/items",
+  "registry": true
+ },
+ {
+  "en": "Weapons",
+  "es": "Armas",
+  "to": "reference/weapons",
+  "registry": true
+ },
+ {
+  "en": "Tools",
+  "es": "Herramientas",
+  "to": "reference/tools",
+  "registry": true
+ },
+ {
+  "en": "Armour and equipment",
+  "es": "Armaduras y equipamiento",
+  "to": "reference/clothing",
+  "registry": true
+ },
+ {
+  "en": "Materials",
+  "es": "Materiales",
+  "to": "reference/items?category=material",
+  "registry": true
+ },
+ {
+  "en": "Recipes",
+  "es": "Recetas",
+  "to": "reference/recipes",
+  "registry": true
+ },
+ {
+  "en": "Workstations",
+  "es": "Estaciones de trabajo",
+  "to": "reference/buildings?station=*",
+  "registry": true
+ },
+ {
+  "en": "Building",
+  "es": "Construcción",
+  "to": "reference/buildings",
+  "registry": true
+ },
+ {
+  "en": "Furniture",
+  "es": "Mobiliario",
+  "to": "reference/buildings?category=core:build.furniture",
+  "registry": true
+ },
+ {
+  "en": "Production",
+  "es": "Producción",
+  "to": "reference/production",
+  "registry": true
+ },
+ {
+  "en": "Food and cooking",
+  "es": "Alimentos y cocina",
+  "to": "reference/dishes",
+  "registry": true
+ },
+ {
+  "en": "Farming",
+  "es": "Agricultura",
+  "to": "mechanics/farming",
+  "registry": true
+ },
+ {
+  "en": "Plants and stones",
+  "es": "Flora",
+  "to": "reference/plants",
+  "registry": true
+ },
+ {
+  "en": "Animals",
+  "es": "Fauna",
+  "to": "reference/animals",
+  "registry": true
+ },
+ {
+  "en": "Livestock",
+  "es": "Ganadería",
+  "to": "reference/livestock",
+  "registry": true
+ },
+ {
+  "en": "Fishing",
+  "es": "Pesca",
+  "to": "reference/fish",
+  "registry": true
+ },
+ {
+  "en": "Regions and biomes",
+  "es": "Regiones y biomas",
+  "to": "reference/regions",
+  "registry": true
+ },
+ {
+  "en": "Terrain",
+  "es": "Terreno",
+  "to": "mechanics/world-generation",
+  "registry": false
+ },
+ {
+  "en": "Water",
+  "es": "Hidrología",
+  "to": "reference/waters",
+  "registry": true
+ },
+ {
+  "en": "Weather",
+  "es": "Meteorología",
+  "to": "mechanics/weather",
+  "registry": false
+ },
+ {
+  "en": "Calendar and seasons",
+  "es": "Calendario y estaciones",
+  "to": "reference/seasons",
+  "registry": true
+ },
+ {
+  "en": "Festivals",
+  "es": "Festividades",
+  "to": "reference/festivals",
+  "registry": true
+ },
+ {
+  "en": "People",
+  "es": "NPC",
+  "to": "reference/professions",
+  "registry": true
+ },
+ {
+  "en": "Professions",
+  "es": "Profesiones",
+  "to": "reference/professions",
+  "registry": true
+ },
+ {
+  "en": "Settlements",
+  "es": "Asentamientos",
+  "to": "mechanics/trade",
+  "registry": false
+ },
+ {
+  "en": "Hired hands",
+  "es": "Jornaleros",
+  "to": "mechanics/hired-hands",
+  "registry": false
+ },
+ {
+  "en": "Trade and economy",
+  "es": "Comercio y economía",
+  "to": "reference/trade-goods",
+  "registry": true
+ },
+ {
+  "en": "Skills",
+  "es": "Habilidades",
+  "to": "mechanics/survival",
+  "registry": false
+ },
+ {
+  "en": "Effects",
+  "es": "Efectos",
+  "to": "reference/effects",
+  "registry": true
+ },
+ {
+  "en": "Survival",
+  "es": "Supervivencia",
+  "to": "reference/vitals",
+  "registry": true
+ },
+ {
+  "en": "Quests",
+  "es": "Misiones",
+  "to": "mechanics/quests",
+  "registry": true
+ },
+ {
+  "en": "Sagas",
+  "es": "Sagas",
+  "to": "reference/achievements",
+  "registry": true
+ },
+ {
+  "en": "Errands",
+  "es": "Encargos",
+  "to": "reference/errands",
+  "registry": true
+ },
+ {
+  "en": "Achievements",
+  "es": "Logros",
+  "to": "reference/achievements",
+  "registry": true
+ },
+ {
+  "en": "Journal",
+  "es": "Diario",
+  "to": "mechanics/quests",
+  "registry": true
+ },
+ {
+  "en": "Mythology",
+  "es": "Mitología",
+  "to": "mechanics/mythology",
+  "registry": false
+ },
+ {
+  "en": "Gods",
+  "es": "Dioses",
+  "to": "mechanics/mythology",
+  "registry": false
+ },
+ {
+  "en": "Runes",
+  "es": "Runas",
+  "to": "mechanics/runes",
+  "registry": false
+ },
+ {
+  "en": "Apparitions",
+  "es": "Apariciones",
+  "to": "reference/apparitions",
+  "registry": true
+ },
+ {
+  "en": "Special events",
+  "es": "Eventos especiales",
+  "to": "mechanics/mythology",
+  "registry": false
+ },
+ {
+  "en": "Audio",
+  "es": "Audio",
+  "to": "mechanics/audio",
+  "registry": false
+ },
+ {
+  "en": "3D models",
+  "es": "Modelos 3D",
+  "to": "mechanics/audio",
+  "registry": false
+ },
+ {
+  "en": "Animations",
+  "es": "Animaciones",
+  "to": "mechanics/apparitions",
+  "registry": false
+ },
+ {
+  "en": "Interface",
+  "es": "Interfaz",
+  "to": "mechanics/interface",
+  "registry": false
+ },
+ {
+  "en": "Automations",
+  "es": "Automatizaciones",
+  "to": "mechanics/hired-hands",
+  "registry": false
+ },
+ {
+  "en": "Multiplayer",
+  "es": "Multijugador",
+  "to": "mechanics/multiplayer",
+  "registry": false
+ }
+]

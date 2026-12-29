@@ -1,0 +1,34 @@
+{
+  "name": "utmark-wiki",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "The official developer portal and modding encyclopedia of Utmark",
+  "engines": {
+    "node": ">=22.12"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "assets": "node scripts/assets.mjs",
+    "build": "node scripts/assets.mjs && astro build && node scripts/after-build.mjs",
+    "preview": "astro preview",
+    "check": "astro check && node --test tests/ && node scripts/coverage.mjs",
+    "links": "node scripts/links.mjs"
+  },
+  "dependencies": {
+    "@astrojs/mdx": "^8.2.1",
+    "@fontsource/alegreya": "^6.0.1",
+    "@fontsource/alegreya-sans": "^6.0.1",
+    "@fontsource/alegreya-sc": "^6.0.1",
+    "@fontsource/ibm-plex-mono": "^6.0.1",
+    "@fontsource/noto-sans-runic": "^6.0.0",
+    "astro": "^7.5.4",
+    "pagefind": "^1.6.0",
+    "shiki": "^4.8.3"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "@types/node": "^24.19.5",
+    "typescript": "^6.0.3"
+  }
+}

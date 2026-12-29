@@ -1,0 +1,1628 @@
+{
+ "api": "1.0.0-rc.5",
+ "versions": [
+  {
+   "api": "0.1.0",
+   "game": "0.2.0-alpha.3",
+   "en": "Events, timers, settings, private storage, notices, gifts, states and trade",
+   "es": "Eventos, temporizadores, ajustes, datos propios, avisos, regalos, estados y comercio"
+  },
+  {
+   "api": "0.2.0",
+   "game": "0.2.0-alpha.3",
+   "en": "Random draws, filters, players, recipes, farms, settlements, nearby animals and channels between mods",
+   "es": "Azar, filtros, jugadores, recetas, cultivos, poblados, animales cercanos y canales entre mods"
+  },
+  {
+   "api": "0.3.0",
+   "game": "0.2.0-alpha.3",
+   "en": "Panels, dialogue, map marks, sounds and one worn or held model on the player's machine",
+   "es": "Paneles, diálogo, marcas del mapa, sonidos y un modelo en la mano, en el equipo del jugador"
+  },
+  {
+   "api": "0.4.0",
+   "game": "0.2.0-alpha.3",
+   "en": "Damage, healing, effort, wear and mending, decided by the world",
+   "es": "Daño, curación, esfuerzo, desgaste y reparación, decididos por el mundo"
+  },
+  {
+   "api": "1.0.0-rc.1",
+   "game": "0.2.0-alpha.3",
+   "en": "The same functions, as the first candidate",
+   "es": "Las mismas funciones, como primera candidata"
+  },
+  {
+   "api": "1.0.0-rc.2",
+   "game": "0.2.0-alpha.3",
+   "en": "The journal, clothing, protection, offers in dialogue and tables",
+   "es": "El diario, la ropa, la protección, las opciones de diálogo y las tablas"
+  },
+  {
+   "api": "1.0.0-rc.3",
+   "game": "0.2.0-alpha.3",
+   "en": "Links between quests, discoveries, and placing or removing the mod's own pieces",
+   "es": "Enlaces entre misiones, descubrimientos y poner o quitar piezas propias del mod"
+  },
+  {
+   "api": "1.0.0-rc.4",
+   "game": "0.2.0-alpha.26",
+   "en": "Hired workers and their rules",
+   "es": "Trabajadores contratados y sus normas"
+  },
+  {
+   "api": "1.0.0-rc.5",
+   "game": "0.2.0-alpha.27",
+   "en": "Apparitions with their own figure, sound and story, the air round a place, and the mod's budget",
+   "es": "Apariciones con figura, sonido y relato propios, el aire de un lugar y el presupuesto del mod"
+  }
+ ],
+ "platforms": [
+  {
+   "en": [
+    "macOS (Apple silicon)",
+    "yes",
+    "yes",
+    "run while it is developed"
+   ],
+   "es": [
+    "macOS (Apple Silicon)",
+    "sí",
+    "sí",
+    "se ejecuta durante el desarrollo"
+   ]
+  },
+  {
+   "en": [
+    "Windows 10 and 11 (x64)",
+    "yes",
+    "yes",
+    "built on a Mac; not yet run on a Windows computer by its developers"
+   ],
+   "es": [
+    "Windows 10 y 11 (x64)",
+    "sí",
+    "sí",
+    "compilado desde un Mac; sus autores aún no lo han ejecutado en un equipo con Windows"
+   ]
+  },
+  {
+   "en": [
+    "Dedicated server",
+    "server and shared",
+    "not loaded: it has no picture nor sound",
+    "run on macOS"
+   ],
+   "es": [
+    "Servidor dedicado",
+    "server y shared",
+    "no se cargan: no tiene imagen ni sonido",
+    "se ejecuta en macOS"
+   ]
+  },
+  {
+   "en": [
+    "Linux",
+    "no public build",
+    "no public build",
+    "no"
+   ],
+   "es": [
+    "Linux",
+    "sin versión pública",
+    "sin versión pública",
+    "no"
+   ]
+  }
+ ],
+ "functions": [
+  {
+   "name": "events.on",
+   "args": "name:UtEventName,callback:fun(event: UtEvent),priority?:integer",
+   "result": "integer",
+   "side": "B",
+   "permission": "",
+   "since": "0.1.0",
+   "persists": false,
+   "en": "Subscribe at registration. Priority −10…10, default 0. Unknown or private event stops the script.",
+   "es": "Suscribe al registrar. Prioridad de −10 a 10, por defecto 0. Un evento desconocido o privado detiene el script."
+  },
+  {
+   "name": "events.cancel",
+   "args": "",
+   "result": "boolean",
+   "side": "S",
+   "permission": "inventory",
+   "since": "0.1.0",
+   "persists": false,
+   "en": "Veto the optional gathering bonus during gather.before_bonus only. Base yield remains.",
+   "es": "Veta solo la bonificación durante gather.before_bonus. Mantiene el rendimiento original."
+  },
+  {
+   "name": "time.after",
+   "args": "ticks:integer,callback:fun(id: integer)",
+   "result": "integer",
+   "side": "B",
+   "permission": "",
+   "since": "0.1.0",
+   "persists": false,
+   "en": "Schedule once in 1…2592000 ticks. Returns a timer ID.",
+   "es": "Ejecuta una vez en 1…2592000 ticks. Devuelve el ID."
+  },
+  {
+   "name": "time.every",
+   "args": "ticks:integer,callback:fun(id: integer)",
+   "result": "integer",
+   "side": "B",
+   "permission": "",
+   "since": "0.1.0",
+   "persists": false,
+   "en": "Repeat after the same interval. Missed intervals coalesce.",
+   "es": "Repite con el mismo intervalo. Agrupa vencimientos atrasados."
+  },
+  {
+   "name": "time.cancel",
+   "args": "timer:integer",
+   "result": "boolean",
+   "side": "B",
+   "permission": "",
+   "since": "0.1.0",
+   "persists": false,
+   "en": "Remove a timer. False if already gone.",
+   "es": "Elimina el temporizador. Falso si ya no existe."
+  },
+  {
+   "name": "time.tick",
+   "args": "",
+   "result": "integer",
+   "side": "B",
+   "permission": "",
+   "since": "0.1.0",
+   "persists": false,
+   "en": "Ticks since this instance started, including restored sessions.",
+   "es": "Ticks desde que arrancó esta instancia, también al restaurar."
+  },
+  {
+   "name": "localization.language",
+   "args": "",
+   "result": "string",
+   "side": "C",
+   "permission": "",
+   "since": "0.1.0",
+   "persists": false,
+   "en": "Selected language code for local text.",
+   "es": "Código del idioma elegido para el texto local."
+  },
+  {
+   "name": "mods.context",
+   "args": "",
+   "result": "'client'|'server'",
+   "side": "B",
+   "permission": "",
+   "since": "0.1.0",
+   "persists": false,
+   "en": "Current side. A shared package runs separately on each side.",
+   "es": "Lado actual. Un paquete compartido se ejecuta por separado en cada lado."
+  },
+  {
+   "name": "mods.setting",
+   "args": "key:string",
+   "result": "string|number|boolean",
+   "side": "B",
+   "permission": "",
+   "since": "0.1.0",
+   "persists": false,
+   "en": "Read a declared setting. Unknown key is an error.",
+   "es": "Lee un ajuste declarado. Una clave desconocida produce un error."
+  },
+  {
+   "name": "log.info",
+   "args": "text:string",
+   "result": "boolean",
+   "side": "B",
+   "permission": "",
+   "since": "0.1.0",
+   "persists": false,
+   "en": "Write a short tagged log line. False when throttled. Do not log secrets.",
+   "es": "Escribe una línea corta identificada. Falso al alcanzar el límite. Evita datos privados."
+  },
+  {
+   "name": "ui.notify",
+   "args": "text:string",
+   "result": "boolean",
+   "side": "B",
+   "permission": "ui",
+   "since": "0.1.0",
+   "persists": false,
+   "en": "Local notice or a tagged host announcement to all peers. Throttled. Host notices require a networked session.",
+   "es": "Aviso local o anuncio del anfitrión a todos. Frecuencia limitada. El anuncio requiere una sesión de red."
+  },
+  {
+   "name": "ui.indicator",
+   "args": "text:string",
+   "result": "boolean",
+   "side": "C",
+   "permission": "ui",
+   "since": "0.1.0",
+   "persists": false,
+   "en": "Replace one clipped HUD label. Empty text hides it.",
+   "es": "Reemplaza un indicador acotado del HUD. El texto vacío lo oculta."
+  },
+  {
+   "name": "storage.get",
+   "args": "key:string,scope?:UtScope",
+   "result": "UtScalar|table|nil",
+   "side": "B",
+   "permission": "storage",
+   "since": "0.1.0",
+   "persists": false,
+   "en": "Read only your own scalar or plain table. Missing keys return nil.",
+   "es": "Lee solo un valor o una tabla simple propios. Devuelve nil si falta."
+  },
+  {
+   "name": "storage.set",
+   "args": "key:string,value:UtScalar|table,scope?:UtScope",
+   "result": "boolean",
+   "side": "B",
+   "permission": "storage",
+   "since": "0.1.0",
+   "persists": true,
+   "en": "Persist a scalar or plain table. A player who has left is an error too: ask players.get first. Quota, version or scope errors stop the script.",
+   "es": "Guarda un valor o una tabla simple. Un jugador que ya se ha ido también es un error: consulta antes players.get. Los errores de cuota, versión o ámbito detienen el script."
+  },
+  {
+   "name": "storage.remove",
+   "args": "key:string,scope?:UtScope",
+   "result": "boolean",
+   "side": "B",
+   "permission": "storage",
+   "since": "0.1.0",
+   "persists": true,
+   "en": "Remove a key. Idempotent. Persisted.",
+   "es": "Borra una clave. Es idempotente y persiste."
+  },
+  {
+   "name": "world.day",
+   "args": "",
+   "result": "integer",
+   "side": "B",
+   "permission": "",
+   "since": "0.1.0",
+   "persists": false,
+   "en": "Current game day starting at zero. Add one for display.",
+   "es": "Día del juego desde cero. Suma uno para mostrarlo."
+  },
+  {
+   "name": "world.season",
+   "args": "",
+   "result": "string",
+   "side": "S",
+   "permission": "",
+   "since": "0.1.0",
+   "persists": false,
+   "en": "Calendar season ID, for example core:season.vetr.",
+   "es": "ID de estación del calendario, por ejemplo core:season.vetr."
+  },
+  {
+   "name": "weather.rain",
+   "args": "",
+   "result": "integer",
+   "side": "S",
+   "permission": "",
+   "since": "0.1.0",
+   "persists": false,
+   "en": "Precipitation at the world origin, 0…1000.",
+   "es": "Precipitación en el origen del mundo, de 0 a 1000."
+  },
+  {
+   "name": "players.name",
+   "args": "player:integer",
+   "result": "string",
+   "side": "B",
+   "permission": "",
+   "since": "0.1.0",
+   "persists": false,
+   "en": "Current display name. Client can query only itself. Never use as a key.",
+   "es": "Nombre visible actual. El cliente solo puede consultar el suyo. No lo uses como clave."
+  },
+  {
+   "name": "players.health",
+   "args": "player:integer",
+   "result": "integer|nil",
+   "side": "S",
+   "permission": "",
+   "since": "0.1.0",
+   "persists": false,
+   "en": "Health in native units, 100000 at full. Nil if vitals are unavailable.",
+   "es": "Salud en unidades del juego, 100000 al máximo. Nil si no hay constantes vitales."
+  },
+  {
+   "name": "items.exists",
+   "args": "item:string",
+   "result": "boolean",
+   "side": "S",
+   "permission": "",
+   "since": "0.1.0",
+   "persists": false,
+   "en": "Check a namespaced item ID.",
+   "es": "Comprueba un ID de objeto con espacio de nombres."
+  },
+  {
+   "name": "inventory.count",
+   "args": "player:integer,item:string",
+   "result": "integer",
+   "side": "S",
+   "permission": "",
+   "since": "0.1.0",
+   "persists": false,
+   "en": "Units in the bag. Unknown item is an error.",
+   "es": "Unidades en la bolsa. Un objeto desconocido produce un error."
+  },
+  {
+   "name": "inventory.give",
+   "args": "player:integer,item:string,count:integer",
+   "result": "boolean",
+   "side": "S",
+   "permission": "inventory",
+   "since": "0.1.0",
+   "persists": true,
+   "en": "Give 1…16 units through the inventory. False if full or throttled. Saved.",
+   "es": "Entrega de 1 a 16 unidades mediante el inventario. Falso si falta espacio o se alcanza el límite. Persiste."
+  },
+  {
+   "name": "status.apply",
+   "args": "player:integer,effect:string",
+   "result": "boolean",
+   "side": "S",
+   "permission": "survival",
+   "since": "0.1.0",
+   "persists": true,
+   "en": "Apply a declared timed effect. False if unknown, unavailable or throttled. Normal save rules.",
+   "es": "Aplica un efecto temporal declarado. Falso si es desconocido, no está disponible o se alcanza el límite. Guardado normal."
+  },
+  {
+   "name": "economy.exchange",
+   "args": "player:integer,paid:string,received:string",
+   "result": "boolean",
+   "side": "S",
+   "permission": "trade",
+   "since": "0.1.0",
+   "persists": true,
+   "en": "Exchange one unit for one in the trading player's bag during core:settlement.traded only. Atomic and saved. False on refusal.",
+   "es": "Intercambia una unidad por otra en la bolsa del comprador solo durante core:settlement.traded. Es atómico y persiste. Falso al rechazarse."
+  },
+  {
+   "name": "fishing.bonus",
+   "args": "player:integer",
+   "result": "boolean",
+   "side": "S",
+   "permission": "fishing",
+   "since": "0.1.0",
+   "persists": false,
+   "en": "Only during fish.before_bite for that player. Adds six ticks to this bite window, total bonus capped at 15.",
+   "es": "Solo durante fish.before_bite y para ese jugador. Añade seis ticks a esta picada, con un máximo conjunto de 15."
+  },
+  {
+   "name": "events.once",
+   "args": "name:UtEventName,callback:fun(event: UtEvent),priority?:integer",
+   "result": "integer",
+   "side": "B",
+   "permission": "",
+   "since": "0.2.0",
+   "persists": false,
+   "en": "Run once on first matching event.",
+   "es": "Ejecuta una vez en el primer evento."
+  },
+  {
+   "name": "events.off",
+   "args": "id:integer",
+   "result": "boolean",
+   "side": "B",
+   "permission": "",
+   "since": "0.2.0",
+   "persists": false,
+   "en": "Deactivate a subscription in this VM.",
+   "es": "Desactiva una suscripción de esta VM."
+  },
+  {
+   "name": "events.filter",
+   "args": "name:UtEventName,key:string,value:UtScalar,callback:fun(event: UtEvent),priority?:integer",
+   "result": "integer",
+   "side": "B",
+   "permission": "",
+   "since": "0.2.0",
+   "persists": false,
+   "en": "Match one scalar payload field.",
+   "es": "Filtra por un campo escalar."
+  },
+  {
+   "name": "mods.api",
+   "args": "",
+   "result": "string",
+   "side": "B",
+   "permission": "",
+   "since": "0.2.0",
+   "persists": false,
+   "en": "Requested API version.",
+   "es": "Versión solicitada de la API."
+  },
+  {
+   "name": "mods.supports",
+   "args": "name:string",
+   "result": "boolean",
+   "side": "B",
+   "permission": "",
+   "since": "0.2.0",
+   "persists": false,
+   "en": "Function available here with current permissions.",
+   "es": "Función accesible con los permisos actuales."
+  },
+  {
+   "name": "random.integer",
+   "args": "key:string,low:integer,high:integer",
+   "result": "integer",
+   "side": "S",
+   "permission": "",
+   "since": "0.2.0",
+   "persists": false,
+   "en": "Inclusive range within ±1000000000.",
+   "es": "Intervalo inclusivo entre ±1000000000."
+  },
+  {
+   "name": "random.unit",
+   "args": "key:string",
+   "result": "number",
+   "side": "S",
+   "permission": "",
+   "since": "0.2.0",
+   "persists": false,
+   "en": "Keyed draw in [0,1).",
+   "es": "Sorteo por clave en [0,1)."
+  },
+  {
+   "name": "random.chance",
+   "args": "key:string,permille:integer",
+   "result": "boolean",
+   "side": "S",
+   "permission": "",
+   "since": "0.2.0",
+   "persists": false,
+   "en": "Probability per thousand.",
+   "es": "Probabilidad por mil."
+  },
+  {
+   "name": "random.pick",
+   "args": "key:string,list:table",
+   "result": "any",
+   "side": "S",
+   "permission": "",
+   "since": "0.2.0",
+   "persists": false,
+   "en": "Select from a dense list of 1–32 values.",
+   "es": "Elige entre 1 y 32 valores consecutivos."
+  },
+  {
+   "name": "random.weighted",
+   "args": "key:string,weights:table",
+   "result": "integer",
+   "side": "S",
+   "permission": "",
+   "since": "0.2.0",
+   "persists": false,
+   "en": "Index for nonnegative weights up to 1000000.",
+   "es": "Índice según pesos no negativos de hasta 1000000."
+  },
+  {
+   "name": "random.shuffle",
+   "args": "key:string,list:table",
+   "result": "table",
+   "side": "S",
+   "permission": "",
+   "since": "0.2.0",
+   "persists": false,
+   "en": "Return a shuffled copy.",
+   "es": "Devuelve una copia barajada."
+  },
+  {
+   "name": "storage.patch",
+   "args": "values:table,scope?:UtScope",
+   "result": "boolean",
+   "side": "B",
+   "permission": "storage",
+   "since": "0.2.0",
+   "persists": true,
+   "en": "Apply up to 32 key changes atomically.",
+   "es": "Aplica hasta 32 cambios de clave de forma atómica."
+  },
+  {
+   "name": "players.list",
+   "args": "",
+   "result": "table",
+   "side": "S",
+   "permission": "players",
+   "since": "0.2.0",
+   "persists": false,
+   "en": "Up to 32 live session IDs in order.",
+   "es": "Hasta 32 identificadores de sesión en orden."
+  },
+  {
+   "name": "players.get",
+   "args": "player:integer",
+   "result": "table|nil",
+   "side": "S",
+   "permission": "players",
+   "since": "0.2.0",
+   "persists": false,
+   "en": "Position in metres, movement, look, region, hand and rest.",
+   "es": "Posición en metros, movimiento, orientación, región, mano y descanso."
+  },
+  {
+   "name": "survival.get",
+   "args": "player:integer",
+   "result": "table|nil",
+   "side": "S",
+   "permission": "players",
+   "since": "0.2.0",
+   "persists": false,
+   "en": "Vital signs in native units and felt temperature in millidegrees.",
+   "es": "Constantes en unidades nativas y sensación térmica en milésimas de grado."
+  },
+  {
+   "name": "status.list",
+   "args": "player:integer",
+   "result": "table",
+   "side": "S",
+   "permission": "players",
+   "since": "0.2.0",
+   "persists": false,
+   "en": "Active effects, stacks and remaining milliseconds at the usual pace (2400000: one world day).",
+   "es": "Efectos activos, acumulación y milisegundos restantes al ritmo habitual (2400000: un día del mundo)."
+  },
+  {
+   "name": "combat.weapon",
+   "args": "player:integer",
+   "result": "table",
+   "side": "S",
+   "permission": "players",
+   "since": "0.2.0",
+   "persists": false,
+   "en": "Current attack, guard and reach from the native weapon.",
+   "es": "Ataque, defensa y alcance del arma actual."
+  },
+  {
+   "name": "inventory.summary",
+   "args": "player:integer",
+   "result": "table",
+   "side": "S",
+   "permission": "bags",
+   "since": "0.2.0",
+   "persists": false,
+   "en": "Weight, capacity and free slots.",
+   "es": "Peso, capacidad y espacios libres."
+  },
+  {
+   "name": "inventory.slot",
+   "args": "player:integer,slot:integer",
+   "result": "table|nil",
+   "side": "S",
+   "permission": "bags",
+   "since": "0.2.0",
+   "persists": false,
+   "en": "Stack and wear by one-based slot.",
+   "es": "Pila y desgaste desde la posición 1."
+  },
+  {
+   "name": "inventory.swap",
+   "args": "player:integer,paid:table,received:table",
+   "result": "boolean",
+   "side": "S",
+   "permission": "trade",
+   "since": "0.2.0",
+   "persists": true,
+   "en": "Exchange plain stack lists at a real trade with the issuer. Each entry has item and count.",
+   "es": "Intercambia pilas en una operación comercial real del emisor. Cada entrada lleva item y count."
+  },
+  {
+   "name": "inventory.remove",
+   "args": "player:integer,item:string,count:integer",
+   "result": "boolean",
+   "side": "S",
+   "permission": "inventory",
+   "since": "0.2.0",
+   "persists": true,
+   "en": "Remove up to 16 ordinary units from the caller pack on its player's event.",
+   "es": "Retira hasta 16 unidades simples del propio paquete durante un evento del jugador."
+  },
+  {
+   "name": "items.definition",
+   "args": "id:string",
+   "result": "table|nil",
+   "side": "S",
+   "permission": "",
+   "since": "0.2.0",
+   "persists": false,
+   "en": "Static item fields including weight, category, stack and durability.",
+   "es": "Definición de objeto con peso, categoría, pila y durabilidad."
+  },
+  {
+   "name": "recipes.definition",
+   "args": "id:string",
+   "result": "table|nil",
+   "side": "S",
+   "permission": "",
+   "since": "0.2.0",
+   "persists": false,
+   "en": "Inputs, outputs, station and duration.",
+   "es": "Ingredientes, productos, estación y duración."
+  },
+  {
+   "name": "recipes.available",
+   "args": "player:integer,id:string",
+   "result": "boolean",
+   "side": "S",
+   "permission": "bags",
+   "since": "0.2.0",
+   "persists": false,
+   "en": "Use native crafting availability including nearby stores.",
+   "es": "Comprueba la receta con el inventario y los almacenes cercanos."
+  },
+  {
+   "name": "buildings.definition",
+   "args": "id:string",
+   "result": "table|nil",
+   "side": "S",
+   "permission": "",
+   "since": "0.2.0",
+   "persists": false,
+   "en": "Piece cost, geometry and station.",
+   "es": "Coste, forma y estación de la pieza."
+  },
+  {
+   "name": "animals.species",
+   "args": "id:string",
+   "result": "table|nil",
+   "side": "S",
+   "permission": "",
+   "since": "0.2.0",
+   "persists": false,
+   "en": "Public species traits and yields.",
+   "es": "Rasgos y productos de la especie."
+  },
+  {
+   "name": "fishing.species",
+   "args": "id:string",
+   "result": "table|nil",
+   "side": "S",
+   "permission": "",
+   "since": "0.2.0",
+   "persists": false,
+   "en": "Fish definition and habitat.",
+   "es": "Definición y hábitat del pez."
+  },
+  {
+   "name": "fishing.record",
+   "args": "player:integer,item:string",
+   "result": "table",
+   "side": "S",
+   "permission": "players",
+   "since": "0.2.0",
+   "persists": false,
+   "en": "Catch count and best weight in grams.",
+   "es": "Capturas y récord en gramos."
+  },
+  {
+   "name": "farming.definition",
+   "args": "id:string",
+   "result": "table|nil",
+   "side": "S",
+   "permission": "",
+   "since": "0.2.0",
+   "persists": false,
+   "en": "Producer inputs, outputs, seasons and timing.",
+   "es": "Ingredientes, productos, estaciones y duración."
+  },
+  {
+   "name": "quests.definition",
+   "args": "id:string",
+   "result": "table|nil",
+   "side": "S",
+   "permission": "quests",
+   "since": "0.2.0",
+   "persists": false,
+   "en": "Visible achievement or Saga step, dependencies and rewards.",
+   "es": "Logro o paso visible de la saga, dependencias y recompensas."
+  },
+  {
+   "name": "quests.progress",
+   "args": "player:integer,id:string",
+   "result": "table|nil",
+   "side": "S",
+   "permission": "quests",
+   "since": "0.2.0",
+   "persists": false,
+   "en": "Native progress, opening, completion and pending reward.",
+   "es": "Progreso, disponibilidad, finalización y recompensa pendiente."
+  },
+  {
+   "name": "npcs.profession",
+   "args": "id:string",
+   "result": "table|nil",
+   "side": "S",
+   "permission": "npcs",
+   "since": "0.2.0",
+   "persists": false,
+   "en": "Declared profession and goods.",
+   "es": "Profesión declarada y mercancías."
+  },
+  {
+   "name": "npcs.nearby",
+   "args": "player:integer",
+   "result": "table",
+   "side": "S",
+   "permission": "npcs",
+   "since": "0.2.0",
+   "persists": false,
+   "en": "People and seasonal offer masks at the nearest yard within 12 m.",
+   "es": "Habitantes y ofertas estacionales en el poblado más cercano a 12 m."
+  },
+  {
+   "name": "settlements.nearby",
+   "args": "player:integer",
+   "result": "table|nil",
+   "side": "S",
+   "permission": "npcs",
+   "since": "0.2.0",
+   "persists": false,
+   "en": "Nearest yard within 12 m.",
+   "es": "Poblado más cercano a 12 m."
+  },
+  {
+   "name": "economy.market",
+   "args": "player:integer",
+   "result": "table|nil",
+   "side": "S",
+   "permission": "economy",
+   "since": "0.2.0",
+   "persists": false,
+   "en": "Local staple, base price, stock and purse.",
+   "es": "Mercancía local, precio base, existencias y fondos."
+  },
+  {
+   "name": "economy.ware",
+   "args": "id:string",
+   "result": "table|nil",
+   "side": "S",
+   "permission": "",
+   "since": "0.2.0",
+   "persists": false,
+   "en": "Trade unit, base cost and demand category.",
+   "es": "Unidad comercial, coste base y demanda."
+  },
+  {
+   "name": "world.at",
+   "args": "x:integer,z:integer",
+   "result": "table",
+   "side": "S",
+   "permission": "terrain",
+   "since": "0.2.0",
+   "persists": false,
+   "en": "Seed terrain at integer metres without streaming.",
+   "es": "Terreno de la semilla en metros enteros sin cargar regiones."
+  },
+  {
+   "name": "weather.at",
+   "args": "x:integer,z:integer",
+   "result": "table",
+   "side": "S",
+   "permission": "weather",
+   "since": "0.2.0",
+   "persists": false,
+   "en": "Local weather at integer metres.",
+   "es": "Clima local en metros enteros."
+  },
+  {
+   "name": "weather.player",
+   "args": "player:integer",
+   "result": "table|nil",
+   "side": "S",
+   "permission": "weather",
+   "since": "0.2.0",
+   "persists": false,
+   "en": "Current weather at player position.",
+   "es": "Clima en la posición del jugador."
+  },
+  {
+   "name": "time.calendar",
+   "args": "",
+   "result": "table",
+   "side": "S",
+   "permission": "",
+   "since": "0.2.0",
+   "persists": false,
+   "en": "World milliseconds, day, minute, year and pace.",
+   "es": "Milisegundos del mundo, día, minuto, año y ritmo."
+  },
+  {
+   "name": "mods.list",
+   "args": "",
+   "result": "table",
+   "side": "S",
+   "permission": "",
+   "since": "0.2.0",
+   "persists": false,
+   "en": "Up to 32 approved authority scripts and their status.",
+   "es": "Hasta 32 scripts aprobados en el servidor y su estado."
+  },
+  {
+   "name": "mods.version",
+   "args": "id:string",
+   "result": "string|nil",
+   "side": "S",
+   "permission": "",
+   "since": "0.2.0",
+   "persists": false,
+   "en": "Loaded content pack version.",
+   "es": "Versión del paquete de contenido cargado."
+  },
+  {
+   "name": "mods.dependencies",
+   "args": "",
+   "result": "table",
+   "side": "S",
+   "permission": "",
+   "since": "0.2.0",
+   "persists": false,
+   "en": "Requirements of this pack.",
+   "es": "Requisitos del paquete actual."
+  },
+  {
+   "name": "entities.nearby",
+   "args": "player:integer,category:string,radius:integer",
+   "result": "table",
+   "side": "S",
+   "permission": "entities",
+   "since": "0.2.0",
+   "persists": false,
+   "en": "Up to 16 pieces or animals within 1–24 m. Categories building and animal.",
+   "es": "Hasta 16 piezas o animales a 1–24 m. Categorías building y animal."
+  },
+  {
+   "name": "entities.get",
+   "args": "player:integer,category:string,id:integer",
+   "result": "table|nil",
+   "side": "S",
+   "permission": "entities",
+   "since": "0.2.0",
+   "persists": false,
+   "en": "Look up a live nearby ID, nil if retired or out of range.",
+   "es": "Consulta un ID cercano activo. Devuelve nil si desaparece o queda lejos."
+  },
+  {
+   "name": "commands.reply",
+   "args": "text:string",
+   "result": "boolean",
+   "side": "S",
+   "permission": "commands",
+   "since": "0.2.0",
+   "persists": false,
+   "en": "Reply privately to the current command once.",
+   "es": "Responde en privado una vez al comando actual."
+  },
+  {
+   "name": "mods.publish",
+   "args": "channel:string,value:UtScalar",
+   "result": "boolean",
+   "side": "S",
+   "permission": "messaging",
+   "since": "0.2.0",
+   "persists": false,
+   "en": "Send a declared scalar to explicit subscribers on the next tick.",
+   "es": "Envía un escalar declarado a suscriptores explícitos en el siguiente tick."
+  },
+  {
+   "name": "mods.channel",
+   "args": "name:string",
+   "result": "string|nil",
+   "side": "S",
+   "permission": "messaging",
+   "since": "0.2.0",
+   "persists": false,
+   "en": "Get a compatible declared channel type by pack:name.",
+   "es": "Consulta el tipo de un canal compatible por pack:nombre."
+  },
+  {
+   "name": "fishing.window",
+   "args": "player:integer,ticks:integer",
+   "result": "boolean",
+   "side": "S",
+   "permission": "fishing",
+   "since": "0.2.0",
+   "persists": false,
+   "en": "Extend a bite by 0 to 15 ticks, capped across mods.",
+   "es": "Amplía la picada de 0 a 15 ticks con límite compartido."
+  },
+  {
+   "name": "ui.panel",
+   "args": "title:string,rows:table,anchor?:string",
+   "result": "boolean",
+   "side": "C",
+   "permission": "ui",
+   "since": "0.3.0",
+   "persists": false,
+   "en": "Set a named HUD card of text rows and progress bars.",
+   "es": "Muestra una tarjeta con texto y barras de progreso."
+  },
+  {
+   "name": "ui.clear",
+   "args": "",
+   "result": "boolean",
+   "side": "C",
+   "permission": "ui",
+   "since": "0.3.0",
+   "persists": false,
+   "en": "Clear this script's HUD and dialogue.",
+   "es": "Retira el panel y el diálogo del mod."
+  },
+  {
+   "name": "dialogue.show",
+   "args": "title:string,options:table",
+   "result": "boolean",
+   "side": "C",
+   "permission": "ui",
+   "since": "0.3.0",
+   "persists": false,
+   "en": "Offer choices on the HUD without taking focus.",
+   "es": "Presenta opciones en el HUD sin capturar el foco."
+  },
+  {
+   "name": "localization.text",
+   "args": "key:string,values?:table",
+   "result": "string",
+   "side": "C",
+   "permission": "",
+   "since": "0.3.0",
+   "persists": false,
+   "en": "Resolve an own translation with named parameters.",
+   "es": "Traduce una clave propia con parámetros."
+  },
+  {
+   "name": "localization.plural",
+   "args": "key:string,count:integer",
+   "result": "string",
+   "side": "C",
+   "permission": "",
+   "since": "0.3.0",
+   "persists": false,
+   "en": "Resolve key.one or key.other with count.",
+   "es": "Resuelve key.one o key.other con count."
+  },
+  {
+   "name": "map.mark",
+   "args": "name:string,label:string,x:integer,z:integer,ticks:integer",
+   "result": "boolean",
+   "side": "C",
+   "permission": "map",
+   "since": "0.3.0",
+   "persists": false,
+   "en": "Mark explored ground in metres for a limited time.",
+   "es": "Marca terreno explorado en metros por tiempo limitado."
+  },
+  {
+   "name": "map.remove",
+   "args": "name:string",
+   "result": "boolean",
+   "side": "C",
+   "permission": "map",
+   "since": "0.3.0",
+   "persists": false,
+   "en": "Remove one of this script's map markers.",
+   "es": "Retira un marcador de este mod."
+  },
+  {
+   "name": "players.local_view",
+   "args": "",
+   "result": "table",
+   "side": "C",
+   "permission": "players",
+   "since": "0.3.0",
+   "persists": false,
+   "en": "Read own position in metres and the local HUD vitals.",
+   "es": "Consulta posición en metros y estado local."
+  },
+  {
+   "name": "audio.play",
+   "args": "name:string,volume:integer,spatial?:boolean",
+   "result": "boolean",
+   "side": "C",
+   "permission": "audio",
+   "since": "0.3.0",
+   "persists": false,
+   "en": "Play a validated local mono effect at 1 to 100 percent.",
+   "es": "Reproduce un efecto mono validado al 1–100 por ciento."
+  },
+  {
+   "name": "audio.stop",
+   "args": "",
+   "result": "boolean",
+   "side": "C",
+   "permission": "audio",
+   "since": "0.3.0",
+   "persists": false,
+   "en": "Stop this script's active voice.",
+   "es": "Detiene la voz activa del mod."
+  },
+  {
+   "name": "models.has",
+   "args": "name:string",
+   "result": "boolean",
+   "side": "C",
+   "permission": "models",
+   "since": "0.3.0",
+   "persists": false,
+   "en": "Check a loaded own static tool model.",
+   "es": "Comprueba un modelo estático propio cargado."
+  },
+  {
+   "name": "players.handle",
+   "args": "player:integer",
+   "result": "string|nil",
+   "side": "S",
+   "permission": "players",
+   "since": "0.4.0",
+   "persists": false,
+   "en": "Read a world and pack scoped handle for a keyed character.",
+   "es": "Obtiene un alias por mundo y mod para el personaje."
+  },
+  {
+   "name": "players.notify",
+   "args": "player:integer,text:string",
+   "result": "boolean",
+   "side": "S",
+   "permission": "ui",
+   "since": "0.4.0",
+   "persists": false,
+   "en": "Send a bounded notice to a single connected player.",
+   "es": "Envía un aviso limitado a un jugador conectado."
+  },
+  {
+   "name": "players.heal",
+   "args": "player:integer,amount:integer",
+   "result": "boolean",
+   "side": "S",
+   "permission": "healing",
+   "since": "0.4.0",
+   "persists": false,
+   "en": "Restore 1 to 5000 health units for the current actor.",
+   "es": "Restaura de 1 a 5000 unidades de salud al actor actual."
+  },
+  {
+   "name": "combat.damage",
+   "args": "player:integer,amount:integer",
+   "result": "boolean",
+   "side": "S",
+   "permission": "damage",
+   "since": "0.4.0",
+   "persists": false,
+   "en": "Request nonlethal native damage during gathering or crafting.",
+   "es": "Solicita daño no letal al recolectar o fabricar."
+  },
+  {
+   "name": "survival.exert",
+   "args": "player:integer,amount:integer",
+   "result": "integer",
+   "side": "S",
+   "permission": "survival",
+   "since": "0.4.0",
+   "persists": false,
+   "en": "Spend up to 5000 stamina units for the current actor.",
+   "es": "Gasta hasta 5000 unidades de energía del actor."
+  },
+  {
+   "name": "status.remove",
+   "args": "player:integer,effect:string",
+   "result": "boolean",
+   "side": "S",
+   "permission": "survival",
+   "since": "0.4.0",
+   "persists": false,
+   "en": "Remove an own effect from this event actor.",
+   "es": "Retira un efecto propio del actor del evento."
+  },
+  {
+   "name": "inventory.wear",
+   "args": "player:integer,slot:integer,amount:integer",
+   "result": "boolean",
+   "side": "S",
+   "permission": "inventory",
+   "since": "0.4.0",
+   "persists": false,
+   "en": "Apply up to 10 wear to a mod tool in a one-based slot.",
+   "es": "Desgasta hasta 10 puntos una herramienta propia en una casilla desde 1."
+  },
+  {
+   "name": "inventory.mend",
+   "args": "player:integer,slot:integer,amount:integer",
+   "result": "boolean",
+   "side": "S",
+   "permission": "inventory",
+   "since": "0.4.0",
+   "persists": false,
+   "en": "Mend up to 10 points on an own tool.",
+   "es": "Repara hasta 10 puntos de una herramienta propia."
+  },
+  {
+   "name": "recipes.duration",
+   "args": "percent:integer",
+   "result": "boolean",
+   "side": "S",
+   "permission": "crafting",
+   "since": "0.4.0",
+   "persists": false,
+   "en": "Set own craft duration to 75–150 percent during recipes.timing.",
+   "es": "Ajusta el tiempo de una receta propia al 75–150 % en recipes.timing."
+  },
+  {
+   "name": "storage.keys",
+   "args": "scope?:UtScope",
+   "result": "table",
+   "side": "B",
+   "permission": "storage",
+   "since": "0.4.0",
+   "persists": false,
+   "en": "List the first 32 keys of one scope.",
+   "es": "Lista las primeras 32 claves de un ámbito."
+  },
+  {
+   "name": "dialogue.submit",
+   "args": "command:string",
+   "result": "boolean",
+   "side": "C",
+   "permission": "commands",
+   "since": "0.4.0",
+   "persists": false,
+   "en": "Submit the visible choice once to a declared player command. Send the index for dialogue.show or the selected value for dialogue.offer.",
+   "es": "Envía una sola vez la elección a un comando declarado de jugador. Usa el índice en dialogue.show o el valor elegido en dialogue.offer."
+  },
+  {
+   "name": "quests.journal",
+   "args": "player:integer,start:integer",
+   "result": "table|nil",
+   "side": "S",
+   "permission": "quests",
+   "since": "1.0.0-rc.2",
+   "persists": false,
+   "en": "Read up to eight visible native journal rows with done, open, closed and pending flags. Start at 1 and follow next until 0.",
+   "es": "Lee hasta ocho entradas visibles del diario nativo con marcas done, open, closed y pending. Empieza en 1 y sigue next hasta 0."
+  },
+  {
+   "name": "quests.rewards",
+   "args": "player:integer,id:string",
+   "result": "table|nil",
+   "side": "S",
+   "permission": "quests",
+   "since": "1.0.0-rc.2",
+   "persists": false,
+   "en": "Read declared item counts and the amounts still owed to this character for a visible step.",
+   "es": "Consulta las cantidades previstas y pendientes de entregar al personaje por un paso visible."
+  },
+  {
+   "name": "survival.clothing",
+   "args": "player:integer",
+   "result": "table|nil",
+   "side": "S",
+   "permission": "survival",
+   "since": "1.0.0-rc.2",
+   "persists": false,
+   "en": "Worn items, slot indices, wear and wetness-adjusted insulation in thousandths of a degree.",
+   "es": "Prendas, índices de ranura, desgaste y aislamiento efectivo con humedad en milésimas de grado."
+  },
+  {
+   "name": "combat.protection",
+   "args": "player:integer,damage:integer",
+   "result": "table|nil",
+   "side": "S",
+   "permission": "players",
+   "since": "1.0.0-rc.2",
+   "persists": false,
+   "en": "Preview armour percentage and damage after armour for a hit of 1 to 100000 units without dealing it.",
+   "es": "Consulta el porcentaje de armadura y el daño restante para golpes de 1 a 100000 unidades sin aplicarlos."
+  },
+  {
+   "name": "dialogue.offer",
+   "args": "title:string,command:string,options:table",
+   "result": "boolean",
+   "side": "C",
+   "permission": "commands",
+   "since": "1.0.0-rc.2",
+   "persists": false,
+   "en": "Needs ui too and a shared script. Offers up to four labelled player command values. Only an explicit choice permits dialogue.submit for that command.",
+   "es": "Necesita también ui y un script compartido. Ofrece hasta cuatro valores etiquetados de un comando de jugador. Solo una elección explícita autoriza dialogue.submit para ese comando."
+  },
+  {
+   "name": "ui.table",
+   "args": "title:string,rows:table,side?:string",
+   "result": "boolean",
+   "side": "C",
+   "permission": "ui",
+   "since": "1.0.0-rc.2",
+   "persists": false,
+   "en": "Show up to five pairs of labels in a two-column overlay on the left or right.",
+   "es": "Muestra hasta cinco parejas de etiquetas en dos columnas a la izquierda o a la derecha."
+  },
+  {
+   "name": "quests.entry",
+   "args": "player:integer,id:string",
+   "result": "table|nil",
+   "side": "S",
+   "permission": "quests",
+   "since": "1.0.0-rc.3",
+   "persists": false,
+   "en": "Read a visible step or an unlocked discovery. Returns title and description keys, icon, group, done, closed, fresh and at_ms in world time.",
+   "es": "Lee una etapa visible o un hallazgo desbloqueado. Devuelve claves de título y descripción, icono, grupo, done, closed, fresh y at_ms en tiempo del mundo."
+  },
+  {
+   "name": "quests.links",
+   "args": "player:integer,id:string",
+   "result": "table|nil",
+   "side": "S",
+   "permission": "quests",
+   "since": "1.0.0-rc.3",
+   "persists": false,
+   "en": "Visible prerequisites and alternatives for a step. Each of all, any, closes and closed_by holds at most 16 ids.",
+   "es": "Requisitos y alternativas visibles de una etapa. Cada lista all, any, closes y closed_by admite hasta 16 identificadores."
+  },
+  {
+   "name": "quests.discoveries",
+   "args": "player:integer,start:integer",
+   "result": "table|nil",
+   "side": "S",
+   "permission": "quests",
+   "since": "1.0.0-rc.3",
+   "persists": false,
+   "en": "Page through unlocked field notes. Start at 1 and follow next even across empty pages. Zero ends the list. At most eight records per page.",
+   "es": "Consulta las notas de campo desbloqueadas. Empieza en 1 y sigue next incluso en páginas vacías. Cero indica el final. Hasta ocho registros por página."
+  },
+  {
+   "name": "entities.place",
+   "args": "player:integer,piece:string,x_mm:integer,y_mm:integer,z_mm:integer,yaw:integer",
+   "result": "boolean",
+   "side": "S",
+   "permission": "construction",
+   "since": "1.0.0-rc.3",
+   "persists": false,
+   "en": "Propose your pack's piece in /mod pack:place local_id. Use millimetres and yaw 0–23. The host checks normal placement after the callback.",
+   "es": "Propón una pieza de tu paquete en /mod pack:place id_local. Usa milímetros y giro 0–23. El anfitrión valida la construcción al terminar la función."
+  },
+  {
+   "name": "entities.remove",
+   "args": "player:integer,id:integer",
+   "result": "boolean",
+   "side": "S",
+   "permission": "construction",
+   "since": "1.0.0-rc.3",
+   "persists": false,
+   "en": "Propose dismantling your pack's piece in /mod pack:remove id. Native support and refund rules apply.",
+   "es": "Propón desmontar una pieza de tu paquete en /mod pack:remove id. Se aplican las reglas de soporte y devolución."
+  },
+  {
+   "name": "entities.hinge",
+   "args": "player:integer,id:integer,open:boolean",
+   "result": "boolean",
+   "side": "S",
+   "permission": "construction",
+   "since": "1.0.0-rc.3",
+   "persists": false,
+   "en": "Propose opening or closing your pack's hinged piece in /mod pack:open id or /mod pack:close id.",
+   "es": "Propón abrir o cerrar una pieza de tu paquete en /mod pack:open id o /mod pack:close id."
+  },
+  {
+   "name": "npcs.hired",
+   "args": "player:integer",
+   "result": "table",
+   "side": "S",
+   "permission": "npcs",
+   "since": "1.0.0-rc.4",
+   "persists": false,
+   "en": "That player's hired hands, read only: id, name key, job or nil, waits (reason id), jobs_left, owed, done, goods, share. The engine alone gives them orders.",
+   "es": "Los jornaleros de ese jugador, solo lectura: id, clave del nombre, job o nil, waits (motivo), jobs_left, owed, done, goods, share. Solo el motor les da órdenes."
+  },
+  {
+   "name": "npcs.hire_rules",
+   "args": "",
+   "result": "table",
+   "side": "S",
+   "permission": "npcs",
+   "since": "1.0.0-rc.4",
+   "persists": false,
+   "en": "The host's rules for hired hands: per_player, works_away, resting and the world's limit. A mod cannot change them.",
+   "es": "Las reglas del anfitrión para los jornaleros: per_player, works_away, resting y el tope del mundo. Un mod no puede cambiarlas."
+  },
+  {
+   "name": "apparitions.spawn_near",
+   "args": "player:integer,name:string,min_m?:integer,max_m?:integer",
+   "result": "integer|nil",
+   "side": "S",
+   "permission": "apparitions",
+   "since": "1.0.0-rc.5",
+   "persists": true,
+   "en": "Ask the world to show your pack's core:apparition record `name` 4…200 m from that player (default 30…60), in sight and on fit ground. Returns the instance id, or nil and raises apparition.rejected with a reason: unknown, player, cooldown, limit, no_place or busy.",
+   "es": "Pide al mundo que muestre el registro core:apparition `name` de tu paquete a 4…200 m de ese jugador (por defecto 30…60), a la vista y en suelo apto. Devuelve el id de la instancia, o nil y lanza apparition.rejected con el motivo: unknown, player, cooldown, limit, no_place o busy."
+  },
+  {
+   "name": "apparitions.spawn",
+   "args": "name:string,x:integer,z:integer,player:integer",
+   "result": "integer|nil",
+   "side": "S",
+   "permission": "apparitions",
+   "since": "1.0.0-rc.5",
+   "persists": true,
+   "en": "Ask for the record at whole metres x, z for that player, if the ground there fits. Returns the instance id, or nil and raises apparition.rejected.",
+   "es": "Pide el registro en los metros enteros x, z para ese jugador, si el suelo es apto. Devuelve el id de la instancia, o nil y lanza apparition.rejected."
+  },
+  {
+   "name": "apparitions.get",
+   "args": "id:integer",
+   "result": "table|nil",
+   "side": "S",
+   "permission": "apparitions",
+   "since": "1.0.0-rc.5",
+   "persists": false,
+   "en": "One of your pack's instances: id, name, state (pending, appearing, active, fading), x, y, z, yaw, player, age_s. Nil once it is gone.",
+   "es": "Una instancia de tu paquete: id, name, state (pending, appearing, active, fading), x, y, z, yaw, player, age_s. Nil cuando ya no está."
+  },
+  {
+   "name": "apparitions.list",
+   "args": "",
+   "result": "table",
+   "side": "S",
+   "permission": "apparitions",
+   "since": "1.0.0-rc.5",
+   "persists": false,
+   "en": "Your pack's instances that are there now, as apparitions.get gives them, by ascending id.",
+   "es": "Las instancias de tu paquete que están ahora, como las da apparitions.get, por id ascendente."
+  },
+  {
+   "name": "apparitions.fade",
+   "args": "id:integer",
+   "result": "boolean",
+   "side": "S",
+   "permission": "apparitions",
+   "since": "1.0.0-rc.5",
+   "persists": false,
+   "en": "Send one of your instances away with its fade. False if it is not yours or already gone.",
+   "es": "Despide una de tus instancias con su desvanecimiento. False si no es tuya o ya no está."
+  },
+  {
+   "name": "apparitions.dismiss",
+   "args": "id:integer",
+   "result": "boolean",
+   "side": "S",
+   "permission": "apparitions",
+   "since": "1.0.0-rc.5",
+   "persists": false,
+   "en": "Remove one of your instances at once, without a fade.",
+   "es": "Retira una de tus instancias al instante, sin desvanecimiento."
+  },
+  {
+   "name": "apparitions.cooldown",
+   "args": "name:string",
+   "result": "integer|nil",
+   "side": "S",
+   "permission": "apparitions",
+   "since": "1.0.0-rc.5",
+   "persists": false,
+   "en": "World seconds before your record may appear again (0: now). The wait starts when it appears and is saved with the world. Nil for an unknown record.",
+   "es": "Segundos del mundo hasta que tu registro pueda volver a aparecer (0: ya). La espera empieza al aparecer y se guarda con el mundo. Nil si el registro no existe."
+  },
+  {
+   "name": "world.air",
+   "args": "x:integer,z:integer",
+   "result": "table",
+   "side": "S",
+   "permission": "weather",
+   "since": "1.0.0-rc.5",
+   "persists": false,
+   "en": "The air at whole metres as the simulation measures it: fog (extinction per metre), fog_top (height), visibility_m (20…20000, how far a figure is made out), light (0 night…1000 day), night (boolean).",
+   "es": "El aire en metros enteros tal como lo mide la simulación: fog (extinción por metro), fog_top (altura), visibility_m (20…20000, hasta dónde se distingue una figura), light (0 noche…1000 día), night (booleano)."
+  },
+  {
+   "name": "ui.story",
+   "args": "player:integer,name:string",
+   "result": "boolean",
+   "side": "S",
+   "permission": "ui",
+   "since": "1.0.0-rc.5",
+   "persists": false,
+   "en": "Tell one player a core:story record of your pack, by its name with or without the pack's before it, as a HUD card, in the player's language. False when the player is away or was told a story too recently (3 s for a player, 10 s for your pack to the same player).",
+   "es": "Cuenta a un jugador un registro core:story de tu paquete, por su nombre con o sin el del paquete delante, como tarjeta del HUD, en su idioma. False si el jugador no está o se le contó una historia hace muy poco (3 s por jugador, 10 s de tu paquete al mismo jugador)."
+  },
+  {
+   "name": "mods.budget",
+   "args": "",
+   "result": "table",
+   "side": "B",
+   "permission": "",
+   "since": "1.0.0-rc.5",
+   "persists": false,
+   "en": "What your script may spend in a tick beside the scripts of this session: instructions, calls, queries (reads of the world around a place), events, actions, writes (to saved data), timers and memory in bytes, with calls_left, queries_left and events_left. It shrinks when many scripts share a session.",
+   "es": "Lo que tu script puede gastar en un tick junto a los demás de la sesión: instructions, calls, queries (lecturas del mundo en torno a un lugar), events, actions, writes (en datos guardados), timers y memory en bytes, con calls_left, queries_left y events_left. Se reduce cuando muchos scripts comparten la sesión."
+  }
+ ],
+ "permissions": [
+  {
+   "id": "base",
+   "en": "Follow what happens in the game and use its own settings and timers.",
+   "es": "Seguir lo que ocurre en el juego y usar sus propios ajustes y temporizadores."
+  },
+  {
+   "id": "apparitions",
+   "en": "Make figures of its own appear near players, with their sounds, and take them away.",
+   "es": "Hacer aparecer figuras propias cerca de los jugadores, con sus sonidos, y retirarlas."
+  },
+  {
+   "id": "audio",
+   "en": "Play the sounds it brings.",
+   "es": "Reproducir los sonidos que trae."
+  },
+  {
+   "id": "bags",
+   "en": "See what players carry and what they can make.",
+   "es": "Ver lo que llevan los jugadores y lo que pueden fabricar."
+  },
+  {
+   "id": "commands",
+   "en": "Answer the chat commands it adds and its own conversations.",
+   "es": "Responder a las órdenes de chat que añade y a sus propias conversaciones."
+  },
+  {
+   "id": "construction",
+   "en": "Place and remove building pieces, and open or close doors.",
+   "es": "Colocar y quitar piezas de construcción, y abrir o cerrar puertas."
+  },
+  {
+   "id": "crafting",
+   "en": "Change how long making things takes.",
+   "es": "Cambiar cuánto se tarda en fabricar."
+  },
+  {
+   "id": "damage",
+   "en": "Hurt players.",
+   "es": "Herir a los jugadores."
+  },
+  {
+   "id": "economy",
+   "en": "See the prices and stock of the settlements.",
+   "es": "Ver los precios y las existencias de los asentamientos."
+  },
+  {
+   "id": "entities",
+   "en": "See the animals, objects and buildings near a place.",
+   "es": "Ver los animales, objetos y construcciones cercanos a un lugar."
+  },
+  {
+   "id": "fishing",
+   "en": "Change the odds and timing of fishing.",
+   "es": "Cambiar la suerte y los tiempos de la pesca."
+  },
+  {
+   "id": "healing",
+   "en": "Heal players.",
+   "es": "Curar a los jugadores."
+  },
+  {
+   "id": "inventory",
+   "en": "Give, take, wear out and mend what players carry, and cancel extra gathering finds.",
+   "es": "Dar, quitar, desgastar y reparar lo que llevan los jugadores, y anular hallazgos extra al recolectar."
+  },
+  {
+   "id": "map",
+   "en": "Add marks to your map and remove them.",
+   "es": "Añadir marcas a tu mapa y quitarlas."
+  },
+  {
+   "id": "messaging",
+   "en": "Exchange messages with the other mods it names.",
+   "es": "Intercambiar mensajes con los otros mods que nombra."
+  },
+  {
+   "id": "models",
+   "en": "Check the 3D models it brings.",
+   "es": "Comprobar los modelos 3D que trae."
+  },
+  {
+   "id": "npcs",
+   "en": "See the settlements, their people and who works for whom.",
+   "es": "Ver los asentamientos, su gente y quién trabaja para quién."
+  },
+  {
+   "id": "players",
+   "en": "See who is playing, where they are, and their health and effects.",
+   "es": "Ver quién juega, dónde está, su salud y sus efectos."
+  },
+  {
+   "id": "quests",
+   "en": "See players' tasks and journal.",
+   "es": "Ver los encargos y el diario de los jugadores."
+  },
+  {
+   "id": "storage",
+   "en": "Keep its own data, with a size limit.",
+   "es": "Guardar sus propios datos, con un límite de tamaño."
+  },
+  {
+   "id": "survival",
+   "en": "Apply and remove effects, tire players and see what they wear.",
+   "es": "Aplicar y quitar efectos, cansar a los jugadores y ver qué ropa llevan."
+  },
+  {
+   "id": "terrain",
+   "en": "See the shape of the ground, the water and the vegetation.",
+   "es": "Ver la forma del suelo, el agua y la vegetación."
+  },
+  {
+   "id": "trade",
+   "en": "Exchange goods and money for players.",
+   "es": "Intercambiar bienes y dinero de los jugadores."
+  },
+  {
+   "id": "ui",
+   "en": "Show notices, stories and panels on screen.",
+   "es": "Mostrar avisos, relatos y paneles en pantalla."
+  },
+  {
+   "id": "weather",
+   "en": "See the weather, the fog and the light.",
+   "es": "Ver el tiempo, la niebla y la luz."
+  }
+ ],
+ "consent": {
+  "en": "No script can read your files, use the network, or start programs. The game limits the work and memory of each, and of all together.",
+  "es": "Ningún script puede leer tus archivos, usar la red ni abrir programas. El juego limita el trabajo y la memoria de cada uno y de todos juntos."
+ },
+ "limits": {
+  "script": {
+   "steps": 400,
+   "calls": 64,
+   "queries": 64,
+   "events": 64,
+   "actions": 8,
+   "writes": 32,
+   "timers": 16,
+   "memory": 1048576,
+   "churn": 33554432
+  },
+  "session": {
+   "steps": 6400,
+   "calls": 1600,
+   "queries": 400,
+   "events": 3200,
+   "actions": 200,
+   "writes": 400,
+   "timers": 800,
+   "memory": 67108864,
+   "churn": 268435456
+  },
+  "scene": {
+   "kSceneFiles": 16,
+   "kScenePackBytes": 33554432,
+   "kSceneSoundMemory": 25165824,
+   "kSceneModelBytes": 8388608,
+   "kSceneJsonBytes": 262144,
+   "kSceneSoundBytes": 4194304,
+   "kSceneNodes": 64,
+   "kSceneDepth": 12,
+   "kSceneMeshes": 8,
+   "kScenePrimitives": 16,
+   "kSceneVertices": 60000,
+   "kSceneIndices": 180000,
+   "kSceneMaterials": 8,
+   "kSceneImages": 8,
+   "kSceneRows": 1024,
+   "kSceneImageSide": 1024,
+   "kSceneJoints": 64,
+   "kSceneClips": 8,
+   "kSceneKeys": 20000,
+   "kSceneClipSeconds": 30,
+   "kSceneSoundSeconds": 60
+  }
+ }
+}

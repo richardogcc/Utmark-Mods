@@ -1,0 +1,57 @@
+---
+// The search with an address of its own: every answer, to be kept or shared.
+import Base from '../../layouts/Base.astro';
+import { type Lang, LANGS } from '../../lib/data.ts';
+import { page } from '../../lib/routes.ts';
+import { pick, t } from '../../lib/ui.ts';
+export const getStaticPaths = () => LANGS.map((lang) => ({ params: { lang }, props: { lang } }));
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const text = pick(lang, 'Search every item, recipe, function, event, type and guide of the Utmark Wiki.', 'Busca entre todos los objetos, recetas, funciones, eventos, tipos y guías de la Utmark Wiki.');
+const lists = [
+  ['reference', pick(lang, 'The encyclopedia', 'La enciclopedia')],
+  ['lua/functions', pick(lang, 'Functions', 'Funciones')],
+  ['lua/events', pick(lang, 'Events', 'Eventos')],
+  ['types', pick(lang, 'Types and structures', 'Tipos y estructuras')],
+  ['mechanics', pick(lang, 'Mechanics', 'Mecánicas')],
+  ['tutorials', pick(lang, 'Tutorials', 'Tutoriales')],
+] as const;
+---
+
+<Base lang={lang} path="search" title={t(lang, 'search')} text={text} quiet>
+  <h1>{t(lang, 'search')}</h1>
+  <form class="whole" role="search" data-whole>
+    <input class="field" type="search" name="q" aria-label={t(lang, 'searchLong')} placeholder={t(lang, 'searchLong')} autocomplete="off" spellcheck="false" />
+  </form>
+  <div class="found" data-answers></div>
+  <noscript>
+    <p class="note">{pick(lang, 'The search needs JavaScript. Without it, every page is still in these lists:', 'La búsqueda necesita JavaScript. Sin él, todas las páginas siguen estando en estas listas:')}</p>
+    <ul>{lists.map(([p, x]) => <li><a href={page(lang, p)}>{x}</a></li>)}</ul>
+  </noscript>
+</Base>
+<script>
+  import { finder } from '../../scripts/finder.ts';
+  const form = document.querySelector<HTMLFormElement>('[data-whole]');
+  const input = form?.querySelector('input');
+  const out = document.querySelector<HTMLElement>('main [data-answers]');
+  if (form && input && out) {
+    const { show } = finder(input, out, document.documentElement.lang === 'es' ? 'es' : 'en', true);
+    input.value = new URLSearchParams(location.search).get('q') ?? '';
+    input.addEventListener('input', () => history.replaceState(null, '', input.value ? `?q=${encodeURIComponent(input.value)}` : location.pathname));
+    form.addEventListener('submit', (e) => e.preventDefault());
+    input.focus();
+    show();
+  }
+</script>
+<style>
+  .whole input {
+    width: min(100%, 44rem);
+    height: 3.25rem;
+    font-size: 1.25rem;
+  }
+  .found {
+    max-width: 48rem;
+  }
+</style>

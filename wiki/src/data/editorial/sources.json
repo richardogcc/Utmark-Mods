@@ -1,0 +1,30 @@
+{
+  "core:burnt_food": {
+    "en": "Any dish turns into it when it is left over the fire past its burning time (burn_s).",
+    "es": "Cualquier plato se convierte en esto si se deja sobre el fuego más allá de su tiempo de quemado (burn_s)."
+  },
+  "core:eldest_crown": {
+    "en": "It lies in the hoard of the Eldest. The player must defeat him and burn his body.",
+    "es": "Está en el tesoro del Antiguo. El jugador debe vencerlo y quemar su cuerpo."
+  },
+  "core:mjolnir": {
+    "en": "Thor leaves it in the hands of whoever his lightning kills. It fades after 40 minutes of play.",
+    "es": "Thor lo deja en las manos de quien muere por su rayo. Se desvanece a los 40 minutos de juego."
+  },
+  "core:relic_freyr": {
+    "en": "In the hoard of a cave of outlaws. A world has one at most.",
+    "es": "En el tesoro de una cueva de proscritos. Como mucho hay una en cada mundo."
+  },
+  "core:relic_njord": {
+    "en": "In the hoard of a cave of outlaws. A world has one at most.",
+    "es": "En el tesoro de una cueva de proscritos. Como mucho hay una en cada mundo."
+  },
+  "core:relic_odin": {
+    "en": "In the hoard of a cave of outlaws. A world has one at most.",
+    "es": "En el tesoro de una cueva de proscritos. Como mucho hay una en cada mundo."
+  },
+  "core:relic_thor": {
+    "en": "In the hoard of a cave of outlaws. A world has one at most.",
+    "es": "En el tesoro de una cueva de proscritos. Como mucho hay una en cada mundo."
+  }
+}

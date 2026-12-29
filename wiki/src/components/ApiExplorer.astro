@@ -1,0 +1,98 @@
+---
+// Functions or events as one list, grouped by their subject and complete without scripts.
+import type { Lang } from '../lib/data.ts';
+import { t } from '../lib/ui.ts';
+export interface ApiRow {
+  name: string;
+  href: string;
+  text: string;
+  group: string;
+  cells: { label: string; text: string; href?: string | undefined }[];
+  filters: Record<string, string>;
+}
+interface Props {
+  lang: Lang;
+  rows: ApiRow[];
+  choices: { name: string; label: string; values: [string, string][] }[];
+  heads: string[];
+}
+const { lang, rows, choices, heads } = Astro.props;
+---
+
+<div class="explorer api" data-explorer>
+  <form class="bar" role="search" data-controls hidden>
+    <label>
+      <span>{t(lang, 'filter')}</span>
+      <input class="field" type="search" name="q" placeholder={lang === 'es' ? 'Nombre o para qué sirve' : 'Name or what it is for'} autocomplete="off" />
+    </label>
+    {
+      choices.map((c) => (
+        <label>
+          <span>{c.label}</span>
+          <select class="field" name={c.name}>
+            <option value="">{t(lang, 'all')}</option>
+            {c.values.map(([v, text]) => (
+              <option value={v}>{text}</option>
+            ))}
+          </select>
+        </label>
+      ))
+    }
+    <p aria-live="polite"><b class="num" data-count>{rows.length}</b> {t(lang, 'shown')}</p>
+  </form>
+  <table>
+    <thead>
+      <tr>
+        <th scope="col" aria-sort="ascending"><button type="button" data-sort="0">{lang === 'es' ? 'Nombre' : 'Name'}</button></th>
+        {heads.map((h, i) => <th scope="col"><button type="button" data-sort={i + 1}>{h}</button></th>)}
+      </tr>
+    </thead>
+    <tbody>
+      {
+        rows.map((r) => (
+          <tr data-find={`${r.name} ${r.text} ${r.group}`.toLowerCase()} {...Object.fromEntries(Object.entries(r.filters).map(([k, v]) => [`data-f-${k}`, v]))}>
+            <th scope="row" data-v={r.name}>
+              <a href={r.href}><code>{r.name}</code></a>
+              <p>{r.text}</p>
+            </th>
+            {r.cells.map((c) => (
+              <td data-label={c.label} data-v={c.text}>{c.href ? <a href={c.href}>{c.text}</a> : c.text || <span class="faint">—</span>}</td>
+            ))}
+          </tr>
+        ))
+      }
+    </tbody>
+  </table>
+  <p class="none" hidden>{t(lang, 'searchNone')}</p>
+</div>
+<script>
+  import '../scripts/explorer.ts';
+</script>
+
+<style>
+  .api tbody th {
+    width: 60%;
+  }
+  .api tbody a {
+    display: inline;
+  }
+  .api tbody code {
+    font-size: 1rem;
+    color: var(--ink-title);
+    text-decoration: underline;
+    text-decoration-color: var(--gold-deep);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.2em;
+  }
+  .api tbody a:hover code {
+    color: var(--gold-bright);
+  }
+  .api th p {
+    margin: 0.1rem 0 0;
+    font: 400 var(--t-s) / 1.4 var(--sans);
+    color: var(--ink-soft);
+  }
+  .api td {
+    white-space: nowrap;
+  }
+</style>

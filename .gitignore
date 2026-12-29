@@ -1,0 +1,10 @@
+.DS_Store
+__pycache__/
+node_modules/
+wiki/dist/
+wiki/.astro/
+wiki/.vercel/
+wiki/.cache/
+wiki/public/reference/
+wiki/public/downloads/
+wiki/public/search/

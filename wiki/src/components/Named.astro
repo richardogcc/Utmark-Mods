@@ -1,0 +1,50 @@
+---
+// Functions or events by name, with the first sentence of each.
+import { type Lang, eventText } from '../lib/data.ts';
+import { notes } from '../lib/luaapi.ts';
+import { eventUrl, functionUrl } from '../lib/routes.ts';
+interface Props {
+  lang: Lang;
+  functions?: string[];
+  events?: string[];
+}
+const { lang, functions = [], events = [] } = Astro.props;
+const first = (s: string | undefined): string => `${(s ?? '').split('. ')[0]?.replace(/\.$/, '')}.`;
+const list = [
+  ...functions.map((f) => ({ name: f, href: functionUrl(lang, f), text: first(notes[f]?.[lang].lead) })),
+  ...events.map((x) => ({ name: x, href: eventUrl(lang, x), text: first(eventText[x]?.[lang]) })),
+];
+---
+
+<ul class="named">
+  {
+    list.map((x) => (
+      <li>
+        <a href={x.href}>
+          <code>{x.name}</code>
+        </a>
+        <span>{x.text}</span>
+      </li>
+    ))
+  }
+</ul>
+
+<style>
+  .named {
+    list-style: none;
+    padding: 0;
+    columns: 2 22rem;
+    column-gap: var(--s6);
+    font: 400 1rem / 1.4 var(--sans);
+  }
+  li {
+    break-inside: avoid;
+    padding: 0.35rem 0;
+    margin: 0;
+  }
+  span {
+    display: block;
+    color: var(--ink-soft);
+    font-size: var(--t-s);
+  }
+</style>

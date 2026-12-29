@@ -1,0 +1,630 @@
+{
+ "prey": {
+  "en": "flees",
+  "es": "huye"
+ },
+ "predator": {
+  "en": "hunts",
+  "es": "caza"
+ },
+ "pot": {
+  "en": "in a pot",
+  "es": "en olla"
+ },
+ "spit": {
+  "en": "on a spit",
+  "es": "en espetón"
+ },
+ "none": {
+  "en": "none",
+  "es": "ninguno"
+ },
+ "fire": {
+  "en": "fire",
+  "es": "fuego"
+ },
+ "forge": {
+  "en": "forge",
+  "es": "forja"
+ },
+ "workbench": {
+  "en": "workbench",
+  "es": "banco de trabajo"
+ },
+ "stack": {
+  "en": "adds up",
+  "es": "se acumula"
+ },
+ "replace": {
+  "en": "replaces the previous one",
+  "es": "sustituye al anterior"
+ },
+ "refresh": {
+  "en": "starts again",
+  "es": "empieza de nuevo"
+ },
+ "blessing": {
+  "en": "blessing",
+  "es": "bendición"
+ },
+ "favour": {
+  "en": "favour of a god",
+  "es": "favor de un dios"
+ },
+ "bath": {
+  "en": "bath",
+  "es": "baño"
+ },
+ "meal": {
+  "en": "meal",
+  "es": "comida"
+ },
+ "tools": {
+  "en": "tools",
+  "es": "herramientas"
+ },
+ "food": {
+  "en": "food",
+  "es": "comida"
+ },
+ "materials": {
+  "en": "materials",
+  "es": "materiales"
+ },
+ "cloth": {
+  "en": "cloth",
+  "es": "tejido"
+ },
+ "fuel": {
+  "en": "fuel",
+  "es": "combustible"
+ },
+ "any": {
+  "en": "any",
+  "es": "cualquiera"
+ },
+ "coast": {
+  "en": "on the coast",
+  "es": "en la costa"
+ },
+ "inland": {
+  "en": "inland",
+  "es": "en el interior"
+ },
+ "sunrise": {
+  "en": "sunrise",
+  "es": "amanecer"
+ },
+ "sunset": {
+  "en": "sunset",
+  "es": "anochecer"
+ },
+ "dawn_dusk": {
+  "en": "at dawn and dusk",
+  "es": "al alba y al ocaso"
+ },
+ "night": {
+  "en": "at night",
+  "es": "de noche"
+ },
+ "day": {
+  "en": "by day",
+  "es": "de día"
+ },
+ "lake": {
+  "en": "lake",
+  "es": "lago"
+ },
+ "river": {
+  "en": "river",
+  "es": "río"
+ },
+ "sea": {
+  "en": "sea",
+  "es": "mar"
+ },
+ "fresh": {
+  "en": "fresh water",
+  "es": "agua dulce"
+ },
+ "rock": {
+  "en": "rock",
+  "es": "roca"
+ },
+ "tree": {
+  "en": "tree",
+  "es": "árbol"
+ },
+ "ground": {
+  "en": "ground plant",
+  "es": "planta de suelo"
+ },
+ "driftwood": {
+  "en": "driftwood",
+  "es": "madera de deriva"
+ },
+ "shrub": {
+  "en": "bush",
+  "es": "arbusto"
+ },
+ "small": {
+  "en": "small",
+  "es": "pequeña"
+ },
+ "large": {
+  "en": "large",
+  "es": "grande"
+ },
+ "mine": {
+  "en": "mining",
+  "es": "picar"
+ },
+ "dig": {
+  "en": "digging",
+  "es": "cavar"
+ },
+ "cut": {
+  "en": "cutting",
+  "es": "cortar"
+ },
+ "mine_or_dig": {
+  "en": "mining or digging",
+  "es": "picar o cavar"
+ },
+ "grass": {
+  "en": "grass",
+  "es": "hierba"
+ },
+ "dirt": {
+  "en": "soil",
+  "es": "tierra"
+ },
+ "stone": {
+  "en": "stone",
+  "es": "piedra"
+ },
+ "gravel": {
+  "en": "gravel",
+  "es": "grava"
+ },
+ "snow": {
+  "en": "snow",
+  "es": "nieve"
+ },
+ "sand": {
+  "en": "sand",
+  "es": "arena"
+ },
+ "cliff_rock": {
+  "en": "cliff rock",
+  "es": "roca de acantilado"
+ },
+ "material": {
+  "en": "material",
+  "es": "material"
+ },
+ "misc": {
+  "en": "other",
+  "es": "otros"
+ },
+ "tool": {
+  "en": "tool",
+  "es": "herramienta"
+ },
+ "placeable": {
+  "en": "placeable",
+  "es": "colocable"
+ },
+ "light": {
+  "en": "light",
+  "es": "luz"
+ },
+ "storage": {
+  "en": "storage",
+  "es": "almacenaje"
+ },
+ "bedding": {
+  "en": "bedding",
+  "es": "ropa de cama"
+ },
+ "craft": {
+  "en": "craft",
+  "es": "oficio"
+ },
+ "hangings": {
+  "en": "hangings",
+  "es": "colgaduras"
+ },
+ "seat": {
+  "en": "seat",
+  "es": "asiento"
+ },
+ "table": {
+  "en": "table",
+  "es": "mesa"
+ },
+ "jol": {
+  "en": "Jól",
+  "es": "Jól"
+ },
+ "midsummer": {
+  "en": "midsummer",
+  "es": "pleno verano"
+ },
+ "whittle": {
+  "en": "whittles",
+  "es": "talla madera"
+ },
+ "tend": {
+  "en": "tends the place",
+  "es": "atiende el lugar"
+ },
+ "hold": {
+  "en": "holds a tool",
+  "es": "sostiene una herramienta"
+ },
+ "chop": {
+  "en": "chops wood",
+  "es": "corta leña"
+ },
+ "runestone": {
+  "en": "runestone",
+  "es": "piedra rúnica"
+ },
+ "stone_ship": {
+  "en": "stone ship",
+  "es": "barco de piedra"
+ },
+ "ruin": {
+  "en": "ruin",
+  "es": "ruina"
+ },
+ "sacred_circle": {
+  "en": "sacred circle",
+  "es": "círculo sagrado"
+ },
+ "barrow": {
+  "en": "barrow",
+  "es": "túmulo"
+ },
+ "striker": {
+  "en": "a fire striker",
+  "es": "un eslabón"
+ },
+ "head": {
+  "en": "head",
+  "es": "cabeza"
+ },
+ "body": {
+  "en": "body",
+  "es": "cuerpo"
+ },
+ "feet": {
+  "en": "feet",
+  "es": "pies"
+ },
+ "bird": {
+  "en": "bird",
+  "es": "ave"
+ },
+ "blizzard": {
+  "en": "blizzard",
+  "es": "ventisca"
+ },
+ "shower": {
+  "en": "shower",
+  "es": "chubasco"
+ },
+ "alpine_tundra": {
+  "en": "high fells",
+  "es": "páramos altos"
+ },
+ "archipelago_coast": {
+  "en": "outer islands",
+  "es": "islas exteriores"
+ },
+ "boreal_forest": {
+  "en": "dark forest",
+  "es": "bosque oscuro"
+ },
+ "coastal_plains": {
+  "en": "coastal plains",
+  "es": "llanuras costeras"
+ },
+ "snowy_peaks": {
+  "en": "snow peaks",
+  "es": "cumbres nevadas"
+ },
+ "temperate_forest": {
+  "en": "leaf woods",
+  "es": "bosques de hoja"
+ },
+ "wetland_valley": {
+  "en": "wet valleys",
+  "es": "valles húmedos"
+ },
+ "knife": {
+  "en": "knife",
+  "es": "cuchillo"
+ },
+ "sickle": {
+  "en": "sickle",
+  "es": "hoz"
+ },
+ "pail": {
+  "en": "pail",
+  "es": "cubo"
+ },
+ "shears": {
+  "en": "shears",
+  "es": "tijeras"
+ },
+ "plain": {
+  "en": "plain",
+  "es": "sencillo"
+ },
+ "count": {
+  "en": "a number of times",
+  "es": "un número de veces"
+ },
+ "distinct": {
+  "en": "different ones",
+  "es": "distintos"
+ },
+ "skill": {
+  "en": "a skill",
+  "es": "una habilidad"
+ },
+ "all": {
+  "en": "all of them",
+  "es": "todos"
+ },
+ "other": {
+  "en": "another cause",
+  "es": "otra causa"
+ },
+ "starve": {
+  "en": "hunger",
+  "es": "hambre"
+ },
+ "thirst": {
+  "en": "thirst",
+  "es": "sed"
+ },
+ "cold": {
+  "en": "cold",
+  "es": "frío"
+ },
+ "wolf": {
+  "en": "a wolf",
+  "es": "un lobo"
+ },
+ "boar": {
+  "en": "a boar",
+  "es": "un jabalí"
+ },
+ "animal": {
+  "en": "another animal",
+  "es": "otro animal"
+ },
+ "fall": {
+  "en": "a fall",
+  "es": "una caída"
+ },
+ "drown": {
+  "en": "drowning",
+  "es": "ahogamiento"
+ },
+ "lightning": {
+  "en": "lightning",
+  "es": "un rayo"
+ },
+ "mjolnir": {
+  "en": "the hammer",
+  "es": "el martillo"
+ },
+ "admin": {
+  "en": "the host",
+  "es": "el anfitrión"
+ },
+ "undead": {
+  "en": "the dead",
+  "es": "los muertos"
+ },
+ "offering": {
+  "en": "an offering",
+  "es": "una ofrenda"
+ },
+ "relic": {
+  "en": "a relic given back",
+  "es": "una reliquia devuelta"
+ },
+ "trial": {
+  "en": "a deed they ask for",
+  "es": "una prueba que piden"
+ },
+ "defiled": {
+  "en": "a holy place defiled",
+  "es": "un lugar sagrado profanado"
+ },
+ "robbed": {
+  "en": "a grave robbed",
+  "es": "una tumba saqueada"
+ },
+ "stranger": {
+  "en": "stranger",
+  "es": "extraño"
+ },
+ "known": {
+  "en": "known",
+  "es": "conocido"
+ },
+ "heeded": {
+  "en": "heeded",
+  "es": "escuchado"
+ },
+ "dear": {
+  "en": "dear",
+  "es": "querido"
+ },
+ "given": {
+  "en": "word given",
+  "es": "palabra dada"
+ },
+ "seen": {
+  "en": "the place was seen",
+  "es": "lugar visitado"
+ },
+ "kept": {
+  "en": "kept",
+  "es": "cumplida"
+ },
+ "broken": {
+  "en": "broken",
+  "es": "rota"
+ },
+ "withdrawn": {
+  "en": "given back",
+  "es": "devuelta"
+ },
+ "collected": {
+  "en": "product collected",
+  "es": "producto recogido"
+ },
+ "shorn": {
+  "en": "shorn",
+  "es": "esquilado"
+ },
+ "fed": {
+  "en": "fed",
+  "es": "alimentado"
+ },
+ "tamed": {
+  "en": "tamed",
+  "es": "amansado"
+ },
+ "trusts": {
+  "en": "trusts a little more",
+  "es": "confía un poco más"
+ },
+ "led": {
+  "en": "led on a rope",
+  "es": "llevado con cuerda"
+ },
+ "left": {
+  "en": "let go",
+  "es": "soltado"
+ },
+ "milked": {
+  "en": "milked",
+  "es": "ordeñado"
+ },
+ "early": {
+  "en": "pulled too soon",
+  "es": "tirón demasiado pronto"
+ },
+ "hooked": {
+  "en": "hooked",
+  "es": "enganchado"
+ },
+ "got_away": {
+  "en": "it got away",
+  "es": "se escapó"
+ },
+ "moved": {
+  "en": "the player moved",
+  "es": "el jugador se movió"
+ },
+ "rod": {
+  "en": "the rod was put away",
+  "es": "se guardó la caña"
+ },
+ "snapped": {
+  "en": "the line snapped",
+  "es": "se partió el sedal"
+ },
+ "slack": {
+  "en": "the line went slack",
+  "es": "el sedal quedó flojo"
+ },
+ "tired": {
+  "en": "no stamina left",
+  "es": "sin resistencia"
+ },
+ "swam": {
+  "en": "the player went into the water",
+  "es": "el jugador entró en el agua"
+ },
+ "no_room": {
+  "en": "no room for the fish",
+  "es": "no había sitio para el pez"
+ },
+ "unaware": {
+  "en": "crouched, on an animal off its guard",
+  "es": "agachado, sobre un animal desprevenido"
+ },
+ "braced": {
+  "en": "the animal ran onto a braced spear",
+  "es": "el animal se lanzó contra la lanza firme"
+ },
+ "timeout": {
+  "en": "its time is up",
+  "es": "se acabó su tiempo"
+ },
+ "alone": {
+  "en": "nobody was near",
+  "es": "no había nadie cerca"
+ },
+ "approached": {
+  "en": "somebody came too near",
+  "es": "alguien se acercó demasiado"
+ },
+ "script": {
+  "en": "your script sent it away",
+  "es": "tu script la despidió"
+ },
+ "unknown": {
+  "en": "there is no such record",
+  "es": "no existe ese registro"
+ },
+ "player": {
+  "en": "the player cannot get one now",
+  "es": "el jugador no puede recibir una ahora"
+ },
+ "cooldown": {
+  "en": "it must wait",
+  "es": "debe esperar"
+ },
+ "limit": {
+  "en": "there are too many",
+  "es": "hay demasiadas"
+ },
+ "no_place": {
+  "en": "no suitable ground",
+  "es": "no hay suelo apto"
+ },
+ "busy": {
+  "en": "too many requests at once",
+  "es": "demasiadas peticiones a la vez"
+ },
+ "clear": {
+  "en": "clear",
+  "es": "despejado"
+ },
+ "fog": {
+  "en": "fog",
+  "es": "niebla"
+ },
+ "rain": {
+  "en": "rain",
+  "es": "lluvia"
+ },
+ "storm": {
+  "en": "storm",
+  "es": "tormenta"
+ },
+ "auto": {
+  "en": "natural weather",
+  "es": "tiempo natural"
+ }
+}

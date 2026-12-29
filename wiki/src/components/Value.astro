@@ -1,0 +1,76 @@
+---
+// The value of a field, whatever its shape: ids become links, tables become lines, codes get their word.
+import { type Json, type Lang, isTable, text, valueText, withId } from '../lib/data.ts';
+import { t } from '../lib/ui.ts';
+import { num } from '../lib/units.ts';
+import Ref from './Ref.astro';
+interface Props {
+  lang: Lang;
+  v: Json | undefined;
+  type?: string;
+  /** Only the word a person reads, without the code. */
+  told?: boolean;
+}
+const { lang, v, type, told } = Astro.props;
+const entry = typeof v === 'string' ? withId(v).toSorted((a, b) => Number(b.kind === 'core:item') - Number(a.kind === 'core:item'))[0] : undefined;
+const table = isTable(v) ? Object.entries(v) : [];
+const amount = isTable(v) && typeof v.item === 'string' ? withId(v.item).find((e) => e.kind === 'core:item') : undefined;
+const rest = table.filter(([k]) => k !== 'item' && k !== 'count');
+---
+
+{
+  v === undefined || v === null ? (
+    <span class="faint">—</span>
+  ) : typeof v === 'boolean' ? (
+    t(lang, v ? 'yes' : 'no')
+  ) : typeof v === 'number' ? (
+    <span class="num">{num(lang, v, 6)}</span>
+  ) : typeof v === 'string' ? (
+    v === '' ? (
+      <span class="faint">{t(lang, 'empty')}</span>
+    ) : type === 'i18n key' ? (
+      <code>{v}</code>
+    ) : entry ? (
+      <Ref lang={lang} e={entry} small />
+    ) : told && valueText[v] ? (
+      <span>{valueText[v][lang]}</span>
+    ) : valueText[v] ? (
+      <span>
+        <code>{v}</code> <span class="soft">{valueText[v][lang]}</span>
+      </span>
+    ) : (
+      <code title={text(lang, v)}>{v}</code>
+    )
+  ) : Array.isArray(v) ? (
+    v.length === 0 ? (
+      <span class="faint">{t(lang, 'none')}</span>
+    ) : (
+      <ul class:list={['values', { told }]}>
+        {v.map((x) => (
+          <li>
+            <Astro.self lang={lang} v={x} told={told} />
+          </li>
+        ))}
+      </ul>
+    )
+  ) : table.length === 0 ? (
+    <span class="faint">{t(lang, 'none')}</span>
+  ) : amount ? (
+    <>
+      <Ref lang={lang} e={amount} count={typeof v.count === 'number' ? v.count : 1} small />
+      {rest.map(([k, x]) => (
+        <span class="pair">
+          <code>{k}</code> <Astro.self lang={lang} v={x} />
+        </span>
+      ))}
+    </>
+  ) : (
+    <ul class="values">
+      {table.map(([k, x]) => (
+        <li>
+          {withId(k)[0] ? <Astro.self lang={lang} v={k} /> : <code>{k}</code>} <Astro.self lang={lang} v={x} />
+        </li>
+      ))}
+    </ul>
+  )
+}

@@ -1,0 +1,201 @@
+---
+import { type Lang, meta } from '../lib/data.ts';
+import { home, page } from '../lib/routes.ts';
+import { other, pick, t } from '../lib/ui.ts';
+import Icon from './Icon.astro';
+interface Props {
+  lang: Lang;
+  path: string;
+}
+const { lang, path } = Astro.props;
+const to = other(lang);
+const links = [
+  ['reference', pick(lang, 'Encyclopedia', 'Enciclopedia')],
+  ['lua', pick(lang, 'Lua API', 'API de Lua')],
+  ['tutorials', pick(lang, 'Tutorials', 'Tutoriales')],
+  ['tools', pick(lang, 'Tools', 'Herramientas')],
+] as const;
+---
+
+<header class="site-head" data-pagefind-ignore>
+  <div class="row">
+    <button class="plain menu" type="button" aria-controls="side-index" aria-expanded="false" data-menu>
+      <Icon name="menu" /><span class="hidden-text">{t(lang, 'menu')}</span>
+    </button>
+    <a class="mark" href={home(lang)}><span class="rune" aria-hidden="true">ᚢ</span>Utmark <span>Wiki</span></a>
+    <nav class="main" aria-label={pick(lang, 'Main', 'Principal')}>
+      {links.map(([p, text]) => <a href={page(lang, p)} aria-current={path === p || path.startsWith(`${p}/`) ? 'true' : undefined}>{text}</a>)}
+    </nav>
+    <a class="find" href={page(lang, 'search')} data-search aria-keyshortcuts="Meta+K Control+K /">
+      <Icon name="search" /><span>{t(lang, 'search')}</span><kbd aria-hidden="true">/</kbd>
+    </a>
+    <a class="version" href={page(lang, 'versions')} title={`${t(lang, 'version')} ${meta.game}`}>{meta.game.replace('0.2.0-', '')}</a>
+    <a class="lang" href={path ? page(to, path) : home(to)} hreflang={to} lang={to} data-lang-link>{t(lang, 'otherLang')}</a>
+    <label class="theme"
+      ><span class="hidden-text">{t(lang, 'theme')}</span><Icon name="theme" />
+      <select data-theme-select>
+        <option value="dark">{t(lang, 'themeDark')}</option>
+        <option value="light">{t(lang, 'themeLight')}</option>
+        <option value="auto">{t(lang, 'themeAuto')}</option>
+      </select>
+    </label>
+  </div>
+</header>
+
+<style>
+  header {
+    position: sticky;
+    top: 0;
+    z-index: var(--z-head);
+    background: var(--ground-deep);
+    border-bottom: 1px solid var(--rule-gold);
+  }
+  .row {
+    display: flex;
+    align-items: center;
+    gap: var(--s4);
+    max-width: var(--wide);
+    height: calc(var(--head) - 1px);
+    margin-inline: auto;
+    padding-inline: var(--s4);
+    font: 400 1rem / 1 var(--sans);
+  }
+  a {
+    text-decoration: none;
+  }
+  .mark {
+    display: flex;
+    align-items: baseline;
+    gap: 0.35em;
+    color: var(--ink-title);
+    font: 700 1.5rem / 1 var(--title);
+    white-space: nowrap;
+  }
+  .mark span:last-child {
+    color: var(--gold);
+  }
+  .rune {
+    font: 400 1.35rem / 1 var(--rune);
+    color: var(--gold);
+  }
+  .main {
+    display: flex;
+    gap: var(--s5);
+    margin-left: var(--s5);
+  }
+  .main a {
+    padding-block: var(--s2);
+    color: var(--ink-soft);
+    white-space: nowrap;
+  }
+  .main a:hover,
+  .main a[aria-current] {
+    color: var(--ink-title);
+  }
+  .main a[aria-current] {
+    box-shadow: 0 1px 0 var(--gold);
+  }
+  .find {
+    display: flex;
+    align-items: center;
+    gap: var(--s2);
+    margin-left: auto;
+    width: 15rem;
+    height: 2.35rem;
+    padding-inline: 0.7rem;
+    color: var(--ink-soft);
+    border: 1px solid var(--bronze);
+    border-radius: var(--radius);
+    background: var(--ground);
+  }
+  .find:hover {
+    border-color: var(--gold);
+    color: var(--ink-title);
+  }
+  .find kbd {
+    margin-left: auto;
+  }
+  .version {
+    color: var(--ink-faint);
+    white-space: nowrap;
+  }
+  .version:hover,
+  .lang:hover {
+    color: var(--gold-bright);
+    text-decoration: underline;
+  }
+  .lang {
+    color: var(--ink-soft);
+  }
+  .theme {
+    position: relative;
+    display: none;
+    place-items: center;
+    width: 2.35rem;
+    height: 2.35rem;
+    color: var(--ink-soft);
+  }
+  :global(.js) .theme {
+    display: grid;
+  }
+  .theme:hover {
+    color: var(--gold-bright);
+  }
+  .theme:focus-within {
+    outline: 2px solid var(--gold-bright);
+  }
+  .theme select {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    cursor: pointer;
+    font-size: 1rem;
+  }
+  .theme option {
+    color: var(--ink);
+    background: var(--panel);
+  }
+  .plain {
+    display: none;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    margin-left: calc(var(--s3) * -1);
+    background: none;
+    border: 0;
+    color: var(--ink-title);
+  }
+  @media (max-width: 1100px) {
+    .main {
+      display: none;
+    }
+  }
+  @media (max-width: 900px) {
+    .menu {
+      display: grid;
+    }
+    .version {
+      display: none;
+    }
+  }
+  @media (max-width: 620px) {
+    .row {
+      gap: var(--s2);
+    }
+    .find {
+      width: 2.75rem;
+      height: 2.75rem;
+      justify-content: center;
+      border-color: transparent;
+      background: none;
+      color: var(--ink-title);
+    }
+    .find span,
+    .find kbd {
+      display: none;
+    }
+    .mark {
+      font-size: 1.3rem;
+    }
+  }
+</style>

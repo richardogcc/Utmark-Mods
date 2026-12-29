@@ -1,0 +1,51 @@
+---
+// How a function is called, in one line that breaks between arguments.
+import type { Param } from '../lib/luaapi.ts';
+interface Props {
+  name: string;
+  list: Param[];
+  result: string;
+}
+const { name, list, result } = Astro.props;
+---
+
+<p class="signature">
+  <code>
+    <span class="who">utmark.</span><b>{name}</b>(<wbr />{
+      list.map((p, i) => (
+        <>
+          {i > 0 && ', '}
+          <span class="arg">{p.optional ? `[${p.name}]` : p.name}</span>
+        </>
+      ))
+    })<span class="gives">&nbsp;→ {result.replaceAll('|', ' | ')}</span>
+  </code>
+</p>
+
+<style>
+  .signature {
+    margin: 0 0 var(--s4);
+  }
+  code {
+    padding: 0;
+    background: none;
+    font-size: clamp(1rem, 0.85rem + 0.7vw, 1.35rem);
+    line-height: 1.6;
+    color: var(--ink-soft);
+  }
+  b {
+    color: var(--ink-title);
+  }
+  .arg {
+    color: var(--gold-bright);
+    white-space: nowrap;
+  }
+  .gives {
+    color: var(--moss);
+    font-size: 0.85em;
+  }
+  .who,
+  .gives {
+    white-space: nowrap;
+  }
+</style>

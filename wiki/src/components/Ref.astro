@@ -1,0 +1,22 @@
+---
+// A record named inside a page: its picture, its name and, when it matters, how many.
+import { type Entry, type Lang, name, picture, spoiler } from '../lib/data.ts';
+import { num } from '../lib/units.ts';
+import { entryUrl } from '../lib/routes.ts';
+interface Props {
+  lang: Lang;
+  e: Entry;
+  count?: number | undefined;
+  note?: string | undefined;
+  small?: boolean;
+}
+const { lang, e, count, note, small } = Astro.props;
+const src = picture(e);
+const wide = src?.includes('/field/');
+---
+
+<a class:list={['ref', { small, spoiler: spoiler(e) }]} href={entryUrl(lang, e)}
+  >{src && !wide && <img src={src} alt="" width={small ? 24 : 40} height={small ? 24 : 40} loading="lazy" decoding="async" />}<span
+    >{count !== undefined && <b class="num">{num(lang, count)} × </b>}<span class="word">{name(lang, e)}</span>{note && <small>{note}</small>}</span
+  ></a
+>

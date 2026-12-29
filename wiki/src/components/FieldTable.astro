@@ -1,0 +1,105 @@
+---
+// Every field of a record: name, value as written, what it means to a person and what it is for.
+import { type Entry, type Lang, fieldDoc, kindDecl } from '../lib/data.ts';
+import { human, num } from '../lib/units.ts';
+import { t } from '../lib/ui.ts';
+import Value from './Value.astro';
+interface Props {
+  lang: Lang;
+  kind: string;
+  e?: Entry;
+}
+const { lang, kind, e } = Astro.props;
+const decl = kindDecl(kind);
+const range = (min?: number, max?: number): string | undefined =>
+  min === undefined && max === undefined ? undefined : `${min === undefined ? '…' : num(lang, min)} – ${max === undefined ? '…' : num(lang, max)}`;
+---
+
+<div class="scroll">
+  <table class="stack fields">
+    <thead>
+      <tr>
+        <th scope="col">{t(lang, 'field')}</th>
+        <th scope="col">{t(lang, e ? 'value' : 'type')}</th>
+        <th scope="col">{t(lang, 'meaning')}</th>
+      </tr>
+    </thead>
+    <tbody>
+      {
+        decl.fields.map((f) => {
+          const v = e?.rec[f.name];
+          const told = e && human(lang, kind, f.name, v);
+          return (
+            <tr id={e ? undefined : `field-${f.name}`}>
+              <th scope="row">
+                <code>{f.name}</code>
+                {f.required && <small>{t(lang, 'required')}</small>}
+              </th>
+              <td>
+                {e ? (
+                  <>
+                    <Value lang={lang} v={v} type={f.type} />
+                    {told && <small>{told}</small>}
+                  </>
+                ) : (
+                  <>
+                    <code>{f.type}</code>
+                    {range(f.min, f.max) && <small class="num">{range(f.min, f.max)}</small>}
+                    {!f.required && f.default !== undefined && f.default !== '' && (
+                      <small>
+                        {t(lang, 'byDefault')} <code>{JSON.stringify(f.default)}</code>
+                      </small>
+                    )}
+                  </>
+                )}
+              </td>
+              <td>
+                {fieldDoc(lang, kind, f)}
+                {!e && f.one_of && (
+                  <small>
+                    {f.one_of.map((o, i) => (
+                      <>
+                        {i > 0 && ' · '}
+                        <code>{o}</code>
+                      </>
+                    ))}
+                  </small>
+                )}
+              </td>
+            </tr>
+          );
+        })
+      }
+    </tbody>
+  </table>
+</div>
+
+<style>
+  .fields {
+    table-layout: fixed;
+    min-width: 34rem;
+  }
+  .fields th:first-child {
+    width: 27%;
+    font-weight: 400;
+    overflow-wrap: anywhere;
+  }
+  .fields :is(td, th):nth-child(2) {
+    width: 30%;
+    overflow-wrap: anywhere;
+  }
+  small {
+    display: block;
+    margin-top: 0.15rem;
+    color: var(--ink-faint);
+    font-size: var(--t-xs);
+  }
+  @media (max-width: 700px) {
+    .fields {
+      min-width: 0;
+    }
+    .fields :is(td, th):is(:first-child, :nth-child(2)) {
+      width: auto;
+    }
+  }
+</style>

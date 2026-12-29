@@ -1,0 +1,88 @@
+---
+import Base from '../../../layouts/Base.astro';
+import { type Lang, LANGS, structures } from '../../../lib/data.ts';
+import { page, structureUrl } from '../../../lib/routes.ts';
+import { pick } from '../../../lib/ui.ts';
+export const getStaticPaths = () => LANGS.map((lang) => ({ params: { lang }, props: { lang } }));
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const title = pick(lang, 'Types and structures', 'Tipos y estructuras');
+const text = pick(lang, 'What the values that enter and leave the API are made of.', 'De qué están hechos los valores que entran y salen de la API.');
+type Row = readonly [name: string, en: string, es: string];
+const basic: Row[] = [
+  ['integer', 'A whole number. A division with / gives decimals: use // and | 0 to come back to a whole one.', 'Un número entero. Una división con / da decimales: usa // y | 0 para volver a un entero.'],
+  ['number', 'A number that may have decimals. The API gives them, and accepts them in no argument.', 'Un número que puede tener decimales. La API los da, y no los acepta en ningún argumento.'],
+  ['string', 'Text in UTF-8, up to 256 bytes when it crosses to the game.', 'Texto en UTF-8, de hasta 256 bytes cuando pasa al juego.'],
+  ['boolean', 'true or false. A false from an action means that it was not done.', 'true o false. Un false de una acción significa que no se ha hecho.'],
+  ['nil', 'Nothing: the player has left, the id does not exist, or it is a secret. Never pass it as an argument.', 'Nada: el jugador se ha ido, el id no existe o es un secreto. No lo pases nunca como argumento.'],
+  ['table', 'A list or a set of named fields. Up to 32 fields, 4 levels and 128 values in all; no gaps, and never both kinds at once.', 'Una lista o un conjunto de campos con nombre. Hasta 32 campos, 4 niveles y 128 valores en total; sin huecos, y nunca las dos cosas a la vez.'],
+  ['UtScalar', 'An integer, a boolean or a text.', 'Un entero, un booleano o un texto.'],
+  ['UtEventName', 'The name of one of the public events, such as core:fish.caught.', 'El nombre de uno de los eventos públicos, como core:fish.caught.'],
+  ['UtEvent', 'The table that an event brings. Its fields depend on the event and it can be read but not changed.', 'La tabla que trae un evento. Sus campos dependen del evento, y se puede leer pero no cambiar.'],
+  ['UtScope', 'Whose the stored data are. Server: "world" or the id of a player. Client: "profile" or "global".', 'De quién son los datos guardados. Servidor: "world" o el id de un jugador. Cliente: "profile" o "global".'],
+];
+const units: Row[] = [
+  ['tick', 'A step of the simulation. There are 30 in a second of play.', 'Un paso de la simulación. Hay 30 en un segundo de juego.'],
+  [pick(lang, 'points', 'puntos'), 'Health, stamina, food and drink go from 0 to 100, and are written in thousandths: 100000 is full.', 'La salud, el aguante, el alimento y la bebida van de 0 a 100, y se escriben en milésimas: 100000 es el máximo.'],
+  ['_mm, _cm, _m', 'Millimetres, centimetres and metres.', 'Milímetros, centímetros y metros.'],
+  ['_g', 'Grams.', 'Gramos.'],
+  ['_mc', 'Thousandths of a degree Celsius.', 'Milésimas de grado Celsius.'],
+  ['_pct, _milli', 'Per cent, and parts of a thousand.', 'Tanto por ciento y tanto por mil.'],
+  [pick(lang, 'world time', 'tiempo del mundo'), 'A day of the world lasts 40 minutes of play: time there goes 36 times as fast.', 'Un día del mundo dura 40 minutos de juego: allí el tiempo va 36 veces más deprisa.'],
+  ['yaw', 'A turn. In a figure, 65536 is a whole one; in a piece, 24 steps of 15 degrees.', 'Un giro. En una figura, 65536 es una vuelta entera; en una pieza son 24 pasos de 15 grados.'],
+];
+---
+
+<Base
+  lang={lang}
+  path="types"
+  title={title}
+  text={text}
+  shelf="lua"
+  crumbs={[{ href: page(lang, 'lua'), text: pick(lang, 'Lua API', 'API de Lua') }]}
+  toc={[{ id: 'basic', text: pick(lang, 'Basic types', 'Tipos básicos') }, { id: 'units', text: pick(lang, 'Units', 'Unidades') }, { id: 'structures', text: pick(lang, 'Structures', 'Estructuras') }, { id: 'records', text: pick(lang, 'Records', 'Registros') }]}
+>
+  <h1>{title}</h1>
+  <p class="lead">{text}</p>
+  {
+    ([['basic', pick(lang, 'Basic types', 'Tipos básicos'), basic], ['units', pick(lang, 'Units', 'Unidades'), units]] as const).map(([id, head, rows]) => (
+      <section>
+        <h2 id={id}>{head}</h2>
+        <table class="stack">
+          <tbody>
+            {rows.map(([n, en, es]) => <tr id={n.startsWith('Ut') ? n : undefined}><th scope="row"><code>{n}</code></th><td>{pick(lang, en, es)}</td></tr>)}
+          </tbody>
+        </table>
+      </section>
+    ))
+  }
+  <section>
+    <h2 id="structures">{pick(lang, 'Structures', 'Estructuras')}</h2>
+    <p>{pick(lang, 'The tables that the functions give, field by field.', 'Las tablas que dan las funciones, campo a campo.')}</p>
+    <ul class="shelf-list two">
+      {structures.map((s) => <li><a href={structureUrl(lang, s.id)}>{s[lang].name}</a><p>{s[lang].text}</p></li>)}
+    </ul>
+  </section>
+  <section class="prose">
+    <h2 id="records">{pick(lang, 'Records', 'Registros')}</h2>
+    <p>
+      {pick(lang, 'The records that a pack writes have their own pages, with every field, its type and its limits: they are in the', 'Los registros que escribe un paquete tienen sus propias páginas, con cada campo, su tipo y sus límites: están en la')}{' '}
+      <a href={page(lang, 'reference')}>{pick(lang, 'encyclopedia', 'enciclopedia')}</a>.
+    </p>
+  </section>
+</Base>
+<style>
+  th {
+    width: 13rem;
+    font-weight: 400;
+  }
+  .two {
+    columns: 2 20rem;
+    column-gap: var(--s6);
+  }
+  .two li {
+    break-inside: avoid;
+  }
+</style>

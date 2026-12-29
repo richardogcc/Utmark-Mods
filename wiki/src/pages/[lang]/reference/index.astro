@@ -1,0 +1,113 @@
+---
+import Base from '../../../layouts/Base.astro';
+import { type Lang, LANGS, entries, kindOf, read } from '../../../lib/data.ts';
+import { GROUPS, groupName, kindsOf } from '../../../lib/nav.ts';
+import { kindUrl } from '../../../lib/routes.ts';
+import { pick } from '../../../lib/ui.ts';
+export const getStaticPaths = () => LANGS.map((lang) => ({ params: { lang }, props: { lang } }));
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const categories = read<{ en: string; es: string; to: string; registry: boolean }[]>('editorial/categories.json');
+const at = (to: string): string => {
+  const [path, query] = to.split('?');
+  return `/${lang}/${path}/${query && !query.endsWith('*') ? `?${query}` : ''}`;
+};
+const title = pick(lang, 'Encyclopedia', 'Enciclopedia');
+---
+
+<Base
+  lang={lang}
+  path="reference"
+  title={title}
+  text={pick(lang, 'Every public record of Utmark, with its data, what it is used for and what a mod can do with it.', 'Todos los registros públicos de Utmark, con sus datos, para qué sirven y qué puede hacer un mod con ellos.')}
+  shelf="reference"
+  toc={[...GROUPS.map((g) => ({ id: g, text: groupName(lang, g) })), { id: 'subjects', text: pick(lang, 'By subject', 'Por temas') }]}
+>
+  <h1>{title}</h1>
+  <p class="lead">
+    {
+      pick(
+        lang,
+        'The world of Utmark is written in records: an item, a recipe, a wolf, a season. Your mods write records of the same kinds. Here is every one the game brings.',
+        'El mundo de Utmark está escrito en registros: un objeto, una receta, un lobo, una estación. Tus mods escriben registros de esos mismos tipos. Aquí están todos los que trae el juego.',
+      )
+    }
+  </p>
+  {
+    GROUPS.map((g) => (
+      <section>
+        <h2 id={g}>{groupName(lang, g)}</h2>
+        <ul class="kinds">
+          {kindsOf(g).map((k) => (
+            <li>
+              <a href={kindUrl(lang, k)}>{kindOf(k)[lang].many}</a>
+              <span class="num">{entries(k).length || ''}</span>
+              <p>{kindOf(k)[lang].intro.split('. ')[0]?.replace(/\.$/, '')}.</p>
+            </li>
+          ))}
+        </ul>
+      </section>
+    ))
+  }
+  <section>
+    <h2 id="subjects">{pick(lang, 'By subject', 'Por temas')}</h2>
+    <p class="sans soft">
+      {
+        pick(
+          lang,
+          'Subjects in bold are registries that a pack can extend. The others are systems of the engine: they are explained, and Lua can observe some of them, but no pack declares them.',
+          'Los temas en negrita son registros que un paquete puede ampliar. Los demás son sistemas del motor: aquí se explican, y Lua puede observar algunos, pero ningún paquete los declara.',
+        )
+      }
+    </p>
+    <ul class="subjects">
+      {categories.map((c) => <li><a class={c.registry ? 'own' : undefined} href={at(c.to)}>{c[lang]}</a></li>)}
+    </ul>
+  </section>
+</Base>
+
+<style>
+  .kinds {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(19rem, 1fr));
+    column-gap: var(--s6);
+    list-style: none;
+    padding: 0;
+  }
+  .kinds li {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-content: start;
+    padding: var(--s3) 0;
+    margin: 0;
+    border-bottom: 1px solid var(--rule);
+  }
+  .kinds a {
+    font: 700 var(--t-l) / 1.25 var(--title);
+    text-decoration: none;
+  }
+  .kinds a:hover {
+    text-decoration: underline;
+  }
+  .kinds span {
+    color: var(--gold);
+    font-family: var(--sans);
+  }
+  .kinds p {
+    grid-column: 1 / -1;
+    margin: 0.2rem 0 0;
+    font: 400 var(--t-s) / 1.4 var(--sans);
+    color: var(--ink-soft);
+  }
+  .subjects {
+    columns: 4 11rem;
+    list-style: none;
+    padding: 0;
+    font-family: var(--sans);
+  }
+  .own {
+    font-weight: 700;
+  }
+</style>

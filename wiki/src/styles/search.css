@@ -1,0 +1,156 @@
+/* The search: a drawer of cards pulled out over the page. */
+dialog.search {
+  width: min(44rem, calc(100vw - 1.5rem));
+  max-height: min(80dvh, 46rem);
+  margin: 9dvh auto auto;
+  padding: 0;
+  overflow: hidden;
+  color: var(--ink);
+  background: var(--panel);
+  border: 1px solid var(--rule-gold);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+dialog.search[open] {
+  display: flex;
+  flex-direction: column;
+}
+dialog.search::backdrop {
+  background: var(--shade);
+}
+dialog.search form {
+  display: flex;
+  align-items: center;
+  gap: var(--s3);
+  padding: 0 var(--s4);
+  color: var(--gold);
+  border-bottom: 1px solid var(--rule-gold);
+}
+dialog.search input {
+  flex: 1;
+  min-width: 0;
+  height: 3.5rem;
+  padding: 0;
+  font: 400 1.25rem / 1 var(--sans);
+  color: var(--ink-title);
+  background: none;
+  border: 0;
+  outline: 0;
+}
+dialog.search input::placeholder {
+  color: var(--ink-faint);
+}
+dialog.search input::-webkit-search-cancel-button {
+  display: none;
+}
+dialog.search .found {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: var(--s2) var(--s4) var(--s4);
+  overscroll-behavior: contain;
+}
+dialog.search .keys {
+  margin: 0;
+  padding: var(--s2) var(--s4);
+  font: 400 var(--t-xs) / 1.6 var(--sans);
+  color: var(--ink-faint);
+  border-top: 1px solid var(--rule);
+}
+dialog.search .keys kbd:not(:first-child, kbd + kbd) {
+  margin-left: var(--s3);
+}
+.found > .faint {
+  margin: var(--s4) 0;
+}
+.answers .head {
+  margin: var(--s4) 0 var(--s1);
+  font: 700 1.05rem / 1.3 var(--title);
+  color: var(--gold);
+}
+.answer {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--s3);
+  padding: 0.4rem var(--s3);
+  margin-inline: calc(var(--s3) * -1);
+  font: 400 1.0625rem / 1.3 var(--sans);
+  color: var(--ink-title);
+  text-decoration: none;
+  scroll-margin-block: 2.5rem;
+}
+.answer img,
+.answer .blank {
+  flex: none;
+  width: 28px;
+  height: 28px;
+  object-fit: contain;
+}
+.found .answers:not(:has(img)) .blank {
+  display: none;
+}
+.answer > span:last-child {
+  min-width: 0;
+}
+.answer b {
+  font-weight: 700;
+}
+.answer code {
+  color: var(--ink-faint);
+  background: none;
+  border: 0;
+  padding: 0;
+  overflow-wrap: anywhere;
+}
+.answer small {
+  display: block;
+  font-size: var(--t-s);
+  color: var(--ink-soft);
+}
+.answer mark {
+  color: var(--gold-bright);
+  background: none;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.15em;
+}
+.answer[data-on],
+.answer:hover {
+  background: var(--select);
+}
+.answers > .faint {
+  margin: 0 0 0 0;
+  font: 400 var(--t-s) / 1.6 var(--sans);
+}
+.again {
+  display: block;
+  width: 100%;
+  padding: 0.45rem 0;
+  font: 400 1.0625rem / 1.3 var(--sans);
+  text-align: left;
+  color: var(--ink-title);
+  background: none;
+  border: 0;
+}
+.again:hover {
+  color: var(--gold-bright);
+  text-decoration: underline;
+}
+.every {
+  display: inline-block;
+  margin-top: var(--s4);
+  font-family: var(--sans);
+}
+@media (max-width: 620px) {
+  dialog.search {
+    width: 100vw;
+    max-width: 100vw;
+    max-height: 100dvh;
+    height: 100dvh;
+    margin: 0;
+    border: 0;
+  }
+  dialog.search .keys {
+    display: none;
+  }
+}

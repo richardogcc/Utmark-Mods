@@ -1,0 +1,150 @@
+---
+import Code from '../../../../components/Code.astro';
+import Icon from '../../../../components/Icon.astro';
+import Named from '../../../../components/Named.astro';
+import Quoted from '../../../../components/Quoted.astro';
+import Signature from '../../../../components/Signature.astro';
+import StructureTable from '../../../../components/StructureTable.astro';
+import Base from '../../../../layouts/Base.astro';
+import { type Lang, LANGS, type LuaFunction, kindOf, lua } from '../../../../lib/data.ts';
+import { quoteFunction } from '../../../../lib/lua-examples.ts';
+import { coop, cost, kindsWithFunction, moment, notes, params, repeatable, sideText, space, spaces, structuresOf, way, wayText } from '../../../../lib/luaapi.ts';
+import { functionSlug, functionUrl, kindUrl, page, permissionUrl, structureUrl } from '../../../../lib/routes.ts';
+import { pick, t } from '../../../../lib/ui.ts';
+export function getStaticPaths() {
+  return LANGS.flatMap((lang) => lua.functions.map((f) => ({ params: { lang, slug: functionSlug(f.name) }, props: { lang, f } })));
+}
+interface Props {
+  lang: Lang;
+  f: LuaFunction;
+}
+const { lang, f } = Astro.props;
+const note = notes[f.name];
+if (!note) throw new Error(`no note for ${f.name}`);
+const own = note[lang];
+const list = params(lang, f);
+const url = functionUrl(lang, f.name);
+const quote = quoteFunction(f.name);
+const structures = structuresOf(f.name);
+const siblings = lua.functions.filter((x) => space(x.name) === space(f.name) && x.name !== f.name).map((x) => x.name);
+const kinds = kindsWithFunction(f.name);
+const at = lua.functions.toSorted((a, b) => a.name.localeCompare(b.name));
+const here = at.indexOf(f);
+const link = (x: LuaFunction | undefined) => x && { href: functionUrl(lang, x.name), text: x.name };
+const facts: [string, string, string?][] = [
+  [t(lang, 'side'), sideText[f.side]?.[lang] ?? f.side],
+  [t(lang, 'permission'), f.permission || t(lang, 'permissionNone'), f.permission ? permissionUrl(lang, f.permission) : undefined],
+  [pick(lang, 'What it does', 'Qué hace'), wayText[way(f)][lang]],
+  [t(lang, 'since'), `API ${f.since}`, `${page(lang, 'versions')}#api`],
+  [t(lang, 'persists'), t(lang, f.persists ? 'yes' : 'no')],
+];
+const rules: [string, string][] = [
+  [pick(lang, 'When it can be called', 'Cuándo se puede llamar'), moment(lang, f)],
+  [t(lang, 'cost'), cost(lang, f)],
+  [t(lang, 'coop'), coop(lang, f)],
+  [pick(lang, 'Same answer every time?', '¿Siempre la misma respuesta?'), repeatable(lang, f)],
+];
+const toc = [
+  ...(list.length ? [{ id: 'parameters', text: t(lang, 'parameters') }] : []),
+  { id: 'returns', text: t(lang, 'returns') },
+  { id: 'example', text: t(lang, 'minimal') },
+  ...(quote ? [{ id: 'practical', text: t(lang, 'practical') }] : []),
+  { id: 'rules', text: pick(lang, 'Good to know', 'Conviene saber') },
+  { id: 'errors', text: t(lang, 'errors') },
+  { id: 'related', text: t(lang, 'related') },
+];
+---
+
+<Base
+  lang={lang}
+  path={`lua/functions/${functionSlug(f.name)}`}
+  title={f.name}
+  text={own.lead}
+  shelf="lua"
+  crumbs={[
+    { href: page(lang, 'lua'), text: pick(lang, 'Lua API', 'API de Lua') },
+    { href: page(lang, 'lua/functions'), text: pick(lang, 'Functions', 'Funciones') },
+  ]}
+  toc={toc}
+  previous={link(at[here - 1])}
+  next={link(at[here + 1])}
+  source="src/data/editorial"
+>
+  <p class="kind">{spaces[space(f.name)]?.[lang]}</p>
+  <h1 class="call">{f.name}</h1>
+  <p class="lead">{own.lead}</p>
+  <Signature name={f.name} list={list} result={f.result} />
+  <button class="quiet copy" type="button" data-copy={`utmark.${f.name}`}><Icon name="copy" size={15} /><span data-label>{t(lang, 'copy')}</span></button>
+  <dl class="ledger">
+    {facts.map(([k, v, href]) => <div><dt>{k}</dt><dd>{href ? <a href={href}>{v}</a> : v}</dd></div>)}
+  </dl>
+
+  {
+    list.length > 0 && (
+      <section>
+        <h2 id="parameters">{t(lang, 'parameters')}</h2>
+        <table class="stack">
+          <thead>
+            <tr><th scope="col">{pick(lang, 'Name', 'Nombre')}</th><th scope="col">{t(lang, 'type')}</th><th scope="col">{t(lang, 'meaning')}</th></tr>
+          </thead>
+          <tbody>
+            {list.map((p) => (
+              <tr>
+                <th scope="row"><code>{p.name}</code></th>
+                <td><code>{p.type}</code>{p.optional && <small> {t(lang, 'optional')}</small>}</td>
+                <td>{p.text}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+        {list.some((p) => p.optional) && (
+          <p class="sans soft">{pick(lang, 'Leave an optional argument out when you do not need it. Passing nil stops the script.', 'Omite un argumento opcional cuando no lo necesites. Pasar nil detiene el script.')}</p>
+        )}
+      </section>
+    )
+  }
+
+  <section>
+    <h2 id="returns">{t(lang, 'returns')}</h2>
+    <p><code>{f.result.replaceAll('|', ' | ')}</code></p>
+    {own.none && <p>{own.none}</p>}
+    {!own.none && !structures.length && <p>{pick(lang, 'It always gives a value.', 'Siempre da un valor.')}</p>}
+    {
+      structures.map((s) => (
+        <details class="more" open={s.fields.length < 16}>
+          <summary>{s[lang].name}. {s[lang].text}</summary>
+          <StructureTable lang={lang} of={s} />
+          <p class="sans soft"><a href={structureUrl(lang, s.id)}>{pick(lang, 'Page of this structure', 'Página de esta estructura')}</a></p>
+        </details>
+      ))
+    }
+  </section>
+
+  <section>
+    <h2 id="example">{t(lang, 'minimal')}</h2>
+    <Code lang={lang} code={note.code.join('\n')} file="scripts/main.lua" self={url} />
+  </section>
+  {quote && (<section><h2 id="practical">{t(lang, 'practical')}</h2><Quoted lang={lang} quote={quote} self={url} /></section>)}
+
+  <section>
+    <h2 id="rules">{pick(lang, 'Good to know', 'Conviene saber')}</h2>
+    <dl class="terms">{rules.map(([k, v]) => <><dt>{k}</dt><dd>{v}</dd></>)}</dl>
+  </section>
+
+  <section class="prose">
+    <h2 id="errors">{t(lang, 'errors')}</h2>
+    <p>{pick(lang, 'An error stops this script until the world is opened again. The other mods go on.', 'Un error detiene este script hasta que se vuelva a abrir el mundo. Los demás mods siguen.')}</p>
+    <ul>
+      {own.errors?.map((e) => <li>{e}</li>)}
+      {f.permission && <li>{pick(lang, 'The permission', 'El permiso')} <a href={permissionUrl(lang, f.permission)}><code>{f.permission}</code></a> {pick(lang, 'is not in lua.json.', 'no está en lua.json.')}</li>}
+      {f.side !== 'B' && <li>{f.side === 'S' ? pick(lang, 'It is called on the client.', 'Se llama en el cliente.') : pick(lang, 'It is called on the server.', 'Se llama en el servidor.')}</li>}
+      <li>{pick(lang, 'It gets more or fewer arguments, or one of another type.', 'Recibe más o menos argumentos, o alguno de otro tipo.')}</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2 id="related">{t(lang, 'related')}</h2>
+    {siblings.length > 0 && <Named lang={lang} functions={siblings} />}
+    {kinds.length > 0 && <p class="sans">{pick(lang, 'In the encyclopedia', 'En la enciclopedia')}: {kinds.map((k, i) => <>{i > 0 && ', '}<a href={kindUrl(lang, k)}>{kindOf(k)[lang].many}</a></>)}.</p>}
+  </section>
+</Base>

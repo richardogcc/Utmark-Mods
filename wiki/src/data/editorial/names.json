@@ -1,0 +1,118 @@
+{
+ "core:year": {
+  "en": "The year",
+  "es": "El año"
+ },
+ "core:player": {
+  "en": "The player on foot",
+  "es": "El jugador a pie"
+ },
+ "core:survival": {
+  "en": "Survival rules",
+  "es": "Reglas de supervivencia"
+ },
+ "core:wilds": {
+  "en": "Wildlife rules",
+  "es": "Reglas de la fauna"
+ },
+ "core:ground.flooded": {
+  "en": "Flooded ground",
+  "es": "Suelo inundado"
+ },
+ "core:ground.heath": {
+  "en": "Heath",
+  "es": "Brezal"
+ },
+ "core:ground.sand": {
+  "en": "Sand",
+  "es": "Arena"
+ },
+ "core:ground.snow": {
+  "en": "Snow",
+  "es": "Nieve"
+ },
+ "core:ground.wetland_sod": {
+  "en": "Wet sod",
+  "es": "Césped empapado"
+ },
+ "core:ground.wetland_soil": {
+  "en": "Mud",
+  "es": "Barro"
+ },
+ "core:water.fresh": {
+  "en": "Fresh water",
+  "es": "Agua dulce"
+ },
+ "core:water.sea": {
+  "en": "Sea water",
+  "es": "Agua de mar"
+ },
+ "core:time_jumped": {
+  "en": "Time has passed",
+  "es": "Ha pasado el tiempo"
+ },
+ "core:errand.axe": {
+  "en": "An axe",
+  "es": "Un hacha"
+ },
+ "core:errand.berries": {
+  "en": "Berries",
+  "es": "Bayas"
+ },
+ "core:errand.caulk": {
+  "en": "Resin for the boats",
+  "es": "Resina para las barcas"
+ },
+ "core:errand.cloak": {
+  "en": "Hides for a cloak",
+  "es": "Pieles para una capa"
+ },
+ "core:errand.combs": {
+  "en": "Antler for combs",
+  "es": "Asta para peines"
+ },
+ "core:errand.edges": {
+  "en": "Whetstones",
+  "es": "Piedras de afilar"
+ },
+ "core:errand.feast": {
+  "en": "Herring for the feast",
+  "es": "Arenques para el banquete"
+ },
+ "core:errand.firewood": {
+  "en": "Firewood",
+  "es": "Leña"
+ },
+ "core:errand.fletching": {
+  "en": "Feathers for arrows",
+  "es": "Plumas para flechas"
+ },
+ "core:errand.knives": {
+  "en": "Flint knives",
+  "es": "Cuchillos de sílex"
+ },
+ "core:errand.lashings": {
+  "en": "Cord",
+  "es": "Cuerda"
+ },
+ "core:errand.pots": {
+  "en": "For the pot",
+  "es": "Para la olla"
+ },
+ "core:errand.rivets": {
+  "en": "Iron for rivets",
+  "es": "Hierro para remaches"
+ },
+ "core:errand.smoke": {
+  "en": "Charcoal for the smokehouse",
+  "es": "Carbón para el ahumadero"
+ },
+ "core:errand.trout": {
+  "en": "Trout",
+  "es": "Truchas"
+ },
+ "core:errand.wall": {
+  "en": "Stone for a wall",
+  "es": "Piedra para un muro"
+ }
+}

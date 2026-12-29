@@ -1,0 +1,2380 @@
+{
+ "mod.load": {
+  "group": "lifecycle",
+  "often": "once",
+  "en": "Your files have run and the script is accepted. Nothing of the world can be read yet.",
+  "es": "Tus archivos se han ejecutado y el script está aceptado. Todavía no se puede leer nada del mundo.",
+  "fields": []
+ },
+ "mod.init": {
+  "group": "lifecycle",
+  "often": "once",
+  "en": "Follows mod.load, before the world starts. Prepare the tables you keep in memory here.",
+  "es": "Sigue a mod.load, antes de que el mundo empiece. Prepara aquí las tablas que guardas en memoria.",
+  "fields": []
+ },
+ "mod.unload": {
+  "group": "lifecycle",
+  "often": "once",
+  "en": "The last call your script gets. It comes after session.end. Storage can no longer be changed.",
+  "es": "La última llamada que recibe tu script, después de session.end. El almacenamiento ya no se puede cambiar.",
+  "fields": []
+ },
+ "world.load": {
+  "group": "lifecycle",
+  "often": "once",
+  "en": "A saved world is being continued. It comes just before world.start and does not fire in a new world.",
+  "es": "Se continúa un mundo guardado. Llega justo antes de world.start y no se lanza en un mundo nuevo.",
+  "fields": []
+ },
+ "world.start": {
+  "group": "lifecycle",
+  "often": "once",
+  "en": "The world runs and every function you have permission for can be used. Read your stored values here.",
+  "es": "El mundo está en marcha y puedes usar todas las funciones que permiten tus permisos. Lee aquí tus valores guardados.",
+  "fields": []
+ },
+ "world.save": {
+  "group": "lifecycle",
+  "often": "rare",
+  "en": "The world is about to be written to disk. It is only a warning: here you can write to the log, but storing values or acting on the world stops the script. Store each value when it changes.",
+  "es": "El mundo está a punto de escribirse en el disco. Es solo un aviso: aquí puedes escribir en el registro, pero guardar valores o actuar sobre el mundo detiene el script. Guarda cada valor cuando cambie.",
+  "fields": []
+ },
+ "session.end": {
+  "group": "lifecycle",
+  "often": "once",
+  "en": "The session is closing. World and character data can no longer be changed.",
+  "es": "La sesión se cierra. Los datos del mundo y de los personajes ya no se pueden cambiar.",
+  "fields": []
+ },
+ "storage.migrate": {
+  "group": "lifecycle",
+  "often": "once",
+  "en": "Your data was written by an older revision of your script. Convert it here, one scope at a time. An error keeps the old record.",
+  "es": "Tus datos los escribió una revisión anterior de tu script. Conviértelos aquí, un ámbito cada vez. Un error conserva el registro antiguo.",
+  "fields": [
+   {
+    "name": "from",
+    "type": "integer",
+    "en": "The revision that wrote the data",
+    "es": "La revisión que escribió los datos"
+   },
+   {
+    "name": "to",
+    "type": "integer",
+    "en": "The revision of the script that runs now",
+    "es": "La revisión del script que se ejecuta ahora"
+   },
+   {
+    "name": "scope",
+    "type": "string or integer",
+    "en": "The scope to convert: \"world\", or the id of a player",
+    "es": "El ámbito que hay que convertir: \"world\" o el id de un jugador"
+   }
+  ]
+ },
+ "player.renamed": {
+  "group": "players",
+  "often": "rare",
+  "en": "A player changed the name that others see.",
+  "es": "Un jugador ha cambiado el nombre que ven los demás.",
+  "fields": [
+   {
+    "name": "player",
+    "type": "integer",
+    "en": "The player, by session id",
+    "es": "El jugador, por su id de sesión"
+   },
+   {
+    "name": "name",
+    "type": "string",
+    "en": "The new visible name",
+    "es": "El nuevo nombre visible"
+   }
+  ]
+ },
+ "core:player.joined": {
+  "group": "players",
+  "often": "rare",
+  "en": "A player joined the world. They stay still at their spawn point until the ground around them is ready.",
+  "es": "Un jugador ha entrado en el mundo. Se queda quieto en su punto de aparición hasta que el suelo que lo rodea está listo.",
+  "fields": [
+   {
+    "name": "player",
+    "type": "integer",
+    "en": "The player, by session id",
+    "es": "El jugador, por su id de sesión"
+   }
+  ]
+ },
+ "core:player.spawned": {
+  "group": "players",
+  "often": "rare",
+  "en": "A player stands in the world for the first time in this session: the ground is ready and they can move.",
+  "es": "Un jugador pisa el mundo por primera vez en esta sesión: el suelo está listo y ya puede moverse.",
+  "fields": [
+   {
+    "name": "player",
+    "type": "integer",
+    "en": "The player, by session id",
+    "es": "El jugador, por su id de sesión"
+   },
+   {
+    "name": "x",
+    "type": "number",
+    "en": "East–west position in metres",
+    "es": "Posición este–oeste en metros"
+   },
+   {
+    "name": "y",
+    "type": "number",
+    "en": "Height in metres",
+    "es": "Altura en metros"
+   },
+   {
+    "name": "z",
+    "type": "number",
+    "en": "North–south position in metres",
+    "es": "Posición norte–sur en metros"
+   }
+  ]
+ },
+ "core:player.left": {
+  "group": "players",
+  "often": "rare",
+  "en": "A player has left the world. Their id can no longer be used.",
+  "es": "Un jugador ha salido del mundo. Su id ya no sirve.",
+  "fields": [
+   {
+    "name": "player",
+    "type": "integer",
+    "en": "The player, by session id",
+    "es": "El jugador, por su id de sesión"
+   }
+  ]
+ },
+ "player.leaving": {
+  "group": "players",
+  "often": "rare",
+  "en": "A player is leaving and their stored data can still be written.",
+  "es": "Un jugador se está yendo y todavía se pueden escribir sus datos guardados.",
+  "fields": [
+   {
+    "name": "player",
+    "type": "integer",
+    "en": "The player, by session id",
+    "es": "El jugador, por su id de sesión"
+   }
+  ]
+ },
+ "core:player.died": {
+  "group": "players",
+  "often": "rare",
+  "en": "The health of a player reached 0. They will appear again at their bed or at the start.",
+  "es": "La salud de un jugador ha llegado a 0. Volverá a aparecer en su cama o en el inicio.",
+  "fields": [
+   {
+    "name": "player",
+    "type": "integer",
+    "en": "The player, by session id",
+    "es": "El jugador, por su id de sesión"
+   },
+   {
+    "name": "x",
+    "type": "number",
+    "en": "East–west position in metres",
+    "es": "Posición este–oeste en metros"
+   },
+   {
+    "name": "y",
+    "type": "number",
+    "en": "Height in metres",
+    "es": "Altura en metros"
+   },
+   {
+    "name": "z",
+    "type": "number",
+    "en": "North–south position in metres",
+    "es": "Posición norte–sur en metros"
+   },
+   {
+    "name": "cause",
+    "type": "string",
+    "en": "Why they died",
+    "es": "Por qué ha muerto"
+   }
+  ]
+ },
+ "player.respawn": {
+  "group": "players",
+  "often": "rare",
+  "en": "A player is back after dying. Worn clothing is kept.",
+  "es": "Un jugador ha vuelto tras morir. Conserva la ropa que llevaba.",
+  "fields": [
+   {
+    "name": "player",
+    "type": "integer",
+    "en": "The player, by session id",
+    "es": "El jugador, por su id de sesión"
+   },
+   {
+    "name": "before",
+    "type": "integer",
+    "en": "Always 0",
+    "es": "Siempre 0"
+   },
+   {
+    "name": "after",
+    "type": "integer",
+    "en": "Health on return, in game units (100000 is full)",
+    "es": "Salud al volver, en unidades del juego (100000 es el máximo)"
+   }
+  ]
+ },
+ "player.day": {
+  "group": "players",
+  "often": "daily",
+  "en": "A new world day began, once for each player that is present.",
+  "es": "Ha empezado un nuevo día del mundo, una vez por cada jugador presente.",
+  "fields": [
+   {
+    "name": "player",
+    "type": "integer",
+    "en": "The player, by session id",
+    "es": "El jugador, por su id de sesión"
+   },
+   {
+    "name": "day",
+    "type": "integer",
+    "en": "Day of the world, from 0",
+    "es": "Día del mundo, desde 0"
+   }
+  ]
+ },
+ "player.damage": {
+  "group": "survival",
+  "often": "often",
+  "en": "A player lost health, whatever the cause.",
+  "es": "Un jugador ha perdido salud, por la causa que sea.",
+  "fields": [
+   {
+    "name": "player",
+    "type": "integer",
+    "en": "The player, by session id",
+    "es": "El jugador, por su id de sesión"
+   },
+   {
+    "name": "before",
+    "type": "integer",
+    "en": "Health before, in game units",
+    "es": "Salud anterior, en unidades del juego"
+   },
+   {
+    "name": "after",
+    "type": "integer",
+    "en": "Health now, in game units",
+    "es": "Salud actual, en unidades del juego"
+   }
+  ]
+ },
+ "player.heal": {
+  "group": "survival",
+  "often": "often",
+  "en": "A player got health back.",
+  "es": "Un jugador ha recuperado salud.",
+  "fields": [
+   {
+    "name": "player",
+    "type": "integer",
+    "en": "The player, by session id",
+    "es": "El jugador, por su id de sesión"
+   },
+   {
+    "name": "before",
+    "type": "integer",
+    "en": "Health before, in game units",
+    "es": "Salud anterior, en unidades del juego"
+   },
+   {
+    "name": "after",
+    "type": "integer",
+    "en": "Health now, in game units",
+    "es": "Salud actual, en unidades del juego"
+   }
+  ]
+ },
+ "player.hunger": {
+  "group": "survival",
+  "often": "sometimes",
+  "en": "The food of a player crossed a step of 10 %, up or down.",
+  "es": "La saciedad de un jugador ha cruzado un escalón del 10 %, hacia arriba o hacia abajo.",
+  "fields": [
+   {
+    "name": "player",
+    "type": "integer",
+    "en": "The player, by session id",
+    "es": "El jugador, por su id de sesión"
+   },
+   {
+    "name": "before",
+    "type": "integer",
+    "en": "Value before, in game units (100000 is full)",
+    "es": "Valor anterior, en unidades del juego (100000 es el máximo)"
+   },
+   {
+    "name": "after",
+    "type": "integer",
+    "en": "Value now, in game units",
+    "es": "Valor actual, en unidades del juego"
+   }
+  ]
+ },
+ "player.thirst": {
+  "group": "survival",
+  "often": "sometimes",
+  "en": "The water of a player crossed a step of 10 %, up or down.",
+  "es": "La hidratación de un jugador ha cruzado un escalón del 10 %, hacia arriba o hacia abajo.",
+  "fields": [
+   {
+    "name": "player",
+    "type": "integer",
+    "en": "The player, by session id",
+    "es": "El jugador, por su id de sesión"
+   },
+   {
+    "name": "before",
+    "type": "integer",
+    "en": "Value before, in game units (100000 is full)",
+    "es": "Valor anterior, en unidades del juego (100000 es el máximo)"
+   },
+   {
+    "name": "after",
+    "type": "integer",
+    "en": "Value now, in game units",
+    "es": "Valor actual, en unidades del juego"
+   }
+  ]
+ },
+ "player.warmth": {
+  "group": "survival",
+  "often": "sometimes",
+  "en": "The warmth of a player crossed a step of 10 %, up or down.",
+  "es": "El calor de un jugador ha cruzado un escalón del 10 %, hacia arriba o hacia abajo.",
+  "fields": [
+   {
+    "name": "player",
+    "type": "integer",
+    "en": "The player, by session id",
+    "es": "El jugador, por su id de sesión"
+   },
+   {
+    "name": "before",
+    "type": "integer",
+    "en": "Value before, in game units (100000 is full)",
+    "es": "Valor anterior, en unidades del juego (100000 es el máximo)"
+   },
+   {
+    "name": "after",
+    "type": "integer",
+    "en": "Value now, in game units",
+    "es": "Valor actual, en unidades del juego"
+   }
+  ]
+ },
+ "player.moved": {
+  "group": "players",
+  "often": "often",
+  "en": "The local player moved 5 m or more since the last time. It carries nothing: ask utmark.players.local_view for the position.",
+  "es": "El jugador local se ha movido 5 m o más desde la última vez. No lleva datos: pide la posición a utmark.players.local_view.",
+  "fields": []
+ },
+ "world.day": {
+  "group": "world",
+  "often": "daily",
+  "en": "A new world day began.",
+  "es": "Ha empezado un nuevo día del mundo.",
+  "fields": [
+   {
+    "name": "day",
+    "type": "integer",
+    "en": "Day of the world, from 0",
+    "es": "Día del mundo, desde 0"
+   }
+  ]
+ },
+ "world.dawn": {
+  "group": "world",
+  "often": "daily",
+  "en": "The sun has risen. The hour depends on the season.",
+  "es": "Ha salido el sol. La hora depende de la estación.",
+  "fields": []
+ },
+ "world.night": {
+  "group": "world",
+  "often": "daily",
+  "en": "Night has fallen. The hour depends on the season.",
+  "es": "Se ha hecho de noche. La hora depende de la estación.",
+  "fields": []
+ },
+ "world.season": {
+  "group": "world",
+  "often": "rare",
+  "en": "The season of the calendar changed.",
+  "es": "Ha cambiado la estación del calendario.",
+  "fields": [
+   {
+    "name": "season",
+    "type": "id",
+    "en": "The season that begins",
+    "es": "La estación que empieza"
+   }
+  ]
+ },
+ "core:time.jumped": {
+  "group": "world",
+  "often": "rare",
+  "en": "World time jumped forward, for example when everybody slept. Timers that were due inside the jump have already fired.",
+  "es": "El tiempo del mundo ha saltado hacia delante, por ejemplo cuando todos han dormido. Los temporizadores que vencían dentro del salto ya se han lanzado.",
+  "fields": [
+   {
+    "name": "from_ms",
+    "type": "integer",
+    "en": "World time before the jump, in milliseconds",
+    "es": "Tiempo del mundo antes del salto, en milisegundos"
+   },
+   {
+    "name": "to_ms",
+    "type": "integer",
+    "en": "World time after the jump, in milliseconds",
+    "es": "Tiempo del mundo después del salto, en milisegundos"
+   }
+  ]
+ },
+ "core:weather.changed": {
+  "group": "world",
+  "often": "rare",
+  "en": "The host set or released the weather by hand. Natural changes of the weather do not raise it: use utmark.weather.at for those.",
+  "es": "El anfitrión ha fijado o soltado el tiempo a mano. Los cambios naturales no lo lanzan: para esos usa utmark.weather.at.",
+  "fields": [
+   {
+    "name": "kind",
+    "type": "string",
+    "en": "The weather that comes",
+    "es": "El tiempo que viene"
+   },
+   {
+    "name": "from",
+    "type": "string",
+    "en": "The weather that goes",
+    "es": "El tiempo que se va"
+   },
+   {
+    "name": "ramp_s",
+    "type": "integer",
+    "en": "Seconds that the change takes",
+    "es": "Segundos que tarda el cambio"
+   },
+   {
+    "name": "intensity",
+    "type": "number",
+    "en": "Strength from 0 to 1",
+    "es": "Fuerza de 0 a 1"
+   }
+  ]
+ },
+ "core:weather.lightning": {
+  "group": "world",
+  "often": "sometimes",
+  "en": "Lightning struck the ground.",
+  "es": "Ha caído un rayo.",
+  "fields": [
+   {
+    "name": "x",
+    "type": "number",
+    "en": "East–west position in metres",
+    "es": "Posición este–oeste en metros"
+   },
+   {
+    "name": "z",
+    "type": "number",
+    "en": "North–south position in metres",
+    "es": "Posición norte–sur en metros"
+   },
+   {
+    "name": "intensity",
+    "type": "number",
+    "en": "Strength from 0 to 1",
+    "es": "Fuerza de 0 a 1"
+   },
+   {
+    "name": "time_ms",
+    "type": "integer",
+    "en": "World time of the strike, in milliseconds",
+    "es": "Tiempo del mundo en que cayó, en milisegundos"
+   },
+   {
+    "name": "id",
+    "type": "integer",
+    "en": "Number of the strike",
+    "es": "Número del rayo"
+   }
+  ]
+ },
+ "core:region.entered": {
+  "group": "world",
+  "often": "sometimes",
+  "en": "A player stepped into another land. It also fires for the first land after joining.",
+  "es": "Un jugador ha entrado en otra región. También se lanza con la primera región tras unirse.",
+  "fields": [
+   {
+    "name": "player",
+    "type": "integer",
+    "en": "The player, by session id",
+    "es": "El jugador, por su id de sesión"
+   },
+   {
+    "name": "region",
+    "type": "id",
+    "en": "The land they stand in now",
+    "es": "La región en la que está ahora"
+   }
+  ]
+ },
+ "gather.before_bonus": {
+  "group": "gathering",
+  "often": "often",
+  "en": "A player gathered something and the bonuses of the mods are about to be given. It is the only event that allows utmark.events.cancel: the game's own yield is never touched.",
+  "es": "Un jugador ha recolectado algo y se van a dar las bonificaciones de los mods. Es el único evento que admite utmark.events.cancel: el rendimiento propio del juego no se toca nunca.",
+  "fields": [
+   {
+    "name": "player",
+    "type": "integer",
+    "en": "The player, by session id",
+    "es": "El jugador, por su id de sesión"
+   },
+   {
+    "name": "item",
+    "type": "id",
+    "en": "The item they got",
+    "es": "El objeto que ha conseguido"
+   },
+   {
+    "name": "count",
+    "type": "integer",
+    "en": "How many units",
+    "es": "Cuántas unidades"
+   }
+  ]
+ },
+ "gather.reward": {
+  "group": "gathering",
+  "often": "often",
+  "en": "A player gathered something and no mod vetoed the bonus. The usual place to give an extra.",
+  "es": "Un jugador ha recolectado algo y ningún mod ha vetado la bonificación. Es el sitio habitual para dar un extra.",
+  "fields": [
+   {
+    "name": "player",
+    "type": "integer",
+    "en": "The player, by session id",
+    "es": "El jugador, por su id de sesión"
+   },
+   {
+    "name": "item",
+    "type": "id",
+    "en": "The item they got",
+    "es": "El objeto que ha conseguido"
+   },
+   {
+    "name": "count",
+    "type": "integer",
+    "en": "How many units",
+    "es": "Cuántas unidades"
+   }
+  ]
+ },
+ "core:flora.gathered": {
+  "group": "gathering",
+  "often": "often",
+  "en": "A player gathered a plant, a tree or a loose stone. It is gone from the world and its yield went to the bag.",
+  "es": "Un jugador ha recolectado una planta, un árbol o una piedra suelta. Desaparece del mundo y su rendimiento va a la bolsa.",
+  "fields": [
+   {
+    "name": "issuer",
+    "type": "integer",
+    "en": "The player who did it, by session id",
+    "es": "El jugador que lo ha hecho, por su id de sesión"
+   },
+   {
+    "name": "cx",
+    "type": "integer",
+    "en": "Chunk of the world, east–west",
+    "es": "Sector del mundo, este–oeste"
+   },
+   {
+    "name": "cz",
+    "type": "integer",
+    "en": "Chunk of the world, north–south",
+    "es": "Sector del mundo, norte–sur"
+   },
+   {
+    "name": "layer",
+    "type": "string",
+    "en": "Layer the plant belongs to: large or small",
+    "es": "Capa a la que pertenece: large (grande) o small (pequeña)"
+   },
+   {
+    "name": "slot",
+    "type": "integer",
+    "en": "Place inside the chunk",
+    "es": "Posición dentro del sector"
+   },
+   {
+    "name": "species",
+    "type": "id",
+    "en": "Species that was gathered",
+    "es": "Especie recolectada"
+   }
+  ]
+ },
+ "core:flora.struck": {
+  "group": "gathering",
+  "often": "often",
+  "en": "A tool hit a rock or an ore deposit.",
+  "es": "Una herramienta ha golpeado una roca o una veta.",
+  "fields": [
+   {
+    "name": "issuer",
+    "type": "integer",
+    "en": "The player who did it, by session id",
+    "es": "El jugador que lo ha hecho, por su id de sesión"
+   },
+   {
+    "name": "cx",
+    "type": "integer",
+    "en": "Chunk of the world, east–west",
+    "es": "Sector del mundo, este–oeste"
+   },
+   {
+    "name": "cz",
+    "type": "integer",
+    "en": "Chunk of the world, north–south",
+    "es": "Sector del mundo, norte–sur"
+   },
+   {
+    "name": "layer",
+    "type": "string",
+    "en": "Layer the rock belongs to: large or small",
+    "es": "Capa a la que pertenece: large (grande) o small (pequeña)"
+   },
+   {
+    "name": "slot",
+    "type": "integer",
+    "en": "Place inside the chunk",
+    "es": "Posición dentro del sector"
+   },
+   {
+    "name": "species",
+    "type": "id",
+    "en": "Species that was struck",
+    "es": "Especie golpeada"
+   },
+   {
+    "name": "tool_work",
+    "type": "string",
+    "en": "The work the tool did: mine or dig",
+    "es": "El trabajo de la herramienta: mine (picar) o dig (cavar)"
+   },
+   {
+    "name": "work",
+    "type": "integer",
+    "en": "Work done so far",
+    "es": "Trabajo hecho hasta ahora"
+   },
+   {
+    "name": "need",
+    "type": "integer",
+    "en": "Work it takes to break it",
+    "es": "Trabajo necesario para romperla"
+   },
+   {
+    "name": "broken",
+    "type": "boolean",
+    "en": "True when this blow broke it",
+    "es": "Verdadero si este golpe la ha roto"
+   },
+   {
+    "name": "pile",
+    "type": "integer",
+    "en": "Pile that holds the yield, 0 if none",
+    "es": "Montón que guarda el rendimiento, 0 si no hay"
+   },
+   {
+    "name": "x",
+    "type": "integer",
+    "en": "Contact point east–west, in millimetres",
+    "es": "Punto de contacto este–oeste, en milímetros"
+   },
+   {
+    "name": "y",
+    "type": "integer",
+    "en": "Contact height, in millimetres",
+    "es": "Altura del contacto, en milímetros"
+   },
+   {
+    "name": "z",
+    "type": "integer",
+    "en": "Contact point north–south, in millimetres",
+    "es": "Punto de contacto norte–sur, en milímetros"
+   },
+   {
+    "name": "nx",
+    "type": "integer",
+    "en": "Direction of the surface, east–west part",
+    "es": "Dirección de la superficie, parte este–oeste"
+   },
+   {
+    "name": "ny",
+    "type": "integer",
+    "en": "Direction of the surface, upward part",
+    "es": "Dirección de la superficie, parte vertical"
+   },
+   {
+    "name": "nz",
+    "type": "integer",
+    "en": "Direction of the surface, north–south part",
+    "es": "Dirección de la superficie, parte norte–sur"
+   },
+   {
+    "name": "radius",
+    "type": "integer",
+    "en": "Size of the mark the blow leaves, in millimetres",
+    "es": "Tamaño de la marca del golpe, en milímetros"
+   }
+  ]
+ },
+ "core:pile.taken": {
+  "group": "gathering",
+  "often": "often",
+  "en": "A player picked up a pile from the ground, or part of it.",
+  "es": "Un jugador ha recogido un montón del suelo, o una parte.",
+  "fields": [
+   {
+    "name": "issuer",
+    "type": "integer",
+    "en": "The player who did it, by session id",
+    "es": "El jugador que lo ha hecho, por su id de sesión"
+   },
+   {
+    "name": "id",
+    "type": "integer",
+    "en": "The pile",
+    "es": "El montón"
+   },
+   {
+    "name": "emptied",
+    "type": "boolean",
+    "en": "True when nothing is left",
+    "es": "Verdadero si no queda nada"
+   }
+  ]
+ },
+ "core:arrow.taken": {
+  "group": "gathering",
+  "often": "sometimes",
+  "en": "A player took back an arrow that was stuck somewhere.",
+  "es": "Un jugador ha recuperado una flecha clavada.",
+  "fields": [
+   {
+    "name": "player",
+    "type": "integer",
+    "en": "The player, by session id",
+    "es": "El jugador, por su id de sesión"
+   },
+   {
+    "name": "arrow",
+    "type": "integer",
+    "en": "The arrow",
+    "es": "La flecha"
+   }
+  ]
+ },
+ "core:inventory.changed": {
+  "group": "inventory",
+  "often": "often",
+  "en": "Something in the bag of a player changed. It does not say what: read the bag. You cannot give items from here.",
+  "es": "Ha cambiado algo en la bolsa de un jugador. No dice qué: lee la bolsa. Desde aquí no puedes dar objetos.",
+  "fields": [
+   {
+    "name": "player",
+    "type": "integer",
+    "en": "The player, by session id",
+    "es": "El jugador, por su id de sesión"
+   }
+  ]
+ },
+ "core:item.consumed": {
+  "group": "survival",
+  "often": "sometimes",
+  "en": "A player ate one unit of food.",
+  "es": "Un jugador ha comido una unidad de un alimento.",
+  "fields": [
+   {
+    "name": "player",
+    "type": "integer",
+    "en": "The player, by session id",
+    "es": "El jugador, por su id de sesión"
+   },
+   {
+    "name": "item",
+    "type": "id",
+    "en": "The food",
+    "es": "El alimento"
+   },
+   {
+    "name": "satiety",
+    "type": "integer",
+    "en": "Satiety gained, in game units",
+    "es": "Saciedad ganada, en unidades del juego"
+   },
+   {
+    "name": "health",
+    "type": "integer",
+    "en": "Health gained, in game units",
+    "es": "Salud ganada, en unidades del juego"
+   }
+  ]
+ },
+ "core:item.repaired": {
+  "group": "inventory",
+  "often": "sometimes",
+  "en": "A player mended a worn tool or weapon at its station.",
+  "es": "Un jugador ha reparado una herramienta o un arma gastada en su puesto.",
+  "fields": [
+   {
+    "name": "player",
+    "type": "integer",
+    "en": "The player, by session id",
+    "es": "El jugador, por su id de sesión"
+   },
+   {
+    "name": "slot",
+    "type": "integer",
+    "en": "Place in the bag",
+    "es": "Posición en la bolsa"
+   },
+   {
+    "name": "item",
+    "type": "id",
+    "en": "The mended item",
+    "es": "El objeto reparado"
+   }
+  ]
+ },
+ "core:item.dropped": {
+  "group": "inventory",
+  "often": "sometimes",
+  "en": "A player dropped a stack, or part of it, on the ground.",
+  "es": "Un jugador ha soltado en el suelo una pila, o una parte.",
+  "fields": [
+   {
+    "name": "player",
+    "type": "integer",
+    "en": "The player, by session id",
+    "es": "El jugador, por su id de sesión"
+   },
+   {
+    "name": "slot",
+    "type": "integer",
+    "en": "Place in the bag it left",
+    "es": "Posición de la bolsa de la que sale"
+   },
+   {
+    "name": "count",
+    "type": "integer",
+    "en": "How many units",
+    "es": "Cuántas unidades"
+   },
+   {
+    "name": "pile",
+    "type": "integer",
+    "en": "The pile it went to",
+    "es": "El montón al que ha ido"
+   }
+  ]
+ },
+ "core:clothing.changed": {
+  "group": "inventory",
+  "often": "sometimes",
+  "en": "A player put a garment on or took it off.",
+  "es": "Un jugador se ha puesto o quitado una prenda.",
+  "fields": [
+   {
+    "name": "player",
+    "type": "integer",
+    "en": "The player, by session id",
+    "es": "El jugador, por su id de sesión"
+   },
+   {
+    "name": "slot",
+    "type": "string",
+    "en": "Where it is worn: head, body or feet",
+    "es": "Dónde se lleva: head (cabeza), body (cuerpo) o feet (pies)"
+   },
+   {
+    "name": "item",
+    "type": "id or empty",
+    "en": "The garment, empty when it was taken off",
+    "es": "La prenda, vacío si se la ha quitado"
+   }
+  ]
+ },
+ "core:effect.applied": {
+  "group": "survival",
+  "often": "sometimes",
+  "en": "A timed effect was given to a player, renewed or cleared. You cannot apply effects from here.",
+  "es": "Un jugador ha recibido un efecto temporal, se le ha renovado o se le ha retirado. Desde aquí no puedes aplicar efectos.",
+  "fields": [
+   {
+    "name": "player",
+    "type": "integer",
+    "en": "The player, by session id",
+    "es": "El jugador, por su id de sesión"
+   },
+   {
+    "name": "effect",
+    "type": "id",
+    "en": "The effect",
+    "es": "El efecto"
+   },
+   {
+    "name": "stacks",
+    "type": "integer",
+    "en": "How many times it is stacked. 0 means it was cleared",
+    "es": "Cuántas veces está acumulado. Un 0 indica que se ha retirado"
+   },
+   {
+    "name": "remaining_ms",
+    "type": "integer",
+    "en": "Milliseconds left",
+    "es": "Milisegundos que quedan"
+   }
+  ]
+ },
+ "core:effect.ended": {
+  "group": "survival",
+  "often": "sometimes",
+  "en": "A timed effect of a player ran out.",
+  "es": "Se ha agotado un efecto temporal de un jugador.",
+  "fields": [
+   {
+    "name": "player",
+    "type": "integer",
+    "en": "The player, by session id",
+    "es": "El jugador, por su id de sesión"
+   },
+   {
+    "name": "effect",
+    "type": "id",
+    "en": "The effect",
+    "es": "El efecto"
+   }
+  ]
+ },
+ "core:bed.claimed": {
+  "group": "survival",
+  "often": "rare",
+  "en": "A player made a bed their own: they will appear there.",
+  "es": "Un jugador ha hecho suya una cama: aparecerá en ella.",
+  "fields": [
+   {
+    "name": "player",
+    "type": "integer",
+    "en": "The player, by session id",
+    "es": "El jugador, por su id de sesión"
+   },
+   {
+    "name": "piece",
+    "type": "integer",
+    "en": "The placed bed",
+    "es": "La cama colocada"
+   },
+   {
+    "name": "slot",
+    "type": "integer",
+    "en": "Place inside the bed, from 0",
+    "es": "Plaza dentro de la cama, desde 0"
+   }
+  ]
+ },
+ "core:bed.slept": {
+  "group": "survival",
+  "often": "sometimes",
+  "en": "A player lay down in a bed.",
+  "es": "Un jugador se ha acostado en una cama.",
+  "fields": [
+   {
+    "name": "player",
+    "type": "integer",
+    "en": "The player, by session id",
+    "es": "El jugador, por su id de sesión"
+   },
+   {
+    "name": "piece",
+    "type": "integer",
+    "en": "The placed bed",
+    "es": "La cama colocada"
+   },
+   {
+    "name": "slot",
+    "type": "integer",
+    "en": "Place inside the bed, from 0",
+    "es": "Plaza dentro de la cama, desde 0"
+   }
+  ]
+ },
+ "core:bed.morning": {
+  "group": "survival",
+  "often": "daily",
+  "en": "Everybody slept and the night was skipped.",
+  "es": "Todos han dormido y se ha saltado la noche.",
+  "fields": [
+   {
+    "name": "sleepers",
+    "type": "integer",
+    "en": "How many slept",
+    "es": "Cuántos han dormido"
+   },
+   {
+    "name": "skipped_ms",
+    "type": "integer",
+    "en": "World time that was skipped, in milliseconds",
+    "es": "Tiempo del mundo que se ha saltado, en milisegundos"
+   }
+  ]
+ },
+ "core:water.drunk": {
+  "group": "survival",
+  "often": "sometimes",
+  "en": "A player drank from the water or from a flask.",
+  "es": "Un jugador ha bebido del agua o de un recipiente.",
+  "fields": [
+   {
+    "name": "player",
+    "type": "integer",
+    "en": "The player, by session id",
+    "es": "El jugador, por su id de sesión"
+   },
+   {
+    "name": "hydration",
+    "type": "integer",
+    "en": "Hydration gained, in game units",
+    "es": "Hidratación ganada, en unidades del juego"
+   },
+   {
+    "name": "sips",
+    "type": "integer",
+    "en": "Sips left in the flask, −1 when drinking straight from the water",
+    "es": "Tragos que quedan en el recipiente, −1 si ha bebido directamente del agua"
+   },
+   {
+    "name": "well",
+    "type": "integer",
+    "en": "The well it came from, 0 if none",
+    "es": "El pozo del que procede, 0 si no hay"
+   },
+   {
+    "name": "wooden_flask_slot",
+    "type": "integer",
+    "en": "Place of the flask in the bag, 0 if none",
+    "es": "Posición del recipiente en la bolsa, 0 si no hay"
+   }
+  ]
+ },
+ "core:flask.filled": {
+  "group": "survival",
+  "often": "sometimes",
+  "en": "A player filled a flask with fresh water.",
+  "es": "Un jugador ha llenado un recipiente con agua dulce.",
+  "fields": [
+   {
+    "name": "player",
+    "type": "integer",
+    "en": "The player, by session id",
+    "es": "El jugador, por su id de sesión"
+   },
+   {
+    "name": "slot",
+    "type": "integer",
+    "en": "Place of the flask in the bag",
+    "es": "Posición del recipiente en la bolsa"
+   },
+   {
+    "name": "sips",
+    "type": "integer",
+    "en": "Sips it holds now",
+    "es": "Tragos que contiene ahora"
+   },
+   {
+    "name": "well",
+    "type": "integer",
+    "en": "The well it came from, 0 if none",
+    "es": "El pozo del que procede, 0 si no hay"
+   }
+  ]
+ },
+ "core:craft.started": {
+  "group": "crafting",
+  "often": "sometimes",
+  "en": "A job was queued and its ingredients left the bag.",
+  "es": "Se ha puesto un trabajo en la cola y sus ingredientes han salido de la bolsa.",
+  "fields": [
+   {
+    "name": "player",
+    "type": "integer",
+    "en": "The player, by session id",
+    "es": "El jugador, por su id de sesión"
+   },
+   {
+    "name": "job",
+    "type": "integer",
+    "en": "The job in the queue",
+    "es": "El trabajo de la cola"
+   },
+   {
+    "name": "recipe",
+    "type": "id",
+    "en": "The recipe",
+    "es": "La receta"
+   },
+   {
+    "name": "ticks",
+    "type": "integer",
+    "en": "How long it takes, in ticks (30 per second)",
+    "es": "Cuánto tarda, en ticks (30 por segundo)"
+   }
+  ]
+ },
+ "core:craft.completed": {
+  "group": "crafting",
+  "often": "sometimes",
+  "en": "A job ended and its result is in the bag.",
+  "es": "Un trabajo ha terminado y su resultado está en la bolsa.",
+  "fields": [
+   {
+    "name": "player",
+    "type": "integer",
+    "en": "The player, by session id",
+    "es": "El jugador, por su id de sesión"
+   },
+   {
+    "name": "job",
+    "type": "integer",
+    "en": "The job in the queue",
+    "es": "El trabajo de la cola"
+   },
+   {
+    "name": "recipe",
+    "type": "id",
+    "en": "The recipe",
+    "es": "La receta"
+   }
+  ]
+ },
+ "core:craft.cancelled": {
+  "group": "crafting",
+  "often": "sometimes",
+  "en": "A job was cancelled and its ingredients came back.",
+  "es": "Se ha cancelado un trabajo y sus ingredientes han vuelto.",
+  "fields": [
+   {
+    "name": "player",
+    "type": "integer",
+    "en": "The player, by session id",
+    "es": "El jugador, por su id de sesión"
+   },
+   {
+    "name": "job",
+    "type": "integer",
+    "en": "The job in the queue",
+    "es": "El trabajo de la cola"
+   },
+   {
+    "name": "recipe",
+    "type": "id",
+    "en": "The recipe",
+    "es": "La receta"
+   }
+  ]
+ },
+ "core:craft.blocked": {
+  "group": "crafting",
+  "often": "sometimes",
+  "en": "A job ended but its result does not fit in the bag. The game tries again until there is room.",
+  "es": "Un trabajo ha terminado, pero el resultado no cabe en la bolsa. El juego lo intenta de nuevo hasta que haya sitio.",
+  "fields": [
+   {
+    "name": "player",
+    "type": "integer",
+    "en": "The player, by session id",
+    "es": "El jugador, por su id de sesión"
+   },
+   {
+    "name": "job",
+    "type": "integer",
+    "en": "The job in the queue",
+    "es": "El trabajo de la cola"
+   },
+   {
+    "name": "recipe",
+    "type": "id",
+    "en": "The recipe",
+    "es": "La receta"
+   }
+  ]
+ },
+ "recipes.timing": {
+  "group": "crafting",
+  "often": "sometimes",
+  "en": "A recipe of your own pack is about to start. The only moment when utmark.recipes.duration works.",
+  "es": "Va a empezar una receta de tu propio paquete. Es el único momento en que funciona utmark.recipes.duration.",
+  "fields": [
+   {
+    "name": "player",
+    "type": "integer",
+    "en": "The player, by session id",
+    "es": "El jugador, por su id de sesión"
+   },
+   {
+    "name": "recipe",
+    "type": "id",
+    "en": "The recipe",
+    "es": "La receta"
+   },
+   {
+    "name": "ticks",
+    "type": "integer",
+    "en": "Its usual time, in ticks (30 per second)",
+    "es": "Su duración habitual, en ticks (30 por segundo)"
+   }
+  ]
+ },
+ "core:cook.started": {
+  "group": "cooking",
+  "often": "sometimes",
+  "en": "A player put a dish on a fire.",
+  "es": "Un jugador ha puesto un plato al fuego.",
+  "fields": [
+   {
+    "name": "player",
+    "type": "integer",
+    "en": "The player, by session id",
+    "es": "El jugador, por su id de sesión"
+   },
+   {
+    "name": "piece",
+    "type": "integer",
+    "en": "The placed fire",
+    "es": "El fuego colocado"
+   },
+   {
+    "name": "place",
+    "type": "integer",
+    "en": "Place over the fire, from 0",
+    "es": "Plaza sobre el fuego, desde 0"
+   },
+   {
+    "name": "dish",
+    "type": "id",
+    "en": "The dish",
+    "es": "El plato"
+   }
+  ]
+ },
+ "core:cook.taken": {
+  "group": "cooking",
+  "often": "sometimes",
+  "en": "A player took a dish off the fire, ready or not.",
+  "es": "Un jugador ha retirado un plato del fuego, esté listo o no.",
+  "fields": [
+   {
+    "name": "player",
+    "type": "integer",
+    "en": "The player, by session id",
+    "es": "El jugador, por su id de sesión"
+   },
+   {
+    "name": "piece",
+    "type": "integer",
+    "en": "The placed fire",
+    "es": "El fuego colocado"
+   },
+   {
+    "name": "place",
+    "type": "integer",
+    "en": "Place over the fire, from 0",
+    "es": "Plaza sobre el fuego, desde 0"
+   },
+   {
+    "name": "status",
+    "type": "integer",
+    "en": "0 still raw, 2 ready, 3 burnt",
+    "es": "0 aún crudo, 2 listo, 3 quemado"
+   }
+  ]
+ },
+ "core:producer.put_in": {
+  "group": "farming",
+  "often": "sometimes",
+  "en": "A player loaded a batch: sowed a bed, filled a barrel, fed a kiln.",
+  "es": "Un jugador ha cargado una tanda: ha sembrado un bancal, llenado un barril o alimentado un horno.",
+  "fields": [
+   {
+    "name": "player",
+    "type": "integer",
+    "en": "The player, by session id",
+    "es": "El jugador, por su id de sesión"
+   },
+   {
+    "name": "piece",
+    "type": "integer",
+    "en": "The placed piece",
+    "es": "La pieza colocada"
+   },
+   {
+    "name": "recipe",
+    "type": "id",
+    "en": "What it produces (a core:producer record)",
+    "es": "Lo que produce (un registro core:producer)"
+   }
+  ]
+ },
+ "core:producer.taken": {
+  "group": "farming",
+  "often": "sometimes",
+  "en": "A player collected what was ready: the harvest, the honey, the coal.",
+  "es": "Un jugador ha recogido lo que estaba listo: la cosecha, la miel, el carbón.",
+  "fields": [
+   {
+    "name": "player",
+    "type": "integer",
+    "en": "The player, by session id",
+    "es": "El jugador, por su id de sesión"
+   },
+   {
+    "name": "piece",
+    "type": "integer",
+    "en": "The placed piece",
+    "es": "La pieza colocada"
+   },
+   {
+    "name": "recipe",
+    "type": "id",
+    "en": "What it produced (a core:producer record)",
+    "es": "Lo que ha producido (un registro core:producer)"
+   },
+   {
+    "name": "batches",
+    "type": "integer",
+    "en": "How many batches",
+    "es": "Cuántas tandas"
+   }
+  ]
+ },
+ "core:build.placed": {
+  "group": "building",
+  "often": "sometimes",
+  "en": "A player placed a building piece or a station and paid its cost.",
+  "es": "Un jugador ha colocado una pieza de construcción o un puesto y ha pagado su coste.",
+  "fields": [
+   {
+    "name": "issuer",
+    "type": "integer",
+    "en": "The player who did it, by session id",
+    "es": "El jugador que lo ha hecho, por su id de sesión"
+   },
+   {
+    "name": "id",
+    "type": "integer",
+    "en": "The placed piece",
+    "es": "La pieza colocada"
+   },
+   {
+    "name": "piece",
+    "type": "id",
+    "en": "Its record",
+    "es": "Su registro"
+   },
+   {
+    "name": "x_mm",
+    "type": "integer",
+    "en": "East–west position in millimetres",
+    "es": "Posición este–oeste en milímetros"
+   },
+   {
+    "name": "y_mm",
+    "type": "integer",
+    "en": "Height in millimetres",
+    "es": "Altura en milímetros"
+   },
+   {
+    "name": "z_mm",
+    "type": "integer",
+    "en": "North–south position in millimetres",
+    "es": "Posición norte–sur en milímetros"
+   },
+   {
+    "name": "yaw",
+    "type": "integer",
+    "en": "Turn, in steps of 15° (0–23)",
+    "es": "Giro, en pasos de 15° (0–23)"
+   }
+  ]
+ },
+ "core:build.removed": {
+  "group": "building",
+  "often": "sometimes",
+  "en": "A player took a piece down and got part of its cost back.",
+  "es": "Un jugador ha desmontado una pieza y ha recuperado parte de su coste.",
+  "fields": [
+   {
+    "name": "issuer",
+    "type": "integer",
+    "en": "The player who did it, by session id",
+    "es": "El jugador que lo ha hecho, por su id de sesión"
+   },
+   {
+    "name": "id",
+    "type": "integer",
+    "en": "The piece that is gone",
+    "es": "La pieza que ya no está"
+   },
+   {
+    "name": "piece",
+    "type": "id",
+    "en": "Its record",
+    "es": "Su registro"
+   }
+  ]
+ },
+ "core:build.repaired": {
+  "group": "building",
+  "often": "sometimes",
+  "en": "A player repaired a worn piece and paid for it.",
+  "es": "Un jugador ha reparado una pieza gastada y ha pagado por ello.",
+  "fields": [
+   {
+    "name": "issuer",
+    "type": "integer",
+    "en": "The player who did it, by session id",
+    "es": "El jugador que lo ha hecho, por su id de sesión"
+   },
+   {
+    "name": "id",
+    "type": "integer",
+    "en": "The placed piece",
+    "es": "La pieza colocada"
+   }
+  ]
+ },
+ "core:build.hinge_changed": {
+  "group": "building",
+  "often": "sometimes",
+  "en": "A player opened or closed a door or a gate.",
+  "es": "Un jugador ha abierto o cerrado una puerta o un portón.",
+  "fields": [
+   {
+    "name": "issuer",
+    "type": "integer",
+    "en": "The player who did it, by session id",
+    "es": "El jugador que lo ha hecho, por su id de sesión"
+   },
+   {
+    "name": "id",
+    "type": "integer",
+    "en": "The placed piece",
+    "es": "La pieza colocada"
+   },
+   {
+    "name": "open",
+    "type": "boolean",
+    "en": "True when it opens",
+    "es": "Verdadero si se abre"
+   }
+  ]
+ },
+ "core:build.fueled": {
+  "group": "building",
+  "often": "sometimes",
+  "en": "A player put wood on a fire. It lights again if it had gone out.",
+  "es": "Un jugador ha echado leña a un fuego. Vuelve a arder si se había apagado.",
+  "fields": [
+   {
+    "name": "issuer",
+    "type": "integer",
+    "en": "The player who did it, by session id",
+    "es": "El jugador que lo ha hecho, por su id de sesión"
+   },
+   {
+    "name": "id",
+    "type": "integer",
+    "en": "The placed fire",
+    "es": "El fuego colocado"
+   },
+   {
+    "name": "fuel_ms",
+    "type": "integer",
+    "en": "Time it will burn now, in milliseconds",
+    "es": "Tiempo que arderá ahora, en milisegundos"
+   }
+  ]
+ },
+ "core:combat.equipped": {
+  "group": "combat",
+  "often": "sometimes",
+  "en": "A player took another weapon in hand.",
+  "es": "Un jugador ha empuñado otra arma.",
+  "fields": [
+   {
+    "name": "player",
+    "type": "integer",
+    "en": "The player, by session id",
+    "es": "El jugador, por su id de sesión"
+   },
+   {
+    "name": "item",
+    "type": "id or empty",
+    "en": "The weapon, empty for bare fists",
+    "es": "El arma, vacío si va con los puños"
+   }
+  ]
+ },
+ "core:combat.struck": {
+  "group": "combat",
+  "often": "often",
+  "en": "A player finished a blow, whether it hit or missed.",
+  "es": "Un jugador ha completado un golpe, haya acertado o no.",
+  "fields": [
+   {
+    "name": "player",
+    "type": "integer",
+    "en": "The player, by session id",
+    "es": "El jugador, por su id de sesión"
+   },
+   {
+    "name": "animal",
+    "type": "integer",
+    "en": "The animal that was hit, 0 for a miss",
+    "es": "El animal alcanzado, 0 si ha fallado"
+   },
+   {
+    "name": "damage",
+    "type": "integer",
+    "en": "Damage done, in game units",
+    "es": "Daño causado, en unidades del juego"
+   },
+   {
+    "name": "killed",
+    "type": "boolean",
+    "en": "True when it died",
+    "es": "Verdadero si ha muerto"
+   },
+   {
+    "name": "out_of_reach",
+    "type": "integer",
+    "en": "An animal in the line but too far, 0 if none",
+    "es": "Un animal en la línea pero demasiado lejos, 0 si no hay"
+   },
+   {
+    "name": "species",
+    "type": "id or empty",
+    "en": "Species that was hit",
+    "es": "Especie alcanzada"
+   },
+   {
+    "name": "how",
+    "type": "string",
+    "en": "Something special about the blow: unaware, braced or empty",
+    "es": "Algo especial del golpe: unaware (desprevenido), braced (lanza firme) o vacío"
+   }
+  ]
+ },
+ "core:combat.assisted": {
+  "group": "combat",
+  "often": "sometimes",
+  "en": "Somebody else killed an animal that this player had wounded a moment before.",
+  "es": "Otra persona ha matado un animal que este jugador había herido un momento antes.",
+  "fields": [
+   {
+    "name": "player",
+    "type": "integer",
+    "en": "The player, by session id",
+    "es": "El jugador, por su id de sesión"
+   },
+   {
+    "name": "animal",
+    "type": "integer",
+    "en": "The animal",
+    "es": "El animal"
+   },
+   {
+    "name": "species",
+    "type": "id",
+    "en": "Its species",
+    "es": "Su especie"
+   }
+  ]
+ },
+ "core:fauna.bit": {
+  "group": "combat",
+  "often": "sometimes",
+  "en": "A predator bit a player.",
+  "es": "Un depredador ha mordido a un jugador.",
+  "fields": [
+   {
+    "name": "player",
+    "type": "integer",
+    "en": "The player, by session id",
+    "es": "El jugador, por su id de sesión"
+   },
+   {
+    "name": "animal",
+    "type": "integer",
+    "en": "The animal",
+    "es": "El animal"
+   },
+   {
+    "name": "damage",
+    "type": "integer",
+    "en": "Damage taken, in game units",
+    "es": "Daño recibido, en unidades del juego"
+   },
+   {
+    "name": "blocked",
+    "type": "integer",
+    "en": "Damage a raised shield took",
+    "es": "Daño que ha parado el escudo levantado"
+   }
+  ]
+ },
+ "core:fauna.spawned": {
+  "group": "animals",
+  "often": "rare",
+  "en": "The host put an animal into the world with an administration tool. Wild animals that appear on their own do not raise it.",
+  "es": "El anfitrión ha puesto un animal en el mundo con una herramienta de administración. Los animales salvajes que aparecen solos no lo lanzan.",
+  "fields": [
+   {
+    "name": "animal",
+    "type": "integer",
+    "en": "The animal",
+    "es": "El animal"
+   },
+   {
+    "name": "species",
+    "type": "id",
+    "en": "Its species",
+    "es": "Su especie"
+   }
+  ]
+ },
+ "core:fauna.butchered": {
+  "group": "animals",
+  "often": "sometimes",
+  "en": "A player butchered a carcass and got its yield.",
+  "es": "Un jugador ha despiezado un cadáver y ha recibido su rendimiento.",
+  "fields": [
+   {
+    "name": "player",
+    "type": "integer",
+    "en": "The player, by session id",
+    "es": "El jugador, por su id de sesión"
+   },
+   {
+    "name": "animal",
+    "type": "integer",
+    "en": "The animal",
+    "es": "El animal"
+   },
+   {
+    "name": "species",
+    "type": "id",
+    "en": "Its species",
+    "es": "Su especie"
+   }
+  ]
+ },
+ "core:livestock.tended": {
+  "group": "animals",
+  "often": "sometimes",
+  "en": "A player looked after a kept animal, or one that may be kept.",
+  "es": "Un jugador ha atendido a un animal de corral, o a uno que puede llegar a serlo.",
+  "fields": [
+   {
+    "name": "player",
+    "type": "integer",
+    "en": "The player, by session id",
+    "es": "El jugador, por su id de sesión"
+   },
+   {
+    "name": "animal",
+    "type": "integer",
+    "en": "The animal",
+    "es": "El animal"
+   },
+   {
+    "name": "species",
+    "type": "id",
+    "en": "Its species",
+    "es": "Su especie"
+   },
+   {
+    "name": "did",
+    "type": "string",
+    "en": "What was done",
+    "es": "Lo que se ha hecho"
+   }
+  ]
+ },
+ "fish.before_bite": {
+  "group": "fishing",
+  "often": "sometimes",
+  "en": "A fish is about to bite. The only moment when fishing.window and fishing.bonus work.",
+  "es": "Un pez está a punto de picar. Es el único momento en que funcionan fishing.window y fishing.bonus.",
+  "fields": [
+   {
+    "name": "player",
+    "type": "integer",
+    "en": "The player, by session id",
+    "es": "El jugador, por su id de sesión"
+   }
+  ]
+ },
+ "core:fish.cast_out": {
+  "group": "fishing",
+  "often": "sometimes",
+  "en": "A player cast the float onto the water.",
+  "es": "Un jugador ha lanzado el flotador al agua.",
+  "fields": [
+   {
+    "name": "player",
+    "type": "integer",
+    "en": "The player, by session id",
+    "es": "El jugador, por su id de sesión"
+   },
+   {
+    "name": "x",
+    "type": "integer",
+    "en": "East–west position in millimetres",
+    "es": "Posición este–oeste en milímetros"
+   },
+   {
+    "name": "y",
+    "type": "integer",
+    "en": "Height in millimetres",
+    "es": "Altura en milímetros"
+   },
+   {
+    "name": "z",
+    "type": "integer",
+    "en": "North–south position in millimetres",
+    "es": "Posición norte–sur en milímetros"
+   },
+   {
+    "name": "water",
+    "type": "string",
+    "en": "Kind of water: river, lake or sea",
+    "es": "Tipo de agua: river (río), lake (lago) o sea (mar)"
+   },
+   {
+    "name": "depth",
+    "type": "integer",
+    "en": "Depth in millimetres",
+    "es": "Profundidad en milímetros"
+   }
+  ]
+ },
+ "core:fish.bite": {
+  "group": "fishing",
+  "often": "sometimes",
+  "en": "A fish took the float under. The player has a moment to pull.",
+  "es": "Un pez ha hundido el flotador. El jugador tiene un momento para tirar.",
+  "fields": [
+   {
+    "name": "player",
+    "type": "integer",
+    "en": "The player, by session id",
+    "es": "El jugador, por su id de sesión"
+   }
+  ]
+ },
+ "core:fish.reeled": {
+  "group": "fishing",
+  "often": "sometimes",
+  "en": "A player pulled the line.",
+  "es": "Un jugador ha tirado del sedal.",
+  "fields": [
+   {
+    "name": "player",
+    "type": "integer",
+    "en": "The player, by session id",
+    "es": "El jugador, por su id de sesión"
+   },
+   {
+    "name": "outcome",
+    "type": "string",
+    "en": "early (too soon) or hooked",
+    "es": "early (demasiado pronto) o hooked (enganchado)"
+   }
+  ]
+ },
+ "core:fish.caught": {
+  "group": "fishing",
+  "often": "sometimes",
+  "en": "A player landed a fish.",
+  "es": "Un jugador ha sacado un pez.",
+  "fields": [
+   {
+    "name": "player",
+    "type": "integer",
+    "en": "The player, by session id",
+    "es": "El jugador, por su id de sesión"
+   },
+   {
+    "name": "fish",
+    "type": "id",
+    "en": "The fish",
+    "es": "El pez"
+   },
+   {
+    "name": "grams",
+    "type": "integer",
+    "en": "Weight in grams",
+    "es": "Peso en gramos"
+   },
+   {
+    "name": "ground",
+    "type": "boolean",
+    "en": "True when the bag was full and it lies on the ground",
+    "es": "Verdadero si la bolsa estaba llena y ha quedado en el suelo"
+   },
+   {
+    "name": "record",
+    "type": "boolean",
+    "en": "True when it is their best of that kind",
+    "es": "Verdadero si es su mejor pieza de esa especie"
+   }
+  ]
+ },
+ "core:fish.lost": {
+  "group": "fishing",
+  "often": "sometimes",
+  "en": "The line came in without a fish.",
+  "es": "El sedal ha vuelto sin pez.",
+  "fields": [
+   {
+    "name": "player",
+    "type": "integer",
+    "en": "The player, by session id",
+    "es": "El jugador, por su id de sesión"
+   },
+   {
+    "name": "reason",
+    "type": "string",
+    "en": "Why it was lost",
+    "es": "Por qué se ha perdido"
+   }
+  ]
+ },
+ "core:fish.speared": {
+  "group": "fishing",
+  "often": "sometimes",
+  "en": "A spear thrust met a fish.",
+  "es": "Una lanzada ha alcanzado un pez.",
+  "fields": [
+   {
+    "name": "player",
+    "type": "integer",
+    "en": "The player, by session id",
+    "es": "El jugador, por su id de sesión"
+   },
+   {
+    "name": "fish",
+    "type": "id",
+    "en": "The fish",
+    "es": "El pez"
+   },
+   {
+    "name": "landed",
+    "type": "boolean",
+    "en": "True when it reached the bag or the ground",
+    "es": "Verdadero si ha llegado a la bolsa o al suelo"
+   }
+  ]
+ },
+ "core:settlement.traded": {
+  "group": "people",
+  "often": "sometimes",
+  "en": "A player bought something at a settlement or from the caravan. The only moment when economy.exchange and inventory.swap work.",
+  "es": "Un jugador ha comprado algo en un poblado o a la caravana. Es el único momento en que funcionan economy.exchange e inventory.swap.",
+  "fields": [
+   {
+    "name": "player",
+    "type": "integer",
+    "en": "The player, by session id",
+    "es": "El jugador, por su id de sesión"
+   },
+   {
+    "name": "site",
+    "type": "string",
+    "en": "The settlement",
+    "es": "El poblado"
+   },
+   {
+    "name": "got",
+    "type": "id",
+    "en": "What was bought",
+    "es": "Lo que ha comprado"
+   }
+  ]
+ },
+ "core:settlement.errand_done": {
+  "group": "people",
+  "often": "sometimes",
+  "en": "A player brought a settlement what its people had asked for.",
+  "es": "Un jugador ha llevado a un poblado lo que su gente había pedido.",
+  "fields": [
+   {
+    "name": "player",
+    "type": "integer",
+    "en": "The player, by session id",
+    "es": "El jugador, por su id de sesión"
+   },
+   {
+    "name": "site",
+    "type": "string",
+    "en": "The settlement",
+    "es": "El poblado"
+   },
+   {
+    "name": "errand",
+    "type": "id",
+    "en": "The errand",
+    "es": "El encargo"
+   }
+  ]
+ },
+ "core:promise.changed": {
+  "group": "people",
+  "often": "rare",
+  "en": "A player gave their word at a settlement, or something changed in a promise they had made.",
+  "es": "Un jugador ha dado su palabra en un poblado, o ha cambiado algo en una promesa que había hecho.",
+  "fields": [
+   {
+    "name": "player",
+    "type": "integer",
+    "en": "The player, by session id",
+    "es": "El jugador, por su id de sesión"
+   },
+   {
+    "name": "promise",
+    "type": "id",
+    "en": "The promise",
+    "es": "La promesa"
+   },
+   {
+    "name": "step",
+    "type": "string",
+    "en": "What happened",
+    "es": "Lo que ha ocurrido"
+   },
+   {
+    "name": "end",
+    "type": "string",
+    "en": "The ending they chose, only when kept",
+    "es": "El final que ha elegido, solo al cumplirla"
+   }
+  ]
+ },
+ "core:favour.changed": {
+  "group": "people",
+  "often": "rare",
+  "en": "The favour a power holds for a player changed.",
+  "es": "Ha cambiado el favor que un dios siente por un jugador.",
+  "fields": [
+   {
+    "name": "player",
+    "type": "integer",
+    "en": "The player, by session id",
+    "es": "El jugador, por su id de sesión"
+   },
+   {
+    "name": "power",
+    "type": "string",
+    "en": "The power: freyr, thor, odin or njord",
+    "es": "El dios: freyr, thor, odin o njord"
+   },
+   {
+    "name": "points",
+    "type": "integer",
+    "en": "Favour points now",
+    "es": "Puntos de favor actuales"
+   },
+   {
+    "name": "stage",
+    "type": "string",
+    "en": "How they stand: stranger, known, heeded or dear",
+    "es": "Su relación: stranger (extraño), known (conocido), heeded (escuchado) o dear (querido)"
+   },
+   {
+    "name": "why",
+    "type": "string",
+    "en": "What caused it",
+    "es": "Qué lo ha causado"
+   }
+  ]
+ },
+ "core:achievement.unlocked": {
+  "group": "achievements",
+  "often": "rare",
+  "en": "A player met the condition of an achievement for the first time.",
+  "es": "Un jugador ha cumplido por primera vez la condición de un logro.",
+  "fields": [
+   {
+    "name": "player",
+    "type": "integer",
+    "en": "The player, by session id",
+    "es": "El jugador, por su id de sesión"
+   },
+   {
+    "name": "achievement",
+    "type": "id",
+    "en": "The achievement",
+    "es": "El logro"
+   }
+  ]
+ },
+ "core:achievement.rewarded": {
+  "group": "achievements",
+  "often": "rare",
+  "en": "A player took rewards that were waiting for room in the bag.",
+  "es": "Un jugador ha recogido recompensas que esperaban sitio en la bolsa.",
+  "fields": [
+   {
+    "name": "player",
+    "type": "integer",
+    "en": "The player, by session id",
+    "es": "El jugador, por su id de sesión"
+   },
+   {
+    "name": "achievement",
+    "type": "id or empty",
+    "en": "The achievement, empty for all that fitted",
+    "es": "El logro, vacío si son todos los que cabían"
+   },
+   {
+    "name": "given",
+    "type": "integer",
+    "en": "How many units were given",
+    "es": "Cuántas unidades se han entregado"
+   }
+  ]
+ },
+ "core:achievement.changed": {
+  "group": "achievements",
+  "often": "rare",
+  "en": "The host unlocked or cleared an achievement of theirs with an administration tool.",
+  "es": "El anfitrión ha desbloqueado o borrado un logro suyo con una herramienta de administración.",
+  "fields": [
+   {
+    "name": "player",
+    "type": "integer",
+    "en": "The player, by session id",
+    "es": "El jugador, por su id de sesión"
+   },
+   {
+    "name": "achievement",
+    "type": "id or empty",
+    "en": "The achievement, empty for all of them",
+    "es": "El logro, vacío si son todos"
+   },
+   {
+    "name": "unlocked",
+    "type": "boolean",
+    "en": "True when it was unlocked",
+    "es": "Verdadero si se ha desbloqueado"
+   }
+  ]
+ },
+ "commands.run": {
+  "group": "mods",
+  "often": "sometimes",
+  "en": "A player used a command that your pack declares. Only your script gets it.",
+  "es": "Un jugador ha usado un comando que declara tu paquete. Solo lo recibe tu script.",
+  "fields": [
+   {
+    "name": "player",
+    "type": "integer",
+    "en": "The player, by session id",
+    "es": "El jugador, por su id de sesión"
+   },
+   {
+    "name": "name",
+    "type": "string",
+    "en": "The command as declared",
+    "es": "El comando tal como se declara"
+   },
+   {
+    "name": "value",
+    "type": "string, integer or boolean",
+    "en": "What the player wrote, already checked against the declared type",
+    "es": "Lo que ha escrito el jugador, ya comprobado con el tipo declarado"
+   }
+  ]
+ },
+ "mods.message": {
+  "group": "mods",
+  "often": "sometimes",
+  "en": "Another mod published a value on a channel you subscribe to in lua.json. It arrives one tick later.",
+  "es": "Otro mod ha publicado un valor en un canal al que te suscribes en lua.json. Llega un tick después.",
+  "fields": [
+   {
+    "name": "channel",
+    "type": "string",
+    "en": "The channel, as pack:name",
+    "es": "El canal, con la forma paquete:nombre"
+   },
+   {
+    "name": "version",
+    "type": "integer",
+    "en": "Version of the channel",
+    "es": "Versión del canal"
+   },
+   {
+    "name": "type",
+    "type": "string",
+    "en": "Declared type",
+    "es": "Tipo declarado"
+   },
+   {
+    "name": "value",
+    "type": "scalar",
+    "en": "The value",
+    "es": "El valor"
+   }
+  ]
+ },
+ "apparition.spawned": {
+  "group": "apparitions",
+  "often": "rare",
+  "en": "One of your apparitions has taken its place.",
+  "es": "Una de tus apariciones ha ocupado su sitio.",
+  "fields": [
+   {
+    "name": "id",
+    "type": "integer",
+    "en": "The instance",
+    "es": "La instancia"
+   },
+   {
+    "name": "name",
+    "type": "string",
+    "en": "Its core:apparition record",
+    "es": "Su registro core:apparition"
+   },
+   {
+    "name": "player",
+    "type": "integer",
+    "en": "The player it came for",
+    "es": "El jugador por el que ha venido"
+   },
+   {
+    "name": "x",
+    "type": "number",
+    "en": "East–west position in metres",
+    "es": "Posición este–oeste en metros"
+   },
+   {
+    "name": "y",
+    "type": "number",
+    "en": "Height in metres",
+    "es": "Altura en metros"
+   },
+   {
+    "name": "z",
+    "type": "number",
+    "en": "North–south position in metres",
+    "es": "Posición norte–sur en metros"
+   }
+  ]
+ },
+ "apparition.visible": {
+  "group": "apparitions",
+  "often": "rare",
+  "en": "A player has it in view, near enough and with air clear enough to see it. Once for each player.",
+  "es": "Un jugador la tiene a la vista, lo bastante cerca y con aire lo bastante limpio para verla. Una vez por jugador.",
+  "fields": [
+   {
+    "name": "id",
+    "type": "integer",
+    "en": "The instance",
+    "es": "La instancia"
+   },
+   {
+    "name": "name",
+    "type": "string",
+    "en": "Its core:apparition record",
+    "es": "Su registro core:apparition"
+   },
+   {
+    "name": "player",
+    "type": "integer",
+    "en": "The player who sees it",
+    "es": "El jugador que la ve"
+   },
+   {
+    "name": "distance",
+    "type": "number",
+    "en": "Distance in metres",
+    "es": "Distancia en metros"
+   }
+  ]
+ },
+ "apparition.approached": {
+  "group": "apparitions",
+  "often": "rare",
+  "en": "A player came nearer than its record allows. It begins to fade.",
+  "es": "Un jugador se ha acercado más de lo que permite su registro. Empieza a desvanecerse.",
+  "fields": [
+   {
+    "name": "id",
+    "type": "integer",
+    "en": "The instance",
+    "es": "La instancia"
+   },
+   {
+    "name": "name",
+    "type": "string",
+    "en": "Its core:apparition record",
+    "es": "Su registro core:apparition"
+   },
+   {
+    "name": "player",
+    "type": "integer",
+    "en": "The player who came near",
+    "es": "El jugador que se ha acercado"
+   },
+   {
+    "name": "distance",
+    "type": "number",
+    "en": "Distance in metres",
+    "es": "Distancia en metros"
+   }
+  ]
+ },
+ "apparition.fading": {
+  "group": "apparitions",
+  "often": "rare",
+  "en": "It begins to fade away.",
+  "es": "Empieza a desvanecerse.",
+  "fields": [
+   {
+    "name": "id",
+    "type": "integer",
+    "en": "The instance",
+    "es": "La instancia"
+   },
+   {
+    "name": "name",
+    "type": "string",
+    "en": "Its core:apparition record",
+    "es": "Su registro core:apparition"
+   },
+   {
+    "name": "reason",
+    "type": "string",
+    "en": "Why it leaves",
+    "es": "Por qué se va"
+   }
+  ]
+ },
+ "apparition.expired": {
+  "group": "apparitions",
+  "often": "rare",
+  "en": "It is gone and its id is no longer valid.",
+  "es": "Ya no está y su id deja de ser válido.",
+  "fields": [
+   {
+    "name": "id",
+    "type": "integer",
+    "en": "The instance",
+    "es": "La instancia"
+   },
+   {
+    "name": "name",
+    "type": "string",
+    "en": "Its core:apparition record",
+    "es": "Su registro core:apparition"
+   },
+   {
+    "name": "reason",
+    "type": "string",
+    "en": "Why it left",
+    "es": "Por qué se ha ido"
+   }
+  ]
+ },
+ "apparition.rejected": {
+  "group": "apparitions",
+  "often": "rare",
+  "en": "The world refused an apparition that you asked for.",
+  "es": "El mundo ha rechazado una aparición que habías pedido.",
+  "fields": [
+   {
+    "name": "name",
+    "type": "string",
+    "en": "The record you asked for",
+    "es": "El registro que has pedido"
+   },
+   {
+    "name": "player",
+    "type": "integer",
+    "en": "The player it was for",
+    "es": "El jugador al que iba dirigida"
+   },
+   {
+    "name": "reason",
+    "type": "string",
+    "en": "Why it was refused",
+    "es": "Por qué se ha rechazado"
+   }
+  ]
+ },
+ "ui.choice": {
+  "group": "interface",
+  "often": "sometimes",
+  "en": "The local player picked an option of your dialogue.",
+  "es": "El jugador local ha elegido una opción de tu diálogo.",
+  "fields": [
+   {
+    "name": "index",
+    "type": "integer",
+    "en": "The option, from 1",
+    "es": "La opción, desde 1"
+   }
+  ]
+ },
+ "localization.changed": {
+  "group": "interface",
+  "often": "rare",
+  "en": "The player chose another language. Write your texts again.",
+  "es": "El jugador ha elegido otro idioma. Vuelve a escribir tus textos.",
+  "fields": [
+   {
+    "name": "language",
+    "type": "string",
+    "en": "Code of the new language",
+    "es": "Código del nuevo idioma"
+   }
+  ]
+ }
+}

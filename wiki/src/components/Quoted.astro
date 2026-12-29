@@ -1,0 +1,25 @@
+---
+// A block of a published mod, with the link to its file.
+import type { Lang } from '../lib/data.ts';
+import type { Quote } from '../lib/lua-examples.ts';
+import { pick } from '../lib/ui.ts';
+import Code from './Code.astro';
+interface Props {
+  lang: Lang;
+  quote: Quote;
+  self?: string;
+}
+const { lang, quote, self } = Astro.props;
+---
+
+<Code lang={lang} code={quote.code} file={quote.path} self={self} />
+<p class="sans soft from">
+  <a href={quote.href}>{pick(lang, 'Open the whole file in Utmark-Mods', 'Abrir el archivo completo en Utmark-Mods')}</a>
+</p>
+
+<style>
+  .from {
+    margin-top: calc(var(--s3) * -1);
+    font-size: var(--t-s);
+  }
+</style>

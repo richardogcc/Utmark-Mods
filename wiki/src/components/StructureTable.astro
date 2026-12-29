@@ -1,0 +1,39 @@
+---
+import type { Lang, Structure } from '../lib/data.ts';
+import { t } from '../lib/ui.ts';
+interface Props {
+  lang: Lang;
+  of: Structure;
+}
+const { lang, of } = Astro.props;
+---
+
+<table class="stack structure">
+  <thead>
+    <tr><th scope="col">{t(lang, 'field')}</th><th scope="col">{t(lang, 'type')}</th><th scope="col">{t(lang, 'meaning')}</th></tr>
+  </thead>
+  <tbody>
+    {
+      of.fields.map((f) => (
+        <tr>
+          <th scope="row"><code>{f.name}</code></th>
+          <td><code>{f.type}</code>{f.optional && <small> {t(lang, 'optional')}</small>}</td>
+          <td>{f[lang]}</td>
+        </tr>
+      ))
+    }
+  </tbody>
+</table>
+
+<style>
+  th {
+    width: 26%;
+    font-weight: 400;
+  }
+  td:nth-child(2) {
+    width: 24%;
+  }
+  small {
+    color: var(--ink-faint);
+  }
+</style>

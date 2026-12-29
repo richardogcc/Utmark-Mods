@@ -1,0 +1,28 @@
+---
+import type { Entry, Lang } from '../lib/data.ts';
+import { facts } from '../lib/facts.ts';
+import { human } from '../lib/units.ts';
+import Value from './Value.astro';
+interface Props {
+  lang: Lang;
+  e: Entry;
+}
+const { lang, e } = Astro.props;
+const list = facts(lang, e);
+---
+
+{
+  list.length > 0 && (
+    <dl class="ledger">
+      {list.map((f) => {
+        const told = human(lang, e.kind, f.field.name, f.value);
+        return (
+          <div>
+            <dt>{f.label}</dt>
+            <dd>{told ? <span class="num">{told}</span> : <Value lang={lang} v={f.value} told={f.field.name !== 'tags'} />}</dd>
+          </div>
+        );
+      })}
+    </dl>
+  )
+}

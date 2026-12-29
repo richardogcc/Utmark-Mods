@@ -1,0 +1,112 @@
+---
+// Every record of a kind. Complete without scripts; with them it filters, sorts and changes into plates.
+import { type Entry, type Lang, entries, name, picture, spoiler, valueText, withId } from '../lib/data.ts';
+import { NOUGHT, columns } from '../lib/facts.ts';
+import { entryUrl } from '../lib/routes.ts';
+import { summary } from '../lib/summary.ts';
+import { t } from '../lib/ui.ts';
+import { human, num } from '../lib/units.ts';
+interface Props {
+  lang: Lang;
+  kind: string;
+}
+const { lang, kind } = Astro.props;
+const list = entries(kind).toSorted((a, b) => Number(spoiler(a)) - Number(spoiler(b)) || name(lang, a).localeCompare(name(lang, b), lang));
+const told = (e: Entry, f: string): string => {
+  const v = e.rec[f];
+  if (v === undefined || v === '' || v === 'none' || v === null || (v === 0 && !NOUGHT.has(f))) return '';
+  if (typeof v === 'number') return human(lang, kind, f, v) ?? num(lang, v);
+  if (typeof v === 'boolean') return v ? t(lang, 'yes') : '';
+  if (Array.isArray(v)) return v.map((x) => (typeof x === 'string' ? (withId(x)[0] ? name(lang, withId(x)[0] as Entry) : (valueText[x]?.[lang] ?? x)) : '')).join(', ');
+  const s = String(v);
+  const e2 = withId(s)[0];
+  return e2 ? name(lang, e2) : (valueText[s]?.[lang] ?? s);
+};
+const differs = (f: string): boolean => new Set(list.map((e) => JSON.stringify(e.rec[f]))).size > 1;
+const cols = columns(lang, kind).filter((c) => c.field !== 'tags' && c.field !== 'hidden' && differs(c.field)).slice(0, 6);
+const choices = cols
+  .map((c) => ({ ...c, values: [...new Set(list.map((e) => e.rec[c.field]).filter((v): v is string => typeof v === 'string' && v !== ''))] }))
+  .filter((c) => c.values.length > 1 && c.values.length <= 16);
+const wordOf = (f: string, v: string): string => {
+  const e = list.find((x) => x.rec[f] === v);
+  return (e && told(e, f)) || t(lang, 'none');
+};
+const pictures = list.some((e) => picture(e) && !picture(e)?.includes('/field/'));
+---
+
+<div class="explorer" data-explorer>
+  {
+    list.length > 7 && (
+      <form class="bar" role="search" data-controls hidden>
+        <label>
+          <span>{t(lang, 'filter')}</span>
+          <input class="field" type="search" name="q" placeholder={t(lang, 'searchHint')} autocomplete="off" />
+        </label>
+        {choices.map((c) => (
+          <label>
+            <span>{c.label}</span>
+            <select class="field" name={c.field}>
+              <option value="">{t(lang, 'all')}</option>
+              {c.values.map((v) => (
+                <option value={v}>{wordOf(c.field, v)}</option>
+              ))}
+            </select>
+          </label>
+        ))}
+        {pictures && (
+          <button class="button" type="button" data-plates aria-pressed="false">
+            {t(lang, 'grid')}
+          </button>
+        )}
+        <p aria-live="polite">
+          <b class="num" data-count>
+            {list.length}
+          </b>{' '}
+          {t(lang, 'records')}
+        </p>
+      </form>
+    )
+  }
+  <div class="scroll">
+    <table>
+      <thead>
+        <tr>
+          <th scope="col" aria-sort="ascending"><button type="button" data-sort="0">{lang === 'es' ? 'Nombre' : 'Name'}</button></th>
+          {cols.map((c, i) => <th scope="col"><button type="button" data-sort={i + 1}>{c.label}</button></th>)}
+        </tr>
+      </thead>
+      <tbody>
+        {
+          list.map((e) => {
+            const src = picture(e);
+            return (
+              <tr
+                data-find={`${name(lang, e)} ${e.rec.id} ${(Array.isArray(e.rec.tags) ? e.rec.tags : []).join(' ')} ${spoiler(e) ? '' : summary(lang, e)}`.toLowerCase()}
+                {...Object.fromEntries(choices.map((c) => [`data-f-${c.field.replaceAll('_', '-')}`, e.rec[c.field]]))}
+              >
+                <th scope="row" data-v={name(lang, e)}>
+                  <a href={entryUrl(lang, e)}>
+                    {pictures && (src && !src.includes('/field/') ? <img src={src} alt="" width="40" height="40" loading="lazy" decoding="async" /> : <span class="gap" />)}
+                    <span>
+                      <b>{name(lang, e)}</b>
+                      <code>{e.rec.id}</code>
+                    </span>
+                  </a>
+                </th>
+                {cols.map((c) => (
+                  <td class="num" data-label={c.label} data-v={told(e, c.field) && typeof e.rec[c.field] === 'number' ? String(e.rec[c.field]) : told(e, c.field)}>
+                    {told(e, c.field) || <span class="faint">—</span>}
+                  </td>
+                ))}
+              </tr>
+            );
+          })
+        }
+      </tbody>
+    </table>
+  </div>
+  <p class="none" hidden>{t(lang, 'searchNone')}</p>
+</div>
+<script>
+  import '../scripts/explorer.ts';
+</script>

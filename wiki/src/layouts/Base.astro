@@ -1,0 +1,358 @@
+---
+// The frame of every page: head, header, side index, content, index of the page and foot.
+import '../styles/fonts.css';
+import '../styles/tokens.css';
+import '../styles/base.css';
+import '../styles/parts.css';
+import '../styles/code.css';
+import '../styles/explorer.css';
+import '../styles/search.css';
+import Foot from '../components/Foot.astro';
+import Header from '../components/Header.astro';
+import SearchBox from '../components/SearchBox.astro';
+import SideIndex from '../components/SideIndex.astro';
+import { type Lang, meta } from '../lib/data.ts';
+import { home, page } from '../lib/routes.ts';
+import { other, t } from '../lib/ui.ts';
+
+export interface TocEntry {
+  id: string;
+  text: string;
+  depth?: number;
+}
+interface Props {
+  lang: Lang;
+  /** The address without the language: '' for the first page. */
+  path: string;
+  title: string;
+  text: string;
+  shelf?: string;
+  crumbs?: { href: string; text: string }[];
+  toc?: TocEntry[];
+  previous?: { href: string; text: string };
+  next?: { href: string; text: string };
+  picture?: string;
+  /** Uses the whole width, without an index of the page. */
+  wide?: boolean;
+  /** Not to be listed by search engines. */
+  quiet?: boolean;
+  source?: string;
+}
+const { lang, path, title, text, shelf, crumbs = [], toc = [], previous, next, picture, wide, quiet, source } = Astro.props;
+// Names of the API keep their own letters.
+const named = (x: string): boolean => /^[a-z_:]+(\.[a-z_]+)*$/.test(x) && shelf === 'lua';
+// Only what was written to be read goes into the index of texts: records and functions have the other one.
+const prose = !quiet && /^(mechanics|tutorials|mods|getting-started|publishing|lua$|lua\/limits|assistants|versions)/.test(path);
+const site = Astro.site ?? new URL('https://utmark-wiki.vercel.app');
+const url = (l: Lang): string => new URL(path ? page(l, path) : home(l), site).href;
+const full = path ? `${title} · Utmark Wiki` : `Utmark Wiki · ${title}`;
+const image = new URL(picture ?? '/media/captures/survival-hearth-at-dusk-1920.webp', site).href;
+const data = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': path ? 'TechArticle' : 'WebSite',
+      name: full,
+      headline: title,
+      description: text,
+      inLanguage: lang,
+      url: url(lang),
+      image,
+      ...(path ? { isPartOf: { '@type': 'WebSite', name: 'Utmark Wiki', url: site.href }, version: meta.game } : {}),
+    },
+    ...(crumbs.length
+      ? [
+          {
+            '@type': 'BreadcrumbList',
+            itemListElement: [...crumbs, { href: page(lang, path), text: title }].map((c, i) => ({
+              '@type': 'ListItem',
+              position: i + 1,
+              name: c.text,
+              item: new URL(c.href, site).href,
+            })),
+          },
+        ]
+      : []),
+  ],
+};
+---
+
+<!doctype html>
+<html lang={lang} data-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{full}</title>
+    <meta name="description" content={text} />
+    <meta name="theme-color" content="#121714" />
+    {quiet && <meta name="robots" content="noindex" />}
+    {!quiet && <link rel="canonical" href={url(lang)} />}
+    {!quiet && <link rel="alternate" hreflang="en" href={url('en')} />}
+    {!quiet && <link rel="alternate" hreflang="es" href={url('es')} />}
+    {!quiet && <link rel="alternate" hreflang="x-default" href={url('en')} />}
+    <meta property="og:type" content={path ? 'article' : 'website'} />
+    <meta property="og:site_name" content="Utmark Wiki" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={text} />
+    <meta property="og:url" content={url(lang)} />
+    <meta property="og:image" content={image} />
+    <meta property="og:locale" content={lang === 'es' ? 'es_ES' : 'en_GB'} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="/icons/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/icons/favicon-32.png" sizes="32x32" type="image/png" />
+    <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
+    <script is:inline src="/theme.js"></script>
+    <script type="application/ld+json" set:html={JSON.stringify(data)} />
+  </head>
+  <body data-lang={lang}>
+    <a class="skip" href="#content">{t(lang, 'skip')}</a>
+    <Header lang={lang} path={path} />
+    <div class:list={['frame', { wide, first: !path }]}>
+      <SideIndex lang={lang} here={path ? page(lang, path) : home(lang)} shelf={shelf} />
+      <main id="content" tabindex="-1" data-pagefind-body={prose ? true : undefined}>
+        {
+          crumbs.length > 0 && (
+            <nav class="crumbs" aria-label={lang === 'es' ? 'Ruta' : 'Breadcrumbs'} data-pagefind-ignore>
+              <ol>
+                {crumbs.map((c) => (
+                  <li>
+                    <a href={c.href}>{c.text}</a>
+                  </li>
+                ))}
+                <li aria-current="page">{title}</li>
+              </ol>
+            </nav>
+          )
+        }
+        <slot name="top" />
+        {
+          !wide && toc.length > 1 && (
+            <details class="fold-toc no-print" data-pagefind-ignore>
+              <summary>{t(lang, 'onThisPage')}</summary>
+              <ul>
+                {toc.map((e) => (
+                  <li class:list={[{ deep: (e.depth ?? 2) > 2 }]}>
+                    <a href={`#${e.id}`}>{e.text}</a>
+                  </li>
+                ))}
+              </ul>
+            </details>
+          )
+        }
+        <slot />
+        {
+          (previous || next) && (
+            <nav class="turn no-print" aria-label={lang === 'es' ? 'Páginas vecinas' : 'Neighbouring pages'} data-pagefind-ignore>
+              {previous && (
+                <a class:list={[{ api: named(previous.text) }]} href={previous.href} rel="prev">
+                  <span>{t(lang, 'previous')}</span>
+                  {previous.text}
+                </a>
+              )}
+              {next && (
+                <a class:list={['after', { api: named(next.text) }]} href={next.href} rel="next">
+                  <span>{t(lang, 'next')}</span>
+                  {next.text}
+                </a>
+              )}
+            </nav>
+          )
+        }
+      </main>
+      {
+        !wide && toc.length > 1 && (
+          <aside class="toc" aria-label={t(lang, 'onThisPage')}>
+            <p>{t(lang, 'onThisPage')}</p>
+            <ul>
+              {toc.map((e) => (
+                <li class:list={[{ deep: (e.depth ?? 2) > 2 }]}>
+                  <a href={`#${e.id}`}>{e.text}</a>
+                </li>
+              ))}
+            </ul>
+          </aside>
+        )
+      }
+    </div>
+    <Foot lang={lang} source={source} />
+    <SearchBox lang={lang} />
+    <a class="hidden-text" href={path ? page(other(lang), path) : home(other(lang))} hreflang={other(lang)} tabindex="-1" aria-hidden="true">{t(lang, 'otherLang')}</a>
+    <script>
+      import '../scripts/page.ts';
+    </script>
+  </body>
+</html>
+
+<style>
+  .skip {
+    position: fixed;
+    z-index: var(--z-dialog);
+    top: -4rem;
+    left: var(--s4);
+    padding: var(--s2) var(--s4);
+    background: var(--gold);
+    color: #1b140a;
+    font-family: var(--sans);
+  }
+  .skip:focus {
+    top: var(--s2);
+  }
+  .frame {
+    display: grid;
+    grid-template-columns: var(--side) minmax(0, 1fr) var(--toc);
+    max-width: var(--wide);
+    margin-inline: auto;
+  }
+  .frame.wide {
+    grid-template-columns: var(--side) minmax(0, 1fr);
+  }
+  main {
+    min-width: 0;
+    padding: var(--s5) var(--s6) var(--s7);
+    outline: none;
+  }
+  .frame.first {
+    display: block;
+    max-width: none;
+  }
+  .frame.first main {
+    padding: 0 0 var(--s7);
+  }
+  .crumbs ol {
+    display: flex;
+    flex-wrap: wrap;
+    list-style: none;
+    padding: 0;
+    margin: 0 0 var(--s4);
+    font: 400 var(--t-s) / 1.4 var(--sans);
+    color: var(--ink-faint);
+  }
+  .crumbs li {
+    margin: 0;
+  }
+  .crumbs li + li::before {
+    content: '›';
+    padding-inline: 0.5em;
+    color: var(--gold-deep);
+  }
+  .crumbs a {
+    color: var(--ink-soft);
+    text-decoration: none;
+  }
+  .crumbs a:hover {
+    color: var(--gold-bright);
+    text-decoration: underline;
+  }
+  .toc {
+    position: sticky;
+    z-index: var(--z-toc);
+    top: var(--head);
+    align-self: start;
+    max-height: calc(100vh - var(--head));
+    overflow-y: auto;
+    padding: var(--s6) var(--s4) var(--s5) 0;
+    font: 400 var(--t-s) / 1.35 var(--sans);
+  }
+  .toc p {
+    margin: 0 0 var(--s2);
+    color: var(--ink-faint);
+    font-weight: 700;
+  }
+  .toc ul,
+  .fold-toc ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+  .toc ul {
+    border-left: 1px solid var(--rule);
+  }
+  .toc a {
+    display: block;
+    padding: 0.22rem 0 0.22rem 0.8rem;
+    margin-left: -1px;
+    border-left: 1px solid transparent;
+    color: var(--ink-soft);
+    text-decoration: none;
+  }
+  .toc a:hover {
+    color: var(--ink-title);
+  }
+  .toc a[aria-current] {
+    color: var(--gold-bright);
+    border-left-color: var(--gold);
+  }
+  .deep a {
+    padding-left: 1.6rem;
+  }
+  .fold-toc {
+    display: none;
+    margin-bottom: var(--s5);
+    border-block: 1px solid var(--rule-gold);
+    font: 400 var(--t-s) / 1.4 var(--sans);
+  }
+  .fold-toc summary {
+    padding: var(--s3) 0;
+    cursor: pointer;
+    color: var(--ink-title);
+    font-weight: 700;
+  }
+  .fold-toc ul {
+    padding-bottom: var(--s3);
+  }
+  .fold-toc a {
+    display: block;
+    padding-block: 0.35rem;
+  }
+  .turn {
+    display: flex;
+    justify-content: space-between;
+    gap: var(--s5);
+    margin-top: var(--s7);
+    padding-top: var(--s4);
+    border-top: 1px solid var(--rule-gold);
+  }
+  .turn a {
+    text-decoration: none;
+    font-family: var(--title);
+    font-size: var(--t-l);
+    line-height: 1.25;
+  }
+  .turn a.api {
+    font-family: var(--mono);
+    font-size: var(--t-m);
+    overflow-wrap: anywhere;
+  }
+  .turn a:hover {
+    text-decoration: underline;
+  }
+  .turn span {
+    display: block;
+    font: 400 var(--t-s) / 1.4 var(--sans);
+    color: var(--ink-faint);
+  }
+  .turn .after {
+    margin-left: auto;
+    text-align: right;
+  }
+  @media (max-width: 1180px) {
+    .frame {
+      grid-template-columns: var(--side) minmax(0, 1fr);
+    }
+    .toc {
+      display: none;
+    }
+    .fold-toc {
+      display: block;
+    }
+  }
+  @media (max-width: 900px) {
+    .frame,
+    .frame.wide {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    main {
+      padding: var(--s4) var(--s4) var(--s6);
+    }
+  }
+</style>

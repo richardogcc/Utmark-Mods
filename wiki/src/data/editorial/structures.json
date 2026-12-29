@@ -1,0 +1,1972 @@
+[
+ {
+  "id": "player",
+  "from": [
+   "players.get"
+  ],
+  "en": {
+   "name": "Player",
+   "text": "Where a connected player is and what they are doing."
+  },
+  "es": {
+   "name": "Jugador",
+   "text": "Dónde está un jugador conectado y qué está haciendo."
+  },
+  "fields": [
+   {
+    "name": "id",
+    "optional": false,
+    "type": "integer",
+    "en": "Session id",
+    "es": "Id de sesión"
+   },
+   {
+    "name": "x",
+    "optional": false,
+    "type": "number",
+    "en": "East–west position in metres",
+    "es": "Posición este–oeste en metros"
+   },
+   {
+    "name": "y",
+    "optional": false,
+    "type": "number",
+    "en": "Height in metres",
+    "es": "Altura en metros"
+   },
+   {
+    "name": "z",
+    "optional": false,
+    "type": "number",
+    "en": "North–south position in metres",
+    "es": "Posición norte–sur en metros"
+   },
+   {
+    "name": "moving",
+    "optional": false,
+    "type": "boolean",
+    "en": "True while they walk or run",
+    "es": "Verdadero mientras anda o corre"
+   },
+   {
+    "name": "crouched",
+    "optional": false,
+    "type": "boolean",
+    "en": "True while crouched",
+    "es": "Verdadero si está agachado"
+   },
+   {
+    "name": "region",
+    "optional": false,
+    "type": "string",
+    "en": "Id of the region",
+    "es": "Id de la región"
+   },
+   {
+    "name": "hand",
+    "optional": false,
+    "type": "string",
+    "en": "Item in hand, empty for none",
+    "es": "Objeto en la mano, vacío si no lleva"
+   },
+   {
+    "name": "resting",
+    "optional": false,
+    "type": "boolean",
+    "en": "True while sitting or lying down",
+    "es": "Verdadero si está sentado o tumbado"
+   },
+   {
+    "name": "yaw",
+    "optional": true,
+    "type": "integer",
+    "en": "Where they look. A full turn is 65536",
+    "es": "Hacia dónde mira. Una vuelta completa son 65536"
+   },
+   {
+    "name": "pitch",
+    "optional": true,
+    "type": "integer",
+    "en": "How high they look, in the same units, below zero looking down",
+    "es": "A qué altura mira, en las mismas unidades, bajo cero si mira hacia abajo"
+   }
+  ]
+ },
+ {
+  "id": "local-player",
+  "from": [
+   "players.local_view"
+  ],
+  "en": {
+   "name": "Local player",
+   "text": "What the player of this machine knows of themselves. Works on the client."
+  },
+  "es": {
+   "name": "Jugador local",
+   "text": "Lo que el jugador de este equipo sabe de sí mismo. Funciona en el cliente."
+  },
+  "fields": [
+   {
+    "name": "x",
+    "optional": false,
+    "type": "integer",
+    "en": "East–west position in metres",
+    "es": "Posición este–oeste en metros"
+   },
+   {
+    "name": "z",
+    "optional": false,
+    "type": "integer",
+    "en": "North–south position in metres",
+    "es": "Posición norte–sur en metros"
+   },
+   {
+    "name": "breath",
+    "optional": false,
+    "type": "integer",
+    "en": "Air left while diving",
+    "es": "Aire que queda al bucear"
+   },
+   {
+    "name": "health",
+    "optional": true,
+    "type": "integer",
+    "en": "Health, when it is known",
+    "es": "Salud, cuando se conoce"
+   },
+   {
+    "name": "stamina",
+    "optional": true,
+    "type": "integer",
+    "en": "Stamina, when it is known",
+    "es": "Resistencia, cuando se conoce"
+   },
+   {
+    "name": "warmth",
+    "optional": true,
+    "type": "integer",
+    "en": "Warmth, when it is known",
+    "es": "Calor, cuando se conoce"
+   }
+  ]
+ },
+ {
+  "id": "vitals",
+  "from": [
+   "survival.get"
+  ],
+  "en": {
+   "name": "Vitals",
+   "text": "The bars of a player. A full bar is 100000."
+  },
+  "es": {
+   "name": "Constantes vitales",
+   "text": "Las barras de un jugador. Una barra llena son 100000."
+  },
+  "fields": [
+   {
+    "name": "health",
+    "optional": false,
+    "type": "integer",
+    "en": "Health",
+    "es": "Salud"
+   },
+   {
+    "name": "stamina",
+    "optional": false,
+    "type": "integer",
+    "en": "Stamina",
+    "es": "Resistencia"
+   },
+   {
+    "name": "satiety",
+    "optional": false,
+    "type": "integer",
+    "en": "Food",
+    "es": "Saciedad"
+   },
+   {
+    "name": "hydration",
+    "optional": false,
+    "type": "integer",
+    "en": "Water",
+    "es": "Hidratación"
+   },
+   {
+    "name": "warmth",
+    "optional": false,
+    "type": "integer",
+    "en": "Warmth",
+    "es": "Calor"
+   },
+   {
+    "name": "wetness",
+    "optional": false,
+    "type": "integer",
+    "en": "How wet they are",
+    "es": "Cuánto se ha mojado"
+   },
+   {
+    "name": "felt_mc",
+    "optional": false,
+    "type": "integer",
+    "en": "Temperature they feel, in thousandths of a degree",
+    "es": "Temperatura que siente, en milésimas de grado"
+   }
+  ]
+ },
+ {
+  "id": "clothing",
+  "from": [
+   "survival.clothing"
+  ],
+  "en": {
+   "name": "Clothing",
+   "text": "What a player wears and how much it warms."
+  },
+  "es": {
+   "name": "Ropa puesta",
+   "text": "Lo que lleva puesto un jugador y cuánto abriga."
+  },
+  "fields": [
+   {
+    "name": "worn",
+    "optional": false,
+    "type": "list",
+    "en": "Each garment: slot (1 head, 2 body, 3 feet), item and wear",
+    "es": "Cada prenda: slot (1 cabeza, 2 cuerpo, 3 pies), item y wear"
+   },
+   {
+    "name": "insulation_mc",
+    "optional": false,
+    "type": "integer",
+    "en": "Warmth it gives now, wetness included, in thousandths of a degree",
+    "es": "Abrigo que da ahora, contando la humedad, en milésimas de grado"
+   }
+  ]
+ },
+ {
+  "id": "active-effect",
+  "from": [
+   "status.list"
+  ],
+  "en": {
+   "name": "Active effect",
+   "text": "A list with one entry for each effect on the player."
+  },
+  "es": {
+   "name": "Efecto activo",
+   "text": "Una lista con una entrada por cada efecto del jugador."
+  },
+  "fields": [
+   {
+    "name": "id",
+    "optional": false,
+    "type": "string",
+    "en": "The effect",
+    "es": "El efecto"
+   },
+   {
+    "name": "stacks",
+    "optional": false,
+    "type": "integer",
+    "en": "How many times it is stacked",
+    "es": "Cuántas veces está acumulado"
+   },
+   {
+    "name": "ms",
+    "optional": false,
+    "type": "integer",
+    "en": "Milliseconds left",
+    "es": "Milisegundos que quedan"
+   }
+  ]
+ },
+ {
+  "id": "weapon-in-hand",
+  "from": [
+   "combat.weapon"
+  ],
+  "en": {
+   "name": "Weapon in hand",
+   "text": "What a blow of the player would do now. Works with bare fists too."
+  },
+  "es": {
+   "name": "Arma en la mano",
+   "text": "Lo que haría ahora un golpe del jugador. También vale con los puños."
+  },
+  "fields": [
+   {
+    "name": "damage",
+    "optional": false,
+    "type": "integer",
+    "en": "Damage in game units",
+    "es": "Daño en unidades del juego"
+   },
+   {
+    "name": "reach_mm",
+    "optional": false,
+    "type": "integer",
+    "en": "Reach in millimetres",
+    "es": "Alcance en milímetros"
+   },
+   {
+    "name": "stamina",
+    "optional": false,
+    "type": "integer",
+    "en": "Stamina that a blow costs",
+    "es": "Resistencia que cuesta un golpe"
+   },
+   {
+    "name": "guard",
+    "optional": false,
+    "type": "integer",
+    "en": "Share of a blow that the raised guard stops, in thousandths",
+    "es": "Parte del golpe que para la guardia, en milésimas"
+   },
+   {
+    "name": "cooldown",
+    "optional": false,
+    "type": "integer",
+    "en": "Ticks between blows",
+    "es": "Ticks entre golpes"
+   }
+  ]
+ },
+ {
+  "id": "protection",
+  "from": [
+   "combat.protection"
+  ],
+  "en": {
+   "name": "Protection",
+   "text": "What the armour would do with a blow. Nothing is applied."
+  },
+  "es": {
+   "name": "Protección",
+   "text": "Lo que haría la armadura con un golpe. No se aplica nada."
+  },
+  "fields": [
+   {
+    "name": "percent",
+    "optional": false,
+    "type": "integer",
+    "en": "Share that the armour stops, in per cent",
+    "es": "Parte que para la armadura, en porcentaje"
+   },
+   {
+    "name": "remaining",
+    "optional": false,
+    "type": "integer",
+    "en": "Damage that would get through",
+    "es": "Daño que pasaría"
+   }
+  ]
+ },
+ {
+  "id": "bag",
+  "from": [
+   "inventory.summary"
+  ],
+  "en": {
+   "name": "Bag",
+   "text": "The state of the bag in four numbers."
+  },
+  "es": {
+   "name": "Bolsa",
+   "text": "El estado de la bolsa en cuatro cifras."
+  },
+  "fields": [
+   {
+    "name": "weight_g",
+    "optional": false,
+    "type": "integer",
+    "en": "Weight carried, in grams",
+    "es": "Peso que lleva, en gramos"
+   },
+   {
+    "name": "max_g",
+    "optional": false,
+    "type": "integer",
+    "en": "Weight they can carry, in grams",
+    "es": "Peso que puede llevar, en gramos"
+   },
+   {
+    "name": "slots",
+    "optional": false,
+    "type": "integer",
+    "en": "Places in the bag",
+    "es": "Posiciones de la bolsa"
+   },
+   {
+    "name": "free",
+    "optional": false,
+    "type": "integer",
+    "en": "Empty places",
+    "es": "Posiciones vacías"
+   }
+  ]
+ },
+ {
+  "id": "slot",
+  "from": [
+   "inventory.slot"
+  ],
+  "en": {
+   "name": "Bag slot",
+   "text": "A stack of the bag, or nil when the place is empty."
+  },
+  "es": {
+   "name": "Posición de la bolsa",
+   "text": "Una pila de la bolsa, o nil si la posición está vacía."
+  },
+  "fields": [
+   {
+    "name": "item",
+    "optional": false,
+    "type": "string",
+    "en": "The item",
+    "es": "El objeto"
+   },
+   {
+    "name": "count",
+    "optional": false,
+    "type": "integer",
+    "en": "Units",
+    "es": "Unidades"
+   },
+   {
+    "name": "wear",
+    "optional": false,
+    "type": "integer",
+    "en": "Wear used so far, 0 when new",
+    "es": "Desgaste acumulado, 0 si es nuevo"
+   },
+   {
+    "name": "loan",
+    "optional": false,
+    "type": "boolean",
+    "en": "True when it is lent and must go back",
+    "es": "Verdadero si es prestado y hay que devolverlo"
+   }
+  ]
+ },
+ {
+  "id": "definition",
+  "from": [
+   "items.definition",
+   "recipes.definition",
+   "buildings.definition",
+   "animals.species",
+   "fishing.species",
+   "farming.definition",
+   "quests.definition",
+   "npcs.profession",
+   "economy.ware"
+  ],
+  "en": {
+   "name": "Definition",
+   "text": "What a record says. Only the fields that the record has are present."
+  },
+  "es": {
+   "name": "Definición",
+   "text": "Lo que dice un registro. Solo están los campos que el registro tiene."
+  },
+  "fields": [
+   {
+    "name": "id",
+    "optional": false,
+    "type": "string",
+    "en": "The record",
+    "es": "El registro"
+   },
+   {
+    "name": "name",
+    "optional": true,
+    "type": "string",
+    "en": "Key of its name",
+    "es": "Clave de su nombre"
+   },
+   {
+    "name": "category",
+    "optional": true,
+    "type": "string",
+    "en": "Category",
+    "es": "Categoría"
+   },
+   {
+    "name": "description",
+    "optional": true,
+    "type": "string",
+    "en": "Key of its description",
+    "es": "Clave de su descripción"
+   },
+   {
+    "name": "weight_g",
+    "optional": true,
+    "type": "integer",
+    "en": "Weight in grams",
+    "es": "Peso en gramos"
+   },
+   {
+    "name": "stack_max",
+    "optional": true,
+    "type": "integer",
+    "en": "Units in a stack",
+    "es": "Unidades por pila"
+   },
+   {
+    "name": "durability",
+    "optional": true,
+    "type": "integer",
+    "en": "Uses before it wears out",
+    "es": "Usos antes de gastarse"
+   },
+   {
+    "name": "tags",
+    "optional": true,
+    "type": "list",
+    "en": "Tags",
+    "es": "Etiquetas"
+   },
+   {
+    "name": "inputs",
+    "optional": true,
+    "type": "list",
+    "en": "What it consumes, as item and count",
+    "es": "Lo que consume, con item y count"
+   },
+   {
+    "name": "outputs",
+    "optional": true,
+    "type": "list",
+    "en": "What it gives, as item and count",
+    "es": "Lo que da, con item y count"
+   },
+   {
+    "name": "ticks",
+    "optional": true,
+    "type": "integer",
+    "en": "Time in ticks",
+    "es": "Duración en ticks"
+   },
+   {
+    "name": "minutes",
+    "optional": true,
+    "type": "integer",
+    "en": "Time in minutes of the world",
+    "es": "Duración en minutos del mundo"
+   },
+   {
+    "name": "station",
+    "optional": true,
+    "type": "string",
+    "en": "Station it needs",
+    "es": "Puesto que necesita"
+   },
+   {
+    "name": "cost",
+    "optional": true,
+    "type": "list",
+    "en": "What it costs to build",
+    "es": "Lo que cuesta construirla"
+   },
+   {
+    "name": "shape",
+    "optional": true,
+    "type": "string",
+    "en": "Shape of the piece",
+    "es": "Forma de la pieza"
+   },
+   {
+    "name": "health",
+    "optional": true,
+    "type": "integer",
+    "en": "Health",
+    "es": "Salud"
+   },
+   {
+    "name": "yields",
+    "optional": true,
+    "type": "list",
+    "en": "What it gives",
+    "es": "Lo que da"
+   },
+   {
+    "name": "waters",
+    "optional": true,
+    "type": "list",
+    "en": "Waters where it lives",
+    "es": "Aguas donde vive"
+   },
+   {
+    "name": "piece",
+    "optional": true,
+    "type": "string",
+    "en": "Piece it belongs to",
+    "es": "Pieza a la que pertenece"
+   },
+   {
+    "name": "season_pct",
+    "optional": true,
+    "type": "list",
+    "en": "Rate in each season, in per cent",
+    "es": "Ritmo en cada estación, en porcentaje"
+   },
+   {
+    "name": "capacity",
+    "optional": true,
+    "type": "integer",
+    "en": "Batches at a time",
+    "es": "Tandas a la vez"
+   },
+   {
+    "name": "goods",
+    "optional": true,
+    "type": "list",
+    "en": "Goods",
+    "es": "Mercancías"
+   },
+   {
+    "name": "item",
+    "optional": true,
+    "type": "string",
+    "en": "Item",
+    "es": "Objeto"
+   },
+   {
+    "name": "count",
+    "optional": true,
+    "type": "integer",
+    "en": "Units",
+    "es": "Unidades"
+   },
+   {
+    "name": "silver",
+    "optional": true,
+    "type": "integer",
+    "en": "Price in pieces of silver",
+    "es": "Precio en trozos de plata"
+   },
+   {
+    "name": "need",
+    "optional": true,
+    "type": "string",
+    "en": "Need it covers",
+    "es": "Necesidad que cubre"
+   },
+   {
+    "name": "after",
+    "optional": true,
+    "type": "list",
+    "en": "Steps that must all be done first",
+    "es": "Pasos que hay que tener todos hechos"
+   },
+   {
+    "name": "after_any",
+    "optional": true,
+    "type": "list",
+    "en": "Steps of which one must be done",
+    "es": "Pasos de los que basta uno"
+   },
+   {
+    "name": "title",
+    "optional": true,
+    "type": "string",
+    "en": "Key of its title",
+    "es": "Clave de su título"
+   },
+   {
+    "name": "group",
+    "optional": true,
+    "type": "string",
+    "en": "Group",
+    "es": "Grupo"
+   },
+   {
+    "name": "reward",
+    "optional": true,
+    "type": "list",
+    "en": "Reward",
+    "es": "Recompensa"
+   },
+   {
+    "name": "closes",
+    "optional": true,
+    "type": "list",
+    "en": "Steps that it closes",
+    "es": "Pasos que cierra"
+   },
+   {
+    "name": "bait",
+    "optional": true,
+    "type": "string",
+    "en": "Bait it likes",
+    "es": "Cebo que prefiere"
+   },
+   {
+    "name": "water",
+    "optional": true,
+    "type": "string",
+    "en": "Water",
+    "es": "Agua"
+   },
+   {
+    "name": "habitat",
+    "optional": true,
+    "type": "list",
+    "en": "Habitat",
+    "es": "Hábitat"
+   },
+   {
+    "name": "size_x_mm",
+    "optional": true,
+    "type": "integer",
+    "en": "Width in millimetres",
+    "es": "Ancho en milímetros"
+   },
+   {
+    "name": "size_y_mm",
+    "optional": true,
+    "type": "integer",
+    "en": "Height in millimetres",
+    "es": "Alto en milímetros"
+   },
+   {
+    "name": "size_z_mm",
+    "optional": true,
+    "type": "integer",
+    "en": "Depth in millimetres",
+    "es": "Fondo en milímetros"
+   }
+  ]
+ },
+ {
+  "id": "weather",
+  "from": [
+   "weather.at",
+   "weather.player"
+  ],
+  "en": {
+   "name": "Weather",
+   "text": "The weather at a place."
+  },
+  "es": {
+   "name": "Tiempo",
+   "text": "El tiempo que hace en un lugar."
+  },
+  "fields": [
+   {
+    "name": "temperature",
+    "optional": false,
+    "type": "number",
+    "en": "Temperature in degrees Celsius",
+    "es": "Temperatura en grados Celsius"
+   },
+   {
+    "name": "wind_x",
+    "optional": false,
+    "type": "number",
+    "en": "Wind towards the east, in metres per second",
+    "es": "Viento hacia el este, en metros por segundo"
+   },
+   {
+    "name": "wind_z",
+    "optional": false,
+    "type": "number",
+    "en": "Wind along the z axis, in metres per second",
+    "es": "Viento a lo largo del eje z, en metros por segundo"
+   },
+   {
+    "name": "storm",
+    "optional": false,
+    "type": "number",
+    "en": "Strength of the storm, 0–1",
+    "es": "Fuerza de la tormenta, 0–1"
+   },
+   {
+    "name": "rain",
+    "optional": false,
+    "type": "number",
+    "en": "Rain or snow falling, 0–1. A cloudburst is 1",
+    "es": "Lluvia o nieve que cae, 0–1. Un aguacero es 1"
+   },
+   {
+    "name": "clouds",
+    "optional": false,
+    "type": "number",
+    "en": "Cloud cover, 0 clear to 1 overcast",
+    "es": "Nubes, de 0 despejado a 1 cubierto"
+   },
+   {
+    "name": "snow",
+    "optional": false,
+    "type": "number",
+    "en": "Part of it that falls as snow, 0–1",
+    "es": "Parte que cae en forma de nieve, 0–1"
+   }
+  ]
+ },
+ {
+  "id": "terrain",
+  "from": [
+   "world.at"
+  ],
+  "en": {
+   "name": "Terrain",
+   "text": "What the seed says of a place. It loads nothing."
+  },
+  "es": {
+   "name": "Terreno",
+   "text": "Lo que la semilla dice de un lugar. No carga nada."
+  },
+  "fields": [
+   {
+    "name": "biome",
+    "optional": false,
+    "type": "string",
+    "en": "Biome",
+    "es": "Bioma"
+   },
+   {
+    "name": "region",
+    "optional": false,
+    "type": "string",
+    "en": "Region",
+    "es": "Región"
+   },
+   {
+    "name": "height",
+    "optional": false,
+    "type": "number",
+    "en": "Height of the ground in metres",
+    "es": "Altura del suelo en metros"
+   },
+   {
+    "name": "water",
+    "optional": false,
+    "type": "boolean",
+    "en": "True when water covers the ground",
+    "es": "Verdadero si el agua cubre el suelo"
+   },
+   {
+    "name": "slope",
+    "optional": false,
+    "type": "number",
+    "en": "Slope: metres it climbs in each metre",
+    "es": "Pendiente: metros que sube por cada metro"
+   },
+   {
+    "name": "exposure",
+    "optional": false,
+    "type": "number",
+    "en": "From −1 in a sheltered hollow to 1 on an open crest",
+    "es": "De −1 en una hondonada abrigada a 1 en una cresta abierta"
+   },
+   {
+    "name": "snow_line",
+    "optional": false,
+    "type": "number",
+    "en": "Height where the snow begins, in metres",
+    "es": "Altura a la que empieza la nieve, en metros"
+   }
+  ]
+ },
+ {
+  "id": "air",
+  "from": [
+   "world.air"
+  ],
+  "en": {
+   "name": "Air",
+   "text": "What can be seen through the air of a place."
+  },
+  "es": {
+   "name": "Aire",
+   "text": "Lo que se puede ver a través del aire de un lugar."
+  },
+  "fields": [
+   {
+    "name": "fog",
+    "optional": false,
+    "type": "number",
+    "en": "Fog, as light lost in each metre",
+    "es": "Niebla, como luz que se pierde en cada metro"
+   },
+   {
+    "name": "fog_top",
+    "optional": false,
+    "type": "number",
+    "en": "Height of the top of the fog in metres",
+    "es": "Altura a la que acaba la niebla en metros"
+   },
+   {
+    "name": "visibility_m",
+    "optional": false,
+    "type": "number",
+    "en": "How far a figure can be made out, 20–20000 m",
+    "es": "Hasta dónde se distingue una figura, 20–20000 m"
+   },
+   {
+    "name": "light",
+    "optional": false,
+    "type": "integer",
+    "en": "From 0 at night to 1000 by day",
+    "es": "De 0 por la noche a 1000 por el día"
+   },
+   {
+    "name": "night",
+    "optional": false,
+    "type": "boolean",
+    "en": "True at night",
+    "es": "Verdadero de noche"
+   }
+  ]
+ },
+ {
+  "id": "calendar",
+  "from": [
+   "time.calendar"
+  ],
+  "en": {
+   "name": "World time",
+   "text": "The moment of the world. Unlike world.day, the day here is the day of the year."
+  },
+  "es": {
+   "name": "Tiempo del mundo",
+   "text": "El momento en que está el mundo. A diferencia de world.day, aquí el día es el del año."
+  },
+  "fields": [
+   {
+    "name": "ms",
+    "optional": false,
+    "type": "integer",
+    "en": "World time in milliseconds",
+    "es": "Tiempo del mundo en milisegundos"
+   },
+   {
+    "name": "day",
+    "optional": false,
+    "type": "integer",
+    "en": "Day of the year, from 1",
+    "es": "Día del año, desde 1"
+   },
+   {
+    "name": "year",
+    "optional": false,
+    "type": "integer",
+    "en": "Year, from 1",
+    "es": "Año, desde 1"
+   },
+   {
+    "name": "minute",
+    "optional": false,
+    "type": "integer",
+    "en": "Minute of the day, 0–1439",
+    "es": "Minuto del día, 0–1439"
+   },
+   {
+    "name": "season",
+    "optional": false,
+    "type": "string",
+    "en": "The season",
+    "es": "La estación"
+   },
+   {
+    "name": "sunrise",
+    "optional": false,
+    "type": "integer",
+    "en": "Minute of sunrise",
+    "es": "Minuto en que sale el sol"
+   },
+   {
+    "name": "sunset",
+    "optional": false,
+    "type": "integer",
+    "en": "Minute of sunset",
+    "es": "Minuto en que se pone el sol"
+   },
+   {
+    "name": "pace",
+    "optional": false,
+    "type": "integer",
+    "en": "Speed of time",
+    "es": "Ritmo del tiempo"
+   }
+  ]
+ },
+ {
+  "id": "script",
+  "from": [
+   "mods.list"
+  ],
+  "en": {
+   "name": "Script",
+   "text": "One entry for each approved script of the server, 32 at most."
+  },
+  "es": {
+   "name": "Script",
+   "text": "Una entrada por cada script aprobado en el servidor, 32 como máximo."
+  },
+  "fields": [
+   {
+    "name": "id",
+    "optional": false,
+    "type": "string",
+    "en": "The pack",
+    "es": "El paquete"
+   },
+   {
+    "name": "version",
+    "optional": false,
+    "type": "string",
+    "en": "Its version",
+    "es": "Su versión"
+   },
+   {
+    "name": "active",
+    "optional": false,
+    "type": "boolean",
+    "en": "False when it has stopped",
+    "es": "Falso si se ha detenido"
+   }
+  ]
+ },
+ {
+  "id": "budget",
+  "from": [
+   "mods.budget"
+  ],
+  "en": {
+   "name": "Budget",
+   "text": "What your script may spend in a tick. It shrinks when many scripts share the session."
+  },
+  "es": {
+   "name": "Presupuesto",
+   "text": "Lo que tu script puede gastar en un tick. Baja cuando muchos scripts comparten la sesión."
+  },
+  "fields": [
+   {
+    "name": "instructions",
+    "optional": false,
+    "type": "integer",
+    "en": "Lua instructions",
+    "es": "Instrucciones de Lua"
+   },
+   {
+    "name": "calls",
+    "optional": false,
+    "type": "integer",
+    "en": "Calls to the API",
+    "es": "Llamadas a la API"
+   },
+   {
+    "name": "calls_left",
+    "optional": false,
+    "type": "integer",
+    "en": "Calls left in this tick",
+    "es": "Llamadas que quedan en este tick"
+   },
+   {
+    "name": "queries",
+    "optional": false,
+    "type": "integer",
+    "en": "Questions about the world around a place",
+    "es": "Consultas del mundo en torno a un lugar"
+   },
+   {
+    "name": "queries_left",
+    "optional": false,
+    "type": "integer",
+    "en": "Questions left in this tick",
+    "es": "Consultas que quedan en este tick"
+   },
+   {
+    "name": "events",
+    "optional": false,
+    "type": "integer",
+    "en": "Events that reach you",
+    "es": "Eventos que te llegan"
+   },
+   {
+    "name": "events_left",
+    "optional": false,
+    "type": "integer",
+    "en": "Events left in this tick",
+    "es": "Eventos que quedan en este tick"
+   },
+   {
+    "name": "actions",
+    "optional": false,
+    "type": "integer",
+    "en": "Changes to the world",
+    "es": "Cambios en el mundo"
+   },
+   {
+    "name": "writes",
+    "optional": false,
+    "type": "integer",
+    "en": "Writes to stored data",
+    "es": "Escrituras en datos guardados"
+   },
+   {
+    "name": "timers",
+    "optional": false,
+    "type": "integer",
+    "en": "Timers",
+    "es": "Temporizadores"
+   },
+   {
+    "name": "memory",
+    "optional": false,
+    "type": "integer",
+    "en": "Memory in bytes",
+    "es": "Memoria en bytes"
+   }
+  ]
+ },
+ {
+  "id": "hire-rules",
+  "from": [
+   "npcs.hire_rules"
+  ],
+  "en": {
+   "name": "Hire rules",
+   "text": "What the host allows about hired hands. Read only."
+  },
+  "es": {
+   "name": "Reglas de los jornaleros",
+   "text": "Lo que el anfitrión permite sobre los jornaleros. Solo lectura."
+  },
+  "fields": [
+   {
+    "name": "per_player",
+    "optional": false,
+    "type": "integer",
+    "en": "Hands that each player may have",
+    "es": "Jornaleros que puede tener cada jugador"
+   },
+   {
+    "name": "works_away",
+    "optional": false,
+    "type": "boolean",
+    "en": "True when they work while the player is away",
+    "es": "Verdadero si trabajan con el jugador ausente"
+   },
+   {
+    "name": "resting",
+    "optional": false,
+    "type": "boolean",
+    "en": "True when the host has told every hand to rest",
+    "es": "Verdadero si el anfitrión ha mandado descansar a todos"
+   },
+   {
+    "name": "world_limit",
+    "optional": false,
+    "type": "integer",
+    "en": "Hands in the whole world",
+    "es": "Jornaleros en todo el mundo"
+   }
+  ]
+ },
+ {
+  "id": "hired-hand",
+  "from": [
+   "npcs.hired"
+  ],
+  "en": {
+   "name": "Hired hand",
+   "text": "A list with the hands of a player. Read only."
+  },
+  "es": {
+   "name": "Jornalero",
+   "text": "Una lista con los jornaleros de un jugador. Solo lectura."
+  },
+  "fields": [
+   {
+    "name": "id",
+    "optional": false,
+    "type": "integer",
+    "en": "The hand",
+    "es": "El jornalero"
+   },
+   {
+    "name": "name",
+    "optional": false,
+    "type": "string",
+    "en": "Key of the name",
+    "es": "Clave del nombre"
+   },
+   {
+    "name": "job",
+    "optional": true,
+    "type": "string",
+    "en": "Job they are doing: wood, forage, garden, tidy, fire, stone or carry. Nil when idle",
+    "es": "Trabajo que están haciendo: wood, forage, garden, tidy, fire, stone o carry. Nil si no trabaja"
+   },
+   {
+    "name": "waits",
+    "optional": false,
+    "type": "string",
+    "en": "Why it is not at work: none, night, base, bed, pay, tool, chest, full, nothing, watch, storm, way, fuel, away or held",
+    "es": "Por qué no trabaja: none, night, base, bed, pay, tool, chest, full, nothing, watch, storm, way, fuel, away o held"
+   },
+   {
+    "name": "jobs_left",
+    "optional": false,
+    "type": "integer",
+    "en": "Paid jobs left",
+    "es": "Trabajos pagados que quedan"
+   },
+   {
+    "name": "owed",
+    "optional": false,
+    "type": "integer",
+    "en": "Jobs done on trust and not yet paid",
+    "es": "Trabajos hechos de fiado y aún sin pagar"
+   },
+   {
+    "name": "done",
+    "optional": false,
+    "type": "integer",
+    "en": "Jobs done",
+    "es": "Trabajos hechos"
+   },
+   {
+    "name": "goods",
+    "optional": false,
+    "type": "integer",
+    "en": "Units it has put in the chests",
+    "es": "Unidades que ha dejado en los cofres"
+   },
+   {
+    "name": "share",
+    "optional": false,
+    "type": "boolean",
+    "en": "True when it works for a share: it keeps one unit in three",
+    "es": "Verdadero si trabaja a la parte: se queda una unidad de cada tres"
+   }
+  ]
+ },
+ {
+  "id": "market",
+  "from": [
+   "economy.market"
+  ],
+  "en": {
+   "name": "Market",
+   "text": "What the nearest settlement sells."
+  },
+  "es": {
+   "name": "Mercado",
+   "text": "Lo que vende el poblado más cercano."
+  },
+  "fields": [
+   {
+    "name": "id",
+    "optional": false,
+    "type": "string",
+    "en": "The settlement",
+    "es": "El poblado"
+   },
+   {
+    "name": "distance",
+    "optional": false,
+    "type": "number",
+    "en": "Distance in metres",
+    "es": "Distancia en metros"
+   },
+   {
+    "name": "x",
+    "optional": false,
+    "type": "number",
+    "en": "East–west position in metres",
+    "es": "Posición este–oeste en metros"
+   },
+   {
+    "name": "z",
+    "optional": false,
+    "type": "number",
+    "en": "North–south position in metres",
+    "es": "Posición norte–sur en metros"
+   },
+   {
+    "name": "item",
+    "optional": false,
+    "type": "string",
+    "en": "Goods",
+    "es": "Mercancía"
+   },
+   {
+    "name": "amount",
+    "optional": false,
+    "type": "integer",
+    "en": "Units in a lot",
+    "es": "Unidades por lote"
+   },
+   {
+    "name": "base_price",
+    "optional": false,
+    "type": "integer",
+    "en": "Usual price of the lot, in dried fish",
+    "es": "Precio habitual del lote, en pescado seco"
+   },
+   {
+    "name": "stock",
+    "optional": false,
+    "type": "integer",
+    "en": "Lots left",
+    "es": "Lotes que quedan"
+   },
+   {
+    "name": "silver",
+    "optional": false,
+    "type": "integer",
+    "en": "Silver the settlement still has to buy with",
+    "es": "Plata que le queda al poblado para comprar"
+   }
+  ]
+ },
+ {
+  "id": "settlement",
+  "from": [
+   "settlements.nearby"
+  ],
+  "en": {
+   "name": "Settlement",
+   "text": "The nearest settlement within 12 m, or nil."
+  },
+  "es": {
+   "name": "Poblado",
+   "text": "El poblado más cercano a menos de 12 m, o nil."
+  },
+  "fields": [
+   {
+    "name": "id",
+    "optional": false,
+    "type": "string",
+    "en": "The settlement",
+    "es": "El poblado"
+   },
+   {
+    "name": "distance",
+    "optional": false,
+    "type": "number",
+    "en": "Distance in metres",
+    "es": "Distancia en metros"
+   },
+   {
+    "name": "x",
+    "optional": false,
+    "type": "number",
+    "en": "East–west position in metres",
+    "es": "Posición este–oeste en metros"
+   },
+   {
+    "name": "z",
+    "optional": false,
+    "type": "number",
+    "en": "North–south position in metres",
+    "es": "Posición norte–sur en metros"
+   },
+   {
+    "name": "standing",
+    "optional": false,
+    "type": "integer",
+    "en": "How well they think of the player",
+    "es": "Cuánto aprecian al jugador"
+   },
+   {
+    "name": "store_food",
+    "optional": false,
+    "type": "integer",
+    "en": "Food they have. There is one field for each need: store_food, store_fuel, store_tools, store_cloth and store_materials",
+    "es": "Comida que tienen. Hay un campo por necesidad: store_food, store_fuel, store_tools, store_cloth y store_materials"
+   }
+  ]
+ },
+ {
+  "id": "person",
+  "from": [
+   "npcs.nearby"
+  ],
+  "en": {
+   "name": "Person of a settlement",
+   "text": "A list with the people of the nearest settlement within 12 m. Empty when there is none."
+  },
+  "es": {
+   "name": "Persona de un poblado",
+   "text": "Una lista con la gente del poblado más cercano a menos de 12 m. Vacía si no hay ninguno."
+  },
+  "fields": [
+   {
+    "name": "who",
+    "optional": false,
+    "type": "string",
+    "en": "Their profession",
+    "es": "Su profesión"
+   },
+   {
+    "name": "left",
+    "optional": false,
+    "type": "integer",
+    "en": "What they can still give today",
+    "es": "Lo que aún pueden dar hoy"
+   },
+   {
+    "name": "offers",
+    "optional": false,
+    "type": "integer",
+    "en": "Goods of this season, one bit for each entry of the goods of the profession",
+    "es": "Mercancías de esta estación, un bit por cada entrada de goods de la profesión"
+   }
+  ]
+ },
+ {
+  "id": "journal-page",
+  "from": [
+   "quests.journal",
+   "quests.discoveries"
+  ],
+  "en": {
+   "name": "Journal page",
+   "text": "Up to eight entries and where to go on."
+  },
+  "es": {
+   "name": "Página del diario",
+   "text": "Hasta ocho entradas y dónde seguir."
+  },
+  "fields": [
+   {
+    "name": "rows",
+    "optional": false,
+    "type": "list",
+    "en": "journal: id, title, done, open, closed, pending. discoveries: id, title, group, at_ms",
+    "es": "journal: id, title, done, open, closed, pending. discoveries: id, title, group, at_ms"
+   },
+   {
+    "name": "next",
+    "optional": false,
+    "type": "integer",
+    "en": "Where the next page starts, 0 at the end",
+    "es": "Dónde empieza la página siguiente, 0 al final"
+   }
+  ]
+ },
+ {
+  "id": "journal-entry",
+  "from": [
+   "quests.entry"
+  ],
+  "en": {
+   "name": "Journal entry",
+   "text": "A visible step or a finding."
+  },
+  "es": {
+   "name": "Entrada del diario",
+   "text": "Un paso visible o un hallazgo."
+  },
+  "fields": [
+   {
+    "name": "title",
+    "optional": false,
+    "type": "string",
+    "en": "Key of the title",
+    "es": "Clave del título"
+   },
+   {
+    "name": "description",
+    "optional": false,
+    "type": "string",
+    "en": "Key of the description",
+    "es": "Clave de la descripción"
+   },
+   {
+    "name": "icon",
+    "optional": false,
+    "type": "string",
+    "en": "Icon",
+    "es": "Icono"
+   },
+   {
+    "name": "group",
+    "optional": false,
+    "type": "string",
+    "en": "Group",
+    "es": "Grupo"
+   },
+   {
+    "name": "done",
+    "optional": false,
+    "type": "boolean",
+    "en": "True when done",
+    "es": "Verdadero si está hecho"
+   },
+   {
+    "name": "at_ms",
+    "optional": false,
+    "type": "integer",
+    "en": "World time when it was done",
+    "es": "Tiempo del mundo en que se hizo"
+   },
+   {
+    "name": "closed",
+    "optional": false,
+    "type": "boolean",
+    "en": "True when another choice closed it",
+    "es": "Verdadero si otra elección lo cerró"
+   },
+   {
+    "name": "fresh",
+    "optional": false,
+    "type": "boolean",
+    "en": "True when it only counts from the moment the step opens",
+    "es": "Verdadero si solo cuenta desde que se abre el paso"
+   }
+  ]
+ },
+ {
+  "id": "quest-links",
+  "from": [
+   "quests.links"
+  ],
+  "en": {
+   "name": "Links of a step",
+   "text": "What comes before and what it closes. Each list has 16 ids at most."
+  },
+  "es": {
+   "name": "Enlaces de un paso",
+   "text": "Lo que va antes y lo que cierra. Cada lista tiene 16 ids como máximo."
+  },
+  "fields": [
+   {
+    "name": "all",
+    "optional": false,
+    "type": "list",
+    "en": "Steps that must all be done",
+    "es": "Pasos que hay que tener todos hechos"
+   },
+   {
+    "name": "any",
+    "optional": false,
+    "type": "list",
+    "en": "Steps of which one is enough",
+    "es": "Pasos de los que basta uno"
+   },
+   {
+    "name": "closes",
+    "optional": false,
+    "type": "list",
+    "en": "Steps that it closes",
+    "es": "Pasos que cierra"
+   },
+   {
+    "name": "closed_by",
+    "optional": false,
+    "type": "list",
+    "en": "Steps that close it",
+    "es": "Pasos que lo cierran"
+   }
+  ]
+ },
+ {
+  "id": "quest-progress",
+  "from": [
+   "quests.progress"
+  ],
+  "en": {
+   "name": "Progress",
+   "text": "How far a player has come in a step."
+  },
+  "es": {
+   "name": "Progreso",
+   "text": "Hasta dónde ha llegado un jugador en un paso."
+  },
+  "fields": [
+   {
+    "name": "have",
+    "optional": false,
+    "type": "integer",
+    "en": "What they have",
+    "es": "Lo que lleva"
+   },
+   {
+    "name": "need",
+    "optional": false,
+    "type": "integer",
+    "en": "What it takes",
+    "es": "Lo que hace falta"
+   },
+   {
+    "name": "done",
+    "optional": false,
+    "type": "boolean",
+    "en": "True when done",
+    "es": "Verdadero si está hecho"
+   },
+   {
+    "name": "open",
+    "optional": false,
+    "type": "boolean",
+    "en": "True when it can advance",
+    "es": "Verdadero si puede avanzar"
+   },
+   {
+    "name": "pending",
+    "optional": false,
+    "type": "boolean",
+    "en": "True when a reward is waiting",
+    "es": "Verdadero si espera una recompensa"
+   }
+  ]
+ },
+ {
+  "id": "quest-reward",
+  "from": [
+   "quests.rewards"
+  ],
+  "en": {
+   "name": "Reward",
+   "text": "A list with what a step gives."
+  },
+  "es": {
+   "name": "Recompensa",
+   "text": "Una lista con lo que da un paso."
+  },
+  "fields": [
+   {
+    "name": "item",
+    "optional": false,
+    "type": "string",
+    "en": "The item",
+    "es": "El objeto"
+   },
+   {
+    "name": "count",
+    "optional": false,
+    "type": "integer",
+    "en": "Units",
+    "es": "Unidades"
+   },
+   {
+    "name": "owed",
+    "optional": false,
+    "type": "integer",
+    "en": "Units still to be given",
+    "es": "Unidades que faltan por entregar"
+   }
+  ]
+ },
+ {
+  "id": "fishing-record",
+  "from": [
+   "fishing.record"
+  ],
+  "en": {
+   "name": "Fishing record",
+   "text": "What a player has caught of a kind."
+  },
+  "es": {
+   "name": "Récord de pesca",
+   "text": "Lo que un jugador ha pescado de una especie."
+  },
+  "fields": [
+   {
+    "name": "count",
+    "optional": false,
+    "type": "integer",
+    "en": "How many",
+    "es": "Cuántos"
+   },
+   {
+    "name": "grams",
+    "optional": false,
+    "type": "integer",
+    "en": "The heaviest, in grams",
+    "es": "El más pesado, en gramos"
+   }
+  ]
+ },
+ {
+  "id": "building",
+  "from": [
+   "entities.nearby",
+   "entities.get"
+  ],
+  "en": {
+   "name": "Placed piece",
+   "text": "A building piece near the player, with category \"building\"."
+  },
+  "es": {
+   "name": "Pieza colocada",
+   "text": "Una pieza cerca del jugador, con la categoría \"building\"."
+  },
+  "fields": [
+   {
+    "name": "id",
+    "optional": false,
+    "type": "integer",
+    "en": "The piece in the world",
+    "es": "La pieza en el mundo"
+   },
+   {
+    "name": "distance",
+    "optional": false,
+    "type": "number",
+    "en": "Distance in metres",
+    "es": "Distancia en metros"
+   },
+   {
+    "name": "category",
+    "optional": false,
+    "type": "string",
+    "en": "Always building",
+    "es": "Siempre building"
+   },
+   {
+    "name": "x",
+    "optional": false,
+    "type": "number",
+    "en": "East–west position in metres",
+    "es": "Posición este–oeste en metros"
+   },
+   {
+    "name": "y",
+    "optional": false,
+    "type": "number",
+    "en": "Height in metres",
+    "es": "Altura en metros"
+   },
+   {
+    "name": "z",
+    "optional": false,
+    "type": "number",
+    "en": "North–south position in metres",
+    "es": "Posición norte–sur en metros"
+   },
+   {
+    "name": "piece",
+    "optional": false,
+    "type": "string",
+    "en": "Its record",
+    "es": "Su registro"
+   },
+   {
+    "name": "damage",
+    "optional": false,
+    "type": "integer",
+    "en": "Damage it has",
+    "es": "Daño que tiene"
+   },
+   {
+    "name": "health_percent",
+    "optional": false,
+    "type": "integer",
+    "en": "Health left, in per cent",
+    "es": "Salud que queda, en porcentaje"
+   },
+   {
+    "name": "lit",
+    "optional": false,
+    "type": "boolean",
+    "en": "True while its fire burns",
+    "es": "Verdadero si su fuego arde"
+   },
+   {
+    "name": "ready",
+    "optional": false,
+    "type": "integer",
+    "en": "Batches ready to take",
+    "es": "Tandas listas para recoger"
+   },
+   {
+    "name": "batches",
+    "optional": false,
+    "type": "integer",
+    "en": "Batches working",
+    "es": "Tandas en marcha"
+   },
+   {
+    "name": "rate_pct",
+    "optional": false,
+    "type": "integer",
+    "en": "Pace of the work, in per cent",
+    "es": "Ritmo del trabajo, en porcentaje"
+   },
+   {
+    "name": "capacity",
+    "optional": false,
+    "type": "integer",
+    "en": "Batches it can hold",
+    "es": "Tandas que admite"
+   }
+  ]
+ },
+ {
+  "id": "animal",
+  "from": [
+   "entities.nearby",
+   "entities.get"
+  ],
+  "en": {
+   "name": "Nearby animal",
+   "text": "An animal near the player, with category \"animal\"."
+  },
+  "es": {
+   "name": "Animal cercano",
+   "text": "Un animal cerca del jugador, con la categoría \"animal\"."
+  },
+  "fields": [
+   {
+    "name": "id",
+    "optional": false,
+    "type": "integer",
+    "en": "The animal in the world",
+    "es": "El animal en el mundo"
+   },
+   {
+    "name": "distance",
+    "optional": false,
+    "type": "number",
+    "en": "Distance in metres",
+    "es": "Distancia en metros"
+   },
+   {
+    "name": "category",
+    "optional": false,
+    "type": "string",
+    "en": "Always animal",
+    "es": "Siempre animal"
+   },
+   {
+    "name": "x",
+    "optional": false,
+    "type": "number",
+    "en": "East–west position in metres",
+    "es": "Posición este–oeste en metros"
+   },
+   {
+    "name": "y",
+    "optional": false,
+    "type": "number",
+    "en": "Height in metres",
+    "es": "Altura en metros"
+   },
+   {
+    "name": "z",
+    "optional": false,
+    "type": "number",
+    "en": "North–south position in metres",
+    "es": "Posición norte–sur en metros"
+   },
+   {
+    "name": "species",
+    "optional": false,
+    "type": "string",
+    "en": "Its species",
+    "es": "Su especie"
+   },
+   {
+    "name": "health",
+    "optional": false,
+    "type": "integer",
+    "en": "Health",
+    "es": "Salud"
+   },
+   {
+    "name": "moving",
+    "optional": false,
+    "type": "boolean",
+    "en": "True while it moves",
+    "es": "Verdadero si se mueve"
+   },
+   {
+    "name": "tended",
+    "optional": false,
+    "type": "boolean",
+    "en": "True when it is kept by somebody",
+    "es": "Verdadero si lo cuida alguien"
+   }
+  ]
+ },
+ {
+  "id": "apparition",
+  "from": [
+   "apparitions.get",
+   "apparitions.list"
+  ],
+  "en": {
+   "name": "Apparition in the world",
+   "text": "One of the instances of your pack."
+  },
+  "es": {
+   "name": "Aparición en el mundo",
+   "text": "Una de las instancias de tu paquete."
+  },
+  "fields": [
+   {
+    "name": "id",
+    "optional": false,
+    "type": "integer",
+    "en": "The instance",
+    "es": "La instancia"
+   },
+   {
+    "name": "name",
+    "optional": false,
+    "type": "string",
+    "en": "Its record",
+    "es": "Su registro"
+   },
+   {
+    "name": "state",
+    "optional": false,
+    "type": "string",
+    "en": "pending, appearing, active or fading",
+    "es": "pending, appearing, active o fading"
+   },
+   {
+    "name": "x",
+    "optional": false,
+    "type": "number",
+    "en": "East–west position in metres",
+    "es": "Posición este–oeste en metros"
+   },
+   {
+    "name": "y",
+    "optional": false,
+    "type": "number",
+    "en": "Height in metres",
+    "es": "Altura en metros"
+   },
+   {
+    "name": "z",
+    "optional": false,
+    "type": "number",
+    "en": "North–south position in metres",
+    "es": "Posición norte–sur en metros"
+   },
+   {
+    "name": "yaw",
+    "optional": false,
+    "type": "integer",
+    "en": "Where it looks. A full turn is 65536",
+    "es": "Hacia dónde mira. Una vuelta completa son 65536"
+   },
+   {
+    "name": "player",
+    "optional": false,
+    "type": "integer",
+    "en": "The player it came for",
+    "es": "El jugador por el que vino"
+   },
+   {
+    "name": "age_s",
+    "optional": false,
+    "type": "number",
+    "en": "Seconds it has been there",
+    "es": "Segundos que lleva ahí"
+   }
+  ]
+ }
+]

@@ -1,0 +1,57 @@
+---
+import { capabilities } from '../lib/capabilities.ts';
+import type { Entry, Lang } from '../lib/data.ts';
+import { functionUrl } from '../lib/routes.ts';
+import { t } from '../lib/ui.ts';
+import State from './State.astro';
+interface Props {
+  lang: Lang;
+  kind: string;
+  e?: Entry;
+}
+const { lang, kind, e } = Astro.props;
+---
+
+<table class="stack caps">
+  <thead>
+    <tr>
+      <th scope="col">{t(lang, 'capability')}</th>
+      <th scope="col">{t(lang, 'state')}</th>
+      <th scope="col">{t(lang, 'detail')}</th>
+    </tr>
+  </thead>
+  <tbody>
+    {
+      capabilities(kind, e).map((c) => (
+        <tr>
+          <th scope="row">{c.title[lang]}</th>
+          <td>
+            <State lang={lang} state={c.state} />
+          </td>
+          <td>
+            {c[lang]}{' '}
+            {c.uses.map((u, i) => (
+              <>
+                {i > 0 && ', '}
+                <a href={functionUrl(lang, u)}>
+                  <code>{u}</code>
+                </a>
+              </>
+            ))}
+          </td>
+        </tr>
+      ))
+    }
+  </tbody>
+</table>
+
+<style>
+  .caps tbody th {
+    width: 25%;
+    font-weight: 700;
+    color: var(--ink-title);
+  }
+  .caps td:nth-child(2) {
+    width: 12.5rem;
+  }
+</style>

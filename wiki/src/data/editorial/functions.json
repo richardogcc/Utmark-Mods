@@ -1,0 +1,2534 @@
+{
+ "events.on": {
+  "en": {
+   "lead": "Runs your function every time an event happens. It is how a script finds out about the game: you register at the top of the file and the engine calls you.",
+   "errors": [
+    "The event does not exist, is private, or belongs to the other side.",
+    "It is called outside the loading of the file, for example inside another callback.",
+    "The script already has 32 subscriptions."
+   ]
+  },
+  "es": {
+   "lead": "Ejecuta tu función cada vez que ocurre un evento. Es la manera en que un script se entera del juego: te suscribes al principio del archivo y el motor te llama.",
+   "errors": [
+    "El evento no existe, es privado o pertenece al otro lado.",
+    "Se llama fuera de la carga del archivo, por ejemplo dentro de otro callback.",
+    "El script ya tiene 32 suscripciones."
+   ]
+  },
+  "code": [
+   "utmark.events.on(\"core:fish.caught\", function(e)",
+   "    utmark.log.info(\"caught \" .. e.fish .. \", \" .. e.grams .. \" g\")",
+   "end)"
+  ]
+ },
+ "events.cancel": {
+  "en": {
+   "lead": "Vetoes the extra yield that mods give when somebody gathers. The yield of the game itself is never touched.",
+   "errors": [
+    "It is called in any other event than gather.before_bonus."
+   ],
+   "none": "Always true inside its events; anywhere else it stops the script."
+  },
+  "es": {
+   "lead": "Veta el rendimiento extra que dan los mods cuando alguien recolecta. El rendimiento propio del juego no se toca nunca.",
+   "errors": [
+    "Se llama en un evento que no es gather.before_bonus."
+   ],
+   "none": "Siempre true dentro de sus eventos; en cualquier otro sitio detiene el script."
+  },
+  "code": [
+   "utmark.events.on(\"gather.before_bonus\", function(e)",
+   "    if e.item == \"core:stick\" then utmark.events.cancel() end",
+   "end, 10)"
+  ]
+ },
+ "time.after": {
+  "en": {
+   "lead": "Runs your function once, some ticks from now. There are 30 ticks in a second.",
+   "errors": [
+    "16 timers are already waiting, or the ticks are outside 1…2592000."
+   ]
+  },
+  "es": {
+   "lead": "Ejecuta tu función una vez, dentro de unos ticks. Un segundo tiene 30 ticks.",
+   "errors": [
+    "Ya hay 16 temporizadores esperando, o los ticks están fuera de 1…2592000."
+   ]
+  },
+  "code": [
+   "utmark.events.on(\"world.start\", function()",
+   "    utmark.time.after(90, function() utmark.log.info(\"three seconds later\") end)",
+   "end)"
+  ]
+ },
+ "time.every": {
+  "en": {
+   "lead": "Runs your function again and again, with the same number of ticks between two runs. The first comes after one interval.",
+   "errors": [
+    "16 timers are already waiting, or the ticks are outside 1…2592000."
+   ]
+  },
+  "es": {
+   "lead": "Ejecuta tu función una y otra vez, con los mismos ticks entre una y la siguiente. La primera llega tras un intervalo.",
+   "errors": [
+    "Ya hay 16 temporizadores esperando, o los ticks están fuera de 1…2592000."
+   ]
+  },
+  "code": [
+   "local minutes = 0",
+   "utmark.time.every(1800, function()",
+   "    minutes = minutes + 1",
+   "    utmark.log.info(minutes .. \" minutes of play\")",
+   "end)"
+  ]
+ },
+ "time.cancel": {
+  "en": {
+   "lead": "Removes a timer that has not run yet, or stops one that repeats.",
+   "params": {
+    "timer": "The number returned by time.after or time.every"
+   },
+   "none": "False when the timer is gone: it ran already or was cancelled."
+  },
+  "es": {
+   "lead": "Quita un temporizador que aún no se ha ejecutado, o detiene uno que se repite.",
+   "params": {
+    "timer": "El número que devolvió time.after o time.every"
+   },
+   "none": "False si el temporizador ya no está: se ejecutó o se canceló."
+  },
+  "code": [
+   "local count, clock = 0, nil",
+   "clock = utmark.time.every(30, function()",
+   "    count = count + 1",
+   "    if count == 10 then utmark.time.cancel(clock) end",
+   "end)"
+  ]
+ },
+ "time.tick": {
+  "en": {
+   "lead": "How many ticks your script has been running in this session. It starts at 0 each time a world opens, so it is good for measuring, not for dates."
+  },
+  "es": {
+   "lead": "Cuántos ticks lleva tu script en esta sesión. Empieza en 0 cada vez que se abre un mundo: sirve para medir, no para fechas."
+  },
+  "code": [
+   "local last = -300",
+   "utmark.events.on(\"core:inventory.changed\", function(e)",
+   "    if utmark.time.tick() - last < 300 then return end",
+   "    last = utmark.time.tick()",
+   "    utmark.log.info(\"a bag changed; quiet for ten seconds\")",
+   "end)"
+  ]
+ },
+ "localization.language": {
+  "en": {
+   "lead": "The language that the player has chosen: \"en\" or \"es\"."
+  },
+  "es": {
+   "lead": "El idioma que ha elegido el jugador: \"en\" o \"es\"."
+  },
+  "code": [
+   "utmark.events.on(\"world.start\", function()",
+   "    utmark.log.info(\"language: \" .. utmark.localization.language())",
+   "end)"
+  ]
+ },
+ "mods.context": {
+  "en": {
+   "lead": "Tells which side this copy of the script runs on. A shared mod runs twice, once on each side, and asks this to know which one it is."
+  },
+  "es": {
+   "lead": "Dice en qué lado se ejecuta esta copia del script. Un mod compartido se ejecuta dos veces, una en cada lado, y pregunta esto para saber cuál es."
+  },
+  "code": [
+   "if utmark.mods.context() == \"server\" then",
+   "    utmark.events.on(\"world.day\", function(e) utmark.log.info(\"day \" .. e.day) end)",
+   "end"
+  ]
+ },
+ "mods.setting": {
+  "en": {
+   "lead": "Reads an option that you declared in lua.json. The player changes it from the game without touching your files.",
+   "params": {
+    "key": "The name of the option in settings"
+   },
+   "errors": [
+    "lua.json does not declare that option."
+   ],
+   "none": "Always a value: the default of lua.json while nobody changes it."
+  },
+  "es": {
+   "lead": "Lee una opción que declaraste en lua.json. El jugador la cambia desde el juego sin tocar tus archivos.",
+   "params": {
+    "key": "El nombre de la opción en settings"
+   },
+   "errors": [
+    "lua.json no declara esa opción."
+   ],
+   "none": "Siempre un valor: el de lua.json mientras nadie lo cambie."
+  },
+  "code": [
+   "-- lua.json: \"settings\": {\"every_s\": 20}",
+   "utmark.time.every(utmark.mods.setting(\"every_s\") * 30, function()",
+   "    utmark.log.info(\"still here\")",
+   "end)"
+  ]
+ },
+ "log.info": {
+  "en": {
+   "lead": "Writes a line in the log of the game, with the name of your mod in front. It is the simplest way to see what a script does.",
+   "params": {
+    "text": "Up to 128 bytes on the server and 96 on the client, in one line, without < or >"
+   },
+   "none": "False when it was too soon: 8 actions a tick on the server; one line every three seconds on the client, counted together with ui.notify.",
+   "errors": [
+    "The text is too long or holds a line break or a mark."
+   ]
+  },
+  "es": {
+   "lead": "Escribe una línea en el registro del juego, con el nombre de tu mod delante. Es la forma más sencilla de ver qué hace un script.",
+   "params": {
+    "text": "Hasta 128 bytes en el servidor y 96 en el cliente, en una línea, sin < ni >"
+   },
+   "none": "False si era demasiado pronto: 8 acciones por tick en el servidor; una línea cada tres segundos en el cliente, contada junto con ui.notify.",
+   "errors": [
+    "El texto es demasiado largo o contiene un salto de línea o un signo prohibido."
+   ]
+  },
+  "code": [
+   "utmark.events.on(\"world.start\", function() utmark.log.info(\"ready\") end)"
+  ]
+ },
+ "ui.notify": {
+  "en": {
+   "lead": "Shows a short notice. From the server everybody in the world reads it; from the client, only the local player.",
+   "params": {
+    "text": "In one line, without < or >: 128 bytes on the server, 96 on the client"
+   },
+   "none": "False when it is too soon: one every 5 seconds on the server, one every 3 on the client.",
+   "errors": [
+    "The text is too long or holds a line break or a mark."
+   ]
+  },
+  "es": {
+   "lead": "Muestra un aviso breve. Desde el servidor lo lee todo el mundo; desde el cliente, solo el jugador local.",
+   "params": {
+    "text": "En una línea, sin < ni >: 128 bytes en el servidor y 96 en el cliente"
+   },
+   "none": "False si es demasiado pronto: uno cada 5 segundos en el servidor, uno cada 3 en el cliente.",
+   "errors": [
+    "El texto es demasiado largo o contiene un salto de línea o un signo prohibido."
+   ]
+  },
+  "code": [
+   "utmark.events.on(\"world.season\", function(e)",
+   "    utmark.ui.notify(\"The season turns: \" .. e.season)",
+   "end)"
+  ]
+ },
+ "ui.indicator": {
+  "en": {
+   "lead": "Keeps one line of text on the screen until you change it. Empty text removes it.",
+   "params": {
+    "text": "Up to 96 bytes in one line, without < or >"
+   },
+   "errors": [
+    "The text is too long or holds a line break or a mark."
+   ],
+   "none": "Always true. A text that does not fit stops the script."
+  },
+  "es": {
+   "lead": "Mantiene una línea de texto en la pantalla hasta que la cambies. Un texto vacío la quita.",
+   "params": {
+    "text": "Hasta 96 bytes en una línea, sin < ni >"
+   },
+   "errors": [
+    "El texto es demasiado largo o contiene un salto de línea o un signo prohibido."
+   ],
+   "none": "Siempre true. Un texto que no cabe detiene el script."
+  },
+  "code": [
+   "utmark.events.on(\"world.start\", function()",
+   "    utmark.ui.indicator(\"Day \" .. utmark.world.day() + 1)",
+   "end)"
+  ]
+ },
+ "storage.get": {
+  "en": {
+   "lead": "Reads a value that your mod kept. Without a scope it reads the data of the world on the server, and those of the profile on the client.",
+   "none": "Nil when nothing was kept under that key. The usual way to give a first value is storage.get(key) or 0.",
+   "errors": [
+    "It is called before world.start, or for a player who has left."
+   ]
+  },
+  "es": {
+   "lead": "Lee un valor que guardó tu mod. Sin ámbito, lee los datos del mundo en el servidor y los del perfil en el cliente.",
+   "none": "Nil si no hay nada guardado con esa clave. Lo habitual para dar un primer valor es storage.get(clave) or 0.",
+   "errors": [
+    "Se llama antes de world.start, o para un jugador que se ha ido."
+   ]
+  },
+  "code": [
+   "utmark.events.on(\"core:player.spawned\", function(e)",
+   "    local visits = utmark.storage.get(\"visits\", e.player) or 0",
+   "    utmark.log.info(\"visits so far: \" .. visits)",
+   "end)"
+  ]
+ },
+ "storage.set": {
+  "en": {
+   "lead": "Keeps a value. On the server it is saved with the world, or with the character if you pass a player; on the client, in a file of this computer.",
+   "params": {
+    "value": "A whole number, a boolean, up to 256 bytes of text, or a table of them. No decimals"
+   },
+   "none": "False when the script has used its 32 writes of the tick, or inside recipes.timing.",
+   "errors": [
+    "The value has decimals, is too deep or does not fit in 64 keys and 4096 bytes.",
+    "It is called before world.start, while the world is being saved, or for a player who has left."
+   ]
+  },
+  "es": {
+   "lead": "Guarda un valor. En el servidor se guarda con el mundo, o con el personaje si pasas un jugador; en el cliente, en un archivo de este equipo.",
+   "params": {
+    "value": "Un número entero, un booleano, hasta 256 bytes de texto o una tabla de ellos. Sin decimales"
+   },
+   "none": "False si el script ha gastado sus 32 escrituras del tick, o dentro de recipes.timing.",
+   "errors": [
+    "El valor tiene decimales, es demasiado profundo o no cabe en 64 claves y 4096 bytes.",
+    "Se llama antes de world.start, mientras se guarda el mundo o para un jugador que se ha ido."
+   ]
+  },
+  "code": [
+   "utmark.events.on(\"core:player.spawned\", function(e)",
+   "    local visits = utmark.storage.get(\"visits\", e.player) or 0",
+   "    utmark.storage.set(\"visits\", visits + 1, e.player)",
+   "end)"
+  ]
+ },
+ "storage.remove": {
+  "en": {
+   "lead": "Forgets a key. It is not an error if there was nothing.",
+   "none": "False when the script has used its 32 writes of the tick, or inside recipes.timing.",
+   "errors": [
+    "The same as storage.set."
+   ]
+  },
+  "es": {
+   "lead": "Olvida una clave. No es un error si no había nada.",
+   "none": "False si el script ha gastado sus 32 escrituras del tick, o dentro de recipes.timing.",
+   "errors": [
+    "Los mismos que storage.set."
+   ]
+  },
+  "code": [
+   "utmark.events.on(\"world.season\", function()",
+   "    utmark.storage.remove(\"harvest_day\")",
+   "end)"
+  ]
+ },
+ "world.day": {
+  "en": {
+   "lead": "How many whole days have passed in the world. The first day is 0, so add one to show it."
+  },
+  "es": {
+   "lead": "Cuántos días enteros han pasado en el mundo. El primer día es el 0: suma uno para enseñarlo."
+  },
+  "code": [
+   "utmark.events.on(\"core:flora.gathered\", function()",
+   "    utmark.log.info(\"gathering on day \" .. utmark.world.day() + 1)",
+   "end)"
+  ]
+ },
+ "world.season": {
+  "en": {
+   "lead": "The id of the season: core:season.vetr is winter and core:season.sumar is summer."
+  },
+  "es": {
+   "lead": "El id de la estación: core:season.vetr es el invierno y core:season.sumar, el verano."
+  },
+  "code": [
+   "utmark.events.on(\"world.day\", function()",
+   "    if utmark.world.season() == \"core:season.vetr\" then utmark.log.info(\"a winter day\") end",
+   "end)"
+  ]
+ },
+ "weather.rain": {
+  "en": {
+   "lead": "How hard it rains or snows at the origin of the world, from 0 to 1000. It is the oldest of these functions: weather.at tells the weather of the place that matters to you."
+  },
+  "es": {
+   "lead": "Con cuánta fuerza llueve o nieva en el origen del mundo, de 0 a 1000. Es la más antigua de estas funciones: weather.at dice el tiempo del lugar que te interesa."
+  },
+  "code": [
+   "utmark.events.on(\"world.dawn\", function()",
+   "    if utmark.weather.rain() > 300 then utmark.log.info(\"a wet morning\") end",
+   "end)"
+  ]
+ },
+ "players.name": {
+  "en": {
+   "lead": "The name that others see. It can change at any time: never use it as a key for your data.",
+   "none": "Empty text while the name is not known. On the client it only answers for the local player, and returns false for the rest.",
+   "errors": [
+    "On the server, a player who has left."
+   ]
+  },
+  "es": {
+   "lead": "El nombre que ven los demás. Puede cambiar en cualquier momento: no lo uses nunca como clave de tus datos.",
+   "none": "Texto vacío mientras no se conoce el nombre. En el cliente solo responde por el jugador local, y devuelve false por los demás.",
+   "errors": [
+    "En el servidor, un jugador que se ha ido."
+   ]
+  },
+  "code": [
+   "utmark.events.on(\"core:player.spawned\", function(e)",
+   "    utmark.ui.notify(utmark.players.name(e.player) .. \" has arrived\")",
+   "end)"
+  ]
+ },
+ "players.health": {
+  "en": {
+   "lead": "The health of a player, in thousandths of a point: 100000 is full.",
+   "none": "Nil when the vital signs are not available.",
+   "errors": [
+    "A player who has left."
+   ]
+  },
+  "es": {
+   "lead": "La salud de un jugador, en milésimas de punto: 100000 es la salud completa.",
+   "none": "Nil si no hay constantes vitales.",
+   "errors": [
+    "Un jugador que se ha ido."
+   ]
+  },
+  "code": [
+   "utmark.events.on(\"core:fauna.bit\", function(e)",
+   "    local health = utmark.players.health(e.player) or 0",
+   "    if health < 25000 then utmark.players.notify(e.player, \"Get away from it!\") end",
+   "end)"
+  ]
+ },
+ "items.exists": {
+  "en": {
+   "lead": "Whether an item with that id exists in this world. Useful before naming an item of another mod."
+  },
+  "es": {
+   "lead": "Si existe en este mundo un objeto con ese id. Útil antes de nombrar un objeto de otro mod."
+  },
+  "code": [
+   "utmark.events.on(\"world.start\", function()",
+   "    if utmark.items.exists(\"core:mead\") then utmark.log.info(\"there is mead\") end",
+   "end)"
+  ]
+ },
+ "inventory.count": {
+  "en": {
+   "lead": "How many units of an item a player carries in the bag.",
+   "errors": [
+    "No item has that id, or the player has left."
+   ]
+  },
+  "es": {
+   "lead": "Cuántas unidades de un objeto lleva un jugador en la bolsa.",
+   "errors": [
+    "Ningún objeto tiene ese id, o el jugador se ha ido."
+   ]
+  },
+  "code": [
+   "utmark.events.on(\"core:inventory.changed\", function(e)",
+   "    if utmark.inventory.count(e.player, \"core:stick\") >= 20 then",
+   "        utmark.players.notify(e.player, \"Enough wood for a fire\")",
+   "    end",
+   "end)"
+  ]
+ },
+ "inventory.give": {
+  "en": {
+   "lead": "Puts items in the bag of a player: goods of the game or of your own pack.",
+   "params": {
+    "count": "From 1 to 16"
+   },
+   "none": "False when the bag has no room, the item is from another mod, inside core:inventory.changed and recipes.timing, or when the 8 actions of the tick are spent.",
+   "errors": [
+    "No item has that id, the count is outside 1…16, or the player has left."
+   ]
+  },
+  "es": {
+   "lead": "Pone objetos en la bolsa de un jugador: del juego o de tu propio paquete.",
+   "params": {
+    "count": "De 1 a 16"
+   },
+   "none": "False si no cabe en la bolsa, si el objeto es de otro mod, dentro de core:inventory.changed y de recipes.timing, o si se han gastado las 8 acciones del tick.",
+   "errors": [
+    "Ningún objeto tiene ese id, la cantidad está fuera de 1…16 o el jugador se ha ido."
+   ]
+  },
+  "code": [
+   "utmark.events.on(\"core:fish.caught\", function(e)",
+   "    if e.record then utmark.inventory.give(e.player, \"core:mead\", 1) end",
+   "end)"
+  ]
+ },
+ "status.apply": {
+  "en": {
+   "lead": "Gives a timed effect to a player: one of the game or one of your own pack.",
+   "none": "False when the effect does not exist or is from another mod, inside core:effect.applied and recipes.timing, or when the 8 actions of the tick are spent.",
+   "errors": [
+    "A player who has left."
+   ]
+  },
+  "es": {
+   "lead": "Da un efecto temporal a un jugador: uno del juego o uno de tu propio paquete.",
+   "none": "False si el efecto no existe o es de otro mod, dentro de core:effect.applied y de recipes.timing, o si se han gastado las 8 acciones del tick.",
+   "errors": [
+    "Un jugador que se ha ido."
+   ]
+  },
+  "code": [
+   "utmark.events.on(\"player.respawn\", function(e)",
+   "    utmark.status.apply(e.player, \"core:chilled\")",
+   "end)"
+  ]
+ },
+ "economy.exchange": {
+  "en": {
+   "lead": "Exchanges one unit for another with the player who has just traded. inventory.swap does the same with lists.",
+   "params": {
+    "paid": "Id of what the player gives",
+    "received": "Id of what the player gets"
+   },
+   "none": "False when the player lacks the item, the other does not fit, or one of them is from another mod or cannot be stacked.",
+   "errors": [
+    "It is called outside core:settlement.traded, or for a player who is not the one trading."
+   ]
+  },
+  "es": {
+   "lead": "Cambia una unidad por otra con el jugador que acaba de comerciar. inventory.swap hace lo mismo con listas.",
+   "params": {
+    "paid": "Id de lo que entrega el jugador",
+    "received": "Id de lo que recibe el jugador"
+   },
+   "none": "False si al jugador le falta el objeto, el otro no cabe, o alguno es de otro mod o no se apila.",
+   "errors": [
+    "Se llama fuera de core:settlement.traded, o para un jugador que no es el que comercia."
+   ]
+  },
+  "code": [
+   "utmark.events.on(\"core:settlement.traded\", function(e)",
+   "    utmark.economy.exchange(e.player, \"core:bark\", \"core:cordage\")",
+   "end)"
+  ]
+ },
+ "fishing.bonus": {
+  "en": {
+   "lead": "Adds six ticks to the time to pull. fishing.window lets you choose how many.",
+   "errors": [
+    "It is called outside fish.before_bite, or for another player."
+   ],
+   "none": "Always true inside its event; anywhere else it stops the script."
+  },
+  "es": {
+   "lead": "Añade seis ticks al tiempo para tirar. fishing.window te deja elegir cuántos.",
+   "errors": [
+    "Se llama fuera de fish.before_bite, o para otro jugador."
+   ],
+   "none": "Siempre true dentro de su evento; en cualquier otro sitio detiene el script."
+  },
+  "code": [
+   "utmark.events.on(\"fish.before_bite\", function(e)",
+   "    utmark.fishing.bonus(e.player)",
+   "end)"
+  ]
+ },
+ "events.once": {
+  "en": {
+   "lead": "Like events.on, but only the first time. The subscription is closed before your function runs.",
+   "errors": [
+    "Same rules as events.on: a public event of this side, while the file loads, at most 32."
+   ]
+  },
+  "es": {
+   "lead": "Como events.on, pero solo la primera vez. La suscripción se cierra antes de ejecutar tu función.",
+   "errors": [
+    "Las mismas reglas que events.on: un evento público de este lado, durante la carga del archivo y 32 como máximo."
+   ]
+  },
+  "code": [
+   "utmark.events.once(\"core:player.joined\", function(e)",
+   "    utmark.log.info(\"the first player is \" .. utmark.players.name(e.player))",
+   "end)"
+  ]
+ },
+ "events.off": {
+  "en": {
+   "lead": "Closes a subscription. Keep the number that events.on returned.",
+   "params": {
+    "id": "The number returned by events.on, once or filter"
+   },
+   "none": "False when it was closed already or the number is not one of yours."
+  },
+  "es": {
+   "lead": "Cierra una suscripción. Guarda el número que devolvió events.on.",
+   "params": {
+    "id": "El número que devolvió events.on, once o filter"
+   },
+   "none": "False si ya estaba cerrada o el número no es tuyo."
+  },
+  "code": [
+   "local first",
+   "first = utmark.events.on(\"core:flora.gathered\", function(e)",
+   "    utmark.log.info(\"one plant is enough\")",
+   "    utmark.events.off(first)",
+   "end)"
+  ]
+ },
+ "events.filter": {
+  "en": {
+   "lead": "Runs your function only when one field of the event has exactly the value you want. It is cheaper than looking at it yourself: the calls that do not match never reach your script.",
+   "params": {
+    "key": "The field of the event to look at",
+    "value": "The exact value it must have"
+   },
+   "errors": [
+    "The value is a table, or the field name is not a plain lowercase name.",
+    "The same rules as events.on."
+   ]
+  },
+  "es": {
+   "lead": "Ejecuta tu función solo cuando un campo del evento tiene exactamente el valor que quieres. Cuesta menos que mirarlo tú: las llamadas que no coinciden no llegan a tu script.",
+   "params": {
+    "key": "El campo del evento que se mira",
+    "value": "El valor exacto que debe tener"
+   },
+   "errors": [
+    "El valor es una tabla, o el nombre del campo no es un nombre sencillo en minúsculas.",
+    "Las mismas reglas que events.on."
+   ]
+  },
+  "code": [
+   "utmark.events.filter(\"core:craft.completed\", \"recipe\", \"core:stone_axe\", function(e)",
+   "    utmark.log.info(\"player \" .. e.player .. \" made a stone axe\")",
+   "end)"
+  ]
+ },
+ "mods.api": {
+  "en": {
+   "lead": "The version of the API that your lua.json asks for."
+  },
+  "es": {
+   "lead": "La versión de la API que pide tu lua.json."
+  },
+  "code": [
+   "utmark.events.on(\"mod.load\", function() utmark.log.info(\"API \" .. utmark.mods.api()) end)"
+  ]
+ },
+ "mods.supports": {
+  "en": {
+   "lead": "Asks whether a function can be called here: it exists in your version of the API, belongs to this side, and you have its permission.",
+   "params": {
+    "name": "Name of the function, without utmark."
+   },
+   "none": "False for a function that does not exist, too."
+  },
+  "es": {
+   "lead": "Pregunta si aquí se puede llamar a una función: existe en tu versión de la API, es de este lado y tienes su permiso.",
+   "params": {
+    "name": "Nombre de la función, sin utmark."
+   },
+   "none": "También da false para una función que no existe."
+  },
+  "code": [
+   "if utmark.mods.supports(\"ui.panel\") then",
+   "    utmark.events.on(\"world.start\", function()",
+   "        utmark.ui.panel(\"Hello\", {\"The panel is available\"})",
+   "    end)",
+   "end"
+  ]
+ },
+ "random.integer": {
+  "en": {
+   "lead": "A whole number between two others, both included. The same world, mod and key always give the same number, so put something that changes in the key.",
+   "errors": [
+    "low is greater than high, or one of them is beyond ±1000000000."
+   ]
+  },
+  "es": {
+   "lead": "Un número entero entre otros dos, ambos incluidos. El mismo mundo, mod y clave dan siempre el mismo número: pon en la clave algo que cambie.",
+   "errors": [
+    "low es mayor que high, o alguno pasa de ±1000000000."
+   ]
+  },
+  "code": [
+   "utmark.events.on(\"world.day\", function(e)",
+   "    local gift = utmark.random.integer(\"gift:\" .. e.day, 1, 6)",
+   "    utmark.log.info(\"today the die says \" .. gift)",
+   "end)"
+  ]
+ },
+ "random.unit": {
+  "en": {
+   "lead": "A number with decimals, from 0 up to but not including 1. It depends only on the world, your mod and the key."
+  },
+  "es": {
+   "lead": "Un número con decimales, de 0 hasta 1 sin llegar a él. Solo depende del mundo, de tu mod y de la clave."
+  },
+  "code": [
+   "utmark.events.on(\"world.day\", function(e)",
+   "    local luck = utmark.random.unit(\"luck:\" .. e.day)",
+   "    if luck > 0.9 then utmark.log.info(\"a lucky day\") end",
+   "end)"
+  ]
+ },
+ "random.chance": {
+  "en": {
+   "lead": "Decides whether something happens, with a probability in thousandths: 250 is one time in four.",
+   "params": {
+    "permille": "From 0 (never) to 1000 (always)"
+   },
+   "errors": [
+    "permille is outside 0…1000."
+   ]
+  },
+  "es": {
+   "lead": "Decide si algo ocurre, con una probabilidad en milésimas: 250 es una vez de cada cuatro.",
+   "params": {
+    "permille": "De 0 (nunca) a 1000 (siempre)"
+   },
+   "errors": [
+    "permille está fuera de 0…1000."
+   ]
+  },
+  "code": [
+   "local gathered = 0",
+   "utmark.events.on(\"gather.reward\", function(e)",
+   "    gathered = gathered + 1",
+   "    if utmark.random.chance(\"extra:\" .. utmark.time.calendar().ms .. \":\" .. gathered, 250) then",
+   "        utmark.inventory.give(e.player, e.item, 1)",
+   "    end",
+   "end)"
+  ]
+ },
+ "random.pick": {
+  "en": {
+   "lead": "One value of a list.",
+   "params": {
+    "list": "From 1 to 32 values, without gaps"
+   },
+   "errors": [
+    "The list is empty or has gaps."
+   ]
+  },
+  "es": {
+   "lead": "Un valor de una lista.",
+   "params": {
+    "list": "De 1 a 32 valores, sin huecos"
+   },
+   "errors": [
+    "La lista está vacía o tiene huecos."
+   ]
+  },
+  "code": [
+   "local gifts = {\"core:stick\", \"core:stone\", \"core:bark\"}",
+   "utmark.events.on(\"player.day\", function(e)",
+   "    local item = utmark.random.pick(\"gift:\" .. e.day .. \":\" .. e.player, gifts)",
+   "    utmark.inventory.give(e.player, item, 1)",
+   "end)"
+  ]
+ },
+ "random.weighted": {
+  "en": {
+   "lead": "Chooses a position of a list where each place has its own weight. A weight of 3 comes out three times as often as a weight of 1.",
+   "params": {
+    "weights": "Whole numbers from 0 to 1000000, up to 32"
+   },
+   "errors": [
+    "Every weight is 0, or one of them is outside the range."
+   ]
+  },
+  "es": {
+   "lead": "Elige una posición de una lista en la que cada lugar tiene su peso. Un peso de 3 sale el triple de veces que un peso de 1.",
+   "params": {
+    "weights": "Números enteros de 0 a 1000000, hasta 32"
+   },
+   "errors": [
+    "Todos los pesos son 0, o alguno está fuera del intervalo."
+   ]
+  },
+  "code": [
+   "local prizes = {\"core:stick\", \"core:amber\"}",
+   "utmark.events.on(\"player.day\", function(e)",
+   "    local i = utmark.random.weighted(\"prize:\" .. e.day .. \":\" .. e.player, {9, 1})",
+   "    utmark.inventory.give(e.player, prizes[i], 1)",
+   "end)"
+  ]
+ },
+ "random.shuffle": {
+  "en": {
+   "lead": "A copy of a list in another order. The list you pass stays as it was.",
+   "params": {
+    "list": "From 1 to 32 values, without gaps"
+   },
+   "errors": [
+    "The list is empty or has gaps."
+   ]
+  },
+  "es": {
+   "lead": "Una copia de una lista en otro orden. La lista que pasas queda como estaba.",
+   "params": {
+    "list": "De 1 a 32 valores, sin huecos"
+   },
+   "errors": [
+    "La lista está vacía o tiene huecos."
+   ]
+  },
+  "code": [
+   "utmark.events.on(\"world.day\", function(e)",
+   "    local order = utmark.random.shuffle(\"order:\" .. e.day, {\"sea\", \"hill\", \"forest\"})",
+   "    utmark.log.info(\"first the \" .. order[1])",
+   "end)"
+  ]
+ },
+ "storage.patch": {
+  "en": {
+   "lead": "Changes several keys together: either all of them are kept or none is. It counts as a single write.",
+   "params": {
+    "values": "A table with up to 32 keys and their values"
+   },
+   "none": "False when the script has used its 32 writes of the tick, or inside recipes.timing.",
+   "errors": [
+    "One of the values cannot be kept. None of the others is changed."
+   ]
+  },
+  "es": {
+   "lead": "Cambia varias claves a la vez: o se guardan todas o ninguna. Cuenta como una sola escritura.",
+   "params": {
+    "values": "Una tabla con hasta 32 claves y sus valores"
+   },
+   "none": "False si el script ha gastado sus 32 escrituras del tick, o dentro de recipes.timing.",
+   "errors": [
+    "Alguno de los valores no se puede guardar. No se cambia ninguno de los demás."
+   ]
+  },
+  "code": [
+   "utmark.events.on(\"core:fish.caught\", function(e)",
+   "    utmark.storage.patch({last_fish = e.fish, last_grams = e.grams}, e.player)",
+   "end)"
+  ]
+ },
+ "players.list": {
+  "en": {
+   "lead": "The players that are in the world now, by their session id."
+  },
+  "es": {
+   "lead": "Los jugadores que están ahora en el mundo, por su id de sesión."
+  },
+  "code": [
+   "utmark.events.on(\"world.night\", function()",
+   "    local here = utmark.players.list()",
+   "    for i = 1, #here do utmark.players.notify(here[i], \"Night falls\") end",
+   "end)"
+  ]
+ },
+ "players.get": {
+  "en": {
+   "lead": "Where a player is and what they are doing.",
+   "none": "Nil when the player is not in the world."
+  },
+  "es": {
+   "lead": "Dónde está un jugador y qué está haciendo.",
+   "none": "Nil si el jugador no está en el mundo."
+  },
+  "code": [
+   "utmark.events.on(\"core:player.spawned\", function(e)",
+   "    local who = utmark.players.get(e.player)",
+   "    if who then utmark.log.info(\"in \" .. who.region .. \", \" .. who.y // 1 .. \" m high\") end",
+   "end)"
+  ]
+ },
+ "survival.get": {
+  "en": {
+   "lead": "The vital signs of a player. Everything goes from 0 to 100000 except the felt temperature, which is in thousandths of a degree.",
+   "none": "Nil when the player is away or has no vital signs."
+  },
+  "es": {
+   "lead": "Las constantes vitales de un jugador. Todo va de 0 a 100000 menos la sensación térmica, que está en milésimas de grado.",
+   "none": "Nil si el jugador no está o no tiene constantes vitales."
+  },
+  "code": [
+   "utmark.events.on(\"player.warmth\", function(e)",
+   "    local v = utmark.survival.get(e.player)",
+   "    if v and v.wetness > 50000 then utmark.players.notify(e.player, \"Dry yourself by a fire\") end",
+   "end)"
+  ]
+ },
+ "status.list": {
+  "en": {
+   "lead": "The effects that a player has now, with their stacks and the time left.",
+   "none": "Nil when the player is away. An empty list when there is no effect."
+  },
+  "es": {
+   "lead": "Los efectos que tiene ahora un jugador, con sus acumulaciones y el tiempo que les queda.",
+   "none": "Nil si el jugador no está. Una lista vacía si no tiene efectos."
+  },
+  "code": [
+   "utmark.events.on(\"core:bed.slept\", function(e)",
+   "    local now = utmark.status.list(e.player) or {}",
+   "    for i = 1, #now do utmark.log.info(now[i].id .. \" x\" .. now[i].stacks) end",
+   "end)"
+  ]
+ },
+ "combat.weapon": {
+  "en": {
+   "lead": "How hard the player hits with what they have in hand. An empty hand counts as a fist.",
+   "none": "Nil when the player is not in the world."
+  },
+  "es": {
+   "lead": "Con cuánta fuerza golpea el jugador con lo que lleva en la mano. Una mano vacía cuenta como puño.",
+   "none": "Nil si el jugador no está en el mundo."
+  },
+  "code": [
+   "utmark.events.on(\"core:combat.equipped\", function(e)",
+   "    local w = utmark.combat.weapon(e.player)",
+   "    if w then utmark.log.info(\"damage \" .. w.damage // 1000 .. \", reach \" .. w.reach_mm .. \" mm\") end",
+   "end)"
+  ]
+ },
+ "inventory.summary": {
+  "en": {
+   "lead": "How loaded a player is: weight, the most they can carry, and free places.",
+   "none": "Nil when the player is not in the world."
+  },
+  "es": {
+   "lead": "Lo cargado que va un jugador: peso, lo máximo que puede llevar y huecos libres.",
+   "none": "Nil si el jugador no está en el mundo."
+  },
+  "code": [
+   "utmark.events.on(\"core:inventory.changed\", function(e)",
+   "    local bag = utmark.inventory.summary(e.player)",
+   "    if bag and bag.free == 0 then utmark.players.notify(e.player, \"Your bag is full\") end",
+   "end)"
+  ]
+ },
+ "inventory.slot": {
+  "en": {
+   "lead": "What is in one place of the bag. The first is number 1.",
+   "params": {
+    "slot": "From 1 to the number of places"
+   },
+   "none": "Nil when that place is empty or does not exist, or the player is away."
+  },
+  "es": {
+   "lead": "Lo que hay en un hueco de la bolsa. El primero es el número 1.",
+   "params": {
+    "slot": "De 1 al número de huecos"
+   },
+   "none": "Nil si ese hueco está vacío o no existe, o el jugador no está."
+  },
+  "code": [
+   "utmark.events.on(\"core:player.spawned\", function(e)",
+   "    local first = utmark.inventory.slot(e.player, 1)",
+   "    if first then utmark.log.info(first.count .. \" x \" .. first.item) end",
+   "end)"
+  ]
+ },
+ "inventory.swap": {
+  "en": {
+   "lead": "Exchanges goods with the player who has just traded, all or nothing. The price and what they get are two lists.",
+   "params": {
+    "paid": "Up to 8 rows {item, count} that the player gives",
+    "received": "Up to 8 rows {item, count} that the player gets"
+   },
+   "none": "False outside core:settlement.traded, for another player, when something is missing or does not fit, or with goods of other mods, worn or not stackable."
+  },
+  "es": {
+   "lead": "Cambia mercancías con el jugador que acaba de comerciar, todo o nada. El precio y lo que recibe son dos listas.",
+   "params": {
+    "paid": "Hasta 8 filas {item, count} que entrega el jugador",
+    "received": "Hasta 8 filas {item, count} que recibe el jugador"
+   },
+   "none": "False fuera de core:settlement.traded, para otro jugador, si falta algo o no cabe, o con objetos de otros mods, gastados o que no se apilan."
+  },
+  "code": [
+   "utmark.events.on(\"core:settlement.traded\", function(e)",
+   "    utmark.inventory.swap(e.player,",
+   "        {{item = \"core:bark\", count = 2}},",
+   "        {{item = \"core:cordage\", count = 1}})",
+   "end)"
+  ]
+ },
+ "inventory.remove": {
+  "en": {
+   "lead": "Takes items of your own pack from the bag of the player of the event.",
+   "params": {
+    "item": "Id of an item of your pack that can be stacked",
+    "count": "From 1 to 16"
+   },
+   "none": "False when there are not enough, the item is not yours or cannot be stacked, the player is not the one of the event, or inside core:inventory.changed.",
+   "errors": [
+    "A player who has left."
+   ]
+  },
+  "es": {
+   "lead": "Quita objetos de tu propio paquete de la bolsa del jugador del evento.",
+   "params": {
+    "item": "Id de un objeto de tu paquete que se pueda apilar",
+    "count": "De 1 a 16"
+   },
+   "none": "False si no hay suficientes, el objeto no es tuyo o no se puede apilar, el jugador no es el del evento o dentro de core:inventory.changed.",
+   "errors": [
+    "Un jugador que se ha ido."
+   ]
+  },
+  "code": [
+   "utmark.events.on(\"core:bed.slept\", function(e)",
+   "    if utmark.inventory.remove(e.player, \"my_mod:token\", 1) then",
+   "        utmark.status.apply(e.player, \"core:rested\")",
+   "    end",
+   "end)"
+  ]
+ },
+ "items.definition": {
+  "en": {
+   "lead": "What the game knows about an item: weight, category, stack, durability and tags.",
+   "none": "Nil when no item has that id."
+  },
+  "es": {
+   "lead": "Lo que el juego sabe de un objeto: peso, categoría, pila, durabilidad y etiquetas.",
+   "none": "Nil si ningún objeto tiene ese id."
+  },
+  "code": [
+   "utmark.events.on(\"world.start\", function()",
+   "    local axe = utmark.items.definition(\"core:stone_axe\")",
+   "    if axe then utmark.log.info(\"a stone axe weighs \" .. axe.weight_g .. \" g\") end",
+   "end)"
+  ]
+ },
+ "recipes.definition": {
+  "en": {
+   "lead": "The ingredients, the result, the station and the time of a recipe.",
+   "none": "Nil when no recipe has that id."
+  },
+  "es": {
+   "lead": "Los ingredientes, el resultado, el puesto y el tiempo de una receta.",
+   "none": "Nil si ninguna receta tiene ese id."
+  },
+  "code": [
+   "utmark.events.on(\"core:craft.started\", function(e)",
+   "    local r = utmark.recipes.definition(e.recipe)",
+   "    if r and #r.inputs > 0 then utmark.log.info(\"it uses \" .. r.inputs[1].item) end",
+   "end)"
+  ]
+ },
+ "recipes.available": {
+  "en": {
+   "lead": "Whether a player could make a recipe right now, counting the stations and stores nearby.",
+   "none": "False when something is missing or the recipe does not exist. Nil when the player is away."
+  },
+  "es": {
+   "lead": "Si un jugador podría hacer una receta ahora mismo, contando los puestos y almacenes cercanos.",
+   "none": "False si falta algo o la receta no existe. Nil si el jugador no está."
+  },
+  "code": [
+   "utmark.events.on(\"core:flora.gathered\", function(e)",
+   "    if utmark.recipes.available(e.issuer, \"core:stone_axe\") then",
+   "        utmark.players.notify(e.issuer, \"You can make a stone axe\")",
+   "    end",
+   "end)"
+  ]
+ },
+ "buildings.definition": {
+  "en": {
+   "lead": "What the game knows about a building piece: cost, size, shape and the station it works as.",
+   "none": "Nil when no piece has that id."
+  },
+  "es": {
+   "lead": "Lo que el juego sabe de una pieza de construcción: coste, tamaño, forma y el puesto que hace de ella.",
+   "none": "Nil si ninguna pieza tiene ese id."
+  },
+  "code": [
+   "utmark.events.on(\"core:build.placed\", function(e)",
+   "    local p = utmark.buildings.definition(e.piece)",
+   "    if p and p.station ~= \"\" then utmark.log.info(\"a new station: \" .. e.piece) end",
+   "end)"
+  ]
+ },
+ "animals.species": {
+  "en": {
+   "lead": "The public data of a kind of animal: health, habitat and what its carcass gives.",
+   "none": "Nil when no animal has that id."
+  },
+  "es": {
+   "lead": "Los datos públicos de una especie animal: salud, hábitat y lo que da su cadáver.",
+   "none": "Nil si ningún animal tiene ese id."
+  },
+  "code": [
+   "utmark.events.on(\"core:fauna.butchered\", function(e)",
+   "    local s = utmark.animals.species(e.species)",
+   "    if s then utmark.log.info(\"it had \" .. s.health // 1000 .. \" points of health\") end",
+   "end)"
+  ]
+ },
+ "fishing.species": {
+  "en": {
+   "lead": "What the game knows about a fish: its waters, its bait and its item.",
+   "none": "Nil when no fish has that id."
+  },
+  "es": {
+   "lead": "Lo que el juego sabe de un pez: sus aguas, su cebo y su objeto.",
+   "none": "Nil si ningún pez tiene ese id."
+  },
+  "code": [
+   "utmark.events.on(\"world.start\", function()",
+   "    local cod = utmark.fishing.species(\"core:fish.cod\")",
+   "    if cod then utmark.log.info(\"cod is \" .. cod.item) end",
+   "end)"
+  ]
+ },
+ "fishing.record": {
+  "en": {
+   "lead": "How many of one fish a player has caught and the weight of the best.",
+   "params": {
+    "item": "Id of the fish"
+   },
+   "none": "Both numbers are 0 while there is none. Nil when the player is away."
+  },
+  "es": {
+   "lead": "Cuántos peces de una especie ha pescado un jugador y cuánto pesó el mejor.",
+   "params": {
+    "item": "Id del pez"
+   },
+   "none": "Los dos números son 0 mientras no haya ninguno. Nil si el jugador no está."
+  },
+  "code": [
+   "utmark.events.on(\"core:fish.caught\", function(e)",
+   "    local r = utmark.fishing.record(e.player, e.fish)",
+   "    if r and r.count == 10 then utmark.players.notify(e.player, \"Ten of the same kind\") end",
+   "end)"
+  ]
+ },
+ "farming.definition": {
+  "en": {
+   "lead": "What a bed, a hive or any other producer takes, gives and how long it needs.",
+   "none": "Nil when no producer has that id."
+  },
+  "es": {
+   "lead": "Lo que pide, lo que da y lo que tarda un bancal, una colmena o cualquier otra producción.",
+   "none": "Nil si ninguna producción tiene ese id."
+  },
+  "code": [
+   "utmark.events.on(\"core:producer.put_in\", function(e)",
+   "    local p = utmark.farming.definition(e.recipe)",
+   "    if p then utmark.log.info(\"ready in \" .. p.minutes .. \" minutes of the world\") end",
+   "end)"
+  ]
+ },
+ "quests.definition": {
+  "en": {
+   "lead": "What the game knows about a step of the saga or an achievement: title, what comes before and its reward.",
+   "none": "Nil for a hidden one, or when no achievement has that id."
+  },
+  "es": {
+   "lead": "Lo que el juego sabe de un paso de la saga o de un logro: título, qué va antes y su recompensa.",
+   "none": "Nil si es oculto, o si ningún logro tiene ese id."
+  },
+  "code": [
+   "utmark.events.on(\"world.start\", function()",
+   "    local step = utmark.quests.definition(\"core:achievement.saga_fire\")",
+   "    if step then utmark.log.info(\"first fire: \" .. step.title) end",
+   "end)"
+  ]
+ },
+ "quests.progress": {
+  "en": {
+   "lead": "How far a player is in a step: what they have, what is needed, and whether it is open, done or owes a reward.",
+   "none": "Nil for a hidden one, when no achievement has that id, or when the player is away."
+  },
+  "es": {
+   "lead": "Por dónde va un jugador en un paso: lo que lleva, lo que hace falta y si está abierto, hecho o con recompensa pendiente.",
+   "none": "Nil si es oculto, si ningún logro tiene ese id o si el jugador no está."
+  },
+  "code": [
+   "utmark.events.on(\"core:flora.gathered\", function(e)",
+   "    local p = utmark.quests.progress(e.issuer, \"core:achievement.saga_gather\")",
+   "    if p and not p.done then utmark.log.info(p.have .. \" of \" .. p.need) end",
+   "end)"
+  ]
+ },
+ "npcs.profession": {
+  "en": {
+   "lead": "What the game knows about a trade of the settlements: its name and its goods.",
+   "none": "Nil when no profession has that id."
+  },
+  "es": {
+   "lead": "Lo que el juego sabe de un oficio de los poblados: su nombre y sus mercancías.",
+   "none": "Nil si ninguna profesión tiene ese id."
+  },
+  "code": [
+   "utmark.events.on(\"world.start\", function()",
+   "    local smith = utmark.npcs.profession(\"core:profession.smith\")",
+   "    if smith and #smith.goods > 0 then utmark.log.info(\"the smith sells \" .. smith.goods[1].item) end",
+   "end)"
+  ]
+ },
+ "npcs.nearby": {
+  "en": {
+   "lead": "The people of the nearest settlement within 12 metres of a player, and how many deals each has left.",
+   "none": "An empty list when there is no settlement so near. Nil when the player is away."
+  },
+  "es": {
+   "lead": "La gente del poblado más cercano a menos de 12 metros de un jugador, y los tratos que le quedan a cada cual.",
+   "none": "Una lista vacía si no hay un poblado tan cerca. Nil si el jugador no está."
+  },
+  "code": [
+   "utmark.events.on(\"core:settlement.traded\", function(e)",
+   "    local people = utmark.npcs.nearby(e.player) or {}",
+   "    utmark.log.info(#people .. \" people live here\")",
+   "end)"
+  ]
+ },
+ "settlements.nearby": {
+  "en": {
+   "lead": "The nearest settlement within 12 metres of a player: where it is, how it holds the player and what it has in store.",
+   "none": "Nil when there is no settlement so near, or the player is away."
+  },
+  "es": {
+   "lead": "El poblado más cercano a menos de 12 metros de un jugador: dónde está, en cuánto tiene al jugador y qué guarda.",
+   "none": "Nil si no hay un poblado tan cerca, o el jugador no está."
+  },
+  "code": [
+   "utmark.events.on(\"core:settlement.errand_done\", function(e)",
+   "    local yard = utmark.settlements.nearby(e.player)",
+   "    if yard then utmark.log.info(\"standing here: \" .. yard.standing) end",
+   "end)"
+  ]
+ },
+ "economy.market": {
+  "en": {
+   "lead": "What the nearest settlement within 12 metres sells first, at what price and how much is left.",
+   "none": "Nil when there is no settlement so near, or the player is away."
+  },
+  "es": {
+   "lead": "Qué vende primero el poblado más cercano a menos de 12 metros, a qué precio y cuánto le queda.",
+   "none": "Nil si no hay un poblado tan cerca, o el jugador no está."
+  },
+  "code": [
+   "utmark.events.on(\"core:settlement.traded\", function(e)",
+   "    local m = utmark.economy.market(e.player)",
+   "    if m then utmark.log.info(m.item .. \" costs \" .. m.base_price .. \" fish\") end",
+   "end)"
+  ]
+ },
+ "economy.ware": {
+  "en": {
+   "lead": "How a ware is traded: the unit, its cost in silver and why people buy it.",
+   "params": {
+    "id": "Id of a core:ware"
+   },
+   "none": "Nil when no ware has that id."
+  },
+  "es": {
+   "lead": "Cómo se comercia una mercancía: la unidad, su coste en plata y por qué se compra.",
+   "params": {
+    "id": "Id de un core:ware"
+   },
+   "none": "Nil si ninguna mercancía tiene ese id."
+  },
+  "code": [
+   "utmark.events.on(\"world.start\", function()",
+   "    local w = utmark.economy.ware(\"core:ware.fleece\")",
+   "    if w then utmark.log.info(\"traded as \" .. w.item) end",
+   "end)"
+  ]
+ },
+ "world.at": {
+  "en": {
+   "lead": "What the land is like at a point: its region, height, slope and whether there is water. It answers about places nobody has visited, because it asks the seed.",
+   "errors": [
+    "A coordinate has decimals or is beyond ±100000. Round with x // 1 | 0."
+   ]
+  },
+  "es": {
+   "lead": "Cómo es la tierra en un punto: su región, altura, pendiente y si hay agua. Responde sobre lugares que nadie ha visitado, porque se lo pregunta a la semilla.",
+   "errors": [
+    "Una coordenada tiene decimales o pasa de ±100000. Redondea con x // 1 | 0."
+   ]
+  },
+  "code": [
+   "utmark.events.on(\"core:player.spawned\", function(e)",
+   "    local land = utmark.world.at(e.x // 1 | 0, e.z // 1 | 0)",
+   "    utmark.log.info(land.region .. \", \" .. land.height // 1 .. \" m\")",
+   "end)"
+  ]
+ },
+ "weather.at": {
+  "en": {
+   "lead": "The weather at a point of the world: temperature, wind, clouds, rain and snow.",
+   "errors": [
+    "A coordinate has decimals or is beyond ±100000. Round with x // 1 | 0."
+   ]
+  },
+  "es": {
+   "lead": "El tiempo en un punto del mundo: temperatura, viento, nubes, lluvia y nieve.",
+   "errors": [
+    "Una coordenada tiene decimales o pasa de ±100000. Redondea con x // 1 | 0."
+   ]
+  },
+  "code": [
+   "utmark.events.on(\"world.dawn\", function()",
+   "    local sky = utmark.weather.at(0, 0)",
+   "    utmark.log.info(sky.temperature // 1 .. \" degrees at dawn\")",
+   "end)"
+  ]
+ },
+ "weather.player": {
+  "en": {
+   "lead": "The weather where a player is.",
+   "none": "Nil when the player is not in the world."
+  },
+  "es": {
+   "lead": "El tiempo donde está un jugador.",
+   "none": "Nil si el jugador no está en el mundo."
+  },
+  "code": [
+   "utmark.events.on(\"player.day\", function(e)",
+   "    local sky = utmark.weather.player(e.player)",
+   "    if sky and sky.storm > 0.5 then utmark.players.notify(e.player, \"Stay near a roof\") end",
+   "end)"
+  ]
+ },
+ "time.calendar": {
+  "en": {
+   "lead": "The date and the hour of the world. World time keeps its own pace: one whole day lasts 40 minutes of play."
+  },
+  "es": {
+   "lead": "La fecha y la hora del mundo. El tiempo del mundo lleva su propio paso: un día entero dura 40 minutos de juego."
+  },
+  "code": [
+   "utmark.events.on(\"world.dawn\", function()",
+   "    local now = utmark.time.calendar()",
+   "    utmark.log.info(\"day \" .. now.day .. \" of year \" .. now.year)",
+   "end)"
+  ]
+ },
+ "mods.list": {
+  "en": {
+   "lead": "The mods with a script that this server runs. Only their id, version and whether they are still active."
+  },
+  "es": {
+   "lead": "Los mods con script que ejecuta este servidor. Solo su id, su versión y si siguen activos."
+  },
+  "code": [
+   "utmark.events.on(\"world.start\", function()",
+   "    local mods = utmark.mods.list()",
+   "    for i = 1, #mods do utmark.log.info(mods[i].id .. \" \" .. mods[i].version) end",
+   "end)"
+  ]
+ },
+ "mods.version": {
+  "en": {
+   "lead": "The version of a content pack of this world, with or without a script.",
+   "params": {
+    "id": "Id of the pack"
+   },
+   "none": "Nil when the world does not use that pack."
+  },
+  "es": {
+   "lead": "La versión de un paquete de contenido de este mundo, tenga o no script.",
+   "params": {
+    "id": "Id del paquete"
+   },
+   "none": "Nil si el mundo no usa ese paquete."
+  },
+  "code": [
+   "utmark.events.on(\"world.start\", function()",
+   "    if utmark.mods.version(\"odin_mist\") then utmark.log.info(\"Odin walks here too\") end",
+   "end)"
+  ]
+ },
+ "mods.dependencies": {
+  "en": {
+   "lead": "What your own pack.json asks for: one field for each pack, with the range of versions."
+  },
+  "es": {
+   "lead": "Lo que pide tu propio pack.json: un campo por paquete, con el intervalo de versiones."
+  },
+  "code": [
+   "utmark.events.on(\"world.start\", function()",
+   "    utmark.log.info(\"core \" .. (utmark.mods.dependencies().core or \"any\"))",
+   "end)"
+  ]
+ },
+ "entities.nearby": {
+  "en": {
+   "lead": "Up to 16 pieces or animals around a player, by ascending id. When there are more, it does not choose the nearest: use a smaller radius.",
+   "params": {
+    "category": "\"building\" or \"animal\"",
+    "radius": "From 1 to 24 metres"
+   },
+   "none": "Nil when the player is away. An empty list when there is nothing.",
+   "errors": [
+    "Another category, or a radius outside 1…24."
+   ]
+  },
+  "es": {
+   "lead": "Hasta 16 piezas o animales alrededor de un jugador, por id ascendente. Si hay más, no elige los más cercanos: usa un radio menor.",
+   "params": {
+    "category": "\"building\" o \"animal\"",
+    "radius": "De 1 a 24 metros"
+   },
+   "none": "Nil si el jugador no está. Una lista vacía si no hay nada.",
+   "errors": [
+    "Otra categoría, o un radio fuera de 1…24."
+   ]
+  },
+  "code": [
+   "utmark.events.on(\"core:bed.slept\", function(e)",
+   "    local fires = utmark.entities.nearby(e.player, \"building\", 8) or {}",
+   "    for i = 1, #fires do",
+   "        if fires[i].lit then utmark.players.notify(e.player, \"The fire keeps you warm\") return end",
+   "    end",
+   "end)"
+  ]
+ },
+ "entities.get": {
+  "en": {
+   "lead": "Looks again at a piece or an animal whose id you know, if it is within 24 metres of the player.",
+   "params": {
+    "category": "\"building\" or \"animal\""
+   },
+   "none": "Nil when it no longer exists or is too far.",
+   "errors": [
+    "Another category, or an id that is not a positive integer."
+   ]
+  },
+  "es": {
+   "lead": "Vuelve a mirar una pieza o un animal cuyo id conoces, si está a menos de 24 metros del jugador.",
+   "params": {
+    "category": "\"building\" o \"animal\""
+   },
+   "none": "Nil si ya no existe o está demasiado lejos.",
+   "errors": [
+    "Otra categoría, o un id que no es un entero positivo."
+   ]
+  },
+  "code": [
+   "utmark.events.on(\"core:combat.struck\", function(e)",
+   "    if e.animal == 0 or e.killed then return end",
+   "    local prey = utmark.entities.get(e.player, \"animal\", e.animal)",
+   "    if prey then utmark.log.info(\"it has \" .. prey.health // 1000 .. \" points left\") end",
+   "end)"
+  ]
+ },
+ "commands.reply": {
+  "en": {
+   "lead": "Answers the player who has just used one of your commands. Only they see it.",
+   "params": {
+    "text": "Up to 128 bytes in one line, without <, > or &"
+   },
+   "none": "False outside commands.run, on a second answer to the same command, or when the text is not valid."
+  },
+  "es": {
+   "lead": "Responde al jugador que acaba de usar uno de tus comandos. Solo lo ve esa persona.",
+   "params": {
+    "text": "Hasta 128 bytes en una línea, sin <, > ni &"
+   },
+   "none": "False fuera de commands.run, en una segunda respuesta al mismo comando o si el texto no es válido."
+  },
+  "code": [
+   "-- lua.json: \"commands\": {\"day\": {\"role\": \"player\", \"type\": \"none\", \"help\": \"Say the day\"}}",
+   "utmark.events.on(\"commands.run\", function(e)",
+   "    if e.name == \"day\" then utmark.commands.reply(\"day \" .. utmark.world.day() + 1) end",
+   "end)"
+  ]
+ },
+ "mods.publish": {
+  "en": {
+   "lead": "Sends a value to the other mods that listen to one of your channels. They get it on the next tick, in mods.message.",
+   "params": {
+    "channel": "Name of your channel, as in channels of lua.json",
+    "value": "An integer, a boolean or up to 96 bytes of text, as the channel declares"
+   },
+   "none": "False when the channel is not declared, the type is another, 16 messages are already waiting, or it is called inside mods.message."
+  },
+  "es": {
+   "lead": "Envía un valor a los otros mods que escuchan uno de tus canales. Les llega en el tick siguiente, en mods.message.",
+   "params": {
+    "channel": "Nombre de tu canal, como en channels de lua.json",
+    "value": "Un entero, un booleano o hasta 96 bytes de texto, según declare el canal"
+   },
+   "none": "False si el canal no está declarado, el tipo es otro, ya esperan 16 mensajes o se llama dentro de mods.message."
+  },
+  "code": [
+   "-- lua.json: \"channels\": {\"score_v1\": \"integer\"}",
+   "utmark.events.on(\"core:fish.caught\", function(e)",
+   "    utmark.mods.publish(\"score_v1\", e.grams)",
+   "end)"
+  ]
+ },
+ "mods.channel": {
+  "en": {
+   "lead": "Checks that a channel of another mod is there and brings the type that you expect.",
+   "params": {
+    "name": "The channel with its pack, pack:name"
+   },
+   "none": "Nil when your lua.json does not list it in listen, or its owner is missing, stopped or uses another type."
+  },
+  "es": {
+   "lead": "Comprueba que un canal de otro mod existe y trae el tipo que esperas.",
+   "params": {
+    "name": "El canal con su paquete, paquete:nombre"
+   },
+   "none": "Nil si tu lua.json no lo nombra en listen, o si su dueño falta, está detenido o usa otro tipo."
+  },
+  "code": [
+   "-- lua.json: \"listen\": {\"neighbour:score_v1\": \"integer\"}",
+   "utmark.events.on(\"world.start\", function()",
+   "    if not utmark.mods.channel(\"neighbour:score_v1\") then",
+   "        utmark.log.info(\"playing without the scores of the neighbour\")",
+   "    end",
+   "end)"
+  ]
+ },
+ "fishing.window": {
+  "en": {
+   "lead": "Gives the player more time to pull when a fish bites. All mods together may add 15 ticks, which is half a second.",
+   "params": {
+    "ticks": "From 0 to 15"
+   },
+   "none": "False outside fish.before_bite or for another player."
+  },
+  "es": {
+   "lead": "Da al jugador más tiempo para tirar cuando pica un pez. Entre todos los mods pueden sumar 15 ticks, que son medio segundo.",
+   "params": {
+    "ticks": "De 0 a 15"
+   },
+   "none": "False fuera de fish.before_bite o para otro jugador."
+  },
+  "code": [
+   "utmark.events.on(\"fish.before_bite\", function(e)",
+   "    utmark.fishing.window(e.player, 10)",
+   "end)"
+  ]
+ },
+ "ui.panel": {
+  "en": {
+   "lead": "Shows a card with a title and up to five rows. A row is a text, or a label with a bar.",
+   "params": {
+    "rows": "From 1 to 5: a text of up to 80 bytes, or {label, percent} from 0 to 100",
+    "anchor": "\"left\", by default, or \"right\""
+   },
+   "none": "False when a text is empty, too long or holds <, > or &, or there are more than five rows. The card stays as it was."
+  },
+  "es": {
+   "lead": "Muestra una tarjeta con un título y hasta cinco filas. Una fila es un texto, o una etiqueta con una barra.",
+   "params": {
+    "rows": "De 1 a 5: un texto de hasta 80 bytes, o {label, percent} de 0 a 100",
+    "anchor": "\"left\", por defecto, o \"right\""
+   },
+   "none": "False si un texto está vacío, es demasiado largo o contiene <, > o &, o si hay más de cinco filas. La tarjeta queda como estaba."
+  },
+  "code": [
+   "utmark.events.on(\"player.moved\", function()",
+   "    local me = utmark.players.local_view()",
+   "    if me and me.health then",
+   "        utmark.ui.panel(\"Wanderer\", {{label = \"Health\", percent = me.health // 1000}}, \"right\")",
+   "    end",
+   "end)"
+  ]
+ },
+ "ui.clear": {
+  "en": {
+   "lead": "Takes everything of your mod off the screen: card, line and question.",
+   "none": "Always true."
+  },
+  "es": {
+   "lead": "Quita de la pantalla todo lo de tu mod: tarjeta, línea y pregunta.",
+   "none": "Siempre true."
+  },
+  "code": [
+   "utmark.events.on(\"world.start\", function()",
+   "    utmark.ui.panel(\"Welcome\", {\"This card goes away in ten seconds\"})",
+   "    utmark.time.after(300, function() utmark.ui.clear() end)",
+   "end)"
+  ]
+ },
+ "dialogue.show": {
+  "en": {
+   "lead": "Asks the local player something with up to four answers. They choose with Alt and a number, or with the D-pad, and go on playing meanwhile.",
+   "params": {
+    "options": "From 1 to 4 texts of up to 80 bytes"
+   },
+   "none": "False when a text is empty, too long or holds <, > or &. The answer arrives in ui.choice; dismissing it does not raise the event."
+  },
+  "es": {
+   "lead": "Pregunta algo al jugador local con hasta cuatro respuestas. Elige con Alt y un número, o con la cruceta, y mientras sigue jugando.",
+   "params": {
+    "options": "De 1 a 4 textos de hasta 80 bytes"
+   },
+   "none": "False si un texto está vacío, es demasiado largo o contiene <, > o &. La respuesta llega en ui.choice; descartarla no lanza el evento."
+  },
+  "code": [
+   "utmark.events.on(\"world.start\", function()",
+   "    utmark.dialogue.show(\"Where to?\", {\"To the sea\", \"To the hills\"})",
+   "end)",
+   "utmark.events.on(\"ui.choice\", function(e)",
+   "    utmark.ui.indicator(e.index == 1 and \"To the sea\" or \"To the hills\")",
+   "end)"
+  ]
+ },
+ "localization.text": {
+  "en": {
+   "lead": "A text of your i18n files in the language of the player. The words in braces are replaced by the values that you pass.",
+   "params": {
+    "key": "Key of your pack, my_mod:name",
+    "values": "A table with a text or an integer for each word in braces"
+   },
+   "none": "The English text when there is no translation, and the key itself when there is not that either.",
+   "errors": [
+    "The key belongs to another pack."
+   ]
+  },
+  "es": {
+   "lead": "Un texto de tus archivos i18n en el idioma del jugador. Las palabras entre llaves se cambian por los valores que pases.",
+   "params": {
+    "key": "Clave de tu paquete, mi_mod:nombre",
+    "values": "Una tabla con un texto o un entero para cada palabra entre llaves"
+   },
+   "none": "El texto inglés si no hay traducción, y la propia clave si tampoco lo hay.",
+   "errors": [
+    "La clave es de otro paquete."
+   ]
+  },
+  "code": [
+   "-- i18n/en.json: \"my_mod:hello\": \"Welcome back, {name}\"",
+   "utmark.events.on(\"core:player.joined\", function(e)",
+   "    utmark.ui.notify(utmark.localization.text(\"my_mod:hello\", {name = utmark.players.name(e.player)}))",
+   "end)"
+  ]
+ },
+ "localization.plural": {
+  "en": {
+   "lead": "A text that changes with a number. It uses key.one for 1 and key.other for the rest, and puts the number in {count}.",
+   "params": {
+    "key": "Key of your pack without .one or .other"
+   },
+   "errors": [
+    "The key belongs to another pack, or count is not a whole number."
+   ]
+  },
+  "es": {
+   "lead": "Un texto que cambia con un número. Usa clave.one para 1 y clave.other para lo demás, y pone el número en {count}.",
+   "params": {
+    "key": "Clave de tu paquete, sin .one ni .other"
+   },
+   "errors": [
+    "La clave es de otro paquete, o count no es un número entero."
+   ]
+  },
+  "code": [
+   "-- i18n/en.json: \"my_mod:step.one\": \"{count} step\", \"my_mod:step.other\": \"{count} steps\"",
+   "local steps = 0",
+   "utmark.events.on(\"player.moved\", function()",
+   "    steps = steps + 5",
+   "    utmark.ui.indicator(utmark.localization.plural(\"my_mod:step\", steps))",
+   "end)"
+  ]
+ },
+ "map.mark": {
+  "en": {
+   "lead": "Puts a mark on the map of the local player for a while. It is only seen over land that they have explored, and it is not kept with their own marks.",
+   "params": {
+    "name": "Your name for the mark: lowercase, digits and _. The same name moves it",
+    "label": "What the map shows, up to 80 bytes",
+    "ticks": "From 1 to 108000, which is one hour"
+   },
+   "none": "False when you already have 8 marks, or a value is outside its range."
+  },
+  "es": {
+   "lead": "Pone una marca en el mapa del jugador local durante un tiempo. Solo se ve sobre tierra que ya haya explorado, y no se guarda con sus propias marcas.",
+   "params": {
+    "name": "Tu nombre para la marca: minúsculas, cifras y _. El mismo nombre la mueve",
+    "label": "Lo que muestra el mapa, hasta 80 bytes",
+    "ticks": "De 1 a 108000, que es una hora"
+   },
+   "none": "False si ya tienes 8 marcas, o algún valor está fuera de su intervalo."
+  },
+  "code": [
+   "utmark.events.on(\"world.start\", function()",
+   "    local me = utmark.players.local_view()",
+   "    if me then utmark.map.mark(\"start\", \"Where you began\", me.x, me.z, 18000) end",
+   "end)"
+  ]
+ },
+ "map.remove": {
+  "en": {
+   "lead": "Takes one of your marks off the map before its time.",
+   "params": {
+    "name": "The name that you gave to map.mark"
+   },
+   "none": "False when there was no such mark."
+  },
+  "es": {
+   "lead": "Quita del mapa una de tus marcas antes de tiempo.",
+   "params": {
+    "name": "El nombre que diste a map.mark"
+   },
+   "none": "False si no había esa marca."
+  },
+  "code": [
+   "utmark.events.on(\"ui.choice\", function()",
+   "    utmark.map.remove(\"start\")",
+   "end)"
+  ]
+ },
+ "players.local_view": {
+  "en": {
+   "lead": "What the client knows of its own player: the position in whole metres and the bars of the HUD.",
+   "none": "Nil while the first picture of the world has not arrived. health, stamina and warmth may be missing."
+  },
+  "es": {
+   "lead": "Lo que el cliente sabe de su propio jugador: la posición en metros enteros y las barras de la pantalla.",
+   "none": "Nil mientras no ha llegado la primera imagen del mundo. health, stamina y warmth pueden faltar."
+  },
+  "code": [
+   "utmark.events.on(\"player.moved\", function()",
+   "    local me = utmark.players.local_view()",
+   "    if me then utmark.ui.indicator(me.x .. \", \" .. me.z) end",
+   "end)"
+  ]
+ },
+ "audio.play": {
+  "en": {
+   "lead": "Plays one of the sounds of your pack for the local player. The volume that the player has chosen for the effects applies too.",
+   "params": {
+    "name": "Name of the file in sounds, without extension",
+    "volume": "From 1 to 100",
+    "spatial": "true to place it where the player stands"
+   },
+   "none": "False when your last sound has not ended, half a second has not passed, four sounds of mods are playing, or the file does not exist."
+  },
+  "es": {
+   "lead": "Reproduce uno de los sonidos de tu paquete para el jugador local. También cuenta el volumen de efectos que tenga elegido.",
+   "params": {
+    "name": "Nombre del archivo en sounds, sin extensión",
+    "volume": "De 1 a 100",
+    "spatial": "true para situarlo donde está el jugador"
+   },
+   "none": "False si tu último sonido no ha terminado, no ha pasado medio segundo, ya suenan cuatro sonidos de mods o el archivo no existe."
+  },
+  "code": [
+   "utmark.events.on(\"ui.choice\", function()",
+   "    utmark.audio.play(\"knock\", 60)",
+   "end)"
+  ]
+ },
+ "audio.stop": {
+  "en": {
+   "lead": "Stops the sound that your mod is playing.",
+   "none": "False when nothing was playing."
+  },
+  "es": {
+   "lead": "Detiene el sonido que está reproduciendo tu mod.",
+   "none": "False si no sonaba nada."
+  },
+  "code": [
+   "utmark.events.on(\"player.moved\", function()",
+   "    utmark.audio.stop()",
+   "end)"
+  ]
+ },
+ "models.has": {
+  "en": {
+   "lead": "Whether a model that you bring for the hand has loaded on this computer.",
+   "params": {
+    "name": "Name of the file in models, without extension"
+   },
+   "none": "False when the file is missing or was refused. The game then shows a tool of its own."
+  },
+  "es": {
+   "lead": "Si un modelo que traes para la mano se ha cargado en este equipo.",
+   "params": {
+    "name": "Nombre del archivo en models, sin extensión"
+   },
+   "none": "False si el archivo falta o se rechazó. El juego muestra entonces una herramienta suya."
+  },
+  "code": [
+   "utmark.events.on(\"world.start\", function()",
+   "    if not utmark.models.has(\"adze\") then utmark.log.info(\"no model for the adze\") end",
+   "end)"
+  ]
+ },
+ "players.handle": {
+  "en": {
+   "lead": "A text that always names the same character in this world for your mod. It is not a password and other mods get another one.",
+   "none": "Nil when the player is not in the world."
+  },
+  "es": {
+   "lead": "Un texto que nombra siempre al mismo personaje en este mundo para tu mod. No es una contraseña, y otros mods reciben otro distinto.",
+   "none": "Nil si el jugador no está en el mundo."
+  },
+  "code": [
+   "utmark.events.on(\"core:player.spawned\", function(e)",
+   "    local handle = utmark.players.handle(e.player)",
+   "    if handle then utmark.log.info(\"character \" .. handle) end",
+   "end)"
+  ]
+ },
+ "players.notify": {
+  "en": {
+   "lead": "Shows a short notice to one player, signed with the id of your mod.",
+   "params": {
+    "text": "Up to 128 bytes in one line, without <, > or &"
+   },
+   "none": "False when it is less than a second since your last notice, 8 are waiting, the player is away or the text is not valid."
+  },
+  "es": {
+   "lead": "Muestra un aviso breve a un jugador, firmado con el id de tu mod.",
+   "params": {
+    "text": "Hasta 128 bytes en una línea, sin <, > ni &"
+   },
+   "none": "False si hace menos de un segundo de tu último aviso, hay 8 esperando, el jugador no está o el texto no es válido."
+  },
+  "code": [
+   "utmark.events.on(\"core:fish.caught\", function(e)",
+   "    if e.record then utmark.players.notify(e.player, \"Your best catch!\") end",
+   "end)"
+  ]
+ },
+ "players.heal": {
+  "en": {
+   "lead": "Gives health back to the player of the event. 1000 are one point.",
+   "params": {
+    "amount": "From 1 to 5000 thousandths of a point"
+   },
+   "none": "False outside the five events that allow it, for another player, with full health, or within a second of the last change."
+  },
+  "es": {
+   "lead": "Devuelve salud al jugador del evento. 1000 son un punto.",
+   "params": {
+    "amount": "De 1 a 5000 milésimas de punto"
+   },
+   "none": "False fuera de los cinco eventos que lo permiten, para otro jugador, con la salud completa o a menos de un segundo del último cambio."
+  },
+  "code": [
+   "utmark.events.on(\"core:item.consumed\", function(e)",
+   "    if e.item == \"core:berries\" then utmark.players.heal(e.player, 500) end",
+   "end)"
+  ]
+ },
+ "combat.damage": {
+  "en": {
+   "lead": "Hurts the player of the event. It cannot kill: it is refused unless the health is more than three times the damage.",
+   "params": {
+    "amount": "From 1 to 5000 thousandths of a point"
+   },
+   "none": "False outside gather.reward and core:craft.completed, for another player, with little health, or within a second of the last change."
+  },
+  "es": {
+   "lead": "Hiere al jugador del evento. No puede matar: se rechaza si la salud no es más del triple del daño.",
+   "params": {
+    "amount": "De 1 a 5000 milésimas de punto"
+   },
+   "none": "False fuera de gather.reward y core:craft.completed, para otro jugador, con poca salud o a menos de un segundo del último cambio."
+  },
+  "code": [
+   "utmark.events.on(\"gather.reward\", function(e)",
+   "    if e.item == \"core:flint\" then utmark.combat.damage(e.player, 1000) end",
+   "end)"
+  ]
+ },
+ "survival.exert": {
+  "en": {
+   "lead": "Tires the player of the event. It returns what was really spent, which is less when little was left.",
+   "params": {
+    "amount": "From 1 to 5000 thousandths of a point"
+   },
+   "none": "0 outside the five events that allow it, for another player, or within a second of the last change."
+  },
+  "es": {
+   "lead": "Cansa al jugador del evento. Devuelve lo que se gastó de verdad, que es menos si quedaba poco.",
+   "params": {
+    "amount": "De 1 a 5000 milésimas de punto"
+   },
+   "none": "0 fuera de los cinco eventos que lo permiten, para otro jugador o a menos de un segundo del último cambio."
+  },
+  "code": [
+   "utmark.events.on(\"gather.reward\", function(e)",
+   "    if e.item == \"core:stone\" then utmark.survival.exert(e.player, 2000) end",
+   "end)"
+  ]
+ },
+ "status.remove": {
+  "en": {
+   "lead": "Takes away an effect of your own pack from the player of the event.",
+   "params": {
+    "effect": "Id of an effect of your pack"
+   },
+   "none": "False for an effect of the game or of another mod, if the player did not have it, or outside the five events that allow it."
+  },
+  "es": {
+   "lead": "Quita un efecto de tu propio paquete al jugador del evento.",
+   "params": {
+    "effect": "Id de un efecto de tu paquete"
+   },
+   "none": "False para un efecto del juego o de otro mod, si el jugador no lo tenía o fuera de los cinco eventos que lo permiten."
+  },
+  "code": [
+   "utmark.events.on(\"core:item.consumed\", function(e)",
+   "    utmark.status.remove(e.player, \"my_mod:shivers\")",
+   "end)"
+  ]
+ },
+ "inventory.wear": {
+  "en": {
+   "lead": "Wears out a tool of your own pack that the player of the event carries.",
+   "params": {
+    "amount": "From 1 to 10 points of durability"
+   },
+   "none": "False when the tool is not of your pack, is lent or cannot wear out, or outside the five events that allow it."
+  },
+  "es": {
+   "lead": "Desgasta una herramienta de tu propio paquete que lleva el jugador del evento.",
+   "params": {
+    "amount": "De 1 a 10 puntos de durabilidad"
+   },
+   "none": "False si la herramienta no es de tu paquete, es prestada o no se desgasta, o fuera de los cinco eventos que lo permiten."
+  },
+  "code": [
+   "utmark.events.on(\"gather.reward\", function(e)",
+   "    local tool = utmark.inventory.slot(e.player, 1)",
+   "    if tool and tool.item == \"my_mod:adze\" then utmark.inventory.wear(e.player, 1, 1) end",
+   "end)"
+  ]
+ },
+ "inventory.mend": {
+  "en": {
+   "lead": "Repairs a tool of your own pack that the player of the event carries, without going to a station.",
+   "params": {
+    "amount": "From 1 to 10 points of durability"
+   },
+   "none": "False when the tool is as new, is not of your pack or is lent, or outside the five events that allow it."
+  },
+  "es": {
+   "lead": "Repara una herramienta de tu propio paquete que lleva el jugador del evento, sin pasar por un puesto.",
+   "params": {
+    "amount": "De 1 a 10 puntos de durabilidad"
+   },
+   "none": "False si la herramienta está como nueva, no es de tu paquete o es prestada, o fuera de los cinco eventos que lo permiten."
+  },
+  "code": [
+   "utmark.events.on(\"core:craft.completed\", function(e)",
+   "    local tool = utmark.inventory.slot(e.player, 1)",
+   "    if tool and tool.item == \"my_mod:adze\" then utmark.inventory.mend(e.player, 1, 5) end",
+   "end)"
+  ]
+ },
+ "recipes.duration": {
+  "en": {
+   "lead": "Makes a recipe of your own pack faster or slower while it is about to start.",
+   "params": {
+    "percent": "From 75 to 150. 100 leaves it as it was"
+   },
+   "none": "False outside recipes.timing or with another percentage."
+  },
+  "es": {
+   "lead": "Acelera o retrasa una receta de tu propio paquete cuando está a punto de empezar.",
+   "params": {
+    "percent": "De 75 a 150. 100 la deja como estaba"
+   },
+   "none": "False fuera de recipes.timing o con otro porcentaje."
+  },
+  "code": [
+   "utmark.events.on(\"recipes.timing\", function(e)",
+   "    local air = utmark.weather.player(e.player)",
+   "    if air and air.temperature < 0 then utmark.recipes.duration(125) end",
+   "end)"
+  ]
+ },
+ "storage.keys": {
+  "en": {
+   "lead": "The names of the first 32 keys that your mod keeps in a scope.",
+   "errors": [
+    "It is called before world.start, or for a player who has left."
+   ]
+  },
+  "es": {
+   "lead": "Los nombres de las 32 primeras claves que tu mod guarda en un ámbito.",
+   "errors": [
+    "Se llama antes de world.start, o para un jugador que se ha ido."
+   ]
+  },
+  "code": [
+   "utmark.events.on(\"world.start\", function()",
+   "    utmark.log.info(#utmark.storage.keys() .. \" values kept\")",
+   "end)"
+  ]
+ },
+ "dialogue.submit": {
+  "en": {
+   "lead": "Sends to the server what the player has just chosen, as if they had used the command. It only works once, inside ui.choice: a mod cannot answer for the player.",
+   "params": {
+    "command": "The command offered, or one of type integer after dialogue.show"
+   },
+   "none": "False outside ui.choice, the second time, in a mod that is not shared, or with a command that does not match."
+  },
+  "es": {
+   "lead": "Envía al servidor lo que el jugador acaba de elegir, como si hubiera usado el comando. Solo funciona una vez, dentro de ui.choice: un mod no puede responder por el jugador.",
+   "params": {
+    "command": "El comando ofrecido, o uno de tipo integer tras dialogue.show"
+   },
+   "none": "False fuera de ui.choice, la segunda vez, en un mod que no es compartido o con un comando que no corresponde."
+  },
+  "code": [
+   "-- A shared mod with the command \"path\" of type integer",
+   "if utmark.mods.context() == \"client\" then",
+   "    utmark.events.on(\"world.start\", function()",
+   "        utmark.dialogue.show(\"Your path\", {\"Hunter\", \"Farmer\"})",
+   "    end)",
+   "    utmark.events.on(\"ui.choice\", function(e)",
+   "        if utmark.dialogue.submit(\"path\") then utmark.ui.indicator(\"Path \" .. e.index) end",
+   "    end)",
+   "end"
+  ]
+ },
+ "quests.journal": {
+  "en": {
+   "lead": "The steps that a player may see in the journal, a page at a time. Follow next until it is 0.",
+   "params": {
+    "start": "1 for the first page, then the next of the previous one"
+   },
+   "none": "Nil when the player is away or start is outside the list. A page may bring no rows and still have a next one."
+  },
+  "es": {
+   "lead": "Los pasos que un jugador puede ver en el diario, página a página. Sigue next hasta que sea 0.",
+   "params": {
+    "start": "1 para la primera página, después el next de la anterior"
+   },
+   "none": "Nil si el jugador no está o start queda fuera de la lista. Una página puede venir sin filas y tener siguiente."
+  },
+  "code": [
+   "utmark.events.on(\"core:player.spawned\", function(e)",
+   "    local start, open = 1, 0",
+   "    while start ~= 0 do",
+   "        local page = utmark.quests.journal(e.player, start)",
+   "        if not page then return end",
+   "        for i = 1, #page.rows do if page.rows[i].open then open = open + 1 end end",
+   "        start = page.next",
+   "    end",
+   "    utmark.log.info(open .. \" steps open\")",
+   "end)"
+  ]
+ },
+ "quests.rewards": {
+  "en": {
+   "lead": "What a step gives and what the player has still to collect, because the bag was full.",
+   "none": "Nil for a hidden one, when no achievement has that id, or when the player is away."
+  },
+  "es": {
+   "lead": "Lo que da un paso y lo que al jugador le queda por recoger porque la bolsa estaba llena.",
+   "none": "Nil si es oculto, si ningún logro tiene ese id o si el jugador no está."
+  },
+  "code": [
+   "utmark.events.on(\"core:achievement.unlocked\", function(e)",
+   "    local list = utmark.quests.rewards(e.player, e.achievement) or {}",
+   "    for i = 1, #list do",
+   "        if list[i].owed > 0 then utmark.players.notify(e.player, \"A reward waits in your journal\") return end",
+   "    end",
+   "end)"
+  ]
+ },
+ "survival.clothing": {
+  "en": {
+   "lead": "What a player wears and how much warmth it gives now, counting how wet it is.",
+   "none": "Nil when the player is away or has no vital signs."
+  },
+  "es": {
+   "lead": "Lo que lleva puesto un jugador y el abrigo que da ahora, contando lo mojado que está.",
+   "none": "Nil si el jugador no está o no tiene constantes vitales."
+  },
+  "code": [
+   "utmark.events.on(\"core:clothing.changed\", function(e)",
+   "    local c = utmark.survival.clothing(e.player)",
+   "    if c then utmark.log.info(\"warmth of the clothes: \" .. c.insulation_mc // 1000 .. \" degrees\") end",
+   "end)"
+  ]
+ },
+ "combat.protection": {
+  "en": {
+   "lead": "What the armour of a player would stop of a blow. Nobody is hurt: it only does the sum.",
+   "params": {
+    "damage": "The blow, from 1 to 100000 thousandths of a point"
+   },
+   "none": "Nil when the player is away or the damage is outside the range."
+  },
+  "es": {
+   "lead": "Lo que la armadura de un jugador pararía de un golpe. No hiere a nadie: solo hace la cuenta.",
+   "params": {
+    "damage": "El golpe, de 1 a 100000 milésimas de punto"
+   },
+   "none": "Nil si el jugador no está o el daño está fuera del intervalo."
+  },
+  "code": [
+   "utmark.events.on(\"core:clothing.changed\", function(e)",
+   "    local p = utmark.combat.protection(e.player, 20000)",
+   "    if p then utmark.log.info(\"the armour stops \" .. p.percent .. \" %\") end",
+   "end)"
+  ]
+ },
+ "dialogue.offer": {
+  "en": {
+   "lead": "Asks something whose answer goes to the server. Each option carries the value that will be sent with one of your commands.",
+   "params": {
+    "command": "A command of your lua.json with the role player",
+    "options": "From 1 to 4 tables {label, value}, with values of the type of the command"
+   },
+   "none": "False when the command does not exist or is not for players, or a value is of another type."
+  },
+  "es": {
+   "lead": "Pregunta algo cuya respuesta va al servidor. Cada opción lleva el valor que se enviará con uno de tus comandos.",
+   "params": {
+    "command": "Un comando de tu lua.json con el rol player",
+    "options": "De 1 a 4 tablas {label, value}, con valores del tipo del comando"
+   },
+   "none": "False si el comando no existe o no es para jugadores, o si un valor es de otro tipo."
+  },
+  "code": [
+   "-- A shared mod with the permission ui, and the command \"path\" of type integer",
+   "if utmark.mods.context() == \"client\" then",
+   "    utmark.events.on(\"world.start\", function()",
+   "        utmark.dialogue.offer(\"Your path\", \"path\", {{label = \"Hunter\", value = 1}, {label = \"Farmer\", value = 2}})",
+   "    end)",
+   "    utmark.events.on(\"ui.choice\", function() utmark.dialogue.submit(\"path\") end)",
+   "else",
+   "    utmark.events.on(\"commands.run\", function(e)",
+   "        if e.name == \"path\" and (e.value == 1 or e.value == 2) then",
+   "            utmark.storage.set(\"path\", e.value, e.player)",
+   "        end",
+   "    end)",
+   "end"
+  ]
+ },
+ "ui.table": {
+  "en": {
+   "lead": "Shows a card with two columns and up to five rows, for a name and its value.",
+   "params": {
+    "rows": "From 1 to 5 pairs of texts, of up to 80 bytes",
+    "side": "\"left\", by default, or \"right\""
+   },
+   "none": "False when a text is empty, too long or holds <, > or &, or there are no rows or more than five."
+  },
+  "es": {
+   "lead": "Muestra una tarjeta con dos columnas y hasta cinco filas, para un nombre y su valor.",
+   "params": {
+    "rows": "De 1 a 5 parejas de textos, de hasta 80 bytes",
+    "side": "\"left\", por defecto, o \"right\""
+   },
+   "none": "False si un texto está vacío, es demasiado largo o contiene <, > o &, o si no hay filas o hay más de cinco."
+  },
+  "code": [
+   "utmark.events.on(\"world.start\", function()",
+   "    utmark.ui.table(\"Tides\", {{\"High\", \"at noon\"}, {\"Low\", \"at dusk\"}})",
+   "end)"
+  ]
+ },
+ "quests.entry": {
+  "en": {
+   "lead": "A step or a note of the journal as the player sees it: texts, icon, group and when it was unlocked.",
+   "none": "Nil while a hidden one is locked, when no achievement has that id, or when the player is away."
+  },
+  "es": {
+   "lead": "Un paso o una nota del diario tal como la ve el jugador: textos, icono, grupo y cuándo se desbloqueó.",
+   "none": "Nil mientras uno oculto no se desbloquee, si ningún logro tiene ese id o si el jugador no está."
+  },
+  "code": [
+   "utmark.events.on(\"core:achievement.unlocked\", function(e)",
+   "    local note = utmark.quests.entry(e.player, e.achievement)",
+   "    if note then utmark.log.info(note.group .. \": \" .. note.title) end",
+   "end)"
+  ]
+ },
+ "quests.links": {
+  "en": {
+   "lead": "What a step hangs from: what must come before, what else would do, and which ones close each other. Up to 16 ids in each list.",
+   "none": "Nil while a hidden one is locked, when no achievement has that id, or when the player is away."
+  },
+  "es": {
+   "lead": "De qué depende un paso: lo que va antes, lo que también vale y los que se cierran entre sí. Hasta 16 ids en cada lista.",
+   "none": "Nil mientras uno oculto no se desbloquee, si ningún logro tiene ese id o si el jugador no está."
+  },
+  "code": [
+   "utmark.events.on(\"core:achievement.unlocked\", function(e)",
+   "    local links = utmark.quests.links(e.player, e.achievement)",
+   "    if links and #links.closes > 0 then utmark.log.info(\"this choice closed \" .. links.closes[1]) end",
+   "end)"
+  ]
+ },
+ "quests.discoveries": {
+  "en": {
+   "lead": "The notes that a player has unlocked in the journal: animals, plants, places and those of the mods. Follow next until it is 0.",
+   "params": {
+    "start": "1 for the first page, then the next of the previous one"
+   },
+   "none": "Nil when the player is away or start is outside the list. A page may bring no rows and still have a next one."
+  },
+  "es": {
+   "lead": "Las notas que un jugador ha desbloqueado en el diario: animales, plantas, lugares y las de los mods. Sigue next hasta que sea 0.",
+   "params": {
+    "start": "1 para la primera página, después el next de la anterior"
+   },
+   "none": "Nil si el jugador no está o start queda fuera de la lista. Una página puede venir sin filas y tener siguiente."
+  },
+  "code": [
+   "utmark.events.on(\"core:player.spawned\", function(e)",
+   "    local start, notes = 1, 0",
+   "    while start ~= 0 do",
+   "        local page = utmark.quests.discoveries(e.player, start)",
+   "        if not page then return end",
+   "        notes = notes + #page.rows",
+   "        start = page.next",
+   "    end",
+   "    utmark.log.info(notes .. \" notes in the journal\")",
+   "end)"
+  ]
+ },
+ "entities.place": {
+  "en": {
+   "lead": "Proposes to build a piece of your own pack where a player asked for it with /mod your_pack:place name. The game checks it as if the player had placed it, cost included.",
+   "params": {
+    "piece": "Id of the piece. After the colon, exactly what the player typed",
+    "x_mm": "East–west, in millimetres",
+    "y_mm": "Height, in millimetres",
+    "z_mm": "North–south, in millimetres",
+    "yaw": "From 0 to 23: each step is 15 degrees"
+   },
+   "none": "False outside a command called place, when the id does not match, or on a second proposal. True only means that it was proposed: the player reads the answer of the game."
+  },
+  "es": {
+   "lead": "Propone construir una pieza de tu paquete donde un jugador lo pidió con /mod tu_paquete:place nombre. El juego la comprueba como si la hubiera colocado el jugador, coste incluido.",
+   "params": {
+    "piece": "Id de la pieza. Tras los dos puntos, justo lo que escribió el jugador",
+    "x_mm": "Este–oeste, en milímetros",
+    "y_mm": "Altura, en milímetros",
+    "z_mm": "Norte–sur, en milímetros",
+    "yaw": "De 0 a 23: cada paso son 15 grados"
+   },
+   "none": "False fuera de un comando llamado place, si el id no coincide o en una segunda propuesta. True solo significa que se ha propuesto: el jugador lee la respuesta del juego."
+  },
+  "code": [
+   "-- lua.json: \"commands\": {\"place\": {\"role\": \"player\", \"type\": \"text\", \"help\": \"Place a piece\"}}",
+   "utmark.events.on(\"commands.run\", function(e)",
+   "    local p = utmark.players.get(e.player)",
+   "    if e.name ~= \"place\" or e.value ~= \"marker\" or not p then return end",
+   "    local function mm(m) return (m * 1000) // 1 | 0 end",
+   "    utmark.entities.place(e.player, \"my_mod:marker\", mm(p.x) + 2000, mm(p.y), mm(p.z), 0)",
+   "end)"
+  ]
+ },
+ "entities.remove": {
+  "en": {
+   "lead": "Proposes to take down a piece of your own pack, when the player asked for it with /mod your_pack:remove number.",
+   "params": {
+    "id": "The number that the player typed"
+   },
+   "none": "False outside a command called remove, with another number, or when the piece is not of your pack."
+  },
+  "es": {
+   "lead": "Propone desmontar una pieza de tu paquete, cuando el jugador lo pidió con /mod tu_paquete:remove número.",
+   "params": {
+    "id": "El número que escribió el jugador"
+   },
+   "none": "False fuera de un comando llamado remove, con otro número o si la pieza no es de tu paquete."
+  },
+  "code": [
+   "-- lua.json: \"commands\": {\"remove\": {\"role\": \"player\", \"type\": \"integer\", \"help\": \"Take a piece down\"}}",
+   "utmark.events.on(\"commands.run\", function(e)",
+   "    if e.name == \"remove\" then utmark.entities.remove(e.player, e.value) end",
+   "end)"
+  ]
+ },
+ "entities.hinge": {
+  "en": {
+   "lead": "Proposes to open or close a door or a gate of your own pack, with the commands open and close.",
+   "params": {
+    "id": "The number that the player typed",
+    "open": "true to open, false to close"
+   },
+   "none": "False outside the command of that name, with another number, or when the piece is not of your pack."
+  },
+  "es": {
+   "lead": "Propone abrir o cerrar una puerta o una cancela de tu paquete, con los comandos open y close.",
+   "params": {
+    "id": "El número que escribió el jugador",
+    "open": "true para abrir, false para cerrar"
+   },
+   "none": "False fuera del comando con ese nombre, con otro número o si la pieza no es de tu paquete."
+  },
+  "code": [
+   "-- lua.json declares the commands \"open\" and \"close\", both of type integer",
+   "utmark.events.on(\"commands.run\", function(e)",
+   "    if e.name == \"open\" or e.name == \"close\" then",
+   "        utmark.entities.hinge(e.player, e.value, e.name == \"open\")",
+   "    end",
+   "end)"
+  ]
+ },
+ "npcs.hired": {
+  "en": {
+   "lead": "The hired hands of a player: their job, what they wait for and what they are owed. It is only for reading; the engine alone gives them orders.",
+   "none": "An empty list when the player has nobody. Nil when the player is away."
+  },
+  "es": {
+   "lead": "Los jornaleros de un jugador: su tarea, a qué esperan y lo que se les debe. Solo es para leer; las órdenes solo las da el motor.",
+   "none": "Una lista vacía si el jugador no tiene a nadie. Nil si el jugador no está."
+  },
+  "code": [
+   "utmark.events.on(\"player.day\", function(e)",
+   "    local hands = utmark.npcs.hired(e.player) or {}",
+   "    for i = 1, #hands do",
+   "        if hands[i].owed > 0 then utmark.players.notify(e.player, \"You owe a wage\") return end",
+   "    end",
+   "end)"
+  ]
+ },
+ "npcs.hire_rules": {
+  "en": {
+   "lead": "The rules of this world for hired hands, as the host set them. A mod cannot change them."
+  },
+  "es": {
+   "lead": "Las reglas de este mundo para los jornaleros, tal como las puso el anfitrión. Un mod no puede cambiarlas."
+  },
+  "code": [
+   "utmark.events.on(\"world.start\", function()",
+   "    utmark.log.info(utmark.npcs.hire_rules().per_player .. \" hired hands for each player\")",
+   "end)"
+  ]
+ },
+ "apparitions.spawn_near": {
+  "en": {
+   "lead": "Asks the world to show one of your figures near a player. The world looks for a fit place: in sight, on firm ground and away from buildings.",
+   "params": {
+    "name": "Name of a core:apparition of your pack",
+    "min_m": "Nearest distance, from 4 to 200 metres. By default 30",
+    "max_m": "Farthest distance, up to 200 metres. By default 60"
+   },
+   "none": "Nil when it cannot be. The reason arrives on the next tick, in apparition.rejected.",
+   "errors": [
+    "A distance outside 4…200, or min_m greater than max_m.",
+    "It is called before world.start."
+   ]
+  },
+  "es": {
+   "lead": "Pide al mundo que muestre una de tus figuras cerca de un jugador. El mundo busca un sitio adecuado: a la vista, en suelo firme y lejos de construcciones.",
+   "params": {
+    "name": "Nombre de un core:apparition de tu paquete",
+    "min_m": "Distancia mínima, de 4 a 200 metros. Por defecto, 30",
+    "max_m": "Distancia máxima, hasta 200 metros. Por defecto, 60"
+   },
+   "none": "Nil si no puede ser. El motivo llega en el tick siguiente, en apparition.rejected.",
+   "errors": [
+    "Una distancia fuera de 4…200, o min_m mayor que max_m.",
+    "Se llama antes de world.start."
+   ]
+  },
+  "code": [
+   "utmark.events.on(\"world.night\", function()",
+   "    local here = utmark.players.list()",
+   "    if #here > 0 then utmark.apparitions.spawn_near(here[1], \"visitor\", 20, 40) end",
+   "end)"
+  ]
+ },
+ "apparitions.spawn": {
+  "en": {
+   "lead": "Asks the world to show one of your figures at a point that you choose, if the ground there fits.",
+   "params": {
+    "name": "Name of a core:apparition of your pack",
+    "player": "The player it is for"
+   },
+   "none": "Nil when it cannot be. The reason arrives on the next tick, in apparition.rejected.",
+   "errors": [
+    "A coordinate has decimals or is beyond ±100000, or it is called before world.start."
+   ]
+  },
+  "es": {
+   "lead": "Pide al mundo que muestre una de tus figuras en un punto que eliges, si el terreno es adecuado.",
+   "params": {
+    "name": "Nombre de un core:apparition de tu paquete",
+    "player": "El jugador para quien aparece"
+   },
+   "none": "Nil si no puede ser. El motivo llega en el tick siguiente, en apparition.rejected.",
+   "errors": [
+    "Una coordenada tiene decimales o pasa de ±100000, o se llama antes de world.start."
+   ]
+  },
+  "code": [
+   "utmark.events.on(\"core:player.died\", function(e)",
+   "    utmark.apparitions.spawn(\"visitor\", e.x // 1 | 0, e.z // 1 | 0, e.player)",
+   "end)"
+  ]
+ },
+ "apparitions.get": {
+  "en": {
+   "lead": "How one of your figures is now: its state, its place and its age.",
+   "params": {
+    "id": "The number returned by spawn or brought by the event"
+   },
+   "none": "Nil when it is gone or is not yours."
+  },
+  "es": {
+   "lead": "Cómo está ahora una de tus figuras: su estado, su sitio y su edad.",
+   "params": {
+    "id": "El número que devolvió spawn o que trae el evento"
+   },
+   "none": "Nil si ya no está o no es tuya."
+  },
+  "code": [
+   "utmark.events.on(\"apparition.visible\", function(e)",
+   "    local figure = utmark.apparitions.get(e.id)",
+   "    if figure then utmark.log.info(\"seen after \" .. figure.age_s // 1 .. \" s\") end",
+   "end)"
+  ]
+ },
+ "apparitions.list": {
+  "en": {
+   "lead": "The figures of your pack that are in the world now."
+  },
+  "es": {
+   "lead": "Las figuras de tu paquete que están ahora en el mundo."
+  },
+  "code": [
+   "utmark.events.on(\"world.dawn\", function()",
+   "    local mine = utmark.apparitions.list()",
+   "    for i = 1, #mine do utmark.apparitions.fade(mine[i].id) end",
+   "end)"
+  ]
+ },
+ "apparitions.fade": {
+  "en": {
+   "lead": "Sends one of your figures away little by little, with the fade of its record.",
+   "params": {
+    "id": "The number of the figure"
+   },
+   "none": "False when it is gone or is not yours."
+  },
+  "es": {
+   "lead": "Despide a una de tus figuras poco a poco, con el desvanecimiento de su registro.",
+   "params": {
+    "id": "El número de la figura"
+   },
+   "none": "False si ya no está o no es tuya."
+  },
+  "code": [
+   "utmark.events.on(\"apparition.visible\", function(e)",
+   "    utmark.time.after(300, function() utmark.apparitions.fade(e.id) end)",
+   "end)"
+  ]
+ },
+ "apparitions.dismiss": {
+  "en": {
+   "lead": "Removes one of your figures at once, without a fade.",
+   "params": {
+    "id": "The number of the figure"
+   },
+   "none": "False when it is gone or is not yours."
+  },
+  "es": {
+   "lead": "Quita una de tus figuras de golpe, sin desvanecerse.",
+   "params": {
+    "id": "El número de la figura"
+   },
+   "none": "False si ya no está o no es tuya."
+  },
+  "code": [
+   "utmark.events.on(\"core:fauna.bit\", function()",
+   "    local mine = utmark.apparitions.list()",
+   "    for i = 1, #mine do utmark.apparitions.dismiss(mine[i].id) end",
+   "end)"
+  ]
+ },
+ "apparitions.cooldown": {
+  "en": {
+   "lead": "How long until one of your figures may come again, in seconds of the world. 0 means now. The wait is saved with the world.",
+   "params": {
+    "name": "Name of a core:apparition of your pack"
+   },
+   "none": "Nil when your pack has no such record."
+  },
+  "es": {
+   "lead": "Cuánto falta para que una de tus figuras pueda volver, en segundos del mundo. 0 significa ahora. La espera se guarda con el mundo.",
+   "params": {
+    "name": "Nombre de un core:apparition de tu paquete"
+   },
+   "none": "Nil si tu paquete no tiene ese registro."
+  },
+  "code": [
+   "utmark.events.on(\"world.night\", function()",
+   "    local wait = utmark.apparitions.cooldown(\"visitor\")",
+   "    if wait and wait > 0 then utmark.log.info(\"not before \" .. wait // 3600 .. \" hours\") end",
+   "end)"
+  ]
+ },
+ "world.air": {
+  "en": {
+   "lead": "The air at a point: how thick the fog is, how far a figure can be made out, and whether it is night.",
+   "errors": [
+    "A coordinate has decimals or is beyond ±100000. Round with x // 1 | 0."
+   ]
+  },
+  "es": {
+   "lead": "El aire en un punto: lo espesa que es la niebla, hasta dónde se distingue una figura y si es de noche.",
+   "errors": [
+    "Una coordenada tiene decimales o pasa de ±100000. Redondea con x // 1 | 0."
+   ]
+  },
+  "code": [
+   "utmark.events.on(\"core:player.spawned\", function(e)",
+   "    local air = utmark.world.air(e.x // 1 | 0, e.z // 1 | 0)",
+   "    if air.visibility_m < 60 then utmark.players.notify(e.player, \"Thick fog\") end",
+   "end)"
+  ]
+ },
+ "ui.story": {
+  "en": {
+   "lead": "Tells one player a story of your pack: a card with a title, a few lines and a sign, in the language of that player.",
+   "params": {
+    "name": "Name of a core:story of your pack"
+   },
+   "none": "False when the player is away, was told something less than 3 seconds ago (10 if it was yours), or the story does not exist.",
+   "errors": [
+    "The name carries the namespace of another pack, or it is called before world.start."
+   ]
+  },
+  "es": {
+   "lead": "Cuenta a un jugador una historia de tu paquete: una tarjeta con título, unas líneas y un signo, en el idioma de ese jugador.",
+   "params": {
+    "name": "Nombre de un core:story de tu paquete"
+   },
+   "none": "False si el jugador no está, si se le contó algo hace menos de 3 segundos (10 si era tuyo) o si la historia no existe.",
+   "errors": [
+    "El nombre lleva el espacio de nombres de otro paquete, o se llama antes de world.start."
+   ]
+  },
+  "code": [
+   "utmark.events.on(\"core:bed.slept\", function(e)",
+   "    if utmark.storage.get(\"dreamt\", e.player) then return end",
+   "    if utmark.ui.story(e.player, \"dream\") then utmark.storage.set(\"dreamt\", true, e.player) end",
+   "end)"
+  ]
+ },
+ "mods.budget": {
+  "en": {
+   "lead": "What your script may still spend in this tick. The limits get smaller when many mods share a world, so ask instead of assuming."
+  },
+  "es": {
+   "lead": "Lo que tu script aún puede gastar en este tick. Los límites encogen cuando muchos mods comparten un mundo: pregunta en vez de suponer."
+  },
+  "code": [
+   "utmark.events.on(\"world.start\", function()",
+   "    local b = utmark.mods.budget()",
+   "    utmark.log.info(b.calls_left .. \" calls left, \" .. b.actions .. \" actions a tick\")",
+   "end)"
+  ]
+ }
+}

@@ -1,0 +1,197 @@
+/* Pieces that many pages share. */
+.ref {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5em;
+  color: var(--ink-title);
+  text-decoration: none;
+  font-family: var(--sans);
+  line-height: 1.25;
+  vertical-align: middle;
+}
+.ref .word {
+  text-decoration: underline;
+  text-decoration-color: var(--gold-deep);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.18em;
+}
+.ref:hover .word {
+  color: var(--gold-bright);
+  text-decoration-color: currentColor;
+}
+.ref img {
+  flex: none;
+  object-fit: contain;
+}
+.ref small {
+  display: block;
+  color: var(--ink-faint);
+  font-size: var(--t-s);
+}
+.ref b {
+  color: var(--gold);
+}
+.refs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem 1.4rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.refs li {
+  margin: 0;
+}
+.values {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.values .values {
+  padding-left: var(--s4);
+}
+.ledger .values {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 0 0.7em;
+}
+.ledger .values li {
+  margin: 0;
+}
+.pair {
+  margin-left: 0.6em;
+}
+.lead {
+  max-width: 46rem;
+  font-size: var(--t-l);
+  line-height: 1.5;
+  color: var(--ink);
+}
+.prose > :is(p, ul, ol, h2, h3, h4, blockquote, dl) {
+  max-width: var(--read);
+}
+/* A ledger: what a thing is, line by line. */
+.ledger {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr));
+  column-gap: var(--s6);
+  margin: 0 0 var(--s5);
+  font-family: var(--sans);
+}
+.ledger > div {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--s4);
+  padding: 0.5rem 0;
+  border-bottom: 1px solid var(--rule);
+}
+.ledger dt {
+  color: var(--ink-soft);
+}
+.ledger dd {
+  margin: 0;
+  text-align: right;
+  color: var(--ink-title);
+}
+.shelf-list {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 var(--s5);
+}
+.shelf-list > li {
+  margin: 0;
+  padding: var(--s3) 0;
+  border-bottom: 1px solid var(--rule);
+}
+.shelf-list a {
+  font: 700 var(--t-l) / 1.25 var(--title);
+  text-decoration: none;
+}
+.shelf-list a:hover {
+  text-decoration: underline;
+}
+.shelf-list p {
+  margin: 0.15rem 0 0;
+  max-width: 46rem;
+  color: var(--ink-soft);
+}
+.note {
+  max-width: var(--read);
+  margin: 0 0 var(--s5);
+  padding: var(--s1) 0 var(--s1) var(--s4);
+  border-left: 2px solid var(--gold-deep);
+}
+.note > :last-child {
+  margin-bottom: 0;
+}
+.note.warn {
+  border-left-color: var(--ember);
+}
+.note b:first-child {
+  color: var(--gold-bright);
+}
+.note.warn b:first-child {
+  color: var(--ember);
+}
+@media (max-width: 700px) {
+  table.stack thead {
+    display: none;
+  }
+  table.stack tr {
+    display: block;
+    padding-block: var(--s3);
+    border-bottom: 1px solid var(--rule);
+  }
+  table.stack :is(td, th) {
+    display: block;
+    padding: 0.12rem 0;
+    border: 0;
+    white-space: normal;
+  }
+}
+/* Names of the API as titles, and definitions told as a list. */
+.kind {
+  margin: 0;
+  font: 400 var(--t-s) / 1.4 var(--sans);
+  color: var(--gold);
+}
+h1.call {
+  font: 600 clamp(1.5rem, 1.1rem + 2.2vw, 2.4rem) / 1.25 var(--mono);
+  letter-spacing: -0.02em;
+  overflow-wrap: anywhere;
+}
+.quiet {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  min-height: 2rem;
+  padding: 0 0.4rem 0 0;
+  background: none;
+  border: 0;
+  font: 400 var(--t-s) / 1 var(--sans);
+  color: var(--ink-soft);
+}
+.quiet:hover {
+  color: var(--gold-bright);
+}
+.quiet.copy {
+  margin: calc(var(--s4) * -1) 0 var(--s4);
+}
+.terms {
+  max-width: 52rem;
+  margin: 0;
+}
+.terms dt {
+  font: 700 1.05rem / 1.4 var(--sans);
+  color: var(--ink-title);
+}
+.terms dd {
+  margin: 0 0 var(--s4);
+}
+.more > summary {
+  padding: var(--s2) 0;
+  cursor: pointer;
+  font-family: var(--sans);
+  color: var(--gold-bright);
+}

@@ -1,0 +1,30 @@
+---
+// A block of code: file name, language, numbered lines, copy, wrap and enlarge. Known names are links.
+import { type CodeLang, highlight } from '../lib/code.ts';
+import type { Lang } from '../lib/data.ts';
+import { t } from '../lib/ui.ts';
+import Icon from './Icon.astro';
+interface Props {
+  lang: Lang;
+  code: string;
+  as?: CodeLang;
+  file?: string | undefined;
+  /** Lines to mark, counted from 1. */
+  mark?: number[];
+  self?: string;
+  plain?: boolean;
+}
+const { lang, code, as = 'lua', file, mark = [], self, plain } = Astro.props;
+const names: Record<CodeLang, string> = { lua: 'Lua', json: 'JSON', sh: 'Terminal', powershell: 'PowerShell', text: lang === 'es' ? 'Texto' : 'Text' };
+const long = code.trimEnd().split('\n').length > 1 && !plain && as !== 'sh' && as !== 'powershell';
+---
+
+<figure class:list={['code', { numbered: long }]} data-pagefind-ignore>
+  <figcaption>
+    <span class="name">{file ?? names[as]}</span>
+    <button type="button" data-copy title={t(lang, 'copy')}><Icon name="copy" size={16} /><span data-label>{t(lang, 'copy')}</span></button>
+    {long && <button type="button" class="minor" data-wrap aria-pressed="false" title={t(lang, 'wrap')}><Icon name="wrap" size={16} /><span class="hidden-text">{t(lang, 'wrap')}</span></button>}
+    {long && <button type="button" class="minor" data-enlarge title={t(lang, 'enlarge')}><Icon name="enlarge" size={16} /><span class="hidden-text">{t(lang, 'enlarge')}</span></button>}
+  </figcaption>
+  <Fragment set:html={highlight(code, as, lang, mark, self)} />
+</figure>

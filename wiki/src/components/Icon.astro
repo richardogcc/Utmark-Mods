@@ -1,0 +1,29 @@
+---
+// Line icons drawn for this site on one grid of 20 units.
+interface Props {
+  name: 'search' | 'menu' | 'close' | 'theme' | 'copy' | 'wrap' | 'enlarge' | 'down' | 'turn' | 'yes' | 'no' | 'part' | 'lock' | 'read' | 'data';
+  size?: number;
+}
+const { name, size = 18 } = Astro.props;
+const paths: Record<Props['name'], string> = {
+  search: 'M8.5 3.5a5 5 0 1 0 0 10 5 5 0 0 0 0-10ZM12.3 12.3 17 17',
+  menu: 'M3 5.5h14M3 10h14M3 14.5h9',
+  close: 'M5 5l10 10M15 5 5 15',
+  theme: 'M10 3a7 7 0 1 0 0 14 7 7 0 0 0 0-14ZM10 3v14M12 6l3.4-1.2M12 10h5M12 14l3.4 1.2',
+  copy: 'M7 7h9.5v9.5H7zM13 7V3.5H3.5V13H7',
+  wrap: 'M3 5h14M3 10h11a2.8 2.8 0 0 1 0 5.6H9M11 13l-2.4 2.6L11 18M3 15h3',
+  enlarge: 'M12 3.5h4.5V8M16.5 3.5 11 9M8 16.5H3.5V12M3.500 16.5 9 11',
+  down: 'M10 3v10M5.800 9 10 13.200 14.200 9M3.500 16.500h13',
+  turn: 'M7.500 4.500 13 10l-5.500 5.500',
+  yes: 'M4 10.500 8.200 14.700 16 5.800',
+  no: 'M5.500 5.500l9 9M14.500 5.500l-9 9',
+  part: 'M10 3.500 16.500 10 10 16.500 3.500 10ZM10 3.500v13',
+  lock: 'M5 9h10v7.500H5zM7 9V6.500a3 3 0 0 1 6 0V9',
+  read: 'M2.500 10S5.500 5 10 5s7.500 5 7.500 5-3 5-7.500 5-7.500-5-7.500-5ZM10 8.200a1.800 1.800 0 1 0 0 3.600 1.800 1.800 0 0 0 0-3.600Z',
+  data: 'M7 4C4 4 6 9.500 3.500 10 6 10.500 4 16 7 16M13 4c3 0 1 5.500 3.500 6-2.500.500-.500 6-3.500 6',
+};
+---
+
+<svg width={size} height={size} viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" aria-hidden="true" focusable="false">
+  <path d={paths[name]}></path>
+</svg>

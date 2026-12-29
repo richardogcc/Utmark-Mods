@@ -1,0 +1,110 @@
+/* The design system of the site. Every colour, size and movement used anywhere is named here.
+   Dark is the first theme: a room lit by a fire. Light is a page of the same book by day. */
+:root {
+  color-scheme: dark;
+  /* grounds */
+  --ground: #121714;
+  --ground-deep: #0c100e;
+  --panel: #18201b;
+  --panel-raised: #1e2721;
+  --code-ground: #0f1512;
+  /* inks */
+  --ink: #e6dcc6;
+  --ink-title: #f3e7cc;
+  --ink-soft: #b9b09a;
+  --ink-faint: #958d78;
+  /* metals */
+  --gold: #d3a75a;
+  --gold-bright: #ecc987;
+  --gold-deep: #96763f;
+  --bronze: #6f5a3a;
+  --ember: #e2a27b;
+  --moss: #b0bd84;
+  /* lines: hairlines carry the layout, boxes are the exception */
+  --rule: #3a392c;
+  --rule-gold: #6b5732;
+  /* states: always with a sign and a word, never the colour alone */
+  --state-yes: #b0bd84;
+  --state-limits: #e0b866;
+  --state-read: #a9bcc0;
+  --state-no: #d99074;
+  --state-engine: #b6a48b;
+  --select: rgb(211 167 90 / 0.16);
+  --shade: rgb(0 0 0 / 0.55);
+  --wash: rgb(15 21 17 / 0.84);
+
+  --title: 'Alegreya SC', 'Alegreya', Georgia, serif;
+  --serif: 'Alegreya', Georgia, 'Times New Roman', serif;
+  --sans: 'Alegreya Sans', 'Gill Sans', 'Trebuchet MS', sans-serif;
+  --mono: 'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace;
+  --rune: 'Noto Sans Runic', serif;
+
+  --t-xs: 0.8125rem;
+  --t-s: 0.9375rem;
+  --t-m: 1.125rem;
+  --t-l: 1.3125rem;
+  --t-xl: 1.6875rem;
+  --t-2xl: 2.25rem;
+  --t-3xl: clamp(2.5rem, 1.7rem + 3.2vw, 4.25rem);
+
+  --s1: 0.25rem;
+  --s2: 0.5rem;
+  --s3: 0.75rem;
+  --s4: 1rem;
+  --s5: 1.5rem;
+  --s6: 2.25rem;
+  --s7: 3.5rem;
+  --s8: 5.5rem;
+
+  --radius: 2px;
+  --shadow: 0 10px 30px rgb(0 0 0 / 0.45);
+  --quick: 120ms ease-out;
+  --calm: 220ms cubic-bezier(0.2, 0.7, 0.3, 1);
+
+  --head: 3.75rem;
+  --side: 16.5rem;
+  --toc: 13.5rem;
+  --read: 44rem;
+  --wide: 96rem;
+
+  /* layers of navigation */
+  --z-toc: 5;
+  --z-head: 20;
+  --z-drawer: 30;
+  --z-dialog: 40;
+}
+:root[data-theme='light'] {
+  color-scheme: light;
+  --ground: #f3ead4;
+  --ground-deep: #e9ddc0;
+  --panel: #ece1c7;
+  --panel-raised: #f8f1df;
+  --code-ground: #efe4c9;
+  --ink: #33291c;
+  --ink-title: #251b10;
+  --ink-soft: #594c38;
+  --ink-faint: #6b5d46;
+  --gold: #7c4f0c;
+  --gold-bright: #5f3b05;
+  --gold-deep: #96702e;
+  --bronze: #a48a5c;
+  --ember: #94401f;
+  --moss: #4b5d24;
+  --rule: #cdbd97;
+  --rule-gold: #b0935a;
+  --state-yes: #465a1f;
+  --state-limits: #7c4f0c;
+  --state-read: #375761;
+  --state-no: #94331a;
+  --state-engine: #62503a;
+  --select: rgb(150 112 46 / 0.2);
+  --shade: rgb(51 41 28 / 0.45);
+  --wash: rgb(244 235 213 / 0.93);
+  --shadow: 0 10px 26px rgb(74 55 24 / 0.28);
+}
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --quick: 0ms;
+    --calm: 0ms;
+  }
+}

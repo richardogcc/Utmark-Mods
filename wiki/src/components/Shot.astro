@@ -1,0 +1,44 @@
+---
+// A real capture of the game, light first and full size on request.
+import type { Lang } from '../lib/data.ts';
+import { media } from '../lib/data.ts';
+import { t } from '../lib/ui.ts';
+interface Props {
+  lang: Lang;
+  name: string;
+  alt: string;
+  caption?: string;
+  first?: boolean;
+}
+const { lang, name, alt, caption, first } = Astro.props;
+const small = `captures/${name}-960.webp`;
+const large = `captures/${name}-1920.webp`;
+if (!(small in media) || !(large in media)) throw new Error(`no capture ${name}`);
+---
+
+<figure class="shot">
+  <a href={`/media/${large}`} data-enlarge aria-label={`${t(lang, 'enlargePicture')}: ${alt}`}>
+    <img src={`/media/${small}`} srcset={`/media/${small} 960w, /media/${large} 1920w`} sizes="(max-width: 900px) 100vw, 60rem" width="960" height="540" alt={alt} loading={first ? 'eager' : 'lazy'} decoding="async" />
+  </a>
+  {caption && <figcaption>{caption}</figcaption>}
+</figure>
+
+<style>
+  .shot {
+    margin: 0 0 var(--s5);
+  }
+  a {
+    display: block;
+  }
+  img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border: 1px solid var(--rule-gold);
+  }
+  figcaption {
+    padding-top: var(--s2);
+    font: 400 var(--t-s) / 1.45 var(--sans);
+    color: var(--ink-soft);
+  }
+</style>

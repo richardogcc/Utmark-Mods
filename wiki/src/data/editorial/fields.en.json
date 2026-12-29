@@ -1,0 +1,36 @@
+{
+ "build_category": {
+  "name": "the heading's name in the building catalogue",
+  "order": "its place in the catalogue, lowest first"
+ },
+ "dish": {
+  "description": "its description",
+  "seconds": "seconds of play over a lit fire until it is done",
+  "seconds_per_sip": "boiling: seconds of play added for each sip of water",
+  "burn_s": "seconds of play a done dish may stay before it burns (0: never)"
+ },
+ "effect": {
+  "description": "its description"
+ },
+ "item": {
+  "description": "its description"
+ },
+ "piece": {
+  "description": "its description"
+ },
+ "flora": {
+  "kind": "what it is: a tree, a shrub, ground cover, a rock or driftwood",
+  "alt_max_cm": "highest ground above sea level",
+  "slope_max_milli": "steepest ground, as tan x 1000",
+  "moisture_max_milli": "wettest ground, normalised drainage x 1000",
+  "scale_min_milli": "the smallest it grows, thousandths of the usual size",
+  "scale_max_milli": "the largest it grows, thousandths of the usual size"
+ },
+ "notice_kind": {
+  "look": "plain, or runic with its signs",
+  "duration_ms": "how long it stays on screen"
+ },
+ "promise": {
+  "title": "the name of the promise"
+ }
+}

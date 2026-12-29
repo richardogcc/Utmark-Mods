@@ -1,0 +1,45 @@
+---
+import Code from '../../../../components/Code.astro';
+import Base from '../../../../layouts/Base.astro';
+import { type Lang, LANGS, lua } from '../../../../lib/data.ts';
+import { page, permissionUrl } from '../../../../lib/routes.ts';
+import { pick } from '../../../../lib/ui.ts';
+export const getStaticPaths = () => LANGS.map((lang) => ({ params: { lang }, props: { lang } }));
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const title = pick(lang, 'Permissions', 'Permisos');
+const text = pick(lang, 'What a script may touch is written in lua.json, and the player reads it before accepting the mod.', 'Lo que un script puede tocar está escrito en lua.json, y el jugador lo lee antes de aceptar el mod.');
+const uses = (id: string): number => lua.functions.filter((f) => f.permission === id).length;
+const sample = '{\n  "api": "1.0.0-rc.5",\n  "scope": "server",\n  "revision": 1,\n  "entries": ["scripts/main.lua"],\n  "permissions": ["inventory", "storage"],\n  "settings": {}\n}';
+---
+
+<Base lang={lang} path="lua/permissions" title={title} text={text} shelf="lua" crumbs={[{ href: page(lang, 'lua'), text: pick(lang, 'Lua API', 'API de Lua') }]}>
+  <h1>{title}</h1>
+  <p class="lead">{text}</p>
+  <p class="note">{lua.consent[lang]}</p>
+  <Code lang={lang} code={sample} as="json" file="lua.json" mark={[6]} />
+  <p class="prose">
+    {
+      pick(
+        lang,
+        'Ask only for what you use. A script that calls a function without its permission stops at that line. The launcher and the game show these same sentences to the player, and an update that asks for more has to be accepted again.',
+        'Pide solo lo que uses. Un script que llama a una función sin su permiso se detiene en esa línea. El Launcher y el juego enseñan estas mismas frases al jugador, y una actualización que pide más tiene que aceptarse de nuevo.',
+      )
+    }
+  </p>
+  <ul class="shelf-list">
+    {
+      lua.permissions.map((p) => (
+        <li>
+          <a href={permissionUrl(lang, p.id)}><code>{p.id}</code></a>
+          <p>
+            {p[lang]}{' '}
+            {uses(p.id) > 0 && <span class="faint">{uses(p.id)} {uses(p.id) === 1 ? pick(lang, 'function', 'función') : pick(lang, 'functions', 'funciones')}</span>}
+          </p>
+        </li>
+      ))
+    }
+  </ul>
+</Base>

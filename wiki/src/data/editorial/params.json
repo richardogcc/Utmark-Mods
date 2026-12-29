@@ -1,0 +1,19 @@
+{
+  "name": { "en": "Name of a public event of this side", "es": "Nombre de un evento público de este lado" },
+  "callback": { "en": "The function that the engine will call", "es": "La función a la que llamará el motor" },
+  "priority": { "en": "From −10 to 10, 0 by default. The highest runs first", "es": "De −10 a 10, 0 por defecto. Primero se ejecuta la más alta" },
+  "ticks": { "en": "Simulation ticks: 30 are one second of play", "es": "Ticks de simulación: 30 son un segundo de juego" },
+  "key": { "en": "A name of your choice, always the same for the same thing", "es": "Un nombre que eliges tú, siempre el mismo para lo mismo" },
+  "scope": { "en": "On the server, \"world\" by default or the id of a player. On the client, \"profile\" by default or \"global\"", "es": "En el servidor, \"world\" por defecto o el id de un jugador. En el cliente, \"profile\" por defecto o \"global\"" },
+  "player": { "en": "Id of the player, as the events bring it", "es": "Id del jugador, tal como lo traen los eventos" },
+  "item": { "en": "Id of an item, with its namespace", "es": "Id de un objeto, con su espacio de nombres" },
+  "effect": { "en": "Id of an effect, with its namespace", "es": "Id de un efecto, con su espacio de nombres" },
+  "low": { "en": "Smallest result, included", "es": "El menor resultado posible, incluido" },
+  "high": { "en": "Largest result, included", "es": "El mayor resultado posible, incluido" },
+  "id": { "en": "Id of the record, with its namespace", "es": "Id del registro, con su espacio de nombres" },
+  "x": { "en": "East–west position, in whole metres", "es": "Posición este–oeste, en metros enteros" },
+  "z": { "en": "North–south position, in whole metres", "es": "Posición norte–sur, en metros enteros" },
+  "title": { "en": "Up to 80 bytes, without <, > or &", "es": "Hasta 80 bytes, sin <, > ni &" },
+  "count": { "en": "A whole number", "es": "Un número entero" },
+  "slot": { "en": "Place in the bag, as the events and inventory.slot number it", "es": "Hueco de la bolsa, con la numeración de los eventos y de inventory.slot" }
+}

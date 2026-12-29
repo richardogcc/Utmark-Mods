@@ -1,0 +1,39 @@
+---
+import Named from '../../../components/Named.astro';
+import StructureTable from '../../../components/StructureTable.astro';
+import Base from '../../../layouts/Base.astro';
+import { type Lang, LANGS, type Structure, structures } from '../../../lib/data.ts';
+import { page, structureUrl } from '../../../lib/routes.ts';
+import { pick, t } from '../../../lib/ui.ts';
+export const getStaticPaths = () => LANGS.flatMap((lang) => structures.map((s) => ({ params: { lang, id: s.id }, props: { lang, s } })));
+interface Props {
+  lang: Lang;
+  s: Structure;
+}
+const { lang, s } = Astro.props;
+const at = structures.indexOf(s);
+const link = (x: Structure | undefined) => x && { href: structureUrl(lang, x.id), text: x[lang].name };
+---
+
+<Base
+  lang={lang}
+  path={`types/${s.id}`}
+  title={s[lang].name}
+  text={s[lang].text}
+  shelf="lua"
+  crumbs={[
+    { href: page(lang, 'lua'), text: pick(lang, 'Lua API', 'API de Lua') },
+    { href: page(lang, 'types'), text: pick(lang, 'Types and structures', 'Tipos y estructuras') },
+  ]}
+  toc={[{ id: 'fields', text: t(lang, 'allFields') }, { id: 'from', text: pick(lang, 'Who gives it', 'Quién la da') }]}
+  previous={link(structures[at - 1])}
+  next={link(structures[at + 1])}
+>
+  <p class="kind">{pick(lang, 'Structure', 'Estructura')}</p>
+  <h1>{s[lang].name}</h1>
+  <p class="lead">{s[lang].text}</p>
+  <h2 id="fields">{t(lang, 'allFields')}</h2>
+  <StructureTable lang={lang} of={s} />
+  <h2 id="from">{pick(lang, 'Who gives it', 'Quién la da')}</h2>
+  <Named lang={lang} functions={s.from} />
+</Base>

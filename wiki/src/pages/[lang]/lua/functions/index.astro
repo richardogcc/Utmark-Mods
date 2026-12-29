@@ -1,0 +1,46 @@
+---
+import ApiExplorer from '../../../../components/ApiExplorer.astro';
+import Base from '../../../../layouts/Base.astro';
+import { type Lang, LANGS, lua } from '../../../../lib/data.ts';
+import { type Way, notes, sideText, space, spaces, way, wayText } from '../../../../lib/luaapi.ts';
+import { functionUrl, page, permissionUrl } from '../../../../lib/routes.ts';
+import { pick, t } from '../../../../lib/ui.ts';
+export const getStaticPaths = () => LANGS.map((lang) => ({ params: { lang }, props: { lang } }));
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const list = lua.functions.toSorted((a, b) => a.name.localeCompare(b.name));
+const rows = list.map((f) => ({
+  name: f.name,
+  href: functionUrl(lang, f.name),
+  text: notes[f.name]?.[lang].lead ?? '',
+  group: spaces[space(f.name)]?.[lang] ?? '',
+  cells: [
+    { label: t(lang, 'side'), text: sideText[f.side]?.[lang] ?? '' },
+    { label: t(lang, 'permission'), text: f.permission, href: f.permission ? permissionUrl(lang, f.permission) : undefined },
+    { label: t(lang, 'since'), text: f.since },
+  ],
+  filters: { space: space(f.name), side: f.side, permission: f.permission || 'none', way: way(f), since: f.since },
+}));
+const ways: Way[] = ['read', 'act', 'keep', 'listen'];
+const choices = [
+  { name: 'space', label: pick(lang, 'Namespace', 'Espacio de nombres'), values: [...new Set(list.map((f) => space(f.name)))].map((s): [string, string] => [s, s]) },
+  { name: 'side', label: t(lang, 'side'), values: ['S', 'C', 'B'].map((s): [string, string] => [s, sideText[s]?.[lang] ?? s]) },
+  { name: 'way', label: pick(lang, 'What it does', 'Qué hace'), values: ways.map((w): [string, string] => [w, wayText[w][lang]]) },
+  {
+    name: 'permission',
+    label: t(lang, 'permission'),
+    values: [['none', t(lang, 'permissionNone')] as [string, string], ...lua.permissions.filter((p) => list.some((f) => f.permission === p.id)).map((p): [string, string] => [p.id, p.id])],
+  },
+  { name: 'since', label: t(lang, 'since'), values: [...new Set(list.map((f) => f.since))].toSorted().map((s): [string, string] => [s, s]) },
+];
+const title = pick(lang, 'Functions', 'Funciones');
+const text = pick(lang, `The ${list.length} functions that a script can call, with what each needs and gives.`, `Las ${list.length} funciones a las que puede llamar un script, con lo que necesita y da cada una.`);
+---
+
+<Base lang={lang} path="lua/functions" title={title} text={text} shelf="lua" crumbs={[{ href: page(lang, 'lua'), text: pick(lang, 'Lua API', 'API de Lua') }]}>
+  <h1>{title}</h1>
+  <p class="lead">{text} {pick(lang, 'All of them live in the global', 'Todas están en la variable global')} <code>utmark</code>{pick(lang, ', the only one there is.', ', la única que existe.')}</p>
+  <ApiExplorer lang={lang} rows={rows} choices={choices} heads={[t(lang, 'side'), t(lang, 'permission'), t(lang, 'since')]} />
+</Base>

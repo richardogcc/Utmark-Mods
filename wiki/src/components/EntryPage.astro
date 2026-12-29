@@ -1,0 +1,425 @@
+---
+// The permanent page of one record. The same skeleton for all, with only the parts that have something to say.
+import Base, { type TocEntry } from '../layouts/Base.astro';
+import { engineSource, eventsFor, facets, functionsFor, mistakes } from '../lib/context.ts';
+import { type Entry, type Lang, entries, find, kindOf, name, picture, spoiler, text, valueText } from '../lib/data.ts';
+import { mentions } from '../lib/phrases.ts';
+import { amounts } from '../lib/relations.ts';
+import { entryUrl, kindUrl, page } from '../lib/routes.ts';
+import { summary } from '../lib/summary.ts';
+import { json, trimmed, variant } from '../lib/snippet.ts';
+import { pick, t } from '../lib/ui.ts';
+import Capabilities from './Capabilities.astro';
+import Code from './Code.astro';
+import Facts from './Facts.astro';
+import FieldTable from './FieldTable.astro';
+import Icon from './Icon.astro';
+import Named from './Named.astro';
+import Ref from './Ref.astro';
+interface Props {
+  lang: Lang;
+  e: Entry;
+}
+const { lang, e } = Astro.props;
+const kind = kindOf(e.kind);
+const title = name(lang, e);
+const about = summary(lang, e);
+const src = picture(e);
+const wide = src?.includes('/field/') && !/\/field\/[a-z]+\.webp$/.test(src) || ['core:flora', 'core:fauna', 'core:region', 'core:fish'].includes(e.kind) && src?.includes('/field/');
+const found = mentions(e);
+const get = found.filter((m) => m.way === 'get');
+const use = found.filter((m) => m.way === 'use');
+const rest = found.filter((m) => m.way === 'other');
+const parts = facets(e).filter((f) => f.kind !== 'core:fish');
+const inputs = amounts(e.rec.inputs).concat(amounts(e.rec.cost), amounts(e.rec.wanted));
+const outputs = amounts(e.rec.outputs).concat(amounts(e.rec.yields), amounts(e.rec.reward));
+const returns = amounts(e.rec.salvage_returns);
+const functions = functionsFor(e);
+const events = eventsFor(e);
+const source = engineSource[e.rec.id];
+const siblings = entries(e.kind);
+const at = siblings.indexOf(e);
+const near = siblings.length > 1 ? [siblings[at - 1], siblings[at + 1]] : [];
+const link = (x: Entry | undefined) => (x ? { href: entryUrl(lang, x), text: name(lang, x) } : undefined);
+const station = typeof e.rec.station === 'string' && e.rec.station !== 'none' ? e.rec.station : undefined;
+const stations = station && e.kind === 'core:recipe' ? entries('core:piece').filter((x) => x.rec.station === station) : [];
+const making = inputs.length > 0 || outputs.length > 0;
+const isItem = e.kind === 'core:item';
+const toc: TocEntry[] = [
+  ...(making ? [{ id: 'making', text: makingTitle() }] : []),
+  ...(isItem || get.length ? [{ id: 'obtain', text: t(lang, 'obtain') }] : []),
+  ...(isItem || use.length ? [{ id: 'uses', text: t(lang, 'usedIn') }] : []),
+  ...(returns.length ? [{ id: 'recycling', text: t(lang, 'recycling') }] : []),
+  { id: 'capabilities', text: t(lang, 'capabilities') },
+  ...(functions.length ? [{ id: 'functions', text: t(lang, 'functions') }] : []),
+  ...(events.length ? [{ id: 'events', text: t(lang, 'events') }] : []),
+  { id: 'data', text: t(lang, 'json') },
+  { id: 'fields', text: t(lang, 'allFields') },
+  { id: 'mistakes', text: t(lang, 'mistakes') },
+  ...(rest.length ? [{ id: 'related', text: t(lang, 'related') }] : []),
+];
+function makingTitle(): string {
+  switch (e.kind) {
+    case 'core:piece':
+      return pick(lang, 'What it costs to build', 'Qué cuesta construirla');
+    case 'core:fauna':
+      return pick(lang, 'What is taken from it', 'Qué se obtiene de él');
+    case 'core:errand':
+    case 'core:promise':
+      return pick(lang, 'What is asked and given', 'Qué se pide y qué se da');
+    case 'core:achievement':
+      return pick(lang, 'Reward', 'Recompensa');
+    default:
+      return pick(lang, 'What goes in and what comes out', 'Qué entra y qué sale');
+  }
+}
+const extra = [
+  [pick(lang, 'What they say', 'Lo que dicen'), text(lang, e.rec.says)],
+].filter((x): x is [string, string] => !!x[1]);
+---
+
+<Base
+  lang={lang}
+  path={`reference/${kind.slug}/${e.slug}`}
+  title={title}
+  text={`${kind[lang].one}: ${about}`.slice(0, 300)}
+  shelf="reference"
+  crumbs={[
+    { href: page(lang, 'reference'), text: pick(lang, 'Encyclopedia', 'Enciclopedia') },
+    { href: kindUrl(lang, e.kind), text: kind[lang].many },
+  ]}
+  toc={toc}
+  previous={link(near[0])}
+  next={link(near[1])}
+  picture={src}
+  source="src/data"
+>
+  <header slot="top" class:list={['open', { wide }]}>
+    {src && (wide ? <div class="engraving" style={`--plate:url(${src})`} /> : <img src={src} alt="" width="128" height="128" />)}
+    <div class="names">
+      <p class="kind"><a href={kindUrl(lang, e.kind)}>{kind[lang].one}</a></p>
+      <h1>{title}</h1>
+      <p class="id">
+        <code>{e.rec.id}</code>
+        <button type="button" data-copy={e.rec.id}><Icon name="copy" size={15} /><span data-label>{t(lang, 'copyId')}</span></button>
+      </p>
+      {
+        spoiler(e) ? (
+          <details class="veil">
+            <summary>
+              {t(lang, 'hidden')}. {t(lang, 'reveal')}
+            </summary>
+            <p class="lead">{about}</p>
+          </details>
+        ) : (
+          <p class="lead">{about}</p>
+        )
+      }
+    </div>
+  </header>
+
+  <Facts lang={lang} e={e} />
+  {
+    parts.map((p) => (
+      <section class="facet">
+        <h3>
+          {pick(lang, 'As ', 'Como ')}
+          {kindOf(p.kind)[lang].one.toLowerCase()}
+          <a href={entryUrl(lang, p)}>
+            <code>{p.rec.id}</code>
+          </a>
+        </h3>
+        <Facts lang={lang} e={p} />
+      </section>
+    ))
+  }
+  {extra.map(([k, v]) => <p class="note"><b>{k}.</b> {v}</p>)}
+
+  {
+    making && (
+      <section>
+        <h2 id="making">{makingTitle()}</h2>
+        <div class="making">
+          {inputs.length > 0 && (
+            <ul class="refs">
+              {inputs.map((a) => {
+                const item = find('core:item', a.item);
+                return <li>{item && <Ref lang={lang} e={item} count={a.count} />}</li>;
+              })}
+            </ul>
+          )}
+          {inputs.length > 0 && outputs.length > 0 && (
+            <span class="arrow">
+              <Icon name="turn" size={28} />
+              <span class="hidden-text">{pick(lang, 'gives', 'da')}</span>
+            </span>
+          )}
+          {outputs.length > 0 && (
+            <ul class="refs">
+              {outputs.map((a) => {
+                const item = find('core:item', a.item);
+                return <li>{item && <Ref lang={lang} e={item} count={a.count} />}</li>;
+              })}
+            </ul>
+          )}
+        </div>
+        {station && stations.length > 0 && (
+          <p>
+            {pick(lang, 'It needs one of these within reach:', 'Necesita tener al alcance uno de estos puestos:')}{' '}
+            {stations.map((x, i) => (
+              <>
+                {i > 0 && ', '}
+                <a href={entryUrl(lang, x)}>{name(lang, x)}</a>
+              </>
+            ))}
+            .
+          </p>
+        )}
+      </section>
+    )
+  }
+
+  {
+    (isItem || get.length > 0) && (
+      <section>
+        <h2 id="obtain">{t(lang, 'obtain')}</h2>
+        {source && <p>{source[lang]}</p>}
+        {!source && !get.length && <p>{t(lang, 'obtainNone')}</p>}
+        {get.map((m) => (
+          <div class="way">
+            <h3>{m[lang]}</h3>
+            <ul class="refs">
+              {m.links.map((l) => (
+                <li>
+                  <Ref lang={lang} e={l.from} count={l.count && l.count > 1 ? l.count : undefined} small />
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </section>
+    )
+  }
+  {
+    (isItem || use.length > 0) && (
+      <section>
+        <h2 id="uses">{t(lang, 'usedIn')}</h2>
+        {!use.length && <p>{t(lang, 'usedNone')}</p>}
+        {use.map((m) => (
+          <div class="way">
+            <h3>{m[lang]}</h3>
+            <ul class="refs">
+              {m.links.map((l) => (
+                <li>
+                  <Ref lang={lang} e={l.from} count={l.count} small />
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </section>
+    )
+  }
+  {
+    returns.length > 0 && (
+      <section>
+        <h2 id="recycling">{t(lang, 'recycling')}</h2>
+        <ul class="refs">
+          {returns.map((a) => {
+            const item = find('core:item', a.item);
+            return <li>{item && <Ref lang={lang} e={item} count={a.count} />}</li>;
+          })}
+        </ul>
+        {typeof e.rec.salvage_station === 'string' && e.rec.salvage_station !== 'none' && (
+          <p class="soft">
+            {pick(lang, 'It is taken apart at', 'Se deshace en')}: {valueText[e.rec.salvage_station]?.[lang] ?? e.rec.salvage_station}.
+          </p>
+        )}
+      </section>
+    )
+  }
+
+  <section>
+    <h2 id="capabilities">{t(lang, 'capabilities')}</h2>
+    <Capabilities lang={lang} kind={e.kind} e={e} />
+  </section>
+
+  {
+    functions.length > 0 && (
+      <section>
+        <h2 id="functions">{t(lang, 'functions')}</h2>
+        <Named lang={lang} functions={functions} />
+      </section>
+    )
+  }
+  {
+    events.length > 0 && (
+      <section>
+        <h2 id="events">{t(lang, 'events')}</h2>
+        <Named lang={lang} events={events} />
+      </section>
+    )
+  }
+
+  <section>
+    <h2 id="data">{t(lang, 'json')}</h2>
+    <Code lang={lang} code={json({ [e.kind]: [trimmed(e)] })} as="json" file={t(lang, 'jsonOriginal')} self={entryUrl(lang, e)} />
+    <details class="more">
+      <summary>{t(lang, 'jsonVariant')}</summary>
+      <Code lang={lang} code={json({ [e.kind]: [variant(e)] })} as="json" file="data/my_mod.json" />
+    </details>
+  </section>
+
+  <section>
+    <h2 id="fields">{t(lang, 'allFields')}</h2>
+    <details class="more" open={e.kind !== 'core:fauna' && e.kind !== 'core:flora'}>
+      <summary>{pick(lang, 'Show the table', 'Mostrar la tabla')}</summary>
+      <FieldTable lang={lang} kind={e.kind} e={e} />
+    </details>
+  </section>
+
+  <section class="prose">
+    <h2 id="mistakes">{t(lang, 'mistakes')}</h2>
+    <ul>
+      {mistakes(e.kind, e).map((m) => <li>{m[lang]}</li>)}
+    </ul>
+  </section>
+
+  {
+    rest.length > 0 && (
+      <section>
+        <h2 id="related">{t(lang, 'related')}</h2>
+        {rest.map((m) => (
+          <div class="way">
+            <h3>{m[lang]}</h3>
+            <ul class="refs">
+              {m.links.map((l) => (
+                <li>
+                  <Ref lang={lang} e={l.from} small />
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </section>
+    )
+  }
+</Base>
+
+<style>
+  .open {
+    position: relative;
+    display: flex;
+    gap: var(--s5);
+    align-items: center;
+    margin-bottom: var(--s5);
+  }
+  .open > img {
+    flex: none;
+    width: clamp(6rem, 12vw, 9rem);
+    height: auto;
+    aspect-ratio: 1;
+    object-fit: contain;
+    filter: drop-shadow(0 6px 10px rgb(0 0 0 / 0.45));
+  }
+  .names {
+    min-width: 0;
+    position: relative;
+  }
+  .kind {
+    margin: 0;
+    font: 400 var(--t-s) / 1.4 var(--sans);
+  }
+  .kind a {
+    color: var(--gold);
+    text-decoration: none;
+  }
+  .lead {
+    margin: 0;
+  }
+  .id {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--s2);
+    margin: var(--s2) 0 var(--s3);
+  }
+  .id button {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    min-height: 2rem;
+    padding: 0 0.4rem;
+    background: none;
+    border: 0;
+    font: 400 var(--t-s) / 1 var(--sans);
+    color: var(--ink-soft);
+  }
+  .id button:hover {
+    color: var(--gold-bright);
+  }
+  .open.wide {
+    display: block;
+    padding-top: clamp(6rem, 21vw, 16.5rem);
+  }
+  .engraving {
+    position: absolute;
+    inset: 0 0 auto;
+    height: clamp(8rem, 24vw, 19rem);
+    background: var(--plate) center / cover no-repeat;
+    -webkit-mask: linear-gradient(#000 45%, transparent 96%);
+    mask: linear-gradient(#000 45%, transparent 96%);
+  }
+  .facet h3 {
+    display: flex;
+    align-items: baseline;
+    gap: var(--s3);
+    margin-top: 0;
+  }
+  .facet h3 a {
+    font-size: var(--t-s);
+    font-weight: 400;
+  }
+  .making {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--s4) var(--s5);
+    margin-bottom: var(--s4);
+  }
+  .arrow {
+    color: var(--gold);
+  }
+  .way {
+    display: grid;
+    grid-template-columns: 13rem minmax(0, 1fr);
+    gap: var(--s4);
+    padding: var(--s3) 0;
+    border-bottom: 1px solid var(--rule);
+  }
+  .way h3 {
+    margin: 0;
+    font: 400 1rem / 1.5 var(--sans);
+    color: var(--ink-soft);
+  }
+  .more > summary,
+  .veil > summary {
+    padding: var(--s2) 0;
+    cursor: pointer;
+    font-family: var(--sans);
+    color: var(--gold-bright);
+  }
+  @media (max-width: 700px) {
+    .open:not(.wide) {
+      align-items: flex-start;
+      gap: var(--s4);
+    }
+    .open > img {
+      width: 5rem;
+    }
+    .way {
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--s1);
+    }
+  }
+</style>

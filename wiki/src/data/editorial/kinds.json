@@ -1,0 +1,578 @@
+{
+ "core:item": {
+  "slug": "items",
+  "group": "things",
+  "en": {
+   "one": "Item",
+   "many": "Items",
+   "intro": "Everything a player can carry. An item gives a name, an icon, a weight and a stack size. Other records decide what it does: a tool, a weapon, a food or a garment always points at an item.",
+   "make": "Declare the item first and then the records that give it a use. An item alone can be carried, stored, traded in recipes and handed out from Lua."
+  },
+  "es": {
+   "one": "Objeto",
+   "many": "Objetos",
+   "intro": "Todo lo que un jugador puede llevar encima. El objeto aporta el nombre, el icono, el peso y el tamaño de la pila. Lo que hace lo deciden otros registros: una herramienta, un arma, un alimento o una prenda apuntan siempre a un objeto.",
+   "make": "Declara primero el objeto y después los registros que le dan uso. Un objeto por sí solo se puede llevar, guardar, usar en recetas y entregar desde Lua."
+  }
+ },
+ "core:weapon": {
+  "slug": "weapons",
+  "group": "things",
+  "en": {
+   "one": "Weapon",
+   "many": "Weapons",
+   "intro": "How an item strikes when it is in hand: damage, reach, stamina, pause between blows and how much a raised guard stops.",
+   "make": "A weapon record needs an item of your pack or of the game. Start from the numbers of a weapon you know and change one at a time."
+  },
+  "es": {
+   "one": "Arma",
+   "many": "Armas",
+   "intro": "Cómo golpea un objeto cuando se empuña: daño, alcance, resistencia que gasta, pausa entre golpes y cuánto para la guardia levantada.",
+   "make": "El arma necesita un objeto de tu paquete o del juego. Parte de las cifras de un arma que conozcas y cambia una cada vez."
+  }
+ },
+ "core:tool": {
+  "slug": "tools",
+  "group": "things",
+  "en": {
+   "one": "Tool",
+   "many": "Tools",
+   "intro": "The work an item does with every swing: felling, mining, digging or cutting, with its pace, its stamina and its reach.",
+   "make": "A tool with no work in any of the four trades does nothing. Give it only the trades it should have."
+  },
+  "es": {
+   "one": "Herramienta",
+   "many": "Herramientas",
+   "intro": "El trabajo que hace un objeto en cada golpe: talar, picar, cavar o cortar, con su ritmo, su gasto de resistencia y su alcance.",
+   "make": "Una herramienta sin trabajo en ninguno de los cuatro oficios no hace nada. Dale solo los que deba tener."
+  }
+ },
+ "core:bow": {
+  "slug": "bows",
+  "group": "things",
+  "en": {
+   "one": "Bow",
+   "many": "Bows",
+   "intro": "How an item shoots: the arrow it looses, the time to draw it, the speed and damage at full draw, and how often an arrow breaks.",
+   "make": "Set the speed first: it decides how far and how flat the arrow flies. Then set the damage."
+  },
+  "es": {
+   "one": "Arco",
+   "many": "Arcos",
+   "intro": "Cómo dispara un objeto: la flecha que lanza, lo que se tarda en tensarlo, la velocidad y el daño a plena tensión, y la frecuencia con que se rompe una flecha.",
+   "make": "Ajusta primero la velocidad: decide lo lejos y lo recta que va la flecha. Después ajusta el daño."
+  }
+ },
+ "core:wearable": {
+  "slug": "clothing",
+  "group": "things",
+  "en": {
+   "one": "Garment",
+   "many": "Clothing and armour",
+   "intro": "What an item gives when it is worn: the place of the body, the warmth and, for armour, the share of a blow it stops.",
+   "make": "There are three places: head, body and feet. Two garments of the same place cannot be worn at once."
+  },
+  "es": {
+   "one": "Prenda",
+   "many": "Ropa y armaduras",
+   "intro": "Lo que da un objeto cuando se lleva puesto: el lugar del cuerpo, el abrigo y, en las armaduras, la parte del golpe que para.",
+   "make": "Hay tres lugares: cabeza, cuerpo y pies. No se pueden llevar a la vez dos prendas del mismo lugar."
+  }
+ },
+ "core:food": {
+  "slug": "food",
+  "group": "things",
+  "en": {
+   "one": "Food",
+   "many": "Food and drink",
+   "intro": "What a unit gives when it is eaten or drunk: food, water, health and sometimes an effect that lasts a while.",
+   "make": "The values are thousandths of a point, and a full bar is 100 points. An amount of 25000 fills a quarter of the bar."
+  },
+  "es": {
+   "one": "Alimento",
+   "many": "Comida y bebida",
+   "intro": "Lo que da una unidad al comerla o beberla: saciedad, agua, salud y a veces un efecto que dura un rato.",
+   "make": "Las cifras son milésimas de punto y una barra llena son 100 puntos. Una cantidad de 25000 llena un cuarto de barra."
+  }
+ },
+ "core:vessel": {
+  "slug": "vessels",
+  "group": "things",
+  "en": {
+   "one": "Vessel",
+   "many": "Vessels",
+   "intro": "An item that carries water: how many sips it holds and what each one gives.",
+   "make": "The item must have a stack of one, because each vessel remembers its own sips."
+  },
+  "es": {
+   "one": "Recipiente",
+   "many": "Recipientes",
+   "intro": "Un objeto que lleva agua: cuántos tragos caben y lo que da cada uno.",
+   "make": "El objeto debe ir de uno en uno en la bolsa, porque cada recipiente recuerda sus propios tragos."
+  }
+ },
+ "core:rod": {
+  "slug": "fishing-rods",
+  "group": "things",
+  "en": {
+   "one": "Fishing rod",
+   "many": "Fishing rods",
+   "intro": "How far an item casts, what the cast and the fight cost, and how much it wears when the line snaps.",
+   "make": "A rod needs a bait on the hook to be quick, but it also fishes without one."
+  },
+  "es": {
+   "one": "Caña de pescar",
+   "many": "Cañas de pescar",
+   "intro": "Lo lejos que lanza un objeto, lo que cuestan el lance y la pelea, y cuánto se gasta al partirse el sedal.",
+   "make": "Con cebo en el anzuelo se pesca antes, aunque también se puede pescar sin él."
+  }
+ },
+ "core:bait": {
+  "slug": "baits",
+  "group": "things",
+  "en": {
+   "one": "Bait",
+   "many": "Baits",
+   "intro": "An item of the bag that goes on the hook. It makes fish bite sooner and calls some kinds more than others.",
+   "make": "Name in favours the kinds it should call. The rest keep their usual chance."
+  },
+  "es": {
+   "one": "Cebo",
+   "many": "Cebos",
+   "intro": "Un objeto de la bolsa que va en el anzuelo. Hace que los peces piquen antes y atrae a unas especies más que a otras.",
+   "make": "Nombra en favours las especies que debe atraer. Las demás conservan su probabilidad habitual."
+  }
+ },
+ "core:recipe": {
+  "slug": "recipes",
+  "group": "making",
+  "en": {
+   "one": "Recipe",
+   "many": "Recipes",
+   "intro": "What is consumed, what comes out, the station it needs and the time it takes. Recipes are made from the crafting page of the inventory.",
+   "make": "Without a station the recipe can be made anywhere. Check that nothing gives back more than it costs through another recipe."
+  },
+  "es": {
+   "one": "Receta",
+   "many": "Recetas",
+   "intro": "Lo que se consume, lo que sale, el puesto que hace falta y lo que se tarda. Las recetas se hacen desde la página de fabricación del inventario.",
+   "make": "Sin puesto, la receta se puede hacer en cualquier sitio. Comprueba que ninguna otra receta devuelva más de lo que esta cuesta."
+  }
+ },
+ "core:dish": {
+  "slug": "dishes",
+  "group": "making",
+  "en": {
+   "one": "Dish",
+   "many": "Dishes",
+   "intro": "Food cooked over a lit fire: the utensil, the ingredients, the time and what is left if it burns.",
+   "make": "A dish needs a food record for its result, or eating it will give nothing."
+  },
+  "es": {
+   "one": "Plato",
+   "many": "Platos",
+   "intro": "Comida que se hace sobre un fuego encendido: el utensilio, los ingredientes, el tiempo y lo que queda si se quema.",
+   "make": "El resultado del plato necesita un registro de alimento. Sin él, comerlo no da nada."
+  }
+ },
+ "core:producer": {
+  "slug": "production",
+  "group": "making",
+  "en": {
+   "one": "Production",
+   "many": "Production",
+   "intro": "Work that a building piece does alone while world time passes: a sown bed, a hive, a drying rack, a kiln, an altar.",
+   "make": "Choose the piece first: it decides where the work happens. Several productions can share a piece and the player chooses."
+  },
+  "es": {
+   "one": "Producción",
+   "many": "Producción",
+   "intro": "Trabajo que una pieza hace sola mientras pasa el tiempo del mundo: un bancal sembrado, una colmena, un secadero, un horno, un altar.",
+   "make": "Elige primero la pieza: decide dónde ocurre el trabajo. Varias producciones pueden compartir pieza y el jugador escoge."
+  }
+ },
+ "core:piece": {
+  "slug": "buildings",
+  "group": "making",
+  "en": {
+   "one": "Building piece",
+   "many": "Buildings and stations",
+   "intro": "Everything that is placed in the world: walls, roofs, furniture, stations, fires, fences and monuments. Each piece has a shape, a size, a cost and its rules for resting on others.",
+   "make": "Take the shape of a piece of the game and change the look, the cost and the size. The shape decides how it rests, joins and is used."
+  },
+  "es": {
+   "one": "Pieza de construcción",
+   "many": "Construcciones y puestos",
+   "intro": "Todo lo que se coloca en el mundo: paredes, tejados, muebles, puestos, fuegos, vallas y monumentos. Cada pieza tiene una forma, un tamaño, un coste y unas reglas para apoyarse en otras.",
+   "make": "Toma la forma de una pieza del juego y cambia el aspecto, el coste y el tamaño. La forma decide cómo se apoya, se une y se usa."
+  }
+ },
+ "core:build_category": {
+  "slug": "building-categories",
+  "group": "making",
+  "en": {
+   "one": "Building category",
+   "many": "Building categories",
+   "intro": "A heading of the building catalogue. It only orders what the player sees.",
+   "make": "Use a category of the game unless your pack adds enough pieces to deserve its own."
+  },
+  "es": {
+   "one": "Categoría de construcción",
+   "many": "Categorías de construcción",
+   "intro": "Un apartado del catálogo de construcción. Solo ordena lo que ve el jugador.",
+   "make": "Usa una categoría del juego salvo que tu paquete añada piezas suficientes para merecer la suya."
+  }
+ },
+ "core:flora": {
+  "slug": "plants",
+  "group": "nature",
+  "en": {
+   "one": "Plant or stone",
+   "many": "Plants and stones",
+   "intro": "Everything the world grows or scatters: trees, bushes, plants, rocks, ore and driftwood, with where it appears and what it yields.",
+   "make": "New plants need new terrain: they only appear where the world is generated with your pack."
+  },
+  "es": {
+   "one": "Planta o piedra",
+   "many": "Plantas y piedras",
+   "intro": "Todo lo que el mundo hace crecer o esparce: árboles, arbustos, plantas, rocas, vetas y madera de deriva, con el lugar donde aparece y lo que da.",
+   "make": "Las plantas nuevas necesitan terreno nuevo: solo aparecen donde el mundo se genera con tu paquete."
+  }
+ },
+ "core:fauna": {
+  "slug": "animals",
+  "group": "nature",
+  "en": {
+   "one": "Animal",
+   "many": "Animals and the dead",
+   "intro": "A creature of the world: its body, its senses, its temper, where it lives and what a carcass gives. The dead that rise are here too.",
+   "make": "Copy an animal of the same kind of body and change its senses and its home. The look must be one the game already has."
+  },
+  "es": {
+   "one": "Animal",
+   "many": "Animales y muertos",
+   "intro": "Una criatura del mundo: su cuerpo, sus sentidos, su carácter, dónde vive y lo que da su cadáver. Aquí están también los muertos que se levantan.",
+   "make": "Copia un animal con el mismo tipo de cuerpo y cambia sus sentidos y su hogar. El aspecto debe ser uno que el juego ya tenga."
+  }
+ },
+ "core:livestock": {
+  "slug": "livestock",
+  "group": "nature",
+  "en": {
+   "one": "Kept animal",
+   "many": "Livestock",
+   "intro": "An animal that can be tamed and kept: what it eats, what it gives and how its young are born.",
+   "make": "It points at an animal. Without that animal the record is refused."
+  },
+  "es": {
+   "one": "Animal de corral",
+   "many": "Ganadería",
+   "intro": "Un animal que se puede amansar y criar: lo que come, lo que da y cómo nacen sus crías.",
+   "make": "Apunta a un animal. Sin él, el registro se rechaza."
+  }
+ },
+ "core:fish": {
+  "slug": "fish",
+  "group": "nature",
+  "en": {
+   "one": "Fish",
+   "many": "Fish",
+   "intro": "A kind of fish: its waters, its depth, its hours, its size and how hard it fights.",
+   "make": "It points at the item that reaches the bag. Give that item the fish tag so that the rest of the game treats it as one."
+  },
+  "es": {
+   "one": "Pez",
+   "many": "Peces",
+   "intro": "Una especie de pez: sus aguas, su profundidad, sus horas, su tamaño y cuánto se resiste.",
+   "make": "Apunta al objeto que llega a la bolsa. Pon a ese objeto la etiqueta fish para que el resto del juego lo trate como pescado."
+  }
+ },
+ "core:region": {
+  "slug": "regions",
+  "group": "nature",
+  "en": {
+   "one": "Region",
+   "many": "Regions",
+   "intro": "A land with its own character: its air, its wind, its beasts, what only its ground gives and what its people value.",
+   "make": "There is one record for each biome of the generator. A pack changes a region by overriding it; it cannot add an eighth land."
+  },
+  "es": {
+   "one": "Región",
+   "many": "Regiones",
+   "intro": "Una tierra con carácter propio: su aire, su viento, sus animales, lo que solo da su suelo y lo que valora su gente.",
+   "make": "Hay un registro por cada bioma del generador. Un paquete cambia una región sustituyéndola; no puede añadir una octava tierra."
+  }
+ },
+ "core:ground": {
+  "slug": "grounds",
+  "group": "nature",
+  "en": {
+   "one": "Ground",
+   "many": "Grounds",
+   "intro": "Ground that changes how fast a player walks, by land, material and depth of water.",
+   "make": "When several match, the lowest priority number decides. Check it with the ones of the game."
+  },
+  "es": {
+   "one": "Suelo",
+   "many": "Suelos",
+   "intro": "Terreno que cambia la velocidad al andar, según la región, el material y la profundidad del agua.",
+   "make": "Cuando coinciden varios decide el número de prioridad más bajo. Compáralo con los del juego."
+  }
+ },
+ "core:water": {
+  "slug": "waters",
+  "group": "nature",
+  "en": {
+   "one": "Water",
+   "many": "Waters",
+   "intro": "A kind of water of the world: whether it can be drunk and what a gulp gives.",
+   "make": "There are two sources, fresh water and the sea. A pack changes them by overriding the record."
+  },
+  "es": {
+   "one": "Agua",
+   "many": "Aguas",
+   "intro": "Un tipo de agua del mundo: si se puede beber y lo que da un trago.",
+   "make": "Hay dos fuentes, el agua dulce y el mar. Un paquete las cambia sustituyendo el registro."
+  }
+ },
+ "core:wilds": {
+  "slug": "wildlife-rules",
+  "group": "nature",
+  "en": {
+   "one": "Wildlife rules",
+   "many": "Wildlife rules",
+   "intro": "How many wild animals live around each player, how near they appear and what a bare fist does. There is a single record.",
+   "make": "Override it with care: more animals cost more on every machine of the session."
+  },
+  "es": {
+   "one": "Reglas de la fauna",
+   "many": "Reglas de la fauna",
+   "intro": "Cuántos animales salvajes viven alrededor de cada jugador, a qué distancia aparecen y lo que hace un puñetazo. Hay un único registro.",
+   "make": "Sustitúyelo con cuidado: más animales cuestan más en todos los equipos de la sesión."
+  }
+ },
+ "core:calendar": {
+  "slug": "calendar",
+  "group": "time",
+  "en": {
+   "one": "Calendar",
+   "many": "Calendar",
+   "intro": "The length of the year, the latitude and the sunrise and sunset of every day. There is a single record.",
+   "make": "Override it to change the length of the year. The lists of sunrise and sunset must have one value for each day."
+  },
+  "es": {
+   "one": "Calendario",
+   "many": "Calendario",
+   "intro": "La duración del año, la latitud y la salida y puesta del sol de cada día. Hay un único registro.",
+   "make": "Sustitúyelo para cambiar la duración del año. Las listas de salida y puesta deben tener un valor por cada día."
+  }
+ },
+ "core:season": {
+  "slug": "seasons",
+  "group": "time",
+  "en": {
+   "one": "Season",
+   "many": "Seasons",
+   "intro": "A stretch of the year, from its first day to the first day of the next season.",
+   "make": "Production, trade and errands name the seasons by id. If you change them, check the records that use them."
+  },
+  "es": {
+   "one": "Estación",
+   "many": "Estaciones",
+   "intro": "Un tramo del año, desde su primer día hasta el primero de la estación siguiente.",
+   "make": "La producción, el comercio y los encargos nombran las estaciones por su id. Si las cambias, revisa los registros que las usan."
+  }
+ },
+ "core:festival": {
+  "slug": "festivals",
+  "group": "time",
+  "en": {
+   "one": "Festival",
+   "many": "Festivals",
+   "intro": "A celebration with its days in the year. The settlements decorate, and some offerings are possible only then.",
+   "make": "Give it a window of the year. A production can be tied to it with offering_at."
+  },
+  "es": {
+   "one": "Festividad",
+   "many": "Festividades",
+   "intro": "Una celebración con sus días en el año. Los poblados se adornan y algunas ofrendas solo son posibles entonces.",
+   "make": "Dale un tramo del año. Una producción puede ligarse a ella con offering_at."
+  }
+ },
+ "core:profession": {
+  "slug": "professions",
+  "group": "people",
+  "en": {
+   "one": "Profession",
+   "many": "Professions",
+   "intro": "A trade of the people who live in settlements: their hours, what they hold, what they make and what they give to a visitor.",
+   "make": "Your profession appears in the settlements of its yard. What it gives must be an item that exists."
+  },
+  "es": {
+   "one": "Profesión",
+   "many": "Profesiones",
+   "intro": "Un oficio de la gente de los poblados: sus horas, lo que llevan en la mano, lo que hacen y lo que dan a quien los visita.",
+   "make": "Tu profesión aparece en los poblados de su tipo. Lo que da debe ser un objeto que exista."
+  }
+ },
+ "core:errand": {
+  "slug": "errands",
+  "group": "people",
+  "en": {
+   "one": "Errand",
+   "many": "Errands",
+   "intro": "Something small a settlement asks for: goods wanted and the thanks given in return.",
+   "make": "Write the text as the people would say it, in both languages, and keep the thanks close to the worth of the goods."
+  },
+  "es": {
+   "one": "Encargo",
+   "many": "Encargos",
+   "intro": "Algo pequeño que pide un poblado: lo que quieren y lo que dan a cambio.",
+   "make": "Escribe el texto como lo diría la gente, en los dos idiomas, y mantén el agradecimiento cerca del valor de lo pedido."
+  }
+ },
+ "core:promise": {
+  "slug": "promises",
+  "group": "people",
+  "en": {
+   "one": "Promise",
+   "many": "Promises",
+   "intro": "Something important that a person asks a player to give their word for, with a limit of days and more than one way to end.",
+   "make": "Every ending takes other goods and leaves something behind. Write at least two that a player could honestly choose."
+  },
+  "es": {
+   "one": "Promesa",
+   "many": "Promesas",
+   "intro": "Algo importante por lo que una persona pide a un jugador que dé su palabra, con un plazo de días y más de un final.",
+   "make": "Cada final pide cosas distintas y deja algo detrás. Escribe al menos dos que un jugador pudiera elegir de verdad."
+  }
+ },
+ "core:ware": {
+  "slug": "trade-goods",
+  "group": "people",
+  "en": {
+   "one": "Trade good",
+   "many": "Trade goods",
+   "intro": "What the settlements buy, at what price, where it is made and what the travelling merchant carries.",
+   "make": "The price is in pieces of hacksilver for a lot. The land where it is sold and the need of the settlement change it."
+  },
+  "es": {
+   "one": "Mercancía",
+   "many": "Mercancías",
+   "intro": "Lo que compran los poblados, a qué precio, dónde se hace y lo que lleva el mercader ambulante.",
+   "make": "El precio va en trozos de plata por lote. La región donde se vende y la necesidad del poblado lo cambian."
+  }
+ },
+ "core:effect": {
+  "slug": "effects",
+  "group": "person",
+  "en": {
+   "one": "Effect",
+   "many": "Effects",
+   "intro": "Something that lasts a while on a player: a blessing, a cold, a good meal, a trace to follow. It says how long and what it changes.",
+   "make": "An effect needs somebody to give it: a food, a dish, a production, a bite or your script with utmark.status.apply."
+  },
+  "es": {
+   "one": "Efecto",
+   "many": "Efectos",
+   "intro": "Algo que dura un rato en un jugador: una bendición, el frío, una buena comida, un rastro que seguir. Dice cuánto dura y qué cambia.",
+   "make": "Un efecto necesita que algo lo conceda: un alimento, un plato, una producción, una mordedura o tu script con utmark.status.apply."
+  }
+ },
+ "core:vitals": {
+  "slug": "vitals",
+  "group": "person",
+  "en": {
+   "one": "Survival rules",
+   "many": "Survival rules",
+   "intro": "The numbers behind stamina, hunger, thirst, body heat, falls and healing. There is a single record.",
+   "make": "Override it to make a gentler or a harder game. Every machine of the session must have the same pack."
+  },
+  "es": {
+   "one": "Reglas de supervivencia",
+   "many": "Reglas de supervivencia",
+   "intro": "Las cifras que hay detrás de la resistencia, el hambre, la sed, el calor del cuerpo, las caídas y la curación. Hay un único registro.",
+   "make": "Sustitúyelo para hacer un juego más amable o más duro. Todos los equipos de la sesión deben tener el mismo paquete."
+  }
+ },
+ "core:gait": {
+  "slug": "gait",
+  "group": "person",
+  "en": {
+   "one": "Movement",
+   "many": "Movement",
+   "intro": "How fast a player walks, runs, crouches and wades. There is a single record.",
+   "make": "Override it with small steps: speed changes how every distance of the world feels."
+  },
+  "es": {
+   "one": "Movimiento",
+   "many": "Movimiento",
+   "intro": "A qué velocidad anda, corre, se agacha y vadea un jugador. Hay un único registro.",
+   "make": "Sustitúyelo con cambios pequeños: la velocidad cambia cómo se siente cada distancia del mundo."
+  }
+ },
+ "core:achievement": {
+  "slug": "achievements",
+  "group": "person",
+  "en": {
+   "one": "Achievement",
+   "many": "Achievements, journal and sagas",
+   "intro": "A milestone of a character. The same record holds the achievements, the field notes of the journal and the steps of the sagas.",
+   "make": "The condition listens to one event of the game and counts, or asks for several different things. Group your steps with after and after_any to tell a story."
+  },
+  "es": {
+   "one": "Logro",
+   "many": "Logros, diario y sagas",
+   "intro": "Un hito de un personaje. El mismo registro sirve para los logros, las notas de campo del diario y los pasos de las sagas.",
+   "make": "La condición escucha un evento del juego y cuenta, o pide varias cosas distintas. Encadena tus pasos con after y after_any para contar una historia."
+  }
+ },
+ "core:apparition": {
+  "slug": "apparitions",
+  "group": "mods",
+  "en": {
+   "one": "Apparition",
+   "many": "Apparitions",
+   "intro": "A figure that a script may ask the world to show for a while: where it may stand, how long it stays, what it looks and sounds like. The game itself has none.",
+   "make": "Declare the record, add its model and its sounds to the scene of your pack and call it with utmark.apparitions.spawn_near."
+  },
+  "es": {
+   "one": "Aparición",
+   "many": "Apariciones",
+   "intro": "Una figura que un script puede pedir al mundo que muestre un rato: dónde puede estar, cuánto se queda, qué aspecto tiene y cómo suena. El juego no trae ninguna.",
+   "make": "Declara el registro, añade su modelo y sus sonidos a la escena de tu paquete y llámala con utmark.apparitions.spawn_near."
+  }
+ },
+ "core:story": {
+  "slug": "stories",
+  "group": "mods",
+  "en": {
+   "one": "Story",
+   "many": "Stories",
+   "intro": "A card shown to a player for a moment: a title, a few lines and a sign. The game itself has none.",
+   "make": "Declare the record with its texts in both languages and tell it with utmark.ui.story."
+  },
+  "es": {
+   "one": "Historia",
+   "many": "Historias",
+   "intro": "Una tarjeta que se muestra a un jugador un momento: un título, unas líneas y un signo. El juego no trae ninguna.",
+   "make": "Declara el registro con sus textos en los dos idiomas y cuéntala con utmark.ui.story."
+  }
+ },
+ "core:notice_kind": {
+  "slug": "notices",
+  "group": "mods",
+  "en": {
+   "one": "Notice",
+   "many": "Notices",
+   "intro": "A short line on the screen when an event of the game happens.",
+   "make": "Choose an event that is not frequent, or the line will be a nuisance."
+  },
+  "es": {
+   "one": "Aviso",
+   "many": "Avisos",
+   "intro": "Una línea breve en la pantalla cuando ocurre un evento del juego.",
+   "make": "Elige un evento poco frecuente o la línea será una molestia."
+  }
+ }
+}

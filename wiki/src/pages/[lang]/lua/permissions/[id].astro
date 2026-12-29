@@ -1,0 +1,53 @@
+---
+import Code from '../../../../components/Code.astro';
+import Named from '../../../../components/Named.astro';
+import Base from '../../../../layouts/Base.astro';
+import { type Lang, LANGS, lua } from '../../../../lib/data.ts';
+import { sideText } from '../../../../lib/luaapi.ts';
+import { page, permissionUrl } from '../../../../lib/routes.ts';
+import { pick, t } from '../../../../lib/ui.ts';
+export const getStaticPaths = () => LANGS.flatMap((lang) => lua.permissions.map((p) => ({ params: { lang, id: p.id }, props: { lang, id: p.id } })));
+interface Props {
+  lang: Lang;
+  id: string;
+}
+const { lang, id } = Astro.props;
+const at = lua.permissions.findIndex((p) => p.id === id);
+const p = lua.permissions[at];
+if (!p) throw new Error(id);
+const base = id === 'base';
+const functions = lua.functions.filter((f) => f.permission === (base ? '' : id));
+const sides = [...new Set(functions.map((f) => f.side))].toSorted();
+const link = (x: { id: string } | undefined) => x && { href: permissionUrl(lang, x.id), text: x.id };
+const both = /^(dialogue)/.test(functions[0]?.name ?? '');
+---
+
+<Base
+  lang={lang}
+  path={`lua/permissions/${id}`}
+  title={id}
+  text={p[lang]}
+  shelf="lua"
+  crumbs={[
+    { href: page(lang, 'lua'), text: pick(lang, 'Lua API', 'API de Lua') },
+    { href: page(lang, 'lua/permissions'), text: pick(lang, 'Permissions', 'Permisos') },
+  ]}
+  previous={link(lua.permissions[at - 1])}
+  next={link(lua.permissions[at + 1])}
+>
+  <p class="kind">{t(lang, 'permission')}</p>
+  <h1 class="call">{id}</h1>
+  <h2 id="reads">{pick(lang, 'What the player reads', 'Lo que lee el jugador')}</h2>
+  <blockquote class="note">{p[lang]}</blockquote>
+  {
+    base ? (
+      <p>{pick(lang, 'Every script has it and nobody writes it: it is what a script can do without asking for anything.', 'Lo tienen todos los scripts y nadie lo escribe: es lo que puede hacer un script sin pedir nada.')}</p>
+    ) : (
+      <Code lang={lang} code={`"permissions": ["${id}"]`} as="json" file="lua.json" plain />
+    )
+  }
+  {both && <p>{pick(lang, 'dialogue.offer also needs ui and a mod that is shared.', 'dialogue.offer necesita además ui y un mod compartido.')}</p>}
+  {sides.length > 0 && <p class="sans soft">{t(lang, 'side')}: {sides.map((s) => sideText[s]?.[lang]).join(', ')}.</p>}
+  <h2 id="functions">{pick(lang, 'What it opens', 'Qué abre')}</h2>
+  {functions.length ? <Named lang={lang} functions={functions.map((f) => f.name)} /> : <p>{pick(lang, 'No function asks for it by name: it covers what the pack declares.', 'Ninguna función lo pide por su nombre: cubre lo que declara el paquete.')}</p>}
+</Base>

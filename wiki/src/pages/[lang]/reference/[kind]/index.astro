@@ -1,0 +1,88 @@
+---
+import Capabilities from '../../../../components/Capabilities.astro';
+import Code from '../../../../components/Code.astro';
+import Explorer from '../../../../components/Explorer.astro';
+import FieldTable from '../../../../components/FieldTable.astro';
+import Named from '../../../../components/Named.astro';
+import Base from '../../../../layouts/Base.astro';
+import { kindEvents, kindFunctions, mistakes } from '../../../../lib/context.ts';
+import { type Lang, LANGS, entries, kindDecl, kindOf, kinds } from '../../../../lib/data.ts';
+import { modRecord } from '../../../../lib/modfiles.ts';
+import { page } from '../../../../lib/routes.ts';
+import { json, variant } from '../../../../lib/snippet.ts';
+import { pick, t } from '../../../../lib/ui.ts';
+export function getStaticPaths() {
+  return LANGS.flatMap((lang) => kinds.map((k) => ({ params: { lang, kind: kindOf(k.id).slug }, props: { lang, kind: k.id } })));
+}
+interface Props {
+  lang: Lang;
+  kind: string;
+}
+const { lang, kind } = Astro.props;
+const text = kindOf(kind);
+const list = entries(kind);
+const decl = kindDecl(kind);
+// The shortest record of the game is the easiest to read.
+const sample = list.toSorted((a, b) => JSON.stringify(variant(a)).length - JSON.stringify(variant(b)).length)[0];
+const fromMod = sample ? undefined : modRecord(kind);
+const functions = kindFunctions(kind);
+const events = kindEvents(kind);
+const classes = {
+  simulation: pick(lang, 'It changes the simulation: everybody in a world needs the same pack.', 'Cambia la simulación: todos los que juegan en un mundo necesitan el mismo paquete.'),
+  presentation: pick(lang, 'It only changes the presentation: each player chooses it for themselves.', 'Solo cambia la presentación: cada jugador lo elige para sí.'),
+  generation: pick(lang, 'It changes how the land is made: it needs a new world.', 'Cambia cómo se crea la tierra: necesita un mundo nuevo.'),
+};
+const toc = [
+  ...(list.length ? [{ id: 'records', text: pick(lang, 'In the game', 'En el juego') }] : []),
+  { id: 'make', text: pick(lang, 'Make your own', 'Haz el tuyo') },
+  { id: 'fields', text: t(lang, 'allFields') },
+  { id: 'capabilities', text: pick(lang, 'What a mod can do', 'Qué puede hacer un mod') },
+  ...(functions.length ? [{ id: 'functions', text: pick(lang, 'Functions', 'Funciones') }] : []),
+  ...(events.length ? [{ id: 'events', text: pick(lang, 'Events', 'Eventos') }] : []),
+  { id: 'mistakes', text: t(lang, 'mistakes') },
+];
+---
+
+<Base
+  lang={lang}
+  path={`reference/${text.slug}`}
+  title={text[lang].many}
+  text={text[lang].intro}
+  shelf="reference"
+  crumbs={[{ href: page(lang, 'reference'), text: pick(lang, 'Encyclopedia', 'Enciclopedia') }]}
+  toc={toc}
+>
+  <h1>{text[lang].many}</h1>
+  <p class="lead">{text[lang].intro}</p>
+  <p class="sans soft">
+    <code>{kind}</code> · {classes[decl.class]}
+  </p>
+  {
+    list.length > 0 && (
+      <section>
+        <h2 id="records">{pick(lang, 'In the game', 'En el juego')}</h2>
+        <Explorer lang={lang} kind={kind} />
+      </section>
+    )
+  }
+  <section class="prose">
+    <h2 id="make">{pick(lang, 'Make your own', 'Haz el tuyo')}</h2>
+    <p>{text[lang].make}</p>
+  </section>
+  {sample && <Code lang={lang} as="json" file="data/my_mod.json" code={json({ [kind]: [variant(sample)] })} />}
+  {fromMod && <Code lang={lang} as="json" file={`mods/${fromMod.mod}/data`} code={json({ [kind]: [fromMod.rec] })} />}
+  <section>
+    <h2 id="fields">{t(lang, 'allFields')}</h2>
+    <FieldTable lang={lang} kind={kind} />
+  </section>
+  <section>
+    <h2 id="capabilities">{pick(lang, 'What a mod can do', 'Qué puede hacer un mod')}</h2>
+    <Capabilities lang={lang} kind={kind} />
+  </section>
+  {functions.length > 0 && (<section><h2 id="functions">{pick(lang, 'Functions', 'Funciones')}</h2><Named lang={lang} functions={functions} /></section>)}
+  {events.length > 0 && (<section><h2 id="events">{pick(lang, 'Events', 'Eventos')}</h2><Named lang={lang} events={events} /></section>)}
+  <section class="prose">
+    <h2 id="mistakes">{t(lang, 'mistakes')}</h2>
+    <ul>{mistakes(kind).map((m) => <li>{m[lang]}</li>)}</ul>
+  </section>
+</Base>
