@@ -1,11 +1,13 @@
 ---
 // Every record of a kind. Complete without scripts; with them it filters, sorts and changes into plates.
+import { itemFilters } from '../lib/item-filters.ts';
 import { type Entry, type Lang, entries, name, picture, spoiler, valueText, withId } from '../lib/data.ts';
 import { NOUGHT, columns } from '../lib/facts.ts';
 import { entryUrl } from '../lib/routes.ts';
 import { summary } from '../lib/summary.ts';
 import { t } from '../lib/ui.ts';
 import { human, num } from '../lib/units.ts';
+import Icon from './Icon.astro';
 interface Props {
   lang: Lang;
   kind: string;
@@ -31,6 +33,7 @@ const wordOf = (f: string, v: string): string => {
   const e = list.find((x) => x.rec[f] === v);
   return (e && told(e, f)) || t(lang, 'none');
 };
+const extra = kind === 'core:item' ? itemFilters(lang, list) : [];
 const pictures = list.some((e) => picture(e) && !picture(e)?.includes('/field/'));
 ---
 
@@ -49,6 +52,17 @@ const pictures = list.some((e) => picture(e) && !picture(e)?.includes('/field/')
               <option value="">{t(lang, 'all')}</option>
               {c.values.map((v) => (
                 <option value={v}>{wordOf(c.field, v)}</option>
+              ))}
+            </select>
+          </label>
+        ))}
+        {extra.map((c) => (
+          <label>
+            <span>{c.label}</span>
+            <select class="field" name={c.name}>
+              <option value="">{t(lang, 'all')}</option>
+              {c.values.map(([v, text]) => (
+                <option value={v}>{text}</option>
               ))}
             </select>
           </label>
@@ -83,6 +97,7 @@ const pictures = list.some((e) => picture(e) && !picture(e)?.includes('/field/')
               <tr
                 data-find={`${name(lang, e)} ${e.rec.id} ${(Array.isArray(e.rec.tags) ? e.rec.tags : []).join(' ')} ${spoiler(e) ? '' : summary(lang, e)}`.toLowerCase()}
                 {...Object.fromEntries(choices.map((c) => [`data-f-${c.field.replaceAll('_', '-')}`, e.rec[c.field]]))}
+                {...Object.fromEntries(extra.map((c) => [`data-f-${c.name}`, c.of(e).join(' ')]))}
               >
                 <th scope="row" data-v={name(lang, e)}>
                   <a href={entryUrl(lang, e)}>
@@ -92,6 +107,10 @@ const pictures = list.some((e) => picture(e) && !picture(e)?.includes('/field/')
                       <code>{e.rec.id}</code>
                     </span>
                   </a>
+                  <button class="copy-id" type="button" data-copy={e.rec.id} title={t(lang, 'copyId')}>
+                    <Icon name="copy" size={15} />
+                    <span class="hidden-text" data-label>{t(lang, 'copyId')}</span>
+                  </button>
                 </th>
                 {cols.map((c) => (
                   <td class="num" data-label={c.label} data-v={told(e, c.field) && typeof e.rec[c.field] === 'number' ? String(e.rec[c.field]) : told(e, c.field)}>

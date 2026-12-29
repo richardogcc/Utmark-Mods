@@ -69,7 +69,7 @@ export function read<T>(path: string): T {
 interface Engine {
   lua_api: string;
   pack_api: number;
-  api_versions: string[];
+  api_versions: { api: string; game: string }[];
   kinds: KindDecl[];
   records: Record<string, Rec[]>;
   texts: Record<Lang, Record<string, string>>;
@@ -197,6 +197,8 @@ export function name(lang: Lang, e: Entry): string {
   const twin = entries(e.kind).filter((o) => bareName(lang, o) === n);
   const same = (key: (o: Entry) => unknown): boolean => new Set(twin.map((o) => JSON.stringify(key(o)))).size === twin.length;
   if (from && same((o) => (o.rec.inputs as Fields[] | undefined)?.[0]?.item)) return `${n} · ${bareName(lang, from)}`;
+  const at = find('core:piece', e.rec.piece);
+  if (at && same((o) => o.rec.piece)) return `${n} · ${bareName(lang, at)}`;
   return `${n} · ${short(e.rec.id).split('.').pop()?.replace(/_/g, ' ')}`;
 }
 

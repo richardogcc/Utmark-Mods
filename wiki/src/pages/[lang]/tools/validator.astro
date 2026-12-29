@@ -1,0 +1,59 @@
+---
+import Tool from '../../../components/Tool.astro';
+import { type Lang, LANGS } from '../../../lib/data.ts';
+import { page } from '../../../lib/routes.ts';
+import { pick } from '../../../lib/ui.ts';
+export const getStaticPaths = () => LANGS.map((lang) => ({ params: { lang }, props: { lang } }));
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const p = (en: string, es: string): string => pick(lang, en, es);
+---
+
+<Tool
+  lang={lang}
+  path="tools/validator"
+  title={p('File checker', 'Comprobador de archivos')}
+  text={p('Paste a file of your mod, or open its whole folder. You will read what is badly written, with its line and what to write instead.', 'Pega un archivo de tu mod o abre su carpeta entera. Leerás qué está mal escrito, en qué línea y qué escribir en su lugar.')}
+  instead={{ href: page(lang, 'getting-started/anatomy'), text: p('How the files of a mod are written.', 'Cómo se escriben los archivos de un mod.') }}
+>
+  <div class="drop" data-drop>
+    <label class="wide-box">
+      <span class="hidden-text">{p('The text of a file', 'El texto de un archivo')}</span>
+      <textarea class="field mono" name="text" rows="14" spellcheck="false" autocomplete="off" placeholder={p('Paste here a pack.json, mod.json, lua.json, a file of data/ or i18n/, or a script. You can also drop files or a folder.', 'Pega aquí un pack.json, mod.json, lua.json, un archivo de data/ o i18n/, o un script. También puedes soltar archivos o una carpeta.')}></textarea>
+    </label>
+    <div class="tool-bar">
+      <label>
+        <span>{p('It is', 'Es')}</span>
+        <select class="field" name="kind">
+          <option value="">{p('Whatever it looks like', 'Lo que parezca')}</option>
+          <option value="pack.json">pack.json</option>
+          <option value="mod.json">mod.json</option>
+          <option value="lua.json">lua.json</option>
+          <option value="data/things.json">data/*.json</option>
+          <option value="i18n/en.json">i18n/en.json</option>
+          <option value="i18n/es.json">i18n/es.json</option>
+          <option value="scripts/main.lua">scripts/*.lua</option>
+        </select>
+      </label>
+      <label class="button open">{p('Open a folder', 'Abrir una carpeta')}<input type="file" {...{ webkitdirectory: true }} multiple /></label>
+      <label class="button open">{p('Open files', 'Abrir archivos')}<input type="file" accept=".json,.lua" multiple /></label>
+      <button type="button" class="quiet" data-sample>{p('Try with a file that has mistakes', 'Probar con un archivo con fallos')}</button>
+      <span class="faint" data-guess aria-live="polite"></span>
+    </div>
+  </div>
+  <div class="tool-out" data-out aria-live="polite"></div>
+  <section class="read">
+    <h2>{p('What it does not do', 'Lo que no hace')}</h2>
+    <p>
+      {p('This page looks at how files are written: JSON, required fields, types, limits, ids, texts, dependencies and the names that scripts use. It does not run scripts, look at pictures or models, or know the mods that yours depends on.', 'Esta página mira cómo están escritos los archivos: JSON, campos obligatorios, tipos, límites, ids, textos, dependencias y los nombres que usan los scripts. No ejecuta scripts, no mira imágenes ni modelos y no conoce los mods de los que depende el tuyo.')}
+    </p>
+    <p>
+      {p('Before you play with a mod or publish it, pass', 'Antes de jugar con un mod o publicarlo, pásale')}{' '}<code>utmark-mod validate</code>{p(', which loads it as the game does, and then', ', que lo carga como lo hace el juego, y después')}{' '}<code>utmark-mod test</code>.{' '}<a href={page(lang, 'getting-started/work-cycle')}>{p('The whole cycle of work', 'El ciclo de trabajo completo')}</a>
+    </p>
+  </section>
+</Tool>
+<script>
+  import '../../../scripts/tools/validator.ts';
+</script>

@@ -1,0 +1,89 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "The files of /reference/ of the Utmark Wiki, format 1",
+  "description": "Every file tells its format and the version of the game it was made from. Fields may be added within a format; a field is removed or changes its meaning only with a new format. Paths start at the root of the site.",
+  "type": "object",
+  "required": ["format", "game", "lua_api", "pack_api"],
+  "properties": {
+    "format": { "type": "integer", "enum": [1] },
+    "game": { "type": "string", "description": "The version of the game that the file describes" },
+    "lua_api": { "type": "string" },
+    "pack_api": { "type": "integer" },
+    "kind": { "type": "string", "description": "In a file of records: the kind, as it is written in data/*.json" },
+    "class": { "type": "string", "enum": ["simulation", "presentation", "generation"], "description": "What a pack with this kind must put in \"affects\"" },
+    "fields": { "type": "array", "items": { "$ref": "#/$defs/field" } },
+    "records": { "type": "array", "items": { "$ref": "#/$defs/record" } },
+    "functions": { "type": "array", "items": { "$ref": "#/$defs/function" } },
+    "events": { "type": "array", "items": { "$ref": "#/$defs/event" } },
+    "types": { "type": "array", "items": { "$ref": "#/$defs/type" } },
+    "permissions": { "type": "array", "items": { "$ref": "#/$defs/permission" } },
+    "skills": { "type": "array", "items": { "$ref": "#/$defs/skill" } },
+    "ids": { "type": "object", "description": "For each kind, its ids with their names", "additionalProperties": { "type": "object", "additionalProperties": { "$ref": "#/$defs/both" } } },
+    "files": { "type": "array", "items": { "type": "object", "required": ["path", "en", "es"] } }
+  },
+  "$defs": {
+    "both": { "type": "object", "required": ["en", "es"], "properties": { "en": { "type": "string" }, "es": { "type": "string" } } },
+    "side": { "type": "string", "enum": ["server", "client", "both"] },
+    "field": {
+      "type": "object",
+      "required": ["name", "type", "text"],
+      "properties": {
+        "name": { "type": "string" },
+        "type": { "type": "string", "description": "bool, integer, number, string, id, i18n key, string list or any" },
+        "required": { "type": "boolean" },
+        "min": { "type": "number", "description": "Least value; in a string its length, in a list its entries" },
+        "max": { "type": "number" },
+        "ref": { "type": "string", "description": "The kind whose id it takes" },
+        "one_of": { "type": "array", "items": { "type": "string" } },
+        "text": { "$ref": "#/$defs/both" }
+      }
+    },
+    "record": {
+      "type": "object",
+      "required": ["id", "name", "page", "data"],
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "$ref": "#/$defs/both" },
+        "description": { "$ref": "#/$defs/both" },
+        "page": { "$ref": "#/$defs/both" },
+        "picture": { "type": "string" },
+        "hidden": { "type": "boolean", "description": "The game keeps it from players until they find it" },
+        "data": { "type": "object", "required": ["id"], "description": "The record as the game loads it, with its default values" }
+      }
+    },
+    "function": {
+      "type": "object",
+      "required": ["name", "args", "parameters", "result", "side", "permission", "since", "text", "example", "page"],
+      "properties": {
+        "name": { "type": "string" },
+        "args": { "type": "string" },
+        "parameters": { "type": "array", "items": { "type": "object", "required": ["name", "type", "optional", "en", "es"] } },
+        "result": { "type": "string" },
+        "side": { "$ref": "#/$defs/side" },
+        "permission": { "type": "string", "description": "What lua.json must ask for; \"base\" needs nothing" },
+        "since": { "type": "string", "description": "First version of the API that has it" },
+        "persists": { "type": "boolean" },
+        "text": { "$ref": "#/$defs/both" },
+        "when": { "$ref": "#/$defs/both" },
+        "example": { "type": "string" },
+        "page": { "$ref": "#/$defs/both" }
+      }
+    },
+    "event": {
+      "type": "object",
+      "required": ["name", "side", "text", "fields", "page"],
+      "properties": {
+        "name": { "type": "string" },
+        "side": { "$ref": "#/$defs/side" },
+        "text": { "$ref": "#/$defs/both" },
+        "fields": { "type": "array", "items": { "type": "object", "required": ["name", "type", "en", "es"] } },
+        "only_here": { "type": "array", "items": { "type": "string" }, "description": "Functions that work only while this event is being answered" },
+        "warning": { "$ref": "#/$defs/both" },
+        "page": { "$ref": "#/$defs/both" }
+      }
+    },
+    "type": { "type": "object", "required": ["id", "from", "en", "es", "fields", "page"], "properties": { "id": { "type": "string" }, "from": { "type": "array", "items": { "type": "string" } } } },
+    "permission": { "type": "object", "required": ["id", "en", "es", "functions", "page"], "properties": { "id": { "type": "string" } } },
+    "skill": { "type": "object", "required": ["id", "group", "en", "es", "effects"], "properties": { "id": { "type": "string" } } }
+  }
+}

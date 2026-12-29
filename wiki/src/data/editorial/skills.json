@@ -1,0 +1,518 @@
+{
+ "levels": 30,
+ "curve": [
+  0,
+  100,
+  210,
+  331,
+  464,
+  610,
+  771,
+  948,
+  1143,
+  1357,
+  1593,
+  1852,
+  2137,
+  2451,
+  2796,
+  3176,
+  3594,
+  4053,
+  4558,
+  5114,
+  5726,
+  6399,
+  7139,
+  7953,
+  8848,
+  9833,
+  10916,
+  12108,
+  13419,
+  14861,
+  16447
+ ],
+ "groups": {
+  "physical": {
+   "en": "Body",
+   "es": "Cuerpo"
+  },
+  "resources": {
+   "en": "Gathering the land",
+   "es": "Recursos de la tierra"
+  },
+  "hunting_food": {
+   "en": "Hunting and food",
+   "es": "Caza y comida"
+  },
+  "building_crafting": {
+   "en": "Building and crafting",
+   "es": "Construcción y oficio"
+  }
+ },
+ "skills": [
+  {
+   "id": "woodcutting",
+   "group": "resources",
+   "en": {
+    "name": "Woodcutting",
+    "how": "Fell trees and cut the trunks into logs."
+   },
+   "es": {
+    "name": "Tala",
+    "how": "Tala árboles y corta los troncos en leños."
+   },
+   "effects": [
+    {
+     "en": "Chop work",
+     "es": "Trabajo por hachazo",
+     "each_level": 1.2,
+     "most": 35,
+     "unit": "%"
+    },
+    {
+     "en": "Tool stamina",
+     "es": "Aguante con la herramienta",
+     "each_level": -1,
+     "most": -30,
+     "unit": "%"
+    }
+   ]
+  },
+  {
+   "id": "mining",
+   "group": "resources",
+   "en": {
+    "name": "Mining",
+    "how": "Dig the ground and break stone."
+   },
+   "es": {
+    "name": "Minería",
+    "how": "Cava la tierra y rompe piedra."
+   },
+   "effects": [
+    {
+     "en": "Mining work",
+     "es": "Trabajo por golpe de maza",
+     "each_level": 1.2,
+     "most": 35,
+     "unit": "%"
+    },
+    {
+     "en": "Tool stamina",
+     "es": "Aguante con la herramienta",
+     "each_level": -1,
+     "most": -30,
+     "unit": "%"
+    }
+   ]
+  },
+  {
+   "id": "gathering",
+   "group": "resources",
+   "en": {
+    "name": "Gathering",
+    "how": "Pick plants, berries, fibre and sticks."
+   },
+   "es": {
+    "name": "Recolección",
+    "how": "Recoge plantas, bayas, fibra y palos."
+   },
+   "effects": [
+    {
+     "en": "Extra pick chance",
+     "es": "Probabilidad de recogida extra",
+     "each_level": 1.4,
+     "most": 42,
+     "unit": "%"
+    }
+   ]
+  },
+  {
+   "id": "fishing",
+   "group": "hunting_food",
+   "en": {
+    "name": "Fishing",
+    "how": "Catch fish."
+   },
+   "es": {
+    "name": "Pesca",
+    "how": "Captura peces."
+   },
+   "effects": [
+    {
+     "en": "Bite window",
+     "es": "Tiempo para picar",
+     "each_level": 0.05,
+     "most": 1.5,
+     "unit": "s"
+    },
+    {
+     "en": "Stamina in a fight",
+     "es": "Aguante en la pelea",
+     "each_level": -1,
+     "most": -30,
+     "unit": "%"
+    }
+   ]
+  },
+  {
+   "id": "hunting",
+   "group": "hunting_food",
+   "en": {
+    "name": "Hunting",
+    "how": "Bring down game and butcher it."
+   },
+   "es": {
+    "name": "Caza",
+    "how": "Abate presas y despiézalas."
+   },
+   "effects": [
+    {
+     "en": "Damage to game",
+     "es": "Daño a las presas",
+     "each_level": 0.9,
+     "most": 25,
+     "unit": "%"
+    },
+    {
+     "en": "Butchering time",
+     "es": "Tiempo de despiece",
+     "each_level": -0.6,
+     "most": -25,
+     "unit": "%"
+    }
+   ]
+  },
+  {
+   "id": "archery",
+   "group": "hunting_food",
+   "en": {
+    "name": "Archery",
+    "how": "Hit animals with arrows."
+   },
+   "es": {
+    "name": "Tiro con arco",
+    "how": "Alcanza animales con flechas."
+   },
+   "effects": [
+    {
+     "en": "Draw stamina",
+     "es": "Aguante al tensar",
+     "each_level": -1,
+     "most": -30,
+     "unit": "%"
+    },
+    {
+     "en": "Draw time",
+     "es": "Tiempo de tensado",
+     "each_level": -0.5,
+     "most": -15,
+     "unit": "%"
+    }
+   ]
+  },
+  {
+   "id": "combat",
+   "group": "hunting_food",
+   "en": {
+    "name": "Close combat",
+    "how": "Strike animals with a weapon or bare hands."
+   },
+   "es": {
+    "name": "Cuerpo a cuerpo",
+    "how": "Golpea animales con un arma o con las manos."
+   },
+   "effects": [
+    {
+     "en": "Strike stamina",
+     "es": "Aguante al golpear",
+     "each_level": -1,
+     "most": -30,
+     "unit": "%"
+    },
+    {
+     "en": "Strike damage",
+     "es": "Daño al golpear",
+     "each_level": 0.5,
+     "most": 15,
+     "unit": "%"
+    }
+   ]
+  },
+  {
+   "id": "cooking",
+   "group": "hunting_food",
+   "en": {
+    "name": "Cooking",
+    "how": "Take cooked dishes off a fire; longer dishes teach more."
+   },
+   "es": {
+    "name": "Cocina",
+    "how": "Retira platos hechos del fuego; los más largos enseñan más."
+   },
+   "effects": [
+    {
+     "en": "Cooking time",
+     "es": "Tiempo de cocción",
+     "each_level": -1,
+     "most": -30,
+     "unit": "%"
+    }
+   ]
+  },
+  {
+   "id": "crafting",
+   "group": "building_crafting",
+   "en": {
+    "name": "Crafting",
+    "how": "Finish crafts; recipes with more inputs teach more."
+   },
+   "es": {
+    "name": "Artesanía",
+    "how": "Termina trabajos de artesanía; las recetas con más materiales enseñan más."
+   },
+   "effects": [
+    {
+     "en": "Crafting time",
+     "es": "Tiempo de artesanía",
+     "each_level": -1,
+     "most": -30,
+     "unit": "%"
+    }
+   ]
+  },
+  {
+   "id": "building",
+   "group": "building_crafting",
+   "en": {
+    "name": "Building",
+    "how": "Place building pieces; taking one down soon gives its points back."
+   },
+   "es": {
+    "name": "Construcción",
+    "how": "Coloca piezas; si quitas una enseguida, devuelve sus puntos."
+   },
+   "effects": [
+    {
+     "en": "Materials saved on large pieces",
+     "es": "Materiales ahorrados en piezas grandes",
+     "each_level": 0.5,
+     "most": 14,
+     "unit": "%"
+    }
+   ]
+  },
+  {
+   "id": "running",
+   "group": "physical",
+   "en": {
+    "name": "Running",
+    "how": "Run: every hundred metres teaches a little."
+   },
+   "es": {
+    "name": "Carrera",
+    "how": "Corre: cada cien metros enseña un poco."
+   },
+   "effects": [
+    {
+     "en": "Running stamina",
+     "es": "Aguante al correr",
+     "each_level": -1,
+     "most": -30,
+     "unit": "%"
+    }
+   ]
+  },
+  {
+   "id": "stealth",
+   "group": "physical",
+   "en": {
+    "name": "Stealth",
+    "how": "Move quietly while crouched near wildlife without alerting it."
+   },
+   "es": {
+    "name": "Sigilo",
+    "how": "Avanza agachado cerca de animales sin alertarlos."
+   },
+   "effects": [
+    {
+     "en": "Hearing range while sneaking",
+     "es": "Alcance del oído animal al escabullirte",
+     "each_level": -0.8,
+     "most": -24,
+     "unit": "%"
+    }
+   ]
+  },
+  {
+   "id": "blocking",
+   "group": "physical",
+   "en": {
+    "name": "Blocking",
+    "how": "Stop blows with a raised shield; a parry teaches the whole blow."
+   },
+   "es": {
+    "name": "Bloqueo",
+    "how": "Detén golpes con el escudo en alto; una parada enseña el golpe entero."
+   },
+   "effects": [
+    {
+     "en": "Block stamina",
+     "es": "Aguante al bloquear",
+     "each_level": -1,
+     "most": -30,
+     "unit": "%"
+    },
+    {
+     "en": "Parry window",
+     "es": "Ventana de parada",
+     "each_level": 0.004,
+     "most": 0.12,
+     "unit": "s"
+    }
+   ]
+  },
+  {
+   "id": "swimming",
+   "group": "physical",
+   "en": {
+    "name": "Swimming",
+    "how": "Swim: every fifty metres teaches a little."
+   },
+   "es": {
+    "name": "Natación",
+    "how": "Nada: cada cincuenta metros enseña un poco."
+   },
+   "effects": [
+    {
+     "en": "Swimming stamina",
+     "es": "Aguante al nadar",
+     "each_level": -1.3,
+     "most": -35,
+     "unit": "%"
+    }
+   ]
+  },
+  {
+   "id": "jumping",
+   "group": "physical",
+   "en": {
+    "name": "Jumping",
+    "how": "Jump: every few jumps teach a little."
+   },
+   "es": {
+    "name": "Salto",
+    "how": "Salta: cada pocos saltos enseñan un poco."
+   },
+   "effects": [
+    {
+     "en": "Jump stamina",
+     "es": "Aguante al saltar",
+     "each_level": -1.1,
+     "most": -30,
+     "unit": "%"
+    }
+   ]
+  },
+  {
+   "id": "endurance",
+   "group": "physical",
+   "en": {
+    "name": "Endurance",
+    "how": "Tire yourself on the move: running, jumping, hauling and swimming all teach."
+   },
+   "es": {
+    "name": "Resistencia",
+    "how": "Cánsate en movimiento: correr, saltar, cargar peso y nadar enseñan."
+   },
+   "effects": [
+    {
+     "en": "Stamina recovery",
+     "es": "Recuperación de aguante",
+     "each_level": 0.7,
+     "most": 20,
+     "unit": "%"
+    }
+   ]
+  },
+  {
+   "id": "strength",
+   "group": "physical",
+   "en": {
+    "name": "Strength",
+    "how": "Grows with hard work: felling, mining, blows and arrows that hit."
+   },
+   "es": {
+    "name": "Fuerza",
+    "how": "Crece con el trabajo duro: talar, picar, golpes y flechas que aciertan."
+   },
+   "effects": [
+    {
+     "en": "Axe and maul work",
+     "es": "Trabajo con hacha y mazo",
+     "each_level": 0.25,
+     "most": 7,
+     "unit": "%"
+    },
+    {
+     "en": "Damage to animals",
+     "es": "Daño a los animales",
+     "each_level": 0.18,
+     "most": 5,
+     "unit": "%"
+    }
+   ]
+  },
+  {
+   "id": "balance",
+   "group": "physical",
+   "en": {
+    "name": "Balance",
+    "how": "Land on your feet: a drop of a man's height or more teaches, a higher one teaches more."
+   },
+   "es": {
+    "name": "Equilibrio",
+    "how": "Cae de pie: un salto desde la altura de un hombre o más enseña, y desde más alto enseña más."
+   },
+   "effects": [
+    {
+     "en": "Fall damage",
+     "es": "Daño por caída",
+     "each_level": -0.7,
+     "most": -20,
+     "unit": "%"
+    }
+   ]
+  },
+  {
+   "id": "runes",
+   "group": "building_crafting",
+   "en": {
+    "name": "Runes",
+    "how": "Cast the runes and get an answer, and stand before carved stones you have not read. The same cast in the same place teaches less each time. From level 5 a cast tells how far in metres, and you can mark the mound a stone points at on your map. From level 6 you can cut runes into your own iron, from its menu in the bag."
+   },
+   "es": {
+    "name": "Runas",
+    "how": "Tira las runas y recibe respuesta, y ponte ante piedras grabadas que no hayas leído. La misma tirada en el mismo sitio enseña menos cada vez. Desde el nivel 5 una tirada dice a cuántos metros, y puedes marcar en el mapa el túmulo del que habla una piedra. Desde el nivel 6 puedes grabar runas en tu propio hierro, desde su menú en la bolsa."
+   },
+   "effects": [
+    {
+     "en": "Rest of the runes",
+     "es": "Descanso de las runas",
+     "each_level": -1.5,
+     "most": -45,
+     "unit": "%"
+    },
+    {
+     "en": "Time a reading is kept",
+     "es": "Tiempo que recuerdas la lectura",
+     "each_level": 3,
+     "most": 90,
+     "unit": "%"
+    }
+   ]
+  }
+ ]
+}

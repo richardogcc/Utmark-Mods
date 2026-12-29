@@ -1,0 +1,60 @@
+---
+// The skills of the character. They are part of the engine: no record holds them.
+import { type Both, read } from '../../lib/data.ts';
+import { pick } from '../../lib/ui.ts';
+import { num } from '../../lib/units.ts';
+import { langOf } from './lang.ts';
+interface Told {
+  name: string;
+  how: string;
+}
+interface Skill extends Both<Told> {
+  id: string;
+  group: string;
+  effects: (Both & { each_level: number; most: number; unit: '%' | 's' })[];
+}
+const { groups, skills } = read<{ groups: Record<string, Both>; skills: Skill[] }>('editorial/skills.json');
+const lang = langOf(Astro.url);
+const signed = (n: number, unit: string): string => `${n > 0 ? '+' : '−'}${num(lang, Math.abs(n), 3)} ${unit}`;
+---
+
+<div class="scroll">
+  <table>
+    <thead>
+      <tr>
+        <th scope="col">{pick(lang, 'Skill', 'Habilidad')}</th>
+        <th scope="col">{pick(lang, 'What it changes', 'Qué cambia')}</th>
+        <th scope="col" class="num">{pick(lang, 'Each level', 'Cada nivel')}</th>
+        <th scope="col" class="num">{pick(lang, 'At most', 'Como mucho')}</th>
+      </tr>
+    </thead>
+    {
+      Object.entries(groups).map(([g, title]) => (
+        <tbody>
+          <tr class="group"><th colspan="4" scope="rowgroup">{title[lang]}</th></tr>
+          {skills.filter((s) => s.group === g).flatMap((s) =>
+            s.effects.map((e, i) => (
+              <tr>
+                {i === 0 && <th scope="row" rowspan={s.effects.length}>{s[lang].name}<br /><code>{s.id}</code></th>}
+                <td>{e[lang]}</td>
+                <td class="num">{signed(e.each_level, e.unit)}</td>
+                <td class="num">{signed(e.most, e.unit)}</td>
+              </tr>
+            )),
+          )}
+        </tbody>
+      ))
+    }
+  </table>
+</div>
+
+<style>
+  tbody th {
+    vertical-align: top;
+    text-align: left;
+  }
+  .group th {
+    color: var(--gold);
+    padding-top: var(--s4);
+  }
+</style>

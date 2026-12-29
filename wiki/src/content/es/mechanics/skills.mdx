@@ -1,0 +1,64 @@
+---
+title: "Habilidades"
+text: "Diecinueve oficios del cuerpo y de la mano que crecen con la práctica, del nivel 0 al 30."
+alt: "La página de habilidades del diario"
+order: 26
+picture: journal-skills
+kinds: ["achievement", "effect", "wearable", "tool"]
+functions: ["status.apply", "recipes.duration", "fishing.window", "fishing.bonus"]
+events: ["core:achievement.unlocked", "core:flora.gathered", "core:craft.completed", "core:fish.caught"]
+see: ["quests", "survival", "crafting"]
+---
+
+Una habilidad crece al usarla: quien tala aprende a talar y quien cocina aprende a cocinar. Nadie elige una clase y nada se pierde.
+
+## Cómo funciona
+
+Cada acción da puntos a su habilidad. El primer nivel cuesta 100 puntos y cada uno de los siguientes, una décima parte más: al nivel 10 se llega con 1593 puntos en total y al 30, el último, con 16447. Repetir lo mismo en el mismo sitio enseña menos cada vez.
+
+<Skills />
+
+La recolección empieza con un 8 % en su primer nivel y suma un 1,4 % con cada uno de los siguientes.
+
+## Qué datos usa
+
+Ninguno que un mod pueda escribir. Las habilidades, sus puntos y lo que hace cada nivel son del juego y no son registros. Solo la condición de un <K k="achievement">logro</K> puede nombrarlas.
+
+## Qué puede hacer un mod
+
+- **Premiar** un nivel: un logro con la condición `skill`, que da hasta cuatro objetos distintos. Nombra una habilidad por su id, o ninguna para aceptar cualquiera.
+- **Trabajar a su lado**: una herramienta que hace más por golpe, una prenda que pesa menos o un efecto que devuelve antes el aguante se suman a lo que da la habilidad.
+- **Cambiar lo que dura una tarea** mientras se decide, con <F n="recipes.duration" /> o <F n="fishing.window" />, para quien lleve algo tuyo.
+
+## Eventos y permisos
+
+Ningún evento avisa de que se ha alcanzado un nivel. Sigue la acción que enseña, como <E n="core:flora.gathered" />, <E n="core:craft.completed" /> o <E n="core:fish.caught" />, o un logro tuyo con <E n="core:achievement.unlocked" />.
+
+## Límites
+
+- Los scripts no pueden leer el nivel de nadie, ni dar puntos ni quitarlos.
+- No se pueden añadir habilidades nuevas.
+
+## En compañía y en la partida
+
+Las habilidades son de cada personaje y van con él en la partida de ese mundo. Los puntos los decide el servidor: un cliente no puede dárselos.
+
+## Ejemplo
+
+Cordel para quien llegue al nivel 5 en artesanía.
+
+```json file="data/apprentice.json"
+{
+  "core:achievement": [
+    { "id": "guild:apprentice", "title": "guild:apprentice.title",
+      "description": "guild:apprentice.text", "group": "skills",
+      "condition": { "type": "skill", "skill": "crafting", "level": 5 },
+      "reward": [{ "item": "core:cordage", "count": 4 }] }
+  ]
+}
+```
+
+## Errores habituales
+
+- Buscar el nivel en <F n="players.get" />. No está; lleva tu propia cuenta si la necesitas.
+- Subir una habilidad con un efecto. Un efecto cambia el cuerpo, nunca el nivel.

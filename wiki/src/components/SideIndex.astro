@@ -44,7 +44,7 @@ const first = here === `/${lang}/`;
                 <ul>
                   {g.links.map((k) => (
                     <li>
-                      <a href={k.href} aria-current={k.href === here ? 'page' : here.startsWith(k.href) && s.id === 'reference' ? 'true' : undefined}>
+                      <a href={k.href} aria-current={k.href === here ? 'page' : here.startsWith(k.href) && s.id === 'reference' && !here.endsWith('/recipes/explorer/') ? 'true' : undefined}>
                         {k.text}
                       </a>
                     </li>

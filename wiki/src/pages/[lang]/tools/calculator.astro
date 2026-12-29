@@ -1,0 +1,44 @@
+---
+import Tool from '../../../components/Tool.astro';
+import { type Lang, LANGS } from '../../../lib/data.ts';
+import { page } from '../../../lib/routes.ts';
+import { pick } from '../../../lib/ui.ts';
+export const getStaticPaths = () => LANGS.map((lang) => ({ params: { lang }, props: { lang } }));
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+---
+
+<Tool
+  lang={lang}
+  path="tools/calculator"
+  title={pick(lang, 'Ingredient calculator', 'Calculadora de ingredientes')}
+  text={pick(lang, 'Choose a thing and how many you want. Everything needed is added up from the real recipes of the game, down to what is gathered.', 'Elige una cosa y cuántas quieres. Se suma todo lo necesario con las recetas reales del juego, hasta llegar a lo que se recoge.')}
+  instead={{ href: page(lang, 'reference/recipes/explorer'), text: pick(lang, 'Every recipe is in this table.', 'Todas las recetas están en esta tabla.') }}
+>
+  <form class="tool-bar" onsubmit="return false">
+    <label class="grow">
+      <span>{pick(lang, 'What you want', 'Qué quieres')}</span>
+      <input class="field" type="text" name="item" />
+    </label>
+    <label>
+      <span>{pick(lang, 'How many', 'Cuántas')}</span>
+      <input class="field num" type="number" name="n" value="1" min="1" max="9999" inputmode="numeric" />
+    </label>
+  </form>
+  <div class="tool-out" data-out aria-live="polite"></div>
+  <section class="prose">
+    <h2>{pick(lang, 'How it counts', 'Cómo cuenta')}</h2>
+    <ul>
+      <li>{pick(lang, 'Batches are whole. If a recipe gives four and you need five, it is made twice and three are left.', 'Las tandas son enteras. Si una receta da cuatro y necesitas cinco, se hace dos veces y sobran tres.')}</li>
+      <li>{pick(lang, 'What several steps ask for is added up first and rounded once.', 'Lo que piden varios pasos se suma primero y se redondea una sola vez.')}</li>
+      <li>{pick(lang, 'When there are several ways, the shortest one is proposed. It is not the only one, nor always the best for you: change it in its step.', 'Cuando hay varias formas se propone la más corta. No es la única ni siempre la que más te conviene: cámbiala en su paso.')}</li>
+      <li>{pick(lang, 'What comes out besides, such as the seeds of a harvest, is listed and not used up for you.', 'Lo que sale además, como las semillas de una cosecha, se anota y no se descuenta.')}</li>
+      <li>{pick(lang, 'It counts the recipes of the game. What your mods add is not here.', 'Cuenta las recetas del juego. Lo que añadan tus mods no está aquí.')}</li>
+    </ul>
+  </section>
+</Tool>
+<script>
+  import '../../../scripts/tools/calculator.ts';
+</script>

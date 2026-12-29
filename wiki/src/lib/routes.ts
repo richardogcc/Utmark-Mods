@@ -11,3 +11,6 @@ export const eventSlug = (name: string): string => name.replace(/^core:/, '').re
 export const eventUrl = (l: Lang, name: string): string => page(l, `lua/events/${eventSlug(name)}`);
 export const permissionUrl = (l: Lang, id: string): string => page(l, `lua/permissions/${id}`);
 export const structureUrl = (l: Lang, id: string): string => page(l, `types/${id}`);
+/** The file of a kind in /reference/. Two of them are asked for by the name that the game gives them. */
+const FILE: Record<string, string> = { 'core:fauna': 'fauna', 'core:flora': 'flora' };
+export const fileOf = (kind: string): string => FILE[kind] ?? kindOf(kind).slug;

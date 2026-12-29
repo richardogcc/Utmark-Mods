@@ -1,0 +1,30 @@
+---
+import Tool from '../../../components/Tool.astro';
+import { type Lang, LANGS } from '../../../lib/data.ts';
+import { page } from '../../../lib/routes.ts';
+import { pick } from '../../../lib/ui.ts';
+export const getStaticPaths = () => LANGS.map((lang) => ({ params: { lang }, props: { lang } }));
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+---
+
+<Tool
+  lang={lang}
+  path="tools/relations"
+  title={pick(lang, 'Relations', 'Relaciones')}
+  text={pick(lang, 'Walk from a record to those around it: a plant gives an item, the item goes into a recipe, the recipe is made at a station. Before you change something, see what it touches.', 'Camina de un registro a los que lo rodean: una planta da un objeto, el objeto entra en una receta, la receta se hace en un puesto. Antes de cambiar algo, mira a qué afecta.')}
+  instead={{ href: page(lang, 'reference'), text: pick(lang, 'The page of each record lists the same relations.', 'La página de cada registro lista las mismas relaciones.') }}
+>
+  <form class="tool-bar" onsubmit="return false">
+    <label class="grow">
+      <span>{pick(lang, 'Start from', 'Empezar por')}</span>
+      <input class="field" type="text" name="item" />
+    </label>
+  </form>
+  <div class="tool-out" data-out></div>
+</Tool>
+<script>
+  import '../../../scripts/tools/relations.ts';
+</script>

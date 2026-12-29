@@ -9,12 +9,13 @@ for (const box of document.querySelectorAll<HTMLElement>('[data-explorer]')) {
   const none = box.querySelector<HTMLElement>('.none');
   const fields = form ? [...form.querySelectorAll<HTMLSelectElement>('select')] : [];
   const input = form?.querySelector('input');
-  const attr = (f: string): string => `data-f-${f.replaceAll('_', '-')}`;
+  // What a row says of itself: one word, or several apart when it can be more than one thing.
+  const says = (row: HTMLElement, f: string): string[] => (row.getAttribute(`data-f-${f.replaceAll('_', '-')}`) ?? '').split(' ');
   const apply = (): void => {
     const words = plain(input?.value ?? '').split(/\s+/).filter(Boolean);
     let shown = 0;
     for (const { row, find } of rows) {
-      const ok = words.every((w) => find.includes(w)) && fields.every((f) => !f.value || row.getAttribute(attr(f.name)) === f.value);
+      const ok = words.every((w) => find.includes(w)) && fields.every((f) => !f.value || says(row, f.name).includes(f.value));
       row.hidden = !ok;
       if (ok) shown++;
     }

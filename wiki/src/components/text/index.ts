@@ -11,6 +11,7 @@ import Note from './Note.astro';
 import P from './P.astro';
 import Picture from './Picture.astro';
 import R from './R.astro';
+import Skills from './Skills.astro';
 import Table from './Table.astro';
 import V from './V.astro';
-export const pieces = { Block, E, F, File, Flow, K, Limits, N, Note, P, Picture, R, Table, V };
+export const pieces = { Block, E, F, File, Flow, K, Limits, N, Note, P, Picture, R, Skills, Table, V };

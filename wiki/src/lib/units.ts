@@ -49,10 +49,14 @@ const POINTS: Record<string, string[]> = {
   wilds: ['fist_damage', 'fist_stamina'],
 };
 
+/** Whole numbers that only mean yes or no. */
+const FLAGS = new Set(['fauna.quarry', 'piece.tent', 'piece.carved', 'weapon.iron']);
+
 /** The human reading of a value, or nothing when the number already says it. */
 export function human(l: Lang, kind: string, field: string, v: Json | undefined): string | undefined {
   if (typeof v !== 'number' || (v === 0 && /(_ticks|^ticks|_ms|minutes|_hours|_days|_s|^seconds)$/.test(field))) return undefined;
   const k = kind.replace('core:', '');
+  if (FLAGS.has(`${k}.${field}`)) return v ? (l === 'es' ? 'Sí' : 'Yes') : 'No';
   const ends = (s: string): boolean => field.endsWith(s);
   const plain = !/_(milli|mc|mm|mms|ticks|g|pct|ms|per_km)$/.test(field);
   if (POINTS[k]?.includes(field) || (k === 'vitals' && plain))

@@ -1,0 +1,64 @@
+---
+title: "Skills"
+text: "Nineteen trades of the body and the hand that grow by doing, from level 0 to 30."
+alt: "The page of skills in the journal"
+order: 26
+picture: journal-skills
+kinds: ["achievement", "effect", "wearable", "tool"]
+functions: ["status.apply", "recipes.duration", "fishing.window", "fishing.bonus"]
+events: ["core:achievement.unlocked", "core:flora.gathered", "core:craft.completed", "core:fish.caught"]
+see: ["quests", "survival", "crafting"]
+---
+
+A skill grows by using it: whoever fells trees learns to fell, and whoever cooks learns to cook. Nobody chooses a class and nothing is ever lost.
+
+## How it works
+
+Each action gives points to its skill. The first level takes 100 points and each one after it takes a tenth more: level 10 is reached with 1593 points in all and level 30, the last, with 16447. Repeating the same thing in the same spot teaches less each time.
+
+<Skills />
+
+Gathering starts with 8 % at its first level and adds 1.4 % with each one after it.
+
+## What data it uses
+
+None that a mod can write. The skills, their points and what each level does belong to the game and are not records. Only the condition of an <K k="achievement">achievement</K> can name one.
+
+## What a mod can do
+
+- **Reward** a level: an achievement with the condition `skill`, which gives up to four different items. It names one skill by its id, or none to accept any of them.
+- **Work beside them**: a tool that does more per blow, a garment that weighs less or an effect that brings stamina back sooner adds up with what the skill gives.
+- **Change the time of a task** while it is being decided, with <F n="recipes.duration" /> or <F n="fishing.window" />, for whoever wears or carries something of yours.
+
+## Events and permissions
+
+No event tells that a level has been reached. Follow the action that teaches, such as <E n="core:flora.gathered" />, <E n="core:craft.completed" /> or <E n="core:fish.caught" />, or an achievement of your own with <E n="core:achievement.unlocked" />.
+
+## Limits
+
+- Scripts cannot read the level of a player, give points or take them away.
+- New skills cannot be added.
+
+## In company and in the save
+
+The skills are of each character and travel with it in the save of that world. The server decides the points: a client cannot give itself any.
+
+## Example
+
+Cordage for whoever reaches level 5 in crafting.
+
+```json file="data/apprentice.json"
+{
+  "core:achievement": [
+    { "id": "guild:apprentice", "title": "guild:apprentice.title",
+      "description": "guild:apprentice.text", "group": "skills",
+      "condition": { "type": "skill", "skill": "crafting", "level": 5 },
+      "reward": [{ "item": "core:cordage", "count": 4 }] }
+  ]
+}
+```
+
+## Common mistakes
+
+- Looking for the level in <F n="players.get" />. It is not there; keep a count of your own if you need one.
+- Raising a skill with an effect. An effect changes the body, never the level.

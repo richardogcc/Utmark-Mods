@@ -81,12 +81,16 @@ document.addEventListener('click', async (e) => {
     const before = label.dataset.before ?? label.textContent ?? '';
     label.dataset.before = before;
     try {
-      await navigator.clipboard.writeText(text.replace(/\n\n/g, '\n\n'));
+      await navigator.clipboard.writeText(text);
       label.textContent = say('Copied', 'Copiado');
+      copy.classList.add('done');
     } catch {
       label.textContent = say('Select and copy by hand', 'Selecciónalo y cópialo a mano');
     }
-    setTimeout(() => (label.textContent = before), 1600);
+    setTimeout(() => {
+      label.textContent = before;
+      copy.classList.remove('done');
+    }, 1600);
     return;
   }
   const wrap = at.closest<HTMLElement>('[data-wrap]');

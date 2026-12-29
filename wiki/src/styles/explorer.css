@@ -71,6 +71,30 @@
   font-size: 0.75rem;
   color: var(--ink-faint);
 }
+.explorer tbody th:has(.copy-id) {
+  position: relative;
+  padding-right: 2.6rem;
+}
+.copy-id {
+  position: absolute;
+  right: 0.5rem;
+  top: 50%;
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  padding: 0;
+  translate: 0 -50%;
+  background: none;
+  border: 0;
+  color: var(--ink-faint);
+}
+.copy-id:hover {
+  color: var(--gold-bright);
+}
+.copy-id.done {
+  color: var(--state-yes);
+}
 .explorer tbody tr:hover {
   background: linear-gradient(90deg, var(--select), transparent 70%);
 }
@@ -93,6 +117,11 @@
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(9.5rem, 1fr));
   gap: var(--s5) var(--s4);
+}
+.explorer.plates .copy-id {
+  top: 0.2rem;
+  right: 0;
+  translate: none;
 }
 .explorer.plates tr {
   display: block;

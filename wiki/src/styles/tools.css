@@ -1,0 +1,342 @@
+/* The tools: a line of controls, and the answer written below as on a page. */
+.tool-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: var(--s3) var(--s4);
+  max-width: 60rem;
+  margin-bottom: var(--s5);
+  font: 400 var(--t-s) / 1.3 var(--sans);
+}
+.tool-bar label > span,
+.ways > span,
+.form label > span:first-child {
+  display: block;
+  margin-bottom: 0.2rem;
+  color: var(--ink-faint);
+}
+.tool-bar .grow {
+  flex: 1 1 16rem;
+}
+.tool-bar input[type='number'] {
+  width: 7rem;
+}
+.picker {
+  position: relative;
+}
+.picker > input {
+  width: 100%;
+}
+.options {
+  position: absolute;
+  z-index: 8;
+  inset: calc(100% + 2px) 0 auto;
+  max-height: 21rem;
+  margin: 0;
+  padding: var(--s1) 0;
+  overflow-y: auto;
+  list-style: none;
+  background: var(--panel-raised);
+  border: 1px solid var(--gold-deep);
+  box-shadow: var(--shadow);
+}
+.options li {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  margin: 0;
+  padding: 0.3rem 0.7rem;
+  cursor: pointer;
+}
+.options li:is(:hover, [aria-selected='true']) {
+  background: var(--select);
+}
+.options img,
+.options .blank {
+  flex: none;
+  object-fit: contain;
+}
+.options b {
+  display: block;
+  color: var(--ink-title);
+}
+.options small {
+  color: var(--ink-faint);
+}
+.blank {
+  display: inline-block;
+}
+.tool-out h2 {
+  margin-top: var(--s6);
+}
+.result {
+  padding-block: var(--s4);
+  border-block: 1px solid var(--rule-gold);
+}
+.result .ref {
+  font-size: var(--t-xl);
+  font-family: var(--title);
+}
+.result p {
+  margin: var(--s2) 0 0;
+  font-family: var(--sans);
+}
+.bring {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr));
+  gap: var(--s4) var(--s6);
+  padding: 0;
+  list-style: none;
+}
+.bring p,
+.steps p {
+  margin: 0.2rem 0 0;
+  font-family: var(--sans);
+}
+.ways {
+  display: block;
+  margin-top: var(--s2);
+  font: 400 var(--t-s) / 1.3 var(--sans);
+}
+.ways select {
+  max-width: 100%;
+}
+.steps {
+  padding: 0;
+  list-style: none;
+  counter-reset: step;
+}
+.steps > li {
+  position: relative;
+  counter-increment: step;
+  margin: 0;
+  padding: var(--s4) 0 var(--s4) 3rem;
+  border-bottom: 1px solid var(--rule);
+}
+.steps > li::before {
+  content: counter(step);
+  position: absolute;
+  left: 0;
+  top: var(--s4);
+  font: 700 var(--t-xl) / 1.2 var(--title);
+  color: var(--gold);
+}
+.steps .refs {
+  margin-top: var(--s3);
+}
+.acts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s3);
+  margin-top: var(--s6);
+}
+.tick {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.5rem;
+}
+.tool-bar .tick > span,
+.form .tick > span {
+  margin: 0;
+  color: var(--ink);
+}
+input[type='checkbox'],
+input[type='radio'] {
+  width: 1.1rem;
+  height: 1.1rem;
+  accent-color: var(--gold);
+}
+.versus :is(th, td) {
+  min-width: 10.5rem;
+  vertical-align: top;
+}
+.versus tr > :first-child {
+  min-width: 9rem;
+  position: sticky;
+  left: 0;
+  background: var(--ground);
+  font-weight: 400;
+  color: var(--ink-soft);
+}
+.versus thead th {
+  white-space: normal;
+}
+.versus thead th > * {
+  display: block;
+}
+.versus thead th > code {
+  font-size: 0.75rem;
+  background: none;
+  padding: 0;
+  color: var(--ink-faint);
+}
+.versus thead a {
+  font: 700 var(--t-l) / 1.25 var(--title);
+}
+.versus tr.group > th {
+  padding-top: var(--s5);
+  font: 700 var(--t-l) / 1.2 var(--title);
+  color: var(--gold);
+  border-bottom-color: var(--rule-gold);
+}
+.versus tr.same td {
+  color: var(--ink-faint);
+}
+.versus td p {
+  margin: 0;
+}
+.versus .bar {
+  display: block;
+  height: 2px;
+  margin-top: 0.3rem;
+  background: linear-gradient(var(--gold), var(--gold)) 0 / calc(var(--part) * 100%) 100% no-repeat var(--rule);
+}
+@media (max-width: 700px) {
+  .versus :is(th, td) {
+    min-width: 8.5rem;
+  }
+  .versus tr > :first-child {
+    min-width: 6.5rem;
+    max-width: 6.5rem;
+  }
+}
+/* The web: one record in the middle and a thread to each neighbour. */
+.web {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 15rem minmax(0, 1fr);
+  gap: clamp(3rem, 7vw, 6.5rem);
+  align-items: start;
+}
+.web > svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.web path {
+  fill: none;
+  stroke: var(--rule-gold);
+  stroke-width: 1;
+}
+.web path.on {
+  stroke: var(--gold-bright);
+  stroke-width: 2;
+}
+.web h2 {
+  margin: 0 0 var(--s3);
+  font-size: var(--t-l);
+}
+.web h3 {
+  margin: 0 0 var(--s1);
+  font: 400 var(--t-s) / 1.4 var(--sans);
+  color: var(--ink-faint);
+}
+.web ul {
+  margin: 0 0 var(--s4);
+  padding: 0;
+  list-style: none;
+}
+.web li {
+  margin: 0;
+}
+.web .center {
+  position: sticky;
+  top: calc(var(--head) + var(--s5));
+  display: grid;
+  justify-items: center;
+  gap: var(--s2);
+  padding: var(--s4);
+  text-align: center;
+  background: var(--panel);
+  border-block: 1px solid var(--gold);
+  outline: none;
+}
+.web .center h2 {
+  margin: 0;
+  border: 0;
+  font-size: var(--t-xl);
+}
+.web .center code {
+  font-size: var(--t-xs);
+  background: none;
+}
+.node {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  width: 100%;
+  min-height: 2.5rem;
+  padding: 0.2rem 0.4rem;
+  text-align: left;
+  font: 400 1rem / 1.2 var(--sans);
+  color: var(--ink-title);
+  background: none;
+  border: 0;
+}
+.node:hover {
+  background: var(--select);
+}
+.node img {
+  flex: none;
+  object-fit: contain;
+}
+.node small {
+  display: block;
+  color: var(--ink-faint);
+}
+.node b {
+  color: var(--gold);
+}
+.into .node {
+  flex-direction: row-reverse;
+  text-align: right;
+}
+.into {
+  text-align: right;
+}
+.trail {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 var(--s4);
+  margin: 0 0 var(--s4);
+  font: 400 var(--t-s) / 1.4 var(--sans);
+}
+.trail button {
+  text-decoration: underline;
+  text-decoration-color: var(--gold-deep);
+}
+.tool-out .way {
+  display: grid;
+  grid-template-columns: 9rem minmax(0, 1fr);
+  gap: var(--s4);
+  padding: var(--s3) 0;
+  border-bottom: 1px solid var(--rule);
+}
+.tool-out .way h3 {
+  margin: 0;
+  font: 400 1rem / 1.5 var(--sans);
+  color: var(--ink-soft);
+}
+@media (max-width: 820px) {
+  .web {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--s5);
+  }
+  .web .center {
+    position: static;
+    order: -1;
+  }
+  .into,
+  .into .node {
+    text-align: left;
+    flex-direction: row;
+  }
+  .tool-out .way {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--s1);
+  }
+}

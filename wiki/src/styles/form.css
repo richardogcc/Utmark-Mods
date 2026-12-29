@@ -1,0 +1,225 @@
+/* The forms of the tools: what is asked at one side, the files that come out at the other. */
+.bench {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+  gap: var(--s6);
+  align-items: start;
+}
+.bench > .binder,
+.bench > .outcome {
+  position: sticky;
+  top: calc(var(--head) + var(--s4));
+}
+.form {
+  font: 400 1rem / 1.4 var(--sans);
+}
+.form fieldset {
+  min-width: 0;
+  margin: 0 0 var(--s5);
+  padding: 0;
+  border: 0;
+}
+.form legend {
+  width: 100%;
+  margin-bottom: var(--s3);
+  padding: 0 0 var(--s1);
+  border-bottom: 1px solid var(--rule-gold);
+  font: 700 var(--t-l) / 1.3 var(--title);
+  color: var(--ink-title);
+}
+.pairs {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
+  gap: var(--s3) var(--s4);
+  align-items: end;
+}
+.form label {
+  display: block;
+  font-size: var(--t-s);
+}
+.form :is(.field, .picker, select, textarea) {
+  width: 100%;
+}
+.form .whole {
+  grid-column: 1 / -1;
+}
+.form .hint {
+  margin: 0.25rem 0 0;
+  font: 400 var(--t-s) / 1.4 var(--sans);
+  color: var(--ink-faint);
+}
+.form .bad {
+  border-color: var(--ember);
+}
+.form .hint.wrong {
+  color: var(--ember);
+}
+.form .tick {
+  display: flex;
+  min-height: 0;
+  padding-block: 0.3rem;
+}
+.rows {
+  display: grid;
+  gap: var(--s2);
+}
+.rows > div {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 6rem auto;
+  gap: var(--s2);
+}
+.rows.deps > div {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto;
+}
+.quiet {
+  min-height: 2.5rem;
+  padding: 0 0.4rem;
+  font: 400 var(--t-s) / 1.2 var(--sans);
+  color: var(--ink-soft);
+  background: none;
+  border: 0;
+}
+
+.quiet {
+  text-decoration: underline;
+  text-decoration-color: var(--rule-gold);
+  text-underline-offset: 0.25em;
+}
+.quiet:hover {
+  color: var(--gold-bright);
+}
+.field.mono {
+  font-family: var(--mono);
+  font-size: 0.875rem;
+  line-height: 1.55;
+  tab-size: 2;
+}
+textarea.field {
+  width: 100%;
+  resize: vertical;
+}
+.tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--s4);
+  margin-bottom: var(--s2);
+}
+.tabs button {
+  min-height: 2.25rem;
+  padding: 0;
+  font: 400 var(--t-s) / 1.2 var(--sans);
+  color: var(--ink-soft);
+  background: none;
+  border: 0;
+  border-bottom: 2px solid transparent;
+}
+.tabs button:hover {
+  color: var(--ink-title);
+}
+.tabs button[aria-pressed='true'] {
+  color: var(--ink-title);
+  border-bottom-color: var(--gold);
+}
+.sheet .shiki {
+  max-height: 60vh;
+  overflow: auto;
+}
+.drop {
+  margin-bottom: var(--s5);
+  outline: 2px solid transparent;
+  outline-offset: var(--s2);
+}
+.drop.over {
+  outline-color: var(--gold);
+}
+.drop .wide-box {
+  display: block;
+  margin-bottom: var(--s3);
+}
+.open {
+  position: relative;
+  cursor: pointer;
+}
+.open:focus-within {
+  outline: 2px solid var(--gold-bright);
+  outline-offset: 2px;
+}
+.open input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+.found {
+  margin-top: var(--s5);
+}
+.found h3 {
+  margin: 0 0 var(--s2);
+}
+.found ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.found li {
+  margin: 0;
+  padding: var(--s3) 0 var(--s3) var(--s4);
+  border-bottom: 1px solid var(--rule);
+  border-left: 2px solid var(--gold-deep);
+}
+.found li.no {
+  border-left-color: var(--ember);
+}
+.found li p {
+  margin: 0;
+  font-family: var(--sans);
+  max-width: none;
+}
+.found li b {
+  color: var(--gold);
+}
+.found li.no b {
+  color: var(--ember);
+}
+.found .source {
+  display: block;
+  width: fit-content;
+  max-width: 100%;
+  margin-top: var(--s2);
+  overflow-x: auto;
+  white-space: pre;
+}
+@media (max-width: 900px) {
+  .bench {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .bench > .binder,
+  .bench > .outcome {
+    position: static;
+  }
+}
+.found h3 code {
+  padding: 0;
+  font-size: 1rem;
+  background: none;
+}
+.fields,
+.fields details {
+  display: grid;
+  gap: var(--s4);
+}
+.fields summary {
+  padding-block: var(--s2);
+  font-family: var(--sans);
+}
+.fields .hint {
+  max-width: none;
+}
+.one > :is(label, code) {
+  margin-bottom: 0.2rem;
+}
+.one code {
+  padding: 0;
+  background: none;
+  color: var(--ink-title);
+}

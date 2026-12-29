@@ -1,0 +1,51 @@
+---
+import Tool from '../../../components/Tool.astro';
+import { type Lang, LANGS, kindOf } from '../../../lib/data.ts';
+import { GROUPS, groupName, kindsOf } from '../../../lib/nav.ts';
+import { page } from '../../../lib/routes.ts';
+import { pick } from '../../../lib/ui.ts';
+export const getStaticPaths = () => LANGS.map((lang) => ({ params: { lang }, props: { lang } }));
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const p = (en: string, es: string): string => pick(lang, en, es);
+---
+
+<Tool
+  lang={lang}
+  path="tools/record"
+  title={p('Record editor', 'Editor de registros')}
+  text={p('Write an item, a recipe, a dish or any other record by filling in its fields. Start blank or from one of the game, and take the files.', 'Escribe un objeto, una receta, un plato o cualquier otro registro rellenando sus campos. Empieza en blanco o a partir de uno del juego y llévate los archivos.')}
+  instead={{ href: page(lang, 'reference'), text: p('Every kind has its table of fields and an example in the encyclopedia.', 'Cada tipo tiene su tabla de campos y un ejemplo en la enciclopedia.') }}
+>
+  <div class="bench">
+    <form class="form">
+      <fieldset>
+        <legend>{p('What it is', 'Qué es')}</legend>
+        <div class="pairs">
+          <label>{p('Kind', 'Tipo')}
+            <select class="field" name="kind">
+              {GROUPS.map((g) => <optgroup label={groupName(lang, g)}>{kindsOf(g).map((k) => <option value={k} selected={k === 'core:item'}>{kindOf(k)[lang].one}</option>)}</optgroup>)}
+            </select>
+          </label>
+          <div data-from><label for="from">{p('Starting from', 'A partir de')}</label><div data-pick></div></div>
+          <label>{p('Id of your mod', 'Id de tu mod')}<input class="field mono" name="mod" value={p('my_mod', 'mi_mod')} maxlength="64" spellcheck="false" autocomplete="off" /></label>
+          <label>{p('Id of the record', 'Id del registro')}<input class="field mono" name="slug" value={p('thing', 'cosa')} maxlength="64" spellcheck="false" autocomplete="off" /></label>
+          <label class="tick whole"><input type="checkbox" name="replace" /> <span>{p('Replace the one of the game instead of adding another. The whole record is replaced, and only the last mod counts.', 'Sustituir el del juego en lugar de añadir otro. Se sustituye el registro entero, y solo cuenta el último mod.')}</span></label>
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend>{p('Its fields', 'Sus campos')}</legend>
+        <div class="fields" data-fields></div>
+      </fieldset>
+    </form>
+    <div class="outcome">
+      <div data-out></div>
+      <div data-state aria-live="polite"></div>
+    </div>
+  </div>
+</Tool>
+<script>
+  import '../../../scripts/tools/record.ts';
+</script>

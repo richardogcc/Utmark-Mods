@@ -1,0 +1,30 @@
+---
+// The frame of a tool: its title, what it is for and the words for who has no scripts.
+import '../styles/tools.css';
+import '../styles/form.css';
+import Base from '../layouts/Base.astro';
+import type { Lang } from '../lib/data.ts';
+import { page } from '../lib/routes.ts';
+import { pick, t } from '../lib/ui.ts';
+interface Props {
+  lang: Lang;
+  path: string;
+  title: string;
+  text: string;
+  /** Where the same answers stand written, for who has no scripts. */
+  instead?: { href: string; text: string };
+}
+const { lang, path, title, text, instead } = Astro.props;
+---
+
+<Base lang={lang} path={path} title={title} text={text} shelf={path.startsWith('reference') ? 'reference' : 'tools'} wide crumbs={[path.startsWith('reference') ? { href: page(lang, 'reference'), text: pick(lang, 'Encyclopedia', 'Enciclopedia') } : { href: page(lang, 'tools'), text: pick(lang, 'Tools', 'Herramientas') }]}>
+  <h1>{title}</h1>
+  <p class="lead">{text}</p>
+  <noscript>
+    <p class="note warn">
+      {t(lang, 'noScript')}
+      {instead && <a href={instead.href}>{instead.text}</a>}
+    </p>
+  </noscript>
+  <slot />
+</Base>

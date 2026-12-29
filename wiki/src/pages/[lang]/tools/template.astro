@@ -1,0 +1,105 @@
+---
+import Tool from '../../../components/Tool.astro';
+import { type Lang, LANGS } from '../../../lib/data.ts';
+import { page } from '../../../lib/routes.ts';
+import { rules } from '../../../lib/rules.ts';
+import { licenses } from '../../../lib/starter.ts';
+import { pick } from '../../../lib/ui.ts';
+export const getStaticPaths = () => LANGS.map((lang) => ({ params: { lang }, props: { lang } }));
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const p = (en: string, es: string): string => pick(lang, en, es);
+const known = rules(lang);
+const parts: [string, string, string][] = [
+  ['item', p('An item', 'Un objeto'), p('Something to carry, with its name and weight.', 'Algo que se lleva encima, con su nombre y su peso.')],
+  ['recipe', p('A recipe', 'Una receta'), p('Bark turned into cordage, by hand.', 'Corteza convertida en cordel, a mano.')],
+  ['piece', p('A building piece', 'Una pieza de construcción'), p('A low fence in the catalogue.', 'Una cerca baja en el catálogo.')],
+  ['crop', p('A crop', 'Un cultivo'), p('A carrot that ripens later.', 'Una zanahoria que madura más tarde.')],
+  ['script', p('A Lua script', 'Un script de Lua'), p('It greets whoever joins.', 'Saluda a quien entra.')],
+];
+---
+
+<Tool
+  lang={lang}
+  path="tools/template"
+  title={p('New mod', 'Mod nuevo')}
+  text={p('Fill in what you know and take the folder with its manifests, texts and first files. It is what utmark-mod create would write, with your data in place.', 'Rellena lo que sepas y llévate la carpeta con sus manifiestos, textos y primeros archivos. Es lo que escribiría utmark-mod create, con tus datos ya puestos.')}
+  instead={{ href: page(lang, 'getting-started/work-cycle'), text: p('utmark-mod create makes the same folder on your computer.', 'utmark-mod create hace la misma carpeta en tu ordenador.') }}
+>
+  <div class="bench">
+    <form class="form">
+      <fieldset>
+        <legend>{p('Who it is', 'Quién es')}</legend>
+        <div class="pairs">
+          <label>{p('Id: the name of its folder and of everything in it', 'Id: el nombre de su carpeta y de todo lo que tiene')}<input class="field mono" name="id" value={p('my_mod', 'mi_mod')} maxlength="64" spellcheck="false" autocomplete="off" /></label>
+          <label>{p('Version', 'Versión')}<input class="field mono" name="version" value="0.1.0" spellcheck="false" autocomplete="off" /></label>
+          <label>{p('Name in English', 'Nombre en inglés')}<input class="field" name="name-en" value="My mod" lang="en" autocomplete="off" /></label>
+          <label data-es>{p('Name in Spanish', 'Nombre en español')}<input class="field" name="name-es" value="Mi mod" lang="es" autocomplete="off" /></label>
+          <label>{p('One line about it, in English', 'Una línea sobre él, en inglés')}<input class="field" name="summary-en" value="One line about it." lang="en" autocomplete="off" /></label>
+          <label data-es>{p('The same in Spanish', 'La misma en español')}<input class="field" name="summary-es" value="Una línea sobre él." lang="es" autocomplete="off" /></label>
+          <label class="tick whole"><input type="checkbox" name="spanish" checked /> <span>{p('It has texts in Spanish too. English is the base of every mod.', 'Tiene también textos en español. El inglés es la base de todos los mods.')}</span></label>
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend>{p('To publish it', 'Para publicarlo')}</legend>
+        <div class="pairs">
+          <label>{p('Author, as others will read it', 'Autor o autora, como lo leerán los demás')}<input class="field" name="author" autocomplete="off" /></label>
+          <label>{p('Licence', 'Licencia')}
+            <select class="field" name="license">
+              {licenses().map((x) => <option value={x}>{x}</option>)}
+              <option value="">{p('Not decided yet', 'Sin decidir')}</option>
+            </select>
+          </label>
+          <label>{p('Category', 'Categoría')}
+            <select class="field" name="category">{known.categories.toSorted((a, b) => a.text.localeCompare(b.text, lang)).map((c) => <option value={c.id} selected={c.id === 'other'}>{c.text}</option>)}</select>
+          </label>
+          <label>{p('Versions of the game', 'Versiones del juego')}<input class="field mono" name="game" value=">=0.2.0" spellcheck="false" autocomplete="off" /></label>
+        </div>
+        <p class="hint"><a href={page(lang, 'publishing/licences')}>{p('Which licence to choose', 'Qué licencia elegir')}</a></p>
+      </fieldset>
+      <fieldset>
+        <legend>{p('What it starts with', 'Con qué empieza')}</legend>
+        {parts.map(([id, name, text], i) => (
+          <label class="tick">
+            <input type="checkbox" name={`part-${id}`} checked={i === 0} /> <span>{name}. <span class="faint">{text}</span></span>
+          </label>
+        ))}
+      </fieldset>
+      <fieldset data-script hidden>
+        <legend>{p('The script', 'El script')}</legend>
+        <div class="pairs">
+          <label>{p('Where it runs', 'Dónde corre')}
+            <select class="field" name="scope">
+              <option value="shared">{p('On the server and in each game', 'En el servidor y en cada partida')}</option>
+              <option value="server">{p('Only on the server', 'Solo en el servidor')}</option>
+              <option value="client">{p('Only in the game of each player', 'Solo en el juego de cada persona')}</option>
+            </select>
+          </label>
+          <label>{p('Version of the API', 'Versión de la API')}
+            <select class="field mono" name="api">{known.apis.toReversed().map((x) => <option value={x}>{x}</option>)}</select>
+          </label>
+        </div>
+        <p class="hint" data-why hidden>{p('A mod that adds things to the world needs its script on the server too.', 'Un mod que añade cosas al mundo necesita su script también en el servidor.')}</p>
+        <details>
+          <summary>{p('Permissions: ask only for those you will use', 'Permisos: pide solo los que vayas a usar')}</summary>
+          <div data-permissions></div>
+        </details>
+      </fieldset>
+      <fieldset>
+        <legend>{p('Other mods it needs', 'Otros mods que necesita')}</legend>
+        <div class="rows deps" data-deps></div>
+        <button type="button" class="quiet" data-add>{p('Add one', 'Añadir uno')}</button>
+      </fieldset>
+    </form>
+    <div class="outcome">
+      <div data-out></div>
+      <p><button type="button" class="button first" data-get disabled>{p('Download the folder', 'Descargar la carpeta')}</button></p>
+      <div data-state aria-live="polite"></div>
+    </div>
+  </div>
+</Tool>
+<script>
+  import '../../../scripts/tools/template.ts';
+</script>

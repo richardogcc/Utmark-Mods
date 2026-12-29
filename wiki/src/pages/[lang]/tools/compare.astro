@@ -1,0 +1,34 @@
+---
+import Tool from '../../../components/Tool.astro';
+import { type Lang, LANGS } from '../../../lib/data.ts';
+import { page } from '../../../lib/routes.ts';
+import { pick } from '../../../lib/ui.ts';
+export const getStaticPaths = () => LANGS.map((lang) => ({ params: { lang }, props: { lang } }));
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+---
+
+<Tool
+  lang={lang}
+  path="tools/compare"
+  title={pick(lang, 'Compare items', 'Comparar objetos')}
+  text={pick(lang, 'Up to five things side by side: their properties, what they do, how they are made and what they give back.', 'Hasta cinco cosas, una al lado de otra: sus propiedades, lo que hacen, cómo se fabrican y qué devuelven.')}
+  instead={{ href: page(lang, 'reference/items'), text: pick(lang, 'The list of items has the same data.', 'La lista de objetos tiene los mismos datos.') }}
+>
+  <form class="tool-bar" onsubmit="return false">
+    <label class="grow">
+      <span>{pick(lang, 'Add an item or a building piece', 'Añadir un objeto o una pieza de construcción')}</span>
+      <input class="field" type="text" name="item" placeholder={pick(lang, 'Its name or its id', 'Su nombre o su id')} />
+    </label>
+    <label class="tick"><input type="checkbox" name="only" /> <span>{pick(lang, 'Only what differs', 'Solo lo que cambia')}</span></label>
+  </form>
+  <div class="tool-out" data-out></div>
+  <p class="soft small sans">
+    {pick(lang, 'The bar under a number compares it with the largest of its line. More is not always better: weight or the time between blows are better small.', 'La barra bajo un número lo compara con el mayor de su línea. Más no siempre es mejor: el peso o el tiempo entre golpes son mejores pequeños.')}
+  </p>
+</Tool>
+<script>
+  import '../../../scripts/tools/compare.ts';
+</script>

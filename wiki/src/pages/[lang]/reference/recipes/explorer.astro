@@ -1,0 +1,159 @@
+---
+// Everything that makes something, in one table: recipes, dishes, production and building. Complete without scripts.
+import Tool from '../../../../components/Tool.astro';
+import { catalogue } from '../../../../lib/book.ts';
+import type { Maker } from '../../../../lib/craft.ts';
+import { type Lang, LANGS } from '../../../../lib/data.ts';
+import { page } from '../../../../lib/routes.ts';
+import { pick, t } from '../../../../lib/ui.ts';
+export const getStaticPaths = () => LANGS.map((lang) => ({ params: { lang }, props: { lang } }));
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const { things, makers } = catalogue(lang);
+const list = makers.toSorted((a, b) => a.n.localeCompare(b.n, lang));
+const kinds: Record<Maker['k'], string> = {
+  recipe: pick(lang, 'Crafting', 'Fabricación'),
+  dish: pick(lang, 'Cooking', 'Cocina'),
+  producer: pick(lang, 'Production', 'Producción'),
+  build: pick(lang, 'Building', 'Construcción'),
+};
+const named = (ids: Iterable<string>): [string, string][] => [...new Set(ids)].map((id): [string, string] => [id, things[id]?.n ?? id]).toSorted((a, b) => a[1].localeCompare(b[1], lang));
+const inputs = named(list.flatMap((m) => m.i.map(([id]) => id)));
+const outputs = named(list.filter((m) => m.k !== 'build').flatMap((m) => m.o.map(([id]) => id)));
+const places = [...new Map(list.filter((m) => m.k !== 'build').map((m) => [m.s ?? '', m.at ?? '']))].toSorted((a, b) => a[1].localeCompare(b[1], lang));
+const find = (m: Maker): string => `${m.n} ${m.id} ${[...m.i, ...m.o].map(([id]) => `${things[id]?.n} ${id}`).join(' ')} ${m.at}`.toLowerCase();
+const choices: { name: string; label: string; values: [string, string][] }[] = [
+  { name: 'uses', label: pick(lang, 'Made with', 'Se hace con'), values: inputs },
+  { name: 'gives', label: pick(lang, 'Gives', 'Da'), values: outputs },
+  { name: 'at', label: pick(lang, 'Made at', 'Se hace en'), values: places },
+  { name: 'way', label: pick(lang, 'Way', 'Forma'), values: Object.entries(kinds) },
+];
+---
+
+<Tool
+  lang={lang}
+  path="reference/recipes/explorer"
+  title={pick(lang, 'Recipe explorer', 'Explorador de recetas')}
+  text={pick(
+    lang,
+    `The ${list.length} ways of making something in one table: crafting, cooking, production and building. Choose an ingredient to see all that can be made with it, or a result to see every way to it.`,
+    `Las ${list.length} formas de hacer algo en una sola tabla: fabricación, cocina, producción y construcción. Elige un ingrediente para ver todo lo que se puede hacer con él, o un resultado para ver todas las formas de llegar a él.`,
+  )}
+>
+  <div class="explorer makers" data-explorer>
+    <form class="bar" role="search" data-controls hidden>
+      <label>
+        <span>{t(lang, 'filter')}</span>
+        <input class="field" type="search" name="q" placeholder={pick(lang, 'Any name or id', 'Cualquier nombre o id')} autocomplete="off" />
+      </label>
+      {
+        choices.map((c) => (
+          <label>
+            <span>{c.label}</span>
+            <select class="field" name={c.name}>
+              <option value="">{t(lang, 'all')}</option>
+              {c.values.map(([v, text]) => (
+                <option value={v}>{text}</option>
+              ))}
+            </select>
+          </label>
+        ))
+      }
+      <p aria-live="polite"><b class="num" data-count>{list.length}</b> {t(lang, 'shown')}</p>
+    </form>
+    <div class="scroll">
+      <table>
+        <thead>
+          <tr>
+            <th scope="col" aria-sort="ascending"><button type="button" data-sort="0">{pick(lang, 'Name', 'Nombre')}</button></th>
+            <th scope="col">{pick(lang, 'Goes in', 'Entra')}</th>
+            <th scope="col">{pick(lang, 'Comes out', 'Sale')}</th>
+            <th scope="col"><button type="button" data-sort="3">{pick(lang, 'Where', 'Dónde')}</button></th>
+            <th scope="col">{t(lang, 'time')}</th>
+          </tr>
+        </thead>
+        <tbody>
+          {
+            list.map((m) => (
+              <tr data-find={find(m)} data-f-uses={m.i.map(([id]) => id).join(' ')} data-f-gives={m.o.map(([id]) => id).join(' ')} data-f-at={m.s} data-f-way={m.k}>
+                <th scope="row" data-v={m.n}>
+                  <a href={m.u}>
+                    <span>
+                      <b>{m.n}</b>
+                      <code>{m.id.replace('build:', '')}</code>
+                    </span>
+                  </a>
+                </th>
+                {[m.i, m.o].map((side, at) => (
+                  <td data-label={at ? pick(lang, 'Comes out', 'Sale') : pick(lang, 'Goes in', 'Entra')}>
+                    <ul class="stuff">
+                      {side.map(([id, n]) => (
+                        <li>
+                          {things[id]?.p && !things[id]?.p?.includes('/field/') && <img src={things[id]?.p} alt="" width="24" height="24" loading="lazy" decoding="async" />}
+                          <b class="num">{n}</b> × <a href={things[id]?.u}>{things[id]?.n}</a>
+                        </li>
+                      ))}
+                      {m.w && !at && <li>{m.w} × {pick(lang, 'sip of water', 'trago de agua')}</li>}
+                      {!side.length && !m.w && <li class="faint">{t(lang, 'nothing')}</li>}
+                    </ul>
+                  </td>
+                ))}
+                <td data-label={pick(lang, 'Where', 'Dónde')} data-v={m.at}>{m.at}</td>
+                <td data-label={t(lang, 'time')}>
+                  {m.t ?? <span class="faint">—</span>}
+                  <a class="count" href={`${page(lang, 'tools/calculator')}?item=${encodeURIComponent(m.o[0]?.[0] ?? '')}&via=${encodeURIComponent(`${m.o[0]?.[0]}~${m.id}`)}`}>{pick(lang, 'Calculate', 'Calcular')}</a>
+                </td>
+              </tr>
+            ))
+          }
+        </tbody>
+      </table>
+    </div>
+    <p class="none" hidden>{t(lang, 'searchNone')}</p>
+  </div>
+</Tool>
+<script>
+  import '../../../../scripts/explorer.ts';
+</script>
+<style>
+  .stuff {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .stuff li {
+    margin: 0;
+    line-height: 1.7;
+  }
+  .stuff img {
+    width: 24px;
+    height: 24px;
+    vertical-align: middle;
+  }
+  .makers tbody .stuff a,
+  .makers tbody .count {
+    display: inline;
+    text-decoration: underline;
+    text-decoration-color: var(--gold-deep);
+  }
+  .makers tbody .count {
+    display: block;
+    width: max-content;
+    margin-top: 0.2rem;
+    color: var(--gold-bright);
+  }
+  @media (max-width: 700px) {
+    .makers tbody tr {
+      grid-template-columns: minmax(0, 1fr) !important;
+    }
+    .makers tbody td {
+      justify-content: flex-start !important;
+    }
+    .makers tbody td::before {
+      flex: none;
+      width: 4.5rem;
+    }
+  }
+</style>
