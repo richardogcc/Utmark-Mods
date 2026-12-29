@@ -17,6 +17,7 @@ el juego.
 | [Moving to a newer version](Migration.en.md) | [Pasar a una versión más nueva](Migration.es.md) |
 | [When something goes wrong](Troubleshooting.en.md) | [Cuando algo va mal](Troubleshooting.es.md) |
 | [Examples](Examples.md) | [Ejemplos](Examples.md) |
+| [Utmark Wiki](https://utmark-wiki.vercel.app/en/lua/): each function, event and record on its own page | [Utmark Wiki](https://utmark-wiki.vercel.app/es/lua/): cada función, evento y registro en su página |
 | [Distribution and review](Distribution.md) | [Distribución y revisión](Distribution.md) |
 
 For an editor: `types/utmark.lua` (Lua Language Server) and `schemas/` (`pack.json`, `mod.json`, `lua.json` and

@@ -4,6 +4,8 @@ Eleven pages, each building on the one before. Pages 1 to 4 make one mod, 5 to 1
 above it is that file, whole: copy it in place of the earlier one. The pages are checked with the tool itself, step by
 step, before they are published.
 
+More tutorials, with their files to download: [Utmark Wiki](https://utmark-wiki.vercel.app/en/tutorials/).
+
 Pages 5 to 11 need Lua API 1.0.0-rc.5: see the first public game that has it in [compatibility](../../Compatibility.en.md).
 
 - [1. Your first mod](01-first-mod.md)

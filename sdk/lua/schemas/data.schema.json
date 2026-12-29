@@ -571,19 +571,19 @@
                   "type": "integer",
                   "minimum": 1,
                   "maximum": 3600,
-                  "description": "world seconds over a lit fire until it is done"
+                  "description": "seconds of play over a lit fire until it is done"
                },
                "seconds_per_sip": {
                   "type": "integer",
                   "minimum": 0,
                   "maximum": 600,
-                  "description": "boiling: extra world seconds per sip of water"
+                  "description": "boiling: extra seconds of play per sip of water"
                },
                "burn_s": {
                   "type": "integer",
                   "minimum": 0,
                   "maximum": 3600,
-                  "description": "world seconds a done dish may stay before it burns (0: never)"
+                  "description": "seconds of play a done dish may stay before it burns (0: never)"
                },
                "inputs": {
                   "description": "[{item, count}] put on the fire at the start"

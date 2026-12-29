@@ -4,6 +4,8 @@ Once páginas, cada una sobre la anterior. Las páginas 1 a 4 hacen un mod y las
 archivo encima es ese archivo completo: ponlo en lugar del anterior. Las páginas se comprueban con la propia herramienta,
 paso a paso, antes de publicarse.
 
+Más tutoriales, con sus archivos para descargar: [Utmark Wiki](https://utmark-wiki.vercel.app/es/tutorials/).
+
 Las páginas 5 a 11 necesitan la API de Lua 1.0.0-rc.5: mira el primer juego público que la tiene en [compatibilidad](../../Compatibility.es.md).
 
 - [1. Tu primer mod](01-first-mod.md)
