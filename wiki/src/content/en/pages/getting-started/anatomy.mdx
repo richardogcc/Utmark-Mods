@@ -1,0 +1,73 @@
+---
+title: "What a mod is made of"
+short: "What a mod is made of"
+text: "Each file of the folder, who reads it and what happens if it is missing."
+order: 2
+section: start
+---
+
+Here is a complete mod: the one from the tutorial [A whole encounter](/en/tutorials/a-whole-encounter/).
+
+```text
+night_lantern/
+  pack.json             the game        id, version, dependencies
+  mod.json              people          name, description, author, licence
+  data/*.json           the game        items, recipes, effects, stories…
+  i18n/en.json, es.json the game        the texts of those records
+  lua.json              the game        what the script asks for
+  scripts/*.lua         the game        the script
+  models/*.glb          the game        shapes
+  sounds/*.ogg, *.wav   the game        sounds
+  media/                the Launcher    icon, cover and pictures
+  README.md             people          what it is and how it is played
+  LICENSE.txt           people          the licence, whole
+  docs/CREDITS.md       people          where each thing comes from
+```
+
+Only `pack.json` and `mod.json` are always needed. The rest is there if it is used.
+
+## pack.json, for the game
+
+<File of="night_lantern" path="pack.json" />
+
+- **`id`**: lower case, digits and `_`. It is the first part of the name of everything inside, and it does not change after publishing.
+- **`version`**: three numbers. [What each one promises](/en/tutorials/versions-and-migration/).
+- **`api`**: the version of the pack format. Today it is always 1.
+- **`affects`**: what it touches. It has consequences:
+
+| Word | It touches | Consequence |
+|---|---|---|
+| `simulation` | the world and its rules | everybody who plays together needs the mod |
+| `generation` | what the land is like when it is born | it needs a new world |
+| `presentation` | what is seen, heard and read | on its own, each person may have it or not |
+
+- **`dependencies`**: which other packs it needs, and in which versions. `core` is the game.
+- **`overrides`**: which records of others it replaces, if any. See [Ids, packs and overrides](/en/getting-started/ids-and-packs/).
+
+## mod.json, for people
+
+<File of="night_lantern" path="mod.json" />
+
+It is what the Launcher shows. `gameVersion` says on which games it runs. `multiplayer` is `required` if it changes the world and `optional` if it only changes how things look. All the fields are in the [schema](https://github.com/richardogcc/Utmark-Mods/blob/main/sdk/lua/schemas/mod.schema.json).
+
+## data, what it adds
+
+Each file is an object whose names are **kinds of record** and whose values are lists. You can put everything in one or share it out as you like: the game reads them all together.
+
+<File of="night_lantern" path="data/gift.json" lines="1-14" />
+
+There are <N k="item" /> items in the game, <N k="recipe" /> recipes and dozens of other kinds. The [encyclopedia](/en/reference/) has a page for each kind, with all its fields.
+
+## lua.json and scripts, what it does
+
+<File of="night_lantern" path="lua.json" />
+
+- **`api`**: which version of the Lua functions it uses. Write the oldest one that has all you need, and more people will be able to use it.
+- **`scope`**: `server`, `client` or `shared`.
+- **`revision`**: the shape of what it saves.
+- **`permissions`**: what it asks of the player. [What each one allows](/en/lua/permissions/).
+- **`settings`**: values that the player may change in the Launcher.
+
+## What cannot go inside
+
+Programs, libraries, hidden files, links and sources of drawings or sounds. The tool refuses kinds of file that it does not know. At most there may be 4096 files, 256 MiB packed.

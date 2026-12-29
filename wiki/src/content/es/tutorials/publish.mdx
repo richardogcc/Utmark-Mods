@@ -1,0 +1,73 @@
+---
+title: "Envíalo al catálogo oficial"
+short: "Publícalo"
+text: "Preparar lo que se va a ver, enviar la carpeta y saber qué ocurre hasta que tu mod aparece en el Launcher de todos."
+needs: ["Comprobar, probar y empaquetar", "Una cuenta de GitHub"]
+picture: "mods-explore-es"
+alt: "El catálogo de mods en el Launcher"
+order: 17
+level: 5
+minutes: 40
+example: night_lantern
+---
+
+## Objetivo
+
+Que tu mod esté en **Mods → Explorar**, donde cualquiera pueda instalarlo con un botón. No es obligatorio: siempre puedes repartir tu `.utmod`, y el Launcher lo instala indicando que viene de fuera.
+
+<Flow label="De tu carpeta al Launcher" steps="Prepara::imágenes, textos, licencia|Envía::un pull request|Revisión::una persona lo lee y lo prueba|Publicación::empaquetado y firmado a mano|Explorar::lo ve todo el mundo" />
+
+## 1. Elige bien el id
+
+Después no se puede cambiar. Mira en [`mods`](https://github.com/richardogcc/Utmark-Mods/tree/main/mods) que nadie lo use.
+
+## 2. Lo que se va a ver
+
+En `mod.json`, además de lo que ya tienes:
+
+| Campo | Qué escribir |
+|---|---|
+| `description` | en `en` y `es`, qué cambia en el juego, en dos o tres frases |
+| `category`, `tags` | una de la lista y unas pocas palabras que alguien buscaría |
+| `icon`, `cover`, `gallery` | imágenes en `media/` |
+
+Las imágenes son del juego con tu mod, sin retoques que prometan otra cosa: un icono cuadrado, una portada de unos 1280 × 720 y de dos a seis de unos 1600 píxeles de ancho.
+
+## 3. Lo que lo acompaña
+
+- `README.md` y `README.es.md`: qué hace, cómo se juega, en compañía, y sus ajustes.
+- `LICENSE.txt`: el texto completo de la licencia.
+- `docs/CREDITS.md`: autoría, dirección, licencia y cambios de cada cosa que no sea tuya.
+
+CC0 y CC BY 4.0 sirven para el arte; CC0, MIT o Apache 2.0, para los scripts. Nada de otros juegos ni de procedencia desconocida. [Licencias y recursos](/es/publishing/licences/) da los detalles.
+
+## 4. Envíalo
+
+1. En GitHub, haz un **fork** de [Utmark-Mods](https://github.com/richardogcc/Utmark-Mods).
+2. Pon tu carpeta en `mods/tu_id`, **sin empaquetar**. El `.utmod` no: se vuelve a hacer en la revisión.
+3. No toques `catalog/`.
+4. Abre un **pull request** y rellena su formulario: qué hace, para qué necesita cada permiso, qué has probado y en qué sistema, y qué no has probado.
+
+Si dudas de que encaje, abre una [propuesta](https://github.com/richardogcc/Utmark-Mods/issues/new/choose) antes de empezar.
+
+## 5. Qué ocurre después
+
+Una persona lo lee entero, lo prueba y contesta en el pull request. [Qué se revisa](/es/publishing/requirements/) lo enumera todo. **Aceptar no es publicar**: más tarde, alguien del equipo lo empaqueta, lo prueba otra vez, hace su publicación y firma el catálogo. No se promete una fecha.
+
+Entonces el Launcher lo muestra como revisado por la comunidad, sin necesidad de actualizarse.
+
+## 6. Y más adelante
+
+Una versión publicada no cambia nunca. Para corregirla, sube el número, cuenta qué hay de nuevo y envía otro pull request. [Actualizaciones y retiradas](/es/publishing/versions/) dice qué se ve en cada caso.
+
+## Resultado esperado
+
+Tu pull request abierto, con el formulario relleno y la salida de `validate` e `inspect`.
+
+## Problemas habituales
+
+**Te piden que quites un permiso.** Pides uno que no usas. Quítalo y mira que todo siga igual.
+
+**No pueden comprobar la procedencia de un sonido.** Anota la dirección de donde lo sacaste, no solo su nombre.
+
+**Solo hablas uno de los dos idiomas.** Dilo en el pull request y alguien te ayudará.

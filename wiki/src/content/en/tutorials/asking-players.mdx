@@ -1,0 +1,76 @@
+---
+title: "Asking the players"
+short: "Asking the players"
+text: "A card asks everybody where to go, each one answers on their machine and the world counts the votes."
+needs: ["Asking the world"]
+picture: "multiplayer-company-at-dusk"
+alt: "Two players beside a fire at dusk"
+order: 13
+level: 4
+minutes: 45
+example: crossroads
+---
+
+## Goal
+
+Show a question with options, play a sound of your own and gather the answers of everybody who plays together. It is the first script here with **two sides**.
+
+## 1. Two sides of one file
+
+<File of="crossroads" path="lua.json" />
+
+With `shared`, the same file runs once with the world and once on each player's machine. They share neither variables nor memory. <F n="mods.context" /> tells which side this is.
+
+| Side | Has | Does not have |
+|---|---|---|
+| `client`, each player's | the screen, the sounds, the language | the world, the bags, the others |
+| `server`, one | the world and its rules | anybody's screen |
+
+## 2. The script
+
+<File of="crossroads" path="scripts/main.lua" />
+
+<Flow label="The way of a vote" steps="Client::dialogue.offer shows the card|Player::Alt+1 or Alt+2|Client::dialogue.submit sends it|Server::commands.run looks at it|Everybody::players.notify" />
+
+**On the client,** ten seconds after entering, <F n="dialogue.offer" /> shows a title and up to four options. Each one has a text and a value. When the player chooses, <E n="ui.choice" /> arrives. The script plays a knock with <F n="audio.play" /> and sends the answer with <F n="dialogue.submit" />.
+
+**On the server,** the answer arrives as a command, `vote`, which had to be declared in `lua.json`. There it is noted and told to everybody.
+
+## 3. Never trust a machine that is not yours
+
+What comes from a client may have been changed. The server looks at the value before using it, always, even if the card only offered two:
+
+<File of="crossroads" path="scripts/main.lua" lines="36-45" mark="38" />
+
+The rule for playing in company fits in a sentence: **the client asks and shows, the server decides**.
+
+## 4. Texts in the language of each one
+
+<File of="crossroads" path="i18n/en.json" />
+
+On the client, <F n="localization.text" /> gives the text in the language of that player. The server does not know which one each uses, so its notices here are in English. For an important text prefer the client side, or a [story](/en/lua/functions/ui-story/), which is translated for each player.
+
+## 5. The sound
+
+`sounds/knock.wav` is mono, 16-bit and shorter than five seconds. It is named without its extension. A mod has one voice, so a new sound cuts off the previous one.
+
+## 6. Validation
+
+```sh
+utmark-mod validate crossroads
+utmark-mod test crossroads
+```
+
+`try` runs only the world's side. The card has to be seen in the game. Alone, you are the only vote; for the count, have somebody [join your game](https://github.com/richardogcc/Utmark/blob/main/docs/en/multiplayer.md) with the same mod.
+
+## Expected result
+
+A card with two options. On choosing, a knock on wood and, to everybody, *Coast 1, hills 0*.
+
+## Common problems
+
+**The card does not appear.** The function needs the permissions `ui` **and** `commands`.
+
+**Everybody is asked, but nothing arrives.** The command is not in `lua.json`, or its `type` is not `integer`.
+
+**Whoever joins later is not asked.** They are: their client asks them ten seconds after they enter.

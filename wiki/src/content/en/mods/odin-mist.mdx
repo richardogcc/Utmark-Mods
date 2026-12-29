@@ -1,0 +1,151 @@
+---
+title: "Odin Among the Mist"
+short: "Odin Among the Mist"
+text: "An official mod taken apart piece by piece: how a figure in the fog is made with data, four sounds and 89 lines of Lua."
+alt: "A tall figure with a hat and a staff among the trees, half hidden by the fog"
+order: 1
+mod: odin_mist
+picture: mod-odin-mist-fog
+---
+
+On some nights, and in thick fog, a tall old figure stands where nobody stood before. Two ravens circle it. It turns to watch you. After a while, or when you walk up to it, there is only wet grass.
+
+There is no code for this mod in the game. All that it does it does with the same tools that you have. This page follows it from the idea to the last line.
+
+<Picture name="mod-odin-mist-night" alt="The figure at night, with the two ravens in the air" caption="At night it stands farther off: the air is clear and it can be made out." />
+
+## The idea, in four decisions
+
+1. **You see it before you understand it.** That is why it appears far off, in sight, and does not speak.
+2. **You decide.** Let it look at you, or walk up to it. Each thing leaves something different.
+3. **It is not a source of goods.** It comes seldom, and to each player it gives once every several days.
+4. **It leaves no trace in the world.** It can be taken out of a saved world, and the world goes on.
+
+The rest are consequences of these four.
+
+## The folder
+
+```text
+odin_mist/
+  pack.json  mod.json  lua.json
+  data/apparitions.json   the figure and its ravens
+  data/effects.json       what each choice leaves
+  data/encounters.json    the stories and the pages of the journal
+  i18n/en.json, es.json
+  scripts/main.lua        when, where and for whom
+  models/                 odin.glb, raven_young.glb, raven_old.glb
+  sounds/                 presence, arrive, leave, ravens
+  media/  README.md  LICENSE.txt  docs/CREDITS.md
+```
+
+<File of="mods/odin_mist" path="pack.json" />
+
+It touches the `simulation` because it gives effects: everybody who plays together needs it.
+
+## The figure is data
+
+<File of="mods/odin_mist" path="data/apparitions.json" />
+
+The script never moves the figure. It asks for it to appear, and from there **the game follows the record**:
+
+- **The place** (line 11): dry, with little slope and 14 metres clear of buildings.
+- **The movement** (lines 8 and 9): three clips of the model, for arriving, being and leaving. It faces the nearest player and turns 14 degrees a second, slowly, like somebody who is in no hurry.
+- **Leaving** (lines 6 and 10): after 38 seconds, when somebody comes within 10 metres or when nobody is left within 130.
+- **The wait** (line 12): 72 hours of the world before another one, whoever it was for. It is saved with the world.
+- **The sounds** (lines 13 and 14): one on arriving, one on leaving and a hum while it is there. They come from where it stands and are heard up to 70 metres.
+- **The ravens** (lines 15 to 17): two *companions* that circle at 3.4 metres and another 3.3 up, one turn every 9.5 seconds. Each has its model. They call every 17 seconds.
+
+### The models
+
+`odin.glb` starts from a base body with a CC0 licence, reshaped and aged. The cloak, the hat, the beard, the staff and the movement were made for the mod in Blender. The ravens too: one black and glossy, the other older and grey at the throat. [The credits](https://github.com/richardogcc/Utmark-Mods/blob/main/mods/odin_mist/docs/CREDITS.md) say where each part comes from.
+
+### The materials
+
+They are those of the `.glb` itself: colour, roughness and relief in pictures of up to 1024 pixels. The game lights them like everything else, so the fog, the moon and the shadows of the trees fall on the figure without doing anything.
+
+## What it leaves
+
+<File of="mods/odin_mist" path="data/effects.json" />
+
+- **Counsel**, for whoever let it look: more is found on the ground and breath comes back sooner.
+- **The wager**, for whoever walked up: on dying you keep what you carry, and in exchange you get hungry sooner.
+
+They last 2400 seconds, a day of the world. Both have the same `group`, so the second one replaces the first: they do not add up. The icons are the game's, named and not copied.
+
+The [stories](/en/mechanics/achievements/) and the pages of the journal are in `data/encounters.json`. The journal needs no script: it is an achievement that is fulfilled by having heard a story.
+
+## The script, piece by piece
+
+### Deciding whether it is the moment
+
+<File of="mods/odin_mist" path="scripts/main.lua" lines="12-13" />
+
+At night, or in fog in which you cannot see beyond 140 metres. <F n="world.air" /> gives the visibility **that the simulation measures**, not how it looks on a screen: with everybody it is the same.
+
+### Looking seldom and cheaply
+
+<File of="mods/odin_mist" path="scripts/main.lua" lines="18-35" mark="19,22,28,34" />
+
+Every 20 seconds, and in this order:
+
+1. If the figure is still waiting, there is nothing to do. It is the cheapest question and the one that most often says *no*.
+2. **One player** each time, by turns. With ten players it costs the same as with one.
+3. If they are resting, no: nobody wants to be woken up.
+4. The air in that place. Only now, because it is a reading of the world.
+5. A chance of 45 in a thousand, with <F n="random.chance" />. The text it receives makes each throw different and always the same in the same world.
+6. The distance: never farther than the fog allows a tall shape to be made out.
+
+<F n="apparitions.spawn_near" /> can say no: there was no level, dry and visible place. The script does not insist. In 20 seconds it will look again.
+
+### Knowing who saw it
+
+<File of="mods/odin_mist" path="scripts/main.lua" lines="37-46" />
+
+<E n="apparition.visible" /> comes once for each player that has it in sight. That is worked out by the world, not said by the player's machine: that way nobody can claim to have seen what they did not.
+
+### Closing the encounter
+
+<File of="mods/odin_mist" path="scripts/main.lua" lines="75-89" />
+
+<E n="apparition.approached" /> names whoever walked up. <E n="apparition.expired" /> says **why** it has gone, and only two reasons count: the time ran out, or somebody walked up. If everybody left, there is no gift.
+
+### Giving without repeating
+
+<File of="mods/odin_mist" path="scripts/main.lua" lines="48-59" mark="50,54" />
+
+The wait is written **before** the gift. If something failed between the two, a gift would be lost, never doubled. <F n="storage.get" /> with the player's id reads their own notes, which are saved with their character. It lasts even if they leave and come back the next day.
+
+### One each tick
+
+<File of="mods/odin_mist" path="scripts/main.lua" lines="61-73" />
+
+A script may do 8 changes in each tick. With ten players around the figure they would not fit. So a queue is made and one is served in each tick: nobody notices a third of a second, and it always fits.
+
+It also checks that the player is still there and near. Whoever leaves before the end is left with nothing.
+
+## Permissions
+
+<File of="mods/odin_mist" path="lua.json" lines="1-7" />
+
+<P n="apparitions" /> for the figure, <P n="players" /> to know who there is and where, <P n="weather" /> for the air, <P n="storage" /> for the wait, <P n="survival" /> for the effects and <P n="ui" /> for the stories. Not one more: it does not touch bags, or the map, or messages.
+
+## In company
+
+- Everybody sees **the same figure in the same place**: it belongs to the world, not to each screen.
+- Each one has their gift and their wait.
+- Whoever walks up ends it for everybody. The others keep the counsel.
+- Whoever joins when it is already there sees it too.
+
+It has been tried with two players on one computer. Two different machines are still to be tried.
+
+## For trying it
+
+The setting `demo` makes it appear at the first chance, by day and in clear air. Without it you would spend a night waiting for each change. Your encounter needs one too: it is the first thing that you will use and the last that you should take out.
+
+## Take it apart
+
+- [The whole code](https://github.com/richardogcc/Utmark-Mods/tree/main/mods/odin_mist) and [its page](https://github.com/richardogcc/Utmark-Mods/blob/main/mods/odin_mist/README.md)
+- [The official package](https://github.com/richardogcc/Utmark-Mods/releases/tag/odin_mist-v1.0.1), or **Mods → Explore** in the Launcher
+- [The licence](https://github.com/richardogcc/Utmark-Mods/blob/main/mods/odin_mist/LICENSE.txt): CC0 1.0. You may copy it, change it and publish yours
+
+Make a smaller one with [A whole encounter](/en/tutorials/a-whole-encounter/), and then compare it with [The Quiet Ring](/en/mods/elf-ring/), which uses the same pieces for the opposite.

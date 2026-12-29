@@ -1,0 +1,80 @@
+---
+title: "How scripts run"
+short: "How scripts run"
+text: "Where a script lives, when it wakes up, what it may touch and why the game can trust it."
+order: 1
+section: lua
+---
+
+A script in Utmark does not run the game. It **asks and answers**: the game tells it that something has happened, and the script decides whether to do something with the functions it is given.
+
+<Flow label="A callback" steps="Something happens::an event or a timer|Your function runs::with what happened|It asks::players, weather, bags|It decides::and asks for a change|The game carries it out::or refuses" />
+
+## Where it runs
+
+`scope` in `lua.json` decides it, and it is the first decision about any script.
+
+| Scope | Runs | Good for |
+|---|---|---|
+| `server` | once, with the world. Also when you play alone | rules, gifts, figures, waits: anything that has consequences |
+| `client` | on the machine of each player | panels, notices, marks on the map, sounds |
+| `shared` | on both, separately | asking on a screen and deciding in the world |
+
+<F n="mods.context" /> says on which side it is running. Each function page shows on which side it exists. Two copies of a `shared` script share no variables: they talk through a [command](/en/tutorials/asking-players/).
+
+## When it runs
+
+The file is read once, from top to bottom, when the session opens. That is the moment to sign up for events, start timers and read the settings. Then the script sleeps.
+
+- <F n="events.on" /> and its sisters wake it when something happens. There can be 32 sign-ups.
+- <F n="time.after" /> and <F n="time.every" /> wake it by the clock.
+- The [life of a script](/en/lua/events/), from loading to closing, also arrives as events.
+
+If several mods listen to the same event, they go in the order in which the packs load and, within one, by priority.
+
+## What there is and what there is not
+
+There is one global table, `utmark`, and the Lua 5.4 language: numbers, texts, tables, functions, `if`, `for`, `while`. There are **no standard libraries**: not `string`, `table`, `math`, `os`, `io`, `print` or `pcall`.
+
+| Instead of | Write |
+|---|---|
+| `math.floor(x)` | `x // 1 \| 0` |
+| `math.min(a, b)` | `a < b and a or b` |
+| `math.random()` | <F n="random.integer" />, <F n="random.unit" />, <F n="random.chance" /> |
+| `table.insert(t, v)` | `t[#t + 1] = v` |
+| `print(x)` | <F n="log.info" /> |
+| `os.time()` | <F n="time.tick" />, <F n="time.calendar" /> |
+
+Randomness goes through the game so that a world always gives the same with the same seed. `pairs` does not exist either: use lists, or tables whose keys you know.
+
+## What it may touch
+
+By itself, a script only follows what happens. Everything else asks for a [permission](/en/lua/permissions/) that is written in `lua.json` and that the player accepts, in plain words, before it runs for the first time. If any file changes, it is asked for again.
+
+It never has access to files, the network, other programs or the memory of the game.
+
+## What the functions return
+
+- Those that **ask** return the answer, or `nil` when there is none. Look before using it.
+- Those that **change** return `true` or `false`. A `false` means *not now*: there was no room, it was too soon.
+- A **misuse**, such as an unknown id or a missing permission, is an error.
+
+An error stops that script until the next session. The other mods go on, and the page of the mod in the Launcher shows the message and the line. What had already been done is not undone.
+
+## Changes have their moment
+
+Healing, tiring or wearing things out only works inside an event in which that player is doing something, such as gathering or eating. Writing in the storage no longer works when the world is closing. Each function page says when it may be called.
+
+## The budget
+
+Each script has a quota in each tick, and the whole session has another that is shared out. It is counted, not timed: a slow computer does the same as a fast one, and everybody who plays together sees the same. The [limits](/en/lua/limits/) are generous for whoever waits for events and tight for whoever does something in every tick.
+
+## In company
+
+The world decides. A `client` script cannot give things or change the weather: it can ask a `server` script to, and that one checks. That is why a changed client gains nothing.
+
+## Next
+
+- [Functions](/en/lua/functions/), [events](/en/lua/events/) and [permissions](/en/lua/permissions/), each with its page.
+- [Types and structures](/en/types/): what the tables that go in and out contain.
+- [Your first script](/en/tutorials/first-script/), if you have not written any yet.

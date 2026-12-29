@@ -1,0 +1,90 @@
+---
+title: "Tu primer script"
+short: "Tu primer script"
+text: "Un saludo cuando alguien llega y una cuenta de lo que fabrica cada cual: funciones, eventos, estado y permiso."
+needs: ["La mesa de trabajo, con el editor preparado", "Ayuda haber hecho antes un objeto"]
+order: 7
+level: 3
+minutes: 35
+example: first_words
+---
+
+## Objetivo
+
+Escribir tus primeras líneas de Lua y verlas actuar. Por el camino salen las cuatro ideas sobre las que se sostiene cualquier script: **funciones**, **eventos**, **estado** y **permisos**.
+
+## 1. Crea el mod
+
+```sh
+utmark-mod create first_words --with lua
+```
+
+Borra la carpeta `i18n`: este no lleva textos aparte. Cambia los nombres en `mod.json` y deja el resto como sigue.
+
+## 2. Di qué es el script
+
+<File of="first_words" path="lua.json" />
+
+- `scope` dice dónde se ejecuta. `server` va con el mundo, también cuando juegas a solas. `client` va en el equipo de cada persona, y `shared`, en los dos sitios.
+- `entries` son sus archivos, en el orden en que se leen.
+- `permissions` es lo que se le pedirá a quien juegue. Enseñar un aviso necesita `ui`, y no se pide nada más.
+
+Un script de servidor participa en el mundo, así que su `pack.json` debe tener `simulation` en `affects`:
+
+<File of="first_words" path="pack.json" />
+
+## 3. El script entero
+
+<File of="first_words" path="scripts/main.lua" />
+
+Léelo de arriba abajo.
+
+**Un nombre para las herramientas.** `utmark` es lo único que el juego pone en manos de un script. `local u = utmark` le da un nombre más corto.
+
+**Estado.** `made` es una tabla vacía: un cajón con etiquetas. Guardará un número por jugador. Vive lo que dura la sesión: al cerrar el mundo vuelve a estar vacía. Para conservar algo, mira [el tutorial siguiente](/es/tutorials/timers-and-memory/).
+
+**Una función.** `greet` agrupa unos pasos bajo un nombre. Pide el nombre del jugador con <F n="players.name" /> y le manda un aviso con <F n="players.notify" />. Dos puntos seguidos, `..`, unen textos.
+
+**Eventos.** <F n="events.on" /> significa *cuando ocurra esto, haz aquello*. El juego llama con una tabla, aquí `e`, que cuenta lo que ha pasado:
+
+| Evento | Cuándo | Qué hace aquí |
+|---|---|---|
+| <E n="core:player.spawned" /> | alguien aparece en el mundo | pone su cuenta a cero y saluda |
+| <E n="core:craft.completed" /> | termina un encargo | suma uno y habla cada cinco |
+| <E n="core:player.left" /> | alguien se va | tira su número |
+
+`made[e.player] or 0` se lee *lo que haya en el cajón o, si no hay nada, cero*. El signo de porcentaje da el resto de una división: `count % 5 == 0` es cierto en 5, 10, 15…
+
+<Note>Uno se apunta a los eventos mientras se lee el archivo, no después. El script termina enseguida y desde entonces solo despierta cuando ocurre algo.</Note>
+
+## 4. Lo que Lua no tiene aquí
+
+Las bibliotecas habituales, `string`, `table`, `math` y `print`, no existen en el juego. Hay aritmética, comparaciones, `if`, `for`, `while`, funciones y tablas. Para redondear hacia abajo escribe `x // 1 | 0`. Para escribir en el registro usa <F n="log.info" />.
+
+## 5. Pruébalo sin abrir el juego
+
+```sh
+utmark-mod validate first_words
+utmark-mod test first_words
+utmark-mod try first_words --seconds 30
+```
+
+- `validate` lee los archivos y avisa si falta un permiso.
+- `test` arranca el script a solas y encuentra lo que se rompe al empezar.
+- `try` crea un mundo sin ventana, con un jugador, y escribe lo que hace el script. Después tira ese mundo.
+
+## 6. Juégalo
+
+Empaquétalo e instálalo como hiciste con [el primer objeto](/es/tutorials/first-item/). Esta vez el Launcher enseña qué podrá hacer el script y pregunta si lo permites. Di que sí: es tuyo. Cada vez que cambies un archivo volverá a preguntar, porque ya no es el mismo mod.
+
+## Resultado esperado
+
+Al entrar lees *Good day, …. Mind the ice.* Tras fabricar cinco cosas, *5 things made today*. Aquí los textos van escritos en el script y en inglés; en [Preguntar a los jugadores](/es/tutorials/asking-players/) salen de `i18n`.
+
+## Problemas habituales
+
+**No pasa nada.** El script no está autorizado o el perfil en uso es otro. Mira la página del mod en el Launcher.
+
+**Funcionaba y se paró.** Un error detiene un script hasta la sesión siguiente. La página del mod enseña cuál y en qué línea.
+
+**`attempt to call a nil value`.** Hay un nombre mal escrito. El editor enumera los buenos.

@@ -1,0 +1,43 @@
+---
+title: "Publica tu mod"
+short: "Publica tu mod"
+text: "El camino de tu carpeta al catálogo que todo el mundo ve en el Launcher, y quién hace cada parte."
+order: 1
+section: publish
+---
+
+Puedes darle tu `.utmod` a quien quieras sin pedir permiso a nadie. El **catálogo** oficial es otra cosa: la lista que enseña *Explorar* en el Launcher, en la que una persona ha leído cada mod y la lista va firmada.
+
+<Flow label="De tu carpeta al Launcher" steps="Preparado::tú|Propuesta::opcional|Pull request::tú|Revisión::una persona|Publicación::el equipo|Catálogo::firmado" />
+
+## 1. Preparado
+
+Mira [qué se revisa](/es/publishing/requirements/) y [licencias y recursos](/es/publishing/licences/) antes de empezar a dibujar, no al final. El recorrido paso a paso está en el tutorial [Enviarlo al catálogo](/es/tutorials/publish/).
+
+## 2. Una propuesta, si tienes dudas
+
+Abre una [propuesta](https://github.com/richardogcc/Utmark-Mods/issues/new/choose) con la idea en un párrafo. No es obligatoria. Te ahorra semanas si la idea no encaja o si alguien ya está con ella.
+
+## 3. El pull request
+
+Tu mod va en `mods/TU_ID/` de [Utmark-Mods](https://github.com/richardogcc/Utmark-Mods), **sin empaquetar**, tal como lo editas. Sin el `.utmod`: se vuelve a hacer a partir de lo que se ha leído. Sin tocar `catalog/` ni los mods de los demás. El formulario pregunta qué has probado y en qué sistema. *No probado con dos personas* es una buena respuesta.
+
+## 4. La revisión
+
+Una persona lo lee entero, lo prueba y responde en el pull request. Si falta algo, dice qué. No tiene plazo, y que se acepte no promete una fecha.
+
+## 5. La publicación y el catálogo
+
+Aceptar **no es publicar**. Incorporar tu cambio no ejecuta, no firma y no publica nada. Más tarde alguien del equipo empaqueta el mod a partir de lo aceptado, lo prueba, sube el archivo, lo vuelve a descargar para compararlo, lo añade al catálogo, lo firma y lo instala con el Launcher como haría cualquiera.
+
+Desde entonces está en *Explorar*, marcado como revisado por la comunidad. Los que hace el equipo de Utmark van marcados como oficiales.
+
+## Qué protege la firma
+
+El catálogo guarda el tamaño y la huella de cada archivo. Si cambia una letra por el camino, el Launcher lo nota y no instala nada. La firma dice que es **lo que se revisó**, no que sea perfecto.
+
+<Note title="Nadie te pedirá una clave">Para publicar no hace falta ninguna clave ni contraseña. Si alguien te la pide en nombre de Utmark, no es Utmark.</Note>
+
+## Sin pasar por el catálogo
+
+Da el `.utmod`. Quien lo reciba usa **Mods → Instalación manual**. El Launcher enseña su huella y avisa de que nadie lo ha revisado. Dos personas con la misma huella tienen exactamente el mismo mod.

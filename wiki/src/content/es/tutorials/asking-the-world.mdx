@@ -1,0 +1,73 @@
+---
+title: "Preguntar al mundo"
+short: "Preguntar al mundo"
+text: "Una orden que le dice a un jugador el tipo de tierra, la altura, hasta dónde se ve, el sitio en la bolsa y los animales cercanos."
+needs: ["Tu primer script"]
+picture: "world-forest-mist"
+alt: "Bosque entre la niebla"
+order: 9
+level: 3
+minutes: 35
+example: way_finder
+---
+
+## Objetivo
+
+Añadir una orden propia y contestar con lo que sabe el juego: el suelo, el aire, la bolsa y lo que hay alrededor.
+
+## 1. Declara la orden
+
+<File of="way_finder" path="lua.json" />
+
+`commands` anuncia la palabra, quién puede usarla (`role`), si lleva un valor (`type`) y una línea de ayuda. Se escribe en el chat:
+
+```text
+/mod way_finder:where
+```
+
+Con `?` al final enseña la ayuda. Ningún script lee el resto del chat.
+
+Cada cosa por la que preguntas tiene su permiso: `terrain` para el suelo, `weather` para el aire, `bags` para la bolsa, `entities` para los animales. Así quien juega sabe qué miras.
+
+## 2. El script
+
+<File of="way_finder" path="scripts/main.lua" />
+
+## 3. Las preguntas, una a una
+
+<Flow label="Lo que hace la orden" steps="Quién::players.get|Dónde::world.at, world.air|Con qué::inventory.summary|Con quién::entities.nearby|Respuesta::commands.reply" />
+
+**Quién.** <F n="events.filter" /> escucha solo el evento cuyo `name` es `where`. <F n="players.get" /> devuelve su posición, entre otras cosas, o `nil` si acaba de irse. Por eso la línea siguiente mira antes de seguir.
+
+**Dónde.** <F n="world.at" /> describe el suelo y <F n="world.air" /> el aire de un punto. Quieren metros enteros, y `n // 1 | 0` quita los decimales.
+
+**Con qué.** <F n="inventory.summary" /> cuenta los huecos, los libres y el peso de la bolsa.
+
+**Con quién.** <F n="entities.nearby" /> admite un radio de 1 a 24 metros y devuelve 16 resultados como mucho. `or {}` convierte *nada* en una lista vacía, para poder contar con `#near`.
+
+**Respuesta.** <F n="commands.reply" /> contesta solo a quien preguntó, y una vez por orden.
+
+## 4. Pregunta con medida
+
+Cada pregunta sobre el mundo cuenta, y hay 64 por tick para un script. Aquí se pregunta **cuando un jugador quiere saberlo**, que es lo más barato. Si necesitas vigilar algo, hazlo cada varios segundos y con un jugador cada vez: [la aparición](/es/tutorials/an-apparition/) enseña cómo.
+
+## 5. Validación
+
+```sh
+utmark-mod validate way_finder
+utmark-mod test way_finder
+```
+
+`try` no puede escribir en el chat. Este hay que probarlo en el juego.
+
+## Resultado esperado
+
+Una respuesta como *core:forest, 34 m high, you can see 420 m. 12 places free. 2 animals close by*. Con niebla la distancia baja.
+
+## Problemas habituales
+
+**`number has no integer representation`.** Llegó a `world.at` una posición con decimales. Pásala por `whole`.
+
+**La orden no existe.** El nombre de `lua.json` y el del script son distintos, o falta el nombre del mod delante de los dos puntos.
+
+**Unir textos da error.** `..` une textos y números, pero no `nil` ni verdadero y falso. Usa `valor and "sí" or "no"`.

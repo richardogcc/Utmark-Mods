@@ -1,0 +1,84 @@
+---
+title: "Un encuentro completo"
+short: "Un encuentro completo"
+text: "Quien lleva el farol deja ahora algo: calor, un relato, una página en el diario y una espera propia para cada jugador."
+needs: ["Una aparición", "Temporizadores y memoria"]
+picture: "mod-odin-mist-woods"
+alt: "Una figura entre los árboles, del mod oficial Odín entre la niebla"
+order: 14
+level: 4
+minutes: 60
+example: night_lantern
+---
+
+## Objetivo
+
+Convertir una figura en un encuentro. Tiene la misma forma que los mods oficiales, en pequeño: ocurre algo, el jugador decide y hay una consecuencia que notan los sistemas del propio juego.
+
+## 1. Lo que deja
+
+<File of="night_lantern" path="data/gift.json" />
+
+- **Un efecto** toca dos sistemas a la vez: el frío (`warmth_mc`, dos grados) y el aliento. Eso es una consecuencia *sistémica*: nadie ha escrito qué pasará en una ventisca, pero ayudará.
+- **Un relato** es el texto que aparece en pantalla, en el idioma de cada jugador, con un tono y una runa.
+- **Un logro** oculto, en un grupo llamado `journal_` más el id del mod, se convierte en una página del diario. Se anota solo cuando se cuenta el relato.
+
+## 2. El script
+
+<File of="night_lantern" path="scripts/main.lua" />
+
+La primera parte es la del [tutorial anterior](/es/tutorials/an-apparition/). Lo nuevo está debajo.
+
+## 3. Todos los que la vieron
+
+<E n="apparition.approached" /> nombra a un jugador, el más cercano. Si había tres, dos se quedarían sin nada por dejar pasar primero al valiente. Por eso el script anota quién la vio en <E n="apparition.visible" /> y reparte al final, en <E n="apparition.expired" />.
+
+`e.reason` dice cómo acabó. Solo `approached` trae el regalo: si se fue porque nadie llegó, no hay.
+
+Antes de dar, mira si cada cual sigue ahí. Escribir en las notas de alguien que se ha ido es un error.
+
+## 4. Primero la nota, después el regalo
+
+```lua part
+u.storage.set("next_ms", now + 3 * DAY_MS, player)
+u.status.apply(player, "night_lantern:warmed")
+u.ui.story(player, "met")
+```
+
+El orden importa. Si algo se detiene a medias, lo peor que puede pasar es que alguien se quede sin su regalo. Al revés, podría cobrarlo dos veces.
+
+La espera se mide con <F n="time.calendar" />, que es el reloj del mundo y no vuelve a empezar al cerrar el juego.
+
+## 5. Lo que cuesta
+
+- Una mirada cada 20 segundos, a un jugador. Con diez jugadores cuesta lo mismo.
+- Lo que cambia la partida se limita a 8 cambios por tick. Aquí cada jugador gasta dos o tres, así que con más de dos o tres a la vez alguno se quedaría sin nada. Los mods oficiales reparten a **un jugador por tick** con una cola: mira `hand` en [Odín](/es/mods/odin-mist/).
+- Las tablas se vacían solas: `seen[e.id] = nil` al terminar.
+
+`utmark-mod inspect` compara con los límites, y `try` dice lo gastado.
+
+## 6. Convivir con otros mods
+
+Nada de aquí pisa a nadie. Sus registros tienen nombre propio, sus sorteos tienen su propia clave y el juego reparte las figuras entre los mods. El efecto se suma a los de otros porque no pertenece al mismo `group`.
+
+## 7. Validación
+
+```sh
+utmark-mod validate night_lantern
+utmark-mod try night_lantern --time 22:00 --seconds 60
+utmark-mod inspect night_lantern
+```
+
+Prueba también lo que sale mal: aléjate a medias, guarda mientras está ahí, que alguien entre tarde, quédate dormido.
+
+## Resultado esperado
+
+Al acercarte a la luz se desvanece, aparece un relato y el frío muerde menos durante media hora. El diario tiene una página nueva. Encontrarla otra vez al día siguiente no deja nada hasta que pasen tres días del mundo.
+
+## Problemas habituales
+
+**No se cuenta el relato.** Había otro en pantalla: entre uno y otro esperan unos segundos. En `try` lo verás como una negativa.
+
+**La página no está en el diario.** El grupo no se llama exactamente `journal_night_lantern`, o falta en `i18n` el título del grupo.
+
+**Algunos jugadores no reciben nada.** No la habían visto, no había acabado su espera o eran demasiados para un solo tick.

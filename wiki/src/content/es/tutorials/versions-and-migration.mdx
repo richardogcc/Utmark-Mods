@@ -1,0 +1,88 @@
+---
+title: "Versiones nuevas y mundos antiguos"
+short: "Versiones y migración"
+text: "Corregir un mod que ya se usa, pasar lo que había guardado a una forma nueva y saber qué promete cada número."
+needs: ["Temporizadores y memoria", "Comprobar, probar y empaquetar"]
+order: 16
+level: 5
+minutes: 30
+example: long_memory
+---
+
+## Objetivo
+
+Publicar una segunda versión sin romper los mundos de quien juega con la primera.
+
+## 1. Tres números que no son el mismo
+
+| Número | Dónde | Cuándo sube |
+|---|---|---|
+| `version` | `pack.json` | con cada cambio que compartes |
+| `revision` | `lua.json` | cuando lo que guarda el script cambia de **forma** |
+| `api` | `lua.json` | cuando quieres usar funciones de un juego posterior |
+
+En `version`, `1.4.2` es *edición . añadido . corrección*. Quien dependa de ti con `^1.4.0` aceptará la 1.5.0 pero no la 2.0.0. Mientras estés en 0.x, es el segundo número el que marca una edición distinta.
+
+`api` no tiene por qué subir cuando sube el juego. Un mod conserva las funciones de la que nombra, y los juegos posteriores lo siguen ejecutando.
+
+## 2. Mover los datos
+
+El ejemplo lleva la cuenta de los días. Su primera edición anotaba una clave por día y la segunda guarda un solo número:
+
+<File of="long_memory" path="scripts/main.lua" lines="9-23" />
+
+<E n="storage.migrate" /> llega una vez por cada registro, el del mundo y el de cada jugador, antes de que nadie lo lea. `e.from` es la revisión con la que se guardó y `e.scope`, de quién es.
+
+- Da los pasos **en orden**. Quien viene de la revisión 1 a la 4 los necesita todos.
+- Si falla, el registro antiguo se queda como estaba.
+- Una `revision` menor que la guardada se rechaza: no hay vuelta atrás.
+- Añadir una clave no necesita migración. `get` devuelve `nil` hasta que la escribes.
+
+## 3. La vida de un script
+
+<File of="long_memory" path="scripts/main.lua" lines="24-55" />
+
+Los [eventos](/es/lua/events/) de la vida de un script llegan en este orden: cargar, migrar, empezar y, al final, guardar y cerrar. Desde <E n="world.save" /> ya no se puede guardar nada, y por eso cada cambio se escribió cuando ocurrió.
+
+<F n="mods.supports" /> pregunta si este juego tiene una función antes de apoyarse en ella.
+
+## 4. Cambiar registros
+
+- **No cambies nunca un id** publicado. Lo que ya está en las bolsas no sería de nadie. Cambia su texto.
+- Cambiar números, como el peso o el tiempo, es seguro y se nota enseguida.
+- Un mundo con un mod de objetos, piezas o criaturas se queda con la versión con la que se hizo. Los que solo tienen apariciones, relatos, logros, efectos y presentación se pueden añadir, actualizar o quitar en *Partidas, Mods de la partida*, que trabaja sobre una copia.
+
+## 5. Cuéntalo
+
+En `mod.json`, cada versión dice qué hay de nuevo, en los dos idiomas:
+
+```json file="mod.json"
+"changes": [
+  { "version": "0.2.0", "date": "2027-01-15",
+    "text": { "en": ["Counts whole days."], "es": ["Cuenta días enteros."] } }
+]
+```
+
+## 6. Compara antes de compartir
+
+```sh
+utmark-mod compare night_lantern_old night_lantern
+```
+
+Dice qué cambia en el contenido y en los permisos. Si pide un permiso nuevo, explica para qué: cada persona tiene que volver a autorizarlo.
+
+<Note>En el juego 0.2.0-alpha.29 `compare` necesita que los dos tengan script. Con mods solo de datos, compara las dos respuestas de `inspect`.</Note>
+
+## 7. La prueba que importa
+
+Guarda una copia de un mundo hecho con la versión antigua. Instala la nueva, abre esa copia y mira si el mod se acuerda. Es la única prueba por la que de verdad pasarán tus jugadores.
+
+## Resultado esperado
+
+Abrir un mundo antiguo con la versión nueva conserva su cuenta.
+
+## Problemas habituales
+
+**Se rechaza una revisión menor.** Estás abriendo un mundo guardado con una posterior. Sube el número, no lo bajes.
+
+**La migración no se ejecuta.** No subió `revision`, o quien responde al evento no está en el archivo que se lee al empezar.

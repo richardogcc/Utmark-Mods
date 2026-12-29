@@ -1,0 +1,60 @@
+---
+title: "What is reviewed"
+short: "What is reviewed"
+text: "The same list that the reviewer uses, so that you can go through it first."
+order: 2
+section: publish
+---
+
+## Of the mod
+
+- **It does what its page says**, and its pictures show it, taken in the game and with the mod.
+- **It works** in the game it names. After half an hour of play nothing is broken.
+- **On taking it out** the world still opens, or the page warns that it will not.
+- **In English and Spanish**, with the same keys. If you only speak one, say so in the pull request and somebody will help.
+- **Only what it uses.** No programs, libraries, hidden data, private files or scripts made unreadable.
+- **It does not pass for what it is not**: official, by another author or by a real person.
+- **No** hatred, harassment, sexual content, real personal data, advertising or payments of any kind. Fear, blood and violence such as the game already has are fine. If yours goes further, say so in the description.
+
+## Of the script
+
+- It is read whole, and it does what the page says.
+- Each [permission](/en/lua/permissions/) is used, and you say why in a line.
+- What it saves has a limit, and what older versions saved still opens.
+- `utmark-mod inspect` is far from the [limits](/en/lua/limits/), with room for other mods.
+
+## In company
+
+- Two players see the same. So does one who joins late.
+- Leaving and coming back does not repeat a gift.
+
+If you cannot try it with somebody else, say so. It is not a reason to refuse it, but it is something that the reviewer has to know.
+
+## The sheet
+
+| In `mod.json` | What is expected |
+|---|---|
+| `name`, `description` | `en` and `es`. The description says what changes in the game, in two or three sentences |
+| `category`, `tags` | one category and a few words that people would search for |
+| `gameVersion` | what `utmark-mod inspect` says, at the least |
+| `multiplayer` | `required` if it changes the world, `optional` if it only changes how things look |
+| `icon` | square |
+| `cover` | about 1280 × 720 |
+| `gallery` | two to six pictures, about 1600 px wide. Better under 400 KB each. At most 8 MB and 4096 px a side |
+| `changes` | from the second version on |
+
+And four files for people: `README.md`, `README.es.md`, `LICENSE.txt` and `docs/CREDITS.md`.
+
+## Before you send it
+
+```sh
+utmark-mod validate my_mod
+utmark-mod try my_mod
+utmark-mod package my_mod my_mod.utmod
+utmark-mod inspect my_mod.utmod
+```
+
+1. Install the `.utmod` with the Launcher in a new profile and play in a new world.
+2. Save, close and open again.
+3. Take it out and open that world.
+4. Read its page in the Launcher as if it belonged to somebody else.

@@ -1,0 +1,81 @@
+---
+title: "Temporizadores y memoria"
+short: "Temporizadores y memoria"
+text: "Contar las noches que ha vivido cada jugador, diez segundos después de oscurecer, y encontrar la cuenta mañana."
+needs: ["Tu primer script"]
+picture: "world-aurora"
+alt: "Aurora sobre el bosque en una noche de invierno"
+order: 8
+level: 3
+minutes: 30
+example: night_watch
+---
+
+## Objetivo
+
+Hacer algo más tarde, hacer algo cada cierto tiempo, anularlo si ya no toca y guardar un número con el personaje de cada jugador.
+
+## 1. Los permisos
+
+<File of="night_watch" path="lua.json" />
+
+`storage` para guardar datos, `players` para saber quién está y `ui` para el aviso.
+
+## 2. El script
+
+<File of="night_watch" path="scripts/main.lua" />
+
+## 3. El tiempo en ticks
+
+El juego piensa 30 veces por segundo. Cada vez es un **tick**, y los temporizadores los cuentan:
+
+| Ticks | Jugando | En el mundo |
+|---|---|---|
+| 30 | 1 segundo | 36 segundos |
+| 300 | 10 segundos | 6 minutos |
+| 1800 | 1 minuto | 36 minutos |
+| 72000 | 40 minutos | un día |
+
+- <F n="time.after" /> ejecuta una función **una vez**, pasados esos ticks. Devuelve un número que identifica la espera.
+- <F n="time.every" /> la ejecuta **cada** tantos.
+- <F n="time.cancel" /> anula cualquiera de las dos con ese número.
+
+Los temporizadores no sobreviven a la sesión. Los que deben estar siempre se arrancan donde se lee el archivo, como el último del script.
+
+## 4. Por qué anular
+
+Cuando todos duermen, la noche da un salto. Llegaría <E n="world.dawn" /> y, unos segundos después, un aviso diciendo que acaba de anochecer. Por eso `pending` guarda la espera: al amanecer se anula. Anular una que ya se cumplió no hace daño.
+
+## 5. Guardar un número
+
+<F n="storage.get" /> y <F n="storage.set" /> reciben una **clave**, `"nights"`, y *de quién* es. Con un jugador, la nota viaja con su personaje. Sin él, es del mundo.
+
+```lua
+local nights = (utmark.storage.get("nights", player) or 0) + 1
+utmark.storage.set("nights", nights, player)
+```
+
+La primera vez no hay nada y `get` devuelve `nil`: de ahí el `or 0`. La nota entra en el guardado con el mundo y está ahí al volver.
+
+Caben 64 claves y 4096 bytes en cada sitio. Guarda lo que no puedas volver a calcular, no todo lo que ocurre. [Persistencia](/es/mechanics/persistence/) entra en detalles.
+
+## 6. Validación
+
+```sh
+utmark-mod validate night_watch
+utmark-mod try night_watch --time 21:00 --seconds 60
+```
+
+`try` acaba con lo que gastó el script y cuántos bytes guardó. Un minuto de juego son 36 del mundo, así que si empiezas demasiado pronto la noche no llega a tiempo.
+
+## Resultado esperado
+
+Diez segundos después de anochecer, *Night 1. Look after the fire.* Guarda, sal, vuelve y espera la siguiente: *Night 2*.
+
+## Problemas habituales
+
+**Siempre dice *Night 1*.** Falta el `set`, o escribe con otra clave. Las claves usan minúsculas, cifras y `_`.
+
+**`storage` no se permite en ese momento.** Al final, en <E n="world.save" />, ya es tarde para escribir. Hazlo cuando ocurra el cambio.
+
+**Los avisos se amontonan.** Un temporizador se arranca dentro de otro que se repite. Puedes tener 16 en espera como mucho.

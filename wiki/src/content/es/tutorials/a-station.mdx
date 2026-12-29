@@ -1,0 +1,64 @@
+---
+title: "Algo que construir"
+short: "Algo que construir"
+text: "Un banco que sirve de puesto de trabajo, un secadero que cura corteza mientras no estás y un cesto que guarda cosas."
+needs: ["Materiales y herramientas"]
+picture: "building-catalogue-es"
+alt: "El catálogo de construcción abierto sobre un claro"
+order: 5
+level: 2
+minutes: 40
+example: bark_work
+---
+
+## Objetivo
+
+Tres piezas para el menú de construcción, cada una con un uso distinto, y un trabajo lento que avanza solo.
+
+## 1. Las piezas
+
+<File of="bark_work" path="data/pieces.json" />
+
+Una pieza toma su aspecto de una <K k="piece" f="shape">forma</K>, elegida de una lista cerrada, y de sus medidas, en milímetros. Por eso no hace falta un modelo, y por eso también un mod no puede inventar hoy una silueta nueva para una pieza. `cost` es lo que cuesta construirla y <K k="piece" f="refund_milli" /> cuánto se recupera al desmontarla: 500 milésimas son la mitad.
+
+Lo que las distingue:
+
+- **El banco** tiene `station` y `station_radius_mm`. Quien esté a menos de dos metros y medio puede hacer todas las recetas que piden un `workbench`.
+- **El secadero** no tiene aquí nada especial. Su utilidad llega en el paso siguiente.
+- **El cesto** tiene <K k="piece" f="storage_slots" />: seis huecos para guardar cosas.
+
+`category` es el cajón del menú; `order`, el lugar dentro de él, y `catalogue_icon`, el objeto cuya imagen toma prestada.
+
+<Note>Hay cuatro puestos de trabajo, `none`, `workbench`, `fire` y `forge`, y un mod no puede añadir un quinto. Si necesitas un trabajo que solo haga tu pieza, usa un productor, como a continuación.</Note>
+
+## 2. Trabajo lento
+
+<File of="bark_work" path="data/work.json" />
+
+Un <K k="producer">productor</K> ata un trabajo a una pieza: quien pone dos cortezas en el secadero encuentra más tarde dos curadas. `minutes` son minutos **del mundo**: 360 son seis horas de aquel día, diez minutos de juego. Sigue mientras se hace otra cosa, y el tiempo dormido también cuenta. `capacity` es cuántas cargas caben a la vez.
+
+`season_pct` cambia el ritmo: en invierno trabaja a media velocidad.
+
+## 3. Lo que sale
+
+<File of="bark_work" path="data/items.json" />
+
+El cesto se hace con corteza curada, así que el secadero tiene sentido desde el primer día. Una cadena de dos o tres pasos da un motivo para construir algo. Una de diez solo cansa.
+
+## 4. Validación
+
+```sh
+utmark-mod validate bark_work
+```
+
+## Resultado esperado
+
+En el menú de construcción hay un banco y un secadero entre las piezas de producción, y un cesto entre las de almacenaje. El banco abre las recetas del banco de trabajo. El secadero acepta corteza y la devuelve curada diez minutos después.
+
+## Problemas habituales
+
+**`unknown shape` o `unknown category`.** Las dos cosas salen de listas cerradas. La [página de construcción](/es/reference/buildings/) y las [categorías](/es/reference/build-categories/) tienen las que valen.
+
+**El secadero no acepta nada.** El `piece` del productor no es el id del secadero.
+
+**El cesto se pierde al desmontarlo.** `refund_milli` es 0 a propósito: la corteza se rompe al destejerla.

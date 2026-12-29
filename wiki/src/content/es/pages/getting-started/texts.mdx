@@ -1,0 +1,56 @@
+---
+title: "Nombres en dos idiomas"
+short: "Nombres en dos idiomas"
+text: "Dónde viven los textos de un mod, cómo se traducen y cómo escribirlos para que suenen a Utmark."
+order: 5
+section: start
+---
+
+## Claves y textos
+
+Un registro no dice *Cuchara de madera*, sino `first_item:item.spoon`, una **clave**. El texto está en un archivo por idioma:
+
+<File of="first_item" path="i18n/en.json" />
+
+<File of="first_item" path="i18n/es.json" />
+
+- **El inglés debe estar completo.** Es lo que se enseña donde falta una traducción, y sin él `validate` rechaza el mod.
+- Cualquier otro idioma es un archivo más. El juego viene en inglés y en castellano, y el catálogo oficial pide los dos.
+- Las claves empiezan por el id del mod. Puedes usar las del juego para lo que ya tiene nombre: `core:item.arrow.name`.
+
+## En mod.json y lua.json
+
+Lo que enseña el Launcher se escribe allí mismo, con un idioma junto a cada texto:
+
+```json file="mod.json"
+"name": { "en": "Night lantern", "es": "Farol de noche" }
+```
+
+Las descripciones de los ajustes en `lua.json` van igual.
+
+## En un script
+
+En el lado del cliente, <F n="localization.text" /> da el texto en el idioma del jugador y rellena los huecos:
+
+```lua
+local u = utmark
+if u.mods.context() == "client" then
+    u.events.once("core:player.joined", function(e)
+        u.ui.notify(u.localization.text("my_mod:hello", { name = u.players.name(e.player) }))
+    end)
+end
+```
+
+```json file="i18n/es.json"
+{ "my_mod:hello": "Buen día, {name}." }
+```
+
+El lado del mundo no sabe en qué idioma juega cada cual. Dale relatos con <F n="ui.story" />, efectos y logros, que son registros y se traducen para cada persona, y deja <F n="players.notify" /> para notas breves.
+
+## Cómo escribirlos
+
+- **Cortos.** Un nombre cabe en una línea de la bolsa. Una descripción, en una o dos frases.
+- **Di lo que se nota**, no el número: *el frío muerde menos* mejor que *+2 °C*. El número ya está en la pantalla de efectos.
+- **Como si lo dijera alguien de allí.** Cosas con desgaste, tiempo y uso. Sin palabras modernas ni exclamaciones.
+- **No expliques el mod dentro del juego.** Para eso está su página.
+- En castellano, evita dar género a quien juega cuando la frase lo permita.

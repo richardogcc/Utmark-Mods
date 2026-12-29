@@ -1,0 +1,77 @@
+---
+title: "Effects, settings and errors"
+short: "Effects and errors"
+text: "Working in the cold numbs the hands and eating relieves them. How to give an effect, let the player choose, and not break when something is missing."
+needs: ["Your first script", "Food, or knowing what an effect is"]
+picture: "seasons-winter-forest"
+alt: "Forest under the snow"
+order: 10
+level: 3
+minutes: 35
+example: cold_hands
+---
+
+## Goal
+
+Join data and script: a state described in a record and a reason to give it and take it away, with a value that the player can change.
+
+## 1. The effect
+
+<File of="cold_hands" path="data/effects.json" />
+
+`harmful` marks it as something bad, and `stamina_regen_milli` at 700 makes breath come back at 70 % of its pace. Its two texts are in `i18n`.
+
+## 2. A setting
+
+<File of="cold_hands" path="lua.json" />
+
+`settings` creates an entry on the page of the mod in the Launcher, with its limits and its description in each language. The script reads it with <F n="mods.setting" />. A change counts from the next session on.
+
+## 3. The script
+
+<File of="cold_hands" path="scripts/main.lua" />
+
+- <E n="gather.reward" /> arrives when somebody gathers something. <F n="survival.get" /> tells how their body is, in thousandths: 35 % of warmth is 35,000.
+- <F n="status.apply" /> gives the effect. If they already have it, its time starts again.
+- <E n="core:item.consumed" /> arrives on eating or drinking. If it filled the stomach at all, the script looks for the effect in <F n="status.list" /> and takes it away.
+
+## 4. Three ways of failing, and what to do
+
+**The answer may be missing.** Many functions return `nil` when there is nothing to tell: the player has left, the item does not exist. Using `nil` as if it were a table is an error, and an error stops the script until the next session. Look first:
+
+```lua
+local body = utmark.survival.get(player)
+if not body then return end
+```
+
+**The game may refuse.** What changes something returns `true` or `false`. A `false` is not an error: there was no room, it was not the moment, it was too soon. Decide what to do then, even if it is only noting it down with <F n="log.info" />.
+
+**The call may be wrong.** An unknown id, a value out of range or a missing permission do stop the script. That is a fault of the mod and is corrected in the mod. `validate` and `test` find many before you play.
+
+There is no `pcall`: errors cannot be caught. That is why it pays to look before.
+
+## 5. Moments that are not all the same
+
+Some functions only work inside certain events. Removing an effect is allowed when the player acts, and eating is one of those moments. Each [function page](/en/lua/functions/) says when it may be called.
+
+## 6. Validation
+
+```sh
+utmark-mod validate cold_hands
+utmark-mod test cold_hands
+utmark-mod inspect cold_hands
+```
+
+`inspect` shows what the player will read before allowing it, and how much is spent of each limit.
+
+## Expected result
+
+In winter, badly dressed, when gathering wood *numb hands* shows among your effects. Eating anything takes it away. Raising the setting makes it come earlier.
+
+## Common problems
+
+**It never comes.** You are warm. Raise the setting to 90 % in a world for trying.
+
+**`attempt to index a nil value`.** Somewhere an answer was used without looking. The message gives the line.
+
+**Changing the setting does nothing.** Leave the world and enter it again.

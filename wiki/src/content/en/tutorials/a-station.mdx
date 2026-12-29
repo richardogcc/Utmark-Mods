@@ -1,0 +1,64 @@
+---
+title: "Something to build"
+short: "Something to build"
+text: "A bench that works as a station, a rack that dries bark while you are away and a basket that keeps things."
+needs: ["Materials and tools"]
+picture: "building-catalogue-en"
+alt: "The building catalogue open over a clearing"
+order: 5
+level: 2
+minutes: 40
+example: bark_work
+---
+
+## Goal
+
+Three pieces for the building menu, each with a different use, and slow work that goes on by itself.
+
+## 1. The pieces
+
+<File of="bark_work" path="data/pieces.json" />
+
+A piece takes its looks from a <K k="piece" f="shape">shape</K>, chosen from a closed list, and its measurements, in millimetres. That is why no model is needed, and also why a mod cannot invent a new silhouette for a piece today. `cost` is what it takes to build and <K k="piece" f="refund_milli" /> how much comes back when it is taken down: 500 thousandths are half.
+
+What tells them apart:
+
+- **The bench** has `station` and `station_radius_mm`. Whoever stands within two and a half metres can make every recipe that asks for a `workbench`.
+- **The rack** has nothing special here. Its use comes in the next step.
+- **The basket** has <K k="piece" f="storage_slots" />: six places to keep things.
+
+`category` is the drawer of the menu, `order` the place in it, and `catalogue_icon` the item whose picture it borrows.
+
+<Note>There are four stations, `none`, `workbench`, `fire` and `forge`, and a mod cannot add a fifth. If you need work that only your piece can do, use a producer, as below.</Note>
+
+## 2. Slow work
+
+<File of="bark_work" path="data/work.json" />
+
+A <K k="producer">producer</K> ties work to a piece: whoever puts two pieces of bark in the rack finds two cured ones later. `minutes` are minutes **of the world**: 360 are six hours of that day, ten minutes of play. It goes on while the players do something else, and time slept counts too. `capacity` is how many loads fit at once.
+
+`season_pct` changes the pace: in winter it works at half speed.
+
+## 3. What comes out
+
+<File of="bark_work" path="data/items.json" />
+
+The basket is made of cured bark, so the rack has a purpose from the first day. A chain of two or three steps gives a reason to build something. One of ten only tires.
+
+## 4. Validation
+
+```sh
+utmark-mod validate bark_work
+```
+
+## Expected result
+
+In the building menu there are a bench and a rack among the production pieces and a basket among the storage ones. The bench opens the workbench recipes. The rack accepts bark and returns it cured ten minutes later.
+
+## Common problems
+
+**`unknown shape` or `unknown category`.** Both come from closed lists. The [building page](/en/reference/buildings/) and the [building categories](/en/reference/build-categories/) have the valid ones.
+
+**The rack does not accept anything.** The `piece` of the producer is not the id of the rack.
+
+**The basket is lost when taken down.** `refund_milli` is 0 on purpose: bark breaks when it is unwoven.

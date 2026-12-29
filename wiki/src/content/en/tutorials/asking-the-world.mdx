@@ -1,0 +1,73 @@
+---
+title: "Asking the world"
+short: "Asking the world"
+text: "A command that tells a player the kind of land, the height, how far one can see, the room in the bag and the animals nearby."
+needs: ["Your first script"]
+picture: "world-forest-mist"
+alt: "Forest in the mist"
+order: 9
+level: 3
+minutes: 35
+example: way_finder
+---
+
+## Goal
+
+Add a command of your own and answer with what the game knows: the ground, the air, the bag and what is around.
+
+## 1. Declare the command
+
+<File of="way_finder" path="lua.json" />
+
+`commands` announces the word, who may use it (`role`), whether it takes a value (`type`) and one line of help. A player writes in the chat:
+
+```text
+/mod way_finder:where
+```
+
+With `?` at the end it shows the help. No script reads the rest of the chat.
+
+Each thing you ask about has its permission: `terrain` for the ground, `weather` for the air, `bags` for the bag, `entities` for the animals. That way the player knows what you look at.
+
+## 2. The script
+
+<File of="way_finder" path="scripts/main.lua" />
+
+## 3. The questions, one by one
+
+<Flow label="What the command does" steps="Who::players.get|Where::world.at, world.air|With what::inventory.summary|With whom::entities.nearby|Answer::commands.reply" />
+
+**Who.** <F n="events.filter" /> listens only to the event whose `name` is `where`. <F n="players.get" /> returns their position, among other things, or `nil` if they have just left. That is why the next line looks before going on.
+
+**Where.** <F n="world.at" /> describes the ground and <F n="world.air" /> the air of a point. They want whole metres, and `n // 1 | 0` drops the decimals.
+
+**With what.** <F n="inventory.summary" /> tells the places, the free ones and the weight of the bag.
+
+**With whom.** <F n="entities.nearby" /> takes a radius of 1 to 24 metres and returns 16 results at most. `or {}` turns *nothing* into an empty list, so that `#near` can be counted.
+
+**Answer.** <F n="commands.reply" /> answers only the one who asked, and once for each command.
+
+## 4. Ask with care
+
+Each question about the world counts, and there are 64 in a tick for a script. Here it is asked **when a player wants to know**, which is the cheapest way. If you need to watch something, do it every few seconds, and with one player each time: [the apparition](/en/tutorials/an-apparition/) shows how.
+
+## 5. Validation
+
+```sh
+utmark-mod validate way_finder
+utmark-mod test way_finder
+```
+
+`try` cannot write in the chat. This one has to be tried in the game.
+
+## Expected result
+
+An answer such as *core:forest, 34 m high, you can see 420 m. 12 places free. 2 animals close by*. In fog the distance falls.
+
+## Common problems
+
+**`number has no integer representation`.** A position with decimals reached `world.at`. Pass it through `whole`.
+
+**The command does not exist.** The name in `lua.json` and the one in the script are different, or the mod's name is missing before the colon.
+
+**Concatenating gives an error.** `..` joins texts and numbers, but not `nil` or true and false. Use `value and "yes" or "no"`.

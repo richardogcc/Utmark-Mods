@@ -1,0 +1,90 @@
+---
+title: "Your first script"
+short: "Your first script"
+text: "A greeting when somebody arrives and a count of what each player makes: functions, events, state and permission."
+needs: ["The desk, with the editor ready", "It helps to have made one item"]
+order: 7
+level: 3
+minutes: 35
+example: first_words
+---
+
+## Goal
+
+Write your first lines of Lua and see them act. On the way come the four ideas on which every script stands: **functions**, **events**, **state** and **permissions**.
+
+## 1. Create the mod
+
+```sh
+utmark-mod create first_words --with lua
+```
+
+Delete the `i18n` folder: this one has no texts apart. Change the names in `mod.json`, and leave the rest as follows.
+
+## 2. Say what the script is
+
+<File of="first_words" path="lua.json" />
+
+- `scope` says where it runs. `server` runs with the world, also when you play alone. `client` runs on the machine of each player, and `shared` on both.
+- `entries` are its files, in the order in which they are read.
+- `permissions` is what the player will be asked for. Showing a notice needs `ui`, and nothing else is requested.
+
+A server script takes part in the world, so its `pack.json` must have `simulation` in `affects`:
+
+<File of="first_words" path="pack.json" />
+
+## 3. The whole script
+
+<File of="first_words" path="scripts/main.lua" />
+
+Read it from top to bottom.
+
+**A name for the tools.** `utmark` is the only thing the game puts in the hands of a script. `local u = utmark` gives it a shorter name.
+
+**State.** `made` is an empty table: a drawer with labels. It will hold a number for each player. It lives as long as the session. When the world closes it is empty again. To keep something, see [the next tutorial](/en/tutorials/timers-and-memory/).
+
+**A function.** `greet` groups steps under a name. It asks for the name of the player with <F n="players.name" /> and sends them a notice with <F n="players.notify" />. Two dots, `..`, join texts.
+
+**Events.** <F n="events.on" /> means *when this happens, do that*. The game calls with a table, here `e`, that tells what happened:
+
+| Event | When | What it does here |
+|---|---|---|
+| <E n="core:player.spawned" /> | somebody appears in the world | puts their count at zero and greets |
+| <E n="core:craft.completed" /> | an order is finished | adds one, and speaks every five |
+| <E n="core:player.left" /> | somebody leaves | throws their number away |
+
+`made[e.player] or 0` reads *what is in the drawer or, if there is nothing, zero*. The percent sign gives the remainder of a division: `count % 5 == 0` is true at 5, 10, 15…
+
+<Note>Events are signed up for while the file is being read, not later. The script itself ends at once, and from then on it only wakes up when something happens.</Note>
+
+## 4. What Lua does not have here
+
+The usual libraries, `string`, `table`, `math` and `print`, do not exist in the game. There is arithmetic, comparison, `if`, `for`, `while`, functions and tables. To round down, write `x // 1 | 0`. To write to the log, use <F n="log.info" />.
+
+## 5. Try it without opening the game
+
+```sh
+utmark-mod validate first_words
+utmark-mod test first_words
+utmark-mod try first_words --seconds 30
+```
+
+- `validate` reads the files and warns of a missing permission.
+- `test` starts the script by itself and finds what breaks at the beginning.
+- `try` makes a world without a window, with one player, and prints what the script does. The world is thrown away afterwards.
+
+## 6. Play it
+
+Package it and install it as you did with [the first item](/en/tutorials/first-item/). This time the Launcher shows what the script may do and asks whether you allow it. Say yes: it is yours. Each time you change a file it will ask again, because it is no longer the same mod.
+
+## Expected result
+
+On entering you read *Good day, …. Mind the ice.* After making five things, *5 things made today*.
+
+## Common problems
+
+**Nothing happens.** The script is not allowed, or the profile in use is another. Look at the page of the mod in the Launcher.
+
+**It worked and then stopped.** An error stops a script until the next session. The page of the mod shows which one, with its line.
+
+**`attempt to call a nil value`.** A name is misspelt. The editor lists the right ones.

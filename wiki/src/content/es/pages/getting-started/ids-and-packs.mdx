@@ -1,0 +1,57 @@
+---
+title: "Ids, paquetes y sustituciones"
+short: "Ids, paquetes y sustituciones"
+text: "Cómo se nombran las cosas para que cien mods puedan convivir, y qué ocurre cuando dos hablan de la misma."
+order: 4
+section: start
+---
+
+## Un nombre con dueño
+
+Cada registro tiene un **id** con dos partes: `core:stone_axe` es el hacha de piedra **del juego**; `bone_tools:pick`, el pico **del mod bone_tools**. Lo que va delante de los dos puntos es el id del paquete que lo define. Un mod solo puede crear nombres propios, así que dos mods no chocan nunca por casualidad.
+
+- Se escribe en minúsculas sin tildes, con cifras, `_` y, en la segunda parte, puntos para agrupar: `core:effect.well_rested`.
+- **El id es para el juego. El nombre es para la gente.** El nombre se puede corregir y traducir. El id, una vez publicado, se queda: es lo que está escrito en las bolsas y los mundos de quien juega.
+- Los ids del juego están en cada página de la [enciclopedia](/es/reference/), con un botón para copiarlos.
+
+## Tres cosas que puedes hacer con un nombre ajeno
+
+**Usarlo.** Un objeto del juego en tu receta, un efecto de otro mod en tu comida. Si es de un mod, decláralo en `dependencies`.
+
+**Sustituirlo.** Publica un registro con el **mismo id** y anúncialo en `pack.json`:
+
+```json file="pack.json"
+{
+  "id": "longer_nights",
+  "version": "0.1.0",
+  "api": 1,
+  "affects": ["simulation"],
+  "dependencies": { "core": "^0.1.0" },
+  "overrides": ["core:year"]
+}
+```
+
+Sin el anuncio, el juego lo rechaza: nadie sustituye algo sin querer.
+
+**Dejarlo en paz.** Casi siempre es lo mejor. Un hacha nueva y distinta convive con cualquier otro mod. El hacha del juego cambiada solo convive con los que no la tocan.
+
+## Qué significa sustituir
+
+- El registro se sustituye **entero**. Lo que no escribas vuelve a su valor por defecto, no al del juego. Parte de una copia del original, que cada página de la enciclopedia enseña en JSON.
+- Si dos mods sustituyen el mismo, gana el último que se carga, y el primero se pierde sin que nada avise en mitad de la partida.
+- Cuando el juego mejore ese registro, tu copia no se enterará.
+- Hay tipos de los que solo tiene sentido uno, como el calendario o las constantes vitales. Ahí sustituir es la única manera.
+
+## En qué orden se cargan
+
+Primero `core`, después cada paquete tras aquellos de los que depende. Si necesitas ir detrás de otro sin depender de él, `pack.json` admite reglas de orden: están en el [esquema](https://github.com/richardogcc/Utmark-Mods/blob/main/sdk/lua/schemas/pack.schema.json).
+
+## Etiquetas
+
+Algunos registros no piden un objeto concreto, sino **cualquiera con una etiqueta**. Si el tuyo es de madera, dale la etiqueta `wood` y servirá donde sirva la madera. La [página de los objetos](/es/reference/items/) enseña cuáles se usan.
+
+## En Lua
+
+Las funciones reciben ids enteros, con su dueño. Para lo propio, en apariciones y relatos también vale el nombre corto: `"visitor"` es `night_lantern:visitor` dentro de ese mod.
+
+Si un mod puede estar o no estar, pregunta con <F n="items.exists" /> antes de nombrar uno de sus objetos.

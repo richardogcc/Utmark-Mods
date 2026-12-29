@@ -1,0 +1,60 @@
+---
+title: "Qué se revisa"
+short: "Qué se revisa"
+text: "La misma lista que usa quien revisa, para que la recorras antes."
+order: 2
+section: publish
+---
+
+## Del mod
+
+- **Hace lo que dice su página**, y sus imágenes lo enseñan, hechas en el juego y con el mod.
+- **Funciona** en el juego que nombra. Tras media hora de partida no hay nada roto.
+- **Al quitarlo**, el mundo se sigue abriendo, o la página avisa de que no.
+- **En inglés y castellano**, con las mismas claves. Si solo hablas uno, dilo en el pull request y alguien ayudará.
+- **Solo lo que usa.** Sin programas, bibliotecas, datos ocultos, archivos privados ni scripts hechos ilegibles.
+- **No se hace pasar por lo que no es**: oficial, de otra autoría o de una persona real.
+- **Nada** de odio, acoso, contenido sexual, datos personales reales, publicidad ni pagos de ningún tipo. El miedo, la sangre y la violencia que ya tiene el juego están bien. Si el tuyo va más allá, dilo en la descripción.
+
+## Del script
+
+- Se lee entero, y hace lo que dice la página.
+- Cada [permiso](/es/lua/permissions/) se usa, y explicas para qué en una línea.
+- Lo que guarda tiene un límite, y lo que guardaron versiones anteriores se sigue abriendo.
+- `utmark-mod inspect` queda lejos de los [límites](/es/lua/limits/), con sitio para otros mods.
+
+## En compañía
+
+- Dos personas ven lo mismo. Quien entra tarde, también.
+- Salir y volver no repite un regalo.
+
+Si no puedes probarlo con alguien más, dilo. No es motivo para rechazarlo, pero quien revisa tiene que saberlo.
+
+## La ficha
+
+| En `mod.json` | Qué se espera |
+|---|---|
+| `name`, `description` | `en` y `es`. La descripción dice qué cambia en el juego, en dos o tres frases |
+| `category`, `tags` | una categoría y unas pocas palabras que la gente buscaría |
+| `gameVersion` | lo que diga `utmark-mod inspect`, como mínimo |
+| `multiplayer` | `required` si cambia el mundo, `optional` si solo cambia el aspecto |
+| `icon` | cuadrado |
+| `cover` | de unos 1280 × 720 |
+| `gallery` | de dos a seis imágenes, de unos 1600 px de ancho. Mejor por debajo de 400 KB cada una. Como mucho, 8 MB y 4096 px de lado |
+| `changes` | desde la segunda versión |
+
+Y cuatro archivos para la gente: `README.md`, `README.es.md`, `LICENSE.txt` y `docs/CREDITS.md`.
+
+## Antes de enviarlo
+
+```sh
+utmark-mod validate my_mod
+utmark-mod try my_mod
+utmark-mod package my_mod my_mod.utmod
+utmark-mod inspect my_mod.utmod
+```
+
+1. Instala el `.utmod` con el Launcher en un perfil nuevo y juega en un mundo nuevo.
+2. Guarda, cierra y vuelve a abrir.
+3. Quítalo y abre ese mundo.
+4. Lee su página en el Launcher como si fuera de otra persona.

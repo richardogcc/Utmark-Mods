@@ -1,0 +1,57 @@
+---
+title: "Ids, packs and overrides"
+short: "Ids, packs and overrides"
+text: "How things are named so that a hundred mods can live together, and what happens when two speak of the same one."
+order: 4
+section: start
+---
+
+## A name with an owner
+
+Every record has an **id** with two parts: `core:stone_axe` is the stone axe **of the game**, `bone_tools:pick` the pick **of the mod bone_tools**. The part before the colon is the id of the pack that defines it. A mod can only create names of its own, so two mods never collide by chance.
+
+- It is written in lower case, with digits, `_` and, in the second part, dots to group: `core:effect.well_rested`.
+- **The id is for the game. The name is for people.** The name can be corrected and translated. The id, once published, stays: it is what is written in the bags and worlds of whoever plays.
+- The game's ids are on every page of the [encyclopedia](/en/reference/), with a button to copy them.
+
+## Three things you can do with somebody else's name
+
+**Use it.** An item of the game in your recipe, an effect of another mod in your food. If it belongs to a mod, declare it in `dependencies`.
+
+**Replace it.** Publish a record with the **same id** and announce it in `pack.json`:
+
+```json file="pack.json"
+{
+  "id": "longer_nights",
+  "version": "0.1.0",
+  "api": 1,
+  "affects": ["simulation"],
+  "dependencies": { "core": "^0.1.0" },
+  "overrides": ["core:year"]
+}
+```
+
+Without the announcement the game refuses it: nobody replaces something by accident.
+
+**Leave it alone.** It is the best option almost always. A new, different axe lives with any other mod. A changed core axe lives only with those that do not touch it.
+
+## What replacing means
+
+- The record is replaced **whole**. Whatever you do not write goes back to its default value, not to that of the game. Start from a copy of the original, which each page of the encyclopedia shows as JSON.
+- If two mods replace the same one, the last to be loaded wins, and the first is lost without a warning in the middle of the game.
+- When the game improves that record, your copy will not notice.
+- There are kinds of which only one makes sense, such as the calendar or a player's vital signs. There replacing is the only way.
+
+## In what order they load
+
+First `core`, then each pack after the ones it depends on. If you need to come after another without depending on it, `pack.json` accepts ordering rules: they are in the [schema](https://github.com/richardogcc/Utmark-Mods/blob/main/sdk/lua/schemas/pack.schema.json).
+
+## Tags
+
+Some records do not ask for a specific item but for **any with a tag**. If yours is wood, give it the tag `wood` and it will serve where wood serves. The [items page](/en/reference/items/) shows which ones are in use.
+
+## In Lua
+
+Functions take whole ids, with their owner. For what is your own in apparitions and stories the short name is also accepted: `"visitor"` is `night_lantern:visitor` inside that mod.
+
+If a mod may or may not be there, ask with <F n="items.exists" /> before naming one of its items.

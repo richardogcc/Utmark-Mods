@@ -1,0 +1,100 @@
+---
+title: "Your first item"
+short: "Your first item"
+text: "A wooden spoon with its recipe and its name in two languages, from an empty folder to your bag in the game."
+needs: ["The desk of the previous tutorial"]
+order: 2
+level: 1
+minutes: 30
+example: first_item
+---
+
+## Goal
+
+A mod that adds one item and the recipe to make it. It is small on purpose: every larger mod repeats these same steps.
+
+## 1. Create the folder
+
+Go to your folder of mods in the terminal and ask the tool for a start:
+
+```sh
+utmark-mod create first_item --with item,recipe
+```
+
+`first_item` is the **id** of your mod. It uses lower-case letters, digits and `_`, it is part of the name of everything inside, and it cannot change once you have published. The tool fills the folder with a small example. Replace each file with the one shown here.
+
+## 2. Introduce it to the game
+
+<File of="first_item" path="pack.json" />
+
+- `version` has three numbers. Raise it each time you share a change.
+- `affects` says what the mod touches: `simulation` is the world and its rules, `presentation` is what is seen and read.
+- `dependencies` names other packs. Every mod needs `core`, the game itself.
+
+## 3. Introduce it to people
+
+<File of="first_item" path="mod.json" />
+
+This is what the Launcher shows. `multiplayer` is `required` because a new item is part of the world: everybody who plays together needs the mod.
+
+## 4. Describe the item
+
+<File of="first_item" path="data/items.json" />
+
+The outer name, `core:item`, says what kind of records follow. Each one goes between braces, and its `id` starts with the id of your mod and a colon. That way it can never collide with somebody else's spoon.
+
+`name` and `description` are not the texts but **keys**. The texts live apart, so that each player reads their own language. The [page of items](/en/reference/items/) lists all the other fields, such as <K k="item" f="stack_max" />.
+
+<Note>A mod cannot bring its own picture for the bag yet. The game draws a tile with the first letters of the name. The page of the mod in the Launcher does show your pictures.</Note>
+
+## 5. Say how it is made
+
+<File of="first_item" path="data/recipes.json" />
+
+One stick of the game, <R id="stick" kind="item" />, becomes a spoon. `station` is `none`, so it is made by hand anywhere. `ticks` is the time of the work: 30 are one second, so this takes four.
+
+Looking for the id of something? The [encyclopedia](/en/reference/) has them all, each with a button to copy it.
+
+## 6. Write the texts
+
+<File of="first_item" path="i18n/en.json" />
+
+<File of="first_item" path="i18n/es.json" />
+
+Both files have the same keys. English must be complete, because it is what appears where a translation is missing.
+
+## 7. Check it
+
+```sh
+utmark-mod validate first_item
+```
+
+```text
+first_item 0.1.0: 6 files, 1242 bytes. The package is right.
+The game loads it: 2 things of its own.
+```
+
+The second line matters most: the real rules of the game have read your records. If something is wrong, the tool names the file and the field.
+
+## 8. Close it and install it
+
+```sh
+utmark-mod package first_item first_item.utmod
+```
+
+1. In the Launcher open **Mods → Install by hand** and choose `first_item.utmod`.
+2. Install it into a **new profile**, so that your own games stay as they are.
+3. Put that profile in use, press **Play** and create a **new world**. A mod with items has to be there from the beginning of a world.
+4. Pick up a stick and open the crafting list.
+
+## Expected result
+
+*Wooden spoon* is in the crafting list, takes one stick and four seconds, and ends in your bag with its description. Change the language of the game, and the name changes with it.
+
+## Common problems
+
+**`it is not a JSON object`.** A comma, a quote or a brace is missing. The editor marks the place.
+
+**`i18n key '…' has no English text`.** The key in the record and the one in `i18n/en.json` differ by a letter.
+
+**The recipe is not in the list.** The world was created before you installed the mod, or with another profile. Create a new one.

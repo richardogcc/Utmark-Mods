@@ -1,0 +1,88 @@
+---
+title: "Una aparición"
+short: "Una aparición"
+text: "Algunas noches hay alguien con un farol entre los árboles. Una figura con movimiento, sonido que sale de su sitio y una luz que tiembla."
+needs: ["Temporizadores y memoria", "Preguntar al mundo"]
+picture: "mod-odin-mist-night"
+alt: "Una figura alta en la noche, del mod oficial Odín entre la niebla"
+order: 12
+level: 4
+minutes: 50
+example: lantern_light
+---
+
+## Objetivo
+
+Una figura que aparece de noche cerca de un jugador, murmura, ilumina lo que la rodea y se va cuando alguien se acerca. La imagen de arriba es de un [mod oficial](/es/mods/odin-mist/) hecho con estas mismas piezas.
+
+## 1. Quién hace qué
+
+Tú describes la figura y decides **cuándo** pedirla. El juego busca un sitio adecuado y a la vista, evita el agua y las construcciones, la mueve, la hace sonar, la retira y recuerda cuánto falta para la siguiente.
+
+<Flow label="Vida de una aparición" steps="Espera::el script la pide|Aparece::se hace visible|Está::sonido, luz, giro|Se desvanece::alguien llegó o se acabó el tiempo|No está::empieza la espera" />
+
+## 2. La figura
+
+<File of="lantern_light" path="data/visitor.json" />
+
+- `max_seconds` es lo más que se queda. `vanish_within_m` hace que se vaya cuando alguien está así de cerca, y `vanish_beyond_m`, cuando ya no queda nadie a esa distancia.
+- `clip_appear` y `clip_idle` son los nombres de dos movimientos del modelo.
+- `clear_m` pide terreno despejado alrededor, y `facing: nearest` hace que se vuelva hacia el jugador más cercano.
+- `cooldown_hours` se cuenta en horas del mundo y se guarda.
+- El sonido sale de donde está y se pierde a `sound_range_m`. La luz tiene alcance, color, altura y temblor.
+
+Los demás campos están en la [página de las apariciones](/es/reference/apparitions/).
+
+## 3. Cuándo viene
+
+<File of="lantern_light" path="scripts/main.lua" />
+
+Cada 20 segundos el script mira a **un** jugador. El orden de las preguntas no es casual: de la más barata a la más cara, y al primer *no* se detiene.
+
+1. ¿Sigue en espera? <F n="apparitions.cooldown" />
+2. ¿Hay alguien, y está despierto?
+3. ¿Es de noche donde está? <F n="world.air" />
+4. ¿Toca esta noche? <F n="random.chance" /> sortea con la semilla del mundo y un nombre tuyo, para que decida el servidor y todos coincidan.
+5. Entonces <F n="apparitions.spawn_near" />, entre 14 y 30 metros.
+
+Cuando no hay sitio, <E n="apparition.rejected" /> dice por qué. No es un fallo: ya será otra noche.
+
+## 4. Mírala sin esperar a la noche
+
+```sh
+utmark-mod validate lantern_light
+utmark-mod try lantern_light --time 22:00 --seconds 60
+```
+
+```text
+lantern_light:visitor, left alone
+     2.3 s  lantern_light:visitor appearing, 17 m away
+     4.8 s  lantern_light:visitor there, 17 m away
+    39.3 s  lantern_light:visitor fading, 17 m away
+    42.3 s  it is gone
+
+lantern_light:visitor, walked up to
+    …
+    57.8 s  the player walks up to it
+    58.0 s  lantern_light:visitor fading, 2 m away
+```
+
+`try` pone cada figura dos veces en el mundo: una sin que nadie se acerque y otra con el jugador andando hacia ella. Para verla con tus ojos, pon el ajuste de probabilidad en 1000 y espera a la noche en un mundo de pruebas. Quien aloja una partida con panel de administración también puede llamarla desde la página de eventos.
+
+## 5. Tu propia figura
+
+Un `.glb` con los pies a altura 0 y el frente hacia **+Z en el archivo**, en metros. Puede tener un esqueleto de hasta 64 huesos y 8 movimientos, que toman el nombre de las acciones de Blender. El sonido es un `.ogg` mono o un `.wav` de 16 bits. `utmark-mod inspect` pone cada cosa junto a su límite, y la [página de límites](/es/lua/limits/) los tiene todos.
+
+## Resultado esperado
+
+Una noche, entre los árboles, un punto de luz cálida y un murmullo. Al acercarte se desvanece, y no vuelve hasta el día siguiente del mundo como muy pronto.
+
+## Problemas habituales
+
+**`no_place` una y otra vez.** El bosque es espeso o estás junto al agua. Baja `clear_m` o amplía las distancias.
+
+**`has no clip`.** El nombre del registro no es el del modelo. El mensaje da los que sí tiene.
+
+**Se ve pero no se oye.** El sonido es estéreo, o estás más lejos que `sound_range_m`.
+
+Puede haber en el mundo dos figuras de un mod a la vez, y seis en total.

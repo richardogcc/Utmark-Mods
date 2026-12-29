@@ -1,0 +1,37 @@
+---
+title: "Actualizaciones y retiradas"
+short: "Actualizaciones y retiradas"
+text: "Cómo se publica una versión nueva, qué ven tus jugadores y qué ocurre cuando un mod sale del catálogo."
+order: 3
+section: publish
+---
+
+## Una versión nueva
+
+1. Sube `version` en `pack.json`. El tutorial [Versiones y migración](/es/tutorials/versions-and-migration/) explica qué número.
+2. Cuenta lo nuevo en `changes`, en los dos idiomas. Es lo que se lee en *Actualizaciones*.
+3. Si guarda las cosas de otra manera, trae lo que ya estaba guardado.
+4. Envía otro pull request. Se revisa como el primero.
+
+**Lo publicado no cambia nunca.** Ni para corregir una coma. Un fallo se corrige con un número mayor.
+
+## Qué ven tus jugadores
+
+- El Launcher enseña la actualización con sus cambios. Nadie pasa a ella sin elegirlo.
+- Si el script ha cambiado, vuelve a pedir autorización. Si pide un permiso nuevo, se destaca. Explica por qué en los cambios.
+- Los mundos ya empezados conservan la versión que tienen. Cuando el mod solo tiene apariciones, relatos, logros, efectos y presentación, el mundo puede tomar la nueva desde *Partidas, Mods de la partida*, sobre una copia y con respaldo.
+
+## Cuando cambia el juego
+
+`gameVersion` dice en qué juegos funciona tu mod. Con `^0.2.0` abarca toda la 0.2. Si sale un juego en el que deja de funcionar, el Launcher lo enseña como no compatible y se avisa a su autoría en una incidencia. El [registro de cambios para creadores](/es/versions/) dice qué ha cambiado de un juego al siguiente.
+
+## Salir del catálogo
+
+| | Cuándo | Qué ve quien juega |
+|---|---|---|
+| **Retirado** | lo pide su autoría, nadie lo cuida o hay algo mejor | deja de ofrecerse. Quien lo tiene lo conserva y sigue jugando |
+| **Revocado** | hace daño, o se publicó sin derecho a hacerlo | no se puede instalar. Quien lo tiene recibe un aviso con el motivo |
+
+El motivo se escribe en el catálogo, en los dos idiomas. **Los mundos no se borran nunca.** Una versión revocada no vuelve: se corrige con una nueva.
+
+Para retirar tu mod, abre una [incidencia](https://github.com/richardogcc/Utmark-Mods/issues/new/choose).

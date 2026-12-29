@@ -1,0 +1,45 @@
+---
+title: "Write, check, try"
+short: "Write, check, try"
+text: "The everyday loop of whoever makes mods, with the commands of the tool in the order in which they are used."
+order: 3
+section: start
+---
+
+Changing a thing and seeing the result should cost seconds. That is why there is a path that does not go through the game until the end.
+
+<Flow label="The loop" steps="Write::your editor|validate::does the game read it?|test::does the script start?|try::what does it do in a world?|Play::with your own eyes" />
+
+## The commands
+
+| Command | What for |
+|---|---|
+| `utmark-mod create ID --with item,recipe` | begin a folder. It also knows `piece`, `crop`, `lua` and `apparition` |
+| `utmark-mod fields` and `fields recipe` | see the kinds of record, or the fields of one |
+| `utmark-mod schema FOLDER` | write the description of the data for your editor |
+| `utmark-mod validate FOLDER` | check everything the game would read |
+| `utmark-mod test FOLDER` | start the script on its own |
+| `utmark-mod dev FOLDER` | the same, starting it again on each Enter |
+| `utmark-mod try FOLDER --time 22:00 --weather fog --seconds 60` | a world without a window, with one player, that is thrown away |
+| `utmark-mod inspect FOLDER` | what it contains, what it asks for and how near it is to each limit |
+| `utmark-mod compare OLD NEW` | what changes between two versions |
+| `utmark-mod package FOLDER FILE.utmod` | close it into a file |
+
+With dependencies, add `--beside FOLDER` for each one. If the game is not where the Launcher puts it, `--game FOLDER`.
+
+## In the game
+
+1. **Mods → Install by hand** and choose the `.utmod`, or the folder itself.
+2. Put it in a **profile for trying**. Your own stays as it is.
+3. If it has a script, read what it asks for and allow it. Each change in a file makes it ask again.
+4. Create a **new world**. A world remembers the mods it was made with.
+
+<Note>Keep one world for trying each mod, and throw it away without regret. Never try with a world that matters to you.</Note>
+
+## How to look for a fault
+
+Halve the problem. Take out half of what you have changed and see whether it goes on failing. Then half of what is left. It is quicker than looking at everything at once.
+
+- If `validate` complains, the message names the file and the field.
+- If `validate` is content but nothing happens in the game, look at the page of the mod in the Launcher: not allowed, another profile or an error with its line.
+- If the script decides not to act, have it say why with <F n="log.info" />.

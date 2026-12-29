@@ -1,0 +1,91 @@
+---
+title: "El corro callado"
+short: "El corro callado"
+text: "El segundo mod oficial: las mismas llamadas que Odín y otra idea. Qué comparten, en qué se distinguen y cuándo usar cada uno."
+alt: "Siete farolillos en varas torcidas girando en un claro al anochecer"
+order: 2
+mod: elf_ring
+picture: mod-elf-ring-dusk
+---
+
+En noches claras, siete farolillos de cuerno giran entre los árboles en varas torcidas, y nadie los lleva. Zumban. Si te quedas quieto, te dejan algo. Si entras, las luces se apagan.
+
+Se escribió para responder a una pregunta: **¿sirven las herramientas para algo que no sea Odín?** Sirven, y sin pedir ninguna más. Por eso merece la pena leerlos juntos.
+
+<Picture name="mod-elf-ring-woods" alt="El corro de farolillos ilumina los troncos desde abajo" caption="La luz es parte del registro: cae sobre la hierba y los troncos." />
+
+## Lo que comparten
+
+- Una [aparición](/es/reference/apparitions/) en datos y un script que solo decide cuándo y para quién.
+- Mirar cada cierto tiempo, a una persona cada vez, de la pregunta más barata a la más cara.
+- Cerrar el encuentro en <E n="apparition.expired" /> y mirar el motivo.
+- Una cola que atiende a una persona por tick.
+- Una espera para cada una, en sus propias notas.
+- Relatos, efectos y una página en el diario, sin código para ellos.
+
+Si tu idea encaja en esta lista, copia cualquiera de los dos y empieza ahí.
+
+## En qué se distinguen
+
+| | Odín | El corro callado |
+|---|---|---|
+| Cuándo | de noche, o con niebla espesa | solo en noches claras, con 300 m de visibilidad |
+| Dónde | de 30 a 60 m, donde se le distinga | de 16 a 32 m, en suelo casi llano |
+| Se gira para mirarte | sí | no, `facing` es `fixed` |
+| Acompañantes | dos cuervos | ninguno: los farolillos son parte del modelo |
+| Da luz | no | 12 m, cálida y temblorosa |
+| Qué premia | haberlo visto | haberse quedado quieto |
+| Qué deja | un efecto | dos trozos de cera de abeja |
+| Acercarse | otro regalo | un castigo, solo para quien lo hace |
+| Vuelve | tras 72 horas del mundo | tras 48 |
+
+## La figura
+
+<File of="mods/elf_ring" path="data/ring.json" lines="1-17" mark="9,11,15" />
+
+El corro entero es **un solo modelo** con un solo esqueleto: las siete varas se mueven con sus huesos. Sale más barato que siete figuras, y no pueden perder el paso.
+
+La línea 15 es la luz. Alcance, color, fuerza, altura y temblor: el juego hace el resto, sombras incluidas. Admite menos pendiente y pide más sitio alrededor que Odín porque algo ancho en una ladera se nota enseguida.
+
+## Observar en vez de esperar
+
+No hay ningún evento *se ha quedado quieto*. Esto es lo único nuevo del script:
+
+<File of="mods/elf_ring" path="scripts/main.lua" lines="25-41" mark="28,31,35,36" />
+
+- Mientras no hay corro, vuelve en la primera línea. **No cuesta nada casi todo el tiempo.**
+- Cuando lo hay, mira dos veces por segundo, a la **mitad** de los jugadores cada vez. Así, a cada cual se le mira una vez por segundo, y cada mirada es un segundo contado.
+- `moving` viene de <F n="players.get" />. La distancia se compara al cuadrado, que ahorra una raíz.
+- Los segundos se suman. Quien se mueve un momento no pierde nada: solo deja de contar.
+
+Es el patrón para todo lo que el juego no anuncia: preguntar, pocas veces y solo mientras importa.
+
+## Una consecuencia que no es un regalo
+
+<File of="mods/elf_ring" path="scripts/main.lua" lines="43-46" />
+
+Cuatro líneas. Quien entra recibe un efecto con `harmful`: durante un cuarto de hora hace dos grados menos y se encuentra menos. Se da **en el acto** y no al final, porque aquí la causa y el efecto tienen que verse juntos.
+
+El corro termina para todos. El frío es solo para quien lo rompió.
+
+## Dar algo de una bolsa
+
+<File of="mods/elf_ring" path="scripts/main.lua" lines="48-56" mark="52,53" />
+
+Fíjate en el orden, que es **el contrario** que en Odín. Un efecto cabe siempre. La cera puede que no: <F n="inventory.give" /> devuelve `false` con la bolsa llena. Por eso primero se da, y la espera se escribe solo si llegó. Quien no tenga sitio tendrá otra noche.
+
+Es el motivo del único permiso que Odín no tiene: <P n="inventory" />.
+
+## Por cuál empezar
+
+- **Odín**, si lo que importa es haber estado: un avistamiento, un presagio, alguien que observa.
+- **El corro callado**, si lo que importa es lo que se hace mientras tanto: quedarse quieto, estar cerca, callar, esperar.
+- Ninguno, si no hay figura. Mira los scripts en [los tutoriales](/es/tutorials/).
+
+Se pueden instalar los dos a la vez. En un mundo caben hasta seis figuras, dos por mod, y el juego reparte lo que puede hacer cada uno.
+
+## Desmóntalo
+
+- [Todo el código](https://github.com/richardogcc/Utmark-Mods/tree/main/mods/elf_ring) y [su página](https://github.com/richardogcc/Utmark-Mods/blob/main/mods/elf_ring/README.es.md)
+- [El paquete oficial](https://github.com/richardogcc/Utmark-Mods/releases/tag/elf_ring-v1.0.0), o **Mods → Explorar** en el Launcher
+- [Los créditos](https://github.com/richardogcc/Utmark-Mods/blob/main/mods/elf_ring/docs/CREDITS.es.md) y [la licencia](https://github.com/richardogcc/Utmark-Mods/blob/main/mods/elf_ring/LICENSE.txt)

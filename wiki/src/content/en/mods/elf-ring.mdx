@@ -1,0 +1,91 @@
+---
+title: "The Quiet Ring"
+short: "The Quiet Ring"
+text: "The second official mod: the same calls as Odin and another idea. What they share, what differs and when to use each."
+alt: "Seven lanterns on crooked staffs turning in a clearing at dusk"
+order: 2
+mod: elf_ring
+picture: mod-elf-ring-dusk
+---
+
+On clear nights, seven horn lanterns go round among the trees on crooked staffs, and nobody carries them. They hum. If you keep still, they leave something for you. If you walk in, the lights go out.
+
+It was written to answer a question: **do the tools serve for something that is not Odin?** They do, and without asking for one more. That is why it is worth reading them together.
+
+<Picture name="mod-elf-ring-woods" alt="The ring of lanterns lighting the trunks from below" caption="The light is part of the record: it falls on the grass and the trunks." />
+
+## What they share
+
+- An [apparition](/en/reference/apparitions/) in data and a script that only decides when and for whom.
+- Looking every so often, at one player each time, from the cheapest question to the dearest.
+- Closing the encounter in <E n="apparition.expired" /> and looking at the reason.
+- A queue that serves one player each tick.
+- A wait for each player, in their own notes.
+- Stories, effects and a page in the journal, without code for them.
+
+If your idea fits this list, copy either of them and begin there.
+
+## What differs
+
+| | Odin | The Quiet Ring |
+|---|---|---|
+| When | at night, or in thick fog | only on clear nights, with 300 m of visibility |
+| Where | 30 to 60 m, wherever he can be made out | 16 to 32 m, on almost level ground |
+| Turns to look at you | yes | no, `facing` is `fixed` |
+| Companions | two ravens | none: the lanterns are part of the model |
+| Gives light | no | 12 m, warm and flickering |
+| What it rewards | having seen it | having kept still |
+| What it leaves | an effect | two pieces of beeswax |
+| Walking up | another gift | a punishment, only for whoever does it |
+| Comes back | after 72 hours of the world | after 48 |
+
+## The figure
+
+<File of="mods/elf_ring" path="data/ring.json" lines="1-17" mark="9,11,15" />
+
+The whole ring is **a single model** with a single skeleton: the seven staffs move with its bones. It is cheaper than seven figures, and they can never fall out of step.
+
+Line 15 is the light. Range, colour, strength, height and flicker: the game does the rest, shadows included. It has less slope and more room around it than Odin because a wide thing on a hillside is noticed at once.
+
+## Watching instead of waiting
+
+There is no *has kept still* event. This is the only new thing in the script:
+
+<File of="mods/elf_ring" path="scripts/main.lua" lines="25-41" mark="28,31,35,36" />
+
+- While there is no ring, it returns on the first line. **It costs nothing nearly all the time.**
+- When there is one, it looks twice a second, at **half** of the players each time. So each is looked at once a second, and each look is a second counted.
+- `moving` comes from <F n="players.get" />. The distance is compared squared, which saves a root.
+- The seconds add up. Whoever moves for a moment loses nothing: it only stops counting.
+
+It is the pattern for whatever the game does not announce: ask, seldom, and only while it matters.
+
+## A consequence that is not a gift
+
+<File of="mods/elf_ring" path="scripts/main.lua" lines="43-46" />
+
+Four lines. Whoever walks in gets an effect with `harmful`: for a quarter of an hour it is two degrees colder and less is found. It is given **on the spot** and not at the end, because here the cause and the effect have to be seen together.
+
+The ring ends for everybody. The cold is only for whoever broke it.
+
+## Giving something from a bag
+
+<File of="mods/elf_ring" path="scripts/main.lua" lines="48-56" mark="52,53" />
+
+Notice the order, which is **the other way round** from Odin. An effect always fits. Wax may not: <F n="inventory.give" /> returns `false` with a full bag. So it is given first, and the wait is written only if it arrived. Whoever has no room will have another night.
+
+This is the reason for the only permission that Odin does not have: <P n="inventory" />.
+
+## Which one to start from
+
+- **Odin**, if what matters is having been there: a sighting, an omen, somebody who watches.
+- **The Quiet Ring**, if what matters is what the player does meanwhile: keep still, keep near, stay silent, wait.
+- Neither, if there is no figure. Look at [the tutorials](/en/tutorials/) for scripts.
+
+Both can be installed at once. Up to six figures fit in a world, two for each mod, and the game shares out what each may do.
+
+## Take it apart
+
+- [The whole code](https://github.com/richardogcc/Utmark-Mods/tree/main/mods/elf_ring) and [its page](https://github.com/richardogcc/Utmark-Mods/blob/main/mods/elf_ring/README.md)
+- [The official package](https://github.com/richardogcc/Utmark-Mods/releases/tag/elf_ring-v1.0.0), or **Mods → Explore** in the Launcher
+- [The credits](https://github.com/richardogcc/Utmark-Mods/blob/main/mods/elf_ring/docs/CREDITS.md) and [the licence](https://github.com/richardogcc/Utmark-Mods/blob/main/mods/elf_ring/LICENSE.txt)

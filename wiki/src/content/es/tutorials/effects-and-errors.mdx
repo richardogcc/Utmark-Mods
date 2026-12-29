@@ -1,0 +1,77 @@
+---
+title: "Efectos, ajustes y errores"
+short: "Efectos y errores"
+text: "Trabajar con frío entumece las manos y comer las alivia. Cómo dar un efecto, dejar elegir a quien juega y no romperse cuando falta algo."
+needs: ["Tu primer script", "Comida, o saber qué es un efecto"]
+picture: "seasons-winter-forest"
+alt: "Bosque bajo la nieve"
+order: 10
+level: 3
+minutes: 35
+example: cold_hands
+---
+
+## Objetivo
+
+Unir datos y script: un estado descrito en un registro y un motivo para darlo y quitarlo, con un valor que puede cambiar quien juega.
+
+## 1. El efecto
+
+<File of="cold_hands" path="data/effects.json" />
+
+`harmful` lo marca como algo malo, y `stamina_regen_milli` a 700 hace que el aliento vuelva al 70 % de su ritmo. Sus dos textos están en `i18n`.
+
+## 2. Un ajuste
+
+<File of="cold_hands" path="lua.json" />
+
+`settings` crea una entrada en la página del mod en el Launcher, con sus límites y su descripción en cada idioma. El script la lee con <F n="mods.setting" />. Un cambio cuenta desde la sesión siguiente.
+
+## 3. El script
+
+<File of="cold_hands" path="scripts/main.lua" />
+
+- <E n="gather.reward" /> llega cuando alguien recolecta algo. <F n="survival.get" /> dice cómo está su cuerpo, en milésimas: un 35 % de calor son 35 000.
+- <F n="status.apply" /> da el efecto. Si ya lo tiene, su tiempo vuelve a empezar.
+- <E n="core:item.consumed" /> llega al comer o beber. Si llenó algo el estómago, el script busca el efecto en <F n="status.list" /> y lo quita.
+
+## 4. Tres maneras de fallar y qué hacer
+
+**Puede faltar la respuesta.** Muchas funciones devuelven `nil` cuando no hay nada que contar: el jugador se ha ido, el objeto no existe. Usar `nil` como si fuera una tabla es un error, y un error detiene el script hasta la sesión siguiente. Mira antes:
+
+```lua
+local body = utmark.survival.get(player)
+if not body then return end
+```
+
+**El juego puede negarse.** Lo que cambia algo devuelve `true` o `false`. Un `false` no es un error: no había sitio, no era el momento, era demasiado pronto. Decide qué hacer entonces, aunque solo sea anotarlo con <F n="log.info" />.
+
+**La llamada puede estar mal.** Un id desconocido, un valor fuera de rango o un permiso que falta sí detienen el script. Es un fallo del mod y se corrige en el mod. `validate` y `test` encuentran muchos antes de jugar.
+
+No hay `pcall`: los errores no se pueden capturar. Por eso compensa mirar antes.
+
+## 5. No todos los momentos valen
+
+Algunas funciones solo sirven dentro de ciertos eventos. Quitar un efecto se permite cuando el jugador actúa, y comer es uno de esos momentos. Cada [página de función](/es/lua/functions/) dice cuándo se puede llamar.
+
+## 6. Validación
+
+```sh
+utmark-mod validate cold_hands
+utmark-mod test cold_hands
+utmark-mod inspect cold_hands
+```
+
+`inspect` enseña lo que se leerá antes de autorizarlo y cuánto se gasta de cada límite.
+
+## Resultado esperado
+
+En invierno y mal abrigado, al recoger leña aparece *manos entumecidas* entre tus efectos. Comer cualquier cosa lo quita. Subir el ajuste hace que llegue antes.
+
+## Problemas habituales
+
+**Nunca llega.** Tienes calor. Sube el ajuste al 90 % en un mundo de pruebas.
+
+**`attempt to index a nil value`.** En algún sitio se usó una respuesta sin mirarla. El mensaje da la línea.
+
+**Cambiar el ajuste no hace nada.** Sal del mundo y vuelve a entrar.

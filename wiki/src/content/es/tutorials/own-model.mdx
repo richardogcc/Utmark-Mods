@@ -1,0 +1,81 @@
+---
+title: "Tu propio modelo en la mano"
+short: "Un modelo propio"
+text: "Un hacha de sílex con su propia forma: qué espera el juego de un modelo, cómo exportarlo desde Blender y cómo comprobarlo."
+needs: ["Materiales y herramientas", "Blender, solo si quieres hacer tu propia forma"]
+picture: "equipment-workshop"
+alt: "Herramientas sobre un banco de trabajo"
+order: 11
+level: 4
+minutes: 45
+example: own_hatchet
+---
+
+## Objetivo
+
+Darle a una herramienta su propia forma. El ejemplo trae un modelo terminado, así que puedes seguir los pasos sin dibujar nada.
+
+## 1. La herramienta
+
+<File of="own_hatchet" path="data/hatchet.json" />
+
+Aquí nada habla de un modelo. El juego busca un archivo **con el nombre del objeto** en la carpeta `models`: `own_hatchet:hatchet` es `models/hatchet.glb`.
+
+## 2. El permiso
+
+<File of="own_hatchet" path="lua.json" />
+
+Los modelos viajan con la parte de script de un mod, así que hace falta un `lua.json` con el permiso `models`. El ámbito es `shared` porque la forma se ve en el equipo de cada persona y la herramienta pertenece al mundo.
+
+<File of="own_hatchet" path="scripts/main.lua" />
+
+El script solo deja una nota si la forma no se cargó. En ese caso se ve un hacha corriente que corta igual de bien. Nadie se queda sin herramienta por culpa de un dibujo.
+
+## 3. Haz tu propia forma
+
+En Blender:
+
+1. Trabaja en **metros**. Un hacha de mano real mide unos 40 cm.
+2. Pon el **origen** donde agarra la mano. El mango sube por **+Z**.
+3. Únelo todo en **una sola malla**, sin esqueleto y con cuatro materiales como mucho.
+4. Aplica la escala y la rotación (`Ctrl+A`).
+5. Empaqueta las imágenes en el archivo: PNG de hasta 512 píxeles por lado.
+6. Exporta con **Archivo → Exportar → glTF 2.0**, formato **glTF Binary (.glb)**, con **+Y Up** marcado.
+
+| Límite | Como mucho |
+|---|---|
+| Archivo | 2 MiB |
+| Vértices | 8192 |
+| Materiales | 4 |
+| Lado de una imagen | 512 píxeles |
+| Alcance de la forma desde el agarre | 1 metro |
+
+## 4. Que parezca de aquí
+
+Las cosas de Utmark se han usado. Una hoja nueva, limpia y simétrica destaca por lo que no debe. Los filos gastados, las marcas de la mano y un mango que no es del todo recto ayudan más que el detalle añadido. Guarda la fuente del modelo **fuera** de la carpeta del mod: solo viaja lo que lee el juego.
+
+## 5. Validación
+
+```sh
+utmark-mod validate own_hatchet
+utmark-mod inspect own_hatchet
+python3 media.py own_hatchet
+```
+
+La última orden está en el SDK y mira modelos y sonidos uno por uno. Es opcional.
+
+## Resultado esperado
+
+Haces el hacha a mano con un palo, dos sílex y una cuerda. En la mano tiene su propia forma, en primera persona y a ojos de los demás.
+
+## Problemas habituales
+
+**Se ve el hacha corriente.** El archivo no lleva el nombre del objeto, o el script no está autorizado.
+
+**Está tumbada o apunta hacia atrás.** El mango no iba por +Z al exportar, o no se aplicó la rotación.
+
+**Es enorme o diminuta.** No se aplicó la escala.
+
+## Qué más se puede hacer y qué no
+
+Un mod puede traer formas para **lo que se lleva en la mano** y para las figuras de las [apariciones](/es/tutorials/an-apparition/). Las piezas de construcción, los animales y la ropa usan las formas del juego: hoy sus modelos no se pueden sustituir.

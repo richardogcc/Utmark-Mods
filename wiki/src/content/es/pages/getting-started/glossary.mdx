@@ -1,0 +1,69 @@
+---
+title: "Glosario"
+short: "Glosario"
+text: "Las palabras que salen continuamente en estas páginas, en una frase cada una."
+order: 6
+section: start
+---
+
+## Del mod
+
+**Paquete** (*pack*): una carpeta con un `pack.json`. El propio juego es un paquete, `core`. Un mod es un paquete con un `mod.json`.
+
+**Registro**: una lista de valores con nombre que describe una cosa, como un objeto o una receta.
+
+**Tipo**: lo que es un registro. `core:item`, `core:recipe`, `core:effect`.
+
+**Id**: el nombre de un registro para el juego, `dueño:nombre`.
+
+**Clave**: el nombre de un texto, que se busca en el idioma de quien juega.
+
+**Sustitución** (*override*): un registro que ocupa el lugar del de otro paquete con el mismo id.
+
+**`.utmod`**: un mod cerrado en un archivo. **`.utprofile`**: una lista de mods, sin los mods.
+
+**Huella**: un número largo que se calcula a partir del contenido. Si cambia una letra, cambia.
+
+**Perfil**: en el Launcher, la lista de mods con la que empiezan los mundos nuevos.
+
+**Catálogo**: la lista firmada de mods revisados que enseña *Explorar*.
+
+## Del script
+
+**Lua**: el lenguaje de los scripts, pequeño y muy usado en juegos.
+
+**Evento**: el aviso de que ha ocurrido algo. El script se apunta y el juego lo llama.
+
+**Server, client, shared**: dónde se ejecuta un script. Con el mundo, en el equipo de cada persona o en los dos sitios.
+
+**Permiso**: algo que un script solo puede hacer si quien juega lo acepta.
+
+**Tick**: un paso de la simulación. Hay 30 en un segundo.
+
+**Presupuesto**: cuánto puede hacer un script en un tick.
+
+**Almacenamiento** (*storage*): las notas de un script, que se guardan con el mundo o con el personaje.
+
+**Revisión**: el número de la forma de esas notas. **Migración**: pasarlas a una nueva.
+
+## Del juego
+
+**Tiempo del mundo**: un día dura 40 minutos de juego, es decir, va 36 veces más deprisa. Lo usan los cultivos, lo que se estropea y las estaciones.
+
+**Tiempo de juego**: el del reloj de la pared. Lo usan los fuegos, la cocina y los efectos.
+
+**Mili, milésimas**: muchos números se escriben multiplicados por mil para no usar decimales. `1150` es 1,15 veces. `mm` son milímetros y `mc`, milésimas de grado.
+
+**Puesto** (*station*): dónde se hace una receta: a mano, en un banco de trabajo, en un fuego o en una forja.
+
+**Pieza**: cada cosa que se construye.
+
+**Productor**: un trabajo lento que una pieza hace sola, como secar o crecer.
+
+**Plato** (*dish*): lo que se cocina al fuego. **Alimento** (*food*): lo que hace comer algo.
+
+**Mercancía** (*ware*): lo que un asentamiento compra o vende. **Encargo** (*errand*): algo que alguien te pide que lleves.
+
+**Aparición**: una figura de un mod que está en un sitio durante un rato.
+
+**Relato** (*story*): un texto breve que aparece en pantalla en un momento importante.

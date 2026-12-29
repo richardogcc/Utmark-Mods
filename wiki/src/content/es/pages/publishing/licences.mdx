@@ -1,0 +1,54 @@
+---
+title: "Licencias y recursos"
+short: "Licencias y recursos"
+text: "Qué puedes meter en un mod, qué no, y cómo decir de dónde sale cada cosa."
+order: 4
+section: publish
+---
+
+Todo lo que viaja en el paquete debe ser tuyo o tener una licencia que permita a otros redistribuirlo. *Lo encontré en internet* no es una licencia.
+
+## Sirven para un mod
+
+| Para | Licencias |
+|---|---|
+| Modelos, sonidos, imágenes, datos, textos | CC0 1.0, CC BY 4.0 |
+| Scripts | CC0 1.0, MIT, Apache 2.0 |
+
+Con CC BY hay que nombrar la autoría. Con CC0 no es obligatorio, pero hazlo: ayuda a quien venga después a encontrar la fuente.
+
+## No sirven
+
+- Licencias que no permiten redistribuir o modificar (las que llevan **ND**).
+- Archivos sacados de otros juegos, películas o marcas, aunque estén cambiados.
+- Música sin sus derechos.
+- Nada cuyo origen no conozcas.
+
+## Hecho con una herramienta generativa
+
+Se puede enviar. Di **cuál** en los créditos y asegúrate de que sus condiciones te dejan compartir el resultado.
+
+## Los de Utmark
+
+Los modelos, texturas y sonidos del juego no son CC0. Tu mod puede **nombrarlos**, como con `core:stone_axe` o `icons/effects/road_bundle.png`, y el juego los pone. No puede llevar copias.
+
+## Cómo se escribe
+
+- **`mod.json`** nombra la licencia en `license`, con su nombre corto: `CC0-1.0`, `CC-BY-4.0`, `MIT`.
+- **`LICENSE.txt`** lleva el texto entero.
+- **`docs/CREDITS.md`** tiene una fila por cada parte hecha por otras personas:
+
+```text file="docs/CREDITS.md"
+| Parte | Hecha a partir de | De | Licencia |
+| --- | --- | --- | --- |
+| sounds/bell.ogg | la dirección de la grabación, cortada y limpia | su autoría | CC0 1.0 |
+| models/lantern.glb | hecho para este mod en Blender | tú | CC BY 4.0 |
+```
+
+Guarda la dirección el día que descargues algo. Encontrarla seis meses después lleva más tiempo que hacer el mod. Los [créditos de Odín entre la niebla](https://github.com/richardogcc/Utmark-Mods/blob/main/mods/odin_mist/docs/CREDITS.es.md) son un ejemplo real.
+
+## Tus derechos
+
+Los conservas. Al enviar tu mod permites que este repositorio lo distribuya con la licencia que nombra. Si hay algo tuyo sin permiso en el mod de otra persona, abre una [incidencia](https://github.com/richardogcc/Utmark-Mods/issues/new/choose).
+
+<Note>Esta página explica las normas del catálogo. No es asesoramiento legal.</Note>

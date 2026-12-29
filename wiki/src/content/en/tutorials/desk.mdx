@@ -1,0 +1,107 @@
+---
+title: "Set up your desk"
+short: "Your desk"
+text: "What a mod is, which tools you need, and an editor that completes the names of Utmark as you write."
+needs: ["Utmark installed with the Launcher", "A computer with macOS on Apple silicon, or Windows 10 or 11", "No experience in programming"]
+order: 1
+level: 1
+minutes: 25
+---
+
+## Goal
+
+At the end you have the game's own checking tool answering in a terminal, an editor that knows every function of Utmark, and a folder where your mods will live. Nothing is compiled, and you do not need the source of the game.
+
+## What a mod is
+
+A mod is a **folder of text files**, with pictures, models and sounds if it wants them. Most of what Utmark contains is described the same way: an axe, a recipe or a kind of weather is a **record**, a list of named values. A mod adds records of its own, and may carry a script in **Lua**, a small language, for what data cannot say.
+
+When it is ready, the folder is closed into a single file that ends in `.utmod`. That is what players install.
+
+## 1. Find the tool
+
+`utmark-mod` comes with the game. In the Launcher choose **Tools → Open a folder → Game**.
+
+- On **Windows** it is `utmark-mod.exe`, in that very folder.
+- On a **Mac** it is inside the application: `Utmark.app/Contents/MacOS/utmark-mod`.
+
+Open a terminal (Terminal on a Mac, PowerShell on Windows). Drag the file onto the window and press Enter. If it prints a list of what it can do, it works.
+
+## 2. Give it a short name
+
+Writing the whole path each time is tiring. Tell the terminal once where the folder is, putting your own path in place of the one here:
+
+```sh file="macOS"
+echo 'export PATH="$PATH:/THE/FOLDER/Utmark.app/Contents/MacOS"' >> ~/.zshrc
+```
+
+```powershell file="Windows"
+[Environment]::SetEnvironmentVariable("Path", $env:Path + ";C:\THE\FOLDER", "User")
+```
+
+Close the terminal, open another and type `utmark-mod`. From here on every tutorial writes it like that.
+
+<Note>With a game installed by the Launcher the tool finds the game by itself. If you keep it somewhere else, add `--game FOLDER` to the commands, where `FOLDER` is the one that contains `content`.</Note>
+
+## 3. Bring the SDK
+
+The kit for mod makers is in [Utmark-Mods](https://github.com/richardogcc/Utmark-Mods). Press **Code → Download ZIP** and unpack it, or clone it if you use Git. Inside, `sdk/lua` has the examples, the descriptions for editors and a small checker of models and sounds.
+
+## 4. Prepare Visual Studio Code
+
+Any text editor will do. [Visual Studio Code](https://code.visualstudio.com) is free and can help more:
+
+1. Install it and open it.
+2. In **Extensions**, search for **Lua** by *sumneko* (its other name is Lua Language Server) and install it.
+3. Choose **File → Open Folder** and open `sdk/lua`.
+
+The folder already holds a `.luarc.json` that points to `types/utmark.lua`, a description of all the functions. It also turns off the Lua libraries that the game does not have, so the editor will not offer them.
+
+Try it. Make a file `try.lua`, write `utmark.players.` and wait: the list of functions appears, each with its explanation. Delete the file afterwards.
+
+## 5. Help for the data files
+
+The other half of a mod is JSON. Create `sdk/lua/.vscode/settings.json` with this:
+
+```json file=".vscode/settings.json"
+{
+  "json.schemas": [
+    { "fileMatch": ["**/data/*.json"], "url": "./schemas/data.schema.json" },
+    { "fileMatch": ["**/pack.json"], "url": "./schemas/pack.schema.json" },
+    { "fileMatch": ["**/mod.json"], "url": "./schemas/mod.schema.json" },
+    { "fileMatch": ["**/lua.json"], "url": "./schemas/lua.schema.json" }
+  ]
+}
+```
+
+Now the editor names the fields of each record, and underlines a value that does not fit. If your game is newer than the kit, `utmark-mod schema schemas` writes the description of the data that your game knows.
+
+## 6. A place for your mods
+
+Make a folder `my_mods` inside `sdk/lua`. Working there keeps the help of the editor on. A mod folder looks like this:
+
+```text
+my_mods/
+  first_item/
+    pack.json        what the game reads: id, version, what it needs
+    mod.json         what people read: name, author, licence
+    data/            its records
+    i18n/en.json     its texts in English
+    i18n/es.json     its texts in Spanish
+    lua.json         only if it has a script: what the script asks for
+    scripts/         only if it has a script
+    media/           its icon, cover and pictures
+```
+
+## Expected result
+
+- `utmark-mod` answers in a new terminal.
+- Writing `utmark.` in a `.lua` file brings up a list.
+
+## Common problems
+
+**`command not found`, or the name is not recognised.** The terminal was open before you changed the path, or the path is not the one of the folder that contains the tool. Open another terminal and check the folder.
+
+**The Mac says that the program cannot be opened.** Open the game once from the Launcher first. If the notice comes back, allow it in System Settings, Privacy and Security.
+
+**The editor offers nothing.** You opened a folder other than `sdk/lua`, so it does not see `.luarc.json`. Open that one.

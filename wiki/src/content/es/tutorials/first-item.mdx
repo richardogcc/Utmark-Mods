@@ -1,0 +1,100 @@
+---
+title: "Tu primer objeto"
+short: "Tu primer objeto"
+text: "Una cuchara de madera con su receta y su nombre en dos idiomas, desde una carpeta vacía hasta tu bolsa en el juego."
+needs: ["La mesa de trabajo del tutorial anterior"]
+order: 2
+level: 1
+minutes: 30
+example: first_item
+---
+
+## Objetivo
+
+Un mod que añade un objeto y la receta para hacerlo. Es pequeño a propósito: todos los mods mayores repiten estos mismos pasos.
+
+## 1. Crea la carpeta
+
+Ve en la terminal a tu carpeta de mods y pide un comienzo a la herramienta:
+
+```sh
+utmark-mod create first_item --with item,recipe
+```
+
+`first_item` es el **id** de tu mod. Usa minúsculas sin tildes, cifras y `_`, forma parte del nombre de todo lo que hay dentro y no puede cambiar una vez publicado. La herramienta llena la carpeta con un pequeño ejemplo. Sustituye cada archivo por el que se enseña aquí.
+
+## 2. Preséntalo al juego
+
+<File of="first_item" path="pack.json" />
+
+- `version` tiene tres números. Súbela cada vez que compartas un cambio.
+- `affects` dice qué toca el mod: `simulation` es el mundo y sus reglas; `presentation`, lo que se ve y se lee.
+- `dependencies` nombra otros paquetes. Todo mod necesita `core`, el propio juego.
+
+## 3. Preséntalo a la gente
+
+<File of="first_item" path="mod.json" />
+
+Es lo que enseña el Launcher. `multiplayer` es `required` porque un objeto nuevo forma parte del mundo: quienes jueguen en la misma partida necesitan el mod.
+
+## 4. Describe el objeto
+
+<File of="first_item" path="data/items.json" />
+
+El nombre de fuera, `core:item`, dice de qué tipo son los registros que siguen. Cada uno va entre llaves, y su `id` empieza por el id de tu mod y dos puntos. Así nunca puede chocar con la cuchara de otra persona.
+
+`name` y `description` no son los textos, sino **claves**. Los textos viven aparte para que cada cual lea en su idioma. La [página de los objetos](/es/reference/items/) enumera los demás campos, como <K k="item" f="stack_max" />.
+
+<Note>Un mod todavía no puede traer su propia imagen para la bolsa. El juego dibuja una ficha con las primeras letras del nombre. La página del mod en el Launcher sí enseña tus imágenes.</Note>
+
+## 5. Di cómo se hace
+
+<File of="first_item" path="data/recipes.json" />
+
+Un palo del juego, <R id="stick" kind="item" />, se convierte en una cuchara. `station` es `none`, así que se hace a mano en cualquier sitio. `ticks` es el tiempo del trabajo: 30 son un segundo, de modo que tarda cuatro.
+
+¿Buscas el id de algo? La [enciclopedia](/es/reference/) los tiene todos, cada uno con un botón para copiarlo.
+
+## 6. Escribe los textos
+
+<File of="first_item" path="i18n/en.json" />
+
+<File of="first_item" path="i18n/es.json" />
+
+Los dos archivos tienen las mismas claves. El inglés debe estar completo, porque es lo que aparece donde falta una traducción.
+
+## 7. Compruébalo
+
+```sh
+utmark-mod validate first_item
+```
+
+```text
+first_item 0.1.0: 6 files, 1242 bytes. The package is right.
+The game loads it: 2 things of its own.
+```
+
+La herramienta responde en inglés. La segunda línea es la importante: las reglas reales del juego han leído tus registros y han encontrado dos cosas propias. Si algo está mal, nombra el archivo y el campo.
+
+## 8. Ciérralo e instálalo
+
+```sh
+utmark-mod package first_item first_item.utmod
+```
+
+1. En el Launcher abre **Mods → Instalación manual** y elige `first_item.utmod`.
+2. Instálalo en un **perfil nuevo**, para que tus partidas se queden como están.
+3. Pon ese perfil en uso, pulsa **Jugar** y crea un **mundo nuevo**. Un mod con objetos tiene que estar desde el principio del mundo.
+4. Recoge un palo y abre la lista de fabricación.
+
+## Resultado esperado
+
+*Cuchara de madera* está en la lista de fabricación, pide un palo y cuatro segundos, y acaba en tu bolsa con su descripción. Cambia el idioma del juego y el nombre cambiará con él.
+
+## Problemas habituales
+
+**`it is not a JSON object`.** Falta una coma, una comilla o una llave. El editor señala el sitio.
+
+**`i18n key '…' has no English text`.** La clave del registro y la de `i18n/en.json` se diferencian en una letra.
+
+**La receta no está en la lista.** El mundo se creó antes de instalar el mod, o con otro perfil. Crea uno nuevo.

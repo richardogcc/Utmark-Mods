@@ -1,0 +1,62 @@
+---
+title: "Comida que hace algo"
+short: "Comida"
+text: "Una masa, un bizcocho que se hace al fuego y puede quemarse, y un efecto que dura un rato después de comerlo."
+needs: ["Materiales y herramientas"]
+picture: "survival-hearth-at-dusk"
+alt: "Un hogar al anochecer con comida al fuego"
+order: 4
+level: 2
+minutes: 35
+example: berry_cake
+---
+
+## Objetivo
+
+Seguir un alimento de la mano al cuerpo: ingredientes, masa, fuego, hambre y efecto. Hacen falta cinco tipos de registro, cada uno con un solo trabajo.
+
+<Flow label="De las bayas al efecto" steps="Masa::una receta, a mano|Bizcocho::un plato, al fuego|Comer::un alimento, lo que llena|Un día largo::un efecto, 15 minutos" />
+
+## 1. Dos objetos que se estropean
+
+<File of="berry_cake" path="data/items.json" />
+
+<K k="item" f="fresh_hours" /> cuenta horas **del mundo** dentro de una bolsa en verano, y <K k="item" f="spoils_to" /> es lo que queda después. Un día del mundo dura 40 minutos de juego, así que la masa aguanta 80 minutos y el bizcocho, diez días del mundo. Merece la pena cocerlo.
+
+## 2. Mezclar, cocer, comer y notar
+
+<File of="berry_cake" path="data/cooking.json" />
+
+**La receta** convierte harina y bayas en masa, a mano.
+
+**El plato** (`core:dish`) no es una receta. Se hace en un fuego encendido y con un utensilio: aquí, un espetón, `spit`. Tarda `seconds`, y desde ese momento hay `burn_s` segundos para retirarlo antes de que se pierda. Son segundos de juego.
+
+**El alimento** (`core:food`) dice qué ocurre al comer el objeto. Los números son milésimas de unidad, y una barra llena son 100 000: este bizcocho llena el 26 % del hambre, el 2 % de la sed y devuelve un 3 % de salud. Nombra su efecto en `effect`.
+
+**El efecto** dura 900 segundos y hace que el aliento vuelva un 15 % más deprisa: `1150` milésimas son 1,15 veces. `refresh` significa que un segundo trozo vuelve a empezar la cuenta en vez de sumarse.
+
+Compáralo con lo que cocina el juego:
+
+<Table k="food" f="satiety,health,hydration" ids="food.cooked_meat,food.flatbread,food.berries" />
+
+## 3. Su icono
+
+`icons/effects/well_fed.png` es una imagen del juego. Un efecto puede usar cualquiera de las que se ven en las [páginas de efectos](/es/reference/effects/).
+
+## 4. Validación
+
+```sh
+utmark-mod validate berry_cake
+```
+
+## Resultado esperado
+
+Con harina y cuatro bayas haces una masa. Junto a un fuego encendido con sitio en el espetón, el bizcocho aparece entre los platos. Al comerlo suben las barras y *un día largo* se ve entre tus efectos durante un cuarto de hora. Si lo olvidas en el fuego, se quema.
+
+## Problemas habituales
+
+**El bizcocho no está entre los platos.** El fuego tiene que estar encendido y tener el utensilio adecuado, y la masa, en tu bolsa.
+
+**Se puede cocinar pero no comer.** Falta el registro `core:food`, o su `item` no es el bizcocho.
+
+**El efecto dura menos de lo esperado.** `duration_s` está en segundos de juego, no del mundo.

@@ -1,0 +1,81 @@
+---
+title: "Your own model in the hand"
+short: "A model of your own"
+text: "A flint hatchet with its own shape: what the game expects of a model, how to export it from Blender and how to check it."
+needs: ["Materials and tools", "Blender, only if you want to make your own shape"]
+picture: "equipment-workshop"
+alt: "Tools on a workbench"
+order: 11
+level: 4
+minutes: 45
+example: own_hatchet
+---
+
+## Goal
+
+Give a tool its own shape. The example comes with a finished model, so you can follow the steps without drawing anything.
+
+## 1. The tool
+
+<File of="own_hatchet" path="data/hatchet.json" />
+
+Nothing here speaks of a model. The game looks for a file **with the name of the item** in the `models` folder: `own_hatchet:hatchet` is `models/hatchet.glb`.
+
+## 2. The permission
+
+<File of="own_hatchet" path="lua.json" />
+
+Models travel with the script side of a mod, so a `lua.json` with the permission `models` is needed. `shared` is the scope because the shape is seen on each player's machine and the tool belongs to the world.
+
+<File of="own_hatchet" path="scripts/main.lua" />
+
+The script only leaves a note if the shape did not load. In that case the player holds a stock axe that cuts just as well. Nobody is left without a tool because of a drawing.
+
+## 3. Making your own shape
+
+In Blender:
+
+1. Work in **metres**. A real hatchet is some 40 cm long.
+2. Put the **origin** where the hand grips. The haft goes up along **+Z**.
+3. Join everything into **one mesh**, with no skeleton, and up to four materials.
+4. Apply the scale and the rotation (`Ctrl+A`).
+5. Pack the pictures in the file: PNG of up to 512 pixels a side.
+6. Export with **File → Export → glTF 2.0**, format **glTF Binary (.glb)**, with **+Y Up** ticked.
+
+| Limit | At most |
+|---|---|
+| File | 2 MiB |
+| Vertices | 8192 |
+| Materials | 4 |
+| Side of a picture | 512 pixels |
+| Reach of the shape from the grip | 1 metre |
+
+## 4. Make it belong
+
+The things of Utmark have been used. A new, clean, symmetrical blade stands out for the wrong reasons. Worn edges, hand marks and a haft that is not quite straight help more than extra detail. Keep the source of the model **outside** the mod folder: only what the game reads travels.
+
+## 5. Validation
+
+```sh
+utmark-mod validate own_hatchet
+utmark-mod inspect own_hatchet
+python3 media.py own_hatchet
+```
+
+The last one is in the SDK and looks at models and sounds one by one. It is optional.
+
+## Expected result
+
+You make the hatchet by hand with a stick, two flints and a cord. In the hand it has its own shape, in the first person and seen by others.
+
+## Common problems
+
+**The stock axe is shown.** The file does not have the name of the item, or the script is not allowed.
+
+**It lies down or points backwards.** The haft was not along +Z when exporting, or the rotation was not applied.
+
+**It is huge or tiny.** The scale was not applied.
+
+## What else can and cannot be done
+
+A mod can bring shapes for **what is held in the hand** and for the figures of [apparitions](/en/tutorials/an-apparition/). Building pieces, animals and clothes use the shapes of the game: their models cannot be replaced today.

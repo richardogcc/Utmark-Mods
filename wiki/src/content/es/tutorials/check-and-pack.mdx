@@ -1,0 +1,101 @@
+---
+title: "Comprobar, probar y empaquetar"
+short: "Comprobar y empaquetar"
+text: "De una carpeta que funciona en tu equipo a un archivo que puedes darle a cualquiera, con cada herramienta en su sitio."
+needs: ["Cualquier mod terminado. Aquí, el del tutorial anterior"]
+picture: "mods-page-es"
+alt: "La página de un mod en el Launcher"
+order: 15
+level: 5
+minutes: 30
+example: night_lantern
+---
+
+## Objetivo
+
+Una costumbre ordenada para antes de compartir. Cada orden encuentra un tipo distinto de fallo, y van de la más rápida a la más lenta.
+
+| Orden | Qué encuentra |
+|---|---|
+| `validate` | archivos, campos, referencias, modelos, sonidos y sintaxis |
+| `test` | un script que se rompe al arrancar |
+| `try` | figuras sin sitio, relatos sin contar, gasto excesivo |
+| `inspect` | lo cerca que está de cada límite y el primer juego que lo ejecuta |
+
+## 1. Lo que lee el juego
+
+```sh
+utmark-mod validate night_lantern
+```
+
+Una **nota** (`note`) avisa y deja pasar. Por ejemplo, se usa una función sin su permiso. Hazle caso: cuando el script llegue ahí, se detendrá.
+
+## 2. El arranque
+
+```sh
+utmark-mod test night_lantern
+```
+
+Responde con el estado del script. `"active":true` y un `error` vacío es lo que buscas. El número largo de la primera línea es la **huella** del mod: cambia con que cambie una letra.
+
+Mientras escribes, `utmark-mod dev night_lantern` se queda abierto y lo vuelve a arrancar cada vez que pulsas Intro. Con `q` se sale.
+
+## 3. Un mundo para tirar
+
+```sh
+utmark-mod try night_lantern --time 22:00 --weather fog --seconds 60
+```
+
+No toca ninguno de tus mundos. No puede elegir en una tarjeta, escribir en el chat ni fabricar: eso queda para el juego.
+
+## 4. Depurar en el juego
+
+- <F n="log.info" /> escribe en el registro. Anota **por qué** decidió no hacer algo, no solo lo que hizo.
+- La página del mod en el Launcher enseña el último error con su línea y lo que el juego rechazó.
+- Un cambio cada vez. Si dejan de funcionar dos cosas, deshaz una.
+- Si el juego no arranca con un mod, ábrelo con `--no-lua`, que conserva los datos y detiene los scripts, o con `--no-mods`.
+
+[Problemas habituales](https://github.com/richardogcc/Utmark-Mods/blob/main/sdk/lua/Troubleshooting.es.md) traduce cada mensaje en lo que hay que hacer.
+
+## 5. Lo que viaja con él
+
+Antes de cerrar la carpeta añade lo que necesitará la siguiente persona: un `README.md`, un `LICENSE.txt` con la licencia y `docs/CREDITS.md` con la procedencia de cada modelo, sonido e imagen. Saca fuentes, copias y notas.
+
+## 6. Ciérralo
+
+```sh
+utmark-mod package night_lantern night_lantern.utmod
+utmark-mod inspect night_lantern.utmod
+```
+
+```text
+name          Night lantern
+id            night_lantern 0.1.0
+for Utmark    >=0.2.0
+needs Utmark  0.2.0-alpha.27 or later
+changes       the world: everyone in a game needs it
+asks for      Lua apparitions
+…
+```
+
+Empaquetar dos veces lo mismo da la misma huella. Quien lo reciba puede comprobar que nadie lo ha cambiado por el camino.
+
+## 7. La última prueba es con el archivo
+
+```sh
+utmark-mod try night_lantern.utmod --time 22:00
+```
+
+Después instálalo a mano en un perfil **nuevo**, empieza un mundo **nuevo** y juega media hora. Quítalo del perfil y mira qué pasa con ese mundo.
+
+## Resultado esperado
+
+Un `.utmod` que ha pasado por las cuatro órdenes y por tus manos.
+
+## Problemas habituales
+
+**`a mod cannot hold this file`.** Hay un archivo de un tipo que no viaja, a menudo la fuente de un modelo. Sácalo de la carpeta.
+
+**Funciona desde la carpeta pero no desde el archivo.** Un nombre con mayúsculas o un espacio. Usa minúsculas, cifras y `_`.
+
+**Alguien no puede entrar en tu partida.** No tiene el mismo archivo. Comparad la huella.

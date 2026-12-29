@@ -1,0 +1,88 @@
+---
+title: "An apparition"
+short: "An apparition"
+text: "Some nights, somebody with a lantern stands among the trees. A figure with movement, sound that comes from its place and a light that flickers."
+needs: ["Timers and memory", "Asking the world"]
+picture: "mod-odin-mist-night"
+alt: "A tall figure in the night, from the official mod Odin Among the Mist"
+order: 12
+level: 4
+minutes: 50
+example: lantern_light
+---
+
+## Goal
+
+A figure that appears by night near a player, hums, lights what is round it and goes when somebody comes close. The picture above is from an [official mod](/en/mods/odin-mist/) built on these same pieces.
+
+## 1. Who does what
+
+You describe the figure and decide **when** to ask for it. The game finds a fit place in sight, keeps it off water and buildings, moves it, sounds it, takes it away and remembers how long until the next.
+
+<Flow label="Life of an apparition" steps="Waiting::the script asks|Appearing::it fades in|There::sound, light, turning|Fading::somebody came, or time is up|Gone::the wait begins" />
+
+## 2. The figure
+
+<File of="lantern_light" path="data/visitor.json" />
+
+- `max_seconds` is the longest it stays. `vanish_within_m` makes it go when somebody is that near, and `vanish_beyond_m` when nobody is that close any more.
+- `clip_appear` and `clip_idle` are the names of two movements in the model.
+- `clear_m` asks for open ground around it, and `facing: nearest` makes it turn to the nearest player.
+- `cooldown_hours` is counted in hours of the world and is saved.
+- The sound comes from where it stands and is lost at `sound_range_m`. The light has a range, a colour, a height and a flicker.
+
+All the other fields are on the [apparitions page](/en/reference/apparitions/).
+
+## 3. When it comes
+
+<File of="lantern_light" path="scripts/main.lua" />
+
+Every 20 seconds the script looks at **one** player. The order of the questions is not chance: from the cheapest to the dearest, and at the first *no* it stops.
+
+1. Is it still waiting? <F n="apparitions.cooldown" />
+2. Is there anybody, and are they awake?
+3. Is it night where they are? <F n="world.air" />
+4. Is it tonight's luck? <F n="random.chance" /> draws with the seed of the world and a name of yours, so that the server decides and everybody agrees.
+5. Then <F n="apparitions.spawn_near" />, between 14 and 30 metres.
+
+When there is no place, <E n="apparition.rejected" /> tells why. It is not a fault: another night will do.
+
+## 4. Watch it without waiting for the night
+
+```sh
+utmark-mod validate lantern_light
+utmark-mod try lantern_light --time 22:00 --seconds 60
+```
+
+```text
+lantern_light:visitor, left alone
+     2.3 s  lantern_light:visitor appearing, 17 m away
+     4.8 s  lantern_light:visitor there, 17 m away
+    39.3 s  lantern_light:visitor fading, 17 m away
+    42.3 s  it is gone
+
+lantern_light:visitor, walked up to
+    …
+    57.8 s  the player walks up to it
+    58.0 s  lantern_light:visitor fading, 2 m away
+```
+
+`try` puts each figure in the world twice, once left alone and once walked up to. To see it with your eyes, put the *chance* setting at 1000 and wait for night in a world for trying. A host with the admin panel can also call it from the Events page.
+
+## 5. Your own figure
+
+A `.glb` with the feet at height 0 and the front towards **+Z in the file**, in metres. It may have a skeleton of up to 64 bones and 8 movements, which take the names of the actions in Blender. The sound is a mono `.ogg` or a 16-bit `.wav`. `utmark-mod inspect` puts each one beside its limit, and the [limits page](/en/lua/limits/) has them all.
+
+## Expected result
+
+One night, among the trees, a point of warm light and a hum. On walking up it fades, and does not return until the next day of the world at the earliest.
+
+## Common problems
+
+**`no_place` again and again.** The wood is dense or you are by the water. Lower `clear_m` or widen the distances.
+
+**`has no clip`.** The name in the record is not the one in the model. The message gives the ones it does have.
+
+**It is seen but not heard.** The sound is in stereo, or you are farther than `sound_range_m`.
+
+Two figures of a mod can be in the world at once, and six in all.

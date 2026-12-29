@@ -1,0 +1,84 @@
+---
+title: "A whole encounter"
+short: "A whole encounter"
+text: "The visitor with the lantern now leaves something behind: warmth, a story, a page in the journal and a wait of its own for each player."
+needs: ["An apparition", "Timers and memory"]
+picture: "mod-odin-mist-woods"
+alt: "A figure among the trees, from the official mod Odin Among the Mist"
+order: 14
+level: 4
+minutes: 60
+example: night_lantern
+---
+
+## Goal
+
+Turn a figure into an encounter. It is the same shape as the official mods, on a smaller scale: something happens, the player decides, and there is a consequence that the game's own systems feel.
+
+## 1. What it leaves
+
+<File of="night_lantern" path="data/gift.json" />
+
+- **An effect** touches two systems at once: the cold (`warmth_mc`, two degrees) and the breath. That is a *systemic* consequence: nobody wrote what will happen in a blizzard, but it will help.
+- **A story** is the text that appears on screen, in the language of each player, with a tone and a rune.
+- **An achievement**, hidden and in a group called `journal_` plus the id of the mod, becomes a page of the journal. It is noted by itself when the story is told.
+
+## 2. The script
+
+<File of="night_lantern" path="scripts/main.lua" />
+
+The first part is that of the [previous tutorial](/en/tutorials/an-apparition/). What is new is below.
+
+## 3. Everybody who saw it
+
+<E n="apparition.approached" /> names one player, the nearest. If there were three, two would be left with nothing for having let the brave one go first. That is why the script notes who saw it in <E n="apparition.visible" /> and shares out at the end, in <E n="apparition.expired" />.
+
+`e.reason` says how it ended. Only `approached` brings the gift: if it left because nobody came, there is none.
+
+Before giving, it looks whether each is still there. Writing the notes of somebody who has left is an error.
+
+## 4. First the note, then the gift
+
+```lua part
+u.storage.set("next_ms", now + 3 * DAY_MS, player)
+u.status.apply(player, "night_lantern:warmed")
+u.ui.story(player, "met")
+```
+
+The order matters. If something stops half-way, the worst that can happen is that somebody goes without. The other way round, they could collect twice.
+
+The wait is measured with <F n="time.calendar" />, which is the clock of the world and does not start again when the game is closed.
+
+## 5. What it costs
+
+- One look every 20 seconds, at one player. With ten players it costs the same.
+- What changes the game is limited to 8 changes in a tick. Here each player uses two or three, so with more than two or three players at once some would go without. The official mods hand out to **one player a tick** with a queue: look at `hand` in [Odin](/en/mods/odin-mist/).
+- Tables empty themselves: `seen[e.id] = nil` when it ends.
+
+`utmark-mod inspect` compares with the limits, and `try` says what was spent.
+
+## 6. Working with other mods
+
+Nothing here steps on anybody. Its records have their own names, its random draws have their own key, and the game shares out the figures between mods. The effect adds to those of others because it does not belong to the same `group`.
+
+## 7. Validation
+
+```sh
+utmark-mod validate night_lantern
+utmark-mod try night_lantern --time 22:00 --seconds 60
+utmark-mod inspect night_lantern
+```
+
+Try also what goes wrong: walk away half-way, save while it is there, have somebody join late, fall asleep.
+
+## Expected result
+
+On walking up to the light it fades, a story appears and the cold bites less for half an hour. The journal has a new page. Meeting it again the next day leaves nothing until three days of the world have passed.
+
+## Common problems
+
+**The story is not told.** Another one was on screen: they wait a few seconds between one and the next. In `try` you will see it as a refusal.
+
+**The page is not in the journal.** The group does not have the exact name `journal_night_lantern`, or the title of the group is missing in `i18n`.
+
+**Some players receive nothing.** They had not seen it, their wait was not over, or there were too many for one tick.

@@ -1,0 +1,81 @@
+---
+title: "Timers and memory"
+short: "Timers and memory"
+text: "Counting the nights that each player has lived through, ten seconds after dark, and finding the count again tomorrow."
+needs: ["Your first script"]
+picture: "world-aurora"
+alt: "Aurora over the forest on a winter night"
+order: 8
+level: 3
+minutes: 30
+example: night_watch
+---
+
+## Goal
+
+Do something later, do something every so often, call it off in time and keep a number with the character of each player.
+
+## 1. The permissions
+
+<File of="night_watch" path="lua.json" />
+
+`storage` for keeping data, `players` for knowing who is there and `ui` for the notice.
+
+## 2. The script
+
+<File of="night_watch" path="scripts/main.lua" />
+
+## 3. Time in ticks
+
+The game thinks 30 times a second. Each time is a **tick**, and timers count them:
+
+| Ticks | Play | In the world |
+|---|---|---|
+| 30 | 1 second | 36 seconds |
+| 300 | 10 seconds | 6 minutes |
+| 1800 | 1 minute | 36 minutes |
+| 72000 | 40 minutes | one day |
+
+- <F n="time.after" /> runs a function **once**, after that many ticks. It returns a number that identifies the wait.
+- <F n="time.every" /> runs it **every** so many.
+- <F n="time.cancel" /> calls either off, given that number.
+
+Timers do not survive the session. Those that must always be there are started where the file is read, like the last one in the script.
+
+## 4. Why cancel
+
+When everybody sleeps, the night jumps. <E n="world.dawn" /> would come and, a few seconds later, a notice saying that night has just fallen. That is why `pending` holds on to the wait: at dawn it is cancelled. Cancelling one that has already run does no harm.
+
+## 5. Keeping a number
+
+<F n="storage.get" /> and <F n="storage.set" /> take a **key**, `"nights"`, and *whose* it is. With a player, the note travels with their character. Without one, it belongs to the world.
+
+```lua
+local nights = (utmark.storage.get("nights", player) or 0) + 1
+utmark.storage.set("nights", nights, player)
+```
+
+The first time there is nothing, and `get` returns `nil`: hence `or 0`. The note goes into the save with the world, and is there on return.
+
+There is room for 64 keys and 4096 bytes in each place. Keep what you cannot work out again, not everything that happens. [Persistence](/en/mechanics/persistence/) goes into detail.
+
+## 6. Validation
+
+```sh
+utmark-mod validate night_watch
+utmark-mod try night_watch --time 21:00 --seconds 60
+```
+
+`try` ends with what the script spent and how many bytes it saved. A minute of play is 36 of the world, so if you start too early the night does not come in time.
+
+## Expected result
+
+Ten seconds after nightfall, *Night 1. Look after the fire.* Save, leave, come back and wait for the next one: *Night 2*.
+
+## Common problems
+
+**It always says *Night 1*.** `set` is missing, or it writes with another key. Keys use lower case, digits and `_`.
+
+**`storage` is not allowed at that moment.** At the end, in <E n="world.save" />, it is too late to write. Do it when the change happens.
+
+**The notices pile up.** One timer is started inside another that repeats. You can have 16 waiting at most.

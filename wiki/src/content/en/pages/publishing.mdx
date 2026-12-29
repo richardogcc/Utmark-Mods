@@ -1,0 +1,43 @@
+---
+title: "Publish your mod"
+short: "Publish your mod"
+text: "The road from your folder to the catalogue that everybody sees in the Launcher, and who does each part."
+order: 1
+section: publish
+---
+
+You can hand your `.utmod` to whoever you like without asking anyone. The official **catalogue** is something else: the list that *Explore* shows in the Launcher, where a person has read each mod and the list is signed.
+
+<Flow label="From your folder to the Launcher" steps="Ready::you|Proposal::optional|Pull request::you|Review::one person|Release::a maintainer|Catalogue::signed" />
+
+## 1. Ready
+
+Look at [what is reviewed](/en/publishing/requirements/) and at [licences and assets](/en/publishing/licences/) before you begin to draw, not at the end. The step-by-step path is in the tutorial [Send it to the catalogue](/en/tutorials/publish/).
+
+## 2. A proposal, if you have doubts
+
+Open a [proposal](https://github.com/richardogcc/Utmark-Mods/issues/new/choose) with the idea in a paragraph. It is not compulsory. It saves you weeks if the idea does not fit or if somebody is already working on it.
+
+## 3. The pull request
+
+Your mod goes into `mods/YOUR_ID/` of [Utmark-Mods](https://github.com/richardogcc/Utmark-Mods), **unpacked**, just as you edit it. Without the `.utmod`: it is made again from what has been read. Without touching `catalog/` or anybody else's mods. The form asks what you have tried and on which system. Saying *not tried with two players* is a good answer.
+
+## 4. The review
+
+One person reads the whole of it, tries it and replies in the pull request. If something is missing, they say what. It has no deadline, and being accepted does not promise a date.
+
+## 5. The release and the catalogue
+
+Accepting **is not publishing**. Merging your change does not run, sign or publish anything. Later a maintainer packages the mod from what was accepted, tries it, uploads the file, downloads it again to compare it, adds it to the catalogue, signs it and installs it with the Launcher as any player would.
+
+From then on it is in *Explore*, marked as reviewed by the community. The mods made by the Utmark team are marked as official.
+
+## What the signature protects
+
+The catalogue holds the size and digest of each file. If a letter changes on the way, the Launcher notices and installs nothing. The signature says that it is **what was reviewed**, not that it is perfect.
+
+<Note title="Nobody will ask you for a key">Neither a key nor a password is needed to publish. If somebody asks you for one in the name of Utmark, it is not Utmark.</Note>
+
+## Without going through the catalogue
+
+Hand over the `.utmod`. Whoever receives it uses **Mods → Install by hand**. The Launcher shows its digest and says that nobody has reviewed it. Two people with the same digest have exactly the same mod.

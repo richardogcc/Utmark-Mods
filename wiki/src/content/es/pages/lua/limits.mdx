@@ -1,0 +1,70 @@
+---
+title: "Límites"
+short: "Límites"
+text: "Cuánto puede hacer un script, cuánto pueden pesar modelos y sonidos, y qué ocurre al llegar al borde."
+order: 2
+section: lua
+---
+
+Estos números salen de las tablas del propio juego. `utmark-mod inspect` pone tu mod junto a cada uno.
+
+## De un script
+
+<Limits of="script" />
+
+Se cuenta y nunca se cronometra. Así un equipo lento hace lo mismo que uno rápido y quienes juegan juntos coinciden. La segunda columna se reparte por igual entre todos los scripts de la sesión, de modo que con muchos mods cada uno puede tener menos que la primera.
+
+## Qué ocurre al llegar
+
+| Llegas a | Qué ocurre |
+|---|---|
+| **la mitad** del presupuesto de un tick | se pierden los eventos corrientes de ese tick y los temporizadores esperan al siguiente. Los de la vida del script llegan siempre |
+| el final de los **cambios** | la función devuelve `false`. No se rompe nada |
+| el final de **llamadas, lecturas, instrucciones o memoria** | un error: el script se detiene hasta la sesión siguiente |
+
+<F n="mods.budget" /> dice cuánto queda en este tick. Como un evento corriente puede perderse, quien cuente cosas debería comparar de vez en cuando con el estado real.
+
+## Cómo vivir dentro de ellos
+
+- **Espera en vez de vigilar.** Un evento no cuesta nada hasta que ocurre.
+- **Un jugador cada vez.** Si tienes que mirar a todos, mira a uno cada varios segundos y ve por turnos, como hace [una aparición](/es/tutorials/an-apparition/).
+- **De lo más barato a lo más caro.** Pregunta primero lo que más veces dice *no*.
+- **Reparte lo que das.** Para entregar algo a diez jugadores, uno por tick.
+- **Vacía las tablas** cuando alguien se va o algo termina.
+
+## Otros límites de un script
+
+| Qué | Como mucho |
+|---|---|
+| Eventos a los que apuntarse | 32 |
+| Archivos de script | 8, de 32 KiB cada uno |
+| Ajustes | 16 |
+| Claves guardadas, por mundo, jugador o perfil | 64 |
+| Lo que guarda un mod en cada uno de esos sitios | 4096 bytes. En un jugador, los comparten todos los mods |
+| Un texto que se pasa al juego | 256 bytes |
+| Una tabla que se pasa al juego | 32 campos, 4 niveles, 128 valores |
+| Filas de un panel | 5 |
+| Marcas en el mapa | 8 |
+| Radio al preguntar qué hay cerca | 24 metros, 16 resultados |
+
+## De las apariciones: modelos y sonidos
+
+<Limits of="scene" />
+
+Puede haber 2 figuras de un mod a la vez en el mundo y 6 en total.
+
+## De lo que se lleva en la mano
+
+| Qué | Como mucho |
+|---|---|
+| El archivo | 2 MiB |
+| Vértices | 8192, en una sola malla |
+| Materiales | 4 |
+| Lado de una imagen | 512 px, en PNG |
+| Alcance desde el agarre | 1 metro |
+| Un sonido para <F n="audio.play" /> | 5 s, `.wav` mono de 16 bits |
+| Modelos de la mano y esos sonidos, juntos | 4 archivos |
+
+## De un paquete
+
+4096 archivos, 256 MiB empaquetado y 512 MiB sin empaquetar.

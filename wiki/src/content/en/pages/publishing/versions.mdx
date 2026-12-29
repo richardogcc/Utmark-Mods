@@ -1,0 +1,37 @@
+---
+title: "Updates and withdrawals"
+short: "Updates and withdrawals"
+text: "How a new version is published, what your players see and what happens when a mod leaves the catalogue."
+order: 3
+section: publish
+---
+
+## A new version
+
+1. Raise `version` in `pack.json`. The tutorial [Versions and migration](/en/tutorials/versions-and-migration/) says which number.
+2. Say what is new in `changes`, in both languages. It is what is read in *Updates*.
+3. If it saves things in another way, bring along what was saved.
+4. Send another pull request. It is reviewed like the first.
+
+**What has been published never changes.** Not to correct a comma. A fault is corrected with a higher number.
+
+## What your players see
+
+- The Launcher shows the update with its changes. Nobody is moved to it without choosing it.
+- If the script has changed, it asks for permission again. If it asks for a new one, it stands out. Say why in the changes.
+- Worlds that were already begun keep the version they have. When the mod only has apparitions, stories, achievements, effects and presentation, the world can take the new one from *Games, Mods of this world*, on a copy and with a backup.
+
+## When the game changes
+
+`gameVersion` says on which games your mod runs. With `^0.2.0` it covers the whole of 0.2. If a game comes out in which it no longer works, the Launcher shows it as not compatible and its author is told in an issue. The [developer changelog](/en/versions/) says what has changed from one game to the next.
+
+## Leaving the catalogue
+
+| | When | What the player sees |
+|---|---|---|
+| **Retired** | its author asks for it, nobody looks after it or there is something better | it is no longer offered. Whoever has it keeps it and goes on playing |
+| **Revoked** | it does harm, or it was published without the right to do so | it cannot be installed. Whoever has it is warned and told why |
+
+The reason is written in the catalogue, in both languages. **Worlds are never deleted.** A revoked version does not come back: its correction is a new version.
+
+To withdraw your mod, open an [issue](https://github.com/richardogcc/Utmark-Mods/issues/new/choose).

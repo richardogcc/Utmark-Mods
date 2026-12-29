@@ -1,0 +1,70 @@
+---
+title: "Materiales y herramientas"
+short: "Materiales y herramientas"
+text: "Puntas de hueso, un pico de asta y una segunda manera de hacer flechas: tres recetas que se apoyan unas en otras."
+needs: ["Tu primer objeto"]
+order: 3
+level: 2
+minutes: 35
+example: bone_tools
+---
+
+## Objetivo
+
+Un material que sirve para varias cosas, una herramienta que se desgasta y una receta que da un objeto del juego por otro camino.
+
+## 1. Los objetos
+
+<File of="bone_tools" path="data/items.json" />
+
+Dos objetos con dos vidas distintas:
+
+- **La punta** es un material. Pesa poco y se amontona hasta 50 en un hueco de la bolsa.
+- **El pico** es una herramienta. <K k="item" f="durability" /> es cuántos golpes dura, así que no se puede amontonar: `stack_max` vale 1. <K k="item" f="salvage_returns" /> es lo que se recupera al desmontar uno que sigue entero.
+
+Las **etiquetas** (`tags`) son palabras en minúscula que dicen qué es una cosa. Usa las que ya usa el juego, que se ven en cada [página de objeto](/es/reference/items/), para que quien busque una etiqueta encuentre también lo tuyo.
+
+## 2. Lo que lo convierte en herramienta
+
+Un objeto con la categoría `tool` sigue siendo solo un objeto. Lo que sabe hacer lo cuenta un segundo registro, del tipo `core:tool`:
+
+<File of="bone_tools" path="data/tools.json" />
+
+`chop`, `mine` y `dig` son su fuerza contra troncos, roca y tierra. Compara antes de decidir:
+
+<Table k="tool" f="chop,mine,dig,swing_ticks,stamina" />
+
+El pico de asta cava bien, rompe despacio la piedra y no tala nada. Una herramienta nueva es más interesante cuando se le da bien una cosa y no supera a todas las demás.
+
+## 3. Tres recetas que se encuentran
+
+<File of="bone_tools" path="data/recipes.json" />
+
+- La primera da **dos** unidades por encargo. Se dice en `count`.
+- La segunda necesita un banco de trabajo, `workbench`, junto al jugador.
+- La tercera habla de un objeto del juego. Da <R id="arrow" kind="item" /> y su nombre usa la clave del juego, `core:item.arrow.name`, que ya está traducida. No sustituye nada: ahora hay dos maneras de hacer flechas.
+
+Dos recetas pueden dar el mismo objeto. Lo que no se puede repetir es el `id`.
+
+## 4. Comprueba los números
+
+Calcula lo que cuesta un montón antes de que lo hagan los jugadores. Doce flechas son 3 encargos de 4, que gastan 12 puntas; 12 puntas son 6 encargos, o sea 6 huesos. La [calculadora](/es/tools/calculator/) lo hace con las recetas del juego.
+
+## 5. Validación
+
+```sh
+utmark-mod validate bone_tools
+utmark-mod package bone_tools bone_tools.utmod
+```
+
+## Resultado esperado
+
+En un mundo nuevo con el mod, un hueso da dos puntas a mano. Junto a un banco de trabajo están además el pico de asta y la segunda receta de flechas. El pico enseña su desgaste en la bolsa, rompe piedra y cava.
+
+## Problemas habituales
+
+**El pico no hace nada.** El registro de `tools.json` nombra otro objeto: su `item` tiene que ser el `id` del pico.
+
+**La receta existe pero no se puede encargar.** Mira su puesto: hay que estar junto a un banco de trabajo.
+
+**`unknown item`.** Un id del juego empieza por `core:` y el tuyo por `bone_tools:`. Es fácil confundirlos.

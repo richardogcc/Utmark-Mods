@@ -1,0 +1,70 @@
+---
+title: "Limits"
+short: "Limits"
+text: "How much a script may do, how much models and sounds may weigh, and what happens on reaching the edge."
+order: 2
+section: lua
+---
+
+These numbers come from the tables of the game itself. `utmark-mod inspect` puts your mod beside each one.
+
+## Of a script
+
+<Limits of="script" />
+
+It is counted and never timed. That way a slow computer does the same as a fast one, and everybody who plays together agrees. The second column is shared by all the scripts of the session in equal parts, so with many mods each may have less than the first.
+
+## What happens on reaching them
+
+| You reach | What happens |
+|---|---|
+| **half** of the budget of a tick | ordinary events of that tick are missed and timers wait for the next. Those of the life of the script always arrive |
+| the end of the **changes** | the function returns `false`. Nothing breaks |
+| the end of **calls, readings, instructions or memory** | an error: the script stops until the next session |
+
+<F n="mods.budget" /> says how much is left in this tick. Since an ordinary event may be missed, whoever counts things should compare now and then with the real state.
+
+## How to live within them
+
+- **Wait instead of watching.** An event costs nothing until it happens.
+- **One player at a time.** If you have to look at everybody, look at one every few seconds and take turns, as [an apparition](/en/tutorials/an-apparition/) does.
+- **From the cheapest to the dearest.** Ask first what most often says *no*.
+- **Share out what you give.** To hand something to ten players, one for each tick.
+- **Empty the tables** when somebody leaves or something ends.
+
+## Other limits of a script
+
+| What | At most |
+|---|---|
+| Events signed up for | 32 |
+| Script files | 8, of 32 KiB each |
+| Settings | 16 |
+| Keys saved, for each world, player or profile | 64 |
+| What a mod saves, in each of those places | 4096 bytes. For one player, that is shared by all the mods |
+| A text passed to the game | 256 bytes |
+| A table passed to the game | 32 fields, 4 levels, 128 values |
+| Rows of a panel | 5 |
+| Marks on the map | 8 |
+| Radius when asking what is near | 24 metres, 16 results |
+
+## Of apparitions: models and sounds
+
+<Limits of="scene" />
+
+There may be 2 figures of a mod at once in the world and 6 in all.
+
+## Of what is held in the hand
+
+| What | At most |
+|---|---|
+| The file | 2 MiB |
+| Vertices | 8192, in one mesh |
+| Materials | 4 |
+| Side of a picture | 512 px, in PNG |
+| Reach from the grip | 1 metre |
+| A sound for <F n="audio.play" /> | 5 s, `.wav` mono of 16 bits |
+| Models of the hand and those sounds, together | 4 files |
+
+## Of a pack
+
+4096 files, 256 MiB packed and 512 MiB unpacked.

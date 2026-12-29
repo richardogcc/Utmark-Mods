@@ -1,0 +1,56 @@
+---
+title: "Names in two languages"
+short: "Names in two languages"
+text: "Where the texts of a mod live, how they are translated and how to write them so that they sound like Utmark."
+order: 5
+section: start
+---
+
+## Keys and texts
+
+A record does not say *Wooden spoon* but `first_item:item.spoon`, a **key**. The text is in a file for each language:
+
+<File of="first_item" path="i18n/en.json" />
+
+<File of="first_item" path="i18n/es.json" />
+
+- **English must be complete.** It is what is shown where a translation is missing, and without it `validate` refuses the mod.
+- Any other language is a file more. The game comes in English and Spanish, and the official catalogue asks for both.
+- The keys start with the id of the mod. You may use those of the game for what is already named: `core:item.arrow.name`.
+
+## In mod.json and lua.json
+
+What the Launcher shows is written there itself, with a language beside each text:
+
+```json file="mod.json"
+"name": { "en": "Night lantern", "es": "Farol de noche" }
+```
+
+The descriptions of settings in `lua.json` work the same way.
+
+## In a script
+
+On the client side, <F n="localization.text" /> gives the text in the player's language and fills in the gaps:
+
+```lua
+local u = utmark
+if u.mods.context() == "client" then
+    u.events.once("core:player.joined", function(e)
+        u.ui.notify(u.localization.text("my_mod:hello", { name = u.players.name(e.player) }))
+    end)
+end
+```
+
+```json file="i18n/en.json"
+{ "my_mod:hello": "Good day, {name}." }
+```
+
+The world's side does not know what language each player uses. Give it stories with <F n="ui.story" />, effects and achievements, which are records and are translated for each one, and leave <F n="players.notify" /> for brief notes.
+
+## How to write them
+
+- **Short.** A name fits on one line of the bag. A description, in one or two sentences.
+- **Say what is noticed**, not the number: *the cold bites less* rather than *+2 °C*. The number is already on the screen of effects.
+- **As if somebody from there said it.** Things with wear, weather and use. No modern words, no exclamation marks.
+- **Do not explain the mod inside the game.** That is what its page is for.
+- In Spanish, avoid giving the player a gender when the sentence allows it.

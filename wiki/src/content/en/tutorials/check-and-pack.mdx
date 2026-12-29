@@ -1,0 +1,101 @@
+---
+title: "Check, try and pack"
+short: "Check and pack"
+text: "From a folder that works on your machine to a file that you can hand to anybody, with each tool in its place."
+needs: ["Any finished mod. Here, the one of the previous tutorial"]
+picture: "mods-page-en"
+alt: "The page of a mod in the Launcher"
+order: 15
+level: 5
+minutes: 30
+example: night_lantern
+---
+
+## Goal
+
+A tidy habit for before sharing. Each command finds a different kind of fault, and they are ordered from the quickest to the slowest.
+
+| Command | What it finds |
+|---|---|
+| `validate` | files, fields, references, models, sounds and syntax |
+| `test` | a script that breaks on starting |
+| `try` | figures without a place, stories untold, excessive spending |
+| `inspect` | how near it is to each limit, and the first game that runs it |
+
+## 1. What the game reads
+
+```sh
+utmark-mod validate night_lantern
+```
+
+A **note** warns and lets through. For instance, a function is used without its permission. Heed it: when the script reaches it, it will stop.
+
+## 2. The start
+
+```sh
+utmark-mod test night_lantern
+```
+
+It answers with the state of the script. `"active":true` and an empty `error` are what you want. The long number on the first line is the **digest** of the mod: it changes if a single letter does.
+
+While you write, `utmark-mod dev night_lantern` stays open and starts it again each time you press Enter. With `q` you leave.
+
+## 3. A world to throw away
+
+```sh
+utmark-mod try night_lantern --time 22:00 --weather fog --seconds 60
+```
+
+It touches none of your worlds. It cannot choose on a card, write in the chat or make things: those are for the game.
+
+## 4. Debugging in the game
+
+- <F n="log.info" /> writes to the log. Note down **why** it decided not to do something, not only what it did.
+- The page of the mod in the Launcher shows the last error with its line, and what the game refused.
+- One change at a time. If two things stop working, undo one.
+- If the game does not start with a mod, start it with `--no-lua`, which keeps the data and stops the scripts, or `--no-mods`.
+
+[Troubleshooting](https://github.com/richardogcc/Utmark-Mods/blob/main/sdk/lua/Troubleshooting.en.md) translates each message into what to do.
+
+## 5. What travels with it
+
+Before closing the folder, add what the next person will need: a `README.md`, a `LICENSE.txt` with the licence, and `docs/CREDITS.md` with the origin of each model, sound and picture. Take out sources, backups and notes.
+
+## 6. Close it
+
+```sh
+utmark-mod package night_lantern night_lantern.utmod
+utmark-mod inspect night_lantern.utmod
+```
+
+```text
+name          Night lantern
+id            night_lantern 0.1.0
+for Utmark    >=0.2.0
+needs Utmark  0.2.0-alpha.27 or later
+changes       the world: everyone in a game needs it
+asks for      Lua apparitions
+…
+```
+
+Packing the same thing twice gives the same digest. Whoever receives it can check that nobody has changed it on the way.
+
+## 7. The last trial is with the file
+
+```sh
+utmark-mod try night_lantern.utmod --time 22:00
+```
+
+Then install it by hand in a **new** profile, start a **new** world and play half an hour. Take it out of the profile and see what becomes of that world.
+
+## Expected result
+
+A `.utmod` that has been through the four commands and through your hands.
+
+## Common problems
+
+**`a mod cannot hold this file`.** There is a file of a kind that does not travel, often the source of a model. Take it out of the folder.
+
+**It works from the folder but not from the file.** A name with capitals or a space. Use lower case, digits and `_`.
+
+**A friend cannot join.** They do not have the same file. Compare the digest.

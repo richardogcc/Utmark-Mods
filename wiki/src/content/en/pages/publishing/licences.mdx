@@ -1,0 +1,54 @@
+---
+title: "Licences and assets"
+short: "Licences and assets"
+text: "What you can put in a mod, what you cannot, and how to say where each thing comes from."
+order: 4
+section: publish
+---
+
+Everything that travels in the package must be yours or have a licence that lets others redistribute it. *I found it on the internet* is not a licence.
+
+## Good for a mod
+
+| For | Licences |
+|---|---|
+| Models, sounds, pictures, data, texts | CC0 1.0, CC BY 4.0 |
+| Scripts | CC0 1.0, MIT, Apache 2.0 |
+
+With CC BY you have to name the author. With CC0 you do not have to, but do it: it helps whoever comes later to find the source.
+
+## Not good
+
+- Licences that do not allow redistribution or changes (those with **ND**).
+- Files taken from other games, films or brands, even if they are changed.
+- Music without its rights.
+- Anything whose origin you do not know.
+
+## Made with a generative tool
+
+It can be sent. Say **which one** in the credits and make sure that its terms let you share the result.
+
+## Those of Utmark
+
+The models, textures and sounds of the game are not CC0. Your mod can **refer to them by their name**, as with `core:stone_axe` or `icons/effects/road_bundle.png`, and the game puts them. It cannot carry copies.
+
+## How it is written
+
+- **`mod.json`** names the licence in `license`, with its short name: `CC0-1.0`, `CC-BY-4.0`, `MIT`.
+- **`LICENSE.txt`** holds its whole text.
+- **`docs/CREDITS.md`** has a row for each part made by others:
+
+```text file="docs/CREDITS.md"
+| Part | Made from | By | Licence |
+| --- | --- | --- | --- |
+| sounds/bell.ogg | the address of the recording, cut and cleaned | its author | CC0 1.0 |
+| models/lantern.glb | made for this mod in Blender | you | CC BY 4.0 |
+```
+
+Keep the address on the day you download something. Finding it six months later takes longer than making the mod. The [credits of Odin Among the Mist](https://github.com/richardogcc/Utmark-Mods/blob/main/mods/odin_mist/docs/CREDITS.md) are a real example.
+
+## Your rights
+
+You keep them. By sending your mod you allow this repository to distribute it under the licence it names. If something of yours is in somebody else's mod without permission, open an [issue](https://github.com/richardogcc/Utmark-Mods/issues/new/choose).
+
+<Note>This page explains the rules of the catalogue. It is not legal advice.</Note>

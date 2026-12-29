@@ -1,0 +1,107 @@
+---
+title: "Prepara tu mesa de trabajo"
+short: "Tu mesa de trabajo"
+text: "Qué es un mod, qué herramientas hacen falta y un editor que completa los nombres de Utmark mientras escribes."
+needs: ["Utmark instalado con el Launcher", "Un ordenador con macOS en Apple Silicon, o Windows 10 u 11", "Ninguna experiencia en programación"]
+order: 1
+level: 1
+minutes: 25
+---
+
+## Objetivo
+
+Al terminar tendrás la herramienta de comprobación del juego respondiendo en una terminal, un editor que conoce todas las funciones de Utmark y una carpeta donde vivirán tus mods. No se compila nada ni hace falta el código del juego.
+
+## Qué es un mod
+
+Un mod es una **carpeta de archivos de texto**, con imágenes, modelos y sonidos si los necesita. Casi todo lo que contiene Utmark está descrito así: un hacha, una receta o un tipo de tiempo es un **registro**, una lista de valores con nombre. Un mod añade registros propios y puede llevar un script en **Lua**, un lenguaje pequeño, para lo que los datos no saben decir.
+
+Cuando está listo, la carpeta se cierra en un solo archivo que acaba en `.utmod`. Eso es lo que se instala para jugar.
+
+## 1. Encuentra la herramienta
+
+`utmark-mod` viene con el juego. En el Launcher elige **Herramientas → Abrir una carpeta → Juego**.
+
+- En **Windows** es `utmark-mod.exe`, en esa misma carpeta.
+- En un **Mac** está dentro de la aplicación: `Utmark.app/Contents/MacOS/utmark-mod`.
+
+Abre una terminal (Terminal en un Mac, PowerShell en Windows). Arrastra el archivo hasta la ventana y pulsa Intro. Si escribe la lista de lo que sabe hacer, funciona.
+
+## 2. Dale un nombre corto
+
+Escribir la ruta entera cada vez cansa. Dile a la terminal una sola vez dónde está la carpeta, con tu ruta en lugar de la de aquí:
+
+```sh file="macOS"
+echo 'export PATH="$PATH:/LA/CARPETA/Utmark.app/Contents/MacOS"' >> ~/.zshrc
+```
+
+```powershell file="Windows"
+[Environment]::SetEnvironmentVariable("Path", $env:Path + ";C:\LA\CARPETA", "User")
+```
+
+Cierra la terminal, abre otra y escribe `utmark-mod`. A partir de aquí todos los tutoriales lo escriben así.
+
+<Note>Con un juego instalado por el Launcher, la herramienta lo encuentra sola. Si lo guardas en otro sitio, añade a las órdenes `--game CARPETA`, donde `CARPETA` es la que contiene `content`.</Note>
+
+## 3. Trae el SDK
+
+El kit para crear mods está en [Utmark-Mods](https://github.com/richardogcc/Utmark-Mods). Pulsa **Code → Download ZIP** y descomprímelo, o clónalo si usas Git. Dentro, `sdk/lua` tiene los ejemplos, las descripciones para los editores y un pequeño comprobador de modelos y sonidos.
+
+## 4. Prepara Visual Studio Code
+
+Sirve cualquier editor de texto. [Visual Studio Code](https://code.visualstudio.com) es gratuito y puede ayudar más:
+
+1. Instálalo y ábrelo.
+2. En **Extensiones**, busca **Lua**, de *sumneko* (también se llama Lua Language Server), e instálala.
+3. Elige **Archivo → Abrir carpeta** y abre `sdk/lua`.
+
+La carpeta ya trae un `.luarc.json` que apunta a `types/utmark.lua`, una descripción de todas las funciones. También apaga las bibliotecas de Lua que el juego no tiene, para que el editor no las ofrezca.
+
+Pruébalo. Crea un archivo `prueba.lua`, escribe `utmark.players.` y espera: aparece la lista de funciones, cada una con su explicación. Después bórralo.
+
+## 5. Ayuda para los archivos de datos
+
+La otra mitad de un mod es JSON. Crea `sdk/lua/.vscode/settings.json` con esto:
+
+```json file=".vscode/settings.json"
+{
+  "json.schemas": [
+    { "fileMatch": ["**/data/*.json"], "url": "./schemas/data.schema.json" },
+    { "fileMatch": ["**/pack.json"], "url": "./schemas/pack.schema.json" },
+    { "fileMatch": ["**/mod.json"], "url": "./schemas/mod.schema.json" },
+    { "fileMatch": ["**/lua.json"], "url": "./schemas/lua.schema.json" }
+  ]
+}
+```
+
+Ahora el editor nombra los campos de cada registro y subraya un valor que no encaja. Si tu juego es más nuevo que el kit, `utmark-mod schema schemas` escribe la descripción de los datos que conoce tu juego.
+
+## 6. Un sitio para tus mods
+
+Crea una carpeta `mis_mods` dentro de `sdk/lua`. Trabajar ahí mantiene encendida la ayuda del editor. La carpeta de un mod es así:
+
+```text
+mis_mods/
+  first_item/
+    pack.json        lo que lee el juego: id, versión, qué necesita
+    mod.json         lo que leen las personas: nombre, autoría, licencia
+    data/            sus registros
+    i18n/en.json     sus textos en inglés
+    i18n/es.json     sus textos en castellano
+    lua.json         solo si tiene script: lo que pide el script
+    scripts/         solo si tiene script
+    media/           su icono, su portada y sus imágenes
+```
+
+## Resultado esperado
+
+- `utmark-mod` responde en una terminal nueva.
+- Al escribir `utmark.` en un archivo `.lua` aparece una lista.
+
+## Problemas habituales
+
+**`command not found`, o no se reconoce el nombre.** La terminal ya estaba abierta cuando cambiaste la ruta, o la ruta no es la de la carpeta que contiene la herramienta. Abre otra terminal y comprueba la carpeta.
+
+**El Mac dice que no se puede abrir el programa.** Abre primero el juego una vez desde el Launcher. Si el aviso vuelve, permítelo en Ajustes del Sistema, Privacidad y seguridad.
+
+**El editor no ofrece nada.** Has abierto una carpeta distinta de `sdk/lua` y no ve `.luarc.json`. Abre esa.

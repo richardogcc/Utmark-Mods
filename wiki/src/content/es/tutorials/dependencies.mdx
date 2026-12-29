@@ -1,0 +1,79 @@
+---
+title: "Un mod encima de otro"
+short: "Un mod encima de otro"
+text: "Las puntas de hueso de un mod llegan al mercado gracias a un segundo que depende de él."
+needs: ["Materiales y herramientas, con la carpeta bone_tools a mano"]
+picture: "settlements-hamlet-people"
+alt: "Gente de una aldea entre sus casas"
+order: 6
+level: 2
+minutes: 25
+example: bone_trade
+---
+
+## Objetivo
+
+Usar desde tu mod los objetos de otro, declararlo bien y darles un precio y un encargo en los asentamientos.
+
+## 1. Di qué necesitas
+
+<File of="bone_trade" path="pack.json" mark="6" />
+
+`bone_tools` es otro mod y `^0.1.0` son las versiones que sirven: la 0.1.0 y sus correcciones, 0.1.1 o 0.1.7, pero no la 0.2.0, que puede haber cambiado cosas. Mientras el primer número sea 0, un segundo número nuevo cuenta como otra edición.
+
+El juego carga primero el que hace falta. Sin él, el tuyo no arranca, y a quien juega se le dice cuál falta.
+
+## 2. Nombra lo que no es tuyo
+
+<File of="bone_trade" path="data/trade.json" />
+
+Los ids conservan el nombre de su dueño: `bone_tools:point` es suyo, `bone_trade:ware.point` es tuyo. Te refieres al objeto. No lo copias, así que si mañana cambia su peso, tu mod lo sigue.
+
+- **La mercancía** (`core:ware`) pone precio a la punta: 8 unidades por una pieza de plata. `need` es la necesidad que cubre en un asentamiento; `made`, dónde se produce, y `cargo`, cuántas entrega de una vez el mercader ambulante.
+- **El encargo** (`core:errand`) es una petición que puede hacer alguien de un asentamiento: seis puntas a cambio de pan y cuerda. Mira [comercio](/es/mechanics/trade/) y [encargos](/es/mechanics/quests/).
+
+## 3. Su texto
+
+<File of="bone_trade" path="i18n/es.json" />
+
+## 4. Comprueba con los dos
+
+Solo no puede estar bien:
+
+```text
+error [bone_trade/pack.json] refused: missing dependency 'bone_tools' (^0.1.0)
+```
+
+Dile a la herramienta dónde está el otro:
+
+```sh
+utmark-mod validate bone_trade --beside bone_tools
+```
+
+```text
+The game loads it: 2 things of its own.
+```
+
+Si dependes de varios, repite `--beside` por cada uno.
+
+## Depender, sustituir o ninguna
+
+| Quieres | Haz |
+|---|---|
+| Usar algo de otro mod | Depende de él, como aquí |
+| Cambiar algo del juego | Publica un registro con el **mismo id** y ponlo en `overrides`. Sustituye el registro entero, así que copia todos los campos |
+| Aprovechar un mod si está y funcionar sin él si no | Un script que pregunte con <F n="items.exists" />. Los datos no saben hacerlo |
+
+Prefiere añadir a sustituir: dos mods que sustituyen lo mismo no pueden ganar los dos. Gana el último que se carga.
+
+## Resultado esperado
+
+Con los dos mods en el perfil y un mundo nuevo, los mercaderes conocen el precio de las puntas, y tarde o temprano alguien te pide unas cuantas. El Launcher enseña que uno necesita al otro.
+
+## Problemas habituales
+
+**`missing dependency`.** Añade `--beside` al comprobar y pon los dos en el perfil al jugar.
+
+**La versión no encaja.** El otro mod va por la 0.2.0. Mira qué ha cambiado, pruébalo y escribe `^0.2.0`.
+
+**Dos mods se necesitan entre sí.** El juego rechaza los círculos. Lleva lo que comparten a un tercero.

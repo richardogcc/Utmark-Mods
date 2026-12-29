@@ -1,0 +1,151 @@
+---
+title: "Odín entre la niebla"
+short: "Odín entre la niebla"
+text: "Un mod oficial desmontado pieza a pieza: cómo se hace una figura en la niebla con datos, cuatro sonidos y 89 líneas de Lua."
+alt: "Una figura alta con sombrero y bastón entre los árboles, medio oculta por la niebla"
+order: 1
+mod: odin_mist
+picture: mod-odin-mist-fog
+---
+
+Algunas noches, y con niebla espesa, un viejo alto está donde antes no había nadie. Dos cuervos lo rodean. Se gira para mirarte. Al cabo de un rato, o cuando vas hacia él, solo queda hierba mojada.
+
+En el juego no hay código para este mod. Todo lo que hace lo hace con las mismas herramientas que tienes tú. Esta página lo sigue desde la idea hasta la última línea.
+
+<Picture name="mod-odin-mist-night" alt="La figura de noche, con los dos cuervos en el aire" caption="De noche se queda más lejos: el aire está limpio y se distingue." />
+
+## La idea, en cuatro decisiones
+
+1. **Se ve antes de entenderse.** Por eso aparece lejos, a la vista, y no habla.
+2. **Decides tú.** Dejar que te mire o ir hacia él. Cada cosa deja algo distinto.
+3. **No es una fuente de bienes.** Viene pocas veces, y a cada persona le da una vez cada varios días.
+4. **No deja rastro en el mundo.** Se puede quitar de un mundo guardado y el mundo sigue.
+
+Lo demás son consecuencias de estas cuatro.
+
+## La carpeta
+
+```text
+odin_mist/
+  pack.json  mod.json  lua.json
+  data/apparitions.json   la figura y sus cuervos
+  data/effects.json       lo que deja cada decisión
+  data/encounters.json    los relatos y las páginas del diario
+  i18n/en.json, es.json
+  scripts/main.lua        cuándo, dónde y para quién
+  models/                 odin.glb, raven_young.glb, raven_old.glb
+  sounds/                 presence, arrive, leave, ravens
+  media/  README.md  LICENSE.txt  docs/CREDITS.md
+```
+
+<File of="mods/odin_mist" path="pack.json" />
+
+Toca la `simulation` porque da efectos: quienes juegan juntos lo necesitan.
+
+## La figura son datos
+
+<File of="mods/odin_mist" path="data/apparitions.json" />
+
+El script nunca mueve la figura. Pide que aparezca, y a partir de ahí **el juego sigue el registro**:
+
+- **El sitio** (línea 11): seco, con poca pendiente y a 14 metros de cualquier construcción.
+- **El movimiento** (líneas 8 y 9): tres animaciones del modelo, para llegar, estar e irse. Mira a la persona más cercana y gira 14 grados por segundo, despacio, como quien no tiene prisa.
+- **La marcha** (líneas 6 y 10): a los 38 segundos, cuando alguien se acerca a 10 metros o cuando no queda nadie a menos de 130.
+- **La espera** (línea 12): 72 horas del mundo hasta otra, fuera para quien fuera. Se guarda con el mundo.
+- **Los sonidos** (líneas 13 y 14): uno al llegar, otro al irse y un zumbido mientras está. Salen de donde está él y se oyen hasta a 70 metros.
+- **Los cuervos** (líneas 15 a 17): dos *acompañantes* que giran a 3,4 metros de distancia y 3,3 de altura, una vuelta cada 9,5 segundos. Cada uno tiene su modelo. Graznan cada 17 segundos.
+
+### Los modelos
+
+`odin.glb` parte de un cuerpo base con licencia CC0, remodelado y envejecido. La capa, el sombrero, la barba, el bastón y el movimiento se hicieron para el mod en Blender. Los cuervos también: uno negro y lustroso; el otro, más viejo y gris en la garganta. [Los créditos](https://github.com/richardogcc/Utmark-Mods/blob/main/mods/odin_mist/docs/CREDITS.es.md) dicen de dónde sale cada parte.
+
+### Los materiales
+
+Son los del propio `.glb`: color, rugosidad y relieve en imágenes de hasta 1024 píxeles. El juego los ilumina como a todo lo demás, así que la niebla, la luna y la sombra de los árboles caen sobre la figura sin hacer nada.
+
+## Lo que deja
+
+<File of="mods/odin_mist" path="data/effects.json" />
+
+- **El consejo**, para quien dejó que lo mirara: se encuentra más en el suelo y se recupera antes el aliento.
+- **La apuesta**, para quien fue hacia él: al morir conservas lo que llevas y, a cambio, el hambre llega antes.
+
+Duran 2400 segundos, un día del mundo. Los dos tienen el mismo `group`, así que el segundo sustituye al primero: no se suman. Los iconos son del juego, nombrados y no copiados.
+
+Los [relatos](/es/mechanics/achievements/) y las páginas del diario están en `data/encounters.json`. El diario no necesita script: es un logro que se cumple al haber oído un relato.
+
+## El script, por partes
+
+### Decidir si es el momento
+
+<File of="mods/odin_mist" path="scripts/main.lua" lines="12-13" />
+
+De noche, o con una niebla que no deje ver más allá de 140 metros. <F n="world.air" /> da la visibilidad **que mide la simulación**, no la que se ve en una pantalla: es la misma para todo el mundo.
+
+### Mirar poco y barato
+
+<File of="mods/odin_mist" path="scripts/main.lua" lines="18-35" mark="19,22,28,34" />
+
+Cada 20 segundos, y en este orden:
+
+1. Si la figura todavía está en espera, no hay nada que hacer. Es la pregunta más barata y la que más veces dice *no*.
+2. **Una persona** cada vez, por turnos. Con diez jugadores cuesta lo mismo que con uno.
+3. Si está descansando, no: nadie quiere que lo despierten.
+4. El aire en ese sitio. Solo ahora, porque es una lectura del mundo.
+5. Una probabilidad de 45 por mil, con <F n="random.chance" />. El texto que recibe hace que cada tirada sea distinta y siempre la misma en el mismo mundo.
+6. La distancia: nunca más lejos de lo que la niebla deja distinguir una forma alta.
+
+<F n="apparitions.spawn_near" /> puede decir que no: no había un sitio llano, seco y a la vista. El script no insiste. Dentro de 20 segundos volverá a mirar.
+
+### Saber quién lo vio
+
+<File of="mods/odin_mist" path="scripts/main.lua" lines="37-46" />
+
+<E n="apparition.visible" /> llega una vez por cada persona que lo tiene a la vista. Lo calcula el mundo, no lo dice el equipo de quien juega: así nadie puede asegurar que ha visto lo que no vio.
+
+### Cerrar el encuentro
+
+<File of="mods/odin_mist" path="scripts/main.lua" lines="75-89" />
+
+<E n="apparition.approached" /> nombra a quien fue hacia él. <E n="apparition.expired" /> dice **por qué** se ha ido, y solo cuentan dos motivos: se acabó el tiempo o alguien se acercó. Si se marcharon todos, no hay regalo.
+
+### Dar sin repetir
+
+<File of="mods/odin_mist" path="scripts/main.lua" lines="48-59" mark="50,54" />
+
+La espera se escribe **antes** que el regalo. Si algo fallara entre los dos, se perdería un regalo, nunca se daría doble. <F n="storage.get" /> con el id del jugador lee sus propias notas, que se guardan con su personaje. Duran aunque salga y vuelva al día siguiente.
+
+### Uno por tick
+
+<File of="mods/odin_mist" path="scripts/main.lua" lines="61-73" />
+
+Un script puede hacer 8 cambios en cada tick. Con diez personas alrededor de la figura no cabrían. Por eso se hace una cola y se atiende a una en cada tick: nadie nota un tercio de segundo, y siempre cabe.
+
+También comprueba que siga allí y cerca. Quien se marcha antes del final se queda sin nada.
+
+## Permisos
+
+<File of="mods/odin_mist" path="lua.json" lines="1-7" />
+
+<P n="apparitions" /> para la figura, <P n="players" /> para saber quién hay y dónde, <P n="weather" /> para el aire, <P n="storage" /> para la espera, <P n="survival" /> para los efectos y <P n="ui" /> para los relatos. Ni uno más: no toca bolsas, ni el mapa, ni mensajes.
+
+## En compañía
+
+- Todos ven **la misma figura en el mismo sitio**: es del mundo, no de cada pantalla.
+- Cada cual tiene su regalo y su espera.
+- Quien va hacia él lo termina para todos. Los demás se quedan con el consejo.
+- Quien entra cuando ya está, también lo ve.
+
+Se ha probado con dos jugadores en un mismo ordenador. Falta probarlo en dos equipos distintos.
+
+## Para probarlo
+
+El ajuste `demo` lo hace aparecer en cuanto puede, de día y sin niebla. Sin él pasarías una noche esperando por cada cambio. Tu encuentro también necesita uno: es lo primero que usarás y lo último que deberías quitar.
+
+## Desmóntalo
+
+- [Todo el código](https://github.com/richardogcc/Utmark-Mods/tree/main/mods/odin_mist) y [su página](https://github.com/richardogcc/Utmark-Mods/blob/main/mods/odin_mist/README.es.md)
+- [El paquete oficial](https://github.com/richardogcc/Utmark-Mods/releases/tag/odin_mist-v1.0.1), o **Mods → Explorar** en el Launcher
+- [La licencia](https://github.com/richardogcc/Utmark-Mods/blob/main/mods/odin_mist/LICENSE.txt): CC0 1.0. Puedes copiarlo, cambiarlo y publicar el tuyo
+
+Haz uno más pequeño con [Un encuentro completo](/es/tutorials/a-whole-encounter/) y compáralo después con [El corro callado](/es/mods/elf-ring/), que usa las mismas piezas para lo contrario.

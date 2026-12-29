@@ -1,0 +1,79 @@
+---
+title: "A mod on top of another"
+short: "One mod on another"
+text: "The bone points of a mod reach the market thanks to a second one that depends on it."
+needs: ["Materials and tools, with the folder bone_tools at hand"]
+picture: "settlements-hamlet-people"
+alt: "People of a hamlet among their houses"
+order: 6
+level: 2
+minutes: 25
+example: bone_trade
+---
+
+## Goal
+
+Use the items of another mod from yours, say so properly, and give them a price and an errand in the settlements.
+
+## 1. Say what you need
+
+<File of="bone_trade" path="pack.json" mark="6" />
+
+`bone_tools` is another mod, and `^0.1.0` is the versions that will do: 0.1.0 and its corrections, 0.1.1 or 0.1.7, but not 0.2.0, which may have changed things. While the first number is 0, a new second number counts as a new edition.
+
+The game loads the needed one first. Without it, yours does not start, and the player is told which is missing.
+
+## 2. Refer to what is not yours
+
+<File of="bone_trade" path="data/trade.json" />
+
+The ids keep their owner's name: `bone_tools:point` is theirs, `bone_trade:ware.point` is yours. You refer to the item. You do not copy it, so if tomorrow its author changes its weight, your mod follows.
+
+- **The ware** puts a price on the point: 8 units for a silver. `need` is what kind of need it covers in a settlement, `made` where it is produced, and `cargo` how many the travelling merchant hands over at a time.
+- **The errand** is a request that somebody in a settlement may make: six points in exchange for bread and cord. See [trade](/en/mechanics/trade/) and [quests](/en/mechanics/quests/).
+
+## 3. Its text
+
+<File of="bone_trade" path="i18n/en.json" />
+
+## 4. Check with both
+
+On its own, it cannot be right:
+
+```text
+error [bone_trade/pack.json] refused: missing dependency 'bone_tools' (^0.1.0)
+```
+
+Tell the tool where the other one is:
+
+```sh
+utmark-mod validate bone_trade --beside bone_tools
+```
+
+```text
+The game loads it: 2 things of its own.
+```
+
+If you depend on several, repeat `--beside` for each.
+
+## Depend, override or neither
+
+| You want to | Do |
+|---|---|
+| Use something of another mod | Depend on it, as here |
+| Change something of the game | Publish a record with the **same id** and list it in `overrides`. It replaces the whole record, so copy every field |
+| Work with a mod if it is there, and without it if not | A script that asks <F n="items.exists" />. Data cannot do it |
+
+Prefer adding to overriding: two mods that override the same thing cannot both win. The last one loaded does.
+
+## Expected result
+
+With both mods in the profile and a new world, the merchants know the price of the points, and sooner or later somebody asks you for some. The Launcher shows that one needs the other.
+
+## Common problems
+
+**`missing dependency`.** Add `--beside` when checking, and put both in the profile when playing.
+
+**The version does not fit.** The other mod is at 0.2.0. Look at what changed, try it and write `^0.2.0`.
+
+**Two mods need each other.** The game refuses circles. Move what they share to a third one.

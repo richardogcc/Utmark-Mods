@@ -1,0 +1,62 @@
+---
+title: "Food that does something"
+short: "Food"
+text: "A dough, a cake baked over the fire that can burn, and an effect that lasts a while after eating it."
+needs: ["Materials and tools"]
+picture: "survival-hearth-at-dusk"
+alt: "A hearth at dusk with food over the fire"
+order: 4
+level: 2
+minutes: 35
+example: berry_cake
+---
+
+## Goal
+
+Follow a food from the hand to the body: ingredients, dough, fire, hunger and effect. It takes five kinds of record, each with one job.
+
+<Flow label="From the berries to the effect" steps="Dough::a recipe, by hand|Cake::a dish, over a fire|Eating::a food, what it fills|A long day::an effect, 15 minutes" />
+
+## 1. Two items that spoil
+
+<File of="berry_cake" path="data/items.json" />
+
+<K k="item" f="fresh_hours" /> counts hours **of the world** in a bag in summer, and <K k="item" f="spoils_to" /> is what remains. A world day lasts 40 minutes of play, so the dough keeps for 80 minutes and the cake for ten world days. Baking is worth the trouble.
+
+## 2. Mix, bake, eat and feel
+
+<File of="berry_cake" path="data/cooking.json" />
+
+**The recipe** turns flour and berries into dough, by hand.
+
+**The dish** is not a recipe. It is cooked over a fire that burns, with a utensil: here a `spit`. It takes `seconds`, and from then on there are `burn_s` seconds to take it off before it is lost. These are seconds of play.
+
+**The food** says what happens on eating the item. The numbers are thousandths of a unit, where a full bar is 100,000: this cake fills 26 % of the hunger bar, 2 % of the thirst and gives back 3 % of health. It names its `effect`.
+
+**The effect** lasts 900 seconds and makes breath come back 15 % faster: `1150` thousandths are 1.15 times. `refresh` means that a second slice starts the time again instead of adding to it.
+
+Compare with what the game cooks:
+
+<Table k="food" f="satiety,health,hydration" ids="food.cooked_meat,food.flatbread,food.berries" />
+
+## 3. Its icon
+
+`icons/effects/well_fed.png` is a picture of the game. An effect can use any of the ones on the [effect pages](/en/reference/effects/).
+
+## 4. Validation
+
+```sh
+utmark-mod validate berry_cake
+```
+
+## Expected result
+
+With flour and four berries you make a dough. Beside a lit fire with room on the spit, the cake appears among the dishes. On eating it the bars go up and *a long day* shows among your effects for a quarter of an hour. If you leave it on the fire, it burns.
+
+## Common problems
+
+**The cake is not among the dishes.** The fire has to be lit and have the right utensil, and the dough has to be in your bag.
+
+**It can be cooked but not eaten.** The `core:food` record is missing, or its `item` is not the cake.
+
+**The effect lasts less than expected.** `duration_s` is in seconds of play, not of the world.

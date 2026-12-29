@@ -1,0 +1,110 @@
+---
+// The limits of a script or of the models and sounds of a pack, from the tables of the engine.
+import { type Both, lua } from '../../lib/data.ts';
+import { pick } from '../../lib/ui.ts';
+import { langOf } from './lang.ts';
+interface Props {
+  of: 'script' | 'scene';
+}
+const { of } = Astro.props;
+const lang = langOf(Astro.url);
+const n = (v: number): string => v.toLocaleString(lang === 'es' ? 'es-ES' : 'en-GB', { useGrouping: 'always' } as Intl.NumberFormatOptions);
+const bytes = (v: number): string => (v >= 1048576 ? `${n(v / 1048576)} MiB` : `${n(v / 1024)} KiB`);
+const b = (en: string, es: string): Both => ({ en, es });
+const limit = (table: string, key: string): number => {
+  const v = lua.limits[table]?.[key];
+  if (v === undefined) throw new Error(`the contract has no limit ${table}.${key}`);
+  return v;
+};
+
+const inTick: [string, Both, ((v: number) => string)?][] = [
+  // The contract counts steps of 100 instructions.
+  ['steps', b('Lua instructions', 'Instrucciones de Lua'), (v) => n(v * 100)],
+  ['calls', b('Calls to the game', 'Llamadas al juego')],
+  ['queries', b('Readings of the world around a place', 'Lecturas del mundo en torno a un lugar')],
+  ['events', b('Events and timers answered', 'Eventos y temporizadores atendidos')],
+  ['actions', b('Changes to the game', 'Cambios en la partida')],
+  ['writes', b('Changes to stored data', 'Cambios en los datos guardados')],
+  ['churn', b('Memory asked for', 'Memoria pedida'), bytes],
+];
+const always: typeof inTick = [
+  ['timers', b('Timers waiting', 'Temporizadores en espera')],
+  ['memory', b('Memory held', 'Memoria ocupada'), bytes],
+];
+const seconds = (v: number): string => `${n(v)} s`;
+const scene: [string, Both, ((v: number) => string)?][] = [
+  ['kSceneFiles', b('Models and sounds of a mod', 'Modelos y sonidos de un mod')],
+  ['kScenePackBytes', b('All of them together', 'Todos juntos'), bytes],
+  ['kSceneSoundMemory', b('Its sounds in memory', 'Sus sonidos en memoria'), bytes],
+  ['kSceneModelBytes', b('A model file', 'Un archivo de modelo'), bytes],
+  ['kSceneVertices', b('Vertices of a model', 'Vértices de un modelo')],
+  ['kSceneIndices', b('Triangles of a model', 'Triángulos de un modelo'), (v) => n(v / 3)],
+  ['kSceneNodes', b('Nodes of a model', 'Nodos de un modelo')],
+  ['kSceneJoints', b('Bones of a model', 'Huesos de un modelo')],
+  ['kSceneMeshes', b('Meshes of a model', 'Mallas de un modelo')],
+  ['kSceneMaterials', b('Materials of a model', 'Materiales de un modelo')],
+  ['kSceneImages', b('Pictures of a model', 'Imágenes de un modelo')],
+  ['kSceneImageSide', b('Side of a picture', 'Lado de una imagen'), (v) => `${n(v)} px`],
+  ['kSceneClips', b('Movements of a model', 'Movimientos de un modelo')],
+  ['kSceneClipSeconds', b('Length of a movement', 'Duración de un movimiento'), seconds],
+  ['kSceneSoundBytes', b('A sound file', 'Un archivo de sonido'), bytes],
+  ['kSceneSoundSeconds', b('Length of a sound', 'Duración de un sonido'), seconds],
+];
+---
+
+<div class="scroll">
+  {
+    of === 'script' ? (
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">{pick(lang, 'What is counted', 'Qué se cuenta')}</th>
+            <th scope="col" class="num">{pick(lang, 'One script', 'Un script')}</th>
+            <th scope="col" class="num">{pick(lang, 'All together', 'Todos juntos')}</th>
+          </tr>
+        </thead>
+        {[{ title: b('In one tick', 'En un tick'), rows: inTick }, { title: b('At any time', 'En todo momento'), rows: always }].map((g) => (
+          <tbody>
+            <tr class="group"><th colspan="3" scope="rowgroup">{g.title[lang]}</th></tr>
+            {g.rows.map(([k, title, show = n]) => (
+              <tr>
+                <th scope="row">{title[lang]}</th>
+                <td class="num">{show(limit('script', k))}</td>
+                <td class="num">{show(limit('session', k))}</td>
+              </tr>
+            ))}
+          </tbody>
+        ))}
+      </table>
+    ) : (
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">{pick(lang, 'What', 'Qué')}</th>
+            <th scope="col" class="num">{pick(lang, 'At most', 'Como mucho')}</th>
+          </tr>
+        </thead>
+        <tbody>
+          {scene.map(([k, title, show = n]) => (
+            <tr>
+              <th scope="row">{title[lang]}</th>
+              <td class="num">{show(limit('scene', k))}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    )
+  }
+</div>
+
+<style>
+  tbody th {
+    font-weight: 400;
+    color: inherit;
+    text-align: left;
+  }
+  .group th {
+    color: var(--gold);
+    padding-top: var(--s4);
+  }
+</style>

@@ -1,0 +1,70 @@
+---
+title: "Materials and tools"
+short: "Materials and tools"
+text: "Bone points, a pick of antler and a second way to make arrows: three recipes that lean on one another."
+needs: ["Your first item"]
+order: 3
+level: 2
+minutes: 35
+example: bone_tools
+---
+
+## Goal
+
+A material that serves for several things, a tool that wears out, and a recipe that gives an item of the game by another road.
+
+## 1. The items
+
+<File of="bone_tools" path="data/items.json" />
+
+Two items with two different lives:
+
+- **The point** is a material. It is light and piles up to 50 in one place of the bag.
+- **The pick** is a tool. <K k="item" f="durability" /> is how many strokes it lasts, so it cannot be piled: `stack_max` is 1. <K k="item" f="salvage_returns" /> is what comes back when somebody takes apart one that is still whole.
+
+**Tags** are words in lower case that say what a thing is. Use the ones the game already uses, which each [item page](/en/reference/items/) shows, so that whatever looks for a tag finds yours too.
+
+## 2. What makes it a tool
+
+An item with the category `tool` is still only an item. What it can do is told by a second record, of the kind `core:tool`:
+
+<File of="bone_tools" path="data/tools.json" />
+
+`chop`, `mine` and `dig` are its strength against trunks, rock and earth. Compare before you decide:
+
+<Table k="tool" f="chop,mine,dig,swing_ticks,stamina" />
+
+The antler pick digs well, breaks soft stone slowly and does not chop at all. A new tool is more interesting when it is good at one thing and not better than everything else.
+
+## 3. Three recipes that meet
+
+<File of="bone_tools" path="data/recipes.json" />
+
+- The first gives **two** units for each order. Say so in `count`.
+- The second needs a `workbench` beside the player.
+- The third is about an item of the game. Its output is <R id="arrow" kind="item" /> and its name uses the key of the game, `core:item.arrow.name`, already translated. It replaces nothing: now there are two ways of making arrows.
+
+Two recipes may give the same item. What cannot be repeated is the `id`.
+
+## 4. Check the numbers
+
+Work out what a pile costs before the players do. Twelve arrows are 3 orders of 4, which take 12 points; 12 points are 6 orders, so 6 bones. The [calculator](/en/tools/calculator/) does this for the recipes of the game.
+
+## 5. Validation
+
+```sh
+utmark-mod validate bone_tools
+utmark-mod package bone_tools bone_tools.utmod
+```
+
+## Expected result
+
+In a new world with the mod, a bone gives two points by hand. Beside a workbench there are also the antler pick and the second recipe for arrows. The pick shows its wear in the bag, breaks stone and digs.
+
+## Common problems
+
+**The pick does nothing.** The record in `tools.json` names another item: its `item` must be the `id` of the pick.
+
+**The recipe exists but cannot be ordered.** Look at its station: the player must stand beside a workbench.
+
+**`unknown item`.** An id of the game starts with `core:` and yours with `bone_tools:`. It is easy to mix them.

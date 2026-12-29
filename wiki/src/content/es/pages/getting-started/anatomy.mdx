@@ -1,0 +1,73 @@
+---
+title: "De qué está hecho un mod"
+short: "De qué está hecho un mod"
+text: "Cada archivo de la carpeta, quién lo lee y qué ocurre si falta."
+order: 2
+section: start
+---
+
+Aquí hay un mod completo: el del tutorial [Un encuentro completo](/es/tutorials/a-whole-encounter/).
+
+```text
+night_lantern/
+  pack.json             el juego        id, versión, dependencias
+  mod.json              la gente        nombre, descripción, autoría, licencia
+  data/*.json           el juego        objetos, recetas, efectos, relatos…
+  i18n/en.json, es.json el juego        los textos de esos registros
+  lua.json              el juego        lo que pide el script
+  scripts/*.lua         el juego        el script
+  models/*.glb          el juego        formas
+  sounds/*.ogg, *.wav   el juego        sonidos
+  media/                el Launcher     icono, portada e imágenes
+  README.md             la gente        qué es y cómo se juega
+  LICENSE.txt           la gente        la licencia, entera
+  docs/CREDITS.md       la gente        de dónde sale cada cosa
+```
+
+Solo `pack.json` y `mod.json` hacen falta siempre. Lo demás está si se usa.
+
+## pack.json, para el juego
+
+<File of="night_lantern" path="pack.json" />
+
+- **`id`**: minúsculas, cifras y `_`. Es la primera parte del nombre de todo lo que hay dentro, y no cambia después de publicar.
+- **`version`**: tres números. [Qué promete cada uno](/es/tutorials/versions-and-migration/).
+- **`api`**: la versión del formato de los paquetes. Hoy es siempre 1.
+- **`affects`**: qué toca. Tiene consecuencias:
+
+| Palabra | Toca | Consecuencia |
+|---|---|---|
+| `simulation` | el mundo y sus reglas | quienes juegan juntos necesitan el mod |
+| `generation` | cómo es la tierra al nacer | necesita un mundo nuevo |
+| `presentation` | lo que se ve, se oye y se lee | por sí solo, cada cual puede tenerlo o no |
+
+- **`dependencies`**: qué otros paquetes necesita y en qué versiones. `core` es el juego.
+- **`overrides`**: qué registros ajenos sustituye, si los hay. Mira [Ids, paquetes y sustituciones](/es/getting-started/ids-and-packs/).
+
+## mod.json, para la gente
+
+<File of="night_lantern" path="mod.json" />
+
+Es lo que enseña el Launcher. `gameVersion` dice en qué juegos funciona. `multiplayer` es `required` si cambia el mundo y `optional` si solo cambia el aspecto. Todos los campos están en el [esquema](https://github.com/richardogcc/Utmark-Mods/blob/main/sdk/lua/schemas/mod.schema.json).
+
+## data, lo que añade
+
+Cada archivo es un objeto cuyos nombres son **tipos de registro** y cuyos valores son listas. Puedes ponerlo todo en uno o repartirlo como quieras: el juego los lee juntos.
+
+<File of="night_lantern" path="data/gift.json" lines="1-14" />
+
+En el juego hay <N k="item" /> objetos, <N k="recipe" /> recetas y decenas de otros tipos. La [enciclopedia](/es/reference/) tiene una página por tipo, con todos sus campos.
+
+## lua.json y scripts, lo que hace
+
+<File of="night_lantern" path="lua.json" />
+
+- **`api`**: qué versión de las funciones de Lua usa. Escribe la más antigua que tenga todo lo que necesitas y lo podrá usar más gente.
+- **`scope`**: `server`, `client` o `shared`.
+- **`revision`**: la forma de lo que guarda.
+- **`permissions`**: lo que pide a quien juega. [Qué permite cada uno](/es/lua/permissions/).
+- **`settings`**: valores que se pueden cambiar en el Launcher.
+
+## Lo que no puede ir dentro
+
+Programas, bibliotecas, archivos ocultos, enlaces y fuentes de dibujos o sonidos. La herramienta rechaza los tipos de archivo que no conoce. Como mucho puede haber 4096 archivos y 256 MiB empaquetados.

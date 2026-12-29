@@ -1,0 +1,73 @@
+---
+title: "Send it to the official catalogue"
+short: "Publish it"
+text: "Prepare what people will see, send the folder and know what happens until your mod appears in everybody's Launcher."
+needs: ["Check, try and pack", "A GitHub account"]
+picture: "mods-explore-en"
+alt: "The catalogue of mods in the Launcher"
+order: 17
+level: 5
+minutes: 40
+example: night_lantern
+---
+
+## Goal
+
+Have your mod in **Mods → Explore**, where anybody can install it with a button. Nobody has to: you can always hand out your `.utmod` yourself, and the Launcher installs it saying that it comes from outside.
+
+<Flow label="From your folder to the Launcher" steps="Prepare::pictures, texts, licence|Send::a pull request|Review::a person reads and tries it|Publish::packed and signed by hand|Explore::everybody sees it" />
+
+## 1. Choose the id well
+
+It cannot be changed later. Look in [`mods`](https://github.com/richardogcc/Utmark-Mods/tree/main/mods) that nobody uses it.
+
+## 2. What people will see
+
+In `mod.json`, besides what you already have:
+
+| Field | What to write |
+|---|---|
+| `description` | in `en` and `es`, what changes in the game, in two or three sentences |
+| `category`, `tags` | one from the list and a few words people would search for |
+| `icon`, `cover`, `gallery` | pictures in `media/` |
+
+The pictures are of the game with your mod, with no retouching that promises something else: a square icon, a cover of about 1280 × 720 and from two to six of about 1600 pixels wide.
+
+## 3. What goes with it
+
+- `README.md` and `README.es.md`: what it does, how it is played, with others, and its settings.
+- `LICENSE.txt`: the full text of the licence.
+- `docs/CREDITS.md`: author, address, licence and changes of each thing that is not yours.
+
+CC0 and CC BY 4.0 are good for art, and CC0, MIT or Apache 2.0 for scripts. Nothing from other games, nothing of unknown origin. [Licences and assets](/en/publishing/licences/) gives the details.
+
+## 4. Send it
+
+1. On GitHub, make a **fork** of [Utmark-Mods](https://github.com/richardogcc/Utmark-Mods).
+2. Put your folder in `mods/your_id`, **unpacked**. Not the `.utmod`: it is made again during the review.
+3. Do not touch `catalog/`.
+4. Open a **pull request** and fill in its form: what it does, why it needs each permission, what you tried and on what system, and what you did not try.
+
+If you are not sure that it fits, open a [proposal](https://github.com/richardogcc/Utmark-Mods/issues/new/choose) before you start.
+
+## 5. What happens then
+
+A person reads it whole, tries it and answers in the pull request. [What is reviewed](/en/publishing/requirements/) lists it all. **Accepting is not publishing**: later, a maintainer packs it, tries it again, makes its release and signs the catalogue. No date is promised.
+
+Then the Launcher shows it as reviewed by the community, without needing to be updated itself.
+
+## 6. And afterwards
+
+A published version never changes. To correct it, raise the number, tell what is new and send another pull request. [Updates and withdrawals](/en/publishing/versions/) says what players see in each case.
+
+## Expected result
+
+Your pull request open, with the form filled in and the output of `validate` and `inspect`.
+
+## Common problems
+
+**They ask you to take out a permission.** You ask for one that you do not use. Remove it and see whether everything goes on.
+
+**They cannot check the origin of a sound.** Write down the address from which you took it, not only its name.
+
+**You speak only one of the two languages.** Say so in the pull request, and somebody will help.

@@ -1,0 +1,88 @@
+---
+title: "New versions and old worlds"
+short: "Versions and migration"
+text: "Correct a mod that people already use, move what it had saved to a new shape and know what each number promises."
+needs: ["Timers and memory", "Check, try and pack"]
+order: 16
+level: 5
+minutes: 30
+example: long_memory
+---
+
+## Goal
+
+Publish a second version without breaking the worlds of whoever plays with the first.
+
+## 1. Three numbers that are not the same
+
+| Number | Where | When it goes up |
+|---|---|---|
+| `version` | `pack.json` | with every change you share |
+| `revision` | `lua.json` | when what the script saves changes **shape** |
+| `api` | `lua.json` | when you want to use functions from a later game |
+
+In `version`, `1.4.2` is *edition . addition . correction*. Whoever depends on you with `^1.4.0` will accept 1.5.0 but not 2.0.0. While you are in 0.x, it is the second number that marks a different edition.
+
+`api` does not need to go up because the game does. A mod keeps the functions of the one it names, and later games go on running it.
+
+## 2. Moving the data
+
+The example keeps count of the days. Its first edition noted a key for each day, and the second keeps a single number:
+
+<File of="long_memory" path="scripts/main.lua" lines="9-23" />
+
+<E n="storage.migrate" /> arrives once for each record, the world's and each player's, before anything else reads it. `e.from` is the revision with which it was saved and `e.scope` whose it is.
+
+- Take the steps **in order**. Whoever comes from revision 1 to 4 needs all of them.
+- If it fails, the old record stays as it was.
+- A lower `revision` than the saved one is refused: there is no way back.
+- Adding a key needs no migration. `get` returns `nil` until you write it.
+
+## 3. The life of a script
+
+<File of="long_memory" path="scripts/main.lua" lines="24-55" />
+
+The [events](/en/lua/events/) of the life of a script arrive in this order: loading, migrating, starting, and at the end saving and closing. From <E n="world.save" /> on nothing can be stored, which is why each change was written when it happened.
+
+<F n="mods.supports" /> asks whether this game has a function before leaning on it.
+
+## 4. Changing records
+
+- **Never rename an id** you have published. What is already in the bags would belong to nobody. Change its text instead.
+- Changing numbers, such as weight or time, is safe and is noticed at once.
+- A world with a mod of items, pieces or creatures stays with the version it was made with. Mods that only have apparitions, stories, achievements, effects and presentation can be added, updated or given up in *Games, Mods of this world*, which works on a copy.
+
+## 5. Tell it
+
+In `mod.json`, each version says what is new, in both languages:
+
+```json file="mod.json"
+"changes": [
+  { "version": "0.2.0", "date": "2027-01-15",
+    "text": { "en": ["Counts whole days."], "es": ["Cuenta días enteros."] } }
+]
+```
+
+## 6. Compare before sharing
+
+```sh
+utmark-mod compare night_lantern_old night_lantern
+```
+
+It tells what changes in content and in permissions. If it asks for a new permission, say what for: each player has to allow it again.
+
+<Note>In the game 0.2.0-alpha.29 `compare` needs both to have a script. With mods of only data, compare the two answers of `inspect`.</Note>
+
+## 7. The trial that matters
+
+Keep a copy of a world made with the old version. Install the new one, open that copy and look at what the mod remembered. That is the only trial that your players will really go through.
+
+## Expected result
+
+Opening an old world with the new version keeps its count.
+
+## Common problems
+
+**`a lower revision`.** You are opening a world that was saved with a later one. Raise the number, do not lower it.
+
+**The migration does not run.** `revision` did not go up, or the handler is not in the file that is read at the start.

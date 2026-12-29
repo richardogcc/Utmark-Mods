@@ -1,0 +1,80 @@
+---
+title: "Cómo se ejecutan los scripts"
+short: "Cómo se ejecutan"
+text: "Dónde vive un script, cuándo despierta, qué puede tocar y por qué el juego puede fiarse de él."
+order: 1
+section: lua
+---
+
+En Utmark un script no dirige el juego. **Pregunta y responde**: el juego le dice que ha ocurrido algo y el script decide si hace algo con las funciones que se le dan.
+
+<Flow label="Una llamada" steps="Ocurre algo::un evento o un temporizador|Se ejecuta tu función::con lo ocurrido|Pregunta::jugadores, tiempo, bolsas|Decide::y pide un cambio|El juego lo cumple::o se niega" />
+
+## Dónde se ejecuta
+
+Lo decide `scope` en `lua.json`, y es la primera decisión sobre cualquier script.
+
+| Ámbito | Se ejecuta | Sirve para |
+|---|---|---|
+| `server` | una vez, con el mundo. También cuando juegas a solas | reglas, regalos, figuras, esperas: lo que tiene consecuencias |
+| `client` | en el equipo de cada persona | paneles, avisos, marcas en el mapa, sonidos |
+| `shared` | en los dos sitios, por separado | preguntar en una pantalla y decidir en el mundo |
+
+<F n="mods.context" /> dice en qué lado se está ejecutando. Cada página de función enseña en cuál existe. Las dos copias de un script `shared` no comparten variables: hablan mediante una [orden](/es/tutorials/asking-players/).
+
+## Cuándo se ejecuta
+
+El archivo se lee una vez, de arriba abajo, al abrir la sesión. Es el momento de apuntarse a los eventos, arrancar temporizadores y leer los ajustes. Después el script duerme.
+
+- <F n="events.on" /> y sus hermanas lo despiertan cuando ocurre algo. Caben 32 avisos.
+- <F n="time.after" /> y <F n="time.every" /> lo despiertan con el reloj.
+- La [vida de un script](/es/lua/events/), desde que carga hasta que se cierra, también llega en forma de eventos.
+
+Si varios mods escuchan el mismo evento, van en el orden en que se cargan los paquetes y, dentro de uno, por prioridad.
+
+## Lo que hay y lo que no
+
+Hay una tabla global, `utmark`, y el lenguaje Lua 5.4: números, textos, tablas, funciones, `if`, `for`, `while`. **No hay bibliotecas estándar**: ni `string`, ni `table`, `math`, `os`, `io`, `print` o `pcall`.
+
+| En lugar de | Escribe |
+|---|---|
+| `math.floor(x)` | `x // 1 \| 0` |
+| `math.min(a, b)` | `a < b and a or b` |
+| `math.random()` | <F n="random.integer" />, <F n="random.unit" />, <F n="random.chance" /> |
+| `table.insert(t, v)` | `t[#t + 1] = v` |
+| `print(x)` | <F n="log.info" /> |
+| `os.time()` | <F n="time.tick" />, <F n="time.calendar" /> |
+
+El azar pasa por el juego para que un mundo dé siempre lo mismo con la misma semilla. `pairs` tampoco existe: usa listas, o tablas cuyas claves conozcas.
+
+## Qué puede tocar
+
+Por sí solo, un script únicamente sigue lo que ocurre. Todo lo demás pide un [permiso](/es/lua/permissions/) que se escribe en `lua.json` y que quien juega acepta, en palabras corrientes, antes de la primera vez. Si cambia cualquier archivo, se vuelve a preguntar.
+
+Nunca tiene acceso a archivos, a la red, a otros programas ni a la memoria del juego.
+
+## Qué devuelven las funciones
+
+- Las que **preguntan** devuelven la respuesta, o `nil` cuando no la hay. Mira antes de usarla.
+- Las que **cambian** devuelven `true` o `false`. Un `false` significa *ahora no*: no había sitio, era demasiado pronto.
+- Un **mal uso**, como un id desconocido o un permiso que falta, es un error.
+
+Un error detiene ese script hasta la sesión siguiente. Los demás mods continúan, y la página del mod en el Launcher enseña el mensaje y la línea. Lo que ya se había hecho no se deshace.
+
+## Los cambios tienen su momento
+
+Curar, cansar o desgastar solo funciona dentro de un evento en el que ese jugador esté haciendo algo, como recolectar o comer. Escribir en el almacenamiento ya no vale cuando el mundo se está cerrando. Cada página de función dice cuándo se puede llamar.
+
+## El presupuesto
+
+Cada script tiene una cuota por tick, y la sesión entera otra que se reparte. Se cuenta, no se cronometra: un equipo lento hace lo mismo que uno rápido, y quienes juegan juntos ven lo mismo. Los [límites](/es/lua/limits/) son holgados para quien espera eventos y estrechos para quien hace algo en cada tick.
+
+## En compañía
+
+El mundo decide. Un script `client` no puede dar cosas ni cambiar el tiempo: puede pedírselo a uno `server`, y ese comprueba. Por eso un cliente alterado no gana nada.
+
+## Sigue por aquí
+
+- [Funciones](/es/lua/functions/), [eventos](/es/lua/events/) y [permisos](/es/lua/permissions/), cada uno con su página.
+- [Tipos y estructuras](/es/types/): qué contienen las tablas que entran y salen.
+- [Tu primer script](/es/tutorials/first-script/), si todavía no has escrito ninguno.

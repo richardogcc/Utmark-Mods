@@ -1,0 +1,76 @@
+---
+title: "Preguntar a los jugadores"
+short: "Preguntar a los jugadores"
+text: "Una tarjeta pregunta a todos adónde ir, cada cual contesta en su equipo y el mundo cuenta los votos."
+needs: ["Preguntar al mundo"]
+picture: "multiplayer-company-at-dusk"
+alt: "Dos personas junto a un fuego al anochecer"
+order: 13
+level: 4
+minutes: 45
+example: crossroads
+---
+
+## Objetivo
+
+Enseñar una pregunta con opciones, reproducir un sonido propio y reunir las respuestas de quienes juegan juntos. Es el primer script de aquí con **dos lados**.
+
+## 1. Dos lados de un mismo archivo
+
+<File of="crossroads" path="lua.json" />
+
+Con `shared`, el mismo archivo se ejecuta una vez con el mundo y otra en el equipo de cada persona. No comparten variables ni memoria. <F n="mods.context" /> dice de qué lado se trata.
+
+| Lado | Tiene | No tiene |
+|---|---|---|
+| `client`, uno por persona | la pantalla, los sonidos, el idioma | el mundo, las bolsas, los demás |
+| `server`, uno | el mundo y sus reglas | la pantalla de nadie |
+
+## 2. El script
+
+<File of="crossroads" path="scripts/main.lua" />
+
+<Flow label="El camino de un voto" steps="Cliente::dialogue.offer enseña la tarjeta|Jugador::Alt+1 o Alt+2|Cliente::dialogue.submit lo envía|Servidor::commands.run lo mira|Todos::players.notify" />
+
+**En el cliente,** diez segundos después de entrar, <F n="dialogue.offer" /> enseña un título y hasta cuatro opciones. Cada una tiene un texto y un valor. Cuando se elige, llega <E n="ui.choice" />. El script da un golpe con <F n="audio.play" /> y envía la respuesta con <F n="dialogue.submit" />.
+
+**En el servidor,** la respuesta llega como una orden, `vote`, que había que declarar en `lua.json`. Allí se anota y se cuenta a todos.
+
+## 3. No te fíes de un equipo que no es el tuyo
+
+Lo que viene de un cliente puede haberse alterado. El servidor mira el valor antes de usarlo, siempre, aunque la tarjeta solo ofreciera dos:
+
+<File of="crossroads" path="scripts/main.lua" lines="36-45" mark="38" />
+
+La regla para jugar en compañía cabe en una frase: **el cliente pregunta y enseña; el servidor decide**.
+
+## 4. Textos en el idioma de cada cual
+
+<File of="crossroads" path="i18n/es.json" />
+
+En el cliente, <F n="localization.text" /> da el texto en el idioma de esa persona. El servidor no sabe cuál usa cada una, así que aquí sus avisos están en inglés. Para un texto importante prefiere el lado del cliente, o un [relato](/es/lua/functions/ui-story/), que se traduce para cada jugador.
+
+## 5. El sonido
+
+`sounds/knock.wav` es mono, de 16 bits y dura menos de cinco segundos. Se nombra sin la extensión. Un mod tiene una sola voz, así que un sonido nuevo corta el anterior.
+
+## 6. Validación
+
+```sh
+utmark-mod validate crossroads
+utmark-mod test crossroads
+```
+
+`try` solo ejecuta el lado del mundo. La tarjeta hay que verla en el juego. A solas eres el único voto; para el recuento, que alguien [entre en tu partida](https://github.com/richardogcc/Utmark/blob/main/docs/es/multiplayer.md) con el mismo mod.
+
+## Resultado esperado
+
+Una tarjeta con dos opciones. Al elegir, un golpe en la madera y, para todos, *Coast 1, hills 0*.
+
+## Problemas habituales
+
+**La tarjeta no aparece.** La función necesita los permisos `ui` **y** `commands`.
+
+**Se pregunta a todos, pero no llega nada.** La orden no está en `lua.json`, o su `type` no es `integer`.
+
+**A quien entra más tarde no se le pregunta.** Sí se le pregunta: lo hace su cliente a los diez segundos de entrar.

@@ -1,0 +1,45 @@
+---
+title: "Escribir, comprobar, probar"
+short: "Escribir, comprobar, probar"
+text: "El ciclo diario de quien hace mods, con las órdenes de la herramienta en el orden en que se usan."
+order: 3
+section: start
+---
+
+Cambiar algo y ver el resultado debería costar segundos. Por eso hay un camino que no pasa por el juego hasta el final.
+
+<Flow label="El ciclo" steps="Escribir::tu editor|validate::¿lo lee el juego?|test::¿arranca el script?|try::¿qué hace en un mundo?|Jugar::con tus propios ojos" />
+
+## Las órdenes
+
+| Orden | Para qué |
+|---|---|
+| `utmark-mod create ID --with item,recipe` | empezar una carpeta. También sabe `piece`, `crop`, `lua` y `apparition` |
+| `utmark-mod fields` y `fields recipe` | ver los tipos de registro, o los campos de uno |
+| `utmark-mod schema CARPETA` | escribir la descripción de los datos para tu editor |
+| `utmark-mod validate CARPETA` | comprobar todo lo que leería el juego |
+| `utmark-mod test CARPETA` | arrancar el script a solas |
+| `utmark-mod dev CARPETA` | lo mismo, volviendo a arrancarlo con cada Intro |
+| `utmark-mod try CARPETA --time 22:00 --weather fog --seconds 60` | un mundo sin ventana, con un jugador, que después se tira |
+| `utmark-mod inspect CARPETA` | qué contiene, qué pide y lo cerca que está de cada límite |
+| `utmark-mod compare ANTERIOR NUEVA` | qué cambia entre dos versiones |
+| `utmark-mod package CARPETA ARCHIVO.utmod` | cerrarlo en un archivo |
+
+Con dependencias, añade `--beside CARPETA` por cada una. Si el juego no está donde lo pone el Launcher, `--game CARPETA`.
+
+## En el juego
+
+1. **Mods → Instalación manual** y elige el `.utmod`, o la propia carpeta.
+2. Ponlo en un **perfil de pruebas**. El tuyo se queda como está.
+3. Si tiene script, lee lo que pide y autorízalo. Cada cambio en un archivo hace que vuelva a preguntar.
+4. Crea un **mundo nuevo**. Un mundo recuerda los mods con los que se hizo.
+
+<Note>Ten un mundo de pruebas para cada mod y tíralo sin pena. No pruebes nunca con un mundo que te importe.</Note>
+
+## Cómo buscar un fallo
+
+Parte el problema por la mitad. Quita la mitad de lo que has cambiado y mira si sigue fallando. Después, la mitad de lo que queda. Es más rápido que mirarlo todo a la vez.
+
+- Si `validate` se queja, el mensaje nombra el archivo y el campo.
+- Si `validate` está conforme pero en el juego no pasa nada, mira la página del mod en el Launcher: sin autorizar, otro perfil o un error con su línea.
+- Si el script decide no actuar, haz que diga por qué con <F n="log.info" />.
