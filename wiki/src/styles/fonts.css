@@ -11,3 +11,41 @@
 @import '@fontsource/ibm-plex-mono/latin-400.css';
 @import '@fontsource/ibm-plex-mono/latin-600.css';
 @import '@fontsource/noto-sans-runic/runic-400.css';
+
+/* Until a font arrives its place is held by one of the system, drawn at the width and height of the real one: nothing moves. */
+@font-face {
+  font-family: 'Alegreya Stand-in';
+  font-weight: 400;
+  src: local('Georgia');
+  size-adjust: 91.6%;
+  ascent-override: 111.4%;
+  descent-override: 38.2%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: 'Alegreya SC Stand-in';
+  font-weight: 700;
+  src: local('Georgia Bold'), local('Georgia-Bold');
+  size-adjust: 88.3%;
+  ascent-override: 115.5%;
+  descent-override: 39.6%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: 'Alegreya Sans Stand-in';
+  font-weight: 400;
+  src: local('Arial');
+  size-adjust: 84.1%;
+  ascent-override: 107.0%;
+  descent-override: 35.7%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: 'Alegreya Sans Stand-in';
+  font-weight: 700;
+  src: local('Arial Bold'), local('Arial-BoldMT');
+  size-adjust: 80.8%;
+  ascent-override: 111.4%;
+  descent-override: 37.1%;
+  line-gap-override: 0%;
+}

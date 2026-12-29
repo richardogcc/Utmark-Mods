@@ -35,4 +35,7 @@ test('what is called otherwise in the game is found by its everyday name', { ski
   top('es', 'lingote', /iron-bar/, 12);
   top('en', 'zombie', /draugr/, 6);
 });
+test('a rope is found by the name a player gives it', { skip }, () => {
+  for (const [l, q] of [['es', 'cuerda'], ['en', 'rope']] as const) assert.ok(urls(l, q).slice(0, 5).some((u) => u.includes('/items/cord')), q);
+});
 test('nonsense has no answers', { skip }, () => assert.equal(urls('en', 'qwxzkjv').length, 0));

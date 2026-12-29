@@ -15,5 +15,6 @@ if (!existsSync(join(cwd, '.vercel/project.json'))) {
 }
 const kind = production ? ['--prod'] : [];
 run('build', '--yes', ...kind);
-const address = run('deploy', '--prebuilt', '--archive=tgz', '--yes', ...kind);
-console.log(address);
+// Newer versions of the program answer with a whole record: the address is what is wanted.
+const answer = run('deploy', '--prebuilt', '--archive=tgz', '--yes', ...kind);
+console.log(`https://${/[\w-]+\.vercel\.app/.exec(answer)?.[0] ?? ''}`);

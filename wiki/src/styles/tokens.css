@@ -42,9 +42,9 @@
   --shade: rgb(0 0 0 / 0.55);
   --wash: rgb(15 21 17 / 0.84);
 
-  --title: 'Alegreya SC', 'Alegreya', Georgia, serif;
-  --serif: 'Alegreya', Georgia, 'Times New Roman', serif;
-  --sans: 'Alegreya Sans', 'Gill Sans', 'Trebuchet MS', sans-serif;
+  --title: 'Alegreya SC', 'Alegreya SC Stand-in', 'Alegreya', Georgia, serif;
+  --serif: 'Alegreya', 'Alegreya Stand-in', Georgia, 'Times New Roman', serif;
+  --sans: 'Alegreya Sans', 'Alegreya Sans Stand-in', 'Gill Sans', 'Trebuchet MS', sans-serif;
   --mono: 'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace;
   --rune: 'Noto Sans Runic', serif;
 

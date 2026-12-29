@@ -74,6 +74,7 @@ By hand, by a maintainer. The host receives finished files and has no access to 
 deployments: `vercel.json` turns them off.
 
 ```
+npm install --global vercel@latest   # an old one cannot log in any more
 vercel login
 vercel link --project utmark-wiki
 npm run send                    # a preview, to be looked at
