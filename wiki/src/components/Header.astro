@@ -9,6 +9,8 @@ interface Props {
 }
 const { lang, path } = Astro.props;
 const to = other(lang);
+// The lost page has no twin.
+const twin = path && path !== '404' ? page(to, path) : home(to);
 const links = [
   ['reference', pick(lang, 'Encyclopedia', 'Enciclopedia')],
   ['lua', pick(lang, 'Lua API', 'API de Lua')],
@@ -30,7 +32,7 @@ const links = [
       <Icon name="search" /><span>{t(lang, 'search')}</span><kbd aria-hidden="true">/</kbd>
     </a>
     <a class="version" href={page(lang, 'versions')} title={`${t(lang, 'version')} ${meta.game}`}>{meta.game.replace('0.2.0-', '')}</a>
-    <a class="lang" href={path ? page(to, path) : home(to)} hreflang={to} lang={to} data-lang-link>{t(lang, 'otherLang')}</a>
+    <a class="lang" href={twin} hreflang={to} lang={to} data-lang-link>{t(lang, 'otherLang')}</a>
     <label class="theme"
       ><span class="hidden-text">{t(lang, 'theme')}</span><Icon name="theme" />
       <select data-theme-select>

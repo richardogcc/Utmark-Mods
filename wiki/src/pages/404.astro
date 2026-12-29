@@ -1,0 +1,34 @@
+---
+// A lost page, in both languages at once: the address does not always say which.
+import Shot from '../components/Shot.astro';
+import Base from '../layouts/Base.astro';
+---
+
+<Base lang="en" path="404" title="Lost in the mist" text="This page is not here." quiet wide>
+  <div class="lost">
+    <h1>Lost in the mist</h1>
+    <p class="lead">There is no page at this address. It may have changed its name, or it never was.</p>
+    <p><a class="button first" href="/en/">Back to the start</a> <a class="button" href="/en/search/" data-search>Search</a></p>
+    <div lang="es">
+      <h2>Fuera del camino</h2>
+      <p>No hay ninguna página en esta dirección. Puede que haya cambiado de nombre, o que no existiera nunca.</p>
+      <p><a class="button" href="/es/">Volver al inicio</a> <a class="button" href="/es/search/">Buscar</a></p>
+    </div>
+    <Shot lang="en" name="mod-odin-mist-fog" alt="A figure among the trees, half hidden by the fog" first />
+  </div>
+</Base>
+
+<style>
+  .lost {
+    max-width: 52rem;
+  }
+  h2 {
+    border: 0;
+  }
+  .lost .button {
+    margin-right: var(--s2);
+  }
+  .lost > :global(.shot) {
+    margin-top: var(--s6);
+  }
+</style>

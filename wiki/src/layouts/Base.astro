@@ -176,7 +176,7 @@ const data = {
     </div>
     <Foot lang={lang} source={source} />
     <SearchBox lang={lang} />
-    <a class="hidden-text" href={path ? page(other(lang), path) : home(other(lang))} hreflang={other(lang)} tabindex="-1" aria-hidden="true">{t(lang, 'otherLang')}</a>
+    <a class="hidden-text" href={path && path !== '404' ? page(other(lang), path) : home(other(lang))} hreflang={other(lang)} tabindex="-1" aria-hidden="true">{t(lang, 'otherLang')}</a>
     <script>
       import '../scripts/page.ts';
     </script>

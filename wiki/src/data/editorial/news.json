@@ -1,0 +1,17 @@
+[
+  {
+    "date": "2026-12-29", "to": "versions#api",
+    "en": { "title": "Figures, stories and the air", "text": "Lua API 1.0.0-rc.5 adds apparitions with their model and sound, stories on screen, and the fog as the world measures it." },
+    "es": { "title": "Figuras, relatos y el aire", "text": "La API de Lua 1.0.0-rc.5 añade apariciones con su modelo y su sonido, relatos en pantalla y la niebla tal como la mide el mundo." }
+  },
+  {
+    "date": "2026-12-29", "to": "publishing",
+    "en": { "title": "The catalogue is open", "text": "From Launcher 1.6.0 reviewed mods are found, installed and updated inside the Launcher. Send yours." },
+    "es": { "title": "El catálogo está abierto", "text": "Desde el Launcher 1.6.0 los mods revisados se encuentran, se instalan y se actualizan en el propio Launcher. Envía el tuyo." }
+  },
+  {
+    "date": "2026-12-29", "to": "publishing/requirements",
+    "en": { "title": "Eight more categories", "text": "mod.json now has 31, among them mythology, exploration and weather. The new ones need Utmark 0.2.0-alpha.29." },
+    "es": { "title": "Ocho categorías más", "text": "mod.json tiene ya 31, entre ellas mitología, exploración y clima. Las nuevas necesitan Utmark 0.2.0-alpha.29." }
+  }
+]

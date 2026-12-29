@@ -1,0 +1,178 @@
+---
+import Named from '../../components/Named.astro';
+import Ref from '../../components/Ref.astro';
+import Value from '../../components/Value.astro';
+import Base from '../../layouts/Base.astro';
+import { type Both, type Lang, LANGS, find, kindOf, kinds, lua, meta, read, stamp } from '../../lib/data.ts';
+import { documented, steps } from '../../lib/changes.ts';
+import { page } from '../../lib/routes.ts';
+import { pick, t } from '../../lib/ui.ts';
+export const getStaticPaths = () => LANGS.map((lang) => ({ params: { lang }, props: { lang } }));
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const p = (en: string, es: string): string => pick(lang, en, es);
+const moves = read<Record<string, Both>>('editorial/moves.json');
+const title = p('Versions and changes', 'Versiones y cambios');
+const text = p('Which version these pages describe, what each one brought and what to look at when you move your mod.', 'Qué versión describen estas páginas, qué trajo cada una y qué mirar al pasar tu mod.');
+const apis = [...lua.versions].reverse();
+const list = steps();
+const added = kinds.filter((k) => k.doc && ['core:apparition', 'core:story'].includes(k.id));
+const toc = [
+  { id: 'now', text: p('The documented version', 'La versión documentada') },
+  { id: 'api', text: p('Lua API, version by version', 'API de Lua, versión a versión') },
+  { id: 'content', text: p('Content of the game', 'Contenido del juego') },
+  { id: 'before', text: p('Earlier versions', 'Versiones anteriores') },
+  { id: 'platforms', text: p('Platforms', 'Plataformas') },
+];
+const date = new Date(`${stamp.date}T12:00:00Z`).toLocaleDateString(lang === 'es' ? 'es-ES' : 'en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+const now: [string, string][] = [
+  [p('Game', 'Juego'), meta.game],
+  ['Launcher', meta.launcher],
+  [p('Lua API', 'API de Lua'), meta.lua_api],
+  ['Pack API', String(meta.pack_api)],
+  ['utmark-mod', p('the one inside that game', 'la que va dentro de ese juego')],
+  [p('Generated', 'Generada'), date],
+  [p('State', 'Estado'), p('alpha: it may change', 'alfa: puede cambiar')],
+];
+---
+
+<Base lang={lang} path="versions" title={title} text={text} shelf="about" toc={toc}>
+  <h1>{title}</h1>
+  <p class="lead">{text}</p>
+
+  <h2 id="now">{toc[0]?.text}</h2>
+  <dl class="ledger">
+    {now.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}
+  </dl>
+  <div class="prose">
+    <p>
+      {p('Everything here comes from the last public game. What is being worked on and has not been released does not appear.', 'Todo lo que hay aquí sale del último juego público. Lo que se está haciendo y no se ha publicado no aparece.')}{' '}
+      <a href={page(lang, 'publishing/versions')}>{p('How to update your mod', 'Cómo actualizar tu mod')}</a>.
+    </p>
+  </div>
+
+  <h2 id="api">{toc[1]?.text}</h2>
+  <div class="prose">
+    <p>{p('A mod keeps the functions of the version that it names in lua.json, and later games go on running it. There are no deprecated functions today. Change the number only to use something newer.', 'Un mod conserva las funciones de la versión que nombra en lua.json, y los juegos posteriores lo siguen ejecutando. Hoy no hay funciones obsoletas. Cambia el número solo para usar algo más nuevo.')}</p>
+  </div>
+  {
+    apis.map((v, i) => {
+      const fresh = lua.functions.filter((f) => f.since === v.api).map((f) => f.name);
+      return (
+        <section class="api">
+          <h3 id={`api-${v.api.replace(/\./g, '-')}`}>{v.api}</h3>
+          <p class="game">{p('From Utmark', 'Desde Utmark')} {v.game}</p>
+          <p>{v[lang]}.</p>
+          {moves[v.api] && (
+            <p>
+              <b>{p('On moving to it:', 'Al pasar a ella:')}</b> {moves[v.api]?.[lang]}
+            </p>
+          )}
+          {fresh.length > 0 && (
+            <details class="more" open={i === 0}>
+              <summary>{p(`${fresh.length} new functions`, `${fresh.length} funciones nuevas`)}</summary>
+              <Named lang={lang} functions={fresh} />
+            </details>
+          )}
+        </section>
+      );
+    })
+  }
+  <div class="note">
+    <p><b>{p('In 0.2.0-alpha.27 and later, for every API', 'En 0.2.0-alpha.27 y posteriores, con cualquier API')}</b></p>
+    <p>{p('What a script spends is counted and no longer timed. A mod that fitted still fits. Past half of the budget of a tick, an ordinary event is missed: if you count things by events, compare now and then with the real state.', 'Lo que gasta un script se cuenta y ya no se cronometra. Un mod que cabía sigue cabiendo. Pasada la mitad del presupuesto de un tick, un evento corriente se pierde: si llevas cuentas a partir de eventos, compara de vez en cuando con el estado real.')}</p>
+  </div>
+
+  <h2 id="content">{toc[2]?.text}</h2>
+  <div class="prose">
+    <p>{p('New ids, removed ids and every value that has changed, worked out by comparing the records of one version with the next.', 'Ids nuevos, ids retirados y cada valor que ha cambiado, calculado al comparar los registros de una versión con la siguiente.')}</p>
+  </div>
+  {
+    list.map((s) => (
+      <section>
+        <h3>
+          {s.from} → {s.to}
+        </h3>
+        {s.kinds.length === 0 && <p>{p('No record of the game was added, removed or changed.', 'No se añadió, retiró ni cambió ningún registro del juego.')}</p>}
+        {s.kinds.map((k) => (
+          <div>
+            <h4>{kindOf(k.kind)[lang].many}</h4>
+            {k.added.length > 0 && (
+              <>
+                <p class="sans soft">{p('Added', 'Añadidos')}</p>
+                <ul class="refs">{k.added.map((id) => { const e = find(k.kind, id); return <li>{e ? <Ref lang={lang} e={e} small /> : <code>{id}</code>}</li>; })}</ul>
+              </>
+            )}
+            {k.removed.length > 0 && (
+              <p>
+                {p('Removed:', 'Retirados:')} {k.removed.map((id) => <code>{id}</code>)}
+              </p>
+            )}
+            {k.changed.length > 0 && (
+              <div class="scroll">
+                <table>
+                  <thead><tr><th>Id</th><th>{t(lang, 'field')}</th><th>{p('Before', 'Antes')}</th><th>{p('Now', 'Ahora')}</th></tr></thead>
+                  <tbody>
+                    {k.changed.flatMap((c) => c.fields.map((f) => <tr><td><code>{c.id}</code></td><td><code>{f.field}</code></td><td><Value lang={lang} v={f.before} /></td><td><Value lang={lang} v={f.after} /></td></tr>))}
+                  </tbody>
+                </table>
+              </div>
+            )}
+          </div>
+        ))}
+        {s.to === '0.2.0-alpha.29' && (
+          <p>
+            {p('Two new kinds of record for mods, since alpha.27:', 'Dos tipos de registro nuevos para mods, desde alpha.27:')}{' '}
+            {added.map((k, i) => (<>{i > 0 && p(' and ', ' y ')}<a href={page(lang, `reference/${kindOf(k.id).slug}`)}>{kindOf(k.id)[lang].many}</a></>))}.
+          </p>
+        )}
+      </section>
+    ))
+  }
+
+  <h2 id="before">{toc[3]?.text}</h2>
+  <div class="prose">
+    <p>{p('Every record of a version that was documented, in one JSON file. The pictures are not repeated. The definitions of the fields are kept from alpha.29 on.', 'Todos los registros de una versión ya documentada, en un archivo JSON. Las imágenes no se repiten. Las definiciones de los campos se guardan desde alpha.29.')}</p>
+    <ul>
+      {[...documented].reverse().map((v) => (
+        <li>
+          <a href={`/reference/versions/${v}.json`}>{v}</a>
+          {v === meta.game && <span class="soft"> · {p('the one on these pages', 'la de estas páginas')}</span>}
+        </li>
+      ))}
+    </ul>
+  </div>
+
+  <h2 id="platforms">{toc[4]?.text}</h2>
+  <div class="scroll">
+    <table class="stack">
+      <thead><tr><th>{p('System', 'Sistema')}</th><th>Scripts</th><th>{p('Figures, sounds and stories', 'Figuras, sonidos y relatos')}</th><th>{p('Checked', 'Comprobado')}</th></tr></thead>
+      <tbody>{lua.platforms.map((r) => <tr>{r[lang].map((c, i) => (i === 0 ? <th scope="row">{c}</th> : <td>{c}</td>))}</tr>)}</tbody>
+    </table>
+  </div>
+</Base>
+
+<style>
+  .api {
+    max-width: 58rem;
+    padding-bottom: var(--s4);
+    border-bottom: 1px solid var(--rule);
+  }
+  .api h3 {
+    margin-bottom: 0;
+    font-family: var(--mono);
+    font-weight: 600;
+  }
+  .api p {
+    margin-bottom: var(--s2);
+  }
+  .game {
+    font: 400 var(--t-s) / 1.6 var(--sans);
+    color: var(--ink-faint);
+  }
+  .note {
+    margin-top: var(--s5);
+  }
+</style>

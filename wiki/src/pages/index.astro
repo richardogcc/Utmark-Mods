@@ -1,0 +1,71 @@
+---
+// The door: it sends each reader to their language, and without JavaScript it asks.
+import '../styles/fonts.css';
+import '../styles/tokens.css';
+import '../styles/base.css';
+const site = Astro.site ?? new URL('https://utmark-wiki.vercel.app');
+const at = (l: string): string => new URL(`/${l}/`, site).href;
+---
+
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Utmark Wiki</title>
+    <meta name="description" content="Developer portal and modding encyclopedia of Utmark, in English and Spanish." />
+    <link rel="canonical" href={site.href} />
+    <link rel="alternate" hreflang="en" href={at('en')} />
+    <link rel="alternate" hreflang="es" href={at('es')} />
+    <link rel="alternate" hreflang="x-default" href={site.href} />
+    <meta property="og:title" content="Utmark Wiki" />
+    <meta property="og:description" content="Developer portal and modding encyclopedia of Utmark." />
+    <meta property="og:image" content={new URL('/media/captures/world-forest-mist-1920.webp', site).href} />
+    <meta property="og:url" content={site.href} />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="/icons/favicon.svg" type="image/svg+xml" />
+    <script is:inline src="/theme.js"></script>
+    <script is:inline>
+      (function () {
+        var kept = null;
+        try {
+          kept = localStorage.getItem('utmark-lang');
+        } catch (e) {}
+        var first = kept || (navigator.languages || [navigator.language || 'en'])[0];
+        location.replace(/^es/i.test(first) ? '/es/' : '/en/');
+      })();
+    </script>
+  </head>
+  <body>
+    <main>
+      <h1><img src="/media/brand/logo.webp" width="900" height="372" alt="Utmark" /> Wiki</h1>
+      <p>
+        <a class="button first" href="/en/" hreflang="en" lang="en">English</a>
+        <a class="button first" href="/es/" hreflang="es" lang="es">Español</a>
+      </p>
+    </main>
+  </body>
+</html>
+
+<style>
+  main {
+    display: grid;
+    place-content: center;
+    justify-items: center;
+    gap: var(--s5);
+    min-height: 100vh;
+    padding: var(--s5);
+    text-align: center;
+  }
+  h1 img {
+    display: block;
+    width: min(26rem, 80vw);
+    margin-bottom: var(--s3);
+  }
+  p {
+    display: flex;
+    gap: var(--s4);
+    margin: 0;
+  }
+</style>

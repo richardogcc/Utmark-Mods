@@ -1,0 +1,10 @@
+{
+  "0.2.0": { "en": "weather.at replaces the coarse weather.rain, which stays.", "es": "weather.at sustituye a la aproximada weather.rain, que se mantiene." },
+  "0.3.0": { "en": "Panels, sounds and texts belong to the player’s side: scope client or shared, with mods.context.", "es": "Paneles, sonidos y textos son del lado del jugador: ámbito client o shared, con mods.context." },
+  "0.4.0": { "en": "Healing, damage and wear count only inside an event of the player who acts, 30 ticks apart.", "es": "Curación, daño y desgaste solo valen dentro de un evento del jugador que actúa, con 30 ticks entre uno y otro." },
+  "1.0.0-rc.1": { "en": "Nothing to change.", "es": "Nada que cambiar." },
+  "1.0.0-rc.2": { "en": "dialogue.offer sends an answer to a declared command, instead of a number to read.", "es": "dialogue.offer manda la respuesta a una orden declarada, en vez de un número que interpretar." },
+  "1.0.0-rc.3": { "en": "Placing pieces needs a server script and a command of the player.", "es": "Colocar piezas exige un script server y una orden del jugador." },
+  "1.0.0-rc.4": { "en": "Nothing to change.", "es": "Nada que cambiar." },
+  "1.0.0-rc.5": { "en": "Nothing to change. Its permission, apparitions, is new and is never given to an older mod.", "es": "Nada que cambiar. Su permiso, apparitions, es nuevo y nunca se concede a un mod antiguo." }
+}
