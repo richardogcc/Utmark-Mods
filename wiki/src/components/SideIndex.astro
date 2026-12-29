@@ -1,21 +1,32 @@
 ---
 import type { Lang } from '../lib/data.ts';
-import { shelves } from '../lib/nav.ts';
+import { areaOf } from '../lib/address.ts';
+import { guide, guideShelf, shelves } from '../lib/nav.ts';
+import { sides } from '../lib/across.ts';
 import { page } from '../lib/routes.ts';
-import { t } from '../lib/ui.ts';
+import { pick, t } from '../lib/ui.ts';
 import { written } from '../lib/written.ts';
 interface Props {
   lang: Lang;
   here: string;
+  /** The name of the page, without a language. */
+  path: string;
   shelf?: string | undefined;
 }
-const { lang, here, shelf } = Astro.props;
-const all = shelves(lang, await written(lang));
-const first = here === `/${lang}/`;
+const { lang, here, path } = Astro.props;
+const area = areaOf(path);
+const shelf = area === 'players' ? guideShelf(path) : Astro.props.shelf;
+const all = area === 'players' ? guide(lang) : shelves(lang, await written(lang));
+const first = !path || path === area || path === 'search';
+const two = sides(lang, path);
 ---
 
 <nav id="side-index" class:list={['side', { first }]} aria-label={t(lang, 'menu')} data-pagefind-ignore>
   <div class="top"><button type="button" class="shut" data-menu-close>{t(lang, 'close')}</button></div>
+  <p class="areas">
+    <a href={two.players.href} aria-current={area === 'players' ? 'true' : undefined}>{pick(lang, 'Players', 'Jugadores')}</a>
+    <a href={two.creators.href} aria-current={area === 'creators' ? 'true' : undefined}>{pick(lang, 'Creators', 'Creadores')}</a>
+  </p>
   {
     all.map((s) => s.id !== shelf ? <a class="shelf" href={s.href}>{s.text}</a> : (
       <details open>
@@ -44,7 +55,7 @@ const first = here === `/${lang}/`;
                 <ul>
                   {g.links.map((k) => (
                     <li>
-                      <a href={k.href} aria-current={k.href === here ? 'page' : here.startsWith(k.href) && s.id === 'reference' && !here.endsWith('/recipes/explorer/') ? 'true' : undefined}>
+                      <a href={k.href} aria-current={k.href === here ? 'page' : here.startsWith(k.href) && ['reference', 'catalogue'].includes(s.id) && !here.endsWith('/recipes/explorer/') ? 'true' : undefined}>
                         {k.text}
                       </a>
                     </li>
@@ -56,6 +67,16 @@ const first = here === `/${lang}/`;
       </details>
     ))
   }
+  {area === 'players' && !first && (
+    <label class="spoilers">
+      {pick(lang, 'Spoilers', 'Spoilers')}
+      <select class="field" data-spoiler-select>
+        <option value="none">{pick(lang, 'No spoilers', 'Sin spoilers')}</option>
+        <option value="hints">{pick(lang, 'Show hints', 'Mostrar pistas')}</option>
+        <option value="all">{pick(lang, 'Show everything', 'Mostrar toda la información')}</option>
+      </select>
+    </label>
+  )}
 </nav>
 
 <style>
@@ -112,7 +133,10 @@ const first = here === `/${lang}/`;
   .shelf:hover {
     color: var(--gold-bright);
   }
-  p {
+  .areas {
+    display: none;
+  }
+  details p {
     margin: var(--s3) 0 var(--s1);
     color: var(--ink-faint);
     font-weight: 700;
@@ -168,6 +192,23 @@ const first = here === `/${lang}/`;
       position: sticky;
       top: 0;
       background: var(--ground-deep);
+    }
+    .areas {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      margin: 0 0 var(--s3);
+      border-block: 1px solid var(--rule-gold);
+    }
+    .areas a {
+      padding: 0.85rem var(--s3);
+      font: 700 1.05rem / 1.2 var(--title);
+      color: var(--ink-soft);
+      text-align: center;
+      text-decoration: none;
+    }
+    .areas a[aria-current] {
+      box-shadow: inset 0 -2px 0 var(--gold);
+      background: var(--select);
     }
     .shut {
       min-height: 3rem;

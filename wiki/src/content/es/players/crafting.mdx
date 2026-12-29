@@ -1,0 +1,50 @@
+---
+title: "Fabricación"
+text: "De la fibra al hierro: qué hace falta para cada cosa y dónde se hace."
+order: 10
+picture: survival-crafting-es
+alt: "El panel de fabricación con los materiales de una receta"
+asks:
+  - "¿Cómo fabrico algo?"
+  - "¿Por qué no puedo fabricar?"
+  - "¿Dónde está la receta?"
+  - "¿Cómo consigo hierro?"
+  - "¿Cómo hago un banco de trabajo?"
+see: ["inventory", "building", "tools/crafting", "recipes"]
+---
+
+Abre la bolsa con <Key a="inventory" />: al lado de tus cosas está el panel de fabricación. Elige una receta, el número de tandas (de una a ocho) y pulsa **Fabricar**. Puedes encargar varias seguidas y hacer otra cosa mientras tanto.
+
+## Entender una receta
+
+El panel dice qué necesita, cuánto tienes y qué falta. Cuentan tu bolsa y los arcones que tengas a menos de cuatro metros. Las recetas que ahora puedes hacer salen con el filtro **Fabricables**; con el rombo las guardas entre las favoritas.
+
+Todas las recetas del juego están a la vista desde el principio: ninguna se desbloquea ni se compra. Las habilidades hacen que trabajes más deprisa, no te cierran puertas.
+
+## Dónde se hace cada cosa
+
+- **A mano**, en cualquier parte: herramientas de piedra, lanza de madera, caña, cordel, vendas, los kits de hoguera y de banco.
+- **Junto a un <R id="workbench" kind="piece">banco de trabajo</R>:** ropa, arco, escudo de cuero, cantimplora, olla, barcos, esquís.
+- **Junto a un fuego:** antorchas, sebo, piedra de calor. El <R id="fire_striker">eslabón</R> enciende antorchas sin fuego.
+- **En una <R id="forge" kind="piece">fragua</R>:** todo lo que lleva hierro.
+
+Otras cosas no se fabrican: se dejan haciéndose solas en una construcción. La cerveza, el queso, el paño, el carbón y el hierro son de esas.
+
+## El camino del hierro
+
+<Flow label="De la mena a la herramienta" steps="Carbón::troncos en una carbonera, o en cualquier fuego|Mena::nódulos del pantano y rezumes de óxido|Esponja::mena y carbón en el horno de reducción|Barra::la esponja, en la fragua|Herramienta::junto a la fragua" />
+
+La <R id="bog_iron">mena de hierro</R> se encuentra en los humedales. El <R id="bloomery" kind="piece">horno de reducción</R> la convierte en una esponja, y la fragua, en una barra:
+
+<Recipe id="producer.iron_bloom" k="producer" />
+
+<Recipe id="producer.iron_bar" k="producer" />
+
+Es un trabajo largo, así que piensa en qué gastas la primera barra. Un <R id="iron_pick">pico</R> abre la esteatita; una <R id="bearded_axe">hacha barbada</R> tala mucho más deprisa.
+
+## Si algo no sale
+
+- **Falta algo:** el panel lo marca. La [calculadora](/es/players/tools/crafting/) te dice todo lo que hace falta desde el principio de la cadena.
+- **No hay sitio:** el trabajo terminado espera a que hagas hueco. No se pierde.
+- **Estás lejos:** tienes que estar junto al banco, el fuego o la fragua al encargarlo.
+- **Has cambiado de idea:** cancela y recuperas los materiales.

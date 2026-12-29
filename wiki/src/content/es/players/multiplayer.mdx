@@ -1,0 +1,79 @@
+---
+title: "Multijugador"
+text: "Abrir tu mundo, entrar en el de otra persona y qué hacer cuando no se ven."
+order: 29
+picture: multiplayer-company-at-dusk
+alt: "Varios jugadores junto a una casa al atardecer"
+asks:
+  - "¿Cómo juego con amigos?"
+  - "¿Cómo cambio mi nombre?"
+  - "¿Por qué no veo la partida?"
+  - "¿Qué puerto usa?"
+  - "¿Se puede jugar entre Mac y Windows?"
+  - "¿Pierdo mi personaje si cambio de nombre?"
+see: ["mods", "help", "automation", "launcher"]
+---
+
+Una persona abre su mundo y las demás entran, hasta **ocho** en total. El mundo se guarda en el ordenador de quien lo abre: cuando cierra, la partida acaba para todos. No hacen falta cuentas.
+
+## Abrir tu mundo
+
+1. En **Partidas**, marca **Abierta a amigos** al crear o cargar un mundo. También puedes hacerlo desde **Jugar juntos → Abrir una partida**.
+2. Si el sistema pregunta si permites conexiones, di que sí. En Windows, para redes privadas.
+3. Pulsa **Esc**: el menú de pausa enseña la dirección que necesitan tus amigos.
+
+## Entrar en otro
+
+1. Elige **Jugar juntos** y escribe tu nombre.
+2. Si estáis en la misma red, la partida **aparece sola** en la lista. Haz doble clic. Puedes marcarla como favorita.
+3. Si no aparece, escribe la dirección en **Unirse a la dirección**.
+
+La isla se carga sola. Hace falta la **misma versión del juego** y los mismos mods que cambian el mundo.
+
+## Desde casas distintas
+
+Quien abre tiene que dejar pasar en su router el puerto **27015, UDP**, hacia su ordenador, y dar su dirección pública. Algunas compañías de Internet no lo permiten, y Utmark no tiene servidores intermedios que lo eviten.
+
+Da tu dirección solo a gente de confianza y cierra el puerto cuando dejes de usarlo.
+
+## Tu personaje y tu nombre
+
+Tu personaje va unido a tu instalación, no a tu nombre. Cambia de nombre cuando quieras: escribe `/nick` y el nuevo en el chat (<Key a="chat" />), o hazlo en **Ajustes → Perfil**. Conservas la bolsa, las habilidades y lo construido.
+
+**Con un personaje nuevo** empieza otro desde cero; úsalo solo si es lo que quieres.
+
+## Qué es de todos y qué es tuyo
+
+| De todos | De cada cual |
+| --- | --- |
+| El terreno y las construcciones | La bolsa y la ropa |
+| Los arcones y los fuegos | Las habilidades, los logros y el diario |
+| La hora, el tiempo y las estaciones | El hambre, la sed y el calor |
+| Los asentamientos | Los jornaleros que contratas |
+
+La noche solo pasa si todo el mundo se acuesta. Si alguien cae, solo esa persona puede abrir su túmulo.
+
+## Mods en compañía
+
+Si quien abre usa mods que cambian el mundo, el juego te enseña cuáles te faltan, qué podrán hacer y cuánto ocupan, y **pregunta antes de descargar**. Se guardan en un perfil aparte: el tuyo no cambia.
+
+## Si se corta
+
+El juego vuelve a intentar entrar en la misma isla. Si no lo consigue, únete otra vez: sigues donde estabas. Tras un corte, mira la bolsa antes de repetir lo último que hiciste.
+
+## Servidor dedicado
+
+El juego trae un programa, `utmark_server`, que mantiene un mundo abierto sin que nadie juegue en ese ordenador. Las órdenes para arrancarlo están en la [guía de multijugador del repositorio](https://github.com/richardogcc/Utmark/blob/main/docs/es/multiplayer.md#servidor-dedicado-y-red-local).
+
+<Note title="Lo que falta por comprobar" warn>Se ha probado con varios jugadores en un mismo Mac. Mac y Windows están preparados para jugar juntos, pero todavía no se ha comprobado con dos ordenadores reales.</Note>
+
+## Cuando algo falla
+
+| Mensaje | Qué hacer |
+| --- | --- |
+| Nadie responde en esa dirección | Revisa la dirección, que la partida esté abierta y el cortafuegos de quien la abre |
+| Otra versión del juego | Actualizad las dos instalaciones desde el Launcher |
+| El contenido no es igual | Entrad con los mismos mods, o reparad la instalación |
+| Ese nombre pertenece a otro jugador | Elige otro nombre |
+| La partida está llena | Espera a que salga alguien |
+| La clave del servidor ha cambiado | No entres hasta que quien abre te confirme, por otra vía, que es la suya |

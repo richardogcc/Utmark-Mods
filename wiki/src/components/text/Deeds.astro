@@ -1,0 +1,37 @@
+---
+// The achievements of a group, with what each asks for. Those that are better met by surprise are counted and stay folded.
+import { description, entries, find, name } from '../../lib/data.ts';
+import { secret } from '../../lib/players/secrets.ts';
+import { keyOf } from '../../lib/players/words.ts';
+import { pick } from '../../lib/ui.ts';
+import Veil from './Veil.astro';
+import { langOf } from './lang.ts';
+interface Props {
+  group: string;
+}
+const { group } = Astro.props;
+const lang = langOf(Astro.url);
+const all = entries('core:achievement').filter((e) => e.rec.group === group);
+if (!all.length) throw new Error(`no achievements in ${group}`);
+const hidden = (e: (typeof all)[number]): boolean => e.rec.hidden === true || !!(secret(e) ?? secret(find('core:item', e.rec.icon) ?? e));
+const sorted = all.toSorted((a, b) => name(lang, a).localeCompare(name(lang, b), lang));
+const lists = [sorted.filter((e) => !hidden(e)), sorted.filter(hidden)];
+const more = lists[1]?.length ?? 0;
+const parts = (s: string) => s.split(/(\{key:[^}]*\})/).filter(Boolean).map((x) => (x.startsWith('{key:') ? { key: keyOf(lang, x.slice(5, -1)) } : { text: x }));
+---
+
+{
+  lists.map((list, i) => {
+    const deeds = (
+      <dl class="deeds">
+        {list.map((e) => <div><dt>{name(lang, e)}</dt><dd>{parts(description(lang, e) ?? '').map((x) => ('key' in x ? <kbd>{x.key}</kbd> : x.text))}</dd></div>)}
+      </dl>
+    );
+    if (!list.length) return undefined;
+    return i ? (
+      <Veil about={pick(lang, `${more} more that ${more === 1 ? 'is' : 'are'} better met by surprise`, `${more} más que ${more === 1 ? 'es' : 'son'} para encontrarse por sorpresa`)}>{deeds}</Veil>
+    ) : (
+      deeds
+    );
+  })
+}

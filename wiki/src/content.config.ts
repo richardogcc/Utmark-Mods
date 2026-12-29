@@ -18,6 +18,18 @@ export const collections = {
       see: z.array(z.string()).default([]),
     }),
   }),
+  players: defineCollection({
+    loader: from('players'),
+    schema: z.object({
+      ...common,
+      picture: z.string().optional(),
+      alt: z.string().optional(),
+      /** The questions that the page answers, in the words of who plays: the search finds it by them. */
+      asks: z.array(z.string()).default([]),
+      /** Other pages of the guide, by their name. */
+      see: z.array(z.string()).default([]),
+    }),
+  }),
   tutorials: defineCollection({
     loader: from('tutorials'),
     schema: z.object({

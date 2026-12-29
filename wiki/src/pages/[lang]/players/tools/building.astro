@@ -1,0 +1,38 @@
+---
+import Tool from '../../../../components/Tool.astro';
+import { type Lang, LANGS } from '../../../../lib/data.ts';
+import { page } from '../../../../lib/routes.ts';
+import { pick } from '../../../../lib/ui.ts';
+export const getStaticPaths = () => LANGS.map((lang) => ({ params: { lang }, props: { lang } }));
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+// The example with which the page opens: a house with its hearth and its chests.
+const HOUSE = [['core:stone_foundation', 12], ['core:wattle_wall', 20], ['core:plank_door', 2], ['core:bark_roof', 16], ['core:campfire', 1], ['core:chest_wood', 3]];
+const p = (en: string, es: string): string => pick(lang, en, es);
+---
+
+<Tool
+  lang={lang}
+  path="players/tools/building"
+  title={p('Building planner', 'Planificador de construcción')}
+  text={p('Write down the pieces of the house you have in mind and find out what to gather before you begin.', 'Apunta las piezas de la casa que tienes en mente y averigua qué hay que reunir antes de empezar.')}
+  instead={{ href: page(lang, 'players/buildings'), text: p('Each piece has its cost on its page.', 'Cada pieza tiene su coste en su página.') }}
+>
+  <form class="tool-bar" onsubmit="return false">
+    <label class="grow">
+      <span>{p('Add a piece', 'Añadir una pieza')}</span>
+      <input class="field" type="text" name="item" placeholder={p('Wall, roof, bed…', 'Pared, tejado, cama…')} />
+    </label>
+  </form>
+  <ul class="order" data-rows={JSON.stringify(HOUSE)}></ul>
+  <div class="tool-out tall" data-out aria-live="polite"></div>
+  <section class="prose">
+    <h2>{p('What it does not tell', 'Lo que no te dice')}</h2>
+    <p>{p('It counts materials. It does not check whether the house will stand: how much each piece holds depends on where you place it, and the game shows it as you build.', 'Cuenta materiales. No comprueba si la casa aguantará: lo que sostiene cada pieza depende de dónde la pongas, y eso lo enseña el juego mientras construyes.')} <a href={page(lang, 'players/building')}>{p('How building works', 'Cómo se construye')}</a></p>
+  </section>
+</Tool>
+<script>
+  import '../../../../scripts/tools/building.ts';
+</script>

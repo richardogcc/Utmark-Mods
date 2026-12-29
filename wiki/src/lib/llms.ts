@@ -1,11 +1,12 @@
 // The texts for assistants: an index with the rules, and the whole site in parts that can be read one by one.
+import { address } from './address.ts';
 import { type Entry, type FieldDecl, description, engine, entries, eventText, fieldDoc, kindOf, kinds, lua, meta, name, stamp, structures } from './data.ts';
 import { onlyHere, sideOf, warning } from './event-notes.ts';
 import { moment, notes, params } from './luaapi.ts';
-import { PAGES } from './nav.ts';
+import { GUIDE, PAGES } from './nav.ts';
 import { SITE } from './open.ts';
 import { onShelf, plain } from './plain.ts';
-import { kindUrl } from './routes.ts';
+import { kindUrl, page } from './routes.ts';
 import { rules } from './rules.ts';
 
 const SIDE = { S: 'server', C: 'client', B: 'both' } as const;
@@ -81,6 +82,7 @@ const ids = (): string =>
     head('Every id of the game', 'id — name in English / in Spanish. An id that is not here, nor in the mod itself, does not exist.'),
     ...kinds.map((k) => `## ${k.id}\n\n${SITE}${kindUrl('en', k.id)}\n\n${entries(k.id).map(one).join('\n') || 'None in the game: it is for mods.'}`),
   ].join('\n\n');
+const chapters = (): string[] => [GUIDE.days, GUIDE.live, GUIDE.work, GUIDE.world, GUIDE.game].flat().map(([p]) => p);
 const raise = (what: string): never => {
   throw new Error(`nothing in ${what}`);
 };
@@ -95,16 +97,17 @@ export const PARTS: Record<string, readonly [says: string, make: () => string]> 
   guides: ['first steps, how scripts run, limits, publishing', () => written('Guides of Utmark', 'The pages that explain how a mod is made and published.', guides())],
   mechanics: ['each system of the game and what a mod can do with it', () => written('Mechanics of Utmark', 'Each system of the game and what a mod can do with it.', onShelf('en', 'mechanics'))],
   tutorials: ['from an empty folder to a published mod', () => written('Tutorials of Utmark', 'From an empty folder to a published mod.', onShelf('en', 'tutorials'))],
+  player: ['the guide for whoever plays: first days, living, trades, the world, controls and troubles. It tells the surprises of the game', () => written('Player guide of Utmark', 'How the game is played. The parts marked as spoilers are better not told to whoever has not asked.', chapters())],
   mods: ['the two official mods, taken apart', () => written('Mods explained', 'The official mods, taken apart.', onShelf('en', 'mods'))],
 };
 export const part = (id: string): string => (PARTS[id] ?? raise(id))[1]();
 export const whole = (): string => [index(), ...Object.keys(PARTS).map(part)].join('\n\n---\n\n');
 
 export function index(): string {
-  const links = (paths: readonly (readonly [string, string, ...string[]])[]): string => paths.map(([p, text]) => `- [${text}](${SITE}/en/${p}/)`).join('\n');
+  const links = (paths: readonly (readonly [string, string, ...string[]])[]): string => paths.map(([p, text]) => `- [${text}](${SITE}${page('en', p)})`).join('\n');
   return `# Utmark Wiki
 
-> The official reference for making mods for Utmark, a survival and building game set in a Norse land. Game ${meta.game} (${meta.stage}), Lua API ${meta.lua_api}, Pack API ${meta.pack_api}. Everything is static, public and needs no key. In English under /en/ and in Spanish under /es/.
+> The official site of Utmark, a survival and building game set in a Norse land: a guide for whoever plays and the reference for whoever makes mods. Game ${meta.game} (${meta.stage}), Lua API ${meta.lua_api}, Pack API ${meta.pack_api}. Everything is static, public and needs no key. In English under /en/ and in Spanish under /es/.
 
 Rules for whoever writes a mod with this site:
 
@@ -119,7 +122,9 @@ Rules for whoever writes a mod with this site:
 - Do not say that the mod works until \`utmark-mod validate\`, \`test\` and \`try\` have passed, and a person has played it. The checker of the site does not run scripts.
 - Give every file whole, with its path, and the commands to check it.
 
-The longer guide: ${SITE}/en/assistants/
+For questions about playing, use ${SITE}/llms/player.txt. What it says is what the game does by itself: a mod can change it. Do not tell a surprise that nobody has asked for.
+
+The longer guide: ${SITE}${address('en', 'assistants')}
 
 ## Text to read
 
@@ -136,7 +141,11 @@ ${Object.entries(PARTS).map(([id, [says]]) => `- [${id}](${SITE}/llms/${id}.txt)
 - [utmark.lua](${SITE}/reference/utmark.lua): the API as types for an editor
 - [data.schema.json](${SITE}/reference/schemas/data.schema.json), [pack](${SITE}/reference/schemas/pack.schema.json), [mod](${SITE}/reference/schemas/mod.schema.json), [lua](${SITE}/reference/schemas/lua.schema.json)
 
-## Pages
+## The guide of whoever plays
+
+${links([['players', 'Player guide'], ...GUIDE.days, ...GUIDE.live, ...GUIDE.work, ...GUIDE.world, ...GUIDE.tools, ...GUIDE.game])}
+
+## The portal of creators
 
 ${links([...PAGES.start, ['tutorials', 'Tutorials'], ['mechanics', 'Mechanics'], ['reference', 'Encyclopedia'], ...PAGES.lua, ['mods', 'Mods explained'], ...PAGES.tools, ...PAGES.publish, ...PAGES.about])}
 

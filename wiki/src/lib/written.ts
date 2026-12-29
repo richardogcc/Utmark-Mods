@@ -5,7 +5,7 @@ import type { Written } from './nav.ts';
 import { page } from './routes.ts';
 import { pick, t } from './ui.ts';
 
-export type Shelf = 'mechanics' | 'tutorials' | 'mods' | 'pages';
+export type Shelf = 'mechanics' | 'tutorials' | 'mods' | 'pages' | 'players';
 const byOrder = <T extends { data: { order: number } }>(a: T, b: T): number => a.data.order - b.data.order;
 
 export async function shelf<C extends Shelf>(lang: Lang, name: C): Promise<CollectionEntry<C>[]> {

@@ -1,0 +1,1594 @@
+[
+ {
+  "on": "tag:axe",
+  "use": {
+   "en": "Choose it on the hotbar, stand beside a tree and strike with [primary] until it falls. The trunk on the ground is cut with the same blows.",
+   "es": "Elígela en la barra rápida, ponte junto a un árbol y golpea con [primary] hasta que caiga. El tronco que queda en el suelo se corta con los mismos golpes."
+  },
+  "tip": [
+   {
+    "en": "Step aside before the last blows: the tree comes down with all its weight.",
+    "es": "Apártate antes de los últimos golpes: el árbol cae con todo su peso."
+   },
+   {
+    "en": "It also opens a fishing hole in the ice of a lake.",
+    "es": "También abre un agujero de pesca en el hielo de un lago."
+   }
+  ],
+  "see": [
+   "felling-and-mining"
+  ]
+ },
+ {
+  "on": "tag:maul",
+  "use": {
+   "en": "With it in your hand, strike a rock with [primary] until it splits. The stones stay on the ground: pick them up with [interact].",
+   "es": "Con él en la mano, golpea una roca con [primary] hasta que se parta. Las piedras quedan en el suelo: recógelas con [interact]."
+  },
+  "tip": [
+   {
+    "en": "Flint sometimes comes out of a rock that breaks.",
+    "es": "A veces sale pedernal de una roca que se rompe."
+   }
+  ],
+  "see": [
+   "felling-and-mining"
+  ]
+ },
+ {
+  "on": "tag:pick",
+  "use": {
+   "en": "With it in your hand, strike a rock, a ledge of soapstone or a lump of bog ore with [primary] until it gives way.",
+   "es": "Con él en la mano, golpea una roca, una veta de esteatita o un nódulo de mena con [primary] hasta que ceda."
+  },
+  "tip": [
+   {
+    "en": "It is the only tool that takes soapstone out of the ledges of the high ground.",
+    "es": "Es la única herramienta que saca esteatita de las vetas de las tierras altas."
+   },
+   {
+    "en": "It also opens a fishing hole in the ice of a lake.",
+    "es": "También abre un agujero de pesca en el hielo de un lago."
+   }
+  ],
+  "see": [
+   "felling-and-mining"
+  ]
+ },
+ {
+  "on": "tag:shovel",
+  "use": {
+   "en": "With it in your hand, strike a rust seep or a lump of ore in wet ground with [primary] until it comes loose.",
+   "es": "Con ella en la mano, golpea un rezume ferruginoso o un nódulo de mena en suelo húmedo con [primary] hasta que salga."
+  },
+  "see": [
+   "felling-and-mining"
+  ]
+ },
+ {
+  "on": "tag:knife",
+  "use": {
+   "en": "In your hand it strikes with [primary]. In the bag it is enough to butcher what you hunt: stand by the body and press [interact].",
+   "es": "En la mano golpea con [primary]. En la bolsa basta para despiezar lo que cazas: ponte junto al animal muerto y pulsa [interact]."
+  },
+  "tip": [
+   {
+    "en": "Crouch with [crouch] and come close without being seen: a knife does four and a half times its damage to an animal that has not noticed you.",
+    "es": "Agáchate con [crouch] y acércate sin que te vea: a un animal que no te ha notado, el cuchillo le hace cuatro veces y media su daño."
+   }
+  ],
+  "see": [
+   "hunting",
+   "combat"
+  ]
+ },
+ {
+  "on": "tag:club",
+  "use": {
+   "en": "Choose it on the hotbar and strike with [primary].",
+   "es": "Elígelo en la barra rápida y golpea con [primary]."
+  },
+  "tip": [
+   {
+    "en": "Its weight does more to the walking dead than an edge or a point.",
+    "es": "A los muertos que caminan les hace más su peso que un filo o una punta."
+   }
+  ],
+  "see": [
+   "combat"
+  ]
+ },
+ {
+  "on": "tag:sword",
+  "use": {
+   "en": "Strike with [primary]. Its sweep is wide: it reaches several enemies that stand together in front of you.",
+   "es": "Golpea con [primary]. Su barrido es ancho: alcanza a varios enemigos que estén juntos delante de ti."
+  },
+  "see": [
+   "combat"
+  ]
+ },
+ {
+  "on": "tag:spear",
+  "use": {
+   "en": "Thrust with [primary] and throw it with [secondary]. Then go and pick it up with [interact].",
+   "es": "Clávala con [primary] y lánzala con [secondary]. Después ve a recogerla con [interact]."
+  },
+  "tip": [
+   {
+    "en": "Crouch and stay still with it in your hand: whoever charges at you runs onto the point and takes much more damage.",
+    "es": "Agáchate y quédate quieto con ella en la mano: quien te embista se clavará en la punta y recibirá mucho más daño."
+   },
+   {
+    "en": "Stand still at the edge of shallow water and it serves to spear the fish that you can see.",
+    "es": "Quédate quieto junto al agua poco honda y sirve para arponear los peces que veas."
+   }
+  ],
+  "see": [
+   "combat",
+   "hunting",
+   "fishing"
+  ]
+ },
+ {
+  "on": "tag:bow",
+  "use": {
+   "en": "Hold [primary] to draw and let go to shoot. [secondary] changes the arrow.",
+   "es": "Mantén [primary] para tensar y suelta para disparar. [secondary] cambia de flecha."
+  },
+  "tip": [
+   {
+    "en": "A full draw does more than three times the damage of a hurried shot.",
+    "es": "Con el arco tensado del todo haces más del triple de daño que con un disparo apresurado."
+   },
+   {
+    "en": "Go and look where the arrow fell: often it can be picked up again.",
+    "es": "Ve a mirar dónde cayó la flecha: muchas veces se recupera."
+   }
+  ],
+  "see": [
+   "hunting",
+   "combat"
+  ]
+ },
+ {
+  "on": "tag:arrow",
+  "use": {
+   "en": "Carry it in the bag. With the bow in your hand, [secondary] changes the arrow that you shoot.",
+   "es": "Llévala en la bolsa. Con el arco en la mano, [secondary] cambia la flecha que disparas."
+  },
+  "see": [
+   "hunting",
+   "combat"
+  ]
+ },
+ {
+  "on": "tag:shield",
+  "use": {
+   "en": "Hold [secondary] to cover yourself. It only stops what comes from the front.",
+   "es": "Mantén [secondary] para cubrirte. Solo detiene lo que viene de frente."
+  },
+  "tip": [
+   {
+    "en": "Raise it just as the blow comes and you turn it aside altogether.",
+    "es": "Levántalo justo cuando llega el golpe y lo desviarás del todo."
+   }
+  ],
+  "see": [
+   "combat"
+  ]
+ },
+ {
+  "on": "tag:fishing",
+  "use": {
+   "en": "With it in your hand, aim at deep water and cast with [primary]. When the float sinks, press [primary] to strike; then hold it to reel in and let go when the line is too tight. [secondary] changes the bait.",
+   "es": "Con ella en la mano, apunta al agua honda y lanza con [primary]. Cuando el corcho se hunda, pulsa [primary] para clavar; después mantenlo para recoger y suelta si el sedal se tensa demasiado. [secondary] cambia el cebo."
+  },
+  "tip": [
+   {
+    "en": "Wait for the float to go under. When it only trembles, the fish is still tasting the bait.",
+    "es": "Espera a que el corcho se hunda. Si solo tiembla, el pez aún está probando el cebo."
+   }
+  ],
+  "see": [
+   "fishing",
+   "tools/fishing"
+  ]
+ },
+ {
+  "on": "facet:bait",
+  "tip": [
+   {
+    "en": "With the rod in your hand, [secondary] chooses what goes on the hook.",
+    "es": "Con la caña en la mano, [secondary] elige qué va en el anzuelo."
+   }
+  ],
+  "see": [
+   "fishing"
+  ]
+ },
+ {
+  "on": "facet:fish",
+  "use": {
+   "en": "It is caught, not found. Look at its own page for where it lives and when it bites.",
+   "es": "Se pesca, no se encuentra. Mira la página del pez para saber dónde vive y cuándo pica."
+  },
+  "see": [
+   "fishing",
+   "cooking"
+  ]
+ },
+ {
+  "on": "tag:whetstone",
+  "use": {
+   "en": "Carry it in the bag. Open the bag with [inventory], right click on a worn knife, axe, spear or sword, and sharpen it. Half of the wear goes away, and the stone spends one of its uses.",
+   "es": "Llévala en la bolsa. Ábrelo con [inventory], haz clic derecho en un cuchillo, un hacha, una lanza o una espada gastados y afílalos. Se va la mitad del desgaste y la piedra gasta uno de sus usos."
+  },
+  "tip": [
+   {
+    "en": "Sharpen before the edge is worn out: once it is, only a workbench or a forge can help.",
+    "es": "Afila antes de que el filo se agote: después solo sirven el banco de trabajo o la fragua."
+   }
+  ],
+  "see": [
+   "inventory",
+   "crafting"
+  ]
+ },
+ {
+  "on": "tag:vessel",
+  "use": {
+   "en": "Stand by fresh water and press [interact] to fill it. Right click on it in the bag to drink.",
+   "es": "Ponte junto al agua dulce y pulsa [interact] para llenarla. Haz clic derecho en ella en la bolsa para beber."
+  },
+  "tip": [
+   {
+    "en": "Boiled water does not upset the stomach. Boil it in a pot over the fire when you can.",
+    "es": "El agua hervida no revuelve el estómago. Hiérvela en una olla sobre el fuego cuando puedas."
+   }
+  ],
+  "see": [
+   "survival"
+  ]
+ },
+ {
+  "on": "tag:cooking",
+  "use": {
+   "en": "Look at a fire, press [interact] and choose to hang the pot. From then on that fire can boil and stew.",
+   "es": "Mira un fuego, pulsa [interact] y elige colgar la olla. Desde entonces ese fuego sirve para hervir y guisar."
+  },
+  "see": [
+   "cooking"
+  ]
+ },
+ {
+  "on": "tag:striker",
+  "use": {
+   "en": "Carry it in the bag: with it you can make torches away from any fire. Each batch spends one of its uses.",
+   "es": "Llévalo en la bolsa: con él puedes hacer antorchas lejos de cualquier fuego. Cada tanda gasta uno de sus usos."
+  },
+  "see": [
+   "survival"
+  ]
+ },
+ {
+  "on": "tag:shears",
+  "use": {
+   "en": "Come close crouched, with hay, grain or roots, and press [interact] beside the sheep.",
+   "es": "Acércate agachado, con heno, grano o raíces, y pulsa [interact] junto a la oveja."
+  },
+  "see": [
+   "farming"
+  ]
+ },
+ {
+  "on": "tag:sickle",
+  "use": {
+   "en": "Carry it in the bag and gather grass with [interact]: besides fibre, each tuft gives hay. In winter the grass is dead and gives none.",
+   "es": "Llévala en la bolsa y recoge hierba con [interact]: además de fibra, cada mata da heno. En invierno la hierba está muerta y no lo da."
+  },
+  "see": [
+   "farming"
+  ]
+ },
+ {
+  "on": "tag:pail",
+  "use": {
+   "en": "Carry it in the bag and press [interact] beside a sheep of yours. Each one gives milk once a day, except in winter.",
+   "es": "Llévalo en la bolsa y pulsa [interact] junto a una oveja tuya. Cada una da leche una vez al día, salvo en invierno."
+  },
+  "see": [
+   "farming"
+  ]
+ },
+ {
+  "on": "id:horn",
+  "use": {
+   "en": "Take it in your hand and blow it with [primary].",
+   "es": "Tómalo en la mano y tócalo con [primary]."
+  },
+  "see": [
+   "multiplayer",
+   "settlements"
+  ]
+ },
+ {
+  "on": "id:lyre",
+  "use": {
+   "en": "Take it in your hand, open the wheel of gestures with [gestures] and choose to play.",
+   "es": "Tómala en la mano, abre la rueda de gestos con [gestures] y elige tocar."
+  },
+  "see": [
+   "multiplayer"
+  ]
+ },
+ {
+  "on": "facet:wearable",
+  "use": {
+   "en": "Open the bag with [inventory], right click on it and put it on.",
+   "es": "Abre la bolsa con [inventory], haz clic derecho en ella y póntela."
+  },
+  "see": [
+   "survival"
+  ]
+ },
+ {
+  "on": "tag:armour",
+  "tip": [
+   {
+    "en": "Armour adds up, but it never stops more than half of a blow.",
+    "es": "La armadura se suma, pero nunca detiene más de la mitad de un golpe."
+   },
+   {
+    "en": "Each blow wears it. A piece that is worn out still warms, but it no longer protects: take it off and repair it.",
+    "es": "Cada golpe la gasta. Una pieza agotada aún abriga, pero ya no protege: quítatela y repárala."
+   }
+  ],
+  "see": [
+   "combat"
+  ]
+ },
+ {
+  "on": "tag:heat_stone",
+  "use": {
+   "en": "Stand by a lit fire for a minute with it in the bag. It gives its heat back little by little.",
+   "es": "Quédate un minuto junto a un fuego encendido con ella en la bolsa. Devuelve el calor poco a poco."
+  },
+  "tip": [
+   {
+    "en": "Keep it out of deep water: it cools at once.",
+    "es": "No te metas con ella en agua honda: se enfría enseguida."
+   }
+  ],
+  "see": [
+   "survival"
+  ]
+ },
+ {
+  "on": "facet:food",
+  "use": {
+   "en": "Take it in your hand and press [primary], or press [quick_eat] to eat the first food of the bag.",
+   "es": "Tómalo en la mano y pulsa [primary], o pulsa [quick_eat] para comer lo primero que haya en la bolsa."
+  },
+  "see": [
+   "cooking",
+   "tools/food"
+  ]
+ },
+ {
+  "on": "tag:raw",
+  "tip": [
+   {
+    "en": "Raw it fills little. Cook it first.",
+    "es": "En crudo alimenta poco. Cocínalo antes."
+   }
+  ],
+  "see": [
+   "cooking"
+  ]
+ },
+ {
+  "on": "id:raw_meat",
+  "tip": [
+   {
+    "en": "Raw meat upsets the stomach. Roast it, or smoke, dry or salt it to keep it.",
+    "es": "La carne cruda revuelve el estómago. Ásala, o ahúmala, sécala o sálala para guardarla."
+   },
+   {
+    "en": "On the hook it draws cod and pike.",
+    "es": "En el anzuelo atrae a bacalaos y lucios."
+   }
+  ]
+ },
+ {
+  "on": "tag:cooked",
+  "tip": [
+   {
+    "en": "Eat it beside a laid table with two different dishes and what it does to you lasts half as long again.",
+    "es": "Cómelo junto a una mesa puesta con dos platos distintos y su efecto dura la mitad más."
+   }
+  ]
+ },
+ {
+  "on": "tag:seed",
+  "use": {
+   "en": "Take it in your hand, look at a garden plot and press [interact] to sow.",
+   "es": "Llévala en la mano, mira un huerto y pulsa [interact] para sembrar."
+  },
+  "tip": [
+   {
+    "en": "Nothing grows in winter: count the days before you sow.",
+    "es": "En invierno no crece nada: cuenta los días antes de sembrar."
+   }
+  ],
+  "see": [
+   "farming",
+   "tools/calendar"
+  ]
+ },
+ {
+  "on": "id:manure",
+  "use": {
+   "en": "Take it in your hand when you sow a garden plot: the bed gives half as much again.",
+   "es": "Llévalo en la mano al sembrar un huerto: el bancal da la mitad más."
+  },
+  "see": [
+   "farming"
+  ]
+ },
+ {
+  "on": "id:spoiled_food",
+  "use": {
+   "en": "It is not eaten. Turn it into bait, or bury it in a garden plot as you sow: the bed gives half as much again.",
+   "es": "No se come. Conviértela en cebo o entiérrala en un huerto al sembrar: el bancal da la mitad más."
+  },
+  "see": [
+   "cooking",
+   "farming"
+  ]
+ },
+ {
+  "on": "id:dressing",
+  "use": {
+   "en": "Open the bag with [inventory], right click on it and use it. Then keep out of harm for half a minute.",
+   "es": "Abre la bolsa con [inventory], haz clic derecho en ella y úsala. Después mantente a salvo medio minuto."
+  },
+  "see": [
+   "survival",
+   "combat"
+  ]
+ },
+ {
+  "on": "id:rune_set",
+  "use": {
+   "en": "Open the bag with [inventory], right click on it and choose what to ask. A cast takes an offering: berries for game.",
+   "es": "Abre la bolsa con [inventory], haz clic derecho en él y elige qué preguntar. Cada tirada pide una ofrenda: arándanos para saber de la caza."
+  },
+  "see": [
+   "runes"
+  ]
+ },
+ {
+  "on": "id:torch",
+  "use": {
+   "en": "Take it in your hand: it gives light and keeps wolves away.",
+   "es": "Tómala en la mano: da luz y mantiene lejos a los lobos."
+  },
+  "tip": [
+   {
+    "en": "Water puts it out.",
+    "es": "El agua la apaga."
+   }
+  ],
+  "see": [
+   "survival",
+   "exploration"
+  ]
+ },
+ {
+  "on": "id:hacksilver",
+  "use": {
+   "en": "It is what settlements trade with besides fish.",
+   "es": "Es con lo que se comercia en los asentamientos, además del pescado."
+  },
+  "see": [
+   "settlements"
+  ]
+ },
+ {
+  "on": "id:tar",
+  "use": {
+   "en": "Launch your boat, look at the hull and press [take_down] to tar it.",
+   "es": "Con el barco en el agua, mira el casco y pulsa [take_down] para embrearlo."
+  },
+  "see": [
+   "exploration"
+  ]
+ },
+ {
+  "on": "id:silver_hammer",
+  "use": {
+   "en": "Just carry it in the bag.",
+   "es": "Basta con llevarlo en la bolsa."
+  },
+  "see": [
+   "combat",
+   "mythology"
+  ]
+ },
+ {
+  "on": "tag:fuel",
+  "tip": [
+   {
+    "en": "It burns: look at a fire and press [interact] to feed it.",
+    "es": "Arde: mira un fuego y pulsa [interact] para alimentarlo."
+   }
+  ],
+  "see": [
+   "survival"
+  ]
+ },
+ {
+  "on": "tag:placeable",
+  "use": {
+   "en": "Take it in your hand, choose the place that its outline shows and press [primary].",
+   "es": "Tómalo en la mano, elige el sitio que marca su contorno y pulsa [primary]."
+  },
+  "see": [
+   "building"
+  ]
+ },
+ {
+  "on": "tag:boat",
+  "tip": [
+   {
+    "en": "It needs water deep enough. Get in and out with [interact] and raise or lower the sail with [rotate].",
+    "es": "Necesita agua bastante honda. Sube y baja con [interact] e iza o arría la vela con [rotate]."
+   }
+  ],
+  "see": [
+   "exploration"
+  ]
+ },
+ {
+  "on": "id:faering_packed",
+  "tip": [
+   {
+    "en": "It has four slots and carries 120 kg of cargo.",
+    "es": "Tiene cuatro huecos y lleva 120 kg de carga."
+   }
+  ]
+ },
+ {
+  "on": "id:karve_packed",
+  "tip": [
+   {
+    "en": "It has twelve slots and carries 600 kg of cargo.",
+    "es": "Tiene doce huecos y lleva 600 kg de carga."
+   }
+  ]
+ },
+ {
+  "on": "id:hay",
+  "tip": [
+   {
+    "en": "Leave it in a chest beside the pen: the sheep eat from it by themselves.",
+    "es": "Déjalo en un arcón junto al redil: las ovejas comen de él solas."
+   }
+  ],
+  "see": [
+   "farming"
+  ]
+ },
+ {
+  "on": "id:salt",
+  "tip": [
+   {
+    "en": "It is made from sea water, over a fire by the shore.",
+    "es": "Se saca del agua de mar, en un fuego junto a la orilla."
+   }
+  ],
+  "see": [
+   "cooking"
+  ]
+ },
+ {
+  "on": "id:bog_iron",
+  "see": [
+   "crafting"
+  ]
+ },
+ {
+  "on": "id:iron_bloom",
+  "see": [
+   "crafting"
+  ]
+ },
+ {
+  "on": "id:iron_bar",
+  "see": [
+   "crafting"
+  ]
+ },
+ {
+  "on": "id:grave_nail",
+  "use": {
+   "en": "Take four to the stone of a barrow and drive them in with [interact]: its dead stay down for twelve days.",
+   "es": "Lleva cuatro a la piedra de un túmulo e híncalos con [interact]: sus muertos se quedan abajo doce días."
+  },
+  "see": [
+   "mythology"
+  ]
+ },
+ {
+  "on": "kind:piece",
+  "see": [
+   "building"
+  ]
+ },
+ {
+  "on": "shape:campfire",
+  "use": {
+   "en": "Press [interact] to feed it with wood, to cook and to take off what is ready.",
+   "es": "Pulsa [interact] para echarle leña, para cocinar y para retirar lo que esté listo."
+  },
+  "tip": [
+   {
+    "en": "Rain makes it burn twice as fast and a storm puts it out: give it a roof.",
+    "es": "La lluvia la consume el doble de deprisa y una tormenta la apaga: ponle techo."
+   }
+  ],
+  "see": [
+   "cooking",
+   "survival"
+  ]
+ },
+ {
+  "on": "shape:chimney_hearth",
+  "use": {
+   "en": "Press [interact] to feed it with wood, to cook and to take off what is ready.",
+   "es": "Pulsa [interact] para echarle leña, para cocinar y para retirar lo que esté listo."
+  },
+  "see": [
+   "cooking",
+   "survival"
+  ]
+ },
+ {
+  "on": "shape:chest",
+  "use": {
+   "en": "Press [interact] to open it. You can also say what it is for: anything, only for you, firewood, food or stone.",
+   "es": "Pulsa [interact] para abrirlo. También puedes decir para qué es: cualquier cosa, solo para ti, leña, comida o piedra."
+  },
+  "tip": [
+   {
+    "en": "What is in a chest within 4 m also counts when you craft, build, cook or repair.",
+    "es": "Lo que hay en un arcón a menos de 4 m también cuenta al fabricar, construir, cocinar o reparar."
+   },
+   {
+    "en": "Under a roof food keeps longer, and in a cellar dug a metre down, much longer.",
+    "es": "Bajo techo la comida dura más, y en un sótano de un metro de hondo, mucho más."
+   }
+  ],
+  "see": [
+   "inventory",
+   "cooking"
+  ]
+ },
+ {
+  "on": "shape:bed",
+  "use": {
+   "en": "Press [interact] to make it yours and, at night, to sleep until dawn. You wake up here if you die.",
+   "es": "Pulsa [interact] para hacerla tuya y, de noche, para dormir hasta el amanecer. Aquí despiertas si mueres."
+  },
+  "tip": [
+   {
+    "en": "You cannot sleep soaked, frozen, hungry, thirsty or with a beast nearby.",
+    "es": "No podrás dormir si estás empapado, helado, hambriento o sediento, ni con una fiera cerca."
+   },
+   {
+    "en": "Each kind of comfort around it lengthens the rest: a fire, a seat, a chest, a table, a light, a hanging.",
+    "es": "Cada tipo de comodidad que tenga cerca alarga el descanso: fuego, asiento, arcón, mesa, luz, tapiz."
+   }
+  ],
+  "see": [
+   "survival",
+   "building"
+  ]
+ },
+ {
+  "on": "shape:workbench",
+  "use": {
+   "en": "Stand within 4 m and open the bag with [inventory]: its recipes appear there, and repairs too.",
+   "es": "Quédate a menos de 4 m y abre la bolsa con [inventory]: allí aparecen sus recetas y también las reparaciones."
+  },
+  "see": [
+   "crafting"
+  ]
+ },
+ {
+  "on": "shape:forge",
+  "use": {
+   "en": "Put bloom and charcoal in with [interact]. Within 4 m, the bag with [inventory] shows its recipes and repairs what is made of iron.",
+   "es": "Mete esponja y carbón con [interact]. A menos de 4 m, la bolsa con [inventory] muestra sus recetas y repara lo que es de hierro."
+  },
+  "see": [
+   "crafting"
+  ]
+ },
+ {
+  "on": "shape:bloomery",
+  "use": {
+   "en": "Press [interact] to put in what it needs, and again later to take out what is ready. It works on its own while you are away.",
+   "es": "Pulsa [interact] para meter lo que necesita y, más tarde, para sacar lo que esté listo. Trabaja solo mientras tú no estás."
+  },
+  "see": [
+   "crafting"
+  ]
+ },
+ {
+  "on": "shape:charcoal_clamp",
+  "use": {
+   "en": "Press [interact] to put in what it needs, and again later to take out what is ready. It works on its own while you are away.",
+   "es": "Pulsa [interact] para meter lo que necesita y, más tarde, para sacar lo que esté listo. Trabaja solo mientras tú no estás."
+  },
+  "see": [
+   "crafting"
+  ]
+ },
+ {
+  "on": "shape:barrel",
+  "use": {
+   "en": "Press [interact] to put in what it needs, and again later to take out what is ready. It works on its own while you are away.",
+   "es": "Pulsa [interact] para meter lo que necesita y, más tarde, para sacar lo que esté listo. Trabaja solo mientras tú no estás."
+  },
+  "see": [
+   "crafting"
+  ]
+ },
+ {
+  "on": "shape:drying_rack",
+  "use": {
+   "en": "Press [interact] to put in what it needs, and again later to take out what is ready. It works on its own while you are away.",
+   "es": "Pulsa [interact] para meter lo que necesita y, más tarde, para sacar lo que esté listo. Trabaja solo mientras tú no estás."
+  },
+  "see": [
+   "crafting"
+  ]
+ },
+ {
+  "on": "shape:loom",
+  "use": {
+   "en": "Press [interact] to put in what it needs, and again later to take out what is ready. It works on its own while you are away.",
+   "es": "Pulsa [interact] para meter lo que necesita y, más tarde, para sacar lo que esté listo. Trabaja solo mientras tú no estás."
+  },
+  "see": [
+   "crafting"
+  ]
+ },
+ {
+  "on": "shape:quern",
+  "use": {
+   "en": "Press [interact] to put in what it needs, and again later to take out what is ready. It works on its own while you are away.",
+   "es": "Pulsa [interact] para meter lo que necesita y, más tarde, para sacar lo que esté listo. Trabaja solo mientras tú no estás."
+  },
+  "see": [
+   "crafting"
+  ]
+ },
+ {
+  "on": "shape:garden",
+  "use": {
+   "en": "Take seed in your hand and press [interact] to sow. Come back when it is ripe and press [interact] to reap.",
+   "es": "Lleva semillas en la mano y pulsa [interact] para sembrar. Vuelve cuando madure y pulsa [interact] para cosechar."
+  },
+  "tip": [
+   {
+    "en": "Crows eat from ripe beds. A scarecrow within 12 m keeps them away.",
+    "es": "Los cuervos comen de los bancales maduros. Un espantapájaros a menos de 12 m los espanta."
+   },
+   {
+    "en": "Nothing grows in winter.",
+    "es": "En invierno no crece nada."
+   }
+  ],
+  "see": [
+   "farming"
+  ]
+ },
+ {
+  "on": "shape:scarecrow",
+  "use": {
+   "en": "Set it within 12 m of the beds that it has to guard.",
+   "es": "Ponlo a menos de 12 m de los bancales que tenga que guardar."
+  },
+  "see": [
+   "farming"
+  ]
+ },
+ {
+  "on": "shape:hive",
+  "use": {
+   "en": "Come by now and then and press [interact] to take the honey and the wax.",
+   "es": "Pásate de vez en cuando y pulsa [interact] para sacar la miel y la cera."
+  },
+  "see": [
+   "farming"
+  ]
+ },
+ {
+  "on": "shape:fish_trap",
+  "use": {
+   "en": "Set it in the water and come back later. Press [interact] to empty it.",
+   "es": "Colócala en el agua y vuelve más tarde. Pulsa [interact] para vaciarla."
+  },
+  "see": [
+   "fishing",
+   "automation"
+  ]
+ },
+ {
+  "on": "shape:snare",
+  "use": {
+   "en": "Set it far from houses and come by now and then. Press [interact] to take the catch.",
+   "es": "Ponlo lejos de las casas y pásate de vez en cuando. Pulsa [interact] para sacar la presa."
+  },
+  "see": [
+   "hunting",
+   "automation"
+  ]
+ },
+ {
+  "on": "shape:door",
+  "use": {
+   "en": "Press [interact] to open and close it.",
+   "es": "Pulsa [interact] para abrirla y cerrarla."
+  }
+ },
+ {
+  "on": "shape:gate",
+  "use": {
+   "en": "Press [interact] to open and close it.",
+   "es": "Pulsa [interact] para abrirla y cerrarla."
+  }
+ },
+ {
+  "on": "shape:well",
+  "use": {
+   "en": "Press [interact] to drink or to fill your flask.",
+   "es": "Pulsa [interact] para beber o para llenar la cantimplora."
+  },
+  "see": [
+   "survival"
+  ]
+ },
+ {
+  "on": "shape:rain_catcher",
+  "use": {
+   "en": "Press [interact] to drink or to fill your flask.",
+   "es": "Pulsa [interact] para beber o para llenar la cantimplora."
+  },
+  "see": [
+   "survival"
+  ]
+ },
+ {
+  "on": "shape:standing_torch",
+  "use": {
+   "en": "Press [interact] to feed it when it goes out.",
+   "es": "Pulsa [interact] para alimentarla cuando se apague."
+  },
+  "see": [
+   "survival"
+  ]
+ },
+ {
+  "on": "shape:wall_torch",
+  "use": {
+   "en": "Press [interact] to feed it when it goes out.",
+   "es": "Pulsa [interact] para alimentarla cuando se apague."
+  },
+  "see": [
+   "survival"
+  ]
+ },
+ {
+  "on": "shape:lamp",
+  "use": {
+   "en": "Press [interact] to feed it when it goes out.",
+   "es": "Pulsa [interact] para alimentarla cuando se apague."
+  },
+  "see": [
+   "survival"
+  ]
+ },
+ {
+  "on": "shape:beacon",
+  "use": {
+   "en": "It stands ready with its wood. Light it with [interact] and a stick: everybody within 4 km sees it on the compass.",
+   "es": "Se queda preparada con su leña. Enciéndela con [interact] y un palo: todo el que esté a menos de 4 km la ve en la brújula."
+  },
+  "see": [
+   "multiplayer",
+   "settlements"
+  ]
+ },
+ {
+  "on": "shape:ward_stone",
+  "use": {
+   "en": "Set it beside your home: it guards 40 m around it against the raids of the dead.",
+   "es": "Ponla junto a tu casa: guarda 40 m a la redonda de las incursiones de los muertos."
+  },
+  "see": [
+   "mythology",
+   "combat"
+  ]
+ },
+ {
+  "on": "shape:wall_hanging",
+  "use": {
+   "en": "Hang it on the inside of a wall.",
+   "es": "Cuélgalo en la cara interior de una pared."
+  },
+  "see": [
+   "survival"
+  ]
+ },
+ {
+  "on": "shape:archery_butt",
+  "use": {
+   "en": "Shoot at it from a good distance to practise.",
+   "es": "Dispárale desde una buena distancia para practicar."
+  },
+  "see": [
+   "combat"
+  ]
+ },
+ {
+  "on": "shape:tafl_table",
+  "use": {
+   "en": "Press [interact] to play hnefatafl, a game of the time, against one of three rivals that the game itself plays.",
+   "es": "Pulsa [interact] para jugar al hnefatafl, un juego de la época, contra uno de tres rivales que lleva el propio juego."
+  }
+ },
+ {
+  "on": "shape:wall",
+  "use": {
+   "en": "Choose it in the catalogue with [build_mode], turn it with [rotate] or the wheel and place it with [primary].",
+   "es": "Elígela en el catálogo con [build_mode], gírala con [rotate] o la rueda y colócala con [primary]."
+  },
+  "see": [
+   "building"
+  ]
+ },
+ {
+  "on": "shape:roof",
+  "use": {
+   "en": "Choose it in the catalogue with [build_mode], turn it with [rotate] or the wheel and place it with [primary].",
+   "es": "Elígela en el catálogo con [build_mode], gírala con [rotate] o la rueda y colócala con [primary]."
+  },
+  "see": [
+   "building"
+  ]
+ },
+ {
+  "on": "shape:lean_to",
+  "use": {
+   "en": "Choose it in the catalogue with [build_mode], turn it with [rotate] or the wheel and place it with [primary].",
+   "es": "Elígela en el catálogo con [build_mode], gírala con [rotate] o la rueda y colócala con [primary]."
+  },
+  "see": [
+   "building"
+  ]
+ },
+ {
+  "on": "shape:gable",
+  "use": {
+   "en": "Choose it in the catalogue with [build_mode], turn it with [rotate] or the wheel and place it with [primary].",
+   "es": "Elígela en el catálogo con [build_mode], gírala con [rotate] o la rueda y colócala con [primary]."
+  },
+  "see": [
+   "building"
+  ]
+ },
+ {
+  "on": "shape:half_gable",
+  "use": {
+   "en": "Choose it in the catalogue with [build_mode], turn it with [rotate] or the wheel and place it with [primary].",
+   "es": "Elígela en el catálogo con [build_mode], gírala con [rotate] o la rueda y colócala con [primary]."
+  },
+  "see": [
+   "building"
+  ]
+ },
+ {
+  "on": "shape:floor",
+  "use": {
+   "en": "Choose it in the catalogue with [build_mode], turn it with [rotate] or the wheel and place it with [primary].",
+   "es": "Elígela en el catálogo con [build_mode], gírala con [rotate] o la rueda y colócala con [primary]."
+  },
+  "see": [
+   "building"
+  ]
+ },
+ {
+  "on": "shape:post",
+  "use": {
+   "en": "Choose it in the catalogue with [build_mode], turn it with [rotate] or the wheel and place it with [primary].",
+   "es": "Elígela en el catálogo con [build_mode], gírala con [rotate] o la rueda y colócala con [primary]."
+  },
+  "see": [
+   "building"
+  ]
+ },
+ {
+  "on": "shape:beam",
+  "use": {
+   "en": "Choose it in the catalogue with [build_mode], turn it with [rotate] or the wheel and place it with [primary].",
+   "es": "Elígela en el catálogo con [build_mode], gírala con [rotate] o la rueda y colócala con [primary]."
+  },
+  "see": [
+   "building"
+  ]
+ },
+ {
+  "on": "shape:stairs",
+  "use": {
+   "en": "Choose it in the catalogue with [build_mode], turn it with [rotate] or the wheel and place it with [primary].",
+   "es": "Elígela en el catálogo con [build_mode], gírala con [rotate] o la rueda y colócala con [primary]."
+  },
+  "see": [
+   "building"
+  ]
+ },
+ {
+  "on": "shape:stone_foundation",
+  "use": {
+   "en": "Choose it in the catalogue with [build_mode], turn it with [rotate] or the wheel and place it with [primary].",
+   "es": "Elígela en el catálogo con [build_mode], gírala con [rotate] o la rueda y colócala con [primary]."
+  },
+  "see": [
+   "building"
+  ]
+ },
+ {
+  "on": "shape:window",
+  "use": {
+   "en": "Choose it in the catalogue with [build_mode], turn it with [rotate] or the wheel and place it with [primary].",
+   "es": "Elígela en el catálogo con [build_mode], gírala con [rotate] o la rueda y colócala con [primary]."
+  },
+  "see": [
+   "building"
+  ]
+ },
+ {
+  "on": "shape:doorway",
+  "use": {
+   "en": "Choose it in the catalogue with [build_mode], turn it with [rotate] or the wheel and place it with [primary].",
+   "es": "Elígela en el catálogo con [build_mode], gírala con [rotate] o la rueda y colócala con [primary]."
+  },
+  "see": [
+   "building"
+  ]
+ },
+ {
+  "on": "shape:fence",
+  "use": {
+   "en": "Choose it in the catalogue with [build_mode], turn it with [rotate] or the wheel and place it with [primary].",
+   "es": "Elígela en el catálogo con [build_mode], gírala con [rotate] o la rueda y colócala con [primary]."
+  },
+  "see": [
+   "building"
+  ]
+ },
+ {
+  "on": "shape:roof",
+  "tip": [
+   {
+    "en": "A roof up to 4 m above keeps the rain off wood, and the wood lasts far longer.",
+    "es": "Un techo a menos de 4 m por encima libra a la madera de la lluvia, y la madera dura mucho más."
+   }
+  ]
+ },
+ {
+  "on": "shape:lean_to",
+  "tip": [
+   {
+    "en": "A roof up to 4 m above keeps the rain off wood, and the wood lasts far longer.",
+    "es": "Un techo a menos de 4 m por encima libra a la madera de la lluvia, y la madera dura mucho más."
+   }
+  ]
+ },
+ {
+  "on": "id:chilled",
+  "why": {
+   "en": "You have been cold for a while. It piles up while the cold lasts.",
+   "es": "Llevas un rato pasando frío. Se acumula mientras el frío dure."
+  },
+  "cure": {
+   "en": "Get to a lit fire, under a roof and into dry clothes.",
+   "es": "Acércate a un fuego encendido, ponte bajo techo y sécate la ropa."
+  },
+  "avoid": {
+   "en": "Wear warm clothes on the heights, in the snow and at night, and keep out of the water.",
+   "es": "Lleva ropa de abrigo en las alturas, en la nieve y de noche, y no te mojes."
+  }
+ },
+ {
+  "on": "id:queasy",
+  "why": {
+   "en": "You have drunk water that was not boiled or eaten raw meat.",
+   "es": "Has bebido agua sin hervir o has comido carne cruda."
+  },
+  "cure": {
+   "en": "Wait: it goes away by itself.",
+   "es": "Espera: se pasa solo."
+  },
+  "avoid": {
+   "en": "Boil the water in a pot and roast the meat.",
+   "es": "Hierve el agua en una olla y asa la carne."
+  }
+ },
+ {
+  "on": "id:effect.bleeding",
+  "why": {
+   "en": "A bite has opened a wound.",
+   "es": "Un mordisco te ha abierto una herida."
+  },
+  "cure": {
+   "en": "Use a dressing, or keep away from the fight until it closes.",
+   "es": "Ponte una venda o apártate de la pelea hasta que se cierre."
+  },
+  "avoid": {
+   "en": "Cover yourself with a shield and wear armour. Beasts smell an open wound from 50 m.",
+   "es": "Cúbrete con un escudo y lleva armadura. Las fieras huelen una herida abierta a 50 m."
+  }
+ },
+ {
+  "on": "id:undead_rot",
+  "why": {
+   "en": "A blow of the barrow dead has gone bad.",
+   "es": "Un golpe de los muertos del túmulo se ha enconado."
+  },
+  "cure": {
+   "en": "A dressing stops it.",
+   "es": "Una venda la corta."
+  },
+  "avoid": {
+   "en": "Carry a hammer pendant: with it, their blows go bad a third as often.",
+   "es": "Lleva un colgante de martillo: con él, sus golpes se enconan la tercera parte de las veces."
+  }
+ },
+ {
+  "on": "id:effect.armour_broken",
+  "why": {
+   "en": "Something that you wear has taken its last blow.",
+   "es": "Algo que llevas puesto ha recibido su último golpe."
+  },
+  "cure": {
+   "en": "Take it off in the bag and repair it: iron at a forge, the rest at a workbench.",
+   "es": "Quítatelo en la bolsa y repáralo: lo de hierro en una fragua, lo demás en un banco de trabajo."
+  },
+  "avoid": {
+   "en": "Look at its condition before a fight.",
+   "es": "Mira su estado antes de pelear."
+  }
+ },
+ {
+  "on": "id:tipsy",
+  "why": {
+   "en": "You have drunk mead or ale.",
+   "es": "Has bebido hidromiel o cerveza."
+  },
+  "cure": {
+   "en": "Wait: it goes away by itself.",
+   "es": "Espera: se pasa solo."
+  },
+  "avoid": {
+   "en": "Stop at the second horn: from the third the world begins to sway.",
+   "es": "Párate en el segundo cuerno: desde el tercero, el mundo empieza a mecerse."
+  }
+ },
+ {
+  "on": "id:well_fed",
+  "why": {
+   "en": "You have eaten a hot meal.",
+   "es": "Has comido algo caliente."
+  },
+  "cure": {
+   "en": "There is no need: it does you good.",
+   "es": "No hace falta: te sienta bien."
+  },
+  "avoid": {
+   "en": "To have it again, eat before it runs out.",
+   "es": "Para volver a tenerlo, come antes de que se acabe."
+  }
+ },
+ {
+  "on": "id:rested",
+  "why": {
+   "en": "You have slept the night under a roof.",
+   "es": "Has dormido la noche bajo techo."
+  },
+  "cure": {
+   "en": "There is no need: it does you good.",
+   "es": "No hace falta: te sienta bien."
+  },
+  "avoid": {
+   "en": "Make it longer with a fire, a seat, a chest, a table or a light near the bed.",
+   "es": "Alárgalo con un fuego, un asiento, un arcón, una mesa o una luz cerca de la cama."
+  }
+ },
+ {
+  "on": "id:warmed",
+  "why": {
+   "en": "You have been beside a fire.",
+   "es": "Has estado junto a un fuego."
+  },
+  "cure": {
+   "en": "There is no need: it does you good.",
+   "es": "No hace falta: te sienta bien."
+  },
+  "avoid": {
+   "en": "Warm yourself before you leave home.",
+   "es": "Caliéntate antes de salir de casa."
+  }
+ },
+ {
+  "on": "id:red_deer",
+  "tip": [
+   {
+    "en": "Come up crouched and slowly. Once it notices you it will not stop until it is out of your sight.",
+    "es": "Acércate agachado y despacio: en cuanto te nota, no para hasta perderse de vista."
+   },
+   {
+    "en": "In summer they graze high up; in winter they come down to the valleys.",
+    "es": "En verano pastan en lo alto; en invierno bajan a los valles."
+   },
+   {
+    "en": "In autumn they give more meat.",
+    "es": "En otoño dan más carne."
+   }
+  ],
+  "see": [
+   "hunting"
+  ]
+ },
+ {
+  "on": "id:mountain_hare",
+  "tip": [
+   {
+    "en": "It hides among the bushes and bolts at the last moment. An arrow from a distance is worth more than a chase: nobody catches it on foot.",
+    "es": "Se esconde entre los arbustos y sale disparada en el último momento. Vale más una flecha de lejos que una carrera: a pie nadie la alcanza."
+   },
+   {
+    "en": "A snare catches it without you being there.",
+    "es": "Un lazo la atrapa sin que estés tú."
+   }
+  ],
+  "see": [
+   "hunting",
+   "automation"
+  ]
+ },
+ {
+  "on": "id:wild_boar",
+  "tip": [
+   {
+    "en": "It runs from you, but if you come within six metres it may charge. Keep a tree between the two of you, or wait for it crouched and still with a spear in your hand.",
+    "es": "Huye de ti, pero a menos de seis metros puede embestir. Ten un árbol entre los dos, o espéralo agachado y quieto con una lanza en la mano."
+   },
+   {
+    "en": "Its tusks open a wound: carry a dressing.",
+    "es": "Sus colmillos abren herida: lleva una venda."
+   }
+  ],
+  "see": [
+   "hunting",
+   "combat"
+  ]
+ },
+ {
+  "on": "id:wild_boar_young",
+  "tip": [
+   {
+    "en": "Where there is a young one there may be a grown boar close by.",
+    "es": "Donde hay un jabato puede haber un jabalí adulto cerca."
+   }
+  ],
+  "see": [
+   "hunting"
+  ]
+ },
+ {
+  "on": "id:wolf",
+  "tip": [
+   {
+    "en": "They are three times as many at night, and they go in packs.",
+    "es": "De noche hay el triple, y van en manada."
+   },
+   {
+    "en": "They stay away from a lit campfire, and a burning torch in your hand keeps them at a distance.",
+    "es": "No se acercan a una hoguera encendida, y una antorcha ardiendo en la mano los mantiene a distancia."
+   },
+   {
+    "en": "Do not run: they run faster. Put your back against something and raise the shield.",
+    "es": "No corras: corren más que tú. Cúbrete la espalda y levanta el escudo."
+   }
+  ],
+  "see": [
+   "combat",
+   "first-days/first-night"
+  ]
+ },
+ {
+  "on": "id:wolf_pup",
+  "tip": [
+   {
+    "en": "It can be raised, with raw or dried meat and patience.",
+    "es": "Se puede criar, con carne cruda o seca y paciencia."
+   }
+  ],
+  "see": [
+   "farming"
+  ]
+ },
+ {
+  "on": "id:raised_wolf",
+  "tip": [
+   {
+    "en": "Feed it every day. After four dawns without food it goes back to the wild.",
+    "es": "Dale de comer a diario. Tras cuatro amaneceres sin comida vuelve al monte."
+   }
+  ],
+  "see": [
+   "farming"
+  ]
+ },
+ {
+  "on": "id:wool_sheep",
+  "tip": [
+   {
+    "en": "Offer it food from your hand, crouched, and it will end up staying.",
+    "es": "Ofrécele comida de tu mano, agachado, y acabará quedándose."
+   },
+   {
+    "en": "Iron shears also take the wool of a wild one, without hurting it.",
+    "es": "Con las tijeras de hierro puedes esquilar también a las salvajes, sin hacerles daño."
+   }
+  ],
+  "see": [
+   "farming"
+  ]
+ },
+ {
+  "on": "id:lamb",
+  "see": [
+   "farming"
+  ]
+ },
+ {
+  "on": "id:chick",
+  "see": [
+   "farming"
+  ]
+ },
+ {
+  "on": "id:hen",
+  "tip": [
+   {
+    "en": "It lays one egg a day if it has eaten.",
+    "es": "Pone un huevo al día si ha comido."
+   }
+  ],
+  "see": [
+   "farming"
+  ]
+ },
+ {
+  "on": "id:raven",
+  "tip": [
+   {
+    "en": "The settlements sometimes ask for its feathers, and pay for them in arrows.",
+    "es": "Los asentamientos piden a veces sus plumas y las pagan con flechas."
+   }
+  ],
+  "see": [
+   "hunting",
+   "mythology"
+  ]
+ },
+ {
+  "on": "id:draugr",
+  "tip": [
+   {
+    "en": "It does not leave its barrow very far behind: if you cannot beat it, walk away.",
+    "es": "No se aleja mucho de lo que guarda: si no puedes con él, vete."
+   },
+   {
+    "en": "It does not bleed or tire, and if you leave it alone for half a minute it begins to mend. Finish what you begin.",
+    "es": "No se cansa, y si lo dejas en paz medio minuto empieza a rehacerse. Termina lo que empieces."
+   },
+   {
+    "en": "Half of them go mad with rage when they are badly hurt: keep some breath for that moment.",
+    "es": "La mitad enloquece de rabia cuando está malherida: guarda aliento para ese momento."
+   },
+   {
+    "en": "Its blows may leave you with barrow rot. A clean dressing ends it.",
+    "es": "Sus golpes pueden dejarte la podredumbre del túmulo. Una venda limpia acaba con ella."
+   }
+  ],
+  "see": [
+   "combat",
+   "mythology"
+  ]
+ },
+ {
+  "on": "id:haugbui",
+  "tip": [
+   {
+    "en": "Bringing it down angers the rest of the dead.",
+    "es": "Derribarlo enfurece a los demás muertos."
+   },
+   {
+    "en": "It is slow. Do not let it corner you inside the barrow.",
+    "es": "Es lento. No dejes que te acorrale dentro del túmulo."
+   }
+  ],
+  "see": [
+   "combat",
+   "mythology"
+  ]
+ },
+ {
+  "on": "id:haugkonungr",
+  "tip": [
+   {
+    "en": "When it gathers itself to strike the ground, get away from it: it hits everybody around.",
+    "es": "Cuando se prepara para golpear el suelo, aléjate: alcanza a todos los que tiene alrededor."
+   },
+   {
+    "en": "Go with company, with iron and with dressings.",
+    "es": "Ve en compañía, con hierro y con vendas."
+   }
+  ],
+  "see": [
+   "combat",
+   "mythology"
+  ]
+ },
+ {
+  "on": "id:great_boar",
+  "tip": [
+   {
+    "en": "When it gathers itself to strike the ground, get away from it: it hits everybody around.",
+    "es": "Cuando se prepara para golpear el suelo, aléjate: alcanza a todos los que tiene alrededor."
+   },
+   {
+    "en": "Go with company, with iron and with dressings.",
+    "es": "Ve en compañía, con hierro y con vendas."
+   }
+  ],
+  "see": [
+   "combat",
+   "mythology"
+  ]
+ },
+ {
+  "on": "id:great_wolf",
+  "tip": [
+   {
+    "en": "When it gathers itself to strike the ground, get away from it: it hits everybody around.",
+    "es": "Cuando se prepara para golpear el suelo, aléjate: alcanza a todos los que tiene alrededor."
+   },
+   {
+    "en": "Go with company, with iron and with dressings.",
+    "es": "Ve en compañía, con hierro y con vendas."
+   }
+  ],
+  "see": [
+   "combat",
+   "mythology"
+  ]
+ },
+ {
+  "on": "kind:fish",
+  "see": [
+   "fishing",
+   "tools/fishing"
+  ]
+ },
+ {
+  "on": "kind:flora",
+  "see": [
+   "resources"
+  ]
+ },
+ {
+  "on": "kind:region",
+  "see": [
+   "exploration",
+   "weather"
+  ]
+ },
+ {
+  "on": "kind:profession",
+  "see": [
+   "settlements"
+  ]
+ },
+ {
+  "on": "kind:festival",
+  "see": [
+   "weather",
+   "tools/calendar"
+  ]
+ },
+ {
+  "on": "kind:effect",
+  "see": [
+   "survival",
+   "tools/states"
+  ]
+ },
+ {
+  "on": "kind:recipe",
+  "see": [
+   "crafting",
+   "tools/crafting"
+  ]
+ },
+ {
+  "on": "kind:dish",
+  "see": [
+   "cooking"
+  ]
+ },
+ {
+  "on": "kind:producer",
+  "see": [
+   "automation"
+  ]
+ },
+  {"on": "family:blessing", "why": {"en": "You have made an offering to this god at a holy place.", "es": "Has hecho una ofrenda a este dios en un lugar sagrado."}, "cure": {"en": "There is no need: it does you good.", "es": "No hace falta: te sienta bien."}, "avoid": {"en": "Another offering renews it. You carry only one blessing at a time, and the better the god knows you, the longer it lasts.", "es": "Otra ofrenda la renueva. Solo llevas una bendición a la vez, y dura más cuanto mejor te conoce el dios."}},
+  {"on": "family:favour", "why": {"en": "An offering or a deed has changed what a god thinks of you.", "es": "Una ofrenda o una hazaña ha cambiado lo que un dios piensa de ti."}, "cure": {"en": "It is a notice: it goes away by itself.", "es": "Es un aviso: se va solo."}, "avoid": {"en": "Offer once a day: it counts twice during a festival.", "es": "Haz una ofrenda al día: durante una fiesta cuenta el doble."}},
+  {"on": "family:rune", "why": {"en": "You have cast the runes, and this is what they say.", "es": "Has echado las runas, y esto es lo que dicen."}, "cure": {"en": "It goes away by itself.", "es": "Se va solo."}, "avoid": {"en": "Put a marker on the map before the reading fades.", "es": "Pon un marcador en el mapa antes de que la lectura se borre."}},
+  {"on": "family:fence", "why": {"en": "Something threatens a settlement by night, or did last night.", "es": "Algo amenaza un asentamiento de noche, o lo hizo anoche."}, "cure": {"en": "It is a notice: it goes away by itself. What counts is to stand by the houses when it gets dark.", "es": "Es un aviso: se va solo. Lo que cuenta es estar junto a las casas cuando oscurezca."}, "avoid": {"en": "A lit fire keeps the wolves off the hens. It does not stop the dead.", "es": "Un fuego encendido aparta a los lobos de las gallinas. A los muertos no los detiene."}},
+  {"on": "family:hand", "why": {"en": "One of your hired hands has something to tell you.", "es": "Uno de tus jornaleros tiene algo que decirte."}, "cure": {"en": "Open their panel, or the page Your people in the bag: it says why.", "es": "Abre su panel, o la página Tu gente de la bolsa: dice el motivo."}, "avoid": {"en": "Pay in advance and show them a bed, a chest and a place to keep watch.", "es": "Paga por adelantado y enséñales una cama, un arcón y un sitio para la guardia."}},
+  {"on": "family:yard", "why": {"en": "Something has changed in the larder or the houses of a settlement.", "es": "Ha cambiado algo en la despensa o en las casas de un asentamiento."}, "cure": {"en": "It is a notice: it goes away by itself.", "es": "Es un aviso: se va solo."}, "avoid": {"en": "Bring them food now and then, and mend what you see broken.", "es": "Llévales comida de vez en cuando y repara lo que veas roto."}},
+  {"on": "family:wrath", "why": {"en": "The anger of the barrows, which the whole world shares, has gone up or down.", "es": "La ira de los túmulos, que comparte todo el mundo, ha subido o ha bajado."}, "cure": {"en": "Sunrises, nails in the stone of a barrow and the offerings of winter bring it down.", "es": "La bajan los amaneceres, los clavos en la piedra de un túmulo y las ofrendas de invierno."}, "avoid": {"en": "Leave the guardians, their weapons and what was given to the mire alone.", "es": "Deja en paz a los guardianes, sus armas y lo que se le dio a la ciénaga."}},
+  {"on": "family:eldest", "why": {"en": "The lord of the deepest barrow has stirred.", "es": "El señor del túmulo más hondo se ha movido."}, "cure": {"en": "Bring down the anger of the dead and he sleeps again. If you fell him, burn him before dawn.", "es": "Baja la ira de los muertos y volverá a dormir. Si lo derribas, quémalo antes del alba."}, "avoid": {"en": "Keep the anger of the barrows low.", "es": "Mantén baja la ira de los túmulos."}},
+  {"on": "family:boar", "why": {"en": "The battle boar is near, or has been here.", "es": "El jabalí de batalla anda cerca, o ha pasado por aquí."}, "cure": {"en": "Step aside at the last moment, with a tree at your back: if it crashes, it is stunned.", "es": "Apártate en el último momento, con un árbol a la espalda: si se estrella, queda aturdido."}, "avoid": {"en": "A wall stops it. A rail fence does not.", "es": "Un muro lo frena. Una valla de travesaños, no."}},
+  {"on": "family:omen", "why": {"en": "A god warns you of what is coming.", "es": "Un dios te avisa de lo que viene."}, "cure": {"en": "It is a notice: it goes away by itself.", "es": "Es un aviso: se va solo."}, "avoid": {"en": "Heed it: there is time to get ready.", "es": "Hazle caso: da tiempo a prepararse."}},
+  {"on": "family:hardship", "why": {"en": "The world tells you how hard it is.", "es": "El mundo te dice lo duro que es."}, "cure": {"en": "It is a notice: it goes away by itself.", "es": "Es un aviso: se va solo."}, "avoid": {"en": "Whoever opens the world chooses its difficulty.", "es": "La dificultad la elige quien abre el mundo."}},
+  {"on": "family:butt", "why": {"en": "You are shooting against the hunter of a settlement.", "es": "Estás tirando contra el cazador de un asentamiento."}, "cure": {"en": "It is a notice: it goes away by itself.", "es": "Es un aviso: se va solo."}, "avoid": {"en": "Three arrows from twenty metres or more. The first win of the day is worth their esteem and some arrows.", "es": "Tres flechas desde veinte metros o más. La primera victoria del día vale su aprecio y unas flechas."}},
+  {"on": "family:door", "why": {"en": "The dead are beating what stands between them and you.", "es": "Los muertos golpean lo que te separa de ellos."}, "cure": {"en": "Mend it from inside while it holds.", "es": "Repáralo desde dentro mientras aguante."}, "avoid": {"en": "A ward stone keeps them some forty metres away.", "es": "Una piedra de guarda los mantiene a unos cuarenta metros."}},
+  {"on": "family:wall", "why": {"en": "The dead are beating what stands between them and you.", "es": "Los muertos golpean lo que te separa de ellos."}, "cure": {"en": "Mend it from inside while it holds.", "es": "Repáralo desde dentro mientras aguante."}, "avoid": {"en": "A ward stone keeps them some forty metres away.", "es": "Una piedra de guarda los mantiene a unos cuarenta metros."}},
+  {"on": "family:gale", "why": {"en": "You are under sail with too much wind.", "es": "Vas a vela con demasiado viento."}, "cure": {"en": "Lower the sail and row. The hull is mended with logs and resin.", "es": "Arría la vela y rema. El casco se repara con troncos y resina."}, "avoid": {"en": "Look at the weather before you put out to sea.", "es": "Mira el tiempo antes de hacerte a la mar."}},
+  {"on": "id:effect.dressed", "why": {"en": "You have put a dressing on a wound.", "es": "Te has vendado una herida."}, "cure": {"en": "There is no need: it does you good.", "es": "No hace falta: te sienta bien."}, "avoid": {"en": "Keep away from the fight: a blow would tear the dressing off.", "es": "Apártate de la pelea: un golpe arrancaría la venda."}},
+  {"on": "id:effect.good_company", "why": {"en": "Somebody from a friendly settlement has eaten at your table.", "es": "Alguien de un asentamiento amigo ha comido a tu mesa."}, "cure": {"en": "There is no need: it does you good.", "es": "No hace falta: te sienta bien."}, "avoid": {"en": "Leave a set table with food on it when this one is over.", "es": "Deja otra vez la mesa puesta con comida cuando se pase."}},
+  {"on": "id:effect.guest_right", "why": {"en": "You have eaten as a guest among friends.", "es": "Has comido como invitado entre amigos."}, "cure": {"en": "There is no need: it does you good.", "es": "No hace falta: te sienta bien."}, "avoid": {"en": "Win the friendship of a settlement and come back when this one is over.", "es": "Gánate la amistad de un asentamiento y vuelve cuando se pase."}},
+  {"on": "id:effect.steam", "why": {"en": "You are in a room full of steam.", "es": "Estás en una sala llena de vapor."}, "cure": {"en": "Go out of the room.", "es": "Sal de la sala."}, "avoid": {"en": "Hold out: it leaves you a good effect for a while.", "es": "Aguanta dentro: te deja un buen efecto durante un rato."}},
+  {"on": "id:effect.steam_bath", "why": {"en": "You have held out in the steam bath.", "es": "Has aguantado el baño de vapor."}, "cure": {"en": "There is no need: it does you good.", "es": "No hace falta: te sienta bien."}, "avoid": {"en": "Now get into cold water, or crouch in the snow, and it will last you longer.", "es": "Métete ahora en agua fría, o agáchate en la nieve, y te durará más."}},
+  {"on": "id:effect.hardened", "why": {"en": "You have gone from the steam to the cold.", "es": "Has pasado del vapor al frío."}, "cure": {"en": "There is no need: it does you good.", "es": "No hace falta: te sienta bien."}, "avoid": {"en": "Do both again: first the steam, then cold water or snow.", "es": "Repite las dos cosas: primero el vapor y luego agua fría o nieve."}},
+  {"on": "id:effect.harvest_cheer", "why": {"en": "You have eaten or drunk what is served at this festival.", "es": "Has tomado lo que se sirve en esta fiesta."}, "cure": {"en": "There is no need: it does you good.", "es": "No hace falta: te sienta bien."}, "avoid": {"en": "Festivals come back every year. The calendar says when.", "es": "Las fiestas vuelven cada año. El calendario dice cuándo."}},
+  {"on": "id:effect.jol_blessing", "why": {"en": "You have eaten or drunk what is served at this festival.", "es": "Has tomado lo que se sirve en esta fiesta."}, "cure": {"en": "There is no need: it does you good.", "es": "No hace falta: te sienta bien."}, "avoid": {"en": "Festivals come back every year. The calendar says when.", "es": "Las fiestas vuelven cada año. El calendario dice cuándo."}},
+  {"on": "id:effect.midsummer_cheer", "why": {"en": "You have eaten or drunk what is served at this festival.", "es": "Has tomado lo que se sirve en esta fiesta."}, "cure": {"en": "There is no need: it does you good.", "es": "No hace falta: te sienta bien."}, "avoid": {"en": "Festivals come back every year. The calendar says when.", "es": "Las fiestas vuelven cada año. El calendario dice cuándo."}},
+  {"on": "id:effect.sigrblot_blessing", "why": {"en": "You have eaten or drunk what is served at this festival.", "es": "Has tomado lo que se sirve en esta fiesta."}, "cure": {"en": "There is no need: it does you good.", "es": "No hace falta: te sienta bien."}, "avoid": {"en": "Festivals come back every year. The calendar says when.", "es": "Las fiestas vuelven cada año. El calendario dice cuándo."}},
+  {"on": "id:effect.land_peace", "why": {"en": "You have given the spirits of the land something to eat.", "es": "Has dado de comer a los espíritus de la tierra."}, "cure": {"en": "There is no need: it does you good.", "es": "No hace falta: te sienta bien."}, "avoid": {"en": "Leave them another bowl of porridge on the altar at home.", "es": "Déjales otro cuenco de gachas en el altar de casa."}},
+  {"on": "id:effect.holy_defiled", "why": {"en": "You have killed on holy ground.", "es": "Has matado en un lugar sagrado."}, "cure": {"en": "Offerings make up for it.", "es": "Las ofrendas lo reparan."}, "avoid": {"en": "Do not shed blood among the standing stones: lead the beast away first.", "es": "No derrames sangre entre las piedras: llévate antes a la fiera a otra parte."}},
+  {"on": "id:effect.disir_ward", "why": {"en": "You have drunk to the dísir.", "es": "Has bebido por las dísir."}, "cure": {"en": "There is no need: it does you good.", "es": "No hace falta: te sienta bien."}, "avoid": {"en": "It is spent with your next death.", "es": "Se gasta con tu próxima muerte."}},
+  {"on": "id:effect.wild_host_struck", "why": {"en": "The Wild Host has ridden over you out in the open.", "es": "La Hueste Salvaje te ha pasado por encima a la intemperie."}, "cure": {"en": "Get to a fire and wait: it goes away by itself.", "es": "Acércate a un fuego y espera: se pasa solo."}, "avoid": {"en": "When it is announced, get under a roof, go to a lit fire or crouch without moving.", "es": "Cuando se anuncie, ponte bajo techo, acércate a una hoguera o agáchate sin moverte."}},
+  {"on": "id:effect.wolf_behind", "why": {"en": "Your wolf has lost sight of you.", "es": "Tu lobo te ha perdido de vista."}, "cure": {"en": "Go back for it: it is waiting where it lost you.", "es": "Vuelve a por él: espera donde te perdió."}, "avoid": {"en": "Do not leave it behind when you run or sail.", "es": "No lo dejes atrás al correr o al navegar."}},
+  {"on": "id:effect.stock_uneasy", "why": {"en": "The dead are awake under a barrow close to your animals.", "es": "Los muertos están despiertos bajo un túmulo cercano a tus animales."}, "cure": {"en": "Put a ward stone by their pen, or nail the barrow shut.", "es": "Pon una piedra de guarda junto al redil, o clava el túmulo."}, "avoid": {"en": "Keep your animals far from the barrows.", "es": "Cría tus animales lejos de los túmulos."}},
+  {"on": "id:effect.rune_rest", "why": {"en": "You have cast the runes a little while ago.", "es": "Has echado las runas hace poco."}, "cure": {"en": "Wait. With the blessing of Odin they rest half as long.", "es": "Espera. Con la bendición de Odín descansan la mitad."}, "avoid": {"en": "Think of your question before you cast them.", "es": "Piensa la pregunta antes de echarlas."}},
+  {"on": "id:effect.rune_silent", "why": {"en": "What you asked for is not within reach of this place.", "es": "Lo que preguntaste no está al alcance de este lugar."}, "cure": {"en": "Cast them again somewhere else. You have not lost the offering.", "es": "Échalas otra vez en otro sitio. No has perdido la ofrenda."}, "avoid": {"en": "Ask far from where you asked before.", "es": "Pregunta lejos de donde preguntaste antes."}},
+  {"on": "id:hearty", "why": {"en": "You have eaten something hot from the pot.", "es": "Has comido algo caliente de la olla."}, "cure": {"en": "There is no need: it does you good.", "es": "No hace falta: te sienta bien."}, "avoid": {"en": "To have it again, eat before it runs out. At a table set with two different dishes it lasts half as long again.", "es": "Para volver a tenerlo, come antes de que se acabe. En una mesa puesta con dos platos distintos dura la mitad más."}},
+  {"on": "id:warm_belly", "why": {"en": "You have eaten something hot from the pot.", "es": "Has comido algo caliente de la olla."}, "cure": {"en": "There is no need: it does you good.", "es": "No hace falta: te sienta bien."}, "avoid": {"en": "To have it again, eat before it runs out. At a table set with two different dishes it lasts half as long again.", "es": "Para volver a tenerlo, come antes de que se acabe. En una mesa puesta con dos platos distintos dura la mitad más."}},
+  {"on": "id:monolith_stealth", "why": {"en": "You have been close to a stone carved with runes.", "es": "Has estado cerca de una piedra con runas."}, "cure": {"en": "It goes when you strike an animal, or when its time is up.", "es": "Se va si golpeas a un animal, o cuando se acaba el tiempo."}, "avoid": {"en": "Go hunting straight away, and choose your first blow well.", "es": "Sal a cazar enseguida y elige bien el primer golpe."}},
+  {"on": "id:stone_rest", "why": {"en": "A stone with runes has blessed you a while ago.", "es": "Una piedra con runas te ha bendecido hace un rato."}, "cure": {"en": "Wait: when it is over, they will bless you again.", "es": "Espera: cuando termine, volverán a bendecirte."}, "avoid": {"en": "All the stones count as one: going to another does not help.", "es": "Todas las piedras cuentan como una: ir a otra no sirve."}},
+  {"on": "id:jol_goat", "tip": [{"en": "It is only in the catalogue at Yule by the calendar of your computer: from 1 December to 6 January. What you have built stays all year.", "es": "Solo sale en el catálogo por Navidad según el calendario de tu ordenador: del 1 de diciembre al 6 de enero. Lo que hayas construido se queda todo el año."}]},
+  {"on": "id:jol_log", "tip": [{"en": "It is only in the catalogue at Yule by the calendar of your computer: from 1 December to 6 January. What you have built stays all year.", "es": "Solo sale en el catálogo por Navidad según el calendario de tu ordenador: del 1 de diciembre al 6 de enero. Lo que hayas construido se queda todo el año."}]},
+  {"on": "id:jol_board", "tip": [{"en": "It is only in the catalogue at Yule by the calendar of your computer: from 1 December to 6 January. What you have built stays all year.", "es": "Solo sale en el catálogo por Navidad según el calendario de tu ordenador: del 1 de diciembre al 6 de enero. Lo que hayas construido se queda todo el año."}]},
+  {"on": "id:midsummer_pyre", "tip": [{"en": "It is only in the catalogue around midsummer by the calendar of your computer: from 20 to 26 June. What you have built stays all year.", "es": "Solo sale en el catálogo en torno a San Juan según el calendario de tu ordenador: del 20 al 26 de junio. Lo que hayas construido se queda todo el año."}]}
+]

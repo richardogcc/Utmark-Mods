@@ -1,0 +1,14 @@
+---
+// A few facts, line by line, with a link where the value has a page.
+import type { Lang } from '../../lib/data.ts';
+import type { Row } from '../../lib/players/ledger.ts';
+import { urlFrom } from '../../lib/players/links.ts';
+import { secret } from '../../lib/players/secrets.ts';
+interface Props {
+  lang: Lang;
+  rows: Row[];
+}
+const { lang, rows } = Astro.props;
+---
+
+{rows.length > 0 && <dl class="ledger">{rows.map((r) => <div><dt>{r.label}</dt><dd>{r.to && !secret(r.to) ? <a href={urlFrom(Astro.url, lang, r.to)}>{r.text}</a> : r.text}</dd></div>)}</dl>}

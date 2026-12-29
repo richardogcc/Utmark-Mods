@@ -1,0 +1,78 @@
+---
+// One way of making something: what goes in, where, how long, and what comes out.
+import { type Entry, type Fields, type Lang, entries, find, name, valueText } from '../lib/data.ts';
+import { urlFrom } from '../lib/players/links.ts';
+import { amounts } from '../lib/relations.ts';
+import { pick } from '../lib/ui.ts';
+import { TICKS, num, seconds, worldMinutes } from '../lib/units.ts';
+import Icon from './Icon.astro';
+import Ref from './Ref.astro';
+interface Props {
+  lang: Lang;
+  e: Entry;
+  /** Says its name above, for a text that is about more things. */
+  named?: boolean;
+}
+const { lang, e, named } = Astro.props;
+const r = e.rec;
+const p = (en: string, es: string): string => pick(lang, en, es);
+const n = (f: string): number => (typeof r[f] === 'number' ? (r[f] as number) : 0);
+const inputs = amounts(r.inputs).concat(amounts(r.cost));
+const outputs = amounts(r.outputs);
+const piece = find('core:piece', r.piece);
+const word = (s: unknown): string => valueText[String(s)]?.[lang] ?? String(s);
+const station = typeof r.station === 'string' && e.kind === 'core:recipe' ? r.station : undefined;
+/** The stations that do and are built by hand: those of a settlement's houses are the same with another look. */
+const at = station && station !== 'none' ? entries('core:piece').filter((x) => x.rec.station === station && amounts(x.rec.cost).length && !x.rec.id.includes('hedeby')) : [];
+const time = e.kind === 'core:recipe' ? seconds(lang, n('ticks') / TICKS) : e.kind === 'core:dish' ? seconds(lang, n('seconds')) : e.kind === 'core:producer' ? worldMinutes(lang, n('minutes')) : '';
+const stand = find('core:item', r.stand_in);
+const chance = r.chance as Fields | undefined;
+---
+
+<div class="making">
+  {named && <p class="what"><a href={urlFrom(Astro.url, lang, find('core:item', outputs[0]?.item) ?? e)}>{name(lang, e)}</a></p>}
+  <div class="row">
+    {inputs.length > 0 && <ul class="refs">{inputs.map((a) => { const item = find('core:item', a.item); return <li>{item && <Ref lang={lang} e={item} count={a.count} />}</li>; })}</ul>}
+    {n('water') > 0 && <span class="soft">+ {num(lang, n('water'))} {p(n('water') === 1 ? 'sip of water' : 'sips of water', n('water') === 1 ? 'trago de agua' : 'tragos de agua')}</span>}
+    {inputs.length > 0 && outputs.length > 0 && <span class="arrow"><Icon name="turn" size={24} /><span class="hidden-text">{p('gives', 'da')}</span></span>}
+    {outputs.length > 0 && <ul class="refs">{outputs.map((a) => { const item = find('core:item', a.item); return <li>{item && <Ref lang={lang} e={item} count={a.count} />}</li>; })}</ul>}
+  </div>
+  <p class="how">
+    {station === 'none' && p('By hand, anywhere', 'A mano, en cualquier sitio')}
+    {at.length > 0 && <>{p('Beside: ', 'Junto a: ')}{at.map((x, i) => <>{i > 0 && ', '}<a href={urlFrom(Astro.url, lang, x)}>{name(lang, x)}</a></>)}</>}
+    {station && station !== 'none' && !at.length && word(station)}
+    {e.kind === 'core:dish' && <>{p('Over the fire: ', 'Sobre el fuego: ')}{word(r.utensil)}</>}
+    {piece && e.kind === 'core:producer' && <>{p('In: ', 'En: ')}<a href={urlFrom(Astro.url, lang, piece)}>{name(lang, piece)}</a></>}
+    {e.kind === 'core:piece' && p('From the building menu', 'Desde el menú de construcción')}
+    {time && ` · ${time}`}
+    {chance && ` · ${p('it depends on luck', 'depende de la suerte')}`}
+    {stand && <> · {p('away from it, with', 'lejos de él, con')} <a href={urlFrom(Astro.url, lang, stand)}>{name(lang, stand)}</a></>}
+  </p>
+</div>
+
+<style>
+  .making {
+    max-width: var(--read);
+    margin: 0 0 var(--s4);
+    padding: var(--s3) 0;
+    border-block: 1px solid var(--rule);
+  }
+  .what {
+    margin: 0 0 var(--s2);
+    font: 700 var(--t-l) / 1.25 var(--title);
+  }
+  .row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--s3) var(--s4);
+  }
+  .arrow {
+    color: var(--gold);
+  }
+  .how {
+    margin: var(--s2) 0 0;
+    font: 400 var(--t-s) / 1.45 var(--sans);
+    color: var(--ink-soft);
+  }
+</style>

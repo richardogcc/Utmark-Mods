@@ -1,0 +1,45 @@
+---
+import Toolbox, { type Row } from '../../../../components/Toolbox.astro';
+import Base from '../../../../layouts/Base.astro';
+import { type Lang, LANGS } from '../../../../lib/data.ts';
+import { page } from '../../../../lib/routes.ts';
+import { pick } from '../../../../lib/ui.ts';
+export const getStaticPaths = () => LANGS.map((lang) => ({ params: { lang }, props: { lang } }));
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const p = (en: string, es: string): string => pick(lang, en, es);
+const title = p('Tools', 'Herramientas');
+const text = p('To plan before you go out and to understand what is happening to you. They work in your browser, with the data of the game, and nothing is sent anywhere.', 'Para planear antes de salir y para entender lo que te pasa. Funcionan en tu navegador, con los datos del juego, y no se envía nada a ninguna parte.');
+const groups: [string, Row[]][] = [
+  [
+    p('Before you go out', 'Antes de salir'),
+    [
+      ['players/tools/crafting', p('What do I need to make it', 'Qué necesito para hacerlo'), p('Everything that goes into a thing, how much of it you lack and in which order to make it.', 'Todo lo que lleva una cosa, cuánto te falta y en qué orden hacerlo.'), '?item=core:bearded_axe', p('A bearded axe', 'Un hacha barbada')],
+      ['players/tools/building', p('Building planner', 'Planificador de construcción'), p('The materials of a whole house, piece by piece, and how many trips they are.', 'Los materiales de una casa entera, pieza a pieza, y cuántos viajes son.')],
+      ['players/tools/equipment', p('Compare equipment', 'Comparar equipo'), p('Weapons, tools and clothes side by side, and which one suits you for what.', 'Armas, herramientas y ropa, unas junto a otras, y cuál te conviene para qué.')],
+      ['players/tools/food', p('Food planner', 'Planificador de comida'), p('How much to take for the days and the people that you say.', 'Cuánta comida llevar para los días y la gente que digas.')],
+    ],
+  ],
+  [
+    p('Out in the world', 'Ya en el mundo'),
+    [
+      ['players/tools/calendar', p('Calendar', 'Calendario'), p('What to sow, gather, hunt and celebrate on each day of the year.', 'Qué sembrar, recoger, cazar y celebrar cada día del año.')],
+      ['players/tools/fishing', p('Fishing guide', 'Guía de pesca'), p('What is going to bite, by the water, the hour, the season and the bait.', 'Qué va a picar, según el agua, la hora, la estación y el cebo.')],
+      ['players/tools/states', p('What is this icon?', '¿Qué es este icono?'), p('Why it is on your screen, what it does to you and how to be rid of it.', 'Por qué ha salido en tu pantalla, qué te hace y cómo quitártelo.'), p('?q=bleeding', '?q=sangrando'), p('Bleeding', 'Sangrando')],
+      ['players/tools/skills', p('Skill explorer', 'Explorador de habilidades'), p('What each level gives you, what comes next and what teaches it.', 'Qué te da cada nivel, qué viene después y qué la enseña.'), '?skill=fishing', p('Fishing', 'Pesca')],
+    ],
+  ],
+  [
+    p('Yours', 'Lo tuyo'),
+    [['players/tools/lists', p('My lists', 'Mis listas'), p('What you save, what you still have to do, the materials that you are gathering and how far you are in the first days.', 'Lo que guardas, lo que tienes pendiente, los materiales que vas reuniendo y por dónde vas en los primeros días.')]],
+  ],
+];
+---
+
+<Base lang={lang} path="players/tools" title={title} text={text} crumbs={[{ href: page(lang, 'players'), text: p('Player guide', 'Guía del jugador') }]}>
+  <h1>{title}</h1>
+  <p class="lead">{text}</p>
+  <Toolbox lang={lang} groups={groups} />
+</Base>

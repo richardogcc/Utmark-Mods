@@ -1,0 +1,157 @@
+---
+import Tool from '../../../../components/Tool.astro';
+import Ref from '../../../../components/Ref.astro';
+import Keyed from '../../../../components/players/Keyed.astro';
+import { type Entry, entries, find, type Lang, LANGS, name, picture } from '../../../../lib/data.ts';
+import { HOURS, type Species } from '../../../../lib/players/bites.ts';
+import { seasons } from '../../../../lib/players/kin.ts';
+import { ledger } from '../../../../lib/players/ledger.ts';
+import { title } from '../../../../lib/players/words.ts';
+import { summary } from '../../../../lib/summary.ts';
+import { num } from '../../../../lib/units.ts';
+import { page } from '../../../../lib/routes.ts';
+import { pick } from '../../../../lib/ui.ts';
+export const getStaticPaths = () => LANGS.map((lang) => ({ params: { lang }, props: { lang } }));
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const p = (en: string, es: string): string => pick(lang, en, es);
+const n = (e: Entry, f: string): number => Number(e.rec[f] ?? 0);
+const fish = entries('core:fish').toSorted((a, b) => title(lang, a).localeCompare(title(lang, b), lang));
+const baits = entries('core:bait').toSorted((a, b) => n(a, 'order') - n(b, 'order'));
+const baitItem = (b: Entry): Entry => find('core:item', b.rec.item) ?? b;
+const rod = find('core:item', 'core:fishing_rod');
+if (!rod) throw new Error('the game has no fishing rod');
+const WATERS: [string, string][] = [['sea', p('The sea', 'El mar')], ['river', p('A river', 'Un río')], ['lake', p('A lake', 'Un lago')]];
+const PERIOD = { dawn: p('Dawn', 'Amanecer'), day: p('Day', 'Día'), dusk: p('Dusk', 'Atardecer'), night: p('Night', 'Noche') };
+const row = entries('core:season').toSorted((a, b) => n(a, 'first_day') - n(b, 'first_day'));
+const species: Species[] = fish.map((f) => ({
+  id: f.rec.id,
+  active: String(f.rec.active),
+  weight: { sea: n(f, 'weight_sea'), river: n(f, 'weight_river'), lake: n(f, 'weight_lake') },
+  min: n(f, 'min_depth_mm'),
+  max: n(f, 'max_depth_mm'),
+  seasons: f.rec.season_pct as Record<string, number>,
+}));
+const data = JSON.stringify({ species, baits: baits.map((b) => ({ id: b.rec.id, n: name(lang, baitItem(b)), speed: n(b, 'speed_milli'), favours: b.rec.favours })) }).replaceAll('<', '\\u003c');
+const itemOf = (f: Entry): Entry => find('core:item', f.rec.item) ?? f;
+const said = (f: Entry, field: string): string => ledger(lang, f).find((r) => r.field === field)?.text ?? '';
+const metres = (mm: number): string => `${num(lang, mm / 1000, 1)} m`;
+const likes = (f: Entry): Entry[] => baits.filter((b) => ((b.rec.favours as Record<string, number>)[f.rec.id] ?? 100) > 100).toSorted((a, b) => ((b.rec.favours as Record<string, number>)[f.rec.id] ?? 0) - ((a.rec.favours as Record<string, number>)[f.rec.id] ?? 0));
+const WHEN: Record<string, string> = {
+  any: p('at any hour, all the same', 'a cualquier hora, por igual'),
+  day: p('by day, from 8:00 to 18:00', 'de día, de 8:00 a 18:00'),
+  dawn_dusk: p('at dawn, from 4:00 to 8:00, and at dusk, from 18:00 to 22:00', 'al amanecer, de 4:00 a 8:00, y al atardecer, de 18:00 a 22:00'),
+  night: p('by night, from 22:00 to 4:00', 'de noche, de 22:00 a 4:00'),
+};
+const best = (f: Entry): string[] => {
+  const by = f.rec.season_pct as Record<string, number>;
+  const top = Math.max(100, ...Object.values(by));
+  return row.filter((s) => (by[s.rec.id] ?? 100) === top).map((s) => title(lang, s).toLowerCase());
+};
+const steps = (f: Entry): string[] => {
+  const w = f.rec.waters as string[];
+  const deep = n(f, 'min_depth_mm');
+  const bait = likes(f)[0];
+  const sum = [
+    deep >= 2500
+      ? w.includes('sea')
+        ? p(`Look for sea at least ${metres(deep)} deep. From a boat you reach it easily; from the shore, look for rocks that fall straight into the water.`, `Busca mar de al menos ${metres(deep)} de fondo. Desde una barca llegas sin esfuerzo; desde tierra, busca rocas que caigan a pico.`)
+        : p(`Look for a lake at least ${metres(deep)} deep. In winter you can cross the ice and open a hole with an axe or a pick.`, `Busca un lago de al menos ${metres(deep)} de fondo. En invierno puedes andar por el hielo y abrir un agujero con un hacha o un pico.`)
+      : p(`${metres(deep)} of water are enough. Rings on the surface and leaping fish show the good spots.`, `Le bastan ${metres(deep)} de agua. Los círculos en la superficie y los peces que saltan señalan los buenos sitios.`),
+    bait
+      ? p(`Take ${name(lang, baitItem(bait)).toLowerCase()} and, with the rod in your hand, press [secondary] until it is on the hook.`, `Lleva ${name(lang, baitItem(bait)).toLowerCase()} y, con la caña en la mano, pulsa [secondary] hasta ponerlo en el anzuelo.`)
+      : p('No bait draws it more than the others. Any of them shortens the wait.', 'Ningún cebo lo atrae más que a los demás. Cualquiera acorta la espera.'),
+    p('Aim at the water, 3 to 16 metres away, and cast with [primary].', 'Apunta al agua, entre 3 y 16 metros, y lanza con [primary].'),
+    p('Wait until the float sinks, not when it trembles, and press [primary] at once.', 'Espera a que el flotador se hunda, no a que tiemble, y pulsa [primary] enseguida.'),
+    n(f, 'strength_milli') >= 1200
+      ? p('It is the strongest of all. Let go as soon as it runs and win line only while it rests.', 'Es el que más tira de todos. Suelta en cuanto huya y recoge solo mientras descansa.')
+      : n(f, 'strength_milli') < 1000
+        ? p('It does not pull much for its size. Hold [primary] and let go when the tension comes close to the red.', 'Tira poco para su tamaño. Mantén [primary] y suelta cuando la tensión se acerque al rojo.')
+        : p('Hold [primary] to bring it in and let go when it runs or the tension comes close to the red.', 'Mantén [primary] para traerlo y suelta cuando huya o la tensión se acerque al rojo.'),
+  ];
+  return sum;
+};
+---
+
+<Tool
+  lang={lang}
+  path="players/tools/fishing"
+  title={p('Fishing guide', 'Guía de pesca')}
+  text={p('What bites where you are, at this hour and in this season, and how to catch each fish.', 'Qué pica donde estás, a esta hora y en esta estación, y cómo se pesca cada pez.')}
+>
+  <section data-bites hidden>
+    <h2>{p('What will bite?', '¿Qué va a picar?')}</h2>
+    <form class="tool-bar" onsubmit="return false">
+      <label><span>{p('I am fishing in', 'Pesco en')}</span><select class="field" name="water">{WATERS.map(([id, text]) => <option value={id}>{text}</option>)}</select></label>
+      <label>
+        <span>{p('Depth', 'Fondo')}</span>
+        <select class="field" name="depth">
+          <option value="500">{p('Half a metre', 'Medio metro')}</option>
+          <option value="1000">1 m</option>
+          <option value="2000" selected>2 m</option>
+          <option value="3000">3 m</option>
+          <option value="5000">5 m</option>
+          <option value="8000">{p('8 m or more', '8 m o más')}</option>
+        </select>
+      </label>
+      <label><span>{p('Hour', 'Hora')}</span><select class="field" name="hour">{HOURS.map(([id, from, to]) => <option value={id}>{PERIOD[id]} ({from}:00–{to}:00)</option>)}</select></label>
+      <label><span>{p('Season', 'Estación')}</span><select class="field" name="season">{row.map((s) => <option value={s.rec.id}>{title(lang, s)}</option>)}</select></label>
+      <label><span>{p('Bait', 'Cebo')}</span><select class="field" name="bait"><option value="">{p('None', 'Ninguno')}</option>{baits.map((b) => <option value={b.rec.id}>{name(lang, baitItem(b))}</option>)}</select></label>
+    </form>
+    <div data-out aria-live="polite"></div>
+    <script type="application/json" data-fish set:html={data} />
+  </section>
+
+  <div data-choose="fish">
+    <h2>{p('Choose a fish', 'Elige un pez')}</h2>
+    <ul class="picks">
+      {fish.map((f) => {
+        const src = picture(itemOf(f));
+        return <li><a href={`#${f.slug}`} data-pick={f.slug}>{src && <img src={src} alt="" width="28" height="28" />}{title(lang, f)}</a></li>;
+      })}
+    </ul>
+    {fish.map((f) => {
+      const good = likes(f);
+      const by = seasons(lang, f);
+      return (
+        <section id={f.slug} data-panel={f.slug} data-id={f.rec.id}>
+          <h3>{title(lang, f)}</h3>
+          <p class="lead">{summary(lang, f)}</p>
+          <dl class="ledger">
+            <div><dt>{p('Where', 'Dónde')}</dt><dd>{said(f, 'waters')}; {n(f, 'max_depth_mm') ? p(`from ${metres(n(f, 'min_depth_mm'))} to ${metres(n(f, 'max_depth_mm'))} deep`, `de ${metres(n(f, 'min_depth_mm'))} a ${metres(n(f, 'max_depth_mm'))} de fondo`) : p(`${metres(n(f, 'min_depth_mm'))} deep or more`, `desde ${metres(n(f, 'min_depth_mm'))} de fondo`)}</dd></div>
+            <div><dt>{p('Bites best', 'Pica mejor')}</dt><dd>{WHEN[String(f.rec.active)]}</dd></div>
+            <div><dt>{p('Best season', 'Mejor estación')}</dt><dd>{by.length ? best(f).join(', ') : p('all of them, all the same', 'todas, por igual')}</dd></div>
+            <div><dt>{p('Bait', 'Cebo')}</dt><dd>{good.length ? good.map((b, i) => <Fragment>{i > 0 && ', '}<Ref lang={lang} e={baitItem(b)} plain /></Fragment>) : p('any', 'cualquiera')}</dd></div>
+            <div><dt>{p('Tool', 'Herramienta')}</dt><dd><Ref lang={lang} e={rod} plain /></dd></div>
+            <div><dt>{p('Weight', 'Peso')}</dt><dd>{p(`${said(f, 'grams_min')} to ${said(f, 'grams_max')}`, `de ${said(f, 'grams_min')} a ${said(f, 'grams_max')}`)}</dd></div>
+          </dl>
+          <h4>{p('How to catch it', 'Cómo se pesca')}</h4>
+          <ol class="read">{steps(f).map((s) => <li><Keyed lang={lang} s={s} /></li>)}</ol>
+          {by.length > 0 && (
+            <Fragment>
+              <h4>{p('Through the year', 'A lo largo del año')}</h4>
+              <dl class="ledger">{by.map((s) => <div><dt>{title(lang, s.season)}</dt><dd>{s.text}</dd></div>)}</dl>
+            </Fragment>
+          )}
+          <p><Ref lang={lang} e={itemOf(f)} plain />: {p('what it is good for in the kitchen.', 'para qué sirve en la cocina.')}</p>
+        </section>
+      );
+    })}
+  </div>
+  <p><a href={page(lang, 'players/fishing')}>{p('How fishing works, step by step', 'Cómo se pesca, paso a paso')}</a></p>
+</Tool>
+<script>
+  import '../../../../scripts/tools/choose.ts';
+  import '../../../../scripts/tools/fishing.ts';
+</script>
+<style>
+  h4 {
+    margin: var(--s5) 0 var(--s2);
+    color: var(--gold);
+  }
+  .read {
+    max-width: var(--read);
+  }
+</style>

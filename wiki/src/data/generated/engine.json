@@ -3847,7 +3847,7 @@
      "type": "string"
     },
     {
-     "doc": "world seconds over a lit fire until it is done",
+     "doc": "seconds of play over a lit fire until it is done",
      "max": 3600,
      "min": 1,
      "name": "seconds",
@@ -3856,7 +3856,7 @@
     },
     {
      "default": 0,
-     "doc": "boiling: extra world seconds per sip of water",
+     "doc": "boiling: extra seconds of play per sip of water",
      "max": 600,
      "min": 0,
      "name": "seconds_per_sip",
@@ -3864,7 +3864,7 @@
     },
     {
      "default": 0,
-     "doc": "world seconds a done dish may stay before it burns (0: never)",
+     "doc": "seconds of play a done dish may stay before it burns (0: never)",
      "max": 3600,
      "min": 0,
      "name": "burn_s",

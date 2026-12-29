@@ -1,0 +1,77 @@
+---
+// One skill: what teaches it, what each level gives, what opens on the way and what it does not do.
+import Base from '../../../../layouts/Base.astro';
+import { type Lang, LANGS } from '../../../../lib/data.ts';
+import { catalogueName, chapterName } from '../../../../lib/nav.ts';
+import { STEPS, type Skill, book, gainAt, signed, skillOf, toldOf } from '../../../../lib/players/skills.ts';
+import { page } from '../../../../lib/routes.ts';
+import { pick } from '../../../../lib/ui.ts';
+import { num } from '../../../../lib/units.ts';
+export const getStaticPaths = () => LANGS.flatMap((lang) => book.skills.map((s) => ({ params: { lang, slug: s.id }, props: { lang, s } })));
+interface Props {
+  lang: Lang;
+  s: Skill;
+}
+const { lang, s } = Astro.props;
+const p = (en: string, es: string): string => pick(lang, en, es);
+const told = toldOf(s.id);
+const own = s[lang];
+const row = book.skills.filter((x) => x.group === s.group);
+const at = row.indexOf(s);
+const link = (x: Skill | undefined) => (x ? { href: page(lang, `players/skills/${x.id}`), text: x[lang].name } : undefined);
+const before = link(row[at - 1]);
+const after = link(row[at + 1]);
+const parts: [string, string, boolean][] = [
+  ['teach', p('What teaches it', 'Qué la enseña'), true],
+  ['gives', p('What each level gives', 'Qué da cada nivel'), true],
+  ['opens', p('What opens on the way', 'Qué se abre por el camino'), told.unlocks.length > 0],
+  ['limits', p('What it does not do', 'Lo que no hace'), told.limits.length > 0],
+  ['tips', p('Good to know', 'Conviene saber'), told.tips.length > 0],
+  ['together', p('It goes with', 'Va de la mano de'), told.together.length > 0],
+  ['more', p('Read on', 'Sigue leyendo'), true],
+];
+const shown = parts.filter((x) => x[2]);
+const name = (id: string): string => parts.find((x) => x[0] === id)?.[1] ?? '';
+---
+
+<Base lang={lang} path={`players/skills/${s.id}`} title={own.name} text={own.how.slice(0, 300)} crumbs={[{ href: page(lang, 'players'), text: p('Player guide', 'Guía del jugador') }, { href: page(lang, 'players/skills'), text: catalogueName(lang, 'skills') }]} toc={shown.map(([id, text]) => ({ id, text }))} {...(before && { previous: before })} {...(after && { next: after })}>
+  <p class="kind">{book.groups[s.group]?.[lang]}</p>
+  <h1>{own.name}</h1>
+  <p class="lead">{own.how}</p>
+
+  <h2 id="teach">{name('teach')}</h2>
+  <ul class="read">{told.teach.map((x) => <li>{x[lang]}</li>)}</ul>
+
+  <h2 id="gives">{name('gives')}</h2>
+  <div class="scroll">
+    <table>
+      <thead>
+        <tr><th scope="col">{p('Level', 'Nivel')}</th>{s.effects.map((e) => <th scope="col" class="num">{e[lang]}</th>)}<th scope="col" class="num">{p('Points in all', 'Puntos en total')}</th></tr>
+      </thead>
+      <tbody>
+        {STEPS.map((n) => <tr><th scope="row" class="num">{n}</th>{s.effects.map((e) => <td class="num">{signed(lang, gainAt(s, e, n), e.unit)}</td>)}<td class="num">{num(lang, book.curve[n] ?? 0)}</td></tr>)}
+      </tbody>
+    </table>
+  </div>
+
+  {told.unlocks.length > 0 && <><h2 id="opens">{name('opens')}</h2><dl class="ledger">{told.unlocks.map((u) => <div><dt>{p('Level', 'Nivel')} {u.level}</dt><dd>{u[lang]}</dd></div>)}</dl></>}
+  {told.limits.length > 0 && <><h2 id="limits">{name('limits')}</h2><ul class="read">{told.limits.map((x) => <li>{x[lang]}</li>)}</ul></>}
+  {told.tips.length > 0 && <><h2 id="tips">{name('tips')}</h2><ul class="read">{told.tips.map((x) => <li>{x[lang]}</li>)}</ul></>}
+  {told.together.length > 0 && <><h2 id="together">{name('together')}</h2><p>{told.together.map((x, i) => <>{i > 0 && ' · '}<a href={page(lang, `players/skills/${x}`)}>{skillOf(x)[lang].name}</a></>)}</p></>}
+  <h2 id="more">{name('more')}</h2>
+  <ul class="shelf-list">{told.see.map((x) => <li><a href={page(lang, `players/${x}`)}>{chapterName(lang, x)}</a></li>)}</ul>
+</Base>
+
+<style>
+  .read {
+    max-width: var(--read);
+  }
+  table {
+    width: auto;
+    min-width: min(100%, 34rem);
+  }
+  thead th {
+    max-width: 14rem;
+    white-space: normal;
+  }
+</style>

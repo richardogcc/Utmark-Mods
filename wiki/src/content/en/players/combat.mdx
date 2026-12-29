@@ -1,0 +1,79 @@
+---
+title: "Combat"
+text: "Measure the distance, guard in time and keep some breath for the second half of the fight."
+order: 19
+picture: combat-bow
+alt: "A drawn bow aimed into the distance"
+asks:
+  - "How do I block?"
+  - "Which is the best weapon?"
+  - "How do I throw a spear?"
+  - "How do I shoot a bow?"
+  - "Why do I do no damage?"
+  - "How do I heal in a fight?"
+see: ["hunting", "tools/equipment", "skills", "animals"]
+---
+
+<Key a="weapon_cycle" /> draws the weapon and goes on to the next. <Key a="primary" /> strikes. With the weapon put away you have your fists, which hardly hurt.
+
+## Choose a weapon
+
+<Compare k="weapon" ids="weapon.club,weapon.flint_knife,weapon.stone_axe,weapon.wooden_spear,weapon.seax,weapon.bearded_axe,weapon.iron_spear,weapon.iron_sword" />
+
+None is best for everything:
+
+- **Spears:** they reach far, stop a charge and can be thrown. You make the wooden one on the first day.
+- **Axes:** they hit hard and fell trees too.
+- **Sword:** its stroke reaches several at once.
+- **Knife and seax:** weak from the front and fearsome by surprise.
+- **Club and maul:** they crush. They work well against the dead, whom a point hurts less.
+
+## Distance and breath
+
+Each blow costs stamina, and the next takes a moment. Whoever strikes without pause runs out of air just when it is time to step away. Strike once or twice, leave its reach and come in again.
+
+<Key a="descend" /> takes you aside in a leap, some two and a half metres, the way you are moving. It does not make you untouchable: it gets you out of the way.
+
+## Shield
+
+With the shield in your hand, hold <Key a="secondary" /> to guard. It only protects the front, and you cannot hold a weapon at the same time.
+
+<Compare k="weapon" f="guard_milli,stamina" ids="weapon.hide_shield,weapon.round_shield" />
+
+If you raise it just before the blow, you turn all of it aside and the attacker loses balance for a moment.
+
+## Spear
+
+- **Throw:** hold <Key a="secondary" /> to gather force and let go. The more force, the more damage. Pick it up afterwards with <Key a="interact" />.
+- **Brace:** crouch with it in your hand and wait. <Say t="play.spear.braced" with="name=Spear" />
+
+## Bow
+
+Hold <Key a="primary" /> to draw and let go to loose; <Key a="secondary" /> changes the arrow. Without a full draw, the arrow falls short and does less damage.
+
+- **<R id="arrow">Arrow</R>:** flint, cheap.
+- **<R id="iron_arrow">Iron-headed</R>:** a little more damage.
+- **<R id="fire_arrow">Fire arrow</R>:** less damage, but it lights campfires and torches from afar and keeps wolves away. You do not get it back.
+
+## Armour
+
+What you wear stops a part of each blow, half at most. It wears with what it stops, and it is heavy. <R id="mail_shirt">Mail</R> protects, but does not warm.
+
+## Heal
+
+A <R id="dressing">dressing</R> stops the blood and heals little by little, but a blow spoils it: step away before you use it. Hot food helps afterwards. In the middle of a fight, the best cure is to run from whoever is slower than you.
+
+## Whom you will meet
+
+Animals are in [Hunting and wildlife](/en/players/hunting/). Outlaws hide in some caves and, in the barrows, there is something worse.
+
+<Veil about="The dead" hint="Fire and iron help.">
+
+- The <R id="draugr" kind="fauna">draugr</R> is slow, stands a great deal and mends if you leave it alone for half a minute. A point does little to it; iron and crushing blows do more.
+- Its blows may leave rot, which a dressing takes away.
+- The <R id="haugbui" kind="fauna">barrow keeper</R> does not go far from its grave. If you kill it, the others come looking for you that night.
+- Fight with light, near the way out and never with half your stamina.
+
+</Veil>
+
+Players cannot hurt each other.

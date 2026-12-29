@@ -4,6 +4,10 @@ import { globSync, readFileSync } from 'node:fs';
 import { type Both, LANGS, type Lang, allEntries, description, engine, entries, eventText, fieldDoc, kindOf, kindText, kinds, lua, name, picture, structures } from './data.ts';
 import { quoteEvent, quoteFunction } from './lua-examples.ts';
 import { notes, params } from './luaapi.ts';
+import { playerName, shelfOf } from './players/names.ts';
+import { notes as advice } from './players/notes.ts';
+import { book } from './players/skills.ts';
+import { title } from './players/words.ts';
 
 export interface Row {
   id: string;
@@ -26,6 +30,7 @@ function row<T>(id: string, title: Both, must: boolean, all: readonly T[], label
 }
 const fields = kinds.flatMap((k) => k.fields.map((f) => ({ k, f })));
 const records = allEntries();
+const met = records.filter((e) => shelfOf(e.kind));
 const inputs = lua.functions.filter((f) => f.args);
 const written = (l: Lang): string[] => globSync('**/*.mdx', { cwd: `src/content/${l}` }).sort();
 const pages = [...new Set(LANGS.flatMap(written))];
@@ -40,7 +45,10 @@ export const rows = (): Row[] => [
   row('events', b('Events, explained field by field', 'Eventos, explicados campo a campo'), true, engine.events, (e) => e.name, (l, e) => Boolean(eventText[e.name]?.[l] && eventText[e.name]?.fields.every((f) => f[l]))),
   row('structures', b('Structures of the API', 'Estructuras de la API'), true, structures, (s) => s.id, (l, s) => Boolean(s[l].text && s.fields.every((f) => f[l]))),
   row('permissions', b('Permissions', 'Permisos'), true, lua.permissions, (p) => p.id, (l, p) => Boolean(p[l])),
-  row('pages', b('Written pages: guides, mechanics, tutorials and mods', 'Páginas escritas: guías, mecánicas, tutoriales y mods'), true, pages, (p) => p, lead),
+  row('pages', b('Written pages: player guide, first steps, mechanics, tutorials and mods', 'Páginas escritas: guía del jugador, primeros pasos, mecánicas, tutoriales y mods'), true, pages, (p) => p, lead),
+  row('met', b('Things of the player guide, each with its page', 'Cosas de la guía del jugador, cada una con su página'), true, met, (e) => `${e.kind} ${e.rec.id}`, (l, e) => Boolean(playerName(e) && title(l, e))),
+  row('states', b('States on screen, with why they come or what the game says of them', 'Estados en pantalla, con por qué aparecen o lo que dice el juego'), true, entries('core:effect'), (e) => e.rec.id, (l, e) => Boolean(advice(e).why?.[l] ?? description(l, e))),
+  row('skills', b('Skills, with how they grow', 'Habilidades, con cómo suben'), true, book.skills, (s) => s.id, (l, s) => Boolean(s[l].name && s[l].how)),
   row('quoted-functions', b('Functions quoted from a whole mod that works', 'Funciones citadas de un mod entero que funciona'), false, lua.functions, (f) => f.name, (_, f) => Boolean(quoteFunction(f.name))),
   row('quoted-events', b('Events quoted from a whole mod that works', 'Eventos citados de un mod entero que funciona'), false, engine.events, (e) => e.name, (_, e) => Boolean(quoteEvent(e.name))),
   row('pictures', b('Records with a picture', 'Registros con imagen'), false, records, (e) => kindOf(e.kind).en.many, (_, e) => Boolean(picture(e))),

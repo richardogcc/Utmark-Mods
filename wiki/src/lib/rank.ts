@@ -14,9 +14,15 @@ export interface Found {
   n?: string;
   /** Picture, below /media/. */
   p?: string;
+  /** What is said in its place while the reader wants no surprises told: a hint. */
+  h?: string;
 }
+export type Audience = 'players' | 'creators';
+export const AUDIENCES: readonly Audience[] = ['players', 'creators'];
 export interface Index {
   groups: string[];
+  /** Whom each group is for. */
+  who: Audience[];
   /** What each group gains or loses, so that what is looked for most comes first. */
   bias: number[];
   alias: string[][];
@@ -76,13 +82,14 @@ export interface Prepared {
   ready: Ready[];
   alias: Map<string, string[]>;
 }
-export function prepare(index: Index): Prepared {
+/** Ready to be searched: everything, or only what is for one audience. */
+export function prepare(index: Index, who?: Audience): Prepared {
   const alias = new Map<string, string[]>();
   for (const group of index.alias) for (const w of group) alias.set(w, [...(alias.get(w) ?? []), ...group.filter((x) => x !== w)]);
   return {
     index,
     alias,
-    ready: index.entries.map((e) => {
+    ready: index.entries.filter((e) => !who || index.who[e.g] === who).map((e) => {
       const id = plain(e.i ?? '');
       return {
         e,

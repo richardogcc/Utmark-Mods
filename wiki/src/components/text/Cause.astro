@@ -1,0 +1,13 @@
+---
+// Why something does not work, in one word, before the answer: a fault of the game must never read as a rule of it.
+import { CAUSES } from '../../lib/players/causes.ts';
+import { langOf } from './lang.ts';
+interface Props {
+  k: keyof typeof CAUSES;
+}
+const lang = langOf(Astro.url);
+const { k } = Astro.props;
+if (!CAUSES[k]) throw new Error(`no cause called ${k}`);
+---
+
+<p class:list={['cause', k]}>{CAUSES[k][lang]}</p>

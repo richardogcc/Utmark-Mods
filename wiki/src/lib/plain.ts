@@ -1,8 +1,14 @@
 // A written page as plain Markdown, for programs that read text: the pieces of the site become what they stand for.
 import { readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
+import { rewritten } from './address.ts';
 import { type Lang, entries, find, kindDecl, kindOf, meta, name, withId } from './data.ts';
 import { SITE } from './open.ts';
+import { guidePiece } from './players/plain-pieces.ts';
+import { playerWords } from './players/names.ts';
+import { givenIn, keyOf, sayPlain } from './players/words.ts';
+import { summary } from './summary.ts';
+import { page } from './routes.ts';
 
 const root = join(process.cwd(), 'src', 'content');
 const fence = (as: string, code: string, title = ''): string => `\n${title ? `${title}:\n\n` : ''}\`\`\`${as}\n${code.trimEnd()}\n\`\`\`\n`;
@@ -54,6 +60,13 @@ function piece(lang: Lang, tag: string, raw: string): string {
     case 'File': return file(a);
     case 'Block': return fence(a.as ?? '', a.code ?? '', a.file ? `\`${a.file}\`` : '');
     case 'Table': return table(a);
+    case 'Key': return (a.a ?? '').split(',').map((x) => `[${keyOf(lang, x.trim())}]`).join(' ');
+    case 'Say': return `“${sayPlain(lang, a.t ?? '', givenIn(a.with))}”`;
+    case 'Recipe': {
+      const e = find(kindDecl(`core:${a.k ?? 'recipe'}`).id, `core:${a.id}`);
+      return e ? `\n- ${name(lang, e)}: ${summary(lang, e)}\n` : '';
+    }
+    case 'Veil': return `\n**${a.about}** (${lang === 'es' ? 'contiene spoilers' : 'contains spoilers'})\n`;
     case 'Flow': return `\n${(a.steps ?? '').split('|').map((s, i) => `${i + 1}. ${s.trim().replace('::', ': ')}`).join('\n')}\n`;
     case 'Picture': return a.alt ? `[${a.alt}]` : '';
     case 'Limits': return `\n${more('limits')}\n`;
@@ -61,13 +74,17 @@ function piece(lang: Lang, tag: string, raw: string): string {
     case 'Versions': return `\nGame ${meta.game}, Lua API ${meta.lua_api}, Pack API ${meta.pack_api}. ${more('compatibility')}\n`;
     case 'Open': return `\n${more('index')}\n`;
     case 'Note': return a.title ? `\n**${a.title}**\n` : '';
-    default: throw new Error(`plain text does not know <${tag}>`);
+    default: {
+      const text = guidePiece(lang, tag, a);
+      if (text === undefined) throw new Error(`plain text does not know <${tag}>`);
+      return text;
+    }
   }
 }
 /** `path` is the address without the language: tutorials/first-script. */
 export function plain(lang: Lang, path: string): string {
   const [shelf = '', ...rest] = path.split('/');
-  const place = ['mechanics', 'tutorials', 'mods'].includes(shelf) ? `${shelf}/${rest.join('/')}` : `pages/${path}`;
+  const place = ['mechanics', 'tutorials', 'mods', 'players'].includes(shelf) ? `${shelf}/${rest.join('/')}` : `pages/${path}`;
   const source = readFileSync(join(root, lang, `${place}.mdx`), 'utf8');
   const [, head = '', body = ''] = /^---\n([\s\S]*?)\n---\n([\s\S]*)$/.exec(source) ?? [];
   const says = (key: string): string => JSON.parse(new RegExp(`^${key}: (".*")$`, 'm').exec(head)?.[1] ?? '""') as string;
@@ -77,14 +94,14 @@ export function plain(lang: Lang, path: string): string {
       i % 2
         ? part
         : part
-            .replace(/<([A-Z][A-Za-z]*)((?:"[^"]*"|\{`[\s\S]*?`\}|[^>"{]|\{\d+\})*?)(\/?)>/g, (_, tag: string, raw: string, shut: string) => (shut || tag === 'Note' ? piece(lang, tag, raw) : ''))
+            .replace(/<([A-Z][A-Za-z]*)((?:"[^"]*"|\{`[\s\S]*?`\}|[^>"{]|\{\d+\})*?)(\/?)>/g, (_, tag: string, raw: string, shut: string) => (shut || tag === 'Note' || tag === 'Veil' ? piece(lang, tag, raw) : ''))
             .replace(/<\/[A-Z][A-Za-z]*>/g, '')
-            .replace(/\]\(\/(?!\/)/g, `](${SITE}/`),
+            .replace(/\]\((\/(?!\/)[^)]*)/g, (_, link: string) => `](${SITE}${rewritten(link, playerWords)}`),
     )
     .join('')
     .replace(/\n{3,}/g, '\n\n')
     .trim();
-  return `# ${says('title')}\n\n${SITE}/${lang}/${path}/\n\n${says('text')}\n\n${text}\n`;
+  return `# ${says('title')}\n\n${SITE}${page(lang, path)}\n\n${says('text')}\n\n${text}\n`;
 }
 /** The pages of a shelf in the order in which they are read. */
 export function onShelf(lang: Lang, shelf: string): string[] {

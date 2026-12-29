@@ -1,0 +1,20 @@
+---
+// Things of the game with their pictures, one after another: a row to choose from, not a table.
+import Ref from '../Ref.astro';
+import { find, kindDecl } from '../../lib/data.ts';
+import { langOf } from './lang.ts';
+interface Props {
+  k?: string;
+  ids: string;
+}
+const { k = 'item', ids } = Astro.props;
+const lang = langOf(Astro.url);
+const kind = kindDecl(`core:${k}`).id;
+const list = ids.split(',').map((x) => {
+  const e = find(kind, `core:${x}`) ?? find(kind, `core:${k}.${x}`);
+  if (!e) throw new Error(`no ${kind} ${x}`);
+  return e;
+});
+---
+
+<ul class="things">{list.map((e) => <li><Ref lang={lang} e={e} /></li>)}</ul>

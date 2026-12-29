@@ -1,0 +1,6016 @@
+{
+ "keys": [
+  {
+   "id": "forward",
+   "group": "move",
+   "key": "W",
+   "en": "Walk forward",
+   "es": "Avanzar"
+  },
+  {
+   "id": "back",
+   "group": "move",
+   "key": "S",
+   "en": "Walk back",
+   "es": "Retroceder"
+  },
+  {
+   "id": "left",
+   "group": "move",
+   "key": "A",
+   "en": "Step left",
+   "es": "Paso a la izquierda"
+  },
+  {
+   "id": "right",
+   "group": "move",
+   "key": "D",
+   "en": "Step right",
+   "es": "Paso a la derecha"
+  },
+  {
+   "id": "jump",
+   "group": "move",
+   "key": "SPACE",
+   "en": "Jump, fly up",
+   "es": "Saltar, subir en vuelo"
+  },
+  {
+   "id": "sprint",
+   "group": "move",
+   "key": "LSHIFT",
+   "en": "Run",
+   "es": "Correr"
+  },
+  {
+   "id": "descend",
+   "group": "move",
+   "key": "C",
+   "en": "Spring aside, fly down",
+   "es": "Apartarse, bajar en vuelo"
+  },
+  {
+   "id": "crouch",
+   "group": "move",
+   "key": "LCTRL",
+   "en": "Crouch",
+   "es": "Agacharse"
+  },
+  {
+   "id": "walk_toggle",
+   "group": "move",
+   "key": "Z",
+   "en": "Walk",
+   "es": "Caminar"
+  },
+  {
+   "id": "sit",
+   "group": "move",
+   "key": "H",
+   "en": "Sit down",
+   "es": "Sentarse"
+  },
+  {
+   "id": "auto_forward",
+   "group": "move",
+   "key": "U",
+   "en": "Auto-forward",
+   "es": "Autoavance"
+  },
+  {
+   "id": "interact",
+   "group": "hands",
+   "key": "E",
+   "en": "Gather, pick up, use",
+   "es": "Recoger, coger, usar"
+  },
+  {
+   "id": "quick_eat",
+   "group": "hands",
+   "key": "Q",
+   "en": "Eat the first food",
+   "es": "Comer el primer alimento"
+  },
+  {
+   "id": "inventory",
+   "group": "hands",
+   "key": "TAB",
+   "en": "Pack and crafting",
+   "es": "Morral y fabricación"
+  },
+  {
+   "id": "primary",
+   "group": "hands",
+   "key": "MOUSE_LEFT",
+   "en": "Use what is in hand: strike, chop, place, shape",
+   "es": "Usar lo que tienes en la mano: golpear, talar, colocar, moldear"
+  },
+  {
+   "id": "secondary",
+   "group": "hands",
+   "key": "MOUSE_RIGHT",
+   "en": "Tool alternate",
+   "es": "Alternativa de la herramienta"
+  },
+  {
+   "id": "weapon_cycle",
+   "group": "hands",
+   "key": "G",
+   "en": "Draw or change weapon",
+   "es": "Desenvainar o cambiar de arma"
+  },
+  {
+   "id": "build_mode",
+   "group": "build",
+   "key": "B",
+   "en": "Build catalogue",
+   "es": "Catálogo de construcción"
+  },
+  {
+   "id": "rotate",
+   "group": "build",
+   "key": "R",
+   "en": "Turn the piece",
+   "es": "Girar la pieza"
+  },
+  {
+   "id": "take_down",
+   "group": "build",
+   "key": "X",
+   "en": "Take a piece down",
+   "es": "Desmontar una pieza"
+  },
+  {
+   "id": "tool_cycle",
+   "group": "build",
+   "key": "T",
+   "en": "Terrain tool: take it, next brush, put it away",
+   "es": "Herramienta de terreno: tomarla, siguiente pincel, guardarla"
+  },
+  {
+   "id": "slot_1",
+   "group": "hotbar",
+   "key": "1",
+   "en": "Slot 1",
+   "es": "Casilla 1"
+  },
+  {
+   "id": "slot_2",
+   "group": "hotbar",
+   "key": "2",
+   "en": "Slot 2",
+   "es": "Casilla 2"
+  },
+  {
+   "id": "slot_3",
+   "group": "hotbar",
+   "key": "3",
+   "en": "Slot 3",
+   "es": "Casilla 3"
+  },
+  {
+   "id": "slot_4",
+   "group": "hotbar",
+   "key": "4",
+   "en": "Slot 4",
+   "es": "Casilla 4"
+  },
+  {
+   "id": "slot_5",
+   "group": "hotbar",
+   "key": "5",
+   "en": "Slot 5",
+   "es": "Casilla 5"
+  },
+  {
+   "id": "slot_6",
+   "group": "hotbar",
+   "key": "6",
+   "en": "Slot 6",
+   "es": "Casilla 6"
+  },
+  {
+   "id": "slot_7",
+   "group": "hotbar",
+   "key": "7",
+   "en": "Slot 7",
+   "es": "Casilla 7"
+  },
+  {
+   "id": "slot_8",
+   "group": "hotbar",
+   "key": "8",
+   "en": "Slot 8",
+   "es": "Casilla 8"
+  },
+  {
+   "id": "slot_9",
+   "group": "hotbar",
+   "key": "9",
+   "en": "Slot 9",
+   "es": "Casilla 9"
+  },
+  {
+   "id": "slot_10",
+   "group": "hotbar",
+   "key": "0",
+   "en": "Slot 10",
+   "es": "Casilla 10"
+  },
+  {
+   "id": "chat",
+   "group": "social",
+   "key": "RETURN",
+   "en": "Open the chat",
+   "es": "Abrir el chat"
+  },
+  {
+   "id": "players",
+   "group": "social",
+   "key": "P",
+   "en": "Player list (hold)",
+   "es": "Lista de jugadores (mantener)"
+  },
+  {
+   "id": "gestures",
+   "group": "social",
+   "key": "K",
+   "en": "Gestures",
+   "es": "Gestos"
+  },
+  {
+   "id": "orders",
+   "group": "hands",
+   "key": "COMMA",
+   "en": "Orders",
+   "es": "Órdenes"
+  },
+  {
+   "id": "map",
+   "group": "system",
+   "key": "M",
+   "en": "Map",
+   "es": "Mapa"
+  },
+  {
+   "id": "screenshot",
+   "group": "system",
+   "key": "F12",
+   "en": "Take a screenshot",
+   "es": "Hacer una captura de pantalla"
+  },
+  {
+   "id": "camera_view",
+   "group": "system",
+   "key": "V",
+   "en": "Third / first person view",
+   "es": "Vista en tercera / primera persona"
+  },
+  {
+   "id": "free_look",
+   "group": "system",
+   "key": "LALT",
+   "en": "Free look (hold: orbit the camera)",
+   "es": "Mirada libre (mantener: orbitar la cámara)"
+  },
+  {
+   "id": "free_fly",
+   "group": "debug",
+   "key": "F",
+   "en": "Photo mode",
+   "es": "Modo foto"
+  },
+  {
+   "id": "progression",
+   "group": "system",
+   "key": "O",
+   "en": "Progression",
+   "es": "Progresión"
+  },
+  {
+   "id": "notices_hold",
+   "group": "social",
+   "key": "PERIOD",
+   "en": "Keep notices on screen (hold)",
+   "es": "Mantener los avisos en pantalla (mantener)"
+  },
+  {
+   "id": "year",
+   "group": "system",
+   "key": "Y",
+   "en": "Year wheel",
+   "es": "Rueda del año"
+  },
+  {
+   "id": "tutorial_next",
+   "group": "system",
+   "key": "N",
+   "en": "Tutorial: next lesson",
+   "es": "Tutorial: lección siguiente"
+  },
+  {
+   "id": "tutorial_back",
+   "group": "system",
+   "key": "BACKSPACE",
+   "en": "Tutorial: previous lesson",
+   "es": "Tutorial: lección anterior"
+  },
+  {
+   "id": "journal",
+   "group": "system",
+   "key": "J",
+   "en": "Journal",
+   "es": "Diario"
+  },
+  {
+   "id": "quests",
+   "group": "system",
+   "key": "L",
+   "en": "Quests",
+   "es": "Misiones"
+  },
+  {
+   "id": "history",
+   "group": "system",
+   "key": "I",
+   "en": "Notifications",
+   "es": "Notificaciones"
+  },
+  {
+   "id": "playtest_mark",
+   "group": "debug",
+   "key": "F8",
+   "en": "Mark playtest issue",
+   "es": "Marcar incidencia de prueba"
+  }
+ ],
+ "rules": {
+  "fell_work": [
+   400,
+   700,
+   1000
+  ]
+ },
+ "texts": {
+  "games.error.delete_failed": {
+   "en": "The world could not be moved to the trash. See the log.",
+   "es": "No se pudo mover el mundo a la papelera. Mira el registro."
+  },
+  "games.error.in_use": {
+   "en": "Another game or a server has this world open. Close it before deleting it.",
+   "es": "Otra partida o un servidor tiene este mundo abierto. Ciérralo antes de borrarlo."
+  },
+  "games.error.name_empty": {
+   "en": "Give the world a name.",
+   "es": "Ponle un nombre al mundo."
+  },
+  "games.error.name_invalid": {
+   "en": "Use only lower-case letters a-z, digits, - and _ (up to 64).",
+   "es": "Usa solo letras minúsculas a-z, cifras, - y _ (hasta 64)."
+  },
+  "games.error.name_taken": {
+   "en": "A world with this name exists already. Pick another name.",
+   "es": "Ya existe un mundo con ese nombre. Elige otro."
+  },
+  "games.error.newer_version": {
+   "en": "This world was saved by a newer version of the game. Update the game to open it. It was left untouched.",
+   "es": "Este mundo lo guardó una versión más nueva del juego. Actualiza el juego para abrirlo. No se ha modificado."
+  },
+  "games.error.old_generator": {
+   "en": "This world was made with an older world generator and cannot be opened by this version. It was left untouched.",
+   "es": "Este mundo se creó con un generador de mundos anterior y esta versión no puede abrirlo. No se ha modificado."
+  },
+  "games.error.open": {
+   "en": "Could not open this world. Check the game log for details.",
+   "es": "No se pudo abrir este mundo. Consulta el registro del juego para más detalles."
+  },
+  "games.error.pack_selection": {
+   "en": "These mods cannot be used together: one of them lacks another it needs, or two do not go together.",
+   "es": "Estos mods no se pueden usar juntos: a uno le falta otro que necesita, o hay dos incompatibles."
+  },
+  "games.error.seed_invalid": {
+   "en": "The seed must be a whole number from 0 to 18446744073709551615.",
+   "es": "La semilla debe ser un número entero de 0 a 18446744073709551615."
+  },
+  "games.error.select": {
+   "en": "Choose a world first.",
+   "es": "Elige antes un mundo."
+  },
+  "games.error.unreadable": {
+   "en": "This world cannot be read. See the log.",
+   "es": "Este mundo no se puede leer. Mira el registro."
+  },
+  "games.hardship": {
+   "en": "How hard the world is",
+   "es": "Dureza del mundo"
+  },
+  "games.hardship.harsh": {
+   "en": "Harsh",
+   "es": "Dura"
+  },
+  "games.hardship.mild": {
+   "en": "Mild",
+   "es": "Suave"
+  },
+  "games.hardship.plain": {
+   "en": "Plain",
+   "es": "Normal"
+  },
+  "games.hardship.row_harsh": {
+   "en": "Harsh world",
+   "es": "Mundo duro"
+  },
+  "games.hardship.row_mild": {
+   "en": "Mild world",
+   "es": "Mundo suave"
+  },
+  "games.preset.all_islands": {
+   "en": "All Islands",
+   "es": "Todo Islas"
+  },
+  "games.preset.alpine": {
+   "en": "Snowy Alpine",
+   "es": "Alpino Nevado"
+  },
+  "games.preset.archipelago": {
+   "en": "Archipelago",
+   "es": "Archipiélago"
+  },
+  "games.preset.continental": {
+   "en": "Continental Lowlands",
+   "es": "Tierras Bajas"
+  },
+  "games.preset.custom": {
+   "en": "Custom",
+   "es": "Personalizado"
+  },
+  "games.preset.fjords": {
+   "en": "Fjords",
+   "es": "Fiordos"
+  },
+  "games.preset.nordic": {
+   "en": "Nordic Island",
+   "es": "Isla Nórdica"
+  },
+  "games.presets_title": {
+   "en": "World archetype",
+   "es": "Arquetipo de mundo"
+  },
+  "gesture.dance": {
+   "en": "Dance",
+   "es": "Bailar"
+  },
+  "gesture.hint": {
+   "en": "Click or 1–8 · {key:gestures} / Esc to close",
+   "es": "Clic o 1–8 · {key:gestures} / Esc para cerrar"
+  },
+  "gesture.horn": {
+   "en": "Blow the horn",
+   "es": "Tocar el cuerno"
+  },
+  "gesture.lyre": {
+   "en": "Play the lyre",
+   "es": "Tocar la lira"
+  },
+  "gesture.nod": {
+   "en": "Nod",
+   "es": "Asentir"
+  },
+  "gesture.point": {
+   "en": "Point",
+   "es": "Señalar"
+  },
+  "gesture.shake": {
+   "en": "Shake head",
+   "es": "Negar"
+  },
+  "gesture.sit": {
+   "en": "Sit",
+   "es": "Sentarse"
+  },
+  "gesture.stretch": {
+   "en": "Stretch",
+   "es": "Estirarse"
+  },
+  "gesture.title": {
+   "en": "Gestures",
+   "es": "Gestos"
+  },
+  "gesture.wave": {
+   "en": "Wave",
+   "es": "Saludar"
+  },
+  "gesture.why.air": {
+   "en": "Not in the air",
+   "es": "No en el aire"
+  },
+  "gesture.why.busy": {
+   "en": "Busy right now",
+   "es": "Ocupado ahora"
+  },
+  "gesture.why.crouched": {
+   "en": "Stand up first",
+   "es": "Levántate primero"
+  },
+  "gesture.why.no_lyre": {
+   "en": "You need a lyre",
+   "es": "Necesitas una lira"
+  },
+  "gesture.why.unavailable": {
+   "en": "Not available",
+   "es": "No disponible"
+  },
+  "gesture.why.water": {
+   "en": "Not in water",
+   "es": "No en el agua"
+  },
+  "growth.work.basins": {
+   "en": "basins for the rain",
+   "es": "pilas para la lluvia"
+  },
+  "growth.work.beacon": {
+   "en": "a beacon",
+   "es": "una almenara"
+  },
+  "growth.work.butt": {
+   "en": "an archery butt",
+   "es": "un blanco de tiro"
+  },
+  "growth.work.charcoal": {
+   "en": "a charcoal place",
+   "es": "una carbonera"
+  },
+  "growth.work.craft": {
+   "en": "a place for their land's craft",
+   "es": "un lugar para el oficio de su tierra"
+  },
+  "growth.work.garden": {
+   "en": "a fenced garden",
+   "es": "un huerto cercado"
+  },
+  "growth.work.hives": {
+   "en": "beehives",
+   "es": "colmenas"
+  },
+  "growth.work.house": {
+   "en": "another longhouse",
+   "es": "otra casa larga"
+  },
+  "growth.work.loom": {
+   "en": "a weaving shelter",
+   "es": "un cobertizo de telar"
+  },
+  "growth.work.racks": {
+   "en": "drying racks",
+   "es": "secaderos"
+  },
+  "growth.work.smithy": {
+   "en": "a smithy",
+   "es": "una herrería"
+  },
+  "growth.work.store": {
+   "en": "a storehouse",
+   "es": "un almacén"
+  },
+  "growth.work.trap": {
+   "en": "a fish trap",
+   "es": "una nasa"
+  },
+  "growth.work.watch": {
+   "en": "a windbreak with torches",
+   "es": "un cortavientos con antorchas"
+  },
+  "growth.work.well": {
+   "en": "a dug well with a trough",
+   "es": "un pozo con abrevadero"
+  },
+  "hand.about": {
+   "en": "Someone comes to live and work at your home. They need a bed of their own near yours, and are paid by the job.",
+   "es": "Alguien se viene a vivir y a trabajar a tu hogar. Necesita una cama propia cerca de la tuya y cobra por tarea hecha."
+  },
+  "hand.base": {
+   "en": "Work around here from now on",
+   "es": "Trabajar por aquí desde ahora"
+  },
+  "hand.base_first": {
+   "en": "Show them this place to work around",
+   "es": "Mostrarle este sitio para trabajar alrededor"
+  },
+  "hand.bed": {
+   "en": "Take the spare bed nearest to here",
+   "es": "Ocupar la cama libre más cercana"
+  },
+  "hand.coming": {
+   "en": "is on the way to your home. Speak with them there to show them where to work.",
+   "es": "va camino de tu hogar. Habla allí con quien has contratado para mostrarle dónde trabajar."
+  },
+  "hand.dismiss": {
+   "en": "Let them go",
+   "es": "Dar por terminado el contrato"
+  },
+  "hand.doing.carry": {
+   "en": "Carrying goods from one chest to another.",
+   "es": "Está llevando cosas de un arcón a otro."
+  },
+  "hand.doing.fire": {
+   "en": "Is feeding a fire.",
+   "es": "Está echando leña al fuego."
+  },
+  "hand.doing.forage": {
+   "en": "Gathering.",
+   "es": "Está recogiendo."
+  },
+  "hand.doing.garden": {
+   "en": "Tending the garden and the workshop.",
+   "es": "Está atendiendo el huerto y el taller."
+  },
+  "hand.doing.stone": {
+   "en": "Breaking rock.",
+   "es": "Está picando roca."
+  },
+  "hand.doing.tidy": {
+   "en": "Putting things away.",
+   "es": "Está guardando cosas."
+  },
+  "hand.doing.wood": {
+   "en": "Felling wood.",
+   "es": "Está talando."
+  },
+  "hand.job.carry": {
+   "en": "Carry goods to their chests",
+   "es": "Llevar cada cosa a su arcón"
+  },
+  "hand.job.fire": {
+   "en": "Keep the fires fed",
+   "es": "Mantener vivos los fuegos"
+  },
+  "hand.job.forage": {
+   "en": "Gather plants and stones",
+   "es": "Recoger plantas y piedras"
+  },
+  "hand.job.garden": {
+   "en": "Tend garden and workshop",
+   "es": "Atender huerto y taller"
+  },
+  "hand.job.stone": {
+   "en": "Break rocks",
+   "es": "Picar rocas"
+  },
+  "hand.job.tidy": {
+   "en": "Put away what lies about",
+   "es": "Guardar lo que haya tirado"
+  },
+  "hand.job.wood": {
+   "en": "Fell small trees",
+   "es": "Talar árboles pequeños"
+  },
+  "hand.jobs": {
+   "en": "{n} jobs",
+   "es": "{n} tareas"
+  },
+  "hand.keep": {
+   "en": "How much it keeps of each thing",
+   "es": "Cuánto guarda de cada cosa"
+  },
+  "hand.keep.most": {
+   "en": "Up to {n}, and more when half is gone",
+   "es": "Hasta {n}, y más cuando falte la mitad"
+  },
+  "hand.ledger": {
+   "en": "Account since hired",
+   "es": "Cuentas desde que llegó"
+  },
+  "hand.ledger.goods": {
+   "en": "Brought to the chests: {n}",
+   "es": "Traído a los arcones: {n}"
+  },
+  "hand.ledger.kept": {
+   "en": "Kept as its share: {n}",
+   "es": "Se ha quedado como su parte: {n}"
+  },
+  "hand.ledger.nights": {
+   "en": "Nights on watch: {n}",
+   "es": "Noches de guardia: {n}"
+  },
+  "hand.ledger.none": {
+   "en": "No job done yet.",
+   "es": "Aún no ha hecho ninguna tarea."
+  },
+  "hand.ledger.practice": {
+   "en": "Practice counts: once practised at a kind of work, one job in six of that kind takes nothing from the jobs you paid for; skilled, one in four; a master, one in three.",
+   "es": "La práctica cuenta: con práctica en una clase de trabajo, una de cada seis tareas de esa clase no gasta de las que pagaste; diestro, una de cada cuatro; maestro, una de cada tres."
+  },
+  "hand.ledger.used": {
+   "en": "Taken from the chests to sow or to burn: {n}",
+   "es": "Tomado de los arcones para sembrar o quemar: {n}"
+  },
+  "hand.ledger.wages": {
+   "en": "Wages paid: {n} (worth {fish} fish)",
+   "es": "Pagas entregadas: {n} (valen {fish} pescados)"
+  },
+  "hand.ledger.wear": {
+   "en": "Wear put on the tool: {n}",
+   "es": "Desgaste causado a la herramienta: {n}"
+  },
+  "hand.left": {
+   "en": "Jobs paid for and not done: {n}",
+   "es": "Tareas pagadas sin hacer: {n}"
+  },
+  "hand.metres": {
+   "en": "{n} m",
+   "es": "{n} m"
+  },
+  "hand.name.0": {
+   "en": "Ketil",
+   "es": "Ketil"
+  },
+  "hand.name.1": {
+   "en": "Åsa",
+   "es": "Åsa"
+  },
+  "hand.name.10": {
+   "en": "Svein",
+   "es": "Svein"
+  },
+  "hand.name.11": {
+   "en": "Inga",
+   "es": "Inga"
+  },
+  "hand.name.2": {
+   "en": "Orm",
+   "es": "Orm"
+  },
+  "hand.name.3": {
+   "en": "Gudrun",
+   "es": "Gudrun"
+  },
+  "hand.name.4": {
+   "en": "Hrafn",
+   "es": "Hrafn"
+  },
+  "hand.name.5": {
+   "en": "Signy",
+   "es": "Signy"
+  },
+  "hand.name.6": {
+   "en": "Toke",
+   "es": "Toke"
+  },
+  "hand.name.7": {
+   "en": "Ragna",
+   "es": "Ragna"
+  },
+  "hand.name.8": {
+   "en": "Ulf",
+   "es": "Ulf"
+  },
+  "hand.name.9": {
+   "en": "Tora",
+   "es": "Tora"
+  },
+  "hand.owed": {
+   "en": "Jobs you owe: {n}. The next wage pays them first.",
+   "es": "Tareas que le debes: {n}. La próxima paga las cubre primero."
+  },
+  "hand.rank.first": {
+   "en": "First",
+   "es": "Lo primero"
+  },
+  "hand.rank.last": {
+   "en": "Last of all",
+   "es": "Lo último"
+  },
+  "hand.rank.never": {
+   "en": "Never",
+   "es": "Nunca"
+  },
+  "hand.rank.then": {
+   "en": "When there is time",
+   "es": "Cuando pueda"
+  },
+  "hand.reach": {
+   "en": "How far they go",
+   "es": "Hasta dónde se aleja"
+  },
+  "hand.share": {
+   "en": "Work the land for a share",
+   "es": "Trabajar la tierra a cambio de una parte"
+  },
+  "hand.share.about": {
+   "en": "Felling, gathering and breaking rock then take none of the jobs paid for: it keeps one in every {n} of what it brings instead. Its other jobs and the watch are paid as before.",
+   "es": "Talar, recoger y picar piedra dejan de gastar tareas pagadas: a cambio se queda con una de cada {n} cosas que trae. Sus otras tareas y la guardia se pagan como siempre."
+  },
+  "hand.share.off": {
+   "en": "No",
+   "es": "No"
+  },
+  "hand.share.on": {
+   "en": "Yes",
+   "es": "Sí"
+  },
+  "hand.skill.master": {
+   "en": "master",
+   "es": "maestro"
+  },
+  "hand.skill.practised": {
+   "en": "practised",
+   "es": "con práctica"
+  },
+  "hand.skill.skilled": {
+   "en": "skilled",
+   "es": "diestro"
+  },
+  "hand.terms.end": {
+   "en": "You may let it go at any time: the jobs not done and the tool come back to you. You keep {n} at most. A yard lets no more than {yard} of its people work away at a time.",
+   "es": "Puedes despedirle cuando quieras: te devuelve las tareas sin hacer y la herramienta. Como mucho tendrás {n}. Un caserío no deja marchar a más de {yard} de los suyos a la vez."
+  },
+  "hand.terms.hours": {
+   "en": "Hours: from {from} to {to}. It sleeps at night and sits out storms. A night on watch, if you ask for it, takes {n} of the jobs paid for.",
+   "es": "Horario: de {from} a {to} h. De noche duerme y no sale con tormenta. Una noche de guardia, si se la pides, gasta {n} de las tareas pagadas."
+  },
+  "hand.terms.needs": {
+   "en": "Needs: a bed of its own within {bed} m of yours, under a roof, and a chest within {chest} m of that bed.",
+   "es": "Necesita: una cama propia a menos de {bed} m de la tuya, bajo techo, y un arcón a menos de {chest} m de esa cama."
+  },
+  "hand.terms.pay": {
+   "en": "Pay: {wage} fish, or as much in hides or silver, for {n} jobs done; somewhat less where you are kin. Paid ahead. Out of pay it works a few jobs on trust, which you owe, and then waits; or it can work the land for a share of what it brings.",
+   "es": "Paga: {wage} pescados, o su valor en pieles o plata, por {n} tareas hechas; algo menos si aquí eres de la familia. Se paga por adelantado. Sin paga hace unas pocas tareas de fiado, que le debes, y luego espera; o puede trabajar la tierra a cambio de una parte de lo que trae."
+  },
+  "hand.terms.work": {
+   "en": "Work: fells small trees with an axe you lend, gathers plants and stones, tends garden and workshop, puts away what lies about, keeps your fires and, with a maul or a pick you lend, breaks rocks; told to, it carries goods to the chests set aside for them. You rank each one.",
+   "es": "Trabajo: tala árboles pequeños con un hacha que le prestes, recoge plantas y piedras, atiende huerto y taller, guarda lo que haya tirado, mantiene tus fuegos y, con un mazo o un pico que le prestes, pica rocas; si se lo pides, lleva cada cosa al arcón que le corresponde. Tú decides el orden de cada cosa."
+  },
+  "hand.title": {
+   "en": "Hired hands",
+   "es": "Jornaleros"
+  },
+  "hand.tool": {
+   "en": "Tool",
+   "es": "Herramienta"
+  },
+  "hand.tool_back": {
+   "en": "Ask for it back",
+   "es": "Pedirla de vuelta"
+  },
+  "hand.tool_give": {
+   "en": "Give it",
+   "es": "Dársela"
+  },
+  "hand.tool_none": {
+   "en": "To fell trees they need an axe of yours; to break rocks, a maul, a pick or a shovel.",
+   "es": "Para talar necesita un hacha tuya; para picar rocas, un mazo, un pico o una pala."
+  },
+  "hand.wait.away": {
+   "en": "Resting while you are away: this world asks it.",
+   "es": "Descansa mientras no estás: este mundo lo pide así."
+  },
+  "hand.wait.base": {
+   "en": "Waiting to be shown where to work.",
+   "es": "Espera a que le muestres dónde trabajar."
+  },
+  "hand.wait.bed": {
+   "en": "Has no bed. Make one near yours and show it.",
+   "es": "No tiene cama. Pon una cerca de la tuya y muéstrasela."
+  },
+  "hand.wait.chest": {
+   "en": "Needs a chest near their bed.",
+   "es": "Necesita un arcón cerca de su cama."
+  },
+  "hand.wait.fuel": {
+   "en": "The fire burns low and the chests hold nothing to feed it.",
+   "es": "El fuego se apaga y en los arcones no hay nada con que alimentarlo."
+  },
+  "hand.wait.full": {
+   "en": "The chest is full, or has enough of it.",
+   "es": "El arcón está lleno o ya tiene bastante de eso."
+  },
+  "hand.wait.held": {
+   "en": "Resting: the host of this world has every hired hand rest.",
+   "es": "Descansa: el anfitrión de este mundo ha mandado descansar a todos los jornaleros."
+  },
+  "hand.wait.late": {
+   "en": "Sleeping until noon after the watch.",
+   "es": "Duerme hasta mediodía tras la guardia."
+  },
+  "hand.wait.night": {
+   "en": "Resting until morning.",
+   "es": "Descansa hasta la mañana."
+  },
+  "hand.wait.none": {
+   "en": "Looking for something to do.",
+   "es": "Busca qué hacer."
+  },
+  "hand.wait.nothing": {
+   "en": "Finds nothing to do around here.",
+   "es": "No encuentra nada que hacer por aquí."
+  },
+  "hand.wait.pay": {
+   "en": "Waiting to be paid.",
+   "es": "Espera su paga."
+  },
+  "hand.wait.storm": {
+   "en": "Sitting out the storm.",
+   "es": "Espera a que pase la tormenta."
+  },
+  "hand.wait.tool": {
+   "en": "Needs an axe that still cuts.",
+   "es": "Necesita un hacha que aún corte."
+  },
+  "hand.wait.watch": {
+   "en": "On watch until morning.",
+   "es": "De guardia hasta la mañana."
+  },
+  "hand.wait.way": {
+   "en": "Sees work to do and no clear way to it.",
+   "es": "Ve trabajo, pero no encuentra paso libre hasta él."
+  },
+  "hand.watch": {
+   "en": "Keep watch at night",
+   "es": "Hacer guardia de noche"
+  },
+  "hand.watch.about": {
+   "en": "They stand here with a torch, and call out when beasts or the dead come near. A night takes {n} of the jobs paid for, and they sleep until noon.",
+   "es": "Se queda aquí con una antorcha y avisa a gritos si se acercan fieras o muertos. Una noche gasta {n} de los trabajos pagados, y después duerme hasta mediodía."
+  },
+  "hand.watch.off": {
+   "en": "No",
+   "es": "No"
+  },
+  "hand.watch.on": {
+   "en": "Yes",
+   "es": "Sí"
+  },
+  "hand.work": {
+   "en": "Work",
+   "es": "Trabajo"
+  },
+  "home.lacks": {
+   "en": "Missing:",
+   "es": "Falta:"
+  },
+  "home.lacks.bed": {
+   "en": "a bed you have made yours",
+   "es": "una cama que hayas hecho tuya"
+  },
+  "home.lacks.household": {
+   "en": "a chest, seat, light, hearth or workbench",
+   "es": "un arcón, asiento, luz, hogar o banco de trabajo"
+  },
+  "home.lacks.roof": {
+   "en": "a roof over the bed",
+   "es": "un techo sobre la cama"
+  },
+  "home.lacks.room": {
+   "en": "room to stand beside it",
+   "es": "sitio para estar de pie junto a ella"
+  },
+  "home.lacks.walls": {
+   "en": "walls around it",
+   "es": "paredes alrededor"
+  },
+  "hud.compass.e": {
+   "en": "E",
+   "es": "E"
+  },
+  "hud.compass.n": {
+   "en": "N",
+   "es": "N"
+  },
+  "hud.compass.s": {
+   "en": "S",
+   "es": "S"
+  },
+  "hud.compass.w": {
+   "en": "W",
+   "es": "O"
+  },
+  "hud.death.animal": {
+   "en": "A wild beast brought you down.",
+   "es": "Una bestia salvaje acabó contigo."
+  },
+  "hud.death.boar": {
+   "en": "A wild boar gored you.",
+   "es": "Los colmillos de un jabalí acabaron contigo."
+  },
+  "hud.death.cold": {
+   "en": "The cold took you.",
+   "es": "El frío se te llevó."
+  },
+  "hud.death.drown": {
+   "en": "The water took you.",
+   "es": "El agua te arrastró."
+  },
+  "hud.death.fall": {
+   "en": "The fall was too high.",
+   "es": "La caída fue demasiado alta."
+  },
+  "hud.death.lightning": {
+   "en": "Thor has claimed you.",
+   "es": "Thor te ha reclamado."
+  },
+  "hud.death.mjolnir": {
+   "en": "Struck down by Mjölnir.",
+   "es": "Fulminado por el Mjölnir."
+  },
+  "hud.death.other": {
+   "en": "Your strength gave out.",
+   "es": "Te han fallado las fuerzas."
+  },
+  "hud.death.rock": {
+   "en": "The barrow's roof came down on you.",
+   "es": "El techo del túmulo se te vino encima."
+  },
+  "hud.death.starve": {
+   "en": "Hunger got the better of you.",
+   "es": "El hambre pudo contigo."
+  },
+  "hud.death.thirst": {
+   "en": "You died of thirst.",
+   "es": "Has muerto de sed."
+  },
+  "hud.death.undead": {
+   "en": "The buried dead brought you down.",
+   "es": "Los muertos del túmulo acabaron contigo."
+  },
+  "hud.death.wolf": {
+   "en": "The wolves pulled you down.",
+   "es": "Los lobos te derribaron."
+  },
+  "hud.gale.torn": {
+   "en": "The gale took the sail down",
+   "es": "El temporal ha echado abajo la vela"
+  },
+  "hud.gale.torn.tip": {
+   "en": "The hull is strained. Patch it with logs and resin, and wait for the wind to ease.",
+   "es": "El casco se ha resentido. Repáralo con troncos y resina, y espera a que amaine."
+  },
+  "hud.gale.warned": {
+   "en": "Too much wind for the sail",
+   "es": "Demasiado viento para la vela"
+  },
+  "hud.gale.warned.tip": {
+   "en": "Take the sail down and row, or the gale will do it for you and strain the hull.",
+   "es": "Arría la vela y rema, o lo hará el temporal y el casco se resentirá."
+  },
+  "hud.hardship.harsh": {
+   "en": "A harsh world",
+   "es": "Un mundo duro"
+  },
+  "hud.hardship.harsh.tip": {
+   "en": "Blows hurt more, hunger and thirst press harder and the dead are quick to anger. When you die your bag stays in a cairn where you fell.",
+   "es": "Los golpes duelen más, el hambre y la sed aprietan y los muertos se enfadan pronto. Al morir, tu bolsa queda en un túmulo de piedras donde caíste."
+  },
+  "hud.hardship.mild": {
+   "en": "A mild world",
+   "es": "Un mundo suave"
+  },
+  "hud.hardship.mild.tip": {
+   "en": "Blows hurt less, hunger and thirst come slowly, the dead are slow to anger, and you keep your bag when you die.",
+   "es": "Los golpes duelen menos, el hambre y la sed tardan en llegar, los muertos tardan en enfadarse y al morir conservas la bolsa."
+  },
+  "hud.hardship.plain": {
+   "en": "A plain world",
+   "es": "Un mundo normal"
+  },
+  "hud.hardship.plain.tip": {
+   "en": "The land as it is. When you die your bag stays in a cairn where you fell: go back for it.",
+   "es": "La tierra tal como es. Al morir, tu bolsa queda en un túmulo de piedras donde caíste: vuelve a por ella."
+  },
+  "hud.notice.died": {
+   "en": "You died",
+   "es": "Has muerto"
+  },
+  "hud.notice.in_bed": {
+   "en": "Someone lies down to rest",
+   "es": "Alguien se acuesta a descansar"
+  },
+  "hud.notice.in_bed_count": {
+   "en": "In bed:",
+   "es": "En cama:"
+  },
+  "hud.notice.red_moon": {
+   "en": "The moon turns red",
+   "es": "La luna se tiñe de rojo"
+  },
+  "hud.notice.red_moon_ended": {
+   "en": "The red moon has ended",
+   "es": "La Luna Roja ha terminado"
+  },
+  "hud.tip.encumbered": {
+   "en": "Your load is too heavy: no running, and walking tires you. Drop or store something.",
+   "es": "Llevas demasiado peso: no puedes correr y caminar te cansa. Suelta o guarda algo."
+  },
+  "hud.tip.exhausted": {
+   "en": "Stop running and catch your breath.",
+   "es": "Deja de correr y recupera el aliento."
+  },
+  "hud.tip.freezing": {
+   "en": "Find a fire or shelter, or put on warm clothes.",
+   "es": "Busca un fuego o un refugio, o ponte ropa de abrigo."
+  },
+  "hud.tip.red_moon": {
+   "en": "Blood was spilt too freely today. Nobody sleeps and nobody sprints until dawn.",
+   "es": "Hoy se ha derramado demasiada sangre. Nadie duerme ni corre hasta el alba."
+  },
+  "hud.tip.starving": {
+   "en": "Eat something soon: {key:quick_eat} eats the first food you carry.",
+   "es": "Come algo pronto: {key:quick_eat} come lo primero que lleves."
+  },
+  "map.barrow_nailed": {
+   "en": "Burial mound, nailed shut",
+   "es": "Túmulo funerario, clavado"
+  },
+  "map.bed": {
+   "en": "Bed",
+   "es": "Cama"
+  },
+  "map.cairn": {
+   "en": "Your cairn",
+   "es": "Tu túmulo"
+  },
+  "map.coords": {
+   "en": "X {x} · Z {z}",
+   "es": "X {x} · Z {z}"
+  },
+  "map.coords_height": {
+   "en": "X {x} · Z {z} · {h} m",
+   "es": "X {x} · Z {z} · {h} m"
+  },
+  "map.explored": {
+   "en": "Explored: {0}%",
+   "es": "Explorado: {0} %"
+  },
+  "map.fire_cold": {
+   "en": "Unlit fire",
+   "es": "Hoguera apagada"
+  },
+  "map.fire_lit": {
+   "en": "Lit fire",
+   "es": "Hoguera encendida"
+  },
+  "map.full_view": {
+   "en": " · full map shown (admin)",
+   "es": " · mapa completo a la vista (admin)"
+  },
+  "map.hint": {
+   "en": "Drag to pan · wheel to zoom · click for coordinates · Ctrl/Cmd+C to copy them · right click for go here, markers and routes · click a pin to edit it · C to centre · {key:map} or Esc to close",
+   "es": "Arrastra para mover · rueda para acercar · clic para ver coordenadas · Ctrl/Cmd+C para copiarlas · clic derecho para ir hasta allí, marcadores y rutas · clic en un marcador para editarlo · C para centrar · {key:map} o Esc para cerrar"
+  },
+  "map.kind.boat": {
+   "en": "Boat",
+   "es": "Barco"
+  },
+  "map.kind.danger": {
+   "en": "Danger",
+   "es": "Peligro"
+  },
+  "map.kind.home": {
+   "en": "Home",
+   "es": "Hogar"
+  },
+  "map.kind.marker": {
+   "en": "Marker",
+   "es": "Marca"
+  },
+  "map.kind.resource": {
+   "en": "Resource",
+   "es": "Recurso"
+  },
+  "map.layer_boats": {
+   "en": "Boats",
+   "es": "Embarcaciones"
+  },
+  "map.layer_fires": {
+   "en": "Fires",
+   "es": "Hogueras"
+  },
+  "map.layer_landmarks": {
+   "en": "Landmarks",
+   "es": "Lugares"
+  },
+  "map.layer_pins": {
+   "en": "Pins",
+   "es": "Marcadores"
+  },
+  "map.layer_players": {
+   "en": "Players",
+   "es": "Jugadores"
+  },
+  "map.layer_structures": {
+   "en": "Structures",
+   "es": "Construcciones"
+  },
+  "map.menu.add": {
+   "en": "Add to the route",
+   "es": "Añadir a la ruta"
+  },
+  "map.menu.drop": {
+   "en": "Remove this stop",
+   "es": "Eliminar punto de ruta"
+  },
+  "map.menu.go": {
+   "en": "Go here",
+   "es": "Ir hasta aquí"
+  },
+  "map.menu.pin": {
+   "en": "Set a marker",
+   "es": "Establecer marcador"
+  },
+  "map.menu.replace": {
+   "en": "Replace the destination",
+   "es": "Sustituir destino"
+  },
+  "map.menu.start": {
+   "en": "Start the route",
+   "es": "Iniciar ruta"
+  },
+  "map.menu.stop": {
+   "en": "Cancel the walk",
+   "es": "Cancelar navegación"
+  },
+  "map.merchant.arrives": {
+   "en": "arrives {time}",
+   "es": "llega a las {time}"
+  },
+  "map.merchant.departs": {
+   "en": "sets off {time}",
+   "es": "sale a las {time}"
+  },
+  "map.pin.cancel": {
+   "en": "Cancel",
+   "es": "Cancelar"
+  },
+  "map.pin.delete": {
+   "en": "Remove",
+   "es": "Quitar"
+  },
+  "map.pin.edit": {
+   "en": "Pin",
+   "es": "Marcador"
+  },
+  "map.pin.full": {
+   "en": "No room for more pins",
+   "es": "No caben más marcadores"
+  },
+  "map.pin.marked": {
+   "en": "Marked on your map",
+   "es": "Marcado en tu mapa"
+  },
+  "map.pin.name": {
+   "en": "Name",
+   "es": "Nombre"
+  },
+  "map.pin.new": {
+   "en": "New pin",
+   "es": "Nuevo marcador"
+  },
+  "map.pin.save": {
+   "en": "Save",
+   "es": "Guardar"
+  },
+  "map.pin.there": {
+   "en": "Your map already has a pin there",
+   "es": "Tu mapa ya tiene un marcador ahí"
+  },
+  "map.share.choose": {
+   "en": "Choose a player",
+   "es": "Elegir jugador"
+  },
+  "map.share.disabled": {
+   "en": "This server has disabled pin sharing.",
+   "es": "Este servidor ha desactivado el intercambio de marcadores."
+  },
+  "map.share.dismiss": {
+   "en": "Dismiss",
+   "es": "Descartar"
+  },
+  "map.share.expired": {
+   "en": "This pin offer is no longer available.",
+   "es": "Esta oferta de marcador ya no está disponible."
+  },
+  "map.share.incoming": {
+   "en": "Pin offered",
+   "es": "Marcador recibido"
+  },
+  "map.share.keep": {
+   "en": "Keep pin",
+   "es": "Guardar marcador"
+  },
+  "map.share.none_pending": {
+   "en": "There are no pending pin offers for that player.",
+   "es": "No hay ofertas de marcadores pendientes para ese jugador."
+  },
+  "map.share.queue_full": {
+   "en": "The pin offer queue is full.",
+   "es": "La cola de ofertas de marcadores está llena."
+  },
+  "map.share.rate": {
+   "en": "Too many pin offers. Try again shortly.",
+   "es": "Demasiadas ofertas de marcadores. Prueba en unos segundos."
+  },
+  "map.share.saved": {
+   "en": "Pin saved to your map",
+   "es": "Marcador guardado en tu mapa"
+  },
+  "map.share.send": {
+   "en": "Send copy",
+   "es": "Enviar copia"
+  },
+  "map.share.sent": {
+   "en": "Pin offer sent",
+   "es": "Oferta de marcador enviada"
+  },
+  "map.share.unavailable": {
+   "en": "The pin could not be sent.",
+   "es": "No se pudo enviar el marcador."
+  },
+  "map.share.withdraw": {
+   "en": "Withdraw pending offers",
+   "es": "Retirar ofertas pendientes"
+  },
+  "map.share.withdrawn": {
+   "en": "Pending pin offers withdrawn",
+   "es": "Ofertas de marcadores pendientes retiradas"
+  },
+  "map.spawn": {
+   "en": "Landing",
+   "es": "Desembarco"
+  },
+  "map.spot.copied": {
+   "en": "Copied",
+   "es": "Copiado"
+  },
+  "map.spot.copy": {
+   "en": "Copy",
+   "es": "Copiar"
+  },
+  "map.spot.teleport": {
+   "en": "Teleport here",
+   "es": "Teletransportarse aquí"
+  },
+  "map.style": {
+   "en": "Map style:",
+   "es": "Estilo del mapa:"
+  },
+  "map.style.carved": {
+   "en": "Carved board",
+   "es": "Tablero tallado"
+  },
+  "map.style.painted": {
+   "en": "Painted relief",
+   "es": "Relieve pintado"
+  },
+  "map.style.vellum": {
+   "en": "Vellum chart",
+   "es": "Carta de vitela"
+  },
+  "map.summit": {
+   "en": "Summit",
+   "es": "Cumbre"
+  },
+  "map.title": {
+   "en": "Chart of the Island",
+   "es": "Carta de la isla"
+  },
+  "map.trade_route": {
+   "en": "Trade route",
+   "es": "Ruta comercial"
+  },
+  "map.travel.eta": {
+   "en": "about {0} min",
+   "es": "unos {0} min"
+  },
+  "map.travel.eta_soon": {
+   "en": "under 2 min",
+   "es": "menos de 2 min"
+  },
+  "map.travel.full": {
+   "en": "The route has no room for another stop",
+   "es": "La ruta no admite más puntos"
+  },
+  "map.travel.planned": {
+   "en": "{0} stops planned · start the route when ready",
+   "es": "{0} puntos en la ruta · iníciala cuando quieras"
+  },
+  "map.travel.pref.arrive": {
+   "en": "Arrive within {0} m",
+   "es": "Llegar a menos de {0} m"
+  },
+  "map.travel.pref.walk_dry": {
+   "en": "Avoid water",
+   "es": "Evitar agua"
+  },
+  "map.travel.pref.walk_gentle": {
+   "en": "Avoid steep slopes",
+   "es": "Evitar pendientes pronunciadas"
+  },
+  "map.travel.pref.walk_paths": {
+   "en": "Prefer trodden ways",
+   "es": "Priorizar caminos"
+  },
+  "map.travel.pref.walk_run": {
+   "en": "Run while there is breath",
+   "es": "Correr cuando haya energía"
+  },
+  "map.travel.pref.walk_safe": {
+   "en": "Avoid places marked as dangerous",
+   "es": "Evitar zonas marcadas como peligrosas"
+  },
+  "map.travel.pref.walk_stop_hurt": {
+   "en": "Stop when hurt",
+   "es": "Detenerse al recibir daño"
+  },
+  "map.travel.pref.walk_stop_threat": {
+   "en": "Stop when threatened",
+   "es": "Detenerse ante amenazas"
+  },
+  "map.travel.pref.walk_swim": {
+   "en": "Allow swimming",
+   "es": "Permitir natación"
+  },
+  "map.travel.prefs": {
+   "en": "Choices",
+   "es": "Preferencias"
+  },
+  "map.travel.searching": {
+   "en": "Looking for a way…",
+   "es": "Buscando un camino…"
+  },
+  "map.travel.title": {
+   "en": "Journey",
+   "es": "Viaje"
+  },
+  "map.travel.walking": {
+   "en": "On the way",
+   "es": "En camino"
+  },
+  "map.you": {
+   "en": "You",
+   "es": "Tú"
+  },
+  "map.zone.about.0": {
+   "en": "Nothing is felled, gathered or quarried in here.",
+   "es": "Aquí dentro no se tala, ni se recoge, ni se pica piedra."
+  },
+  "map.zone.about.1": {
+   "en": "Your hands fell only inside your felling zones.",
+   "es": "Tus jornaleros solo talan dentro de tus zonas de tala."
+  },
+  "map.zone.about.2": {
+   "en": "Your hands gather only inside your gathering zones.",
+   "es": "Tus jornaleros solo recogen dentro de tus zonas de recolección."
+  },
+  "map.zone.about.3": {
+   "en": "Your hands break rock only inside your quarry zones.",
+   "es": "Tus jornaleros solo pican piedra dentro de tus zonas de cantera."
+  },
+  "map.zone.colour": {
+   "en": "Colour",
+   "es": "Color"
+  },
+  "map.zone.depth": {
+   "en": "North to south",
+   "es": "De norte a sur"
+  },
+  "map.zone.drawn": {
+   "en": "On the map",
+   "es": "En el mapa"
+  },
+  "map.zone.drawn.no": {
+   "en": "Hidden",
+   "es": "Oculta"
+  },
+  "map.zone.drawn.yes": {
+   "en": "Shown",
+   "es": "Visible"
+  },
+  "map.zone.full": {
+   "en": "You have drawn all the zones you can.",
+   "es": "Ya has trazado todas las zonas que puedes."
+  },
+  "map.zone.hint": {
+   "en": "Where your hired hands work, and where they leave things be.",
+   "es": "Dónde trabajan tus jornaleros y dónde no tocan nada."
+  },
+  "map.zone.kind": {
+   "en": "Kind",
+   "es": "Tipo"
+  },
+  "map.zone.kind.0": {
+   "en": "Kept",
+   "es": "Protegida"
+  },
+  "map.zone.kind.1": {
+   "en": "Felling",
+   "es": "Tala"
+  },
+  "map.zone.kind.2": {
+   "en": "Gathering",
+   "es": "Recolección"
+  },
+  "map.zone.kind.3": {
+   "en": "Quarry",
+   "es": "Cantera"
+  },
+  "map.zone.move": {
+   "en": "Bring here",
+   "es": "Traer aquí"
+  },
+  "map.zone.new": {
+   "en": "New zone here",
+   "es": "Nueva zona aquí"
+  },
+  "map.zone.radius": {
+   "en": "Radius",
+   "es": "Radio"
+  },
+  "map.zone.remove": {
+   "en": "Rub out",
+   "es": "Borrar"
+  },
+  "map.zone.rename": {
+   "en": "Name",
+   "es": "Nombre"
+  },
+  "map.zone.save": {
+   "en": "Save",
+   "es": "Guardar"
+  },
+  "map.zone.shape": {
+   "en": "Shape",
+   "es": "Forma"
+  },
+  "map.zone.shape.0": {
+   "en": "Circle",
+   "es": "Círculo"
+  },
+  "map.zone.shape.1": {
+   "en": "Box",
+   "es": "Rectángulo"
+  },
+  "map.zone.title": {
+   "en": "Work zones",
+   "es": "Zonas de trabajo"
+  },
+  "map.zone.width": {
+   "en": "East to west",
+   "es": "De este a oeste"
+  },
+  "name.err.busy": {
+   "en": "A change of name is still under way.",
+   "es": "Todavía hay un cambio de nombre en marcha."
+  },
+  "name.err.characters": {
+   "en": "Use letters (accents too), digits, spaces, hyphens, _ and apostrophes.",
+   "es": "Usa letras (también con tilde), cifras, espacios, guiones, _ y apóstrofos."
+  },
+  "name.err.edges": {
+   "en": "The name cannot begin or end with a space.",
+   "es": "El nombre no puede empezar ni acabar con un espacio."
+  },
+  "name.err.empty": {
+   "en": "Write a name.",
+   "es": "Escribe un nombre."
+  },
+  "name.err.interrupted": {
+   "en": "The connection was cut before the answer came. Look at your name and try again if it did not change.",
+   "es": "La conexión se cortó antes de la respuesta. Mira tu nombre y prueba otra vez si no ha cambiado."
+  },
+  "name.err.long": {
+   "en": "That name is too long: 32 letters at most.",
+   "es": "Ese nombre es demasiado largo: 32 letras como mucho."
+  },
+  "name.err.not_saved": {
+   "en": "The name could not be saved, so it stays as it was.",
+   "es": "No se ha podido guardar el nombre, así que sigue como estaba."
+  },
+  "name.err.reserved": {
+   "en": "The game itself uses that name. Choose another one.",
+   "es": "Ese nombre lo usa el propio juego. Elige otro."
+  },
+  "name.err.taken": {
+   "en": "Somebody in this world already has that name, or one that looks the same.",
+   "es": "Alguien de este mundo ya tiene ese nombre, o uno que se ve igual."
+  },
+  "name.err.unknown": {
+   "en": "There is no such player in this world.",
+   "es": "No hay tal jugador en este mundo."
+  },
+  "name.err.wait": {
+   "en": "You changed your name a moment ago. Wait a little and try again.",
+   "es": "Has cambiado de nombre hace un momento. Espera un poco y prueba otra vez."
+  },
+  "order.alert": {
+   "en": "Order stopped",
+   "es": "Orden detenida"
+  },
+  "order.end.bag_full": {
+   "en": "the bag is full",
+   "es": "la bolsa está llena"
+  },
+  "order.end.blocked": {
+   "en": "the way is blocked",
+   "es": "el paso está cortado"
+  },
+  "order.end.cancelled": {
+   "en": "cancelled",
+   "es": "cancelada"
+  },
+  "order.end.cold": {
+   "en": "you are freezing",
+   "es": "te estás helando"
+  },
+  "order.end.done": {
+   "en": "done",
+   "es": "terminada"
+  },
+  "order.end.down": {
+   "en": "you fell",
+   "es": "has caído"
+  },
+  "order.end.drowning": {
+   "en": "out of air",
+   "es": "sin aire"
+  },
+  "order.end.fire_out": {
+   "en": "the fire went out",
+   "es": "el fuego se apagó"
+  },
+  "order.end.focus": {
+   "en": "the window lost the keyboard",
+   "es": "la ventana perdió el teclado"
+  },
+  "order.end.gone": {
+   "en": "they are out of sight",
+   "es": "ya no se le ve"
+  },
+  "order.end.held": {
+   "en": "the body is not free",
+   "es": "el cuerpo no está libre"
+  },
+  "order.end.hunger": {
+   "en": "you are starving",
+   "es": "te mueres de hambre"
+  },
+  "order.end.hurt": {
+   "en": "you were hurt",
+   "es": "te han herido"
+  },
+  "order.end.menu": {
+   "en": "a menu is open",
+   "es": "hay un menú abierto"
+  },
+  "order.end.no_access": {
+   "en": "out of reach",
+   "es": "fuera de alcance"
+  },
+  "order.end.no_material": {
+   "en": "nothing left to use",
+   "es": "no queda nada que usar"
+  },
+  "order.end.no_target": {
+   "en": "nothing more to be found",
+   "es": "no se encuentra nada más"
+  },
+  "order.end.no_tool": {
+   "en": "no tool in hand",
+   "es": "sin herramienta en la mano"
+  },
+  "order.end.offline": {
+   "en": "the link was lost",
+   "es": "se perdió la conexión"
+  },
+  "order.end.overloaded": {
+   "en": "too much weight",
+   "es": "demasiado peso"
+  },
+  "order.end.refused": {
+   "en": "they shook their head: leave taken back",
+   "es": "ha negado con la cabeza: permiso retirado"
+  },
+  "order.end.spent": {
+   "en": "you are spent",
+   "es": "estás sin fuerzas"
+  },
+  "order.end.takeover": {
+   "en": "you took the controls",
+   "es": "has tomado el control"
+  },
+  "order.end.thirst": {
+   "en": "you are parched",
+   "es": "te mueres de sed"
+  },
+  "order.end.threat": {
+   "en": "danger near",
+   "es": "peligro cerca"
+  },
+  "order.end.time_up": {
+   "en": "the time is up",
+   "es": "se acabó el tiempo"
+  },
+  "order.end.tool_worn": {
+   "en": "the tool is too worn",
+   "es": "la herramienta está muy gastada"
+  },
+  "order.hint": {
+   "en": "Click or 1–8 · {key:orders} / Esc to close",
+   "es": "Clic o 1–8 · {key:orders} / Esc para cerrar"
+  },
+  "order.hud.gained": {
+   "en": "Gained: {name}",
+   "es": "Obtenido: {name}"
+  },
+  "order.hud.keys": {
+   "en": "[{key:orders}] pause or cancel · any movement key takes over",
+   "es": "[{key:orders}] pausar o cancelar · cualquier tecla de movimiento retoma el control"
+  },
+  "order.hud.keys_free": {
+   "en": "[{key:orders}] pause or cancel · you may walk about",
+   "es": "[{key:orders}] pausar o cancelar · puedes moverte"
+  },
+  "order.hud.left": {
+   "en": "about {time} left",
+   "es": "quedan unos {time}"
+  },
+  "order.hud.spent": {
+   "en": "Used: {name}",
+   "es": "Gastado: {name}"
+  },
+  "order.hud.summary": {
+   "en": "Done: {n} · time {time}",
+   "es": "Hecho: {n} · tiempo {time}"
+  },
+  "order.hud.time_only": {
+   "en": "Time {time}",
+   "es": "Tiempo {time}"
+  },
+  "order.hud.tool": {
+   "en": "rod {n} %",
+   "es": "caña {n} %"
+  },
+  "order.hud.tool_any": {
+   "en": "tool {n} %",
+   "es": "herramienta {n} %"
+  },
+  "order.hud.tool_used": {
+   "en": "tool worn {n} %",
+   "es": "herramienta gastada un {n} %"
+  },
+  "order.kind.cook": {
+   "en": "Roasting",
+   "es": "Asado"
+  },
+  "order.kind.fell": {
+   "en": "Felling",
+   "es": "Tala"
+  },
+  "order.kind.fish": {
+   "en": "Fishing",
+   "es": "Pesca"
+  },
+  "order.kind.follow": {
+   "en": "Following",
+   "es": "Siguiendo"
+  },
+  "order.kind.gather": {
+   "en": "Gathering",
+   "es": "Recolección"
+  },
+  "order.kind.mine": {
+   "en": "Breaking rock",
+   "es": "Cantería"
+  },
+  "order.kind.tend": {
+   "en": "Tending",
+   "es": "Labores"
+  },
+  "order.phase.checking": {
+   "en": "getting ready",
+   "es": "preparándose"
+  },
+  "order.phase.moving": {
+   "en": "walking there",
+   "es": "caminando hasta allí"
+  },
+  "order.phase.paused": {
+   "en": "paused",
+   "es": "en pausa"
+  },
+  "order.phase.seeking": {
+   "en": "looking round",
+   "es": "buscando alrededor"
+  },
+  "order.phase.waiting": {
+   "en": "waiting",
+   "es": "esperando"
+  },
+  "order.phase.working": {
+   "en": "at work",
+   "es": "trabajando"
+  },
+  "order.pick.cancel": {
+   "en": "Cancel the order",
+   "es": "Cancelar la orden"
+  },
+  "order.pick.cook_all": {
+   "en": "Roast all of it",
+   "es": "Asarlo todo"
+  },
+  "order.pick.fell_here": {
+   "en": "Fell trees here",
+   "es": "Talar árboles aquí"
+  },
+  "order.pick.fell_one": {
+   "en": "Fell this tree",
+   "es": "Talar este árbol"
+  },
+  "order.pick.fish_count": {
+   "en": "Fish a number",
+   "es": "Pescar una cantidad"
+  },
+  "order.pick.fish_time": {
+   "en": "Fish for a time",
+   "es": "Pescar un tiempo"
+  },
+  "order.pick.follow": {
+   "en": "Follow",
+   "es": "Seguir"
+  },
+  "order.pick.gather_all": {
+   "en": "Gather it all",
+   "es": "Recoger todo"
+  },
+  "order.pick.gather_kind": {
+   "en": "Gather this kind",
+   "es": "Solo esta clase"
+  },
+  "order.pick.mine_here": {
+   "en": "Break rocks here",
+   "es": "Picar rocas aquí"
+  },
+  "order.pick.pause": {
+   "en": "Pause",
+   "es": "Pausar"
+  },
+  "order.pick.resume": {
+   "en": "Go on",
+   "es": "Seguir"
+  },
+  "order.pick.tend_refill": {
+   "en": "Collect and refill",
+   "es": "Recoger y reponer"
+  },
+  "order.pick.tend_take": {
+   "en": "Collect what is ready",
+   "es": "Recoger lo listo"
+  },
+  "order.title": {
+   "en": "Orders",
+   "es": "Órdenes"
+  },
+  "order.why.bag_full": {
+   "en": "The bag is full",
+   "es": "La bolsa está llena"
+  },
+  "order.why.busy": {
+   "en": "Not now",
+   "es": "Ahora no"
+  },
+  "order.why.fire_out": {
+   "en": "The fire is out",
+   "es": "El fuego está apagado"
+  },
+  "order.why.follow_ask": {
+   "en": "Ask them to nod first: that is their leave",
+   "es": "Pídele que asienta: ese es su permiso"
+  },
+  "order.why.no_axe": {
+   "en": "Take an axe in hand",
+   "es": "Toma un hacha en la mano"
+  },
+  "order.why.no_breaker": {
+   "en": "Take a maul or a pick in hand",
+   "es": "Toma un mazo o un pico en la mano"
+  },
+  "order.why.no_fire": {
+   "en": "Stand by a fire",
+   "es": "Ponte junto a un fuego"
+  },
+  "order.why.no_plant": {
+   "en": "Look at a plant in reach of the eye",
+   "es": "Mira una planta que tengas a la vista"
+  },
+  "order.why.no_rock": {
+   "en": "Look at a rock you can break",
+   "es": "Mira una roca que puedas partir"
+  },
+  "order.why.no_rod": {
+   "en": "Take a rod in hand",
+   "es": "Toma una caña en la mano"
+  },
+  "order.why.no_tree": {
+   "en": "Look at a tree close by",
+   "es": "Mira un árbol cercano"
+  },
+  "order.why.no_water": {
+   "en": "Look at open water",
+   "es": "Mira hacia aguas abiertas"
+  },
+  "order.why.nothing_to_cook": {
+   "en": "Nothing in the bag for the spit",
+   "es": "Nada en la bolsa para el espetón"
+  },
+  "order.why.tree_spared": {
+   "en": "Too near a building or a person",
+   "es": "Demasiado cerca de una construcción o de alguien"
+  },
+  "play.arrow_broken": {
+   "en": "Broken arrow",
+   "es": "Flecha rota"
+  },
+  "play.arrow_prompt": {
+   "en": "[{key:interact}] Pick up arrow",
+   "es": "[{key:interact}] Recoger flecha"
+  },
+  "play.auto_stop.action": {
+   "en": "Auto-forward ended: your hands are busy",
+   "es": "Autoavance detenido: tienes las manos ocupadas"
+  },
+  "play.auto_stop.combat": {
+   "en": "Auto-forward ended: a fight",
+   "es": "Autoavance detenido: combate"
+  },
+  "play.auto_stop.down": {
+   "en": "Auto-forward ended: you fell",
+   "es": "Autoavance detenido: has caído"
+  },
+  "play.auto_stop.drop": {
+   "en": "Auto-forward ended: a dangerous drop ahead",
+   "es": "Autoavance detenido: caída peligrosa por delante"
+  },
+  "play.auto_stop.focus": {
+   "en": "Auto-forward ended: the game lost the keyboard",
+   "es": "Autoavance detenido: el juego perdió el teclado"
+  },
+  "play.auto_stop.held": {
+   "en": "Auto-forward ended: you cannot walk now",
+   "es": "Autoavance detenido: ahora no puedes caminar"
+  },
+  "play.auto_stop.menu": {
+   "en": "Auto-forward ended: a menu opened",
+   "es": "Autoavance detenido: se abrió un menú"
+  },
+  "play.auto_stop.obstacle": {
+   "en": "Auto-forward ended: something is in the way",
+   "es": "Autoavance detenido: hay algo en el camino"
+  },
+  "play.auto_stop.offline": {
+   "en": "Auto-forward ended: the connection dropped",
+   "es": "Autoavance detenido: se cortó la conexión"
+  },
+  "play.auto_stop.water": {
+   "en": "Auto-forward ended: deep water",
+   "es": "Autoavance detenido: agua profunda"
+  },
+  "play.barrel_obstacle": {
+   "en": "A tree or rock may be in the way.",
+   "es": "Puede chocar con un árbol o roca."
+  },
+  "play.beacon.lit": {
+   "en": "A beacon burns in the distance: the compass shows where",
+   "es": "Arde una almenara a lo lejos: la brújula muestra dónde"
+  },
+  "play.bed_claim": {
+   "en": "[{key:interact}] Make this your bed",
+   "es": "[{key:interact}] Hacer tuya esta cama"
+  },
+  "play.bed_lacking": {
+   "en": "Would add to it: {list}",
+   "es": "Lo alargaría: {list}"
+  },
+  "play.bed_near": {
+   "en": "Near the bed: {list}",
+   "es": "Cerca de la cama: {list}"
+  },
+  "play.bed_no_roof": {
+   "en": "No roof over it: you will not wake rested",
+   "es": "Sin techo encima: no despertarás descansado"
+  },
+  "play.bed_rested": {
+   "en": "You will wake rested for {count} min",
+   "es": "Despertarás descansado: {count} min"
+  },
+  "play.bed_sleep": {
+   "en": "[{key:interact}] Sleep",
+   "es": "[{key:interact}] Dormir"
+  },
+  "play.bed_wake": {
+   "en": "[{key:interact}] Get up",
+   "es": "[{key:interact}] Levantarse"
+  },
+  "play.bed_wake_hungry": {
+   "en": "You will wake hungry: eat first",
+   "es": "Despertarás con hambre: come antes"
+  },
+  "play.bed_wake_thirsty": {
+   "en": "You will wake thirsty: drink first",
+   "es": "Despertarás con sed: bebe antes"
+  },
+  "play.bed_yours": {
+   "en": "Your bed: you wake here after death. Sleep from dusk.",
+   "es": "Tu cama: despiertas aquí tras morir. Se duerme desde el anochecer."
+  },
+  "play.boat.aim": {
+   "en": "Aim at open water to launch",
+   "es": "Apunta al agua abierta para botar"
+  },
+  "play.boat.board": {
+   "en": "[{key:interact}] Board boat",
+   "es": "[{key:interact}] Embarcar"
+  },
+  "play.boat.crew": {
+   "en": "Someone else has the helm: row when they let go",
+   "es": "Otra persona lleva el timón: rema cuando lo suelte"
+  },
+  "play.boat.hold": {
+   "en": "hold in the inventory",
+   "es": "bodega en el inventario"
+  },
+  "play.boat.launch": {
+   "en": "[{key:primary}] Launch",
+   "es": "[{key:primary}] Botar"
+  },
+  "play.boat.leave": {
+   "en": "[{key:interact}] Disembark",
+   "es": "[{key:interact}] Desembarcar"
+  },
+  "play.boat.lower": {
+   "en": "[{key:rotate}] Lower sail",
+   "es": "[{key:rotate}] Arriar vela"
+  },
+  "play.boat.raise": {
+   "en": "[{key:rotate}] Raise sail",
+   "es": "[{key:rotate}] Izar vela"
+  },
+  "play.boat.repair": {
+   "en": "[{key:take_down}] Repair hull",
+   "es": "[{key:take_down}] Reparar casco"
+  },
+  "play.boat.tar": {
+   "en": "[{key:take_down}] Tar the hull",
+   "es": "[{key:take_down}] Embrear casco"
+  },
+  "play.boat.tarred": {
+   "en": "tarred hull",
+   "es": "casco embreado"
+  },
+  "play.bow.drawing": {
+   "en": "Drawing {percent}%",
+   "es": "Tensando {percent}%"
+  },
+  "play.bow.full": {
+   "en": "Full draw",
+   "es": "Tensado del todo"
+  },
+  "play.bow.held": {
+   "en": "In hand: {name} - hold {key:primary} to draw, let go to loose ({arrow}: {count})",
+   "es": "En la mano: {name} - mantén {key:primary} para tensar, suelta para disparar ({arrow}: {count})"
+  },
+  "play.bow.no_arrows": {
+   "en": "No arrows",
+   "es": "Sin flechas"
+  },
+  "play.bow.other": {
+   "en": "[{key:secondary}] Change arrow",
+   "es": "[{key:secondary}] Cambiar de flecha"
+  },
+  "play.build_can_place": {
+   "en": "Can place here",
+   "es": "Se puede colocar aquí"
+  },
+  "play.build_cost": {
+   "en": "Needs",
+   "es": "Necesita"
+  },
+  "play.build_hint": {
+   "en": "{key:slot_1}–{key:slot_9}, {key:slot_10} choose (again: next group) · wheel or {key:rotate} turn · {key:primary} place · {key:take_down} take down · {key:build_mode} catalogue · {key:secondary} or Esc stop",
+   "es": "{key:slot_1}–{key:slot_9}, {key:slot_10} elegir (otra vez: grupo siguiente) · rueda o {key:rotate} girar · {key:primary} colocar · {key:take_down} desmontar · {key:build_mode} catálogo · {key:secondary} o Esc salir"
+  },
+  "play.build_packed_hint": {
+   "en": "{key:primary} place · wheel or {key:rotate} turn · {key:secondary} cancel",
+   "es": "{key:primary} colocar · rueda o {key:rotate} girar · {key:secondary} cancelar"
+  },
+  "play.build_remove_target": {
+   "en": "[{key:take_down}] Take down {name}",
+   "es": "[{key:take_down}] Desmontar {name}"
+  },
+  "play.build_title": {
+   "en": "Building",
+   "es": "Construcción"
+  },
+  "play.butcher_prompt": {
+   "en": "[{key:interact}] Butcher {name}",
+   "es": "[{key:interact}] Despiezar: {name}"
+  },
+  "play.butchering": {
+   "en": "Butchering…",
+   "es": "Despiezando…"
+  },
+  "play.butt_match": {
+   "en": "Match with the hunter: {sum} points. Arrows left: {left}. To beat: {mark}",
+   "es": "Competición con el cazador: {sum} puntos. Flechas por tirar: {left}. A superar: {mark}"
+  },
+  "play.butt_match.lost": {
+   "en": "Match lost: {sum} points against {mark}",
+   "es": "Has perdido: {sum} puntos contra {mark}"
+  },
+  "play.butt_match.won": {
+   "en": "Match won: {sum} points against {mark}",
+   "es": "Has ganado: {sum} puntos contra {mark}"
+  },
+  "play.butt_shot": {
+   "en": "{points} points from {metres} m  -  your arrows in it: {count}, {sum} points",
+   "es": "{points} puntos desde {metres} m  -  tus flechas clavadas: {count}, {sum} puntos"
+  },
+  "play.cairn_admin": {
+   "en": "[{key:interact}] Open this cairn as admin: {items}",
+   "es": "[{key:interact}] Abrir este túmulo de piedras como admin: {items}"
+  },
+  "play.cairn_empty": {
+   "en": "The cairn was empty",
+   "es": "El túmulo estaba vacío"
+  },
+  "play.cairn_empty_loan": {
+   "en": "The cairn was empty; you return the lent kit (stone axe, maul and flask)",
+   "es": "El túmulo estaba vacío; devuelves el equipo prestado (hacha, mazo de piedra y cantimplora)"
+  },
+  "play.cairn_kept": {
+   "en": "Some of your belongings didn't fit and stay in the cairn",
+   "es": "Algunas de tus pertenencias no caben y se quedan en el túmulo"
+  },
+  "play.cairn_label": {
+   "en": "Cairn of {name}",
+   "es": "Túmulo de {name}"
+  },
+  "play.cairn_label_unknown": {
+   "en": "A stone cairn",
+   "es": "Un túmulo de piedras"
+  },
+  "play.cairn_loan_back": {
+   "en": "You return the lent kit (stone axe, maul and flask)",
+   "es": "Devuelves el equipo prestado (hacha, mazo de piedra y cantimplora)"
+  },
+  "play.cairn_marker": {
+   "en": "Your cairn {m} m",
+   "es": "Tu túmulo {m} m"
+  },
+  "play.cairn_other": {
+   "en": "Someone's cairn. It is not yours to open.",
+   "es": "Un túmulo de piedras ajeno. No te toca abrirlo."
+  },
+  "play.cairn_overflow": {
+   "en": "Some belongings did not fit: they lie beside the cairn",
+   "es": "Algunas pertenencias no caben: quedan junto al túmulo"
+  },
+  "play.cairn_prompt": {
+   "en": "[{key:interact}] Take back your belongings: {items}",
+   "es": "[{key:interact}] Recuperar tus pertenencias: {items}"
+  },
+  "play.cairn_recovered": {
+   "en": "Belongings recovered",
+   "es": "Recuperas tus pertenencias"
+  },
+  "play.cairn_recovered_loan": {
+   "en": "Belongings recovered; you return the lent kit (stone axe, maul and flask)",
+   "es": "Recuperas tus pertenencias; devuelves el equipo prestado (hacha, mazo de piedra y cantimplora)"
+  },
+  "play.caravan_prompt": {
+   "en": "[{key:interact}] Talk to the merchant",
+   "es": "[{key:interact}] Hablar con el comerciante"
+  },
+  "play.chop_progress": {
+   "en": "{name}: {percent}%",
+   "es": "{name}: {percent} %"
+  },
+  "play.chop_prompt": {
+   "en": "[{key:primary}] Chop {name}",
+   "es": "[{key:primary}] Talar: {name}"
+  },
+  "play.combat.fists": {
+   "en": "Fists",
+   "es": "Puños"
+  },
+  "play.combat.held": {
+   "en": "In hand: {name} - {key:primary} strikes, {key:weapon_cycle} changes",
+   "es": "En la mano: {name} - {key:primary} golpea, {key:weapon_cycle} cambia"
+  },
+  "play.combat.hit": {
+   "en": "Hit {name}",
+   "es": "Golpeas: {name}"
+  },
+  "play.combat.hit_unaware": {
+   "en": "{name}: struck off its guard",
+   "es": "{name}: herida por sorpresa"
+  },
+  "play.combat.killed": {
+   "en": "{name} falls",
+   "es": "Cae: {name}"
+  },
+  "play.combat.killed_unaware": {
+   "en": "{name}: dead before it knew",
+   "es": "{name}: ni se dio cuenta"
+  },
+  "play.combat.out_of_reach": {
+   "en": "Too far to strike",
+   "es": "Demasiado lejos para golpear"
+  },
+  "play.crows_took": {
+   "en": "The crows have had {count}: a scarecrow would keep them off",
+   "es": "Los cuervos se han llevado {count}: un espantapájaros los alejaría"
+  },
+  "play.cut_mark": {
+   "en": "Move to the mark to cut the next log.",
+   "es": "Acércate a la marca para separar el siguiente leño."
+  },
+  "play.cut_prompt": {
+   "en": "[{key:primary}] Cut the {name} into logs",
+   "es": "[{key:primary}] Trocear en leños: {name}"
+  },
+  "play.drank_sip": {
+   "en": "A sip from the flask ({n} left)",
+   "es": "Un sorbo de la cantimplora (quedan {n})"
+  },
+  "play.drank_water": {
+   "en": "You drink from the water.",
+   "es": "Bebes del agua."
+  },
+  "play.drink_prompt": {
+   "en": "[{key:interact}] Drink",
+   "es": "[{key:interact}] Beber"
+  },
+  "play.edit_body_in_way": {
+   "en": "You are standing where the ground would go.",
+   "es": "Estás de pie donde iría la tierra."
+  },
+  "play.edit_no_target": {
+   "en": "Nothing within reach to shape.",
+   "es": "No hay nada a tu alcance que moldear."
+  },
+  "play.excavate_progress": {
+   "en": "{prompt} · {percent}%",
+   "es": "{prompt} · {percent} %"
+  },
+  "play.excavate_prompt": {
+   "en": "[{key:primary}] Dig out the {name}",
+   "es": "[{key:primary}] Desenterrar: {name}"
+  },
+  "play.fell_with_axe": {
+   "en": "Trees are felled with an axe in hand: take it with its hotbar key and swing with {key:primary}",
+   "es": "Los árboles se talan con un hacha en la mano: tómala con su tecla de la barra y golpea con {key:primary}"
+  },
+  "play.fill_prompt": {
+   "en": "[{key:interact}] Fill: {name}",
+   "es": "[{key:interact}] Llenar: {name}"
+  },
+  "play.fish.aim": {
+   "en": "[{key:primary}] Cast here ({distance} m)",
+   "es": "[{key:primary}] Lanzar aquí ({distance} m)"
+  },
+  "play.fish.aim_far": {
+   "en": "Too far to cast ({distance} m, at most {most} m)",
+   "es": "Demasiado lejos para lanzar ({distance} m, como mucho {most} m)"
+  },
+  "play.fish.aim_near": {
+   "en": "Too close to cast ({distance} m): aim further out",
+   "es": "Demasiado cerca para lanzar ({distance} m): apunta más lejos"
+  },
+  "play.fish.among": {
+   "en": "Fish swim here",
+   "es": "Aquí hay peces"
+  },
+  "play.fish.assisted": {
+   "en": "assisted",
+   "es": "asistida"
+  },
+  "play.fish.bait": {
+   "en": "Bait: {name}",
+   "es": "Cebo: {name}"
+  },
+  "play.fish.bait_change": {
+   "en": "[{key:secondary}] Change bait",
+   "es": "[{key:secondary}] Cambiar de cebo"
+  },
+  "play.fish.bait_gone": {
+   "en": "No {name} left: bare hook",
+   "es": "No te queda {name}: anzuelo sin cebo"
+  },
+  "play.fish.bait_liked": {
+   "en": "liked by: {fish}",
+   "es": "le gusta a: {fish}"
+  },
+  "play.fish.bait_speed": {
+   "en": "+{percent}% quicker bites",
+   "es": "pican un {percent} % antes"
+  },
+  "play.fish.bite": {
+   "en": "A bite! Press {key:primary}",
+   "es": "¡Pican! Pulsa {key:primary}"
+  },
+  "play.fish.caught": {
+   "en": "Caught: {name}, {weight} kg",
+   "es": "Pescado: {name}, {weight} kg"
+  },
+  "play.fish.caught_ground": {
+   "en": "Caught: {name}, {weight} kg - the bag is full, it lies at your feet",
+   "es": "Pescado: {name}, {weight} kg - la bolsa está llena, queda a tus pies"
+  },
+  "play.fish.cuts": {
+   "en": "Thick cuts from its back: {count}",
+   "es": "Tajadas gruesas de su lomo: {count}"
+  },
+  "play.fish.fight.assisted": {
+   "en": "It pulls hard: hold on, the hand gives line",
+   "es": "Tira con fuerza: aguanta, la mano da sedal"
+  },
+  "play.fish.fight.break": {
+   "en": "Let go of {key:primary}! The line is about to break",
+   "es": "¡Suelta {key:primary}! El sedal está a punto de romperse"
+  },
+  "play.fish.fight.ease": {
+   "en": "Ease off: let go of {key:primary} a little",
+   "es": "Afloja: suelta {key:primary} un poco"
+  },
+  "play.fish.fight.rest": {
+   "en": "It is resting: hold {key:primary} to reel in",
+   "es": "Está descansando: mantén {key:primary} para recoger"
+  },
+  "play.fish.fight.run": {
+   "en": "It runs! Give it line",
+   "es": "¡Tira con fuerza! Dale sedal"
+  },
+  "play.fish.fight.slack": {
+   "en": "The line is loose: hold {key:primary} or it works free",
+   "es": "El sedal está flojo: mantén {key:primary} o se soltará"
+  },
+  "play.fish.fight.spent": {
+   "en": "You are out of breath: let go of {key:primary} a moment",
+   "es": "Estás sin aliento: suelta {key:primary} un momento"
+  },
+  "play.fish.fight.state": {
+   "en": "Fish's strength {strength}% · {distance} m of line",
+   "es": "Fuerza del pez {strength} % · {distance} m de sedal"
+  },
+  "play.fish.fight.steady": {
+   "en": "Hold {key:primary} to reel, let go to ease the line",
+   "es": "Mantén {key:primary} para recoger, suelta para aflojar"
+  },
+  "play.fish.first": {
+   "en": "your first of its kind",
+   "es": "el primero que pescas de su especie"
+  },
+  "play.fish.held": {
+   "en": "In hand: {name} - look at open water to cast, or at lake ice up close",
+   "es": "En la mano: {name} - mira al agua abierta para lanzar, o de cerca al hielo de un lago"
+  },
+  "play.fish.leash": {
+   "en": "One more step away and the line comes in",
+   "es": "Un paso más y se recoge el sedal"
+  },
+  "play.fish.lesson.assisted": {
+   "en": "Keep the button down: the hand gives line by itself when the fish pulls hard",
+   "es": "Mantén el botón pulsado: la mano da sedal sola cuando el pez tira fuerte"
+  },
+  "play.fish.lesson.cast": {
+   "en": "A bait brings a bite sooner, and each fish has its favourites",
+   "es": "Con cebo pican antes, y cada pez tiene sus preferidos"
+  },
+  "play.fish.lesson.fight": {
+   "en": "The bar is the strain on the line: reel while the fish rests, let go before the red",
+   "es": "La barra es la tensión del sedal: recoge cuando el pez descansa y suelta antes del rojo"
+  },
+  "play.fish.lesson.late": {
+   "en": "Next time press as soon as the float goes under",
+   "es": "La próxima vez pulsa en cuanto se hunda el flotador"
+  },
+  "play.fish.lesson.slack": {
+   "en": "Next time reel again as soon as the line hangs loose",
+   "es": "La próxima vez vuelve a recoger en cuanto el sedal quede flojo"
+  },
+  "play.fish.lesson.snapped": {
+   "en": "Next time let go when the bar nears the red, and when the fish runs",
+   "es": "La próxima vez suelta cuando la barra se acerque al rojo y cuando el pez huya"
+  },
+  "play.fish.lesson.tired": {
+   "en": "Rest before you cast: reeling in takes breath",
+   "es": "Descansa antes de lanzar: recoger el sedal cansa"
+  },
+  "play.fish.lesson.wait": {
+   "en": "The float trembles when a fish tastes the bait; strike only when it goes under",
+   "es": "El flotador tiembla cuando un pez prueba el cebo; tira solo cuando se hunda"
+  },
+  "play.fish.lesson.where": {
+   "en": "Look for deep water and for places where fish show or leap",
+   "es": "Busca agua honda y sitios donde se vean o salten peces"
+  },
+  "play.fish.nibble": {
+   "en": "Something tastes the bait... wait until the float goes under",
+   "es": "Algo prueba el cebo... espera a que se hunda el corcho"
+  },
+  "play.fish.no_assist": {
+   "en": "This world does not allow assisted fishing",
+   "es": "Este mundo no permite la pesca asistida"
+  },
+  "play.fish.no_bait": {
+   "en": "Bare hook: a bite takes longer",
+   "es": "Anzuelo sin cebo: tardan más en picar"
+  },
+  "play.fish.no_water": {
+   "en": "No water to cast on there",
+   "es": "Ahí no hay agua donde lanzar"
+  },
+  "play.fish.outcome.early": {
+   "en": "Line in",
+   "es": "Sedal recogido"
+  },
+  "play.fish.outcome.got_away": {
+   "en": "Struck too late: it took the bait and left",
+   "es": "Llegaste tarde: se llevó el cebo y escapó"
+  },
+  "play.fish.outcome.moved": {
+   "en": "You walked too far off: line in",
+   "es": "Te alejaste demasiado: sedal recogido"
+  },
+  "play.fish.outcome.rod": {
+   "en": "The rod was put away: line in",
+   "es": "Guardaste la caña: sedal recogido"
+  },
+  "play.fish.outcome.slack": {
+   "en": "It worked loose: the line hung slack for too long",
+   "es": "Se soltó del anzuelo: el sedal estuvo flojo demasiado tiempo"
+  },
+  "play.fish.outcome.slipped": {
+   "en": "It came off: there was nowhere to put it",
+   "es": "Se soltó: no había dónde ponerlo"
+  },
+  "play.fish.outcome.snapped": {
+   "en": "The line snapped: it was pulled too tight for too long",
+   "es": "El sedal se rompió: estuvo demasiado tenso demasiado tiempo"
+  },
+  "play.fish.outcome.swam": {
+   "en": "You swam off: the line came in",
+   "es": "Te pusiste a nadar: sedal recogido"
+  },
+  "play.fish.outcome.tired": {
+   "en": "You ran out of breath and the fish got away",
+   "es": "Te quedaste sin aliento y el pez escapó"
+  },
+  "play.fish.record": {
+   "en": "your heaviest yet",
+   "es": "tu mayor captura hasta ahora"
+  },
+  "play.fish.spear_hint": {
+   "en": "Stand still and the fish come near; then thrust the spear at one",
+   "es": "Quédate quieto y los peces se acercan; luego clávale la lanza a uno"
+  },
+  "play.fish.too_far": {
+   "en": "Too far to cast",
+   "es": "Demasiado lejos para lanzar"
+  },
+  "play.fish.trophy": {
+   "en": "A splendid fish!",
+   "es": "¡Un gran ejemplar!"
+  },
+  "play.fish.waiting": {
+   "en": "Line out on the {water}. Watch the float - {key:primary} reels in",
+   "es": "Sedal en el agua ({water}). Vigila el corcho - {key:primary} lo recoge"
+  },
+  "play.fish.water.lake": {
+   "en": "lake",
+   "es": "lago"
+  },
+  "play.fish.water.river": {
+   "en": "river",
+   "es": "río"
+  },
+  "play.fish.water.sea": {
+   "en": "sea",
+   "es": "mar"
+  },
+  "play.fish.xp": {
+   "en": "+{xp} Fishing XP",
+   "es": "+{xp} XP de Pesca"
+  },
+  "play.flask_filled": {
+   "en": "{name} filled: {n} sips",
+   "es": "{name} llena: {n} sorbos"
+  },
+  "play.gather_none_now": {
+   "en": "{name}: none in this season",
+   "es": "{name}: no hay en esta estación"
+  },
+  "play.gather_nothing": {
+   "en": "Nothing within reach to gather.",
+   "es": "No hay nada a tu alcance que recoger."
+  },
+  "play.gather_plenty": {
+   "en": "{name}: in plenty",
+   "es": "{name}: en abundancia"
+  },
+  "play.gather_prompt": {
+   "en": "[{key:interact}] Gather {name}",
+   "es": "[{key:interact}] Recoger: {name}"
+  },
+  "play.glima_away": {
+   "en": "{name} pulls back: [{key:right}]",
+   "es": "{name} se echa hacia atrás: [{key:right}]"
+  },
+  "play.glima_early": {
+   "en": "Too soon: a point for {name}",
+   "es": "Demasiado pronto: punto para {name}"
+  },
+  "play.glima_good": {
+   "en": "Off balance! A point for you",
+   "es": "¡Desequilibrio! Punto para ti"
+  },
+  "play.glima_in": {
+   "en": "{name} leans in over you: [{key:left}]",
+   "es": "{name} se te echa encima: [{key:left}]"
+  },
+  "play.glima_keys": {
+   "en": "[{key:left}] over the hip · [{key:right}] hook the heel · [{key:forward}] lift · [{key:jump}] let go",
+   "es": "[{key:left}] por la cadera · [{key:right}] enganchar el talón · [{key:forward}] levantar · [{key:jump}] soltarse"
+  },
+  "play.glima_let_go": {
+   "en": "You let go",
+   "es": "Te has soltado"
+  },
+  "play.glima_lost": {
+   "en": "You are on your back. Another time",
+   "es": "Has caído de espaldas. Otra vez será"
+  },
+  "play.glima_missed": {
+   "en": "The moment is gone: a point for {name}",
+   "es": "Se pasó el momento: punto para {name}"
+  },
+  "play.glima_tall": {
+   "en": "{name} stands up tall: [{key:forward}]",
+   "es": "{name} se pone de puntillas: [{key:forward}]"
+  },
+  "play.glima_wait": {
+   "en": "Hold on and wait for an opening",
+   "es": "Aguanta y espera a que se descubra"
+  },
+  "play.glima_won": {
+   "en": "Down on their back: you have won the bout!",
+   "es": "¡De espaldas al suelo! Has ganado el combate"
+  },
+  "play.glima_wrong": {
+   "en": "Not that trick: a point for {name}",
+   "es": "Ese no era el truco: punto para {name}"
+  },
+  "play.glima_you": {
+   "en": "You",
+   "es": "Tú"
+  },
+  "play.gods_feasts": {
+   "en": "At the feasts of the year the day's own rite is held here too.",
+   "es": "En las fiestas del año también se celebra aquí el rito del día."
+  },
+  "play.gods_give": {
+   "en": "[{key:interact}] {name}: {items}",
+   "es": "[{key:interact}] {name}: {items}"
+  },
+  "play.gods_home": {
+   "en": "At home a gift is worth half, and only a god who already knows you hears it.",
+   "es": "En casa un regalo vale la mitad, y solo lo oye un dios que ya te conoce."
+  },
+  "play.gods_post": {
+   "en": "By its post the whole blessing is given: {gods}.",
+   "es": "Junto a su poste la bendición es entera: {gods}."
+  },
+  "play.gods_take": {
+   "en": "The gods take here: {items}. Hold a gift to choose it.",
+   "es": "Los dioses aceptan aquí: {items}. Lleva una ofrenda en la mano para elegirla."
+  },
+  "play.hinge_close": {
+   "en": "[{key:interact}] Close {name}",
+   "es": "[{key:interact}] Cerrar {name}"
+  },
+  "play.hinge_open": {
+   "en": "[{key:interact}] Open {name}",
+   "es": "[{key:interact}] Abrir {name}"
+  },
+  "play.horn.call": {
+   "en": "Somebody blows a horn: the compass shows where",
+   "es": "Alguien toca un cuerno: la brújula muestra dónde"
+  },
+  "play.horn.held": {
+   "en": "In hand: {name} · {key:primary} to blow it",
+   "es": "En la mano: {name} · {key:primary} para tocarlo"
+  },
+  "play.inv_use_hint": {
+   "en": "Right-click: item actions · {key:quick_eat}: eat",
+   "es": "Clic derecho: acciones del objeto · {key:quick_eat}: comer"
+  },
+  "play.kit_lent": {
+   "en": "Lent kit: stone axe, maul and flask. They go back when you recover your cairn",
+   "es": "Equipo prestado: hacha, mazo de piedra y cantimplora. Se devuelve al recuperar tu túmulo"
+  },
+  "play.land_takes": {
+   "en": "The spirits of the land take {items}, and let you find more of what is theirs for a day.",
+   "es": "Los espíritus de la tierra toman {items}, y durante un día te dejan encontrar más de lo suyo."
+  },
+  "play.limb_prompt": {
+   "en": "[{key:primary}] Lop the branches off the {name}",
+   "es": "[{key:primary}] Desramar: {name}"
+  },
+  "play.loading_land": {
+   "en": "Loading the land...",
+   "es": "Cargando la tierra..."
+  },
+  "play.mend_prompt": {
+   "en": "[{key:interact}] Mend {name} ({percent}%)",
+   "es": "[{key:interact}] Reparar: {name} ({percent} %)"
+  },
+  "play.mjolnir.faded": {
+   "en": "Thor takes Mjölnir back: its lightning has faded.",
+   "es": "Thor reclama su Mjölnir: su rayo se ha apagado."
+  },
+  "play.mjolnir.spent": {
+   "en": "The lightning is spent. Mjölnir leaves your hand.",
+   "es": "El rayo se ha gastado. Mjölnir deja tu mano."
+  },
+  "play.mode_fly": {
+   "en": "free fly",
+   "es": "vuelo libre"
+  },
+  "play.mode_walk": {
+   "en": "walk",
+   "es": "a pie"
+  },
+  "play.morning": {
+   "en": "Morning. The night has passed.",
+   "es": "Amanece. La noche ha pasado."
+  },
+  "play.needs_pick_prompt": {
+   "en": "{name}: only an iron pick cuts it",
+   "es": "{name}: solo se corta con un pico de hierro"
+  },
+  "play.offering_need": {
+   "en": "Bring {items} to make an offering.",
+   "es": "Trae {items} para hacer una ofrenda."
+  },
+  "play.offering_put": {
+   "en": "[{key:interact}] Offer {items}",
+   "es": "[{key:interact}] Ofrendar {items}"
+  },
+  "play.person_prompt": {
+   "en": "[{key:interact}] Talk:",
+   "es": "[{key:interact}] Hablar:"
+  },
+  "play.photo.hint": {
+   "en": "Photo mode  -  wheel: zoom  -  [{key:screenshot}] take the picture  -  [{key:free_fly}] back",
+   "es": "Modo foto  -  rueda: zoom  -  [{key:screenshot}] hacer la foto  -  [{key:free_fly}] volver"
+  },
+  "play.pile_more": {
+   "en": "{items} and more",
+   "es": "{items} y más"
+  },
+  "play.pile_partly": {
+   "en": "No room for all of it.",
+   "es": "No cabe todo."
+  },
+  "play.pile_prompt": {
+   "en": "[{key:interact}] Pick up {items}",
+   "es": "[{key:interact}] Recoger: {items}"
+  },
+  "play.post_blank": {
+   "en": "[{key:interact}] Carve a name",
+   "es": "[{key:interact}] Tallar un nombre"
+  },
+  "play.post_recarve": {
+   "en": "[{key:interact}] Carve another name",
+   "es": "[{key:interact}] Tallar otro nombre"
+  },
+  "play.producer_dig_in": {
+   "en": "[{key:interact}] Dig in and sow: {items}",
+   "es": "[{key:interact}] Enterrar y sembrar: {items}"
+  },
+  "play.producer_done": {
+   "en": "{name}: ready",
+   "es": "{name}: a punto"
+  },
+  "play.producer_empty": {
+   "en": "Empty",
+   "es": "Vacío"
+  },
+  "play.producer_feed_hint": {
+   "en": "With {item} in the hand it is dug in under the seed: more to reap",
+   "es": "Con {item} en la mano se entierra bajo la semilla: mayor cosecha"
+  },
+  "play.producer_fill": {
+   "en": "[{key:interact}] Fill: {item} x{need} ({count} at hand) and {water} sips of water",
+   "es": "[{key:interact}] Llenar: {item} x{need} ({count} a mano) y {water} sorbos de agua"
+  },
+  "play.producer_fill_items": {
+   "en": "[{key:interact}] Fill: {items} and {water} sips of water",
+   "es": "[{key:interact}] Llenar: {items} y {water} sorbos de agua"
+  },
+  "play.producer_frozen": {
+   "en": "The ground is frozen: nothing can be sown now",
+   "es": "La tierra está helada: ahora no se puede sembrar"
+  },
+  "play.producer_full": {
+   "en": "{name}: full",
+   "es": "{name}: no cabe más"
+  },
+  "play.producer_load": {
+   "en": "[{key:interact}] Load: {items}",
+   "es": "[{key:interact}] Cargar: {items}"
+  },
+  "play.producer_more_hint": {
+   "en": "With {item} in the hand it makes something else: {name}",
+   "es": "Con {item} en la mano se hace otra cosa: {name}"
+  },
+  "play.producer_no_fill": {
+   "en": "Needs {item} x{need} and {water} sips of water",
+   "es": "Hace falta {item} x{need} y {water} sorbos de agua"
+  },
+  "play.producer_no_input": {
+   "en": "No seeds at hand",
+   "es": "No tienes semillas a mano"
+  },
+  "play.producer_no_load": {
+   "en": "Needs {items}",
+   "es": "Hace falta: {items}"
+  },
+  "play.producer_no_water": {
+   "en": "Too little water in the flasks: fill one, or stand in fresh water and press [{key:interact}]",
+   "es": "Poca agua en las cantimploras: llena una, o métete en agua dulce y pulsa [{key:interact}]"
+  },
+  "play.producer_pace": {
+   "en": "Season: {percent}% pace",
+   "es": "Estación: ritmo al {percent}%"
+  },
+  "play.producer_paused": {
+   "en": "{name}: {percent}%, will rest through winter first",
+   "es": "{name}: {percent}%, antes descansará todo el invierno"
+  },
+  "play.producer_put": {
+   "en": "[{key:interact}] Sow {item} ({count} at hand)",
+   "es": "[{key:interact}] Sembrar {item} ({count} a mano)"
+  },
+  "play.producer_ready": {
+   "en": "Ready: {items}",
+   "es": "Para sacar: {items}"
+  },
+  "play.producer_resting": {
+   "en": "{name}: {percent}%, not growing this season",
+   "es": "{name}: {percent}%, no crece en esta estación"
+  },
+  "play.producer_store": {
+   "en": "Stored: {ready} of {capacity}",
+   "es": "Guardado: {ready} de {capacity}"
+  },
+  "play.producer_take": {
+   "en": "[{key:interact}] Take out",
+   "es": "[{key:interact}] Sacar"
+  },
+  "play.producer_working": {
+   "en": "{name}: {percent}% (about {hours} h left)",
+   "es": "{name}: {percent}% (quedan unas {hours} h)"
+  },
+  "play.producer_working_days": {
+   "en": "{name}: {percent}% (about {days} days left)",
+   "es": "{name}: {percent}% (quedan unos {days} días)"
+  },
+  "play.producer_working_seconds": {
+   "en": "{name}: {percent}% ({seconds} s left)",
+   "es": "{name}: {percent}% (quedan {seconds} s)"
+  },
+  "play.rack_hang": {
+   "en": "[{key:interact}] Hang up {name}",
+   "es": "[{key:interact}] Colgar {name}"
+  },
+  "play.red_moon_no_run": {
+   "en": "The red moon holds your legs: no sprinting until dawn.",
+   "es": "La luna roja te frena las piernas: no puedes correr hasta el alba."
+  },
+  "play.resting": {
+   "en": "Resting until the others lie down.",
+   "es": "Descansas hasta que los demás se acuesten."
+  },
+  "play.road_meal_prompt": {
+   "en": "[{key:interact}] Give food:",
+   "es": "[{key:interact}] Dar comida:"
+  },
+  "play.rock_broken": {
+   "en": "The {name} splits apart",
+   "es": "Se parte en pedazos: {name}"
+  },
+  "play.salt_prompt": {
+   "en": "Salt water: not fit to drink",
+   "es": "Agua salada: no se puede beber"
+  },
+  "play.save_failed": {
+   "en": "The game could not be saved. You are still in it.",
+   "es": "No se pudo guardar la partida. Sigues en ella."
+  },
+  "play.save_failed_quit": {
+   "en": "The game could not be saved. Quit again to leave without saving.",
+   "es": "No se pudo guardar la partida. Vuelve a salir para irte sin guardar."
+  },
+  "play.saved": {
+   "en": "Game saved",
+   "es": "Partida guardada"
+  },
+  "play.saving": {
+   "en": "Saving…",
+   "es": "Guardando…"
+  },
+  "play.scarecrow_watches": {
+   "en": "A scarecrow watches over it",
+   "es": "Lo vigila un espantapájaros"
+  },
+  "play.seat_rise": {
+   "en": "[{key:interact}] Stand up",
+   "es": "[{key:interact}] Levantarse"
+  },
+  "play.seat_sit": {
+   "en": "[{key:interact}] Sit",
+   "es": "[{key:interact}] Sentarse"
+  },
+  "play.shield.held": {
+   "en": "In hand: {name} · Hold {key:secondary} to guard",
+   "es": "En la mano: {name} · Mantén {key:secondary} para cubrirte"
+  },
+  "play.sledge_drop": {
+   "en": "[{key:interact}] Let go of the sledge",
+   "es": "[{key:interact}] Soltar el trineo"
+  },
+  "play.sledge_pull": {
+   "en": "[{key:interact}] Pull the sledge",
+   "es": "[{key:interact}] Tirar del trineo"
+  },
+  "play.sledge_pulled": {
+   "en": "The sledge follows you. Crouch to let go of its rope.",
+   "es": "El trineo te sigue. Agáchate para soltar su cuerda."
+  },
+  "play.sleeping_count": {
+   "en": "{n}/{m} sleeping",
+   "es": "{n}/{m} durmiendo"
+  },
+  "play.snare_caught": {
+   "en": "Something is in the noose",
+   "es": "Hay algo en el lazo"
+  },
+  "play.snare_set": {
+   "en": "The noose is set: nothing yet",
+   "es": "El lazo está armado: nada todavía"
+  },
+  "play.snare_take": {
+   "en": "[{key:interact}] Take the catch and set the noose again",
+   "es": "[{key:interact}] Sacar la presa y armar el lazo otra vez"
+  },
+  "play.spear.braced": {
+   "en": "{name} braced: what charges you runs onto the point",
+   "es": "{name} apoyada: quien te embista se clavará en la punta"
+  },
+  "play.spear_prompt": {
+   "en": "[{key:interact}] Pick up spear",
+   "es": "[{key:interact}] Recoger lanza"
+  },
+  "play.stance_auto_forward": {
+   "en": "Auto-forward",
+   "es": "Autoavance"
+  },
+  "play.stance_crouched": {
+   "en": "Crouching",
+   "es": "Agachado"
+  },
+  "play.stance_no_room": {
+   "en": "Crouching: no room to stand",
+   "es": "Agachado: no hay sitio para levantarse"
+  },
+  "play.stance_walking": {
+   "en": "Walking",
+   "es": "Caminando"
+  },
+  "play.state_air": {
+   "en": "in the air",
+   "es": "en el aire"
+  },
+  "play.state_frozen": {
+   "en": "waiting for ground",
+   "es": "esperando el suelo"
+  },
+  "play.state_ground": {
+   "en": "on ground",
+   "es": "en el suelo"
+  },
+  "play.state_steep": {
+   "en": "on steep ground",
+   "es": "en pendiente empinada"
+  },
+  "play.steam_pour": {
+   "en": "[{key:interact}] Throw water on the hot stones",
+   "es": "[{key:interact}] Echar agua a las piedras calientes"
+  },
+  "play.steam_poured": {
+   "en": "The stones hiss · {n} sips left",
+   "es": "Las piedras sisean · quedan {n} sorbos"
+  },
+  "play.stone_dropped": {
+   "en": "You let it go too soon",
+   "es": "La has soltado antes de tiempo"
+  },
+  "play.stone_early": {
+   "en": "Too early: it sinks back",
+   "es": "Demasiado pronto: vuelve a bajar"
+  },
+  "play.stone_grip": {
+   "en": "[{key:interact}] Take hold of {name}",
+   "es": "[{key:interact}] Agarrar {name}"
+  },
+  "play.stone_grip_hint": {
+   "en": "Then hold the key to pull, and let go in the green",
+   "es": "Luego mantén la tecla para tirar y suéltala en lo verde"
+  },
+  "play.stone_hold": {
+   "en": "Hold it up!",
+   "es": "¡Aguanta!"
+  },
+  "play.stone_lifted": {
+   "en": "You have lifted it!",
+   "es": "¡La has levantado!"
+  },
+  "play.stone_pull": {
+   "en": "Hold [{key:interact}] to pull · let go in the green",
+   "es": "Mantén [{key:interact}] para tirar · suelta en lo verde"
+  },
+  "play.stone_pull_lap": {
+   "en": "On your lap! Hold [{key:interact}] again to get it to the chest",
+   "es": "¡En el regazo! Mantén otra vez [{key:interact}] para llevarla al pecho"
+  },
+  "play.stone_slipped": {
+   "en": "It slips out of your hands",
+   "es": "Se te escurre de las manos"
+  },
+  "play.strike_prompt": {
+   "en": "[{key:primary}] Strike the {name}",
+   "es": "[{key:primary}] Picar: {name}"
+  },
+  "play.strike_with_maul": {
+   "en": "Rock is broken with a maul in hand: take it with its hotbar key and strike with {key:primary}",
+   "es": "La roca se pica con un mazo en la mano: tómalo con su tecla de la barra y golpea con {key:primary}"
+  },
+  "play.supper_prompt": {
+   "en": "[{key:interact}] From the yard's table: {items}",
+   "es": "[{key:interact}] De la mesa del asentamiento: {items}"
+  },
+  "play.tafl": {
+   "en": "[{key:interact}] Play hnefatafl",
+   "es": "[{key:interact}] Jugar al hnefatafl"
+  },
+  "play.tafl_name": {
+   "en": "Play hnefatafl",
+   "es": "Jugar al hnefatafl"
+  },
+  "play.take_axe_prompt": {
+   "en": "Take your axe in hand to fell the {name}",
+   "es": "Toma tu hacha en la mano para talar: {name}"
+  },
+  "play.take_maul_prompt": {
+   "en": "Take your maul in hand to break the {name}",
+   "es": "Toma tu mazo en la mano para picar: {name}"
+  },
+  "play.take_pick_prompt": {
+   "en": "Take your pick in hand to cut the {name}",
+   "es": "Toma tu pico en la mano para cortar: {name}"
+  },
+  "play.take_shovel_prompt": {
+   "en": "Take your shovel in hand to dig out the {name}",
+   "es": "Toma tu pala en la mano para desenterrar: {name}"
+  },
+  "play.tend.collect": {
+   "en": "[{key:interact}] Take what {name} gives",
+   "es": "[{key:interact}] Recoger lo que da: {name}"
+  },
+  "play.tend.collect.hen": {
+   "en": "[{key:interact}] Take the egg",
+   "es": "[{key:interact}] Recoger el huevo"
+  },
+  "play.tend.collect.sheep": {
+   "en": "[{key:interact}] Shear {name}",
+   "es": "[{key:interact}] Esquilar: {name}"
+  },
+  "play.tend.done.collected": {
+   "en": "{name} gave what it had.",
+   "es": "{name}: recoges lo que tenía."
+  },
+  "play.tend.done.fed": {
+   "en": "{name} has eaten.",
+   "es": "{name}: ha comido."
+  },
+  "play.tend.done.led": {
+   "en": "{name} follows you.",
+   "es": "{name}: te sigue."
+  },
+  "play.tend.done.left": {
+   "en": "{name} stays here.",
+   "es": "{name}: se queda aquí."
+  },
+  "play.tend.done.milked": {
+   "en": "{name}: milked.",
+   "es": "{name}: ordeñada."
+  },
+  "play.tend.done.named": {
+   "en": "It is called {name} now.",
+   "es": "Ahora se llama {name}."
+  },
+  "play.tend.done.shorn": {
+   "en": "{name}: shorn, and free to go. Its wool will grow again.",
+   "es": "{name}: esquilada y libre. La lana le volverá a crecer."
+  },
+  "play.tend.done.tamed": {
+   "en": "{name} trusts you now and will stay with you.",
+   "es": "{name}: ya confía en ti y se queda contigo."
+  },
+  "play.tend.done.trusts": {
+   "en": "{name} eats from your hand. Feed it again.",
+   "es": "{name}: come de tu mano. Dale de comer otra vez."
+  },
+  "play.tend.done.unnamed": {
+   "en": "{name}: it has no name now.",
+   "es": "{name}: ya no tiene nombre."
+  },
+  "play.tend.feed": {
+   "en": "[{key:interact}] Feed {name}",
+   "es": "[{key:interact}] Dar de comer: {name}"
+  },
+  "play.tend.hungry": {
+   "en": "{name} is hungry.",
+   "es": "{name}: tiene hambre."
+  },
+  "play.tend.lead": {
+   "en": "[{key:interact}] Lead {name}",
+   "es": "[{key:interact}] Llevar contigo: {name}"
+  },
+  "play.tend.leave": {
+   "en": "[{key:interact}] Leave {name} here",
+   "es": "[{key:interact}] Dejar aquí: {name}"
+  },
+  "play.tend.milk": {
+   "en": "[{key:interact}] Milk {name}",
+   "es": "[{key:interact}] Ordeñar: {name}"
+  },
+  "play.tend.name": {
+   "en": "[{key:interact}] Give {name} a name",
+   "es": "[{key:interact}] Poner nombre: {name}"
+  },
+  "play.tend.no_pail": {
+   "en": "{name} has milk: you need a pail.",
+   "es": "{name}: tiene leche; hace falta un cubo para ordeñar."
+  },
+  "play.tend.no_tool": {
+   "en": "Its wool is ready: you need a knife to shear it.",
+   "es": "Tiene la lana lista: hace falta un cuchillo para esquilar."
+  },
+  "play.tend.rename": {
+   "en": "[{key:interact}] Call {name} something else",
+   "es": "[{key:interact}] Cambiar el nombre: {name}"
+  },
+  "play.throw.full": {
+   "en": "Ready to throw",
+   "es": "Lista para lanzar"
+  },
+  "play.throw.held": {
+   "en": "In hand: {name} - {key:primary} to thrust, hold {key:secondary} to wind up, let go to throw",
+   "es": "En la mano: {name} - {key:primary} para clavar, mantén {key:secondary} para preparar, suelta para lanzar"
+  },
+  "play.throw.winding": {
+   "en": "Winding up {percent}%",
+   "es": "Preparando {percent}%"
+  },
+  "play.tool_add": {
+   "en": "Raise",
+   "es": "Levantar"
+  },
+  "play.tool_dig": {
+   "en": "Dig",
+   "es": "Cavar"
+  },
+  "play.tool_flatten": {
+   "en": "Flatten",
+   "es": "Allanar"
+  },
+  "play.tool_help": {
+   "en": "{key:tool_cycle} next tool · wheel changes the radius · {key:primary} shapes · {key:secondary} does the opposite",
+   "es": "{key:tool_cycle} cambia de herramienta · la rueda cambia el radio · {key:primary} moldea · {key:secondary} hace lo contrario"
+  },
+  "play.tool_help_third": {
+   "en": "{key:tool_cycle} next tool · Alt + wheel changes the radius · {key:primary} shapes · {key:secondary} does the opposite",
+   "es": "{key:tool_cycle} cambia de herramienta · Alt + rueda cambia el radio · {key:primary} moldea · {key:secondary} hace lo contrario"
+  },
+  "play.tool_label": {
+   "en": "Tool",
+   "es": "Herramienta"
+  },
+  "play.tool_radius": {
+   "en": "Radius",
+   "es": "Radio"
+  },
+  "play.tool_smooth": {
+   "en": "Smooth",
+   "es": "Suavizar"
+  },
+  "play.tool_worn_out": {
+   "en": "Your {name} is worn out. Mend it at a workbench.",
+   "es": "Inservible: {name}. Se repara en un banco de trabajo."
+  },
+  "play.torch.doused": {
+   "en": "The water put your torch out",
+   "es": "El agua ha apagado tu antorcha"
+  },
+  "play.tow_prompt": {
+   "en": "[{key:interact}] Tow {name} ashore",
+   "es": "[{key:interact}] Remolcar a la orilla: {name}"
+  },
+  "play.tow_release_prompt": {
+   "en": "[{key:interact}] Let go of {name}",
+   "es": "[{key:interact}] Soltar: {name}"
+  },
+  "play.trade_prompt": {
+   "en": "[{key:interact}] Trade",
+   "es": "[{key:interact}] Comerciar"
+  },
+  "play.trap_caught": {
+   "en": "Something is thrashing in the trap",
+   "es": "Algo se agita dentro de la nasa"
+  },
+  "play.trap_set": {
+   "en": "The trap is set: nothing yet",
+   "es": "La nasa está puesta: nada todavía"
+  },
+  "play.trap_take": {
+   "en": "[{key:interact}] Take the catch and set the trap again",
+   "es": "[{key:interact}] Sacar la pesca y poner la nasa otra vez"
+  },
+  "play.tree_felled": {
+   "en": "The {name} comes down",
+   "es": "Cae el árbol: {name}"
+  },
+  "play.trough_balance": {
+   "en": "Trough · {n} of 120 sips",
+   "es": "Abrevadero · {n} de 120 sorbos"
+  },
+  "play.trough_deposit": {
+   "en": "[{key:interact}] Pour into the trough",
+   "es": "[{key:interact}] Verter en el abrevadero"
+  },
+  "play.trough_need_empty": {
+   "en": "Select an empty flask to draw water.",
+   "es": "Selecciona una cantimplora vacía para sacar agua."
+  },
+  "play.trough_need_water": {
+   "en": "Select a flask with water to fill the trough.",
+   "es": "Selecciona una cantimplora con agua para verterla."
+  },
+  "play.trough_obstacle": {
+   "en": "An obstacle may block the trough. Clear the site or choose another spot.",
+   "es": "Algo podría obstruir el abrevadero. Despeja la zona o elige otro sitio."
+  },
+  "play.trough_select": {
+   "en": "Select a flask to use the trough.",
+   "es": "Selecciona una cantimplora para usar el abrevadero."
+  },
+  "play.trough_withdraw": {
+   "en": "[{key:interact}] Fill flask from the trough",
+   "es": "[{key:interact}] Sacar agua del abrevadero"
+  },
+  "play.walk_end.action": {
+   "en": "Walk ended: your hands are busy",
+   "es": "Viaje detenido: tienes las manos ocupadas"
+  },
+  "play.walk_end.arrived": {
+   "en": "You have arrived",
+   "es": "Has llegado"
+  },
+  "play.walk_end.blocked": {
+   "en": "Walk ended: the way is blocked",
+   "es": "Viaje detenido: el paso está bloqueado"
+  },
+  "play.walk_end.cancelled": {
+   "en": "Walk cancelled",
+   "es": "Viaje cancelado"
+  },
+  "play.walk_end.closed": {
+   "en": "Walk ended: nobody can stand there",
+   "es": "Viaje detenido: ahí no se puede estar de pie"
+  },
+  "play.walk_end.combat": {
+   "en": "Walk ended: a threat",
+   "es": "Viaje detenido: una amenaza"
+  },
+  "play.walk_end.down": {
+   "en": "Walk ended: you fell",
+   "es": "Viaje detenido: has caído"
+  },
+  "play.walk_end.focus": {
+   "en": "Walk ended: the game lost the keyboard",
+   "es": "Viaje detenido: el juego perdió el teclado"
+  },
+  "play.walk_end.held": {
+   "en": "Walk ended: you cannot walk now",
+   "es": "Viaje detenido: ahora no puedes caminar"
+  },
+  "play.walk_end.hurt": {
+   "en": "Walk ended: you were hurt",
+   "es": "Viaje detenido: has recibido daño"
+  },
+  "play.walk_end.menu": {
+   "en": "Walk ended: a menu opened",
+   "es": "Viaje detenido: se abrió un menú"
+  },
+  "play.walk_end.no_way": {
+   "en": "Walk ended: no known way leads there",
+   "es": "Viaje detenido: ningún camino conocido llega hasta allí"
+  },
+  "play.walk_end.offline": {
+   "en": "Walk ended: the connection dropped",
+   "es": "Viaje detenido: se perdió la conexión"
+  },
+  "play.walk_end.takeover": {
+   "en": "Walk ended: you took the controls",
+   "es": "Viaje detenido: has tomado el control"
+  },
+  "play.walk_end.too_far": {
+   "en": "Walk ended: too far to plan in one go; add stops on the way",
+   "es": "Viaje detenido: demasiado lejos para planearlo de una vez; añade puntos intermedios"
+  },
+  "play.walk_end.unknown": {
+   "en": "Walk ended: that place is not on your map yet",
+   "es": "Viaje detenido: ese lugar aún no está en tu mapa"
+  },
+  "play.walk_end.water": {
+   "en": "Walk ended: deep water",
+   "es": "Viaje detenido: agua profunda"
+  },
+  "play.walk_going": {
+   "en": "Walking to the place on the map",
+   "es": "Caminando hacia el punto del mapa"
+  },
+  "play.walk_searching": {
+   "en": "Looking for a way…",
+   "es": "Buscando un camino…"
+  },
+  "play.well_obstacle": {
+   "en": "You can build here, but an obstacle may block the well.",
+   "es": "Puedes construir aquí, pero algo podría obstruir el pozo."
+  },
+  "play.world_not_saved": {
+   "en": "This world cannot be saved: its save could not be opened. Changes are lost when you quit.",
+   "es": "Este mundo no se puede guardar: no se pudo abrir su guardado. Los cambios se pierden al salir."
+  },
+  "play.world_refused": {
+   "en": "This version cannot open your saved world. It was left untouched and this session will not be saved.",
+   "es": "Esta versión no puede abrir tu mundo guardado. No se ha modificado y esta sesión no se guardará."
+  },
+  "play.world_set_aside": {
+   "en": "Your saved world could not be read. It was kept aside and the island starts as it was made.",
+   "es": "No se pudo leer el mundo guardado. Se ha apartado y la isla empieza como se creó."
+  },
+  "progress.alternatives": {
+   "en": "Other sources",
+   "es": "Otras fuentes"
+  },
+  "progress.batch": {
+   "en": "Batches",
+   "es": "Tandas"
+  },
+  "progress.build": {
+   "en": "Build",
+   "es": "Construir"
+  },
+  "progress.chance": {
+   "en": "Chance of a drop",
+   "es": "Obtención aleatoria"
+  },
+  "progress.choose": {
+   "en": "Select an item to see how to get it.",
+   "es": "Elige un objeto para ver cómo conseguirlo."
+  },
+  "progress.complete": {
+   "en": "Goal available",
+   "es": "Objetivo disponible"
+  },
+  "progress.cycle": {
+   "en": "Circular requirement",
+   "es": "Requisito circular"
+  },
+  "progress.damp": {
+   "en": "Damp ground",
+   "es": "Suelo húmedo"
+  },
+  "progress.hint": {
+   "en": "Counts show available / required. Chests in reach count for materials. {key:progression} or Esc closes the guide.",
+   "es": "Disponible / necesario. Los cofres al alcance cuentan para materiales. Cierra la guía con {key:progression} o Esc."
+  },
+  "progress.hud.done": {
+   "en": "Goal reached",
+   "es": "Objetivo conseguido"
+  },
+  "progress.hud.head": {
+   "en": "Goal",
+   "es": "Objetivo"
+  },
+  "progress.hud.next": {
+   "en": "Next:",
+   "es": "Siguiente:"
+  },
+  "progress.invalid": {
+   "en": "Incomplete route",
+   "es": "Ruta incompleta"
+  },
+  "progress.large": {
+   "en": "Route exceeds the guide limit",
+   "es": "La ruta supera el límite de la guía"
+  },
+  "progress.source.dish": {
+   "en": "Cook",
+   "es": "Cocinar"
+  },
+  "progress.source.fell": {
+   "en": "Fell and process",
+   "es": "Talar y cortar"
+  },
+  "progress.source.fish": {
+   "en": "Fish",
+   "es": "Pescar"
+  },
+  "progress.source.gather": {
+   "en": "Gather",
+   "es": "Recolectar"
+  },
+  "progress.source.hunt": {
+   "en": "Hunt and butcher",
+   "es": "Cazar y despiezar"
+  },
+  "progress.source.keep": {
+   "en": "Keep animals",
+   "es": "Criar animales"
+  },
+  "progress.source.loot": {
+   "en": "Search",
+   "es": "Registrar"
+  },
+  "progress.source.mine": {
+   "en": "Extract the deposit",
+   "es": "Extraer el depósito"
+  },
+  "progress.source.producer": {
+   "en": "Produce",
+   "es": "Producir"
+  },
+  "progress.source.recipe": {
+   "en": "Craft",
+   "es": "Fabricar"
+  },
+  "progress.steps": {
+   "en": "Steps",
+   "es": "Pasos"
+  },
+  "progress.title": {
+   "en": "Progression",
+   "es": "Progresión"
+  },
+  "progress.tool": {
+   "en": "Usable tool",
+   "es": "Herramienta utilizable"
+  },
+  "progress.track": {
+   "en": "Track",
+   "es": "Seguir"
+  },
+  "progress.unreachable": {
+   "en": "No known source",
+   "es": "Sin fuente conocida"
+  },
+  "progress.untrack": {
+   "en": "Stop tracking",
+   "es": "Dejar de seguir"
+  },
+  "progress.water": {
+   "en": "Fresh water (sips)",
+   "es": "Agua dulce (sorbos)"
+  },
+  "progress.water.lake": {
+   "en": "Lake",
+   "es": "Lago"
+  },
+  "progress.water.river": {
+   "en": "River",
+   "es": "Río"
+  },
+  "progress.water.sea": {
+   "en": "Sea",
+   "es": "Mar"
+  },
+  "rune.cut.need": {
+   "en": "The need rune: one use in three leaves no wear",
+   "es": "Runa de la necesidad: uno de cada tres usos no desgasta"
+  },
+  "rune.cut.sol": {
+   "en": "The sun's rune: a quarter harder on the dead of the mounds",
+   "es": "Runa del sol: un cuarto más dura con los muertos de los túmulos"
+  },
+  "rune.cut.tyr": {
+   "en": "Týr's rune: its blows are 10 % harder",
+   "es": "Runa de Týr: sus golpes son un 10 % más duros"
+  },
+  "rune.deed.0": {
+   "en": "Fell in the east.",
+   "es": "Cayó en el este."
+  },
+  "rune.deed.1": {
+   "en": "Drowned in the western sea.",
+   "es": "Se ahogó en el mar del oeste."
+  },
+  "rune.deed.2": {
+   "en": "Went far for gold and did not come back.",
+   "es": "Fue lejos en busca de oro y no volvió."
+  },
+  "rune.deed.3": {
+   "en": "Never fled from a fight.",
+   "es": "Nunca huyó de un combate."
+  },
+  "rune.deed.4": {
+   "en": "Free with food, sparing of words.",
+   "es": "De mano abierta con la comida y de pocas palabras."
+  },
+  "rune.deed.5": {
+   "en": "Kept this land well.",
+   "es": "Cuidó bien de esta tierra."
+  },
+  "rune.deed.6": {
+   "en": "Died at home, full of years.",
+   "es": "Murió en casa, con muchos años."
+  },
+  "rune.deed.7": {
+   "en": "Steered a good ship.",
+   "es": "Gobernó un buen barco."
+  },
+  "rune.hidden": {
+   "en": "Not all that went with the dead is in plain sight: look where the wall is gravel.",
+   "es": "No todo lo que acompañó a quien murió está a la vista: mira donde la pared es de grava."
+  },
+  "rune.kin.0.f": {
+   "en": "her father",
+   "es": "su padre"
+  },
+  "rune.kin.0.m": {
+   "en": "his father",
+   "es": "su padre"
+  },
+  "rune.kin.1.f": {
+   "en": "her brother",
+   "es": "su hermano"
+  },
+  "rune.kin.1.m": {
+   "en": "his brother",
+   "es": "su hermano"
+  },
+  "rune.kin.2.f": {
+   "en": "her son",
+   "es": "su hijo"
+  },
+  "rune.kin.2.m": {
+   "en": "his son",
+   "es": "su hijo"
+  },
+  "rune.kin.3.f": {
+   "en": "her husband",
+   "es": "su marido"
+  },
+  "rune.kin.3.m": {
+   "en": "her husband",
+   "es": "su marido"
+  },
+  "rune.kin.4.f": {
+   "en": "her mother",
+   "es": "su madre"
+  },
+  "rune.kin.4.m": {
+   "en": "his mother",
+   "es": "su madre"
+  },
+  "rune.kin.5.f": {
+   "en": "his fellow at the oar",
+   "es": "su compañero de remo"
+  },
+  "rune.kin.5.m": {
+   "en": "his fellow at the oar",
+   "es": "su compañero de remo"
+  },
+  "rune.mark": {
+   "en": "[{key:interact}] Mark the mound on your map",
+   "es": "[{key:interact}] Marcar el túmulo en el mapa"
+  },
+  "rune.mark_later": {
+   "en": "Runes level {n}: you could mark the mound on your map",
+   "es": "Runas nivel {n}: podrías marcar el túmulo en el mapa"
+  },
+  "rune.mound": {
+   "en": "Lies in the mound {where}",
+   "es": "Yace en el túmulo {where}"
+  },
+  "rune.mound_here": {
+   "en": "Lies in the mound beside this stone.",
+   "es": "Yace en el túmulo junto a esta piedra."
+  },
+  "rune.pin": {
+   "en": "Mound of {name}",
+   "es": "Túmulo de {name}"
+  },
+  "rune.raised": {
+   "en": "{a} raised this stone after {b}, {kin}.",
+   "es": "{a} erigió esta piedra en memoria de {b}, {kin}."
+  },
+  "season.haust": {
+   "en": "Autumn",
+   "es": "Otoño"
+  },
+  "season.haust.guide": {
+   "en": "Lay food by. Heather and fern give twice the berries and mushrooms, and herring and char are thick. Deer and boar are fat from the summer and give more meat. Smoke it, salt it, dry it.",
+   "es": "Guarda comida. El brezo y los helechos dan el doble de bayas y setas, y abundan el arenque y la trucha alpina. El ciervo y el jabalí están gordos del verano y dan más carne. Ahúma, sala y seca."
+  },
+  "season.haust.norse": {
+   "en": "haust",
+   "es": "haust"
+  },
+  "season.haust.turn": {
+   "en": "The nights are drawing in.",
+   "es": "Las noches se alargan."
+  },
+  "season.sumar": {
+   "en": "Summer",
+   "es": "Verano"
+  },
+  "season.sumar.guide": {
+   "en": "Grow, and go far. Crops and hives are at their best, the nights are short and salmon run up the rivers. The deer graze high on the fells, and the wolves with them.",
+   "es": "Crece y ve lejos. Los cultivos y las colmenas dan lo mejor, las noches son cortas y el salmón remonta los ríos. Los ciervos pastan arriba, en los montes, y los lobos con ellos."
+  },
+  "season.sumar.norse": {
+   "en": "sumar",
+   "es": "sumar"
+  },
+  "season.sumar.turn": {
+   "en": "The days are long.",
+   "es": "Los días son largos."
+  },
+  "season.turned": {
+   "en": "The year turns.",
+   "es": "El año gira."
+  },
+  "season.var": {
+   "en": "Spring",
+   "es": "Primavera"
+  },
+  "season.var.guide": {
+   "en": "Settle in. Raise a roof and a hearth, sow the first plots and set out a hive. Herring crowd the coast.",
+   "es": "Asiéntate. Levanta un techo y un hogar, siembra los primeros huertos y pon una colmena. El arenque llena la costa."
+  },
+  "season.var.norse": {
+   "en": "vár",
+   "es": "vár"
+  },
+  "season.var.turn": {
+   "en": "The thaw comes.",
+   "es": "Llega el deshielo."
+  },
+  "season.vetr": {
+   "en": "Winter",
+   "es": "Invierno"
+  },
+  "season.vetr.guide": {
+   "en": "Keep warm. Nothing grows and the berries are gone: live on your stores, on game and on the big cod by the coast. The snow drives the deer down into the valleys, and the wolves come after them. Hare and wolf wear their thick winter coat: more fur from each. Keep wood by the fire.",
+   "es": "Mantén el calor. Nada crece y no quedan bayas: vive de tus reservas, de la caza y del gran bacalao de la costa. La nieve baja a los ciervos a los valles, y los lobos vienen detrás. La liebre y el lobo llevan su espeso pelaje de invierno: más piel de cada uno. Ten leña junto al fuego."
+  },
+  "season.vetr.norse": {
+   "en": "vetr",
+   "es": "vetr"
+  },
+  "season.vetr.turn": {
+   "en": "The cold sets in.",
+   "es": "El frío se asienta."
+  },
+  "skill.archery.how": {
+   "en": "Hit animals with arrows.",
+   "es": "Alcanza animales con flechas."
+  },
+  "skill.archery.name": {
+   "en": "Archery",
+   "es": "Tiro con arco"
+  },
+  "skill.archery.xp": {
+   "en": "Archery XP",
+   "es": "PX de tiro con arco"
+  },
+  "skill.balance.how": {
+   "en": "Land on your feet: a drop of a man's height or more teaches, a higher one teaches more.",
+   "es": "Cae de pie: un salto desde la altura de un hombre o más enseña, y desde más alto enseña más."
+  },
+  "skill.balance.name": {
+   "en": "Balance",
+   "es": "Equilibrio"
+  },
+  "skill.balance.xp": {
+   "en": "Balance XP",
+   "es": "PX de equilibrio"
+  },
+  "skill.blocking.how": {
+   "en": "Stop blows with a raised shield; a parry teaches the whole blow.",
+   "es": "Detén golpes con el escudo en alto; una parada enseña el golpe entero."
+  },
+  "skill.blocking.name": {
+   "en": "Blocking",
+   "es": "Bloqueo"
+  },
+  "skill.blocking.xp": {
+   "en": "Blocking XP",
+   "es": "PX de bloqueo"
+  },
+  "skill.building.how": {
+   "en": "Place building pieces; taking one down soon gives its points back.",
+   "es": "Coloca piezas; si quitas una enseguida, devuelve sus puntos."
+  },
+  "skill.building.name": {
+   "en": "Building",
+   "es": "Construcción"
+  },
+  "skill.building.xp": {
+   "en": "Building XP",
+   "es": "PX de construcción"
+  },
+  "skill.combat.how": {
+   "en": "Strike animals with a weapon or bare hands.",
+   "es": "Golpea animales con un arma o con las manos."
+  },
+  "skill.combat.name": {
+   "en": "Close combat",
+   "es": "Cuerpo a cuerpo"
+  },
+  "skill.combat.xp": {
+   "en": "Close combat XP",
+   "es": "PX de cuerpo a cuerpo"
+  },
+  "skill.cooking.how": {
+   "en": "Take cooked dishes off a fire; longer dishes teach more.",
+   "es": "Retira platos hechos del fuego; los más largos enseñan más."
+  },
+  "skill.cooking.name": {
+   "en": "Cooking",
+   "es": "Cocina"
+  },
+  "skill.cooking.xp": {
+   "en": "Cooking XP",
+   "es": "PX de cocina"
+  },
+  "skill.crafting.how": {
+   "en": "Finish crafts; recipes with more inputs teach more.",
+   "es": "Termina trabajos de artesanía; las recetas con más materiales enseñan más."
+  },
+  "skill.crafting.name": {
+   "en": "Crafting",
+   "es": "Artesanía"
+  },
+  "skill.crafting.xp": {
+   "en": "Crafting XP",
+   "es": "PX de artesanía"
+  },
+  "skill.effect.bite_window": {
+   "en": "Bite window",
+   "es": "Tiempo para picar"
+  },
+  "skill.effect.block_stamina": {
+   "en": "Block stamina",
+   "es": "Aguante al bloquear"
+  },
+  "skill.effect.bow_draw": {
+   "en": "Draw time",
+   "es": "Tiempo de tensado"
+  },
+  "skill.effect.bow_stamina": {
+   "en": "Draw stamina",
+   "es": "Aguante al tensar"
+  },
+  "skill.effect.build_save": {
+   "en": "Materials saved on large pieces",
+   "es": "Materiales ahorrados en piezas grandes"
+  },
+  "skill.effect.butcher_time": {
+   "en": "Butchering time",
+   "es": "Tiempo de despiece"
+  },
+  "skill.effect.chop": {
+   "en": "Chop work",
+   "es": "Trabajo por hachazo"
+  },
+  "skill.effect.cook_time": {
+   "en": "Cooking time",
+   "es": "Tiempo de cocción"
+  },
+  "skill.effect.craft_time": {
+   "en": "Crafting time",
+   "es": "Tiempo de artesanía"
+  },
+  "skill.effect.damage": {
+   "en": "Damage to game",
+   "es": "Daño a las presas"
+  },
+  "skill.effect.fall_damage": {
+   "en": "Fall damage",
+   "es": "Daño por caída"
+  },
+  "skill.effect.fish_stamina": {
+   "en": "Stamina in a fight",
+   "es": "Aguante en la pelea"
+  },
+  "skill.effect.gather": {
+   "en": "Extra pick chance",
+   "es": "Probabilidad de recogida extra"
+  },
+  "skill.effect.jump_stamina": {
+   "en": "Jump stamina",
+   "es": "Aguante al saltar"
+  },
+  "skill.effect.mine": {
+   "en": "Mining work",
+   "es": "Trabajo por golpe de maza"
+  },
+  "skill.effect.parry_window": {
+   "en": "Parry window",
+   "es": "Ventana de parada"
+  },
+  "skill.effect.run_stamina": {
+   "en": "Running stamina",
+   "es": "Aguante al correr"
+  },
+  "skill.effect.rune_keep": {
+   "en": "Time a reading is kept",
+   "es": "Tiempo que recuerdas la lectura"
+  },
+  "skill.effect.rune_rest": {
+   "en": "Rest of the runes",
+   "es": "Descanso de las runas"
+  },
+  "skill.effect.sneak_hearing": {
+   "en": "Hearing range while sneaking",
+   "es": "Alcance del oído animal al escabullirte"
+  },
+  "skill.effect.stamina_regen": {
+   "en": "Stamina recovery",
+   "es": "Recuperación de aguante"
+  },
+  "skill.effect.strength_damage": {
+   "en": "Damage to animals",
+   "es": "Daño a los animales"
+  },
+  "skill.effect.strength_work": {
+   "en": "Axe and maul work",
+   "es": "Trabajo con hacha y mazo"
+  },
+  "skill.effect.strike_damage": {
+   "en": "Strike damage",
+   "es": "Daño al golpear"
+  },
+  "skill.effect.strike_stamina": {
+   "en": "Strike stamina",
+   "es": "Aguante al golpear"
+  },
+  "skill.effect.swim_stamina": {
+   "en": "Swimming stamina",
+   "es": "Aguante al nadar"
+  },
+  "skill.effect.tool_stamina": {
+   "en": "Tool stamina",
+   "es": "Aguante con la herramienta"
+  },
+  "skill.endurance.how": {
+   "en": "Tire yourself on the move: running, jumping, hauling and swimming all teach.",
+   "es": "Cánsate en movimiento: correr, saltar, cargar peso y nadar enseñan."
+  },
+  "skill.endurance.name": {
+   "en": "Endurance",
+   "es": "Resistencia"
+  },
+  "skill.endurance.xp": {
+   "en": "Endurance XP",
+   "es": "PX de resistencia"
+  },
+  "skill.fishing.how": {
+   "en": "Catch fish.",
+   "es": "Captura peces."
+  },
+  "skill.fishing.name": {
+   "en": "Fishing",
+   "es": "Pesca"
+  },
+  "skill.fishing.xp": {
+   "en": "Fishing XP",
+   "es": "PX de pesca"
+  },
+  "skill.gathering.how": {
+   "en": "Pick plants, berries, fibre and sticks.",
+   "es": "Recoge plantas, bayas, fibra y palos."
+  },
+  "skill.gathering.name": {
+   "en": "Gathering",
+   "es": "Recolección"
+  },
+  "skill.gathering.xp": {
+   "en": "Gathering XP",
+   "es": "PX de recolección"
+  },
+  "skill.group.building_crafting": {
+   "en": "Building and crafting",
+   "es": "Construcción y oficio"
+  },
+  "skill.group.hunting_food": {
+   "en": "Hunting and food",
+   "es": "Caza y comida"
+  },
+  "skill.group.physical": {
+   "en": "Body",
+   "es": "Cuerpo"
+  },
+  "skill.group.resources": {
+   "en": "Gathering the land",
+   "es": "Recursos de la tierra"
+  },
+  "skill.help": {
+   "en": "Skills grow by doing: every tree felled, plant picked, dish cooked or blow landed teaches something. They are never lost.",
+   "es": "Las habilidades crecen con la práctica: cada árbol talado, planta recogida, plato cocinado o golpe acertado enseña algo. Nunca se pierden."
+  },
+  "skill.hunting.how": {
+   "en": "Bring down game and butcher it.",
+   "es": "Abate presas y despiézalas."
+  },
+  "skill.hunting.name": {
+   "en": "Hunting",
+   "es": "Caza"
+  },
+  "skill.hunting.xp": {
+   "en": "Hunting XP",
+   "es": "PX de caza"
+  },
+  "skill.jumping.how": {
+   "en": "Jump: every few jumps teach a little.",
+   "es": "Salta: cada pocos saltos enseñan un poco."
+  },
+  "skill.jumping.name": {
+   "en": "Jumping",
+   "es": "Salto"
+  },
+  "skill.jumping.xp": {
+   "en": "Jumping XP",
+   "es": "PX de salto"
+  },
+  "skill.level": {
+   "en": "Level",
+   "es": "Nivel"
+  },
+  "skill.max": {
+   "en": "Mastered",
+   "es": "Dominada"
+  },
+  "skill.milestone": {
+   "en": "A milestone: level",
+   "es": "Un hito: nivel"
+  },
+  "skill.mining.how": {
+   "en": "Dig the ground and break stone.",
+   "es": "Cava la tierra y rompe piedra."
+  },
+  "skill.mining.name": {
+   "en": "Mining",
+   "es": "Minería"
+  },
+  "skill.mining.xp": {
+   "en": "Mining XP",
+   "es": "PX de minería"
+  },
+  "skill.reached": {
+   "en": "Reached level",
+   "es": "Alcanza el nivel"
+  },
+  "skill.runes.how": {
+   "en": "Cast the runes and get an answer, and stand before carved stones you have not read. The same cast in the same place teaches less each time. From level 5 a cast tells how far in metres, and you can mark the mound a stone points at on your map. From level 6 you can cut runes into your own iron, from its menu in the bag.",
+   "es": "Tira las runas y recibe respuesta, y ponte ante piedras grabadas que no hayas leído. La misma tirada en el mismo sitio enseña menos cada vez. Desde el nivel 5 una tirada dice a cuántos metros, y puedes marcar en el mapa el túmulo del que habla una piedra. Desde el nivel 6 puedes grabar runas en tu propio hierro, desde su menú en la bolsa."
+  },
+  "skill.runes.name": {
+   "en": "Runes",
+   "es": "Runas"
+  },
+  "skill.runes.xp": {
+   "en": "Runes XP",
+   "es": "PX de runas"
+  },
+  "skill.running.how": {
+   "en": "Run: every hundred metres teaches a little.",
+   "es": "Corre: cada cien metros enseña un poco."
+  },
+  "skill.running.name": {
+   "en": "Running",
+   "es": "Carrera"
+  },
+  "skill.running.xp": {
+   "en": "Running XP",
+   "es": "PX de carrera"
+  },
+  "skill.stealth.how": {
+   "en": "Move quietly while crouched near wildlife without alerting it.",
+   "es": "Avanza agachado cerca de animales sin alertarlos."
+  },
+  "skill.stealth.name": {
+   "en": "Stealth",
+   "es": "Sigilo"
+  },
+  "skill.stealth.xp": {
+   "en": "Stealth XP",
+   "es": "PX de sigilo"
+  },
+  "skill.strength.how": {
+   "en": "Grows with hard work: felling, mining, blows and arrows that hit.",
+   "es": "Crece con el trabajo duro: talar, picar, golpes y flechas que aciertan."
+  },
+  "skill.strength.name": {
+   "en": "Strength",
+   "es": "Fuerza"
+  },
+  "skill.strength.xp": {
+   "en": "Strength XP",
+   "es": "PX de fuerza"
+  },
+  "skill.swimming.how": {
+   "en": "Swim: every fifty metres teaches a little.",
+   "es": "Nada: cada cincuenta metros enseña un poco."
+  },
+  "skill.swimming.name": {
+   "en": "Swimming",
+   "es": "Natación"
+  },
+  "skill.swimming.xp": {
+   "en": "Swimming XP",
+   "es": "PX de natación"
+  },
+  "skill.title": {
+   "en": "Skills",
+   "es": "Habilidades"
+  },
+  "skill.woodcutting.how": {
+   "en": "Fell trees and cut the trunks into logs.",
+   "es": "Tala árboles y corta los troncos en leños."
+  },
+  "skill.woodcutting.name": {
+   "en": "Woodcutting",
+   "es": "Tala"
+  },
+  "skill.woodcutting.xp": {
+   "en": "Woodcutting XP",
+   "es": "PX de tala"
+  },
+  "skill.xp_short": {
+   "en": "XP",
+   "es": "PX"
+  },
+  "tw.bag_craft": {
+   "en": "The bag and crafting",
+   "es": "La bolsa y la fabricación"
+  },
+  "tw.bag_craft.goal": {
+   "en": "Craft a tool, a flint knife for example.",
+   "es": "Fabrica una herramienta, por ejemplo un cuchillo de pedernal."
+  },
+  "tw.bag_craft.text": {
+   "en": "[{key:inventory}] opens your bag: your things, and the recipes you can make with what you carry. Some need a station nearby, such as a workbench. Mind the weight it shows: too much and you cannot run.",
+   "es": "[{key:inventory}] abre la bolsa: tus cosas y las recetas que puedes hacer con lo que llevas. Algunas necesitan una estación cerca, como un banco de trabajo. Vigila el peso que marca: con demasiado no podrás correr."
+  },
+  "tw.barrows": {
+   "en": "Barrows and the dead",
+   "es": "Túmulos y muertos"
+  },
+  "tw.barrows.text": {
+   "en": "Barrows are the old dead's mounds, with their grave goods. Barrow keepers guard the hoards, and killing one wakes the dead: that same night draugr come for whoever sits by a lit fire near the barrow. Go armed, make camp far away or raise a ward stone.",
+   "es": "Los túmulos son los montículos de los antiguos muertos, con su ajuar. Los guardianes del túmulo vigilan los tesoros, y matar a uno despierta a los muertos: esa misma noche los draugar van a por quien esté junto a un fuego encendido cerca del túmulo. Ve armado, acampa lejos o levanta una piedra de guarda."
+  },
+  "tw.boats": {
+   "en": "Boats",
+   "es": "Los barcos"
+  },
+  "tw.boats.text": {
+   "en": "At a workbench, logs, cordage and resin make a færing, packed to carry. Set it down in water deep enough and row it to islands and coasts that are far on foot.",
+   "es": "En un banco de trabajo, troncos, cuerda y resina hacen una færing preparada para llevarla. Déjala en agua bastante honda y rema hasta islas y costas que a pie quedan lejos."
+  },
+  "tw.build": {
+   "en": "Building",
+   "es": "Construir"
+  },
+  "tw.build.goal": {
+   "en": "Place any building piece.",
+   "es": "Coloca cualquier pieza."
+  },
+  "tw.build.text": {
+   "en": "[{key:build_mode}] opens building. Pick a piece and its outline follows your aim: [{key:rotate}] turns it, [{key:primary}] places it. Each piece costs materials from your bag.",
+   "es": "[{key:build_mode}] abre la construcción. Elige una pieza y su contorno sigue a donde apuntas: [{key:rotate}] la gira, [{key:primary}] la coloca. Cada pieza cuesta materiales de tu bolsa."
+  },
+  "tw.camera": {
+   "en": "The camera",
+   "es": "La cámara"
+  },
+  "tw.camera.text": {
+   "en": "The mouse wheel brings the camera closer or farther. Hold [{key:free_look}] to look around without turning. [{key:camera_view}] changes the view.",
+   "es": "La rueda del ratón acerca o aleja la cámara. Mantén [{key:free_look}] para mirar alrededor sin girarte. [{key:camera_view}] cambia la vista."
+  },
+  "tw.card.back": {
+   "en": "[{key:tutorial_back}] Back",
+   "es": "[{key:tutorial_back}] Atrás"
+  },
+  "tw.card.count": {
+   "en": "Lesson {name}",
+   "es": "Lección {name}"
+  },
+  "tw.card.done": {
+   "en": "Done",
+   "es": "Hecho"
+  },
+  "tw.card.next": {
+   "en": "[{key:tutorial_next}] Next",
+   "es": "[{key:tutorial_next}] Siguiente"
+  },
+  "tw.card.skip": {
+   "en": "[{key:tutorial_next}] Skip",
+   "es": "[{key:tutorial_next}] Saltar"
+  },
+  "tw.chop_mine": {
+   "en": "Felling trees and breaking rocks",
+   "es": "Talar árboles y romper rocas"
+  },
+  "tw.chop_mine.goal": {
+   "en": "Get logs or stones from a tree or a rock.",
+   "es": "Saca troncos o piedras de un árbol o una roca."
+  },
+  "tw.chop_mine.text": {
+   "en": "Take an axe in hand to fell a tree, a maul to break a rock, and strike with [{key:primary}] again and again. A felled tree gives logs; a broken rock gives stones. Any other tool gets you nowhere.",
+   "es": "Coge un hacha para talar un árbol o un mazo para romper una roca, y golpea con [{key:primary}] una y otra vez. Un árbol talado da troncos; una roca rota da piedras. Con otra herramienta no conseguirás nada."
+  },
+  "tw.cold": {
+   "en": "Cold and clothing",
+   "es": "El frío y la ropa"
+  },
+  "tw.cold.goal": {
+   "en": "Wear the wolf-pelt cloak.",
+   "es": "Ponte la capa de piel de lobo."
+  },
+  "tw.cold.text": {
+   "en": "Heights, snow, rain, wind and night chill you; the cold slowly weakens you. A fire, a roof and warm clothes help. Open the bag with [{key:inventory}], right-click the wolf-pelt cloak and choose Wear.",
+   "es": "Las alturas, la nieve, la lluvia, el viento y la noche te enfrían; el frío te debilita poco a poco. El fuego, un techo y la ropa de abrigo ayudan. Abre la bolsa con [{key:inventory}], haz clic derecho en la capa de piel de lobo y elige Ponerse."
+  },
+  "tw.combat": {
+   "en": "Beasts and fighting",
+   "es": "Fieras y combate"
+  },
+  "tw.combat.text": {
+   "en": "Deer and hares flee; boars charge when wounded at close range or cornered; wolves hunt in packs. With a weapon in hand, [{key:primary}] strikes; [{key:descend}] springs aside, and a bite or a blow you see coming then finds nothing. With a spear, hold [{key:secondary}] to wind up and let go to throw. [{key:crouch}] crouches: slower, but much harder to notice.",
+   "es": "Ciervos y liebres huyen; los jabalíes embisten si los hieres de cerca o los acorralas; los lobos cazan en manada. Con un arma en la mano, [{key:primary}] golpea; [{key:descend}] te aparta de un salto, y el mordisco o el golpe que ves venir no encuentra nada. Con una lanza, mantén [{key:secondary}] para tomar impulso y suelta para lanzarla. [{key:crouch}] te agacha: más lento, pero mucho más difícil de notar."
+  },
+  "tw.cook_eat": {
+   "en": "Cooking and eating",
+   "es": "Cocinar y comer"
+  },
+  "tw.cook_eat.goal": {
+   "en": "Eat something.",
+   "es": "Come algo."
+  },
+  "tw.cook_eat.text": {
+   "en": "Raw meat upsets your stomach and feeds you little. Look at your fire and press [{key:interact}] to cook on it; take the food off before it burns. Eat carried food with [{key:quick_eat}].",
+   "es": "La carne cruda te revuelve el estómago y alimenta poco. Mira tu hoguera y pulsa [{key:interact}] para cocinar en ella; quita la comida antes de que se queme. Come lo que llevas con [{key:quick_eat}]."
+  },
+  "tw.death": {
+   "en": "Death and the cairn",
+   "es": "La muerte y el túmulo de piedras"
+  },
+  "tw.death.text": {
+   "en": "If you fall, you wake at your bed (or where you began) with a lent kit. What you carried lies in a cairn of stones where you fell, marked on the map and the compass: go back for it, only you can take it.",
+   "es": "Si caes, despiertas en tu cama (o donde empezaste) con un equipo prestado. Lo que llevabas queda en un túmulo de piedras donde caíste, marcado en el mapa y en la brújula: vuelve a por ello, solo tú puedes recogerlo."
+  },
+  "tw.effects": {
+   "en": "Timed effects",
+   "es": "Efectos temporales"
+  },
+  "tw.effects.goal": {
+   "en": "Get a timed effect: drink the mead.",
+   "es": "Consigue un efecto: bebe el hidromiel."
+  },
+  "tw.effects.text": {
+   "en": "Meals, mead, blessings and some dangers leave effects that last a while. Each one shows as a small tile over the hotbar that empties as its time runs out; the bag lists them with what they do. Take the mead in hand and press [{key:primary}] to drink it.",
+   "es": "Las comidas, el hidromiel, las bendiciones y algunos peligros dejan efectos que duran un rato. Cada uno es una pequeña casilla sobre la barra rápida que se vacía con el tiempo; la bolsa los lista con lo que hacen. Toma el hidromiel en la mano y pulsa [{key:primary}] para beberlo."
+  },
+  "tw.finish": {
+   "en": "You are ready",
+   "es": "Ya estás listo"
+  },
+  "tw.finish.text": {
+   "en": "That is all you need to begin. Open the menu, make a world of your own under Games and choose how hard it is. The rest you will find out there: unknown lands, old graves, gods and festivals.",
+   "es": "Eso es todo lo que necesitas para empezar. Abre el menú, crea tu propio mundo en Partidas y elige lo duro que será. Lo demás lo descubrirás ahí fuera: tierras desconocidas, tumbas antiguas, dioses y fiestas."
+  },
+  "tw.fire": {
+   "en": "Fire",
+   "es": "El fuego"
+  },
+  "tw.fire.goal": {
+   "en": "Set down a campfire.",
+   "es": "Coloca una hoguera."
+  },
+  "tw.fire.text": {
+   "en": "Hold the campfire kit and press [{key:primary}] to set it down where the outline shows. A fire gives warmth and light and cooks your food; feed it wood or it goes out.",
+   "es": "Con el kit de hoguera en la mano, pulsa [{key:primary}] para colocarlo donde se ve el contorno. El fuego da calor y luz y cocina tu comida; échale leña o se apaga."
+  },
+  "tw.gather": {
+   "en": "Gathering",
+   "es": "Recolectar"
+  },
+  "tw.gather.goal": {
+   "en": "Pick something up from the ground.",
+   "es": "Recoge algo del suelo."
+  },
+  "tw.gather.text": {
+   "en": "Loose stones, fallen branches, berries and mushrooms lie everywhere. Look at one and press [{key:interact}] to pick it up; piles on the ground are picked up the same way. Plants grow back after some days, stones do not.",
+   "es": "Piedras sueltas, ramas caídas, bayas y setas hay por todas partes. Mira una y pulsa [{key:interact}] para cogerla; los montones del suelo se recogen igual. Las plantas vuelven a crecer a los pocos días; las piedras, no."
+  },
+  "tw.hotbar": {
+   "en": "The hotbar",
+   "es": "La barra rápida"
+  },
+  "tw.hotbar.goal": {
+   "en": "Choose another hotbar slot.",
+   "es": "Elige otra casilla de la barra rápida."
+  },
+  "tw.hotbar.text": {
+   "en": "The row at the bottom of the screen is your hotbar: the number keys choose what you hold. What you hold decides what [{key:primary}] does: an axe chops, food is eaten, a campfire kit is set down.",
+   "es": "La fila de abajo es tu barra rápida: las teclas numéricas eligen qué llevas en la mano. Lo que llevas decide qué hace [{key:primary}]: un hacha tala, la comida se come, un kit de hoguera se coloca."
+  },
+  "tw.map": {
+   "en": "The map",
+   "es": "El mapa"
+  },
+  "tw.map.goal": {
+   "en": "Open the map.",
+   "es": "Abre el mapa."
+  },
+  "tw.map.text": {
+   "en": "[{key:map}] opens the map: it fills in as you explore. Settlements, barrows and standing stones appear once you have found them.",
+   "es": "[{key:map}] abre el mapa: se va completando al explorar. Los asentamientos, túmulos y piedras alzadas aparecen cuando los encuentras."
+  },
+  "tw.move": {
+   "en": "Walking, running and jumping",
+   "es": "Caminar, correr y saltar"
+  },
+  "tw.move.goal": {
+   "en": "Walk about 15 m.",
+   "es": "Camina unos 15 m."
+  },
+  "tw.move.text": {
+   "en": "[{key:forward}] [{key:left}] [{key:back}] [{key:right}] walk; the mouse turns you. Hold [{key:sprint}] to run and press [{key:jump}] to jump. Running and jumping spend stamina; ease off and it fills again.",
+   "es": "[{key:forward}] [{key:left}] [{key:back}] [{key:right}] para caminar; el ratón te gira. Mantén [{key:sprint}] para correr y pulsa [{key:jump}] para saltar. Correr y saltar gastan aguante; descansa y se llena de nuevo."
+  },
+  "tw.neighbours": {
+   "en": "Settlements and their people",
+   "es": "Los asentamientos y su gente"
+  },
+  "tw.neighbours.text": {
+   "en": "Other people live on these coasts. Speak to them with [{key:interact}]: they trade for silver and goods, some have a task to ask of you, and the more you help, the better they receive you. The compass and the map show the settlements you have found.",
+   "es": "En estas costas vive más gente. Habla con ellos con [{key:interact}]: comercian con plata y mercancías, algunos tienen un encargo que pedirte y, cuanto más ayudas, mejor te reciben. La brújula y el mapa muestran los asentamientos que has encontrado."
+  },
+  "tw.part.body": {
+   "en": "Body and weather",
+   "es": "El cuerpo y el tiempo"
+  },
+  "tw.part.danger": {
+   "en": "Dangers",
+   "es": "Peligros"
+  },
+  "tw.part.fire": {
+   "en": "Fire, food and shelter",
+   "es": "Fuego, comida y refugio"
+  },
+  "tw.part.start": {
+   "en": "Getting started",
+   "es": "Primeros pasos"
+  },
+  "tw.part.world": {
+   "en": "The wide world",
+   "es": "El mundo"
+  },
+  "tw.part.year": {
+   "en": "The turning year",
+   "es": "El año que gira"
+  },
+  "tw.progression": {
+   "en": "Skills and progression",
+   "es": "Habilidades y progresión"
+  },
+  "tw.progression.goal": {
+   "en": "Open the progression.",
+   "es": "Abre la progresión."
+  },
+  "tw.progression.text": {
+   "en": "You get better by doing: felling makes you a better woodsman, running a better runner. The bag's Skills page shows them. [{key:progression}] opens the progression guide: choose any item to see how it is made and what it needs.",
+   "es": "Mejoras haciendo: talar te hace mejor leñador, correr mejor corredor. La página de Habilidades de la bolsa las muestra. [{key:progression}] abre la guía de progresión: elige cualquier objeto para ver cómo se hace y qué necesita."
+  },
+  "tw.sagas": {
+   "en": "What to do next",
+   "es": "Qué hacer después"
+  },
+  "tw.sagas.text": {
+   "en": "Open Quests [{key:quests}] and follow a step to see it while playing. Choose it again to hide it. Discoveries go in your Journal [{key:journal}]. Review notices with [{key:history}].",
+   "es": "Abre Misiones [{key:quests}] y sigue un paso para verlo mientras juegas. Vuelve a elegirlo para ocultarlo. Los descubrimientos se guardan en Diario [{key:journal}]. Consulta los avisos con [{key:history}]."
+  },
+  "tw.seasons": {
+   "en": "Seasons and the year line",
+   "es": "Las estaciones y la línea del año"
+  },
+  "tw.seasons.text": {
+   "en": "The year turns fast: four seasons of six days each, spring, summer, autumn and winter. The thin line under the compass is the whole year, its pin today, festivals on it as small marks. Seasons change the light, the leaves, the crops and the cold.",
+   "es": "El año corre deprisa: cuatro estaciones de seis días, primavera, verano, otoño e invierno. La línea fina bajo la brújula es el año entero, su marca es hoy y las fiestas aparecen en ella como pequeñas señales. Las estaciones cambian la luz, las hojas, las cosechas y el frío."
+  },
+  "tw.sleep": {
+   "en": "Night and sleep",
+   "es": "La noche y el sueño"
+  },
+  "tw.sleep.goal": {
+   "en": "Sleep in a bed (or skip).",
+   "es": "Duerme en una cama (o sáltalo)."
+  },
+  "tw.sleep.text": {
+   "en": "Nights are dark and cold. Build a bed and press [{key:interact}] on it to sleep until morning; you wake there after dying. You can only sleep at night, and not while soaked, freezing, hungry or thirsty, or with a predator near.",
+   "es": "Las noches son oscuras y frías. Construye una cama y pulsa [{key:interact}] en ella para dormir hasta el amanecer; ahí despiertas tras morir. Solo se duerme de noche, y no si estás empapado, helado, hambriento o sediento, ni con una fiera cerca."
+  },
+  "tw.stations": {
+   "en": "Workbench, forge and iron",
+   "es": "Banco de trabajo, forja y hierro"
+  },
+  "tw.stations.text": {
+   "en": "Better things need a station. Build a workbench and stand near it: its recipes, such as spears, clothes and boats, appear in your bag. Iron is a long road: a charcoal clamp, a bloomery and a forge turn ore into tools and weapons.",
+   "es": "Lo mejor necesita una estación. Construye un banco de trabajo y quédate cerca: sus recetas, como lanzas, ropa y barcos, aparecen en tu bolsa. El hierro es un camino largo: una carbonera, un horno de reducción y una fragua convierten el mineral en herramientas y armas."
+  },
+  "tw.together": {
+   "en": "Playing together",
+   "es": "Jugar juntos"
+  },
+  "tw.together.text": {
+   "en": "Utmark can be played with friends: tick “Open to friends” when you make or open a world, or join another's from Play together. The pause menu shows the address to give them. Everyone keeps their own character in a shared world.",
+   "es": "Utmark se puede jugar con amigos: marca «Abierta a amigos» al crear o abrir una partida, o entra en la de otro desde Jugar juntos. El menú de pausa muestra la dirección que hay que darles. Cada uno conserva su personaje en un mundo compartido."
+  },
+  "tw.vitals": {
+   "en": "Health, hunger and thirst",
+   "es": "Salud, hambre y sed"
+  },
+  "tw.vitals.text": {
+   "en": "Bottom left are your health, stamina, hunger, warmth and thirst. Health comes back slowly while you are fed and watered; an empty belly or a dry throat slowly hurts you. Eat, drink and rest by a fire to heal faster.",
+   "es": "Abajo a la izquierda están tu salud, tu aguante, el hambre, el calor y la sed. La salud vuelve poco a poco si estás comido y bebido; con el estómago vacío o la garganta seca vas perdiendo vida. Come, bebe y descansa junto al fuego para curarte antes."
+  },
+  "tw.water": {
+   "en": "Water and thirst",
+   "es": "El agua y la sed"
+  },
+  "tw.water.goal": {
+   "en": "Drink some water (or skip).",
+   "es": "Bebe agua (o sáltalo)."
+  },
+  "tw.water.text": {
+   "en": "Thirst wears you down like hunger. Stand at fresh water and press [{key:interact}] to drink. Unboiled, it upsets your stomach for a while, so boil it in a pot when you can. A flask carries water with you.",
+   "es": "La sed te desgasta como el hambre. Ponte junto a agua dulce y pulsa [{key:interact}] para beber. Sin hervir te revuelve el estómago un rato, así que hiérvela en una olla cuando puedas. Una cantimplora te la lleva contigo."
+  },
+  "tw.welcome": {
+   "en": "Welcome to the tutorial",
+   "es": "Bienvenido al tutorial"
+  },
+  "tw.welcome.text": {
+   "en": "Each card explains one thing and usually asks you to do it once. This is a world apart: nothing that happens here touches your other games, so try everything without fear.",
+   "es": "Cada tarjeta explica una cosa y casi siempre te pide hacerla una vez. Este es un mundo aparte: lo que te pase aquí no toca tus otras partidas, así que pruébalo todo sin miedo."
+  },
+  "tw.year_wheel": {
+   "en": "The year wheel",
+   "es": "La rueda del año"
+  },
+  "tw.year_wheel.goal": {
+   "en": "Open the year wheel.",
+   "es": "Abre la rueda del año."
+  },
+  "tw.year_wheel.text": {
+   "en": "[{key:year}] opens the year wheel: the seasons round a circle, today marked, and every festival of the year. Use it to plan what to sow before winter, when to be near a settlement for a feast and which nights are dangerous.",
+   "es": "[{key:year}] abre la rueda del año: las estaciones en un círculo, el día de hoy marcado y cada fiesta del año. Úsala para planear qué sembrar antes del invierno, cuándo estar cerca de un asentamiento para un banquete y qué noches son peligrosas."
+  },
+  "ui.chest.barrel_cellar": {
+   "en": "In a cool cellar: food in this barrel keeps four times as long.",
+   "es": "En una bodega fresca: en este tonel la comida dura cuatro veces más."
+  },
+  "ui.chest.barrel_open": {
+   "en": "In the open: food in this barrel keeps more than half as long again. A roof over it helps.",
+   "es": "A la intemperie: en este tonel la comida dura algo más de la mitad más. Un techo encima ayuda."
+  },
+  "ui.chest.barrel_roofed": {
+   "en": "Under a roof: food in this barrel keeps twice as long. In a covered pit a metre deep it does better still.",
+   "es": "Bajo techo: en este tonel la comida dura el doble. Cubierto y hundido un metro en la tierra, todavía más."
+  },
+  "ui.chest.help": {
+   "en": "Click a stack, then a slot, to move it between bag and chest (Shift: half). Right click: take or put in as many as you choose. Things in chests within 4 m count for crafting, building and cooking.",
+   "es": "Pulsa un montón y luego una casilla para moverlo entre la bolsa y el arcón (Mayús: la mitad). Clic derecho: saca o guarda la cantidad que quieras. Lo que hay en arcones a menos de 4 m cuenta para fabricar, construir y cocinar."
+  },
+  "ui.chest.keep_cellar": {
+   "en": "In a cool cellar: food keeps two and a half times as long.",
+   "es": "En una bodega fresca: la comida dura dos veces y media lo normal."
+  },
+  "ui.chest.keep_open": {
+   "en": "In the open: food keeps no longer here than in a bag. A roof over the chest helps.",
+   "es": "A la intemperie: aquí la comida dura lo mismo que en la bolsa. Un techo sobre el arcón ayuda."
+  },
+  "ui.chest.keep_roofed": {
+   "en": "Under a roof: food keeps a quarter longer. A covered chest dug a metre into the ground does better.",
+   "es": "Bajo techo: la comida dura una cuarta parte más. Un arcón cubierto y hundido un metro en la tierra conserva mejor."
+  },
+  "ui.chest.name": {
+   "en": "Name",
+   "es": "Nombre"
+  },
+  "ui.chest.near": {
+   "en": "in chests at hand",
+   "es": "en arcones cercanos"
+  },
+  "ui.chest.none": {
+   "en": "No chest within reach.",
+   "es": "No hay ningún arcón a tu alcance."
+  },
+  "ui.chest.rename": {
+   "en": "Rename",
+   "es": "Renombrar"
+  },
+  "ui.chest.store": {
+   "en": "Store matching",
+   "es": "Guardar iguales"
+  },
+  "ui.chest.take_all": {
+   "en": "Take all",
+   "es": "Cogerlo todo"
+  },
+  "ui.chest.title": {
+   "en": "Chest",
+   "es": "Arcón"
+  },
+  "ui.chest.use.0": {
+   "en": "For: anything",
+   "es": "Para: cualquier cosa"
+  },
+  "ui.chest.use.1": {
+   "en": "For: me only (hired hands leave it alone)",
+   "es": "Para: solo yo (los jornaleros no lo tocan)"
+  },
+  "ui.chest.use.2": {
+   "en": "For: wood (hired hands put it here)",
+   "es": "Para: leña y madera (los jornaleros la dejan aquí)"
+  },
+  "ui.chest.use.3": {
+   "en": "For: food (hired hands put it here)",
+   "es": "Para: comida (los jornaleros la dejan aquí)"
+  },
+  "ui.chest.use.4": {
+   "en": "For: stone and ore (hired hands put it here)",
+   "es": "Para: piedra y mineral (los jornaleros lo dejan aquí)"
+  },
+  "ui.controls.auto_forward": {
+   "en": "Auto-forward",
+   "es": "Autoavance"
+  },
+  "ui.controls.back": {
+   "en": "Walk back",
+   "es": "Retroceder"
+  },
+  "ui.controls.bound": {
+   "en": "{action}: {key}",
+   "es": "{action}: {key}"
+  },
+  "ui.controls.build_mode": {
+   "en": "Build catalogue",
+   "es": "Catálogo de construcción"
+  },
+  "ui.controls.camera_view": {
+   "en": "Third / first person view",
+   "es": "Vista en tercera / primera persona"
+  },
+  "ui.controls.cancelled": {
+   "en": "No change.",
+   "es": "Sin cambios."
+  },
+  "ui.controls.chat": {
+   "en": "Open the chat",
+   "es": "Abrir el chat"
+  },
+  "ui.controls.crouch": {
+   "en": "Crouch",
+   "es": "Agacharse"
+  },
+  "ui.controls.descend": {
+   "en": "Spring aside, fly down",
+   "es": "Apartarse, bajar en vuelo"
+  },
+  "ui.controls.forward": {
+   "en": "Walk forward",
+   "es": "Avanzar"
+  },
+  "ui.controls.free_fly": {
+   "en": "Photo mode",
+   "es": "Modo foto"
+  },
+  "ui.controls.free_look": {
+   "en": "Free look (hold: orbit the camera)",
+   "es": "Mirada libre (mantener: orbitar la cámara)"
+  },
+  "ui.controls.gestures": {
+   "en": "Gestures",
+   "es": "Gestos"
+  },
+  "ui.controls.group.build": {
+   "en": "Building and terrain",
+   "es": "Construcción y terreno"
+  },
+  "ui.controls.group.debug": {
+   "en": "Debug",
+   "es": "Depuración"
+  },
+  "ui.controls.group.hands": {
+   "en": "Hands and tools",
+   "es": "Manos y herramientas"
+  },
+  "ui.controls.group.hotbar": {
+   "en": "Hotbar",
+   "es": "Barra rápida"
+  },
+  "ui.controls.group.move": {
+   "en": "Moving",
+   "es": "Moverse"
+  },
+  "ui.controls.group.social": {
+   "en": "Together",
+   "es": "Juntos"
+  },
+  "ui.controls.group.system": {
+   "en": "Game",
+   "es": "Juego"
+  },
+  "ui.controls.history": {
+   "en": "Notifications",
+   "es": "Notificaciones"
+  },
+  "ui.controls.interact": {
+   "en": "Gather, pick up, use",
+   "es": "Recoger, coger, usar"
+  },
+  "ui.controls.inventory": {
+   "en": "Pack and crafting",
+   "es": "Morral y fabricación"
+  },
+  "ui.controls.journal": {
+   "en": "Journal",
+   "es": "Diario"
+  },
+  "ui.controls.jump": {
+   "en": "Jump, fly up",
+   "es": "Saltar, subir en vuelo"
+  },
+  "ui.controls.left": {
+   "en": "Step left",
+   "es": "Paso a la izquierda"
+  },
+  "ui.controls.map": {
+   "en": "Map",
+   "es": "Mapa"
+  },
+  "ui.controls.notices_hold": {
+   "en": "Keep notices on screen (hold)",
+   "es": "Mantener los avisos en pantalla (mantener)"
+  },
+  "ui.controls.orders": {
+   "en": "Orders",
+   "es": "Órdenes"
+  },
+  "ui.controls.players": {
+   "en": "Player list (hold)",
+   "es": "Lista de jugadores (mantener)"
+  },
+  "ui.controls.playtest_mark": {
+   "en": "Mark playtest issue",
+   "es": "Marcar incidencia de prueba"
+  },
+  "ui.controls.press": {
+   "en": "Press a key or mouse button for “{action}” · Esc cancels",
+   "es": "Pulsa una tecla o un botón del ratón para «{action}» · Esc cancela"
+  },
+  "ui.controls.primary": {
+   "en": "Use what is in hand: strike, chop, place, shape",
+   "es": "Usar lo que tienes en la mano: golpear, talar, colocar, moldear"
+  },
+  "ui.controls.progression": {
+   "en": "Progression",
+   "es": "Progresión"
+  },
+  "ui.controls.quests": {
+   "en": "Quests",
+   "es": "Misiones"
+  },
+  "ui.controls.quick_eat": {
+   "en": "Eat the first food",
+   "es": "Comer el primer alimento"
+  },
+  "ui.controls.refused": {
+   "en": "That key stays with the menus. Press another, or Esc.",
+   "es": "Esa tecla es de los menús. Pulsa otra, o Esc."
+  },
+  "ui.controls.reset": {
+   "en": "Reset",
+   "es": "Restaurar"
+  },
+  "ui.controls.reset_all": {
+   "en": "Reset all to defaults",
+   "es": "Restaurar todas"
+  },
+  "ui.controls.reset_done": {
+   "en": "Every key is back to its default.",
+   "es": "Todas las teclas vuelven a su valor original."
+  },
+  "ui.controls.right": {
+   "en": "Step right",
+   "es": "Paso a la derecha"
+  },
+  "ui.controls.rotate": {
+   "en": "Turn the piece",
+   "es": "Girar la pieza"
+  },
+  "ui.controls.screenshot": {
+   "en": "Take a screenshot",
+   "es": "Hacer una captura de pantalla"
+  },
+  "ui.controls.secondary": {
+   "en": "Tool alternate",
+   "es": "Alternativa de la herramienta"
+  },
+  "ui.controls.sit": {
+   "en": "Sit down",
+   "es": "Sentarse"
+  },
+  "ui.controls.slot_1": {
+   "en": "Slot 1",
+   "es": "Casilla 1"
+  },
+  "ui.controls.slot_10": {
+   "en": "Slot 10",
+   "es": "Casilla 10"
+  },
+  "ui.controls.slot_2": {
+   "en": "Slot 2",
+   "es": "Casilla 2"
+  },
+  "ui.controls.slot_3": {
+   "en": "Slot 3",
+   "es": "Casilla 3"
+  },
+  "ui.controls.slot_4": {
+   "en": "Slot 4",
+   "es": "Casilla 4"
+  },
+  "ui.controls.slot_5": {
+   "en": "Slot 5",
+   "es": "Casilla 5"
+  },
+  "ui.controls.slot_6": {
+   "en": "Slot 6",
+   "es": "Casilla 6"
+  },
+  "ui.controls.slot_7": {
+   "en": "Slot 7",
+   "es": "Casilla 7"
+  },
+  "ui.controls.slot_8": {
+   "en": "Slot 8",
+   "es": "Casilla 8"
+  },
+  "ui.controls.slot_9": {
+   "en": "Slot 9",
+   "es": "Casilla 9"
+  },
+  "ui.controls.sprint": {
+   "en": "Run",
+   "es": "Correr"
+  },
+  "ui.controls.swapped": {
+   "en": "{action}: {key} · it was on {other}, which now uses {other_key}",
+   "es": "{action}: {key} · estaba en {other}, que ahora usa {other_key}"
+  },
+  "ui.controls.take_down": {
+   "en": "Take a piece down",
+   "es": "Desmontar una pieza"
+  },
+  "ui.controls.title": {
+   "en": "Key bindings",
+   "es": "Asignar teclas"
+  },
+  "ui.controls.tool_cycle": {
+   "en": "Terrain tool: take it, next brush, put it away",
+   "es": "Herramienta de terreno: tomarla, siguiente pincel, guardarla"
+  },
+  "ui.controls.tutorial_back": {
+   "en": "Tutorial: previous lesson",
+   "es": "Tutorial: lección anterior"
+  },
+  "ui.controls.tutorial_next": {
+   "en": "Tutorial: next lesson",
+   "es": "Tutorial: lección siguiente"
+  },
+  "ui.controls.waiting": {
+   "en": "press a key…",
+   "es": "pulsa una tecla…"
+  },
+  "ui.controls.walk_toggle": {
+   "en": "Walk",
+   "es": "Caminar"
+  },
+  "ui.controls.weapon_cycle": {
+   "en": "Draw or change weapon",
+   "es": "Desenvainar o cambiar de arma"
+  },
+  "ui.controls.year": {
+   "en": "Year wheel",
+   "es": "Rueda del año"
+  },
+  "ui.cook.boil_needs": {
+   "en": "untreated water in a flask",
+   "es": "agua sin tratar en una cantimplora"
+  },
+  "ui.cook.burns_in": {
+   "en": "Burns in {s} s!",
+   "es": "¡Se quema en {s} s!"
+  },
+  "ui.cook.burnt": {
+   "en": "Burnt",
+   "es": "Quemado"
+  },
+  "ui.cook.busy": {
+   "en": "its place is in use",
+   "es": "su sitio está ocupado"
+  },
+  "ui.cook.cook": {
+   "en": "Cook",
+   "es": "Cocinar"
+  },
+  "ui.cook.cooking": {
+   "en": "Cooking",
+   "es": "Cocinando"
+  },
+  "ui.cook.dishes": {
+   "en": "Dishes",
+   "es": "Platos"
+  },
+  "ui.cook.done_in": {
+   "en": "Done in {s} s",
+   "es": "Listo en {s} s"
+  },
+  "ui.cook.empty": {
+   "en": "Empty",
+   "es": "Vacío"
+  },
+  "ui.cook.fire_out": {
+   "en": "The fire is out: cooking waits",
+   "es": "El fuego está apagado: la comida espera"
+  },
+  "ui.cook.hang_pot": {
+   "en": "Hang pot",
+   "es": "Colgar olla"
+  },
+  "ui.cook.needs_pot": {
+   "en": "needs a hung pot",
+   "es": "necesita una olla colgada"
+  },
+  "ui.cook.no_fire": {
+   "en": "No fire within reach.",
+   "es": "No hay ningún fuego a tu alcance."
+  },
+  "ui.cook.no_pot": {
+   "en": "No pot hangs here",
+   "es": "No hay olla colgada"
+  },
+  "ui.cook.pot": {
+   "en": "Pot",
+   "es": "Olla"
+  },
+  "ui.cook.ready": {
+   "en": "Ready",
+   "es": "Listo"
+  },
+  "ui.cook.sea_far": {
+   "en": "a fire by the sea",
+   "es": "un fuego junto al mar"
+  },
+  "ui.cook.sea_near": {
+   "en": "sea water at hand",
+   "es": "agua de mar a mano"
+  },
+  "ui.cook.spit": {
+   "en": "Spit",
+   "es": "Espetón"
+  },
+  "ui.cook.take": {
+   "en": "Take off",
+   "es": "Retirar"
+  },
+  "ui.cook.take_pot": {
+   "en": "Take pot",
+   "es": "Coger olla"
+  },
+  "ui.cook.title": {
+   "en": "Fire",
+   "es": "Fuego"
+  },
+  "ui.cook.water": {
+   "en": "{n} water",
+   "es": "{n} de agua"
+  },
+  "ui.cook.water_near": {
+   "en": "water at hand",
+   "es": "agua a mano"
+  },
+  "ui.craft.bad_runs": {
+   "en": "Choose between one and eight runs.",
+   "es": "Elige entre una y ocho tandas."
+  },
+  "ui.craft.blocked": {
+   "en": "No room",
+   "es": "Sin sitio"
+  },
+  "ui.craft.button": {
+   "en": "Craft",
+   "es": "Fabricar"
+  },
+  "ui.craft.filter_craftable": {
+   "en": "Craftable",
+   "es": "Fabricables"
+  },
+  "ui.craft.filter_favorites": {
+   "en": "◇ Favorites",
+   "es": "◇ Favoritas"
+  },
+  "ui.craft.max": {
+   "en": "Max",
+   "es": "Máx."
+  },
+  "ui.craft.missing": {
+   "en": "Missing",
+   "es": "Falta"
+  },
+  "ui.craft.pick_visible": {
+   "en": "Select a recipe from the results.",
+   "es": "Elige una receta de los resultados."
+  },
+  "ui.craft.queue": {
+   "en": "Under way",
+   "es": "En curso"
+  },
+  "ui.craft.queue_empty": {
+   "en": "Nothing under way.",
+   "es": "Nada en curso."
+  },
+  "ui.craft.queue_full": {
+   "en": "Queue full",
+   "es": "Cola llena"
+  },
+  "ui.craft.runs": {
+   "en": "Runs",
+   "es": "Tandas"
+  },
+  "ui.craft.search": {
+   "en": "Find recipes",
+   "es": "Buscar recetas"
+  },
+  "ui.craft.search_empty": {
+   "en": "No matching recipes",
+   "es": "Ninguna receta coincide"
+  },
+  "ui.craft.seconds": {
+   "en": "s",
+   "es": "s"
+  },
+  "ui.craft.stand_in.striker": {
+   "en": "Lit with the fire striker",
+   "es": "Se enciende con el eslabón"
+  },
+  "ui.craft.station.fire": {
+   "en": "Needs a fire",
+   "es": "Necesita un fuego"
+  },
+  "ui.craft.station.forge": {
+   "en": "Needs a forge",
+   "es": "Necesita una fragua"
+  },
+  "ui.craft.station.workbench": {
+   "en": "Needs a workbench",
+   "es": "Usa un banco de trabajo"
+  },
+  "ui.craft.title": {
+   "en": "Crafting",
+   "es": "Fabricación"
+  },
+  "ui.craft.toggle_favorite": {
+   "en": "Toggle recipe favorite",
+   "es": "Marcar o desmarcar como favorita"
+  },
+  "ui.craft.toggle_goal": {
+   "en": "Mark or unmark as the goal",
+   "es": "Marcar o desmarcar como objetivo"
+  },
+  "ui.craft.waiting": {
+   "en": "Waiting",
+   "es": "En espera"
+  },
+  "ui.help.back": {
+   "en": "Back",
+   "es": "Volver"
+  },
+  "ui.help.build": {
+   "en": "Building",
+   "es": "Construcción"
+  },
+  "ui.help.build.piece.keys": {
+   "en": "{key:slot_1}–{key:slot_9}, {key:slot_10}",
+   "es": "{key:slot_1}–{key:slot_9}, {key:slot_10}"
+  },
+  "ui.help.build.piece.text": {
+   "en": "Quick selection while building. Press the selected key again to turn the page.",
+   "es": "Acceso rápido al construir. Pulsa de nuevo la tecla seleccionada para pasar de página."
+  },
+  "ui.help.build.place.keys": {
+   "en": "{key:primary}",
+   "es": "{key:primary}"
+  },
+  "ui.help.build.place.text": {
+   "en": "Place the piece",
+   "es": "Colocar la pieza"
+  },
+  "ui.help.build.rotate.keys": {
+   "en": "{key:rotate} or wheel",
+   "es": "{key:rotate} o rueda"
+  },
+  "ui.help.build.rotate.text": {
+   "en": "Rotate the piece ({key:rotate} a quarter turn, wheel in small steps)",
+   "es": "Girar la pieza ({key:rotate} un cuarto de vuelta, la rueda a pasos pequeños)"
+  },
+  "ui.help.build.take_down.keys": {
+   "en": "{key:take_down}",
+   "es": "{key:take_down}"
+  },
+  "ui.help.build.take_down.text": {
+   "en": "Take down the piece you are aiming at",
+   "es": "Desmontar la pieza a la que apuntas"
+  },
+  "ui.help.build.toggle.keys": {
+   "en": "{key:build_mode}",
+   "es": "{key:build_mode}"
+  },
+  "ui.help.build.toggle.text": {
+   "en": "Open or close the build catalogue",
+   "es": "Abrir o cerrar el catálogo de construcción"
+  },
+  "ui.help.combat": {
+   "en": "Combat",
+   "es": "Combate"
+  },
+  "ui.help.combat.bow.keys": {
+   "en": "{key:primary} / {key:secondary}",
+   "es": "{key:primary} / {key:secondary}"
+  },
+  "ui.help.combat.bow.text": {
+   "en": "With a bow: hold to draw, let go to loose; the other button changes the arrow",
+   "es": "Con un arco: mantén para tensar, suelta para disparar; el otro botón cambia de flecha"
+  },
+  "ui.help.combat.draw.keys": {
+   "en": "{key:weapon_cycle}",
+   "es": "{key:weapon_cycle}"
+  },
+  "ui.help.combat.draw.text": {
+   "en": "Combat mode; again to cycle weapons",
+   "es": "Modo combate; otra vez para cambiar de arma"
+  },
+  "ui.help.combat.leave.keys": {
+   "en": "{key:tool_cycle}, {key:build_mode} or a slot without a weapon",
+   "es": "{key:tool_cycle}, {key:build_mode} o una casilla sin arma"
+  },
+  "ui.help.combat.leave.text": {
+   "en": "Leave combat mode",
+   "es": "Salir del modo combate"
+  },
+  "ui.help.combat.strike.keys": {
+   "en": "{key:primary}",
+   "es": "{key:primary}"
+  },
+  "ui.help.combat.strike.text": {
+   "en": "Strike",
+   "es": "Golpear"
+  },
+  "ui.help.help": {
+   "en": "Help",
+   "es": "Ayuda"
+  },
+  "ui.help.help.free_fly.keys": {
+   "en": "{key:free_fly}",
+   "es": "{key:free_fly}"
+  },
+  "ui.help.help.free_fly.text": {
+   "en": "Photo mode: a free camera, the wheel zooms, the HUD leaves the picture",
+   "es": "Modo foto: cámara libre, la rueda hace zoom, el HUD sale de la imagen"
+  },
+  "ui.help.help.keys.keys": {
+   "en": "Settings",
+   "es": "Ajustes"
+  },
+  "ui.help.help.keys.text": {
+   "en": "Key bindings: change any key above",
+   "es": "Asignar teclas: cambia cualquier tecla de esta lista"
+  },
+  "ui.help.help.toggle.keys": {
+   "en": "F1",
+   "es": "F1"
+  },
+  "ui.help.help.toggle.text": {
+   "en": "Show or hide this list",
+   "es": "Mostrar u ocultar esta lista"
+  },
+  "ui.help.interact": {
+   "en": "Hands and food",
+   "es": "Manos y comida"
+  },
+  "ui.help.interact.cast.keys": {
+   "en": "{key:primary} / {key:secondary}",
+   "es": "{key:primary} / {key:secondary}"
+  },
+  "ui.help.interact.cast.text": {
+   "en": "Rod in hand, aim at deep water. Cast or change bait.",
+   "es": "Con la caña, apunta al agua profunda. Lanza o cambia el cebo."
+  },
+  "ui.help.interact.empty.keys": {
+   "en": "The hotbar key of what is in hand",
+   "es": "La tecla de la barra de lo que tienes en la mano"
+  },
+  "ui.help.interact.empty.text": {
+   "en": "Put it away: an empty hand",
+   "es": "Guardarlo: la mano vacía"
+  },
+  "ui.help.interact.fell.keys": {
+   "en": "{key:primary}",
+   "es": "{key:primary}"
+  },
+  "ui.help.interact.fell.text": {
+   "en": "With an axe in hand: chop the tree or trunk you aim at",
+   "es": "Con un hacha en la mano: talar el árbol o el tronco al que apuntas"
+  },
+  "ui.help.interact.garden.keys": {
+   "en": "{key:interact}",
+   "es": "{key:interact}"
+  },
+  "ui.help.interact.garden.text": {
+   "en": "Bring seeds to a garden plot. Return when the crop is ready.",
+   "es": "Lleva semillas al huerto. Vuelve cuando madure la cosecha."
+  },
+  "ui.help.interact.gather.keys": {
+   "en": "{key:interact}",
+   "es": "{key:interact}"
+  },
+  "ui.help.interact.gather.text": {
+   "en": "Gather, pick up a pile, butcher a corpse, add fuel to a fire, repair",
+   "es": "Recoger, coger un montón, despiezar un cadáver, echar leña al fuego, reparar"
+  },
+  "ui.help.interact.quick_eat.keys": {
+   "en": "{key:quick_eat}",
+   "es": "{key:quick_eat}"
+  },
+  "ui.help.interact.quick_eat.text": {
+   "en": "Quick-eat the first food in your pack",
+   "es": "Comer al instante el primer alimento del morral"
+  },
+  "ui.help.interact.reel.keys": {
+   "en": "{key:primary}",
+   "es": "{key:primary}"
+  },
+  "ui.help.interact.reel.text": {
+   "en": "Strike as the float sinks. Hold to reel, release when tension is high.",
+   "es": "Tira al hundirse el corcho. Mantén para recoger y suelta si hay mucha tensión."
+  },
+  "ui.help.interact.strike.keys": {
+   "en": "{key:primary}",
+   "es": "{key:primary}"
+  },
+  "ui.help.interact.strike.text": {
+   "en": "With a maul in hand: strike the rock you aim at until it breaks",
+   "es": "Con un mazo en la mano: picar la roca a la que apuntas hasta partirla"
+  },
+  "ui.help.interact.water.keys": {
+   "en": "{key:interact}",
+   "es": "{key:interact}"
+  },
+  "ui.help.interact.water.text": {
+   "en": "Find fresh water. Fill your flask before a long trip.",
+   "es": "Busca agua dulce y llena la cantimplora antes de un viaje largo."
+  },
+  "ui.help.inventory": {
+   "en": "Pack",
+   "es": "Morral"
+  },
+  "ui.help.inventory.hotbar.keys": {
+   "en": "{key:slot_1} - {key:slot_9}, {key:slot_10}",
+   "es": "{key:slot_1} - {key:slot_9}, {key:slot_10}"
+  },
+  "ui.help.inventory.hotbar.text": {
+   "en": "Hotbar slot: takes a weapon or a tool in hand, anything else empties it; the same key again puts it away",
+   "es": "Casilla de la barra: toma en la mano un arma o una herramienta, cualquier otra cosa la vacía; la misma tecla otra vez la guarda"
+  },
+  "ui.help.inventory.open.keys": {
+   "en": "{key:inventory}",
+   "es": "{key:inventory}"
+  },
+  "ui.help.inventory.open.text": {
+   "en": "Open or close the pack and crafting",
+   "es": "Abrir o cerrar el morral y la fabricación"
+  },
+  "ui.help.inventory.use.keys": {
+   "en": "Right click",
+   "es": "Clic derecho"
+  },
+  "ui.help.inventory.use.text": {
+   "en": "Open the actions for an item",
+   "es": "Abrir las acciones de un objeto"
+  },
+  "ui.help.map": {
+   "en": "Map",
+   "es": "Mapa"
+  },
+  "ui.help.map.open.keys": {
+   "en": "{key:map}",
+   "es": "{key:map}"
+  },
+  "ui.help.map.open.text": {
+   "en": "Open or close the world map: drag, wheel, right click for a pin",
+   "es": "Abrir o cerrar el mapa del mundo: arrastra, rueda, clic derecho para un marcador"
+  },
+  "ui.help.map.year.keys": {
+   "en": "{key:year}",
+   "es": "{key:year}"
+  },
+  "ui.help.map.year.text": {
+   "en": "Open or close the year wheel: the days, the seasons and the festivals",
+   "es": "Abrir o cerrar la rueda del año: los días, las estaciones y las fiestas"
+  },
+  "ui.help.move": {
+   "en": "Moving and looking",
+   "es": "Moverse y mirar"
+  },
+  "ui.help.move.descend.keys": {
+   "en": "{key:descend}",
+   "es": "{key:descend}"
+  },
+  "ui.help.move.descend.text": {
+   "en": "Fly down (free camera, admin flight)",
+   "es": "Bajar en vuelo (cámara libre, vuelo de administrador)"
+  },
+  "ui.help.move.dodge.keys": {
+   "en": "{key:descend}",
+   "es": "{key:descend}"
+  },
+  "ui.help.move.dodge.text": {
+   "en": "Spring aside, the way you are moving, or back",
+   "es": "Apartarte de un salto, hacia donde te mueves, o hacia atrás"
+  },
+  "ui.help.move.freelook.keys": {
+   "en": "{key:free_look} / Mouse 3",
+   "es": "{key:free_look} / Ratón 3"
+  },
+  "ui.help.move.freelook.text": {
+   "en": "Hold: orbit the camera in third person without turning the body",
+   "es": "Mantener: orbita la cámara en tercera persona sin girar el cuerpo"
+  },
+  "ui.help.move.jump.keys": {
+   "en": "{key:jump}",
+   "es": "{key:jump}"
+  },
+  "ui.help.move.jump.text": {
+   "en": "Jump",
+   "es": "Saltar"
+  },
+  "ui.help.move.look.keys": {
+   "en": "Mouse",
+   "es": "Ratón"
+  },
+  "ui.help.move.look.text": {
+   "en": "Look around; a left click captures the mouse, Esc frees it",
+   "es": "Mirar alrededor; un clic izquierdo captura el ratón, Esc lo libera"
+  },
+  "ui.help.move.run.keys": {
+   "en": "{key:sprint}",
+   "es": "{key:sprint}"
+  },
+  "ui.help.move.run.text": {
+   "en": "Run",
+   "es": "Correr"
+  },
+  "ui.help.move.view.keys": {
+   "en": "{key:camera_view}",
+   "es": "{key:camera_view}"
+  },
+  "ui.help.move.view.text": {
+   "en": "Third-person or first-person view",
+   "es": "Vista en tercera o en primera persona"
+  },
+  "ui.help.move.walk.keys": {
+   "en": "{key:forward} {key:left} {key:back} {key:right}",
+   "es": "{key:forward} {key:left} {key:back} {key:right}"
+  },
+  "ui.help.move.walk.text": {
+   "en": "Walk",
+   "es": "Caminar"
+  },
+  "ui.help.move.zoom.keys": {
+   "en": "Mouse wheel",
+   "es": "Rueda del ratón"
+  },
+  "ui.help.move.zoom.text": {
+   "en": "Camera distance (third person; Alt + wheel sizes the terrain brush)",
+   "es": "Distancia de la cámara (tercera persona; Alt + rueda cambia el pincel del terreno)"
+  },
+  "ui.help.progress": {
+   "en": "Progression",
+   "es": "Progresión"
+  },
+  "ui.help.progress.history.keys": {
+   "en": "{key:history}",
+   "es": "{key:history}"
+  },
+  "ui.help.progress.history.text": {
+   "en": "Review recent notifications",
+   "es": "Revisar notificaciones recientes"
+  },
+  "ui.help.progress.journal.keys": {
+   "en": "{key:journal}",
+   "es": "{key:journal}"
+  },
+  "ui.help.progress.journal.text": {
+   "en": "Read field notes and new discoveries",
+   "es": "Consultar el diario y nuevos descubrimientos"
+  },
+  "ui.help.progress.mark.keys": {
+   "en": "{key:playtest_mark}",
+   "es": "{key:playtest_mark}"
+  },
+  "ui.help.progress.mark.text": {
+   "en": "Mark a problem during a local playtest. Enable it under Notices.",
+   "es": "Marca una incidencia durante una prueba local. Actívala en Avisos."
+  },
+  "ui.help.progress.open.keys": {
+   "en": "{key:progression}",
+   "es": "{key:progression}"
+  },
+  "ui.help.progress.open.text": {
+   "en": "Find the steps to a goal and track it on the HUD",
+   "es": "Consultar los pasos de un objetivo y seguirlo en pantalla"
+  },
+  "ui.help.progress.quests.keys": {
+   "en": "{key:quests}",
+   "es": "{key:quests}"
+  },
+  "ui.help.progress.quests.text": {
+   "en": "Follow sagas, check promises and claim rewards",
+   "es": "Seguir sagas, consultar promesas y recoger recompensas"
+  },
+  "ui.help.social": {
+   "en": "Together",
+   "es": "Juntos"
+  },
+  "ui.help.social.chat.keys": {
+   "en": "{key:chat}",
+   "es": "{key:chat}"
+  },
+  "ui.help.social.chat.text": {
+   "en": "Chat (co-op): type, Enter sends, /help for commands",
+   "es": "Chat (cooperativo): escribe, Intro envía, /ayuda para los comandos"
+  },
+  "ui.help.social.gestures.keys": {
+   "en": "{key:gestures}",
+   "es": "{key:gestures}"
+  },
+  "ui.help.social.gestures.text": {
+   "en": "Gestures: sit, wave, point, nod, shake head, stretch, dance, play the lyre (1–8 or click)",
+   "es": "Gestos: sentarse, saludar, señalar, asentir, negar, estirarse, bailar, tocar la lira (1–8 o clic)"
+  },
+  "ui.help.social.players.keys": {
+   "en": "{key:players}",
+   "es": "{key:players}"
+  },
+  "ui.help.social.players.text": {
+   "en": "Hold for the player list: ping, mute",
+   "es": "Mantener para la lista de jugadores: ping, silenciar"
+  },
+  "ui.help.terraform": {
+   "en": "Terraform tools",
+   "es": "Herramientas de terreno"
+  },
+  "ui.help.terraform.radius.keys": {
+   "en": "Mouse wheel (Alt + wheel in third person)",
+   "es": "Rueda del ratón (Alt + rueda en tercera persona)"
+  },
+  "ui.help.terraform.radius.text": {
+   "en": "Brush radius",
+   "es": "Radio del pincel"
+  },
+  "ui.help.terraform.tools.keys": {
+   "en": "{key:tool_cycle}",
+   "es": "{key:tool_cycle}"
+  },
+  "ui.help.terraform.tools.text": {
+   "en": "Take the terrain tool, then the next brush (dig, raise, flatten, smooth); after smooth it is put away",
+   "es": "Tomar la herramienta de terreno y luego el siguiente pincel (cavar, levantar, allanar, suavizar); tras suavizar se guarda"
+  },
+  "ui.help.terraform.use.keys": {
+   "en": "{key:primary} / {key:secondary}",
+   "es": "{key:primary} / {key:secondary}"
+  },
+  "ui.help.terraform.use.text": {
+   "en": "Use the tool / its alternative",
+   "es": "Usar la herramienta / su alternativa"
+  },
+  "ui.help.title": {
+   "en": "Controls",
+   "es": "Controles"
+  },
+  "ui.inv.category.food": {
+   "en": "Food",
+   "es": "Comida"
+  },
+  "ui.inv.category.light": {
+   "en": "Light",
+   "es": "Luz"
+  },
+  "ui.inv.category.material": {
+   "en": "Material",
+   "es": "Material"
+  },
+  "ui.inv.category.misc": {
+   "en": "Odds and ends",
+   "es": "Cosas sueltas"
+  },
+  "ui.inv.category.placeable": {
+   "en": "To place",
+   "es": "Para colocar"
+  },
+  "ui.inv.category.tool": {
+   "en": "Tool",
+   "es": "Herramienta"
+  },
+  "ui.inv.compare.brace": {
+   "en": "Damage when braced",
+   "es": "Daño apoyada"
+  },
+  "ui.inv.compare.chop": {
+   "en": "Felling work",
+   "es": "Trabajo de tala"
+  },
+  "ui.inv.compare.clear": {
+   "en": "Stop comparing",
+   "es": "Dejar de comparar"
+  },
+  "ui.inv.compare.damage": {
+   "en": "Melee damage",
+   "es": "Daño cuerpo a cuerpo"
+  },
+  "ui.inv.compare.dig": {
+   "en": "Digging work",
+   "es": "Trabajo de excavación"
+  },
+  "ui.inv.compare.footing": {
+   "en": "Sure footing",
+   "es": "Paso firme"
+  },
+  "ui.inv.compare.glide": {
+   "en": "Glide on snow",
+   "es": "Deslizamiento en nieve"
+  },
+  "ui.inv.compare.guard": {
+   "en": "Blow stopped",
+   "es": "Golpe detenido"
+  },
+  "ui.inv.compare.ice": {
+   "en": "Glide on ice",
+   "es": "Deslizamiento en hielo"
+  },
+  "ui.inv.compare.inspect": {
+   "en": "Focus another piece of equipment to compare.",
+   "es": "Selecciona otro objeto de equipo para compararlo."
+  },
+  "ui.inv.compare.mine": {
+   "en": "Mining work",
+   "es": "Trabajo de minería"
+  },
+  "ui.inv.compare.parry": {
+   "en": "Time to parry",
+   "es": "Tiempo para desviar"
+  },
+  "ui.inv.compare.protection": {
+   "en": "Protection",
+   "es": "Protección"
+  },
+  "ui.inv.compare.reach": {
+   "en": "Melee reach",
+   "es": "Alcance cuerpo a cuerpo"
+  },
+  "ui.inv.compare.stamina": {
+   "en": "Melee stamina",
+   "es": "Aguante por golpe"
+  },
+  "ui.inv.compare.surprise": {
+   "en": "Damage off its guard",
+   "es": "Daño por sorpresa"
+  },
+  "ui.inv.compare.title": {
+   "en": "Equipment",
+   "es": "Equipo"
+  },
+  "ui.inv.compare.uses": {
+   "en": "Uses left",
+   "es": "Usos restantes"
+  },
+  "ui.inv.compare.warmth": {
+   "en": "Dry warmth",
+   "es": "Abrigo en seco"
+  },
+  "ui.inv.context.cast": {
+   "en": "Cast for game (bilberries)",
+   "es": "Tirar por la caza (arándanos)"
+  },
+  "ui.inv.context.cast_bound": {
+   "en": "Cast both marks (bone and flatbread)",
+   "es": "Tirar las dos marcas (hueso y pan plano)"
+  },
+  "ui.inv.context.cast_dead": {
+   "en": "Cast for the dead (bone)",
+   "es": "Tirar por los muertos (hueso)"
+  },
+  "ui.inv.context.cast_road": {
+   "en": "Cast for the road (flatbread)",
+   "es": "Tirar por el camino (pan plano)"
+  },
+  "ui.inv.context.compare": {
+   "en": "Compare",
+   "es": "Comparar"
+  },
+  "ui.inv.context.cut_need": {
+   "en": "The need rune · level 6 · 2 silver",
+   "es": "Runa de necesidad · nivel 6 · 2 de plata"
+  },
+  "ui.inv.context.cut_sol": {
+   "en": "The sun's rune · level 10 · 2 silver",
+   "es": "Runa del sol · nivel 10 · 2 de plata"
+  },
+  "ui.inv.context.cut_tyr": {
+   "en": "Týr's rune · level 8 · 2 silver",
+   "es": "Runa de Týr · nivel 8 · 2 de plata"
+  },
+  "ui.inv.context.dress": {
+   "en": "Bind the wound",
+   "es": "Vendar la herida"
+  },
+  "ui.inv.context.drink": {
+   "en": "Drink",
+   "es": "Beber"
+  },
+  "ui.inv.context.eat": {
+   "en": "Eat",
+   "es": "Comer"
+  },
+  "ui.inv.context.empty_slot": {
+   "en": "Empty slot",
+   "es": "Hueco vacío"
+  },
+  "ui.inv.context.equip": {
+   "en": "Equip",
+   "es": "Equipar"
+  },
+  "ui.inv.context.hotbar": {
+   "en": "Move to hotbar",
+   "es": "Mover al acceso rápido"
+  },
+  "ui.inv.context.hotbar_full": {
+   "en": "The hotbar is full.",
+   "es": "El acceso rápido está lleno."
+  },
+  "ui.inv.context.paint": {
+   "en": "Paint…",
+   "es": "Pintar…"
+  },
+  "ui.inv.context.place": {
+   "en": "Place",
+   "es": "Colocar"
+  },
+  "ui.inv.context.put_away": {
+   "en": "Put away",
+   "es": "Guardar en el morral"
+  },
+  "ui.inv.context.reserve": {
+   "en": "Reserve slot for this item",
+   "es": "Reservar hueco para este objeto"
+  },
+  "ui.inv.context.reserve_recipe": {
+   "en": "Reserve slot for {item}",
+   "es": "Reservar hueco para {item}"
+  },
+  "ui.inv.context.store": {
+   "en": "Put in chest",
+   "es": "Guardar en el arcón"
+  },
+  "ui.inv.context.store_some": {
+   "en": "Put some in...",
+   "es": "Guardar una cantidad..."
+  },
+  "ui.inv.context.take": {
+   "en": "Take from chest",
+   "es": "Sacar del arcón"
+  },
+  "ui.inv.context.take_some": {
+   "en": "Take some...",
+   "es": "Sacar una cantidad..."
+  },
+  "ui.inv.context.unreserve": {
+   "en": "Remove reservation",
+   "es": "Quitar reserva"
+  },
+  "ui.inv.context.wear": {
+   "en": "Wear",
+   "es": "Ponerse"
+  },
+  "ui.inv.drop": {
+   "en": "Drop",
+   "es": "Soltar"
+  },
+  "ui.inv.drop.bad_quantity": {
+   "en": "Choose a quantity within the stack.",
+   "es": "Elige una cantidad disponible en la pila."
+  },
+  "ui.inv.drop.quantity": {
+   "en": "Units to drop",
+   "es": "Unidades que soltar"
+  },
+  "ui.inv.food_days": {
+   "en": "Keeps for {n} days",
+   "es": "Aguanta {n} días"
+  },
+  "ui.inv.food_hours": {
+   "en": "Keeps for {n} h",
+   "es": "Aguanta {n} h"
+  },
+  "ui.inv.food_soon": {
+   "en": "About to spoil",
+   "es": "A punto de estropearse"
+  },
+  "ui.inv.kg": {
+   "en": "kg",
+   "es": "kg"
+  },
+  "ui.inv.less": {
+   "en": "−",
+   "es": "−"
+  },
+  "ui.inv.life_left": {
+   "en": "Fades in {min} min",
+   "es": "Se desvanece en {min} min"
+  },
+  "ui.inv.life_left_soon": {
+   "en": "Fades in under a minute",
+   "es": "Se desvanece en menos de un minuto"
+  },
+  "ui.inv.more": {
+   "en": "+",
+   "es": "+"
+  },
+  "ui.inv.paint": {
+   "en": "Paint the shield",
+   "es": "Pintar el escudo"
+  },
+  "ui.inv.paint.bare": {
+   "en": "Scrape bare",
+   "es": "Raspar la pintura"
+  },
+  "ui.inv.paint.confirm": {
+   "en": "Paint",
+   "es": "Pintar"
+  },
+  "ui.inv.paint.field": {
+   "en": "Field",
+   "es": "Fondo"
+  },
+  "ui.inv.paint.figure": {
+   "en": "Figure",
+   "es": "Figura"
+  },
+  "ui.inv.paint.needs": {
+   "en": "It takes",
+   "es": "Hace falta"
+  },
+  "ui.inv.part_moved": {
+   "en": "Only {n} of {total} fit; the rest stays.",
+   "es": "Solo caben {n} de {total}; el resto se queda."
+  },
+  "ui.inv.quantity.choose": {
+   "en": "Some...",
+   "es": "Cantidad..."
+  },
+  "ui.inv.quantity.half": {
+   "en": "Half",
+   "es": "Mitad"
+  },
+  "ui.inv.quantity.weight": {
+   "en": "{kg} kg, {max} at most",
+   "es": "{kg} kg, {max} como mucho"
+  },
+  "ui.inv.salvage": {
+   "en": "Take apart",
+   "es": "Desmontar"
+  },
+  "ui.inv.salvage.all": {
+   "en": "All",
+   "es": "Todo"
+  },
+  "ui.inv.salvage.confirm": {
+   "en": "Confirm",
+   "es": "Confirmar"
+  },
+  "ui.inv.salvage.quantity": {
+   "en": "Quantity",
+   "es": "Cantidad"
+  },
+  "ui.inv.salvage.returns": {
+   "en": "Materials recovered",
+   "es": "Materiales recuperados"
+  },
+  "ui.inv.search": {
+   "en": "Find items",
+   "es": "Buscar objetos"
+  },
+  "ui.inv.search_empty": {
+   "en": "No matching items",
+   "es": "Ningún objeto coincide"
+  },
+  "ui.inv.sort": {
+   "en": "Sort",
+   "es": "Ordenar"
+  },
+  "ui.inv.sorted": {
+   "en": "Already in order.",
+   "es": "Ya está en orden."
+  },
+  "ui.inv.split": {
+   "en": "Split",
+   "es": "Separar"
+  },
+  "ui.inv.split.bad_quantity": {
+   "en": "Choose a quantity smaller than the stack.",
+   "es": "Elige una cantidad menor que la pila."
+  },
+  "ui.inv.split.quantity": {
+   "en": "Units to move",
+   "es": "Unidades que separar"
+  },
+  "ui.inv.store": {
+   "en": "Put in",
+   "es": "Guardar"
+  },
+  "ui.inv.store.bad_quantity": {
+   "en": "Choose from 1 to {max}: no more fit.",
+   "es": "Elige entre 1 y {max}: no caben más."
+  },
+  "ui.inv.store.quantity": {
+   "en": "Units to put in",
+   "es": "Unidades que guardar"
+  },
+  "ui.inv.take": {
+   "en": "Take",
+   "es": "Sacar"
+  },
+  "ui.inv.take.bad_quantity": {
+   "en": "Choose from 1 to {max}: you can carry no more.",
+   "es": "Elige entre 1 y {max}: no puedes cargar más."
+  },
+  "ui.inv.take.quantity": {
+   "en": "Units to take",
+   "es": "Unidades que sacar"
+  },
+  "ui.inv.title": {
+   "en": "Pack",
+   "es": "Morral"
+  },
+  "ui.inv.unit_weight": {
+   "en": "Weight",
+   "es": "Peso"
+  },
+  "ui.inv.weight": {
+   "en": "Load",
+   "es": "Carga"
+  },
+  "ui.needed.again": {
+   "en": "Look again",
+   "es": "Mirar otra vez"
+  },
+  "ui.needed.all": {
+   "en": "The host needs all of these, in these versions. Mods that only change how things look are never asked for: those are yours to choose.",
+   "es": "El anfitrión necesita todos estos, en estas versiones. Los mods que solo cambian el aspecto nunca se piden: esos los eliges tú."
+  },
+  "ui.needed.author": {
+   "en": "Made by",
+   "es": "Hecho por"
+  },
+  "ui.needed.can": {
+   "en": "Everything can be downloaded from the signed catalogue. Then the game joins.",
+   "es": "Todo se puede descargar del catálogo firmado. Después entrarás sin hacer nada más."
+  },
+  "ui.needed.cancel": {
+   "en": "Cancel",
+   "es": "Cancelar"
+  },
+  "ui.needed.cannot": {
+   "en": "What is missing is not in the catalogue. Ask the host for the files and add them from the launcher, in Mods.",
+   "es": "Lo que falta no está en el catálogo. Pide los archivos al anfitrión y añádelos desde el launcher, en Mods."
+  },
+  "ui.needed.cannot.other_files": {
+   "en": "Your copy of a mod has other files than the host's, and Utmark does not replace it by itself. Remove that version in the launcher, in Mods, and join again; or ask the host for the file.",
+   "es": "Tu copia de un mod tiene otros archivos que la del anfitrión, y Utmark no la cambia por su cuenta. Quita esa versión en el launcher, en Mods, y vuelve a entrar; o pide el archivo al anfitrión."
+  },
+  "ui.needed.cannot.unsafe": {
+   "en": "The catalogue withdrew one of these mods because it does harm. Utmark does not join with it. Tell the host.",
+   "es": "El catálogo ha retirado uno de estos mods porque hace daño. Utmark no entra con él. Avisa al anfitrión."
+  },
+  "ui.needed.changes": {
+   "en": "What it changes",
+   "es": "Qué cambia"
+  },
+  "ui.needed.changes.looks": {
+   "en": "Only how things look and sound",
+   "es": "Solo cómo se ven y suenan las cosas"
+  },
+  "ui.needed.changes.world": {
+   "en": "The world: everybody in the game needs it",
+   "es": "El mundo: lo necesitan todos los de la partida"
+  },
+  "ui.needed.dependencies": {
+   "en": "Dependencies",
+   "es": "Dependencias"
+  },
+  "ui.needed.fetch": {
+   "en": "Prepare profile and join",
+   "es": "Preparar perfil y entrar"
+  },
+  "ui.needed.files": {
+   "en": "Its files",
+   "es": "Sus archivos"
+  },
+  "ui.needed.files.both": {
+   "en": "yours {mine}…, the host's {theirs}…",
+   "es": "los tuyos {mine}…, los del anfitrión {theirs}…"
+  },
+  "ui.needed.from.community": {
+   "en": "Utmark's catalogue, made by the community",
+   "es": "Catálogo de Utmark, hecho por la comunidad"
+  },
+  "ui.needed.from.computer": {
+   "en": "Installed on this computer",
+   "es": "Instalado en este ordenador"
+  },
+  "ui.needed.from.nobody": {
+   "en": "Unknown: ask the host for the file",
+   "es": "No se sabe: pide el archivo al anfitrión"
+  },
+  "ui.needed.from.utmark": {
+   "en": "Utmark's catalogue, made by Utmark",
+   "es": "Catálogo de Utmark, hecho por Utmark"
+  },
+  "ui.needed.getting": {
+   "en": "Downloading {name}: {done} of {total}",
+   "es": "Descargando {name}: {done} de {total}"
+  },
+  "ui.needed.here": {
+   "en": "You have it",
+   "es": "Lo tienes"
+  },
+  "ui.needed.installed": {
+   "en": "Installed version",
+   "es": "Versión instalada"
+  },
+  "ui.needed.join": {
+   "en": "Use profile and join",
+   "es": "Usar perfil y entrar"
+  },
+  "ui.needed.left_out": {
+   "en": "Of yours, these do not go with the host's and stay out of this game: {mods}.",
+   "es": "De los tuyos, estos no encajan con los del anfitrión y se quedan fuera de esta partida: {mods}."
+  },
+  "ui.needed.licence": {
+   "en": "Licence",
+   "es": "Licencia"
+  },
+  "ui.needed.looking": {
+   "en": "Looking in the catalogue…",
+   "es": "Mirando en el catálogo…"
+  },
+  "ui.needed.no_catalog": {
+   "en": "There is no public catalogue of mods yet. Ask the host for the files and add them from the launcher, in Mods.",
+   "es": "Todavía no hay un catálogo público de mods. Pide los archivos al anfitrión y añádelos desde el launcher, en Mods."
+  },
+  "ui.needed.nowhere": {
+   "en": "Not in the catalogue",
+   "es": "No está en el catálogo"
+  },
+  "ui.needed.offered": {
+   "en": "To download",
+   "es": "Por descargar"
+  },
+  "ui.needed.origin": {
+   "en": "Where from",
+   "es": "De dónde sale"
+  },
+  "ui.needed.other_files": {
+   "en": "Yours is another",
+   "es": "El tuyo es otro"
+  },
+  "ui.needed.own": {
+   "en": "Your own profile stays as it is. What is chosen here is kept for this server alone.",
+   "es": "Tu propio perfil se queda como está. Lo que se elija aquí se guarda solo para este servidor."
+  },
+  "ui.needed.permissions": {
+   "en": "It may",
+   "es": "Puede"
+  },
+  "ui.needed.permissions.none": {
+   "en": "Only add content",
+   "es": "Solo añadir contenido"
+  },
+  "ui.needed.permissions.rules": {
+   "en": "Run season rules, closed in by the game",
+   "es": "Ejecutar reglas de temporada, encerradas por el juego"
+  },
+  "ui.needed.ready": {
+   "en": "Using this game’s profile will leave your own profile unchanged.",
+   "es": "Usar el perfil de esta partida no cambiará tu perfil personal."
+  },
+  "ui.needed.review": {
+   "en": "Review the mods",
+   "es": "Revisar modificaciones"
+  },
+  "ui.needed.review.less": {
+   "en": "Hide the details",
+   "es": "Ocultar los detalles"
+  },
+  "ui.needed.script": {
+   "en": "Its script",
+   "es": "Su programa"
+  },
+  "ui.needed.script.approved": {
+   "en": "You allow it already.",
+   "es": "Ya lo permites."
+  },
+  "ui.needed.script.client": {
+   "en": "Runs on your computer only, and changes what you see and hear.",
+   "es": "Funciona solo en tu ordenador y cambia lo que ves y oyes."
+  },
+  "ui.needed.script.may": {
+   "en": "The script may",
+   "es": "El programa puede"
+  },
+  "ui.needed.script.server": {
+   "en": "Runs on the host's computer.",
+   "es": "Funciona en el ordenador del anfitrión."
+  },
+  "ui.needed.script.shared": {
+   "en": "Runs on the host's computer and on yours.",
+   "es": "Funciona en el ordenador del anfitrión y en el tuyo."
+  },
+  "ui.needed.scripts.off": {
+   "en": "The scripts of these mods are off on your computer. Without them you join all the same, and may miss what they show and play. Press to allow what “Review the mods” lists.",
+   "es": "Los programas de estos mods están apagados en tu ordenador. Puedes entrar igual, pero quizá te pierdas lo que muestran y hacen sonar. Pulsa para permitir lo que dice «Revisar modificaciones»."
+  },
+  "ui.needed.scripts.on": {
+   "en": "You allow the scripts of these mods on your computer, with the permissions listed. Press to leave them off.",
+   "es": "Permites los programas de estos mods en tu ordenador, con los permisos indicados. Pulsa para dejarlos apagados."
+  },
+  "ui.needed.sum": {
+   "en": "The host plays with {count} mods.",
+   "es": "El anfitrión juega con {count} mods."
+  },
+  "ui.needed.sum.one": {
+   "en": "The host plays with one mod.",
+   "es": "El anfitrión juega con un mod."
+  },
+  "ui.needed.sum.size": {
+   "en": "{size} to download.",
+   "es": "Hay que descargar {size}."
+  },
+  "ui.needed.title": {
+   "en": "This game needs more content",
+   "es": "Esta partida requiere contenido adicional"
+  },
+  "ui.needed.trouble.busy": {
+   "en": "GitHub asks to wait a little. Try again in a while.",
+   "es": "GitHub pide esperar un poco. Inténtalo dentro de un rato."
+  },
+  "ui.needed.trouble.damaged": {
+   "en": "What arrived was damaged and was thrown away. Try again.",
+   "es": "Lo que ha llegado estaba dañado y se ha descartado. Inténtalo de nuevo."
+  },
+  "ui.needed.trouble.incompatible": {
+   "en": "These mods cannot be verified or used together in this game version. Ask the host to check the files and dependencies.",
+   "es": "No se pueden verificar estos mods o usarlos juntos en esta versión del juego. Pide al anfitrión que revise los archivos y las dependencias."
+  },
+  "ui.needed.trouble.no_space": {
+   "en": "There is not enough room on the disk. Nothing was installed.",
+   "es": "No hay sitio suficiente en el disco. No se ha instalado nada."
+  },
+  "ui.needed.trouble.offline": {
+   "en": "The catalogue does not answer. What was downloaded is kept: try again when there is a connection.",
+   "es": "El catálogo no responde. Lo descargado se conserva: inténtalo de nuevo cuando haya conexión."
+  },
+  "ui.needed.trouble.other": {
+   "en": "It could not be done, and nothing was changed. The game's log says why.",
+   "es": "No se ha podido hacer y no ha cambiado nada. El registro del juego dice por qué."
+  },
+  "ui.needed.unsafe": {
+   "en": "Unsafe",
+   "es": "No es seguro"
+  },
+  "ui.needed.unsaid": {
+   "en": "Not said",
+   "es": "No se dice"
+  },
+  "ui.needed.withdrawn": {
+   "en": "Withdrawn",
+   "es": "Retirado"
+  },
+  "ui.repair.button": {
+   "en": "Mend",
+   "es": "Reparar"
+  },
+  "ui.repair.cannot": {
+   "en": "Cannot be mended",
+   "es": "No se puede reparar"
+  },
+  "ui.repair.cold": {
+   "en": "cold: lay it by a fire",
+   "es": "fría: déjala junto a un fuego"
+  },
+  "ui.repair.condition": {
+   "en": "Condition",
+   "es": "Estado"
+  },
+  "ui.repair.heat": {
+   "en": "Heat",
+   "es": "Calor"
+  },
+  "ui.repair.help": {
+   "en": "Click a tool to mend it. It costs a share of what it is made of, more the more worn it is; chests within 4 m count.",
+   "es": "Pulsa una herramienta para repararla. Cuesta parte de lo que la compone, más cuanto más gastada esté; cuentan los arcones a menos de 4 m."
+  },
+  "ui.repair.hone": {
+   "en": "Hone with the whetstone: half the wear",
+   "es": "Afilar con la piedra: recupera la mitad"
+  },
+  "ui.repair.like_new": {
+   "en": "Like new",
+   "es": "Como nuevo"
+  },
+  "ui.repair.needs_forge": {
+   "en": "Needs a forge",
+   "es": "Necesita una fragua"
+  },
+  "ui.repair.needs_workbench": {
+   "en": "Needs a workbench",
+   "es": "Necesita un banco de trabajo"
+  },
+  "ui.repair.none": {
+   "en": "Nothing in the bag wears.",
+   "es": "Nada de la bolsa se desgasta."
+  },
+  "ui.repair.title": {
+   "en": "Repair",
+   "es": "Reparar"
+  },
+  "warmth.advice.clothes": {
+   "en": "Put on warmer clothes: a wool or wolfskin cloak and a hood.",
+   "es": "Ponte ropa de más abrigo: una capa de lana o de piel de lobo y una capucha."
+  },
+  "warmth.advice.dry": {
+   "en": "Get out of the water and dry off by a fire.",
+   "es": "Sal del agua y sécate junto a un fuego."
+  },
+  "warmth.advice.fine": {
+   "en": "You are comfortable here.",
+   "es": "Aquí se está a gusto."
+  },
+  "warmth.advice.fire": {
+   "en": "The room is closed: a lit fire anywhere in it would warm it.",
+   "es": "La estancia está cerrada: un fuego encendido en cualquier parte de ella la calentaría."
+  },
+  "warmth.advice.food": {
+   "en": "Stay close to the fire and eat something hot.",
+   "es": "Quédate cerca del fuego y come algo caliente."
+  },
+  "warmth.advice.roof": {
+   "en": "Light a fire, or find a roof out of the wind.",
+   "es": "Enciende un fuego o busca un techo a resguardo del viento."
+  },
+  "warmth.advice.walls": {
+   "en": "The wind blows through: shut the door and close every side, or light a fire close by.",
+   "es": "Entra el viento: cierra la puerta y todos los lados, o enciende un fuego cerca."
+  },
+  "warmth.air": {
+   "en": "Air",
+   "es": "Aire"
+  },
+  "warmth.clothes": {
+   "en": "Clothes",
+   "es": "Ropa"
+  },
+  "warmth.effects": {
+   "en": "Food, rest or a warming stone",
+   "es": "Comida, descanso o piedra de calor"
+  },
+  "warmth.felt": {
+   "en": "It feels like {degrees} °C",
+   "es": "Sensación de {degrees} °C"
+  },
+  "warmth.fire": {
+   "en": "Fire",
+   "es": "Fuego"
+  },
+  "warmth.height": {
+   "en": "Height",
+   "es": "Altura"
+  },
+  "warmth.night": {
+   "en": "Night",
+   "es": "Noche"
+  },
+  "warmth.rain": {
+   "en": "Rain",
+   "es": "Lluvia"
+  },
+  "warmth.roof": {
+   "en": "Roof",
+   "es": "Techo"
+  },
+  "warmth.walls": {
+   "en": "Walls",
+   "es": "Paredes"
+  },
+  "warmth.water": {
+   "en": "In the water",
+   "es": "En el agua"
+  },
+  "warmth.wet": {
+   "en": "Wet clothes",
+   "es": "Ropa mojada"
+  },
+  "warmth.wind": {
+   "en": "Wind",
+   "es": "Viento"
+  },
+  "weather.kind.auto": {
+   "en": "Changing (seeded)",
+   "es": "Cambiante (semilla)"
+  },
+  "weather.kind.clear": {
+   "en": "Clear",
+   "es": "Despejado"
+  },
+  "weather.kind.fog": {
+   "en": "Fog",
+   "es": "Niebla"
+  },
+  "weather.kind.rain": {
+   "en": "Rain",
+   "es": "Lluvia"
+  },
+  "weather.kind.storm": {
+   "en": "Storm",
+   "es": "Tormenta"
+  }
+ }
+}

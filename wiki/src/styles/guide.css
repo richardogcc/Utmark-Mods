@@ -1,0 +1,228 @@
+/* Pieces of the players' guide: keys, words of the game, what is kept for later, and lists of things. */
+.keys kbd,
+.said kbd,
+p > kbd,
+li > kbd,
+dd > kbd,
+td kbd {
+  font: 700 0.82em / 1.3 var(--sans);
+  padding: 0.05em 0.5em 0.1em;
+  color: var(--ink-title);
+  background: var(--panel-raised);
+  border-radius: 3px;
+  white-space: nowrap;
+}
+.said {
+  font-style: italic;
+  color: var(--ink-title);
+  quotes: '«' '»';
+}
+:lang(en) .said {
+  quotes: '“' '”';
+}
+.said kbd {
+  font-style: normal;
+}
+/* What spoils a surprise: closed, with its name on the outside only when that tells nothing. */
+.veil {
+  max-width: var(--read);
+  margin: 0 0 var(--s5);
+  border-block: 1px solid var(--rule-gold);
+}
+#content > .veil {
+  max-width: none;
+}
+.veil > summary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 var(--s4);
+  padding: var(--s3) 0;
+  cursor: pointer;
+  font: 400 1rem / 1.4 var(--sans);
+}
+.veil > summary b {
+  color: var(--gold-bright);
+}
+.veil > summary span {
+  color: var(--ink-faint);
+  font-size: var(--t-s);
+}
+.veil > .hint {
+  margin: 0;
+  padding-bottom: var(--s3);
+}
+.veil .told {
+  padding-bottom: var(--s3);
+}
+.ref.secret,
+.shelf-list .secret {
+  color: var(--ink-faint);
+  font-style: italic;
+}
+.ref.secret .word {
+  text-decoration-style: dotted;
+}
+.ref.secret.shown {
+  color: var(--ink-title);
+  font-style: normal;
+}
+/* Which spoilers are wanted. */
+.spoilers {
+  display: block;
+  margin-top: var(--s5);
+  font: 400 var(--t-s) / 1.4 var(--sans);
+  color: var(--ink-soft);
+}
+.spoilers select {
+  width: 100%;
+  margin-top: var(--s1);
+}
+html:not(.js) .spoilers {
+  display: none;
+}
+/* Shelves of things. */
+.things {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(13.5rem, 1fr));
+  gap: 0 var(--s5);
+  margin: 0 0 var(--s5);
+  padding: 0;
+  list-style: none;
+}
+.things li {
+  margin: 0;
+  border-bottom: 1px solid var(--rule);
+}
+.things .ref {
+  display: flex;
+  min-height: 3.5rem;
+}
+.things .ref .word {
+  text-decoration: none;
+}
+.things .ref:hover .word {
+  text-decoration: underline;
+}
+.things.told {
+  grid-template-columns: minmax(0, 1fr);
+}
+.things.told li {
+  display: grid;
+  grid-template-columns: 14rem minmax(0, 1fr);
+  align-items: center;
+  gap: var(--s4);
+  padding-block: var(--s1);
+}
+.things.told p {
+  margin: 0;
+  color: var(--ink-soft);
+}
+.sift {
+  display: flex;
+  align-items: end;
+  flex-wrap: wrap;
+  gap: var(--s3) var(--s5);
+  margin: 0 0 var(--s5);
+  font-family: var(--sans);
+}
+.sift label {
+  flex: 0 1 24rem;
+}
+.sift input {
+  width: 100%;
+}
+.sift p {
+  margin: 0;
+  padding-bottom: 0.6rem;
+  color: var(--ink-soft);
+}
+html:not(.js) .sift {
+  display: none;
+}
+@media (max-width: 700px) {
+  .things {
+    grid-template-columns: repeat(auto-fill, minmax(10rem, 1fr));
+    gap: 0 var(--s4);
+  }
+  .things.told li {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+    padding-block: var(--s2) var(--s3);
+  }
+  .things.told .ref {
+    min-height: 2.75rem;
+  }
+}
+
+.deeds {
+  max-width: var(--read);
+  margin: var(--s4) 0;
+}
+.deeds > div {
+  display: grid;
+  grid-template-columns: minmax(9rem, 13rem) 1fr;
+  gap: 0 var(--s4);
+  padding: var(--s2) 0;
+  border-bottom: 1px solid var(--rule);
+}
+.deeds dt {
+  color: var(--ink-title);
+  font-weight: 600;
+}
+.deeds dd {
+  margin: 0;
+}
+.year {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+  gap: var(--s5);
+  max-width: 60rem;
+  margin: var(--s5) 0;
+  padding: 0;
+  list-style: none;
+}
+.year li {
+  position: relative;
+  margin: 0;
+  padding: var(--s4) 0 0;
+  border-top: 1px solid var(--rule-gold);
+}
+.year h3 {
+  margin: 0;
+}
+.year .rune {
+  position: absolute;
+  top: var(--s3);
+  right: 0;
+  color: var(--gold);
+  font: 400 var(--t-2xl) / 1 var(--rune);
+}
+.year .when {
+  color: var(--ink-faint);
+  font-size: var(--t-s);
+}
+@media (width < 40rem) {
+  .deeds > div {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Why something does not work. */
+.cause {
+  margin: 0 0 var(--s2);
+  font: 600 var(--t-xs) / 1.4 var(--sans);
+  letter-spacing: 0.04em;
+  color: var(--ink-soft);
+}
+.cause::before {
+  content: '';
+  display: inline-block;
+  width: 0.6em;
+  height: 0.6em;
+  margin-right: 0.6em;
+  transform: rotate(45deg);
+  background: var(--gold);
+}
+.cause.meant::before { background: var(--moss); }
+.cause.known::before { background: var(--ember); }

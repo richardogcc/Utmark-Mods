@@ -63,6 +63,55 @@ dialog.search .keys kbd:not(:first-child, kbd + kbd) {
 .found > .faint {
   margin: var(--s4) 0;
 }
+.scope {
+  display: flex;
+  gap: var(--s2);
+  margin: 0;
+  padding: var(--s3) 0 0;
+  border: 0;
+}
+dialog.search .scope {
+  padding-inline: var(--s4);
+}
+.scope label {
+  position: relative;
+  cursor: pointer;
+}
+.scope input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+.scope span {
+  display: block;
+  padding: 0.35rem 0.8rem;
+  font: 400 var(--t-s) / 1.3 var(--sans);
+  color: var(--ink-soft);
+  border: 1px solid var(--rule);
+}
+.scope :checked + span {
+  color: var(--ink-title);
+  background: var(--select);
+  border-color: var(--gold);
+}
+.scope :focus-visible + span {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+}
+.who {
+  margin: var(--s4) 0 0;
+  padding-bottom: var(--s1);
+  font: 700 1.35rem / 1.2 var(--title);
+  color: var(--ink-title);
+  border-bottom: 1px solid var(--rule-gold);
+}
+.part + .part .who {
+  margin-top: var(--s5);
+}
 .answers .head {
   margin: var(--s4) 0 var(--s1);
   font: 700 1.05rem / 1.3 var(--title);

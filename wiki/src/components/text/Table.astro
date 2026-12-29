@@ -2,7 +2,7 @@
 // Records side by side, with the fields that matter to the text.
 import { type Entry, find, entries, kindDecl, name, valueText, withId } from '../../lib/data.ts';
 import { NOUGHT, columns } from '../../lib/facts.ts';
-import { entryUrl } from '../../lib/routes.ts';
+import { urlFrom } from '../../lib/players/links.ts';
 import { human, num } from '../../lib/units.ts';
 import { langOf } from './lang.ts';
 interface Props {
@@ -41,7 +41,7 @@ const told = (e: Entry, field: string): string => {
   <table>
     <thead><tr><th scope="col">{lang === 'es' ? 'Nombre' : 'Name'}</th>{cols.map((c) => <th scope="col">{c.label}</th>)}</tr></thead>
     <tbody>
-      {rows.map((e) => <tr><th scope="row"><a href={entryUrl(lang, e)}>{name(lang, e)}</a></th>{cols.map((c) => <td class="num">{told(e, c.field)}</td>)}</tr>)}
+      {rows.map((e) => <tr><th scope="row"><a href={urlFrom(Astro.url, lang, e)}>{name(lang, e)}</a></th>{cols.map((c) => <td class="num">{told(e, c.field)}</td>)}</tr>)}
     </tbody>
   </table>
 </div>

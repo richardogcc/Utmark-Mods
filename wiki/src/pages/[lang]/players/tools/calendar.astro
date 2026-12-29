@@ -1,0 +1,231 @@
+---
+import Tool from '../../../../components/Tool.astro';
+import Ref from '../../../../components/Ref.astro';
+import { type Both, type Entry, entries, find, type Lang, LANGS, read } from '../../../../lib/data.ts';
+import { seasons } from '../../../../lib/players/kin.ts';
+import { ledger } from '../../../../lib/players/ledger.ts';
+import { sayPlain, title } from '../../../../lib/players/words.ts';
+import { page } from '../../../../lib/routes.ts';
+import { pick } from '../../../../lib/ui.ts';
+export const getStaticPaths = () => LANGS.map((lang) => ({ params: { lang }, props: { lang } }));
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const p = (en: string, es: string): string => pick(lang, en, es);
+const n = (e: Entry, f: string): number => Number(e.rec[f] ?? 0);
+const year = entries('core:calendar')[0];
+if (!year) throw new Error('the game has no calendar');
+const DAYS = n(year, 'year_days');
+const rise = year.rec.sunrise_min as number[];
+const set = year.rec.sunset_min as number[];
+const row = entries('core:season').toSorted((a, b) => n(a, 'first_day') - n(b, 'first_day'));
+const last = (i: number): number => (row[i + 1] ? n(row[i + 1] as Entry, 'first_day') - 1 : DAYS);
+const advice = read<Record<string, { do: Both[] }>>('editorial/player-seasons.json');
+const clock = (m: number): string => `${Math.floor(m / 60)}:${String(Math.round(m % 60)).padStart(2, '0')}`;
+/** A festival may cross the end of the year: Dísablót begins on the last day and ends on the first. */
+const holds = (f: Entry, day: number): boolean => (n(f, 'from_day') <= n(f, 'to_day') ? day >= n(f, 'from_day') && day <= n(f, 'to_day') : day >= n(f, 'from_day') || day <= n(f, 'to_day'));
+const feasts = entries('core:festival').toSorted((a, b) => n(a, 'from_day') - n(b, 'from_day'));
+const lasts = (f: Entry): string => ledger(lang, f).find((r) => r.label === p('It lasts', 'Dura'))?.text ?? '';
+const days = Array.from({ length: DAYS }, (_, i) => {
+  const day = i + 1;
+  const at = row.findLastIndex((s) => n(s, 'first_day') <= day);
+  return { day, season: row[at] as Entry, up: rise[i] ?? 0, down: set[i] ?? 0, feasts: feasts.filter((f) => holds(f, day)) };
+});
+const hours = (m: number): string => p(`${Math.floor(m / 60)} h ${Math.round(m % 60)} min of light`, `${Math.floor(m / 60)} h ${Math.round(m % 60)} min de luz`);
+
+/** What a season does to a list of things, gathered by how much. */
+function gathered(season: Entry, list: { of: Entry; as: Entry }[]): [string, Entry[]][] {
+  const by = new Map<string, Entry[]>();
+  for (const { of, as } of list) {
+    const text = seasons(lang, of).find((x) => x.season === season)?.text;
+    if (!text) continue;
+    const row = by.get(text) ?? [];
+    if (!row.includes(as)) row.push(as);
+    by.set(text, row);
+  }
+  const RANK = seasons(lang, { rec: { season_pct: Object.fromEntries(row.map((s, i) => [s.rec.id, [200, 140, 100, 70][i]])) } } as unknown as Entry).map((x) => x.text);
+  return [...by].toSorted((a, b) => (RANK.indexOf(a[0]) + 9) % 9 - (RANK.indexOf(b[0]) + 9) % 9);
+}
+const producers = entries('core:producer');
+const out = (e: Entry): Entry => find('core:item', (e.rec.outputs as { item: string }[])[0]?.item) ?? e;
+const crops = producers.filter((e) => e.rec.piece === 'core:garden_plot').map((of) => ({ of, as: out(of) }));
+const works = producers.filter((e) => e.rec.piece !== 'core:garden_plot').flatMap((of) => {
+  const as = find('core:piece', of.rec.piece);
+  return as ? [{ of, as }] : [];
+});
+const fish = entries('core:fish').map((of) => ({ of, as: of }));
+/** What the land gives that it does not give in other seasons. */
+const wild = (season: Entry): { plant: Entry; item: Entry; times: number }[] =>
+  entries('core:flora').flatMap((plant) =>
+    Object.entries((plant.rec.season_times ?? {}) as Record<string, Record<string, number>>).flatMap(([id, by]) => {
+      const item = find('core:item', id);
+      const times = by[season.rec.id];
+      return item && times !== undefined ? [{ plant, item, times }] : [];
+    }),
+  );
+const extra = (season: Entry): { beast: Entry; item: Entry; count: number }[] =>
+  entries('core:fauna').flatMap((beast) =>
+    ((beast.rec.season_yields ?? []) as { count: number; item: string; season: string }[]).filter((y) => y.season === season.rec.id).flatMap((y) => {
+      const item = find('core:item', y.item);
+      return item ? [{ beast, item, count: y.count }] : [];
+    }),
+  );
+const TONE = ['var', 'sumar', 'haust', 'vetr'];
+---
+
+<Tool
+  lang={lang}
+  path="players/tools/calendar"
+  title={p('Calendar', 'Calendario')}
+  text={p('The 24 days of the year: how long the light lasts, when each festival is held and what suits each season.', 'Los 24 días del año: cuánto dura la luz, cuándo cae cada fiesta y qué conviene en cada estación.')}
+>
+  <div data-choose="day">
+    <ol class="days">
+      {days.map((d) => (
+        <li class={TONE[row.indexOf(d.season)]}>
+          <a href={`#day-${d.day}`} data-pick={d.day} aria-label={`${p('Day', 'Día')} ${d.day}, ${title(lang, d.season)}${d.feasts.length ? `, ${d.feasts.map((f) => title(lang, f)).join(', ')}` : ''}`}>
+            <span class="sky" style={`--up:${(d.up / 14.4).toFixed(1)}%;--down:${(d.down / 14.4).toFixed(1)}%`}></span>
+            <b>{d.day}</b>
+            <span class="feast" aria-hidden="true">{d.feasts.map((f) => f.rec.rune).join('')}</span>
+          </a>
+        </li>
+      ))}
+    </ol>
+    <p class="soft small sans">{p('Each bar is a day from midnight, above, to midnight, below: the light part is the time between sunrise and sunset. A rune marks a festival. A day of the world lasts 40 minutes of play.', 'Cada barra es un día, desde la medianoche, arriba, hasta la medianoche, abajo: la parte clara va del amanecer al atardecer. Una runa señala una fiesta. Un día del mundo dura 40 minutos de juego.')}</p>
+    {days.map((d, i) => (
+      <section id={`day-${d.day}`} data-panel={d.day} class="day">
+        <h2>{p('Day', 'Día')} {d.day} · {title(lang, d.season)}</h2>
+        <p>
+          {p('Sunrise at', 'Amanece a las')} <b class="num">{clock(d.up)}</b> {p('and sunset at', 'y anochece a las')} <b class="num">{clock(d.down)}</b>: {hours(d.down - d.up)}.
+          {d.day === n(year, 'solstice_day') && p(' It is the longest day of the year.', ' Es el día más largo del año.')}
+          {i > 0 && days[i - 1]?.season !== d.season && p(' The season begins.', ' Empieza la estación.')}
+          {last(row.indexOf(d.season)) === d.day && p(' Last day of the season.', ' Último día de la estación.')}
+        </p>
+        {d.feasts.map((f) => (
+          <p><span class="rune" aria-hidden="true">{f.rec.rune}</span> <Ref lang={lang} e={f} plain />: {lasts(f)}.</p>
+        ))}
+        {!d.feasts.length && (() => {
+          const next = feasts.toSorted((a, b) => ((n(a, 'from_day') - d.day + DAYS) % DAYS) - ((n(b, 'from_day') - d.day + DAYS) % DAYS))[0];
+          const left = next ? (n(next, 'from_day') - d.day + DAYS) % DAYS : 0;
+          return next && <p class="soft">{p('Next festival:', 'Próxima fiesta:')} <Ref lang={lang} e={next} plain />, {left === 1 ? p('tomorrow', 'mañana') : p(`in ${left} days`, `dentro de ${left} días`)}.</p>;
+        })()}
+      </section>
+    ))}
+  </div>
+
+  <div data-choose="season" class="seasons">
+    <h2>{p('Season by season', 'Estación por estación')}</h2>
+    <ul class="picks">
+      {row.map((s, i) => <li><a href={`#${TONE[i]}`} data-pick={TONE[i]}><span class="rune" aria-hidden="true">{s.rec.rune}</span> {title(lang, s)}</a></li>)}
+    </ul>
+    {row.map((s, i) => {
+      const from = n(s, 'first_day');
+      const to = last(i);
+      const land = wild(s);
+      const more = extra(s);
+      const told: [string, [string, Entry[]][]][] = [
+        [p('Crops', 'Cultivos'), gathered(s, crops)],
+        [p('Fishing', 'Pesca'), gathered(s, fish)],
+        [p('Workshops, traps and hives', 'Talleres, trampas y colmenas'), gathered(s, works)],
+      ];
+      return (
+        <section id={TONE[i]} data-panel={TONE[i]}>
+          <h3>{title(lang, s)} · {p(`days ${from} to ${to}`, `días ${from} a ${to}`)}</h3>
+          <p class="lead">{sayPlain(lang, `season.${TONE[i]}.guide`)}</p>
+          <h4>{p('What to do', 'Qué conviene hacer')}</h4>
+          <ul class="read">{advice[s.rec.id]?.do.map((x) => <li>{x[lang]}</li>)}</ul>
+          <h4>{p('Festivals', 'Fiestas')}</h4>
+          <ul class="read">{feasts.filter((f) => n(f, 'from_day') >= from && n(f, 'from_day') <= to).map((f) => <li><Ref lang={lang} e={f} plain />: {lasts(f)}</li>)}</ul>
+          {told.map(([what, by]) => (
+            <Fragment>
+              <h4>{what}</h4>
+              <dl class="ledger">{by.map(([text, list]) => <div><dt>{list.every((e) => crops.some((c) => c.as === e)) && seasons(lang, crops[0]?.of as Entry).length && by.length === 1 && row.indexOf(s) === 3 ? p('Do not grow', 'No crecen') : text.charAt(0).toUpperCase() + text.slice(1)}</dt><dd>{list.map((e, j) => <Fragment>{j > 0 && ', '}<Ref lang={lang} e={e} plain /></Fragment>)}</dd></div>)}</dl>
+            </Fragment>
+          ))}
+          {(land.length > 0 || more.length > 0) && (
+            <Fragment>
+              <h4>{p('What the land gives', 'Lo que da la tierra')}</h4>
+              <ul class="read">
+                {land.map((x) => <li><Ref lang={lang} e={x.plant} plain />: {x.times === 2 ? p('twice as many', 'el doble de') : x.times ? p(`${x.times} times as many`, `${x.times} veces la cantidad de`) : p('none of its', 'no da')} <Ref lang={lang} e={x.item} plain />{!x.times && p(' until spring', ' hasta la primavera')}.</li>)}
+                {more.map((x) => <li><Ref lang={lang} e={x.beast} plain />: <Ref lang={lang} e={x.item} count={x.count} plain /> {p('more from each one', 'más de cada pieza')}.</li>)}
+              </ul>
+            </Fragment>
+          )}
+        </section>
+      );
+    })}
+  </div>
+  <p><a href={page(lang, 'players/weather')}>{p('Weather and seasons at length', 'El clima y las estaciones, con detalle')}</a></p>
+</Tool>
+<script>
+  import '../../../../scripts/tools/choose.ts';
+</script>
+<style>
+  .days {
+    display: grid;
+    grid-template-columns: repeat(24, minmax(0, 1fr));
+    gap: 2px;
+    margin: 0 0 var(--s3);
+    padding: 0;
+    list-style: none;
+  }
+  .days li {
+    margin: 0;
+    border-top: 3px solid var(--tone);
+  }
+  .days a {
+    display: grid;
+    justify-items: center;
+    padding-bottom: var(--s1);
+    font: 400 var(--t-s) / 1.4 var(--sans);
+    color: var(--ink-soft);
+    text-decoration: none;
+  }
+  .days a:is(:hover, [aria-current]) {
+    background: var(--select);
+    color: var(--ink-title);
+  }
+  .days a[aria-current] {
+    outline: 1px solid var(--gold);
+  }
+  .sky {
+    width: 100%;
+    height: 7rem;
+    background: linear-gradient(#141c2b, #1d2a41 calc(var(--up) - 5%), #c9793f var(--up), #e6cf97 calc(var(--up) + 9%), #f0e2b4 50%, #e6cf97 calc(var(--down) - 9%), #c9793f var(--down), #1d2a41 calc(var(--down) + 5%), #141c2b);
+  }
+  .feast {
+    height: 1.4em;
+    font-family: var(--rune);
+    color: var(--gold);
+  }
+  .var { --tone: #7f9c58; }
+  .sumar { --tone: #d3a94a; }
+  .haust { --tone: #b8663a; }
+  .vetr { --tone: #8fa9bd; }
+  .day {
+    min-height: 9rem;
+  }
+  .day h2 {
+    margin-top: var(--s4);
+  }
+  .rune {
+    font-family: var(--rune);
+    color: var(--gold);
+  }
+  .seasons h4 {
+    margin: var(--s5) 0 var(--s2);
+    color: var(--gold);
+  }
+  .read {
+    max-width: var(--read);
+  }
+  @media (max-width: 700px) {
+    .days {
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+    }
+    .sky {
+      height: 4.5rem;
+    }
+  }
+</style>

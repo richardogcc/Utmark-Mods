@@ -2,13 +2,13 @@
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
 import test from 'node:test';
-import { type Index, prepare, search, typedWords } from '../src/lib/rank.ts';
+import { type Audience, type Index, prepare, search, typedWords } from '../src/lib/rank.ts';
 
 // The index is written by the build: before the first one there is nothing to search.
 const built = (l: string): string => `dist/search/${l}.json`;
 const skip = !existsSync(built('en'));
-const read = (l: string): Index => (skip ? { groups: [], bias: [], alias: [], entries: [] } : JSON.parse(readFileSync(built(l), 'utf8'))) as Index;
-const first = { en: prepare(read('en')), es: prepare(read('es')) };
+const read = (l: string): Index => (skip ? { groups: [], who: [], bias: [], alias: [], entries: [] } : JSON.parse(readFileSync(built(l), 'utf8'))) as Index;
+const first = { en: prepare(read('en'), 'creators'), es: prepare(read('es'), 'creators') };
 const urls = (l: 'en' | 'es', q: string): string[] => search(first[l], q).map((h) => h.e.u);
 const top = (l: 'en' | 'es', q: string, url: RegExp, within = 1): void => assert.ok(urls(l, q).slice(0, within).some((u) => url.test(u)), `${q}: ${urls(l, q).slice(0, 5).join(' ')}`);
 
@@ -37,5 +37,28 @@ test('what is called otherwise in the game is found by its everyday name', { ski
 });
 test('a rope is found by the name a player gives it', { skip }, () => {
   for (const [l, q] of [['es', 'cuerda'], ['en', 'rope']] as const) assert.ok(urls(l, q).slice(0, 5).some((u) => u.includes('/items/cord')), q);
+});
+const urlsOf = (l: 'en' | 'es', who: Audience, q: string): string[] => search(prepare(read(l), who), q).map((h) => h.e.u);
+test('whoever plays asks in their own words', { skip }, () => {
+  const asked: readonly (readonly ['en' | 'es', string, RegExp])[] = [
+    ['es', '¿Cómo abro el diario?', /controles|diario/],
+    ['es', '¿Cómo pesco?', /pesca/],
+    ['es', '¿Cómo doy una orden?', /controles|jornaleros/],
+    ['es', '¿Cómo cambio mi nombre?', /multijugador|controles|solucion|launcher/],
+    ['es', '¿Cómo activo el autoavance?', /controles/],
+    ['es', 'no encuentro agua', /solucion-de-problemas\/#|supervivencia/],
+    ['es', 'no consigo pescar', /solucion-de-problemas\/#|pesca/],
+    ['en', 'I cannot find water', /troubleshooting\/#|survival/],
+    ['en', 'fishing', /players\/fishing/],
+  ];
+  for (const [l, q, url] of asked) assert.ok(urlsOf(l, 'players', q).slice(0, 3).some((u) => url.test(u)), `${q}: ${urlsOf(l, 'players', q).slice(0, 5).join(' ')}`);
+});
+test('each area has its own answers', { skip }, () => {
+  for (const u of urlsOf('es', 'players', 'hacha')) assert.match(u, /^jugadores\//);
+  for (const u of urlsOf('es', 'creators', 'hacha')) assert.match(u, /^creadores\//);
+});
+test('a secret carries its hint, so that it is not told to who has not asked', { skip }, () => {
+  for (const l of ['en', 'es'] as const)
+    for (const e of read(l).entries) if (/haugkonungr|eldest-|great-(wolf|boar)|relic-(freyr|thor|odin|njord)/.test(e.u) && !/\/(wares|promises|mercancias|promesas)\//.test(e.u)) assert.ok(e.h, e.u);
 });
 test('nonsense has no answers', { skip }, () => assert.equal(urls('en', 'qwxzkjv').length, 0));

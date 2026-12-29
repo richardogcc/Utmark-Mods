@@ -17,16 +17,18 @@ Every tree of the forest is a record of <K k="flora">flora</K> scattered by the 
 Each swing of a tool with chopping power adds work to the tree. When the sum reaches what its size asks for, it falls, and it leaves a stump, branches and a trunk that is cut again.
 
 ```text
-blows = ceil(strike_work × size / chop)
+fell     = ceil(work / chop)     work: 400 thin, 700 medium, 1000 thick
+limb     = 1 blow
+each log = ceil(300 / chop)      logs: 1, 2 or 3 by thickness
 ```
 
-`strike_work` is the work of a tree of size 1, `size` varies from tree to tree and `chop` is what the tool does in a swing. The wood lies on the ground in piles that anybody can pick up. After some days shoots and seedlings appear where a tree was cut.
+`chop` is what the tool does in a swing, and the generator decides how thick each tree is. These figures belong to the game and no record changes them: the `strike_work` field of flora is only for what is broken, such as rocks and ledges. The wood lies on the ground in piles that anybody can pick up. After some days shoots and seedlings appear where a tree was cut.
 
 ## What data it uses
 
 <Table k="tool" f="chop,swing_ticks,stamina,reach_mm" ids="tool.stone_axe,tool.bearded_axe" />
 
-<Table k="flora" f="height_mm,strike_work,strike_tools" ids="pine,spruce,birch" />
+<Table k="flora" f="height_mm,regrow_days" ids="pine,spruce,birch" />
 
 ## What a mod can do
 

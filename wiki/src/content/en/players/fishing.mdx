@@ -1,0 +1,78 @@
+---
+title: "Fishing"
+text: "Where to cast, when to strike and how to tire a fish without breaking the line."
+order: 16
+picture: fishing-faering-line
+alt: "A rod with its line in the water from a færing"
+asks:
+  - "How do I fish?"
+  - "Why does nothing bite?"
+  - "Why do the fish get away?"
+  - "Which bait do I use?"
+  - "How does the fish trap work?"
+  - "Can I fish in winter?"
+see: ["fish", "tools/fishing", "skills", "cooking"]
+---
+
+## What you need
+
+A <R id="fishing_rod">rod</R>, which is made by hand:
+
+<Recipe id="fishing_rod" />
+
+And bait, if you can. Without it they bite all the same, but take longer.
+
+| Bait | Who likes it | Where it comes from |
+| --- | --- | --- |
+| <R id="grubs" /> | Brown trout, Arctic char, perch | Stumps, fallen logs or spoiled food |
+| <R id="herring" /> | Cod, pike, salmon, saithe | Fishing for it, at night, in the sea |
+| <R id="raw_meat" /> | Cod, pike | Any game |
+
+Grubs are used by themselves if you choose nothing else. <Key a="secondary" /> changes the bait with the rod in your hand.
+
+## Step by step
+
+1. **Equip the rod** from the hotbar.
+2. **Aim at the water.** Between 3 and 16 metres. The game says how far it will land and whether there are fish. <Say t="play.fish.aim" with="distance=9" />
+3. **Cast** with <Key a="primary" /> and wait without moving much.
+4. **The float trembles.** A fish is trying the bait. Do not strike yet.
+5. **The float sinks.** <Say t="play.fish.bite" /> You have an instant.
+6. **Reel in.** Hold <Key a="primary" /> to bring it closer and let go when the tension bar comes near the red or the fish runs.
+7. **It is yours** when it reaches your feet. If the bag is full, it stays on the ground.
+
+
+
+## Read the tension
+
+- **Bar towards the red:** let go. If it stays there, the line breaks.
+- **Empty bar:** reel. A line slack for too long loses the hook.
+- **The fish is resting:** this is the time to win metres.
+- **You are out of breath:** the fish leaves. Rest before you cast.
+
+Finding it hard? In Settings you can turn on **assisted fishing**: you hold the button and the hand gives line by itself. Whoever opens a world may forbid it.
+
+## Where and when
+
+<Compare k="fish" />
+
+Good places can be seen: rings on the water, fish that jump, schools going by. Dawn and dusk are good hours for almost all. The [fishing guide](/en/players/tools/fishing/) tells you what bites by water, hour and season.
+
+## From a boat and through the ice
+
+From a boat you reach the deep water where the large cod are. In winter, open a hole in the ice of a lake with an axe or a pick and cast into it. You have to be close.
+
+## With a spear
+
+In clear, shallow water, stand still with a spear in your hand: the fish come near. Strike with <Key a="primary" />. One place empties after a few; let it rest.
+
+## Fish traps
+
+A <R id="fish_trap" kind="piece">fish trap</R> works without you. Place it in the water and come back in a couple of days. <Key a="interact" /> takes out the catch and sets it again. Two traps very close together share the same fish.
+
+## Let it fish while you rest
+
+With the rod in your hand, open the wheel of orders with <Key a="orders" /> and say how many fish or how long. Your character casts, strikes and reels. It stops if you are attacked, if the bag fills or if you take the controls.
+
+## Large fish
+
+Each species has a greatest weight, and large ones give several <R id="fish_cut">thick cuts</R>. The journal keeps your best catch of each.

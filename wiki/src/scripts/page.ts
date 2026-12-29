@@ -1,4 +1,5 @@
 // What every page does on its own: theme, side index, copy buttons, pictures and the search shortcut.
+import './spoilers.ts';
 const root = document.documentElement;
 const lang = document.body.dataset.lang === 'es' ? 'es' : 'en';
 const say = (en: string, es: string): string => (lang === 'es' ? es : en);

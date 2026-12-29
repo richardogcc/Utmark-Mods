@@ -1,0 +1,45 @@
+---
+import Tool from '../../../../components/Tool.astro';
+import { type Lang, LANGS } from '../../../../lib/data.ts';
+import { page } from '../../../../lib/routes.ts';
+import { pick } from '../../../../lib/ui.ts';
+export const getStaticPaths = () => LANGS.map((lang) => ({ params: { lang }, props: { lang } }));
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const p = (en: string, es: string): string => pick(lang, en, es);
+---
+
+<Tool
+  lang={lang}
+  path="players/tools/equipment"
+  title={p('Compare equipment', 'Comparar equipo')}
+  text={p('Up to five weapons, tools, clothes or shields side by side, and what each one is better and worse at.', 'Hasta cinco armas, herramientas, prendas o escudos, uno al lado de otro, y en qué es mejor y peor cada uno.')}
+  instead={{ href: page(lang, 'players/objects'), text: p('Each object has these numbers on its page.', 'Cada objeto tiene estos números en su página.') }}
+>
+  <form class="tool-bar" onsubmit="return false">
+    <label>
+      <span>{p('What kind', 'De qué tipo')}</span>
+      <select class="field" name="class">
+        <option value="arms">{p('Weapons', 'Armas')}</option>
+        <option value="tool">{p('Tools', 'Herramientas')}</option>
+        <option value="worn">{p('Clothes and armour', 'Ropa y armaduras')}</option>
+        <option value="shield">{p('Shields', 'Escudos')}</option>
+      </select>
+    </label>
+    <label class="grow">
+      <span>{p('Add another', 'Añadir otro')}</span>
+      <input class="field" type="text" name="item" placeholder={p('Its name', 'Su nombre')} />
+    </label>
+    <label class="tick"><input type="checkbox" name="only" /> <span>{p('Only what differs', 'Solo lo que cambia')}</span></label>
+  </form>
+  <div class="tool-out tall" data-out="guide"></div>
+  <p class="soft small sans">
+    {p('The numbers are those of the thing on its own, new and in the hands of somebody without skills. The best of each line is in gold; weight and breath are better small.', 'Los números son los de la cosa sola, nueva y en manos de alguien sin habilidades. Lo mejor de cada línea va en dorado; el peso y el aliento son mejores cuanto menores.')}{' '}
+    <a href={page(lang, 'players/combat')}>{p('How to fight', 'Cómo se pelea')}</a>
+  </p>
+</Tool>
+<script>
+  import '../../../../scripts/tools/compare.ts';
+</script>

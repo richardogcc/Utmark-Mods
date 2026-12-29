@@ -1,0 +1,35 @@
+{
+  "core:season.var": {
+    "do": [
+      { "en": "Put a roof over a hearth before anything else: the nights are still cold.", "es": "Pon un techo sobre un hogar antes que nada: las noches siguen siendo frías." },
+      { "en": "Sow the first beds. They grow more slowly than in summer, but every day counts before winter.", "es": "Siembra los primeros huertos. Crecen más despacio que en verano, pero cada día cuenta antes del invierno." },
+      { "en": "Set up a beehive, so that it is working when summer comes.", "es": "Pon una colmena para que ya esté trabajando cuando llegue el verano." },
+      { "en": "Fish herring from the coast and leave fish traps in the water.", "es": "Pesca arenque en la costa y deja nasas en el agua." }
+    ]
+  },
+  "core:season.sumar": {
+    "do": [
+      { "en": "Sow all you can: it is the best time of the year for the beds.", "es": "Siembra todo lo que puedas: es el mejor momento del año para los huertos." },
+      { "en": "Travel far. The nights are short and there is light for the whole way.", "es": "Viaja lejos. Las noches son cortas y hay luz para todo el camino." },
+      { "en": "Fish salmon in the rivers.", "es": "Pesca salmón en los ríos." },
+      { "en": "Gather honey and brew ale and mead: hives and barrels work faster.", "es": "Recoge miel y haz cerveza e hidromiel: colmenas y barriles van más deprisa." }
+    ]
+  },
+  "core:season.haust": {
+    "do": [
+      { "en": "Pick berries and mushrooms: heather and ferns give twice as many.", "es": "Recoge bayas y setas: el brezo y los helechos dan el doble." },
+      { "en": "Hunt deer and boar, which carry more meat now.", "es": "Caza ciervos y jabalíes, que ahora dan más carne." },
+      { "en": "Smoke and salt what you will not eat soon. The drying rack is slow at this time of year.", "es": "Ahúma y sala lo que no vayas a comer pronto. El secadero va lento en esta época." },
+      { "en": "Harvest before day 19: nothing grows from then on.", "es": "Cosecha antes del día 19: a partir de ahí no crece nada." },
+      { "en": "Pile up firewood and make warm clothes.", "es": "Amontona leña y hazte ropa de abrigo." }
+    ]
+  },
+  "core:season.vetr": {
+    "do": [
+      { "en": "Live on what you kept and go out in short trips, by day.", "es": "Vive de lo que guardaste y sal en viajes cortos, de día." },
+      { "en": "Fish cod on the coast: there is no better time.", "es": "Pesca bacalao en la costa: no hay mejor momento." },
+      { "en": "Hang meat and fish on the drying rack, which now works faster than ever.", "es": "Cuelga carne y pescado en el secadero, que ahora va más deprisa que nunca." },
+      { "en": "Hunt hare and wolf for their thick winter coat, with care: the wolves follow the deer down to the valleys.", "es": "Caza liebres y lobos por su espeso pelaje de invierno, con cuidado: los lobos bajan a los valles detrás de los ciervos." }
+    ]
+  }
+}

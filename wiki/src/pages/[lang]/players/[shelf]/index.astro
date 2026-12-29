@@ -1,0 +1,55 @@
+---
+// A shelf of the guide: every thing of a sort, by its name and with its picture.
+import Ref from '../../../../components/Ref.astro';
+import Base from '../../../../layouts/Base.astro';
+import { type Lang, LANGS } from '../../../../lib/data.ts';
+import { catalogueName, shelfText } from '../../../../lib/nav.ts';
+import { groups } from '../../../../lib/players/groups.ts';
+import { SHELF_IDS, type ShelfId } from '../../../../lib/players/names.ts';
+import { secret } from '../../../../lib/players/secrets.ts';
+import { title } from '../../../../lib/players/words.ts';
+import { page } from '../../../../lib/routes.ts';
+import { summary } from '../../../../lib/summary.ts';
+import { pick, t } from '../../../../lib/ui.ts';
+export const getStaticPaths = () => LANGS.flatMap((lang) => SHELF_IDS.filter((s) => s !== 'skills').map((shelf) => ({ params: { lang, shelf }, props: { lang, shelf } })));
+interface Props {
+  lang: Lang;
+  shelf: ShelfId;
+}
+const { lang, shelf } = Astro.props;
+const all = groups(lang, shelf);
+const many = all.reduce((n, g) => n + g.list.length, 0);
+/** A short shelf says something of each thing; a long one shows more of them at a glance. */
+const told = many < 32;
+const toc = all.length > 1 ? all.map((g, i) => ({ id: `g${i}`, text: g.text })) : [];
+---
+
+<Base lang={lang} path={`players/${shelf}`} title={catalogueName(lang, shelf)} text={shelfText(lang, shelf)} crumbs={[{ href: page(lang, 'players'), text: pick(lang, 'Player guide', 'Guía del jugador') }]} toc={toc}>
+  <h1>{catalogueName(lang, shelf)}</h1>
+  <p class="lead">{shelfText(lang, shelf)}</p>
+  <div data-sift>
+    {!told && (
+      <form class="sift" role="search">
+        <label><span class="hidden-text">{t(lang, 'filter')}</span><input class="field" type="search" placeholder={pick(lang, 'Find it by its name', 'Búscalo por su nombre')} autocomplete="off" /></label>
+        <p aria-live="polite"><b class="num" data-count>{many}</b> {pick(lang, 'in all', 'en total')}</p>
+      </form>
+    )}
+    {all.map((g, i) => (
+      <section>
+        {g.text && <h2 id={`g${i}`}>{g.text}</h2>}
+        <ul class:list={['things', { told }]}>
+          {g.list.map((e) => (
+            <li data-find={secret(e) ? '' : title(lang, e)}>
+              <Ref lang={lang} e={e} />
+              {told && !secret(e) && <p>{summary(lang, e)}</p>}
+            </li>
+          ))}
+        </ul>
+      </section>
+    ))}
+    <p class="none" hidden>{t(lang, 'searchNone')}</p>
+  </div>
+</Base>
+<script>
+  import '../../../../scripts/sift.ts';
+</script>

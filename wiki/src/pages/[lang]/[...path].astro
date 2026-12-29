@@ -1,5 +1,6 @@
 ---
 // Every written page: mechanics, tutorials, explained mods and guides.
+import '../../styles/marks.css';
 import { type CollectionEntry, render } from 'astro:content';
 import Elements from '../../components/Elements.astro';
 import Lesson from '../../components/Lesson.astro';
@@ -8,6 +9,7 @@ import Shot from '../../components/Shot.astro';
 import Base, { type TocEntry } from '../../layouts/Base.astro';
 import { type Lang, LANGS, capture } from '../../lib/data.ts';
 import { downloadOf } from '../../lib/examples.ts';
+import { chapterName, guideShelf } from '../../lib/nav.ts';
 import { home, page } from '../../lib/routes.ts';
 import { pick } from '../../lib/ui.ts';
 import { type Shelf, shelf, slugOf } from '../../lib/written.ts';
@@ -15,13 +17,13 @@ import { type Shelf, shelf, slugOf } from '../../lib/written.ts';
 type Any = CollectionEntry<Shelf>;
 export async function getStaticPaths() {
   const out: { params: { lang: Lang; path: string }; props: Props }[] = [];
-  const SHELVES: readonly Shelf[] = ['mechanics', 'tutorials', 'mods', 'pages'];
+  const SHELVES: readonly Shelf[] = ['mechanics', 'tutorials', 'mods', 'pages', 'players'];
   for (const lang of LANGS)
     for (const kind of SHELVES) {
       const list = (await shelf(lang, kind)) as Any[];
       const at = (e: Any | undefined) => e && { href: page(lang, kind === 'pages' ? slugOf(e.id) : `${kind}/${slugOf(e.id)}`), text: e.data.title };
       list.forEach((e, i) => {
-        const near = (x: Any | undefined): Any | undefined => (x && kind === 'pages' && (x.data as { section: string }).section !== (e.data as { section: string }).section ? undefined : x);
+        const near = (x: Any | undefined): Any | undefined => (x && kind === 'pages' && (x.data as { section: string }).section !== (e.data as { section: string }).section) || (x && kind === 'players' && guideShelf(`players/${slugOf(x.id)}`) !== guideShelf(`players/${slugOf(e.id)}`)) ? undefined : x;
         const before = at(near(list[i - 1]));
         const after = at(near(list[i + 1]));
         out.push({ params: { lang, path: kind === 'pages' ? slugOf(e.id) : `${kind}/${slugOf(e.id)}` }, props: { lang, kind, e, ...(before && { previous: before }), ...(after && { next: after }) } });
@@ -44,6 +46,7 @@ const words: Record<Shelf, string> = {
   tutorials: pick(lang, 'Tutorials', 'Tutoriales'),
   mods: pick(lang, 'Mods explained', 'Mods explicados'),
   pages: '',
+  players: pick(lang, 'Player guide', 'Guía del jugador'),
 };
 const SECTIONS: Record<string, [string, string, string]> = {
   start: ['getting-started', 'First steps', 'Primeros pasos'],
@@ -60,6 +63,8 @@ const toc: TocEntry[] = headings.filter((h) => h.depth === 2 || h.depth === 3).m
 const told = 'kinds' in e.data ? e.data : undefined;
 if (told) toc.push({ id: 'elements', text: pick(lang, 'Records, functions and events', 'Registros, funciones y eventos') });
 const lesson = 'level' in e.data ? e.data : undefined;
+const see = kind === 'players' && 'see' in e.data ? (e.data.see as string[]) : [];
+if (see.length) toc.push({ id: 'more', text: pick(lang, 'Read on', 'Sigue leyendo') });
 const { title, text, picture, alt } = e.data as { title: string; text: string; picture?: string; alt?: string };
 ---
 
@@ -80,7 +85,14 @@ const { title, text, picture, alt } = e.data as { title: string; text: string; p
   <p class="lead">{text}</p>
   {lesson && <Lesson lang={lang} lesson={lesson} />}
   {picture && <Shot lang={lang} name={picture} alt={alt ?? title} first />}
-  <div class="prose">
+  {
+    kind === 'players' && (
+      <p class="acts">
+        <button hidden type="button" class="keeps" data-keep="guides" data-id={slugOf(e.id)} data-name={title} data-on={pick(lang, 'Guide saved ✓', 'Guía guardada ✓')} data-off={pick(lang, 'Save this guide', 'Guardar esta guía')} />
+      </p>
+    )
+  }
+  <div class="prose" data-way={kind === 'players' && slugOf(e.id).startsWith('first-days/') ? slugOf(e.id) : undefined}>
     <Content components={pieces} />
   </div>
   {
@@ -92,5 +104,16 @@ const { title, text, picture, alt } = e.data as { title: string; text: string; p
       </p>
     )
   }
+  {
+    see.length > 0 && (
+      <section>
+        <h2 id="more">{pick(lang, 'Read on', 'Sigue leyendo')}</h2>
+        <ul class="shelf-list">{see.map((s) => <li><a href={page(lang, `players/${s}`)}>{chapterName(lang, s)}</a></li>)}</ul>
+      </section>
+    )
+  }
   {told && <Elements lang={lang} kinds={told.kinds} functions={told.functions} events={told.events} see={told.see} />}
 </Base>
+<script>
+  if (document.querySelector('[data-keep]')) void import('../../scripts/tools/way.ts');
+</script>

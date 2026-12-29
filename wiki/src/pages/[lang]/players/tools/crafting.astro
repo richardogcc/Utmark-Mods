@@ -1,0 +1,45 @@
+---
+import Tool from '../../../../components/Tool.astro';
+import { type Lang, LANGS } from '../../../../lib/data.ts';
+import { page } from '../../../../lib/routes.ts';
+import { pick } from '../../../../lib/ui.ts';
+export const getStaticPaths = () => LANGS.map((lang) => ({ params: { lang }, props: { lang } }));
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const p = (en: string, es: string): string => pick(lang, en, es);
+---
+
+<Tool
+  lang={lang}
+  path="players/tools/crafting"
+  title={p('What do I need to make it', 'Qué necesito para hacerlo')}
+  text={p('Choose a thing and how many you want. You get the whole list, down to what is picked from the ground, and in which order to make it.', 'Elige una cosa y cuántas quieres. Sale la lista entera, hasta lo que se recoge del suelo, y en qué orden hacerlo.')}
+  instead={{ href: page(lang, 'players/recipes'), text: p('Each recipe has its own page.', 'Cada receta tiene su página.') }}
+>
+  <form class="tool-bar" onsubmit="return false">
+    <label class="grow">
+      <span>{p('What you want', 'Qué quieres')}</span>
+      <input class="field" type="text" name="item" />
+    </label>
+    <label>
+      <span>{p('How many', 'Cuántas')}</span>
+      <input class="field num" type="number" name="n" value="1" min="1" max="9999" inputmode="numeric" />
+    </label>
+  </form>
+  <div class="tool-out tall" data-out="guide" aria-live="polite"></div>
+  <section class="prose">
+    <h2>{p('How it counts', 'Cómo cuenta')}</h2>
+    <ul>
+      <li>{p('Write what you already have under each thing and the rest is worked out again.', 'Escribe lo que ya tienes debajo de cada cosa y se recalcula lo que falta.')}</li>
+      <li>{p('A recipe that gives four is made twice when you need five, and three are left over.', 'Si una receta da cuatro y necesitas cinco, se hace dos veces y sobran tres.')}</li>
+      <li>{p('When there are several ways, the shortest one is proposed. Change it in its step if another suits you better.', 'Cuando hay varias formas se propone la más corta. Cámbiala en su paso si te conviene otra.')}</li>
+      <li>{p('The time is that of your watch, not that of the sky of the game. Skills and good food may shorten it.', 'El tiempo es el de tu reloj, no el del cielo del juego. Las habilidades y la buena comida pueden acortarlo.')}</li>
+      <li>{p('The recipes are those of the game. What your mods add is not here.', 'Las recetas son las del juego. Lo que añadan tus mods no está aquí.')}</li>
+    </ul>
+  </section>
+</Tool>
+<script>
+  import '../../../../scripts/tools/calculator.ts';
+</script>

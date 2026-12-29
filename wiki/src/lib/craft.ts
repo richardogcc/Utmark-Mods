@@ -16,6 +16,10 @@ export interface Maker {
   o: Count[];
   /** Seconds of play that somebody is busy with it. */
   busy?: number;
+  /** Seconds of play that a batch looks after itself: over the fire, in the ground, in the barrel. */
+  wait?: number;
+  /** Batches that fit at a time, when it is more than one. */
+  room?: number;
   /** How long one batch takes, in words. */
   t?: string;
   /** Sips of water for each batch. */
@@ -45,6 +49,8 @@ export interface Plan {
   loops: Map<string, number>;
   /** What comes out besides, and what is left of a batch. */
   left: Map<string, number>;
+  /** What was at hand and has been used. */
+  had: Map<string, number>;
 }
 
 export const makersOf = (book: Book, item: string): Maker[] => book.makers.filter((m) => m.o.some(([id]) => id === item));
@@ -86,8 +92,8 @@ export function proposed(book: Book, level: Map<string, number>, item: string): 
 
 const add = (to: Map<string, number>, id: string, n: number): void => void to.set(id, (to.get(id) ?? 0) + n);
 
-/** `chosen` says how to get a thing: the id of a maker, or '' to bring it as it is. */
-export function plan(book: Book, item: string, count: number, chosen: ReadonlyMap<string, string> = new Map()): Plan {
+/** `chosen` says how to get a thing: the id of a maker, or '' to bring it as it is. `have` is what is already at hand. */
+export function plan(book: Book, item: string, count: number, chosen: ReadonlyMap<string, string> = new Map(), have: ReadonlyMap<string, number> = new Map()): Plan {
   const level = levels(book);
   const way = new Map<string, Maker | undefined>();
   const wayOf = (id: string): Maker | undefined => {
@@ -117,10 +123,14 @@ export function plan(book: Book, item: string, count: number, chosen: ReadonlyMa
   visit(item);
 
   const need = new Map([[item, count]]);
-  const out: Plan = { steps: [], raw: new Map(), loops: new Map(), left: new Map() };
+  const out: Plan = { steps: [], raw: new Map(), loops: new Map(), left: new Map(), had: new Map() };
   // From the result down, so that what several steps ask for is added up before it is rounded to batches.
   for (const id of order.toReversed()) {
-    const n = need.get(id) ?? 0;
+    const asked = need.get(id) ?? 0;
+    // Whoever asks for a thing wants it besides those they have.
+    const had = id === item ? 0 : Math.min(asked, have.get(id) ?? 0);
+    if (had) out.had.set(id, had);
+    const n = asked - had;
     const maker = wayOf(id);
     if (!n) continue;
     if (!maker) {
@@ -136,4 +146,12 @@ export function plan(book: Book, item: string, count: number, chosen: ReadonlyMa
     out.steps.unshift({ item: id, maker, need: n, batches, made: batches * each, left });
   }
   return out;
+}
+/** Several things at once, as if somebody ordered them together. */
+export const ORDER = 'order';
+export const orderOf = (book: Book, list: Count[]): Book => ({ ...book, makers: [...book.makers, { id: ORDER, k: 'build', n: '', u: '', i: list, o: [[ORDER, 1]] }] });
+/** Seconds that hands are busy, and seconds that fires, barrels and fields need one batch after another. */
+export function times(p: Plan): { busy: number; wait: number } {
+  const of = (f: (s: Step) => number): number => p.steps.reduce((n, s) => n + f(s), 0);
+  return { busy: of((s) => (s.maker.busy ?? 0) * s.batches), wait: of((s) => (s.maker.wait ?? 0) * Math.ceil(s.batches / (s.maker.room ?? 1))) };
 }

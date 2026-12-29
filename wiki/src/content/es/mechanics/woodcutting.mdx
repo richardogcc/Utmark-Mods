@@ -17,16 +17,18 @@ Cada árbol del bosque es un registro de <K k="flora">flora</K> repartido por el
 Cada golpe de una herramienta que tala suma trabajo al árbol. Cuando la suma llega a lo que pide su tamaño, cae y deja un tocón, ramas y un tronco que se vuelve a cortar.
 
 ```text
-golpes = techo(strike_work × tamaño / chop)
+derribar  = techo(trabajo / chop)     trabajo: 400 delgado, 700 mediano, 1000 grueso
+desramar  = 1 golpe
+cada leño = techo(300 / chop)         leños: 1, 2 o 3 según el grueso
 ```
 
-`strike_work` es el trabajo de un árbol de tamaño 1, el tamaño cambia de un árbol a otro y `chop` es lo que hace la herramienta en cada golpe. La madera queda en el suelo, en montones que puede recoger cualquiera. A los pocos días salen brotes y plántulas donde se cortó un árbol.
+`chop` es lo que hace la herramienta en cada golpe, y el grueso lo decide el generador para cada árbol. Estas cifras son del juego y ningún registro las cambia: el campo `strike_work` de la flora es solo para lo que se pica, como las rocas y las vetas. La madera queda en el suelo, en montones que puede recoger cualquiera. A los pocos días salen brotes y plántulas donde se cortó un árbol.
 
 ## Qué datos utiliza
 
 <Table k="tool" f="chop,swing_ticks,stamina,reach_mm" ids="tool.stone_axe,tool.bearded_axe" />
 
-<Table k="flora" f="height_mm,strike_work,strike_tools" ids="pine,spruce,birch" />
+<Table k="flora" f="height_mm,regrow_days" ids="pine,spruce,birch" />
 
 ## Qué puede hacer un mod
 

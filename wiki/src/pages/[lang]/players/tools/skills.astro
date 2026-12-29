@@ -1,0 +1,123 @@
+---
+// Every skill at the level that the reader says: what it gives now, what comes next and how to get there.
+import Tool from '../../../../components/Tool.astro';
+import { type Lang, LANGS } from '../../../../lib/data.ts';
+import { type Skill, book, gainAt, signed, toldOf } from '../../../../lib/players/skills.ts';
+import { num } from '../../../../lib/units.ts';
+import { page } from '../../../../lib/routes.ts';
+import { pick } from '../../../../lib/ui.ts';
+export const getStaticPaths = () => LANGS.map((lang) => ({ params: { lang }, props: { lang } }));
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const p = (en: string, es: string): string => pick(lang, en, es);
+const levels = Array.from({ length: book.levels + 1 }, (_, i) => i);
+const groups = Object.entries(book.groups).map(([id, g]) => ({ text: g[lang], list: book.skills.filter((s) => s.group === id) }));
+/** What each level gives, already in words: the page only has to show the right one. */
+const table = (s: Skill): string => JSON.stringify(s.effects.map((g) => levels.map((l) => signed(lang, gainAt(s, g, l), g.unit))));
+const curve = JSON.stringify(levels.map((l) => book.curve[l] ?? 0));
+---
+
+<Tool
+  lang={lang}
+  path="players/tools/skills"
+  title={p('Skill explorer', 'Explorador de habilidades')}
+  text={p('Say which level you are at and see what it gives you, what comes next and how to get there.', 'Di qué nivel tienes y mira qué te da, qué viene después y cómo llegar.')}
+>
+  <div data-choose="skill" data-skills data-curve={curve}>
+    {groups.map((g) => (
+      <section class="group">
+        <h2>{g.text}</h2>
+        <ul class="picks">{g.list.map((s) => <li><a href={`#${s.id}`} data-pick={s.id}>{s[lang].name} <b class="num" data-badge hidden></b></a></li>)}</ul>
+      </section>
+    ))}
+    {book.skills.map((s) => {
+      const told = toldOf(s.id);
+      return (
+        <section id={s.id} data-panel={s.id} class="skill">
+          <h2>{s[lang].name}</h2>
+          <p class="lead">{s[lang].how}</p>
+          <p class="level" data-level hidden>
+            <label><span>{p('My level', 'Mi nivel')}</span><input type="range" min="0" max={book.levels} value="0" /></label>
+            <output class="num">0</output>
+          </p>
+          <div class="scroll">
+            <table data-gains={table(s)}>
+              <thead><tr><th scope="col">{p('What it gives', 'Qué da')}</th><th scope="col" class="num" data-now hidden>{p('Now', 'Ahora')}</th><th scope="col" class="num" data-next hidden>{p('Next level', 'Siguiente nivel')}</th><th scope="col" class="num">{p(`At level ${book.levels}`, `Al nivel ${book.levels}`)}</th></tr></thead>
+              <tbody>{s.effects.map((g) => <tr><th scope="row">{g[lang]}</th><td class="num" data-now hidden></td><td class="num" data-next hidden></td><td class="num">{signed(lang, gainAt(s, g, book.levels), g.unit)}</td></tr>)}</tbody>
+            </table>
+          </div>
+          <p data-points aria-live="polite">{p(`The first level takes ${num(lang, book.curve[1] ?? 0)} points; the last one comes at ${num(lang, book.curve[book.levels] ?? 0)} in all.`, `El primer nivel pide ${num(lang, book.curve[1] ?? 0)} puntos; al último se llega con ${num(lang, book.curve[book.levels] ?? 0)} en total.`)}</p>
+          {told.unlocks.length > 0 && (
+            <Fragment>
+              <h3>{p('What opens on the way', 'Qué se abre por el camino')}</h3>
+              <dl class="ledger">{told.unlocks.map((u) => <div data-at={u.level}><dt>{p('Level', 'Nivel')} {u.level}</dt><dd>{u[lang]}</dd></div>)}</dl>
+            </Fragment>
+          )}
+          <h3>{p('What teaches it', 'Qué la enseña')}</h3>
+          <ul class="read">{told.teach.map((x) => <li>{x[lang]}</li>)}</ul>
+          <p><a href={page(lang, `players/skills/${s.id}`)}>{p(`${s[lang].name}: limits, advice and the whole table`, `${s[lang].name}: límites, consejos y la tabla entera`)}</a></p>
+        </section>
+      );
+    })}
+  </div>
+  <p class="soft" data-kept hidden>{p('The levels that you say are kept in this browser and nowhere else. Your save is not read.', 'Los niveles que pongas se guardan en este navegador y en ningún otro sitio. Tu partida no se lee.')}</p>
+</Tool>
+<script>
+  import '../../../../scripts/tools/choose.ts';
+  import '../../../../scripts/tools/skills.ts';
+</script>
+<style>
+  .group h2 {
+    margin: var(--s4) 0 var(--s2);
+    font-size: var(--t-l);
+    border: 0;
+  }
+  .group .picks {
+    margin-bottom: var(--s3);
+  }
+  .picks b {
+    color: var(--gold);
+  }
+  .skill {
+    margin-top: var(--s5);
+  }
+  .read {
+    max-width: var(--read);
+  }
+  table {
+    width: auto;
+    min-width: min(100%, 34rem);
+  }
+  .level {
+    display: flex;
+    gap: var(--s4);
+    align-items: center;
+    max-width: 34rem;
+  }
+  .level[hidden] {
+    display: none;
+  }
+  .level label {
+    display: flex;
+    flex: 1;
+    gap: var(--s4);
+    align-items: center;
+    font-family: var(--sans);
+  }
+  .level input {
+    flex: 1;
+    min-width: 0;
+    height: 2.75rem;
+    accent-color: var(--gold);
+  }
+  .level output {
+    min-width: 2ch;
+    font: 700 var(--t-xl) / 1 var(--title);
+    color: var(--gold);
+  }
+  :global([data-skills] .had) {
+    opacity: 0.55;
+  }
+</style>

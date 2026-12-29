@@ -1,0 +1,44 @@
+---
+// The year of the game: its seasons in order, how long the light lasts, and its festivals.
+import Ref from '../Ref.astro';
+import { type Entry, entries, name } from '../../lib/data.ts';
+import { ledger } from '../../lib/players/ledger.ts';
+import { sayPlain, title } from '../../lib/players/words.ts';
+import { pick } from '../../lib/ui.ts';
+import { langOf } from './lang.ts';
+const lang = langOf(Astro.url);
+const by = (f: string) => (a: Entry, b: Entry): number => Number(a.rec[f]) - Number(b.rec[f]);
+const seasons = entries('core:season').toSorted(by('first_day'));
+const year = entries('core:calendar')[0];
+if (!year) throw new Error('the game has no calendar');
+const days = Number(year.rec.year_days);
+const light = (from: number, to: number): string => {
+  const rise = (year.rec.sunrise_min as number[]).slice(from - 1, to);
+  const set = (year.rec.sunset_min as number[]).slice(from - 1, to);
+  const hours = rise.reduce((n, r, i) => n + (set[i] ?? 0) - r, 0) / rise.length / 60;
+  return pick(lang, `about ${Math.round(hours)} hours of light`, `unas ${Math.round(hours)} horas de luz`);
+};
+const feasts = entries('core:festival').toSorted(by('from_day'));
+---
+
+<ol class="year">
+  {seasons.map((s, i) => {
+    const from = Number(s.rec.first_day);
+    const to = Number(seasons[i + 1]?.rec.first_day ?? days + 1) - 1;
+    const id = String(s.rec.id).split('.').pop();
+    return (
+      <li>
+        <span class="rune" aria-hidden="true">{s.rec.rune}</span>
+        <h3>{name(lang, s)}</h3>
+        <p class="when">{pick(lang, `Days ${from} to ${to}`, `Días ${from} a ${to}`)} · {light(from, to)}</p>
+        <p>{sayPlain(lang, `season.${id}.guide`)}</p>
+      </li>
+    );
+  })}
+</ol>
+<div class="scroll">
+  <table>
+    <thead><tr><th scope="col">{pick(lang, 'Festival', 'Fiesta')}</th><th scope="col">{pick(lang, 'It lasts', 'Dura')}</th></tr></thead>
+    <tbody>{feasts.map((f) => <tr><th scope="row"><Ref lang={lang} e={f} plain /></th><td>{ledger(lang, f).find((r) => r.label === pick(lang, 'It lasts', 'Dura'))?.text ?? title(lang, f)}</td></tr>)}</tbody>
+  </table>
+</div>

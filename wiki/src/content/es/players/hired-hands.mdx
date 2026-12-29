@@ -1,0 +1,80 @@
+---
+title: "Jornaleros"
+text: "Alguien que viene a vivir a tu casa y trabaja mientras tú haces otra cosa. Qué pide, qué hace y qué no."
+order: 22
+picture: settlements-house-by-the-sea
+alt: "Una casa junto al mar"
+asks:
+  - "¿Cómo contrato a un jornalero?"
+  - "¿Por qué no trabaja mi jornalero?"
+  - "¿Cuánto cobra?"
+  - "¿Cómo le doy un hacha?"
+  - "¿Cómo lo despido?"
+see: ["settlements", "automation", "building", "help"]
+---
+
+## Contratar
+
+1. Hazte amigo de un asentamiento: la gente no se va con cualquiera.
+2. Habla con alguien de allí y elige contratar. Un asentamiento no deja marchar a muchos a la vez, y tú puedes tener **dos** como mucho.
+3. Espera a que llegue a tu casa.
+4. Habla allí con quien venga y muéstrale dónde trabajar.
+
+## Lo que necesita
+
+- **Una cama propia** cerca de la tuya y bajo techo.
+- **Un arcón** cerca de esa cama, donde dejar lo que trae.
+- **Una herramienta prestada**, si va a talar o a picar piedra. Sigue siendo tuya y se gasta.
+- **Su paga.**
+
+## La paga
+
+Cobra por tarea hecha y por adelantado, en pescado, pieles o plata. Las condiciones exactas salen en su panel antes de cerrar el trato; si eres como de la familia en su asentamiento, pide algo menos. Sin paga hace unas pocas tareas **de fiado**, y luego espera. Lo que le debas se descuenta de la próxima.
+
+También puedes ofrecerle **trabajar la tierra a cambio de una parte**: <Say t="hand.share.about" with="n=3" />
+
+## Qué sabe hacer
+
+- <Say t="hand.job.wood" />
+- <Say t="hand.job.forage" />
+- <Say t="hand.job.stone" />
+- <Say t="hand.job.garden" />
+- <Say t="hand.job.tidy" />
+- <Say t="hand.job.fire" />
+- <Say t="hand.job.carry" />
+
+A cada cosa le das un orden: <Say t="hand.rank.first" />, <Say t="hand.rank.then" />, <Say t="hand.rank.last" /> o <Say t="hand.rank.never" />. Con la práctica rinde más: algunas tareas de lo que ya domina no gastan paga.
+
+## Decirle dónde y cuánto
+
+- **Hasta dónde se aleja** lo eliges en su panel.
+- **Las zonas de trabajo** se trazan en el mapa: de tala, de recolección, de cantera o protegidas, donde nadie toca nada.
+- **Los arcones** llevan etiqueta: para leña, comida, piedra, o solo para ti.
+- **El límite** dice cuánto guardar de cada cosa. <Say t="hand.keep.most" with="n=40" />
+
+## Guardia de noche
+
+Puedes pedirle que vele. Se queda con una antorcha y toca el cuerno si se acercan fieras o muertos. Una noche cuesta varias tareas, y después duerme hasta mediodía.
+
+## Por qué se ha parado
+
+Su panel lo dice con todas las letras. Lo más común:
+
+| Lo que ves | Qué hacer |
+| --- | --- |
+| <Say t="hand.wait.bed" /> | Una cama libre bajo techo |
+| <Say t="hand.wait.chest" /> | Un arcón a pocos pasos de la cama |
+| <Say t="hand.wait.pay" /> | Págale |
+| <Say t="hand.wait.tool" /> | Repárala, o préstale otra |
+| <Say t="hand.wait.full" /> | Haz sitio, o sube el límite |
+| <Say t="hand.wait.way" /> | Quita la valla o el tronco que estorba |
+
+## Tu gente
+
+En la bolsa hay una página, **Tu gente**, con quién trabaja para ti, qué hace ahora y sus cuentas. En compañía, cada persona contrata y paga a los suyos. Quien abre el mundo decide si trabajan mientras no estás.
+
+## Despedir
+
+Hazlo cuando quieras desde su panel. Te devuelve la herramienta y la paga que no ha usado.
+
+<Note title="Lo que todavía no hace">No pelea, no caza, no pesca, no cocina ni construye. Solo tala árboles pequeños. No trabaja de noche ni con tormenta, y anda en línea recta: un foso o una valla le cierran el paso.</Note>

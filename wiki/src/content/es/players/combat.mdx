@@ -1,0 +1,79 @@
+---
+title: "Combate"
+text: "Medir la distancia, cubrirse a tiempo y no quedarse sin aliento a mitad de pelea."
+order: 19
+picture: combat-bow
+alt: "Un arco tensado apuntando a lo lejos"
+asks:
+  - "¿Cómo bloqueo?"
+  - "¿Cuál es la mejor arma?"
+  - "¿Cómo lanzo una lanza?"
+  - "¿Cómo disparo con arco?"
+  - "¿Por qué no hago daño?"
+  - "¿Cómo me curo en combate?"
+see: ["hunting", "tools/equipment", "skills", "animals"]
+---
+
+<Key a="weapon_cycle" /> saca el arma y pasa a la siguiente. <Key a="primary" /> golpea. Con el arma guardada tienes los puños, que apenas hacen daño.
+
+## Elegir arma
+
+<Compare k="weapon" ids="weapon.club,weapon.flint_knife,weapon.stone_axe,weapon.wooden_spear,weapon.seax,weapon.bearded_axe,weapon.iron_spear,weapon.iron_sword" />
+
+No hay una mejor para todo:
+
+- **Lanzas:** llegan lejos, paran una embestida y se lanzan. La de madera se hace el primer día.
+- **Hachas:** pegan fuerte y sirven para talar.
+- **Espada:** su golpe alcanza a varios a la vez.
+- **Cuchillo y seax:** flojos de frente y temibles por sorpresa.
+- **Garrote y mazo:** aplastan. Van bien contra los muertos, a los que una punta hace menos.
+
+## La distancia y el aliento
+
+Cada golpe gasta aguante, y el siguiente tarda un poco. Quien golpea sin parar se queda sin aire justo cuando le toca apartarse. Golpea una o dos veces, sal del alcance y vuelve a entrar.
+
+<Key a="descend" /> te aparta de un salto, unos dos metros y medio, hacia donde te mueves. No te hace invulnerable: te quita de en medio.
+
+## Escudo
+
+Con el escudo en la mano, mantén <Key a="secondary" /> para cubrirte. Solo protege por delante, y no puedes llevar un arma a la vez.
+
+<Compare k="weapon" f="guard_milli,stamina" ids="weapon.hide_shield,weapon.round_shield" />
+
+Si lo levantas justo antes del golpe, lo desvías entero y quien te ataca pierde el equilibrio un momento.
+
+## Lanza
+
+- **Lanzar:** mantén <Key a="secondary" /> para tomar impulso y suelta. Cuanto más impulso, más daño. Recógela después con <Key a="interact" />.
+- **Apoyar:** agáchate con ella en la mano y espera. <Say t="play.spear.braced" with="name=Lanza" />
+
+## Arco
+
+Mantén <Key a="primary" /> para tensar y suelta para disparar; <Key a="secondary" /> cambia de flecha. Sin tensar del todo, la flecha llega menos y hace menos daño.
+
+- **<R id="arrow">Flecha</R>:** pedernal, barata.
+- **<R id="iron_arrow">Con punta de hierro</R>:** algo más de daño.
+- **<R id="fire_arrow">De fuego</R>:** menos daño, pero enciende de lejos hogueras y antorchas y aparta a los lobos. No se recupera.
+
+## Armadura
+
+Lo que llevas puesto para una parte de cada golpe, hasta la mitad como mucho. Se gasta con lo que para y pesa. La <R id="mail_shirt">cota</R> protege, pero no abriga.
+
+## Curarse
+
+Una <R id="dressing">venda</R> corta la sangre y cura poco a poco, pero un golpe la echa a perder: apártate antes de usarla. La comida caliente ayuda después. En plena pelea, la mejor cura es salir corriendo de quien sea más lento que tú.
+
+## Con quién te vas a encontrar
+
+Los animales están en [Caza y fauna](/es/players/hunting/). En algunas cuevas se esconden proscritos y, en los túmulos, algo peor.
+
+<Veil about="Los muertos" hint="El fuego y el hierro ayudan.">
+
+- El <R id="draugr" kind="fauna">draugr</R> es lento, aguanta mucho y se rehace si lo dejas en paz medio minuto. Una punta le hace poco; el hierro y los golpes aplastantes, más.
+- Sus golpes pueden dejar podredumbre, que una venda quita.
+- El <R id="haugbui" kind="fauna">guardián del túmulo</R> no se aleja mucho de su tumba. Si lo matas, esa noche los demás salen a buscarte.
+- Pelea con luz, cerca de la salida y nunca con el aguante a medias.
+
+</Veil>
+
+Entre jugadores no os podéis hacer daño.

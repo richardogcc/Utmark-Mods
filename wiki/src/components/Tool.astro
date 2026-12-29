@@ -15,9 +15,14 @@ interface Props {
   instead?: { href: string; text: string };
 }
 const { lang, path, title, text, instead } = Astro.props;
+const guide = path.startsWith('players');
+const encyclopedia = path.startsWith('reference');
+const crumbs = guide
+  ? [{ href: page(lang, 'players'), text: pick(lang, 'Player guide', 'Guía del jugador') }, { href: page(lang, 'players/tools'), text: pick(lang, 'Tools', 'Herramientas') }]
+  : [encyclopedia ? { href: page(lang, 'reference'), text: pick(lang, 'Encyclopedia', 'Enciclopedia') } : { href: page(lang, 'tools'), text: pick(lang, 'Tools', 'Herramientas') }];
 ---
 
-<Base lang={lang} path={path} title={title} text={text} shelf={path.startsWith('reference') ? 'reference' : 'tools'} wide crumbs={[path.startsWith('reference') ? { href: page(lang, 'reference'), text: pick(lang, 'Encyclopedia', 'Enciclopedia') } : { href: page(lang, 'tools'), text: pick(lang, 'Tools', 'Herramientas') }]}>
+<Base lang={lang} path={path} title={title} text={text} {...(!guide && { shelf: encyclopedia ? 'reference' : 'tools' })} wide crumbs={crumbs}>
   <h1>{title}</h1>
   <p class="lead">{text}</p>
   <noscript>

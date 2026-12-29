@@ -1,0 +1,71 @@
+---
+// How many blows: what a weapon does to the creatures that give its measure, what to kill a creature with, or what a tool fells.
+import { type Entry, type Lang } from '../../lib/data.ts';
+import { against, blows, breaks, swings } from '../../lib/players/blows.ts';
+import { pick } from '../../lib/ui.ts';
+import Ref from '../Ref.astro';
+interface Props {
+  lang: Lang;
+  e: Entry;
+}
+const { lang, e } = Astro.props;
+const p = (en: string, es: string): string => pick(lang, en, es);
+const beast = e.kind === 'core:fauna';
+const rows = beast ? against(e).map((x) => ({ e: x.item, hand: x.hand, far: x.far })) : blows(e).map((x) => ({ e: x.beast, hand: x.hand, far: x.far }));
+const hand = rows.some((r) => r.hand);
+const far = rows.some((r) => r.far);
+const trees = beast ? undefined : swings(e);
+const stones = beast ? [] : breaks(e);
+---
+
+{
+  rows.length > 0 && (
+    <>
+      <div class="scroll">
+        <table class="blows">
+          <thead>
+            <tr>
+              <th scope="col">{beast ? p('With', 'Con') : p('Against', 'Contra')}</th>
+              {hand && <th scope="col">{p('Blows', 'Golpes')}</th>}
+              {far && <th scope="col">{beast ? p('Shots or throws', 'Flechas o lanzamientos') : e.rec.id === 'core:hunting_bow' ? p('Arrows', 'Flechas') : p('Throws', 'Lanzamientos')}</th>}
+            </tr>
+          </thead>
+          <tbody>
+            {rows.map((r) => (
+              <tr>
+                <th scope="row"><Ref lang={lang} e={r.e} small /></th>
+                {hand && <td class="num">{r.hand ?? '—'}</td>}
+                {far && <td class="num">{r.far ?? '—'}</td>}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <p class="soft small">{p('In a normal world, without what skills add.', 'En un mundo normal y sin lo que añaden las habilidades.')}{far && ` ${p('Arrows and throws, at full draw and with a common flint arrow.', 'Las flechas y los lanzamientos, con toda la fuerza y una flecha corriente de pedernal.')}`}</p>
+    </>
+  )
+}
+{
+  trees && (
+    <p>
+      {p(`It fells a small tree in ${trees[0]} blows, a grown one in ${trees[1]} and a great one in ${trees[2]}.`, `Tala un árbol pequeño en ${trees[0]} golpes, uno crecido en ${trees[1]} y uno grande en ${trees[2]}.`)}
+    </p>
+  )
+}
+{
+  stones.length > 0 && (
+    <ul class="refs">
+      {stones.map((s) => <li><Ref lang={lang} e={s.what} small note={p(`${s.blows} blows`, `${s.blows} golpes`)} /></li>)}
+    </ul>
+  )
+}
+
+<style>
+  .blows {
+    width: auto;
+    min-width: min(100%, 26rem);
+  }
+  .refs {
+    margin-bottom: var(--s4);
+  }
+</style>

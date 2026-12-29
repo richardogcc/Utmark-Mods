@@ -1,0 +1,67 @@
+---
+// The tools of an area, group by group: the name, what it answers and a question already asked.
+import type { Lang } from '../lib/data.ts';
+import { page } from '../lib/routes.ts';
+export type Row = [path: string, name: string, text: string, ask?: string, example?: string];
+interface Props {
+  lang: Lang;
+  groups: [string, Row[]][];
+}
+const { lang, groups } = Astro.props;
+---
+
+{
+  groups.map(([name, rows]) => (
+    <section>
+      <h2>{name}</h2>
+      <dl>
+        {rows.map(([path, what, about, ask, example]) => (
+          <div>
+            <dt><a href={page(lang, path)}>{what}</a></dt>
+            <dd>
+              {about}
+              {ask && <a class="try" href={page(lang, path) + ask}>{example}</a>}
+            </dd>
+          </div>
+        ))}
+      </dl>
+    </section>
+  ))
+}
+
+<style>
+  dl {
+    margin: 0;
+  }
+  dl > div {
+    display: grid;
+    grid-template-columns: 15rem minmax(0, 1fr);
+    gap: var(--s1) var(--s5);
+    padding: var(--s3) 0;
+    border-bottom: 1px solid var(--rule);
+  }
+  dt {
+    font: 700 var(--t-l) / 1.3 var(--title);
+  }
+  dt a {
+    text-decoration: none;
+  }
+  dt a:hover {
+    text-decoration: underline;
+  }
+  dd {
+    margin: 0;
+    max-width: 60ch;
+  }
+  .try {
+    display: block;
+    width: fit-content;
+    margin-top: var(--s1);
+    font: 400 var(--t-s) / 1.5 var(--sans);
+  }
+  @media (max-width: 700px) {
+    dl > div {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>

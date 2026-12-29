@@ -1,0 +1,115 @@
+/* What the reader keeps: the buttons on each page, the ticks of the first days and the page of their lists. */
+.keeps,
+.part-tick {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-height: 2.5rem;
+  padding: 0.25rem 0.9rem;
+  font: 400 var(--t-s) / 1.2 var(--sans);
+  color: var(--ink-soft);
+  background: none;
+  border: 1px solid var(--rule);
+  cursor: pointer;
+}
+.keeps[hidden] {
+  display: none;
+}
+.keeps:hover,
+.part-tick:hover {
+  border-color: var(--gold-deep);
+}
+.keeps[aria-pressed='true'],
+.part-tick:has(:checked) {
+  color: var(--ink-title);
+  background: var(--select);
+  border-color: var(--gold);
+}
+p.acts:has(> .keeps) {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s2);
+  margin: var(--s3) 0 var(--s4);
+}
+.part-tick {
+  margin-bottom: var(--s3);
+}
+.part-tick input,
+.mine input,
+.plan h3 input {
+  flex: none;
+  width: 1.2rem;
+  height: 1.2rem;
+  margin: 0;
+  accent-color: var(--gold);
+}
+.mine,
+.gather {
+  padding: 0;
+  list-style: none;
+}
+.mine {
+  columns: 20rem;
+  column-gap: var(--s6);
+}
+.mine li,
+.gather li {
+  display: flex;
+  gap: var(--s3);
+  align-items: center;
+  min-height: 2.75rem;
+  margin: 0;
+  break-inside: avoid;
+  border-bottom: 1px solid var(--rule);
+}
+.mine a,
+.gather .name {
+  flex: 1;
+  min-width: 0;
+}
+.mine .done a,
+.gather .done .name {
+  color: var(--ink-faint);
+  text-decoration: line-through;
+}
+.plan {
+  margin-bottom: var(--s5);
+}
+.plan h3 {
+  display: flex;
+  gap: var(--s3);
+  align-items: center;
+  margin: var(--s4) 0 0;
+}
+.gather {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr));
+  gap: 0 var(--s6);
+}
+.gather .field {
+  width: 5.5rem;
+}
+.gather .num:last-child {
+  min-width: 3.5rem;
+}
+.away {
+  width: 2.5rem;
+  height: 2.5rem;
+  font: 400 1.4rem / 1 var(--sans);
+  color: var(--ink-faint);
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+.away:hover {
+  color: var(--gold);
+}
+.link {
+  padding: 0;
+  font: inherit;
+  color: var(--gold);
+  text-decoration: underline;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}

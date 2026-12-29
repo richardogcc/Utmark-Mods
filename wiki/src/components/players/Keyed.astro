@@ -1,0 +1,12 @@
+---
+// A sentence of the guide with the keys of the game in it.
+import type { Lang } from '../../lib/data.ts';
+import { keyed } from '../../lib/players/notes.ts';
+interface Props {
+  lang: Lang;
+  s: string;
+}
+const { lang, s } = Astro.props;
+---
+
+{keyed(lang, s).map((x) => (x.key ? <kbd>{x.key}</kbd> : x.text))}

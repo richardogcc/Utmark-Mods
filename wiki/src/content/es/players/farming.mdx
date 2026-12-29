@@ -1,0 +1,65 @@
+---
+title: "Agricultura y ganadería"
+text: "Un huerto que llene la despensa y animales que den sin morir."
+order: 18
+picture: settlements-hamlet-backlight
+alt: "Un asentamiento con sus huertos a contraluz"
+asks:
+  - "¿Cómo planto?"
+  - "¿Dónde consigo semillas?"
+  - "¿Por qué no crecen mis cultivos?"
+  - "¿Cómo domestico una oveja?"
+  - "¿Cómo consigo lana y leche?"
+  - "¿Cómo hago miel?"
+see: ["cooking", "tools/calendar", "animals", "hired-hands"]
+---
+
+## El huerto
+
+<Recipe id="garden_plot" k="piece" />
+
+1. Coloca un <R id="garden_plot" kind="piece">huerto</R> en suelo llano.
+2. Mira el bancal con semillas en la bolsa y pulsa <Key a="interact" />.
+3. Vuelve cuando esté. No hay que regar ni vigilar.
+4. <Key a="interact" /> recoge la cosecha y deja sitio para otra.
+
+| Cultivo | Semilla | Para qué |
+| --- | --- | --- |
+| <R id="turnip" /> | Brezo, o el agricultor | Guisos y ovejas |
+| <R id="carrot" /> | Hierba, o el agricultor | Guisos y ovejas |
+| <R id="onion" /> | Helecho, o el agricultor | Guisos |
+| <R id="barley" /> | Hierba, o el agricultor | Pan, gachas, cerveza y gallinas |
+
+Las verduras tardan alrededor de un día y pico del juego, y la cebada algo más. La ficha de cada una lleva su cuenta.
+
+## Cosechar más
+
+Lleva <R id="manure">estiércol</R> o <R id="spoiled_food">comida estropeada</R> en la mano al sembrar: se entierra debajo y la cosecha crece.
+
+La estación cambia el ritmo. En **invierno la tierra está helada**: no se puede sembrar, y lo que quede a medias espera a la primavera. Los bancales maduros atraen cuervos; un <R id="scarecrow" kind="piece">espantapájaros</R> a menos de doce metros los mantiene lejos.
+
+## Domesticar
+
+Agáchate cerca de un animal, con su comida en la mano, y pulsa <Key a="interact" />. Hay que repetirlo varias veces, sin asustarlo.
+
+<Compare k="livestock" />
+
+- **[Gallinas](/es/players/animals/):** comen cebada. Un huevo al día.
+- **[Ovejas](/es/players/animals/):** comen heno, cebada, nabo o zanahoria, y pastan solas fuera del invierno. Se esquilan con un cuchillo, y se ordeñan cada amanecer con un <R id="milk_pail">cubo</R>, salvo en invierno.
+- **Un cachorro de lobo**, si encuentras uno, puede criarse. Come carne y guarda la casa.
+
+Con <Key a="interact" /> también puedes llevarlos contigo, dejarlos en un sitio y ponerles nombre.
+
+## Que no se vayan
+
+Un animal come de tu mano, de la hierba o de un arcón cercano con su comida. Si pasa cuatro días sin comer, vuelve a hacerse salvaje. Una <R id="rail_fence" kind="piece">valla</R> evita sustos, y con dos bien alimentados llegan las crías. Si hay demasiados juntos, dejan de nacer.
+
+## La lana y la leche
+
+El <R id="fleece">vellón</R> se teje en un <R id="loom" kind="piece">telar</R> y sale <R id="wool_cloth">paño</R>, que es la mejor ropa de invierno. La leche se vuelve <R id="skyr" /> o <R id="cheese">queso</R> en una <R id="dairy_vat" kind="piece">tina</R>.
+
+## Colmenas
+
+Una <R id="beehive" kind="piece">colmena</R> da <R id="honey">miel</R> y <R id="beeswax">cera</R> sin pedir nada, excepto en invierno. La miel hace hidromiel y vendas.
+
+<Note title="Lo que todavía no hay">No hay vacas, cerdos, caballos ni cabras que criar, y tampoco árboles frutales.</Note>

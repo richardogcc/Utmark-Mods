@@ -11,11 +11,14 @@ import '../styles/parts.css';
 import '../styles/code.css';
 import '../styles/explorer.css';
 import '../styles/search.css';
+import '../styles/guide.css';
 import Foot from '../components/Foot.astro';
 import Header from '../components/Header.astro';
 import SearchBox from '../components/SearchBox.astro';
 import SideIndex from '../components/SideIndex.astro';
+import { areaOf } from '../lib/address.ts';
 import { type Lang, meta } from '../lib/data.ts';
+import { SHELF_IDS } from '../lib/players/names.ts';
 import { home, page } from '../lib/routes.ts';
 import { other, t } from '../lib/ui.ts';
 
@@ -46,10 +49,16 @@ const { lang, path, title, text, shelf, crumbs = [], toc = [], previous, next, p
 // Names of the API keep their own letters.
 const named = (x: string): boolean => /^[a-z_:]+(\.[a-z_]+)*$/.test(x) && shelf === 'lua';
 // Only what was written to be read goes into the index of texts: records and functions have the other one.
-const prose = !quiet && /^(mechanics|tutorials|mods|getting-started|publishing|lua$|lua\/limits|assistants|versions)/.test(path);
+// The page of each thing of the guide has its own entry there too: its lists would drown the chapters.
+const thing = path.split('/').length === 3 && SHELF_IDS.some((s) => path.startsWith(`players/${s}/`));
+const prose = !quiet && !thing && /^(mechanics|tutorials|mods|players|getting-started|publishing|lua$|lua\/limits|assistants|versions)/.test(path);
 const site = Astro.site ?? new URL('https://utmark-wiki.vercel.app');
-const url = (l: Lang): string => new URL(path ? page(l, path) : home(l), site).href;
-const full = path ? `${title} · Utmark Wiki` : `Utmark Wiki · ${title}`;
+const lost = path === '404';
+const area = areaOf(path);
+/** The door of the site and the first page of each area fill the window, without an index at the side. */
+const first = !path || path === area;
+const url = (l: Lang): string => new URL(path && !lost ? page(l, path) : home(l), site).href;
+const full = !path ? `Utmark Wiki · ${title}` : area === 'players' ? `${title} · ${lang === 'es' ? 'Guía del jugador de Utmark' : 'Utmark player guide'}` : `${title} · Utmark Wiki`;
 const image = new URL(picture ?? '/media/captures/survival-hearth-at-dusk-1920.webp', site).href;
 const data = {
   '@context': 'https://schema.org',
@@ -87,7 +96,7 @@ const data = {
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{full}</title>
-    {[reading, plain, heading, ...(path ? [] : [strong])].map((href) => <link rel="preload" as="font" type="font/woff2" crossorigin href={href} />)}
+    {[reading, plain, heading, ...(first ? [strong] : [])].map((href) => <link rel="preload" as="font" type="font/woff2" crossorigin href={href} />)}
     <meta name="description" content={text} />
     <meta name="theme-color" content="#121714" />
     {quiet && <meta name="robots" content="noindex" />}
@@ -109,11 +118,11 @@ const data = {
     <script is:inline src="/theme.js"></script>
     {!quiet && <script type="application/ld+json" set:html={JSON.stringify(data)} />}
   </head>
-  <body data-lang={lang}>
+  <body data-lang={lang} data-area={area} data-mine={area === 'players' ? page(lang, 'players/tools/lists') : undefined}>
     <a class="skip" href="#content">{t(lang, 'skip')}</a>
     <Header lang={lang} path={path} />
-    <div class:list={['frame', { wide, first: !path }]}>
-      <SideIndex lang={lang} here={path ? page(lang, path) : home(lang)} shelf={shelf} />
+    <div class:list={['frame', { wide, first, lone: path === 'search' }]}>
+      <SideIndex lang={lang} here={path && !lost ? page(lang, path) : home(lang)} path={path} shelf={shelf} />
       <main id="content" tabindex="-1" data-pagefind-body={prose ? true : undefined}>
         {
           crumbs.length > 0 && (
@@ -181,7 +190,7 @@ const data = {
     </div>
     <Foot lang={lang} source={source} />
     <SearchBox lang={lang} />
-    <a class="hidden-text" href={path && path !== '404' ? page(other(lang), path) : home(other(lang))} hreflang={other(lang)} tabindex="-1" aria-hidden="true">{t(lang, 'otherLang')}</a>
+    <a class="hidden-text" href={path && !lost ? page(other(lang), path) : home(other(lang))} hreflang={other(lang)} tabindex="-1" aria-hidden="true">{t(lang, 'otherLang')}</a>
     <script>
       import '../scripts/page.ts';
     </script>
@@ -219,6 +228,10 @@ const data = {
   .frame.first {
     display: block;
     max-width: none;
+  }
+  .frame.lone {
+    display: block;
+    max-width: 58rem;
   }
   .frame.first main {
     padding: 0 0 var(--s7);

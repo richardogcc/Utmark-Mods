@@ -1,0 +1,174 @@
+{
+  "core:relic_freyr": {
+    "en": "Something of a god that was stolen",
+    "es": "Algo de un dios que fue robado"
+  },
+  "core:relic_njord": {
+    "en": "Something of a god that was stolen",
+    "es": "Algo de un dios que fue robado"
+  },
+  "core:relic_odin": {
+    "en": "Something of a god that was stolen",
+    "es": "Algo de un dios que fue robado"
+  },
+  "core:relic_thor": {
+    "en": "Something of a god that was stolen",
+    "es": "Algo de un dios que fue robado"
+  },
+  "core:mjolnir": {
+    "en": "A gift from the storm",
+    "es": "Un regalo de la tormenta"
+  },
+  "core:eldest_crown": {
+    "en": "A trophy from the deepest barrow",
+    "es": "Un trofeo del túmulo más hondo"
+  },
+  "core:great_boar_tusk": {
+    "en": "A trophy from a beast of legend",
+    "es": "Un trofeo de una bestia de leyenda"
+  },
+  "core:great_wolf_pelt": {
+    "en": "A trophy from a beast of legend",
+    "es": "Un trofeo de una bestia de leyenda"
+  },
+  "core:boar_helm": {
+    "en": "Made from the trophy of a beast of legend",
+    "es": "Se hace con el trofeo de una bestia de leyenda"
+  },
+  "core:ironwood_cloak": {
+    "en": "Made from the trophy of a beast of legend",
+    "es": "Se hace con el trofeo de una bestia de leyenda"
+  },
+  "core:disir_cup": {
+    "en": "A reward of the winter nights",
+    "es": "Una recompensa de las noches de invierno"
+  },
+  "core:haugbui": {
+    "en": "What guards some barrows",
+    "es": "Lo que guarda algunos túmulos"
+  },
+  "core:haugkonungr": {
+    "en": "What sleeps in the deepest barrow",
+    "es": "Lo que duerme en el túmulo más hondo"
+  },
+  "core:great_boar": {
+    "en": "A beast of legend",
+    "es": "Una bestia de leyenda"
+  },
+  "core:great_wolf": {
+    "en": "A beast of legend",
+    "es": "Una bestia de leyenda"
+  },
+  "core:effect.eldest_*": {
+    "en": "A sign from the deepest barrow",
+    "es": "Una señal del túmulo más hondo"
+  },
+  "core:effect.boar_*": {
+    "en": "The trail of a beast of legend",
+    "es": "El rastro de una bestia de leyenda"
+  },
+  "core:effect.wolf_howl": {
+    "en": "The trail of a beast of legend",
+    "es": "El rastro de una bestia de leyenda"
+  },
+  "core:effect.wolf_near": {
+    "en": "The trail of a beast of legend",
+    "es": "El rastro de una bestia de leyenda"
+  },
+  "core:effect.wolf_slain": {
+    "en": "The trail of a beast of legend",
+    "es": "El rastro de una bestia de leyenda"
+  },
+  "core:effect.wild_host_*": {
+    "en": "Something that rides in the sky",
+    "es": "Algo que cabalga por el cielo"
+  },
+  "core:effect.omen_*": {
+    "en": "A warning from a god",
+    "es": "El aviso de un dios"
+  },
+  "core:effect.favour_relic": {
+    "en": "Something stolen goes home",
+    "es": "Algo robado vuelve a su sitio"
+  },
+  "core:effect.mire_*": {
+    "en": "What the bog keeps",
+    "es": "Lo que guarda la ciénaga"
+  },
+  "core:effect.grave_*": {
+    "en": "A debt with the dead",
+    "es": "Una deuda con los muertos"
+  },
+  "core:effect.disir_ward": {
+    "en": "A reward of the winter nights",
+    "es": "Una recompensa de las noches de invierno"
+  },
+  "core:effect.roof_ridden": {
+    "en": "A visit in the night",
+    "es": "Una visita nocturna"
+  },
+  "core:effect.ill_dreams": {
+    "en": "A bad night",
+    "es": "Una mala noche"
+  },
+  "core:effect.wrath_*": {
+    "en": "How the dead are feeling",
+    "es": "El ánimo de los muertos"
+  },
+  "core:effect.outlaws_*": {
+    "en": "Trouble on the road",
+    "es": "Problemas en el camino"
+  },
+  "core:achievement.saga_dead_*": {
+    "en": "Something of the restless dead",
+    "es": "Algo de los muertos que no descansan"
+  },
+  "core:achievement.grave_whole": {
+    "en": "Something of the restless dead",
+    "es": "Algo de los muertos que no descansan"
+  },
+  "core:achievement.walled_up": {
+    "en": "Something of the restless dead",
+    "es": "Algo de los muertos que no descansan"
+  },
+  "core:achievement.saga_eldest_*": {
+    "en": "A sign from the deepest barrow",
+    "es": "Una señal del túmulo más hondo"
+  },
+  "core:achievement.eldest_laid": {
+    "en": "A sign from the deepest barrow",
+    "es": "Una señal del túmulo más hondo"
+  },
+  "core:achievement.saga_gods_*": {
+    "en": "Something between you and a god",
+    "es": "Algo entre un dios y tú"
+  },
+  "core:achievement.thor": {
+    "en": "Something between you and a god",
+    "es": "Algo entre un dios y tú"
+  },
+  "core:achievement.relic": {
+    "en": "Something between you and a god",
+    "es": "Algo entre un dios y tú"
+  },
+  "core:achievement.mire_given": {
+    "en": "Something between you and a god",
+    "es": "Algo entre un dios y tú"
+  },
+  "core:achievement.outlaws_beaten": {
+    "en": "Something between you and a god",
+    "es": "Algo entre un dios y tú"
+  },
+  "core:achievement.saga_forgotten_*": {
+    "en": "A tale that nobody remembers whole",
+    "es": "Una historia que nadie recuerda entera"
+  },
+  "core:achievement.great_boar": {
+    "en": "The trail of a beast of legend",
+    "es": "El rastro de una bestia de leyenda"
+  },
+  "core:achievement.great_wolf": {
+    "en": "The trail of a beast of legend",
+    "es": "El rastro de una bestia de leyenda"
+  }
+}

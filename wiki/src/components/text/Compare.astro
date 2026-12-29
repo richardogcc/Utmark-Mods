@@ -1,0 +1,24 @@
+---
+// Things of a sort side by side, in the words of the guide: what each is good for, with the numbers of its own page.
+import Ref from '../Ref.astro';
+import { sideBySide } from '../../lib/players/side-by-side.ts';
+import { langOf } from './lang.ts';
+interface Props {
+  k: string;
+  /** Fields of the record; each sort has its usual ones. */
+  f?: string;
+  ids?: string;
+}
+const { k, ids, f } = Astro.props;
+const lang = langOf(Astro.url);
+const { heads, rows } = sideBySide(lang, k, ids, f);
+---
+
+<div class="scroll">
+  <table class="compare">
+    <thead><tr><th scope="col">{lang === 'es' ? 'Nombre' : 'Name'}</th>{heads.map((h) => <th scope="col">{h}</th>)}</tr></thead>
+    <tbody>
+      {rows.map(({ e, cells }) => <tr><th scope="row"><Ref lang={lang} e={e} small /></th>{cells.map((c) => <td class="num">{c}</td>)}</tr>)}
+    </tbody>
+  </table>
+</div>

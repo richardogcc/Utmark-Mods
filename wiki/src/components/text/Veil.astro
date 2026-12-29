@@ -1,0 +1,17 @@
+---
+// A part of a text that spoils a surprise. `about` says what it speaks of without telling; `hint` is for who wants a hint.
+import { pick } from '../../lib/ui.ts';
+import { langOf } from './lang.ts';
+interface Props {
+  about: string;
+  hint?: string;
+}
+const { about, hint } = Astro.props;
+const lang = langOf(Astro.url);
+---
+
+<details class="veil" data-veil data-pagefind-ignore>
+  <summary><b>{about}</b><span>{pick(lang, 'Contains spoilers', 'Contiene spoilers')}</span></summary>
+  {hint && <p class="hint" data-hint>{hint}</p>}
+  <div class="told"><slot /></div>
+</details>

@@ -1,0 +1,353 @@
+---
+// The first page of the players' guide: a fire at dusk, the questions that everybody asks and the way through the first days.
+import Icon from '../../../components/Icon.astro';
+import Base from '../../../layouts/Base.astro';
+import { type Lang, LANGS, capture, entries, meta } from '../../../lib/data.ts';
+import { GUIDE, catalogueName, chapterName, shelfText } from '../../../lib/nav.ts';
+import { SHELVES, SHELF_IDS, type ShelfId } from '../../../lib/players/names.ts';
+import { book } from '../../../lib/players/skills.ts';
+import { page } from '../../../lib/routes.ts';
+import { pick } from '../../../lib/ui.ts';
+import { num } from '../../../lib/units.ts';
+import { shelf } from '../../../lib/written.ts';
+export const getStaticPaths = () => LANGS.map((lang) => ({ params: { lang }, props: { lang } }));
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const p = (en: string, es: string): string => pick(lang, en, es);
+const chapters = await shelf(lang, 'players');
+const told = (name: string): string => {
+  const e = chapters.find((x) => x.id === `${lang}/${name}`);
+  if (!e) throw new Error(`the chapter ${name} is not written`);
+  return e.data.text;
+};
+const days: [string, string][] = [
+  ['first-days/before-playing', p('Download, install and choose a world.', 'Descargar, instalar y elegir un mundo.')],
+  ['first-days/ten-minutes', p('Find your bearings, pick things up and drink.', 'Orientarte, recoger cosas y beber.')],
+  ['first-days/first-day', p('An axe, a fire and something to eat.', 'Un hacha, un fuego y algo de comer.')],
+  ['first-days/first-night', p('Get through it warm and in one piece.', 'Pasarla con calor y de una pieza.')],
+  ['first-days/first-week', p('A house, and what lies beyond it.', 'Una casa, y lo que hay más allá.')],
+  ['first-days/winter', p('What has to be in the chest before the snow.', 'Lo que ha de estar en el arcón antes de la nieve.')],
+];
+const parts: { id: 'live' | 'work' | 'world' | 'game'; title: string; shot?: string; alt?: string }[] = [
+  { id: 'live', title: p('Living in Utmark', 'Vivir en Utmark'), shot: 'building-hut-by-the-sea', alt: p('A hut of logs beside the sea', 'Una cabaña de troncos junto al mar') },
+  { id: 'work', title: p('Work with your hands', 'Trabajos del campo'), shot: 'fishing-karve-side', alt: p('Fishing from a karve', 'Pescando desde una karve') },
+  { id: 'world', title: p('The world and its people', 'El mundo y su gente'), shot: 'settlements-hamlet-people', alt: p('People among the houses of a settlement', 'Gente entre las casas de un asentamiento') },
+  { id: 'game', title: p('The game', 'El juego') },
+];
+const many = (s: ShelfId): number => (s === 'skills' ? book.skills.length : SHELVES[s].kinds.reduce((n, k) => n + entries(k).length, 0));
+const hero = capture('survival-hearth-at-dusk');
+const title = p('Player guide', 'Guía del jugador');
+const text = p('How to live in the north: from the first stick you pick up to the longest night of the year.', 'Cómo vivir en el norte: del primer palo que recoges a la noche más larga del año.');
+const name = (path: string): string => path.replace('players/', '');
+---
+
+<Base lang={lang} path="players" title={title} text={text} wide picture={hero.large}>
+  <section class="hero">
+    <img class="view" src={hero.small} srcset={`${hero.small} 960w, ${hero.large} ${hero.width}w`} sizes="100vw" width="1920" height="1080" alt="" fetchpriority="high" />
+    <div class="over">
+      <h1>{title}</h1>
+      <p>{text}</p>
+      <a class="ask" href={page(lang, 'search')} data-search data-scope="players"><Icon name="search" size={22} /><span>{p('How do I…?', '¿Cómo puedo…?')}</span><kbd aria-hidden="true">/</kbd></a>
+      <p class="go"><a class="button first" href={page(lang, 'players/first-days')}>{p('I am new here', 'Acabo de llegar')}</a><a class="button" href={page(lang, 'players/help')}>{p('Something goes wrong', 'Algo va mal')}</a></p>
+    </div>
+  </section>
+
+  <section class="days" aria-labelledby="days">
+    <h2 id="days">{p('Your first days', 'Tus primeros días')}</h2>
+    <ol>
+      {days.map(([path, what]) => (
+        <li><a href={page(lang, `players/${path}`)}><b>{chapterName(lang, path)}</b><span>{what}</span></a></li>
+      ))}
+    </ol>
+  </section>
+
+  {parts.map((part) => {
+    const shot = part.shot ? capture(part.shot) : undefined;
+    return (
+      <section class:list={['part', { plain: !shot }]} aria-labelledby={part.id}>
+        <div>
+          <h2 id={part.id}>{part.title}</h2>
+          <dl>
+            {GUIDE[part.id].map(([path]) => <div><dt><a href={page(lang, path)}>{chapterName(lang, name(path))}</a></dt><dd>{told(name(path))}</dd></div>)}
+          </dl>
+        </div>
+        {shot && <img src={shot.small} srcset={`${shot.small} 960w, ${shot.large} ${shot.width}w`} sizes="(max-width: 900px) 100vw, 30rem" width="960" height={shot.height} alt={part.alt} loading="lazy" />}
+      </section>
+    );
+  })}
+
+  <section class="all" aria-labelledby="all">
+    <h2 id="all">{p('Everything, one by one', 'Todo, una cosa a una')}</h2>
+    <ul>{SHELF_IDS.map((s) => <li><a href={page(lang, `players/${s}`)}><b class="num">{num(lang, many(s))}</b> <span>{catalogueName(lang, s)}</span><small>{shelfText(lang, s)}</small></a></li>)}</ul>
+  </section>
+
+  <section class="help" aria-labelledby="tools">
+    <h2 id="tools">{p('Tools to work things out', 'Herramientas para echar cuentas')}</h2>
+    <ul>{GUIDE.tools.slice(1).map(([path]) => <li><a href={page(lang, path)}>{chapterName(lang, name(path))}</a></li>)}</ul>
+    <p>{p('Everything stays in your browser: there are no accounts and nothing is sent anywhere.', 'Todo se queda en tu navegador: no hay cuentas ni se envía nada a ningún sitio.')} {p(`The guide describes Utmark ${meta.game}.`, `La guía describe Utmark ${meta.game}.`)}</p>
+  </section>
+</Base>
+
+<style>
+  .hero {
+    position: relative;
+    display: grid;
+    align-items: end;
+    min-height: min(40rem, calc(100vh - var(--head) - 5rem));
+    overflow: hidden;
+    background: #1b1712;
+    border-bottom: 1px solid var(--rule-gold);
+  }
+  .view {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .hero::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(0deg, rgb(16 12 8 / 0.94) 4%, rgb(16 12 8 / 0.55) 48%, rgb(16 12 8 / 0.05) 80%);
+  }
+  .over {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    max-width: 78rem;
+    min-width: 0;
+    margin-inline: auto;
+    padding: var(--s7) var(--s6) var(--s6);
+    color: #ece2cc;
+  }
+  .over h1 {
+    margin: 0 0 var(--s3);
+    color: #ecc987;
+    font-size: clamp(2.4rem, 1.6rem + 3.4vw, 4.6rem);
+    line-height: 1;
+  }
+  .over > p {
+    max-width: 38rem;
+    font-size: var(--t-l);
+    line-height: 1.5;
+  }
+  .ask {
+    display: flex;
+    align-items: center;
+    gap: var(--s3);
+    max-width: 36rem;
+    height: 3.4rem;
+    margin-block: var(--s4);
+    padding-inline: var(--s4);
+    background: rgb(16 12 8 / 0.82);
+    border: 1px solid #a98549;
+    color: #d6ccb4;
+    font: 400 1.1rem / 1.2 var(--sans);
+    text-decoration: none;
+  }
+  .ask:hover {
+    border-color: #ecc987;
+    color: #f3e7cc;
+  }
+  .ask kbd {
+    margin-left: auto;
+    color: #b9b09a;
+  }
+  .go {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--s3);
+    margin: 0;
+  }
+  .over .button:not(.first) {
+    color: #f3e7cc;
+    background: rgb(16 12 8 / 0.6);
+    border-color: #96763f;
+  }
+  .over .button.first {
+    background: #d3a75a;
+    border-color: #d3a75a;
+    color: #1b140a !important;
+  }
+  .days,
+  .part,
+  .all,
+  .help {
+    max-width: 78rem;
+    margin-inline: auto;
+    padding: var(--s6) var(--s6) 0;
+  }
+  h2 {
+    margin-top: 0;
+  }
+  .days ol {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    counter-reset: day;
+  }
+  .days li {
+    margin: 0;
+    counter-increment: day;
+    border-left: 1px solid var(--rule-gold);
+  }
+  .days a {
+    display: grid;
+    align-content: start;
+    gap: var(--s1);
+    height: 100%;
+    padding: var(--s2) var(--s4) var(--s3);
+    color: inherit;
+    text-decoration: none;
+  }
+  .days a::before {
+    content: counter(day);
+    font: 700 2.4rem / 1 var(--title);
+    color: var(--gold);
+  }
+  .days b {
+    font: 700 var(--t-l) / 1.2 var(--title);
+    color: var(--ink-title);
+  }
+  .days a:hover b {
+    text-decoration: underline;
+  }
+  .days span {
+    color: var(--ink-soft);
+  }
+  .part {
+    display: grid;
+    grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+    gap: var(--s6);
+    align-items: start;
+  }
+  .part:nth-of-type(odd) > div {
+    order: 2;
+  }
+  .part.plain {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .part > img {
+    width: 100%;
+    height: 100%;
+    max-height: 25rem;
+    object-fit: cover;
+    border: 1px solid var(--rule-gold);
+  }
+  dl {
+    margin: 0;
+  }
+  dl > div {
+    display: grid;
+    grid-template-columns: 11.5rem minmax(0, 1fr);
+    gap: var(--s4);
+    padding-block: 0.6rem;
+    border-bottom: 1px solid var(--rule);
+  }
+  .part.plain dl {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: var(--s6);
+  }
+  dt a {
+    font: 700 var(--t-l) / 1.25 var(--title);
+    text-decoration: none;
+  }
+  dt a:hover {
+    text-decoration: underline;
+  }
+  dd {
+    margin: 0;
+    color: var(--ink-soft);
+  }
+  .all ul {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr));
+    gap: var(--s4) var(--s6);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .all li {
+    margin: 0;
+  }
+  .all a {
+    display: block;
+    color: var(--ink);
+    text-decoration: none;
+  }
+  .all b {
+    font: 700 2rem / 1.1 var(--title);
+    color: var(--gold-bright);
+  }
+  .all span {
+    font: 700 var(--t-l) / 1.2 var(--title);
+  }
+  .all a:hover span {
+    text-decoration: underline;
+  }
+  .all small {
+    display: block;
+    font: 400 var(--t-s) / 1.45 var(--sans);
+    color: var(--ink-soft);
+  }
+  .help ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--s2) var(--s6);
+    margin: 0 0 var(--s4);
+    padding: 0;
+    list-style: none;
+    font: 700 var(--t-l) / 1.4 var(--title);
+  }
+  .help p {
+    font: 400 var(--t-s) / 1.5 var(--sans);
+    color: var(--ink-faint);
+  }
+  @media (max-width: 1000px) {
+    .days ol {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      row-gap: var(--s4);
+    }
+  }
+  @media (max-width: 900px) {
+    .over {
+      padding: var(--s6) var(--s4);
+    }
+    .days,
+    .part,
+    .all,
+    .help {
+      padding-inline: var(--s4);
+    }
+    .part,
+    .part.plain dl {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .part:nth-of-type(odd) > div {
+      order: 0;
+    }
+  }
+  @media (max-width: 620px) {
+    .days ol {
+      grid-template-columns: minmax(0, 1fr);
+      row-gap: var(--s2);
+    }
+    .days a {
+      grid-template-columns: 2.4rem minmax(0, 1fr);
+      column-gap: var(--s2);
+    }
+    .days span {
+      grid-column: 2;
+    }
+    dl > div {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 0.1rem;
+    }
+  }
+</style>

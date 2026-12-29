@@ -1,0 +1,590 @@
+{
+ "woodcutting": {
+  "teach": [
+   {
+    "en": "Felling a tree: 50 points for a thin one, 87 for a middling one and 125 for a thick one.",
+    "es": "Talar un árbol: 50 puntos si es delgado, 87 si es mediano y 125 si es grueso."
+   },
+   {
+    "en": "Cutting the branches off the trunk: 20 points.",
+    "es": "Desramar el tronco: 20 puntos."
+   },
+   {
+    "en": "Each log you cut from it: 40 points.",
+    "es": "Cada leño que sacas de él: 40 puntos."
+   }
+  ],
+  "unlocks": [],
+  "limits": [
+   {
+    "en": "A tree that a hired hand fells teaches the hand, not you.",
+    "es": "El árbol que tala un jornalero no te enseña a ti."
+   }
+  ],
+  "tips": [
+   {
+    "en": "Finish the job. A trunk left lying keeps back the points of its branches and logs.",
+    "es": "Termina el trabajo. Un tronco abandonado se queda con los puntos de sus ramas y sus leños."
+   }
+  ],
+  "together": [
+   "strength"
+  ],
+  "see": [
+   "felling-and-mining",
+   "tools/skills"
+  ]
+ },
+ "mining": {
+  "teach": [
+   {
+    "en": "Splitting a stone: around 120 points for a middling boulder, more the harder it is.",
+    "es": "Partir una piedra: unos 120 puntos por una roca mediana, y más cuanto más dura sea."
+   },
+   {
+    "en": "Digging: from 1 to 20 points each time, by how much earth you move.",
+    "es": "Cavar: de 1 a 20 puntos cada vez, según la tierra que muevas."
+   }
+  ],
+  "unlocks": [],
+  "limits": [
+   {
+    "en": "Digging and filling the same spot teaches less each time, and at the fifth nothing. After a quarter of an hour it teaches as before.",
+    "es": "Cavar y rellenar el mismo sitio enseña menos cada vez, y a la quinta nada. Pasado un cuarto de hora vuelve a enseñar como antes."
+   }
+  ],
+  "tips": [
+   {
+    "en": "Stone is broken with a maul or a pick. An axe is of no use for it.",
+    "es": "La piedra se rompe con maza o con pico. El hacha no sirve."
+   }
+  ],
+  "together": [
+   "strength"
+  ],
+  "see": [
+   "felling-and-mining",
+   "resources"
+  ]
+ },
+ "gathering": {
+  "teach": [
+   {
+    "en": "Each plant, stick or loose stone that you pick up: 30 points.",
+    "es": "Cada planta, palo o piedra suelta que recoges: 30 puntos."
+   }
+  ],
+  "unlocks": [
+   {
+    "level": 1,
+    "en": "One time in twelve you pick up one more. From here on the chance grows with each level.",
+    "es": "Una de cada doce veces recoges uno más. A partir de aquí la probabilidad crece con cada nivel."
+   }
+  ],
+  "limits": [],
+  "tips": [
+   {
+    "en": "It is the fastest one to learn in the first days: everything you pick up on the way counts.",
+    "es": "Es la que más deprisa se aprende los primeros días: cuenta todo lo que recoges de camino."
+   }
+  ],
+  "together": [],
+  "see": [
+   "resources",
+   "automation"
+  ]
+ },
+ "fishing": {
+  "teach": [
+   {
+    "en": "Each fish: 32 points and 22 more for each kilo, up to 320. A personal record gives a quarter more.",
+    "es": "Cada pez: 32 puntos y 22 más por kilo, hasta 320. Una marca personal da un cuarto más."
+   },
+   {
+    "en": "A catch from a trap: 32 points when you collect it.",
+    "es": "Lo que cae en una nasa: 32 puntos al recogerlo."
+   }
+  ],
+  "unlocks": [
+   {
+    "level": 2,
+    "en": "The game stops explaining each step of the fight with the fish.",
+    "es": "El juego deja de explicarte cada paso de la pelea con el pez."
+   }
+  ],
+  "limits": [
+   {
+    "en": "It does not draw more fish: it gives you more time and a line that takes more. The fish that bite are a little bigger.",
+    "es": "No atrae más peces: te da más tiempo y un sedal que aguanta más. Los que pican son algo más grandes."
+   }
+  ],
+  "tips": [
+   {
+    "en": "A line under strain also holds a little longer with each level, and the fish tires sooner.",
+    "es": "Con cada nivel el sedal tenso también aguanta algo más, y el pez se cansa antes."
+   }
+  ],
+  "together": [],
+  "see": [
+   "fishing",
+   "tools/fishing"
+  ]
+ },
+ "hunting": {
+  "teach": [
+   {
+    "en": "Bringing an animal down: more the tougher it is. A hare gives 56 points and a deer 300; never less than 30.",
+    "es": "Abatir un animal: más cuanto más resistente sea. Una liebre da 56 puntos y un ciervo 300; nunca menos de 30."
+   },
+   {
+    "en": "Butchering it: 50 points.",
+    "es": "Despiezarlo: 50 puntos."
+   }
+  ],
+  "unlocks": [
+   {
+    "level": 15,
+    "en": "You read tracks: the footprints tell you more about who left them.",
+    "es": "Sabes leer rastros: las huellas te cuentan más de quien las dejó."
+   }
+  ],
+  "limits": [],
+  "tips": [
+   {
+    "en": "Butcher what you bring down. Butchering teaches too.",
+    "es": "Despieza lo que abatas: el despiece también enseña."
+   }
+  ],
+  "together": [
+   "archery",
+   "combat",
+   "stealth"
+  ],
+  "see": [
+   "hunting"
+  ]
+ },
+ "archery": {
+  "teach": [
+   {
+    "en": "Hitting an animal with an arrow: two and a half points for each point of damage.",
+    "es": "Acertar a un animal con una flecha: dos puntos y medio por cada punto de daño."
+   },
+   {
+    "en": "Hitting a target in a settlement: from 2 to 30 points, by the ring and the distance.",
+    "es": "Dar en el blanco de un asentamiento: de 2 a 30 puntos, según el anillo y la distancia."
+   }
+  ],
+  "unlocks": [],
+  "limits": [
+   {
+    "en": "The same ring of the same target teaches less each time.",
+    "es": "El mismo anillo del mismo blanco enseña menos cada vez."
+   },
+   {
+    "en": "A thrown spear teaches hand-to-hand fighting, not archery.",
+    "es": "Una lanza arrojada enseña cuerpo a cuerpo, no tiro con arco."
+   }
+  ],
+  "tips": [
+   {
+    "en": "Practise at the targets of the settlements: nobody charges at you there while you learn.",
+    "es": "Practica en los blancos de los asentamientos: allí nadie te embiste mientras aprendes."
+   }
+  ],
+  "together": [
+   "strength",
+   "hunting"
+  ],
+  "see": [
+   "combat",
+   "hunting"
+  ]
+ },
+ "combat": {
+  "teach": [
+   {
+    "en": "Hitting with a weapon or with your hands, or with a thrown spear: two and a half points for each point of damage.",
+    "es": "Golpear con un arma o con las manos, o acertar con una lanza arrojada: dos puntos y medio por cada punto de daño."
+   }
+  ],
+  "unlocks": [],
+  "limits": [
+   {
+    "en": "The extra damage is for blows, not for arrows or thrown spears.",
+    "es": "El daño de más es para los golpes, no para las flechas ni las lanzas arrojadas."
+   }
+  ],
+  "tips": [
+   {
+    "en": "What saves you is the breath: with less spent on each blow you have some left to dodge.",
+    "es": "Lo que te salva es el aliento: si gastas menos en cada golpe, te queda para esquivar."
+   }
+  ],
+  "together": [
+   "strength",
+   "blocking"
+  ],
+  "see": [
+   "combat"
+  ]
+ },
+ "cooking": {
+  "teach": [
+   {
+    "en": "Taking a finished dish off the fire: 40 points and 40 more for each minute it needed, up to 400.",
+    "es": "Retirar del fuego un plato hecho: 40 puntos y 40 más por cada minuto que necesitó, hasta 400."
+   }
+  ],
+  "unlocks": [],
+  "limits": [
+   {
+    "en": "A burnt dish teaches nothing.",
+    "es": "Un plato quemado no enseña nada."
+   }
+  ],
+  "tips": [
+   {
+    "en": "A stew in the pot teaches more than a piece of meat on the spit.",
+    "es": "Un guiso en la olla enseña más que un trozo de carne en el espetón."
+   }
+  ],
+  "together": [],
+  "see": [
+   "cooking",
+   "tools/food"
+  ]
+ },
+ "crafting": {
+  "teach": [
+   {
+    "en": "Making something: 80 points and 20 more for each material that goes in, up to 480.",
+    "es": "Hacer algo: 80 puntos y 20 más por cada material que lleva, hasta 480."
+   },
+   {
+    "en": "Mending: half of what making it with the materials spent would teach.",
+    "es": "Reparar: la mitad de lo que enseñaría hacerlo con los materiales gastados."
+   }
+  ],
+  "unlocks": [],
+  "limits": [],
+  "tips": [
+   {
+    "en": "Mend rather than wait for the tool to wear out: it teaches and costs less.",
+    "es": "Repara antes de que la herramienta se gaste del todo: enseña y cuesta menos."
+   }
+  ],
+  "together": [],
+  "see": [
+   "crafting",
+   "tools/crafting"
+  ]
+ },
+ "building": {
+  "teach": [
+   {
+    "en": "Placing a piece: 30 points and 7 or 8 more for each material that it costs, up to 255.",
+    "es": "Colocar una pieza: 30 puntos y 7 u 8 más por cada material que cuesta, hasta 255."
+   }
+  ],
+  "unlocks": [],
+  "limits": [
+   {
+    "en": "If anyone takes the piece down within ten minutes, its points go with it.",
+    "es": "Si alguien quita la pieza antes de diez minutos, sus puntos se van con ella."
+   },
+   {
+    "en": "A piece that gives back everything it cost teaches nothing.",
+    "es": "Una pieza que devuelve todo lo que costó no enseña nada."
+   },
+   {
+    "en": "The saving is noticed in what costs many of the same material; small pieces cost the same as ever.",
+    "es": "El ahorro se nota en lo que pide mucho de un mismo material; las piezas pequeñas cuestan lo de siempre."
+   }
+  ],
+  "tips": [
+   {
+    "en": "If you are going to raise a large hall, raise the small house first.",
+    "es": "Si vas a levantar un salón grande, levanta antes la casa pequeña."
+   }
+  ],
+  "together": [],
+  "see": [
+   "building",
+   "tools/building"
+  ]
+ },
+ "running": {
+  "teach": [
+   {
+    "en": "Each metre run: 1 point.",
+    "es": "Cada metro corriendo: 1 punto."
+   }
+  ],
+  "unlocks": [],
+  "limits": [],
+  "tips": [
+   {
+    "en": "It does not make you faster: it lets you run for longer.",
+    "es": "No te hace más rápido: te deja correr más rato."
+   }
+  ],
+  "together": [
+   "endurance"
+  ],
+  "see": [
+   "exploration"
+  ]
+ },
+ "stealth": {
+  "teach": [
+   {
+    "en": "Moving crouched within twelve metres of a wild animal that has not noticed you: 1 point each second.",
+    "es": "Avanzar agachado a menos de doce metros de un animal salvaje que no te ha notado: 1 punto por segundo."
+   }
+  ],
+  "unlocks": [],
+  "limits": [
+   {
+    "en": "It only shortens how far they hear you. They see and smell you as before.",
+    "es": "Solo acorta la distancia a la que te oyen. Te ven y te huelen igual que antes."
+   },
+   {
+    "en": "Your own livestock does not count.",
+    "es": "Tu propio ganado no cuenta."
+   }
+  ],
+  "tips": [
+   {
+    "en": "A hare grazing in the open is a good teacher: come up slowly and stop when it raises its head.",
+    "es": "Una liebre que pasta en campo abierto es buena maestra: acércate despacio y párate cuando levante la cabeza."
+   }
+  ],
+  "together": [
+   "hunting"
+  ],
+  "see": [
+   "hunting"
+  ]
+ },
+ "blocking": {
+  "teach": [
+   {
+    "en": "Stopping a blow with the shield: two and a half points for each point of damage stopped. A parry counts the whole blow.",
+    "es": "Detener un golpe con el escudo: dos puntos y medio por cada punto de daño parado. Una parada cuenta el golpe entero."
+   }
+  ],
+  "unlocks": [
+   {
+    "level": 9,
+    "en": "The moment for a parry begins to be a little longer.",
+    "es": "El momento para hacer una parada empieza a ser algo más largo."
+   },
+   {
+    "level": 17,
+    "en": "A little longer still.",
+    "es": "Un poco más largo todavía."
+   },
+   {
+    "level": 25,
+    "en": "And a little more: a tenth of a second longer than at the beginning.",
+    "es": "Y un poco más: una décima de segundo más que al principio."
+   }
+  ],
+  "limits": [],
+  "tips": [
+   {
+    "en": "Raise the shield just as the blow arrives, not before.",
+    "es": "Levanta el escudo justo cuando llega el golpe, no antes."
+   }
+  ],
+  "together": [
+   "combat"
+  ],
+  "see": [
+   "combat"
+  ]
+ },
+ "swimming": {
+  "teach": [
+   {
+    "en": "Each metre swum: 2 points.",
+    "es": "Cada metro nadando: 2 puntos."
+   }
+  ],
+  "unlocks": [],
+  "limits": [
+   {
+    "en": "It does not keep you warm: cold water still takes your warmth.",
+    "es": "No te quita el frío: el agua helada sigue robándote calor."
+   }
+  ],
+  "tips": [
+   {
+    "en": "Practise near the shore and in summer.",
+    "es": "Practica cerca de la orilla y en verano."
+   }
+  ],
+  "together": [
+   "endurance"
+  ],
+  "see": [
+   "exploration",
+   "survival"
+  ]
+ },
+ "jumping": {
+  "teach": [
+   {
+    "en": "Each jump: 15 points.",
+    "es": "Cada salto: 15 puntos."
+   }
+  ],
+  "unlocks": [],
+  "limits": [
+   {
+    "en": "After ten jumps in a row only one every second and a half teaches.",
+    "es": "Después de diez saltos seguidos solo enseña uno cada segundo y medio."
+   }
+  ],
+  "tips": [],
+  "together": [
+   "endurance",
+   "balance"
+  ],
+  "see": [
+   "exploration"
+  ]
+ },
+ "endurance": {
+  "teach": [
+   {
+    "en": "Spending breath on the move, whether running, jumping, swimming or carrying weight: 1 point for every 2 of breath.",
+    "es": "Gastar aliento en movimiento, ya sea al correr, saltar, nadar o cargar peso: 1 punto por cada 2 de aliento."
+   }
+  ],
+  "unlocks": [],
+  "limits": [],
+  "tips": [
+   {
+    "en": "You do not have to look for it: it grows with everything else.",
+    "es": "No hace falta buscarla: crece con todo lo demás."
+   }
+  ],
+  "together": [
+   "running",
+   "jumping",
+   "swimming"
+  ],
+  "see": [
+   "survival"
+  ]
+ },
+ "strength": {
+  "teach": [
+   {
+    "en": "A share of what you learn in other trades: 35 % of Woodcutting and Mining, 25 % of Melee and 15 % of Archery.",
+    "es": "Una parte de lo que aprendes en otros oficios: el 35 % de Tala y Minería, el 25 % de Cuerpo a cuerpo y el 15 % de Tiro con arco."
+   },
+   {
+    "en": "Raising the lifting stones: from 8 to 32 points. A bout of glíma: from 8 to 20.",
+    "es": "Levantar las piedras de fuerza: de 8 a 32 puntos. Un combate de glíma: de 8 a 20."
+   }
+  ],
+  "unlocks": [],
+  "limits": [],
+  "tips": [
+   {
+    "en": "It adds to the skill of each trade, so a woodcutter gains from both.",
+    "es": "Se suma a la habilidad de cada oficio: quien tala gana por las dos."
+   }
+  ],
+  "together": [
+   "woodcutting",
+   "mining",
+   "combat",
+   "archery"
+  ],
+  "see": [
+   "felling-and-mining",
+   "combat"
+  ]
+ },
+ "balance": {
+  "teach": [
+   {
+    "en": "Landing on your feet from a metre and a half or more: 10 points; from three metres, 20; from five, 30.",
+    "es": "Caer de pie desde metro y medio o más: 10 puntos; desde tres metros, 20; desde cinco, 30."
+   }
+  ],
+  "unlocks": [],
+  "limits": [
+   {
+    "en": "A high fall still kills.",
+    "es": "Una caída desde muy alto sigue matando."
+   }
+  ],
+  "tips": [
+   {
+    "en": "A step of two metres teaches and hardly hurts.",
+    "es": "Un escalón de dos metros enseña y apenas hace daño."
+   }
+  ],
+  "together": [
+   "jumping"
+  ],
+  "see": [
+   "exploration"
+  ]
+ },
+ "runes": {
+  "teach": [
+   {
+    "en": "A cast that gets an answer: 60 points with one offering, 100 if it is one that you learned from a stone, 160 with both.",
+    "es": "Una tirada con respuesta: 60 puntos con una ofrenda, 100 si es de las que se aprenden en una piedra y 160 con las dos."
+   },
+   {
+    "en": "Reading a carved stone: 150 points. Cutting a rune into iron: 120.",
+    "es": "Leer una piedra grabada: 150 puntos. Grabar una runa en hierro: 120."
+   }
+  ],
+  "unlocks": [
+   {
+    "level": 5,
+    "en": "A cast tells you how many metres away it is, and you can mark on your map the barrow that a stone speaks of.",
+    "es": "Una tirada te dice a cuántos metros está, y puedes marcar en tu mapa el túmulo del que habla una piedra."
+   },
+   {
+    "level": 6,
+    "en": "You can cut the rune of need into your iron.",
+    "es": "Puedes grabar en tu hierro la runa de la necesidad."
+   },
+   {
+    "level": 8,
+    "en": "You can cut the rune of Týr.",
+    "es": "Puedes grabar la runa de Týr."
+   },
+   {
+    "level": 10,
+    "en": "You can cut the rune of the sun.",
+    "es": "Puedes grabar la runa del sol."
+   }
+  ],
+  "limits": [
+   {
+    "en": "The same cast less than fifty metres away, and the same stone, teach less each time.",
+    "es": "La misma tirada a menos de cincuenta metros, y la misma piedra, enseñan menos cada vez."
+   }
+  ],
+  "tips": [
+   {
+    "en": "Cast them where you have never cast them, on the way to somewhere else.",
+    "es": "Tíralas donde nunca las hayas tirado, de camino a otro sitio."
+   }
+  ],
+  "together": [],
+  "see": [
+   "runes"
+  ]
+ }
+}

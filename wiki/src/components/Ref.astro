@@ -2,21 +2,26 @@
 // A record named inside a page: its picture, its name and, when it matters, how many.
 import { type Entry, type Lang, name, picture, spoiler } from '../lib/data.ts';
 import { num } from '../lib/units.ts';
-import { entryUrl } from '../lib/routes.ts';
+import { playing, urlFrom } from '../lib/players/links.ts';
+import { secret, unsaid } from '../lib/players/secrets.ts';
 interface Props {
   lang: Lang;
   e: Entry;
   count?: number | undefined;
   note?: string | undefined;
   small?: boolean;
+  /** A plain link inside a sentence. */
+  plain?: boolean;
 }
-const { lang, e, count, note, small } = Astro.props;
+const { lang, e, count, note, small, plain } = Astro.props;
 const src = picture(e);
 const wide = src?.includes('/field/');
+// In the guide a surprise keeps its name to itself until the reader wants to know.
+const hint = playing(Astro.url) ? secret(e) : undefined;
 ---
 
-<a class:list={['ref', { small, spoiler: spoiler(e) }]} href={entryUrl(lang, e)}
+{hint ? <a class="ref secret" href={urlFrom(Astro.url, lang, e)} rel="nofollow" data-secret={name(lang, e)} data-hint={hint[lang]}><span>{count !== undefined && <b class="num">{num(lang, count)} × </b>}<span class="word">{unsaid(lang)}</span></span></a> : plain ? <a href={urlFrom(Astro.url, lang, e)}>{count !== undefined && `${num(lang, count)} × `}{name(lang, e)}</a> : <a class:list={['ref', { small, spoiler: spoiler(e) }]} href={urlFrom(Astro.url, lang, e)}
   >{src && !wide && <img src={src} alt="" width={small ? 24 : 40} height={small ? 24 : 40} loading="lazy" decoding="async" />}<span
     >{count !== undefined && <b class="num">{num(lang, count)} × </b>}<span class="word">{name(lang, e)}</span>{note && <small>{note}</small>}</span
   ></a
->
+>}

@@ -1,0 +1,15 @@
+---
+// What goes into a thing and what comes out, inside a text. `id` is a recipe, or with `k` a dish, a workshop's product or a piece to build.
+import { find, kindDecl } from '../../lib/data.ts';
+import Making from '../Making.astro';
+import { langOf } from './lang.ts';
+interface Props {
+  id: string;
+  k?: string;
+}
+const { id, k = 'recipe' } = Astro.props;
+const e = find(kindDecl(`core:${k}`).id, `core:${id}`);
+if (!e) throw new Error(`no ${k} ${id}`);
+---
+
+<Making lang={langOf(Astro.url)} e={e} named />

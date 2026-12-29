@@ -1,0 +1,111 @@
+---
+// Every state and notice of the screen, to be found by what it says: why it is there, what it does and how it goes away.
+import Tool from '../../../../components/Tool.astro';
+import Keyed from '../../../../components/players/Keyed.astro';
+import Rows from '../../../../components/players/Rows.astro';
+import { type Entry, description, type Lang, LANGS, picture } from '../../../../lib/data.ts';
+import { groups } from '../../../../lib/players/groups.ts';
+import { urlFrom } from '../../../../lib/players/links.ts';
+import { ledger } from '../../../../lib/players/ledger.ts';
+import { notes } from '../../../../lib/players/notes.ts';
+import { secret, unsaid } from '../../../../lib/players/secrets.ts';
+import { title } from '../../../../lib/players/words.ts';
+import { page } from '../../../../lib/routes.ts';
+import { pick } from '../../../../lib/ui.ts';
+export const getStaticPaths = () => LANGS.map((lang) => ({ params: { lang }, props: { lang } }));
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const p = (en: string, es: string): string => pick(lang, en, es);
+const all = groups(lang, 'effects');
+const many = all.reduce((n, g) => n + g.list.length, 0);
+const rowsOf = (e: Entry) => ledger(lang, e);
+/** What the game says of itself is enough for a notice; what it leaves unsaid is that it goes away. */
+const notice = p('It goes away by itself when its time is up.', 'Se va solo cuando se le acaba el tiempo.');
+---
+
+<Tool
+  lang={lang}
+  path="players/tools/states"
+  title={p('What is this icon?', '¿Qué es este icono?')}
+  text={p('Write what the screen says and learn why it is there, what it does to you and how to be rid of it.', 'Escribe lo que pone en la pantalla y sabrás por qué ha salido, qué te hace y cómo quitártelo.')}
+>
+  <div data-states>
+    <form class="tool-bar" role="search" onsubmit="return false" data-scripted hidden>
+      <label class="grow"><span>{p('What it says, or a word about it', 'Lo que pone, o una palabra sobre ello')}</span><input class="field" type="search" name="q" autocomplete="off" placeholder={p('Chilled, bleeding, wolves…', 'Aterido, sangrando, lobos…')} /></label>
+      <label><span>{p('Show', 'Mostrar')}</span><select class="field" name="only"><option value="">{p('All', 'Todos')}</option><option value="bad">{p('What harms me', 'Lo que me perjudica')}</option><option value="good">{p('What helps or tells me something', 'Lo que me ayuda o me avisa')}</option></select></label>
+      <p aria-live="polite"><b class="num" data-count>{many}</b> {p('in all', 'en total')}</p>
+    </form>
+    {all.map((g) => (
+      <section>
+        <h2>{g.text}</h2>
+        {g.list.map((e) => {
+          const told = notes(e);
+          const src = picture(e);
+          const hint = secret(e);
+          return (
+            <details class="state" id={e.slug} data-tone={e.rec.harmful ? 'bad' : 'good'} data-find={`${title(lang, e)} ${description(lang, e) ?? ''} ${told.why?.[lang] ?? ''}`} data-name={title(lang, e)} data-hidden={hint ? '' : undefined}>
+              <summary>
+                {src && !hint && <img src={src} alt="" width="36" height="36" loading="lazy" />}
+                {hint ? <span data-secret={title(lang, e)} data-hint={hint[lang]}>{unsaid(lang)}</span> : <span>{title(lang, e)}</span>}
+              </summary>
+              <div class="told">
+                <p>{description(lang, e)}</p>
+                <dl class="terms">
+                  {told.why && <Fragment><dt>{p('Why you have it', 'Por qué lo tienes')}</dt><dd><Keyed lang={lang} s={told.why[lang]} /></dd></Fragment>}
+                  <dt>{p('How it goes away', 'Cómo se quita')}</dt><dd><Keyed lang={lang} s={told.cure?.[lang] ?? notice} /></dd>
+                  {told.avoid && <Fragment><dt>{p('How to avoid or keep it', 'Cómo evitarlo o conservarlo')}</dt><dd><Keyed lang={lang} s={told.avoid[lang]} /></dd></Fragment>}
+                </dl>
+                <Rows lang={lang} rows={rowsOf(e)} />
+                <p><a href={urlFrom(Astro.url, lang, e)}>{p('Its page', 'Su página')}</a></p>
+              </div>
+            </details>
+          );
+        })}
+      </section>
+    ))}
+    <p class="soft" data-none hidden>{p('Nothing on the screen says that. Try with one word, or look in the guide.', 'Nada de la pantalla dice eso. Prueba con una sola palabra o búscalo en la guía.')} <a href={page(lang, 'players/help')}>{p('Help', 'Ayuda')}</a></p>
+  </div>
+</Tool>
+<script>
+  import '../../../../scripts/tools/states.ts';
+</script>
+<style>
+  .state {
+    border-bottom: 1px solid var(--rule);
+  }
+  summary {
+    display: flex;
+    gap: var(--s3);
+    align-items: center;
+    min-height: 3.25rem;
+    padding: var(--s1) var(--s2);
+    font: 700 var(--t-l) / 1.25 var(--title);
+    cursor: pointer;
+    list-style: none;
+  }
+  summary::-webkit-details-marker {
+    display: none;
+  }
+  summary::after {
+    width: 0.5rem;
+    height: 0.5rem;
+    margin-left: auto;
+    content: '';
+    border: solid var(--gold);
+    border-width: 0 1px 1px 0;
+    transform: rotate(45deg);
+  }
+  .state[open] summary::after {
+    transform: rotate(-135deg);
+  }
+  summary:hover,
+  .state[open] summary {
+    background: var(--select);
+  }
+  .told {
+    max-width: 52rem;
+    padding: var(--s3) var(--s2) var(--s4);
+  }
+</style>

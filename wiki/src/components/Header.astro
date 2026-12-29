@@ -1,5 +1,7 @@
 ---
 import { type Lang, meta } from '../lib/data.ts';
+import { sides } from '../lib/across.ts';
+import { areaOf } from '../lib/address.ts';
 import { home, page } from '../lib/routes.ts';
 import { other, pick, t } from '../lib/ui.ts';
 import Icon from './Icon.astro';
@@ -11,12 +13,21 @@ const { lang, path } = Astro.props;
 const to = other(lang);
 // The lost page has no twin.
 const twin = path && path !== '404' ? page(to, path) : home(to);
-const links = [
+const area = areaOf(path);
+const two = sides(lang, path === '404' ? '' : path);
+const guide = [
+  ['players/first-days', pick(lang, 'First days', 'Primeros días')],
+  ['players/objects', pick(lang, 'Objects', 'Objetos')],
+  ['players/tools', pick(lang, 'Tools', 'Herramientas')],
+  ['players/help', pick(lang, 'Help', 'Ayuda')],
+] as const;
+const portal = [
   ['reference', pick(lang, 'Encyclopedia', 'Enciclopedia')],
   ['lua', pick(lang, 'Lua API', 'API de Lua')],
   ['tutorials', pick(lang, 'Tutorials', 'Tutoriales')],
   ['tools', pick(lang, 'Tools', 'Herramientas')],
 ] as const;
+const links = area === 'players' ? guide : area === 'creators' ? portal : [];
 ---
 
 <header class="site-head" data-pagefind-ignore>
@@ -25,10 +36,21 @@ const links = [
       <Icon name="menu" /><span class="hidden-text">{t(lang, 'menu')}</span>
     </button>
     <a class="mark" href={home(lang)}><span class="rune" aria-hidden="true">ᚢ</span>Utmark <span>Wiki</span></a>
-    <nav class="main" aria-label={pick(lang, 'Main', 'Principal')}>
+    {
+      path && (
+        <nav class="areas" aria-label={pick(lang, 'Areas of the wiki', 'Áreas de la wiki')}>
+          {[two.players, two.creators].map((s) => (
+            <a href={s.href} aria-current={s.area === area ? 'true' : undefined}>
+              {s.area === 'players' ? pick(lang, 'Players', 'Jugadores') : pick(lang, 'Creators', 'Creadores')}
+            </a>
+          ))}
+        </nav>
+      )
+    }
+    {links.length > 0 && <nav class="main" aria-label={pick(lang, 'Main', 'Principal')}>
       {links.map(([p, text]) => <a href={page(lang, p)} aria-current={path === p || path.startsWith(`${p}/`) ? 'true' : undefined}>{text}</a>)}
-    </nav>
-    <a class="find" href={page(lang, 'search')} data-search aria-keyshortcuts="Meta+K Control+K /">
+    </nav>}
+    <a class:list={['find', { away: !path }]} href={page(lang, 'search')} data-search aria-keyshortcuts="Meta+K Control+K /">
       <Icon name="search" /><span>{t(lang, 'search')}</span><kbd aria-hidden="true">/</kbd>
     </a>
     <a class="version" href={page(lang, 'versions')} title={`${t(lang, 'version')} ${meta.game}`}>{meta.game.replace('0.2.0-', '')}</a>
@@ -80,10 +102,31 @@ const links = [
     font: 400 1.35rem / 1 var(--rune);
     color: var(--gold);
   }
+  .areas {
+    display: flex;
+    margin-left: var(--s3);
+    border: 1px solid var(--bronze);
+    border-radius: var(--radius);
+  }
+  .areas a {
+    padding: 0.55rem 0.8rem;
+    color: var(--ink-soft);
+    white-space: nowrap;
+  }
+  .areas a + a {
+    border-left: 1px solid var(--bronze);
+  }
+  .areas a:hover {
+    color: var(--ink-title);
+  }
+  .areas a[aria-current] {
+    color: var(--gold-bright);
+    background: var(--select);
+  }
   .main {
     display: flex;
-    gap: var(--s5);
-    margin-left: var(--s5);
+    gap: var(--s4);
+    margin-left: var(--s2);
   }
   .main a {
     padding-block: var(--s2);
@@ -109,6 +152,9 @@ const links = [
     border: 1px solid var(--bronze);
     border-radius: var(--radius);
     background: var(--ground);
+  }
+  .away {
+    visibility: hidden;
   }
   .find:hover {
     border-color: var(--gold);
@@ -172,7 +218,12 @@ const links = [
     border: 0;
     color: var(--ink-title);
   }
-  @media (max-width: 1100px) {
+  @media (max-width: 1240px) {
+    .find {
+      width: 11rem;
+    }
+  }
+  @media (max-width: 1160px) {
     .main {
       display: none;
     }
@@ -182,6 +233,11 @@ const links = [
       display: grid;
     }
     .version {
+      display: none;
+    }
+  }
+  @media (max-width: 700px) {
+    .areas {
       display: none;
     }
   }

@@ -1,7 +1,7 @@
 ---
+import Toolbox, { type Row } from '../../../components/Toolbox.astro';
 import Base from '../../../layouts/Base.astro';
 import { type Lang, LANGS } from '../../../lib/data.ts';
-import { page } from '../../../lib/routes.ts';
 import { pick } from '../../../lib/ui.ts';
 export const getStaticPaths = () => LANGS.map((lang) => ({ params: { lang }, props: { lang } }));
 interface Props {
@@ -11,7 +11,6 @@ const { lang } = Astro.props;
 const p = (en: string, es: string): string => pick(lang, en, es);
 const title = p('Tools', 'Herramientas');
 const text = p('To ask the encyclopedia and to write the files of a mod. They work in your browser: nothing is sent anywhere, and each question stays in the address so that you can share it.', 'Para preguntar a la enciclopedia y para escribir los archivos de un mod. Funcionan en tu navegador: no se envía nada a ninguna parte y cada consulta queda en la dirección, para que puedas compartirla.');
-type Row = [path: string, name: string, text: string, ask?: string, example?: string];
 const groups: [string, Row[]][] = [
   [
     p('To write a mod', 'Para escribir un mod'),
@@ -42,59 +41,5 @@ const groups: [string, Row[]][] = [
 <Base lang={lang} path="tools" title={title} text={text} shelf="tools">
   <h1>{title}</h1>
   <p class="lead">{text}</p>
-  {
-    groups.map(([name, rows]) => (
-      <section>
-        <h2>{name}</h2>
-        <dl>
-          {rows.map(([path, what, about, ask, example]) => (
-            <div>
-              <dt><a href={page(lang, path)}>{what}</a></dt>
-              <dd>
-                {about}
-                {ask && <a class="try" href={page(lang, path) + ask}>{example}</a>}
-              </dd>
-            </div>
-          ))}
-        </dl>
-      </section>
-    ))
-  }
+  <Toolbox lang={lang} groups={groups} />
 </Base>
-
-<style>
-  dl {
-    margin: 0;
-  }
-  dl > div {
-    display: grid;
-    grid-template-columns: 15rem minmax(0, 1fr);
-    gap: var(--s1) var(--s5);
-    padding: var(--s3) 0;
-    border-bottom: 1px solid var(--rule);
-  }
-  dt {
-    font: 700 var(--t-l) / 1.3 var(--title);
-  }
-  dt a {
-    text-decoration: none;
-  }
-  dt a:hover {
-    text-decoration: underline;
-  }
-  dd {
-    margin: 0;
-    max-width: 60ch;
-  }
-  .try {
-    display: block;
-    width: fit-content;
-    margin-top: var(--s1);
-    font: 400 var(--t-s) / 1.5 var(--sans);
-  }
-  @media (max-width: 700px) {
-    dl > div {
-      grid-template-columns: minmax(0, 1fr);
-    }
-  }
-</style>

@@ -1,0 +1,20 @@
+---
+import PlayerEntry from '../../../../components/players/PlayerEntry.astro';
+import { type Entry, type Lang, LANGS, entries } from '../../../../lib/data.ts';
+import { SHELVES, SHELF_IDS, slugIn } from '../../../../lib/players/names.ts';
+export function getStaticPaths() {
+  const only = process.env.WIKI_ONLY?.split(',');
+  return LANGS.flatMap((lang) =>
+    SHELF_IDS.flatMap((shelf) =>
+      SHELVES[shelf].kinds.flatMap((k) => entries(k).filter((e) => !only || only.includes(e.slug)).map((e) => ({ params: { lang, shelf, slug: slugIn(e) }, props: { lang, e } }))),
+    ),
+  );
+}
+interface Props {
+  lang: Lang;
+  e: Entry;
+}
+const { lang, e } = Astro.props;
+---
+
+<PlayerEntry lang={lang} e={e} />

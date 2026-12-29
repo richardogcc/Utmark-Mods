@@ -1,0 +1,158 @@
+---
+// The parts of the page of a thing, in the order in which they are asked: make, get, use, mend, and what comes next.
+import { type Entry, type Lang, find } from '../../lib/data.ts';
+import { chapterName } from '../../lib/nav.ts';
+import { making, parts, titleOf } from '../../lib/players/body.ts';
+import { better, beasts, hones, makersOf, mending, seasons, ways, whence } from '../../lib/players/kin.ts';
+import { ledger, livestockOf, sheets } from '../../lib/players/ledger.ts';
+import { notes } from '../../lib/players/notes.ts';
+import { amounts } from '../../lib/relations.ts';
+import { page } from '../../lib/routes.ts';
+import { pick } from '../../lib/ui.ts';
+import { num } from '../../lib/units.ts';
+import Making from '../Making.astro';
+import Ref from '../Ref.astro';
+import Blows from './Blows.astro';
+import Keyed from './Keyed.astro';
+import Rows from './Rows.astro';
+import Ways from './Ways.astro';
+interface Props {
+  lang: Lang;
+  e: Entry;
+}
+const { lang, e } = Astro.props;
+const p = (en: string, es: string): string => pick(lang, en, es);
+const all = parts(e);
+const how = making(e);
+const told = notes(e);
+const mend = mending(e);
+const kept = livestockOf(e);
+const goods = (list: unknown) => amounts(list as never).flatMap((a) => { const i = find('core:item', a.item); return i ? [{ i, count: a.count }] : []; });
+/** What a material is made of, when hands make it. */
+// By hand if it can be; otherwise in the workshop that whoever plays builds, before the one that a settlement has.
+const makerOf = (id: string): Entry | undefined => {
+  const all = makersOf(id).filter((m) => amounts(m.rec.inputs).length > 0);
+  return all.find((m) => m.kind === 'core:recipe') ?? all.find((m) => !String(m.rec.piece ?? '').startsWith('core:hedeby')) ?? all[0];
+};
+const madeOf = (id: string) => ({ of: goods(makerOf(id)?.rec.inputs), at: find('core:piece', makerOf(id)?.rec.piece) });
+const materials = [...new Set(how.from.flatMap((m) => amounts(m.rec.inputs).concat(amounts(m.rec.cost)).map((a) => a.item)))].flatMap((id) => { const i = find('core:item', id); return i ? [{ i, from: whence(id), ...madeOf(id) }] : []; });
+const later = (e.rec.season_yields as { count: number; item: string; season: string }[] | undefined) ?? [];
+const live = beasts(e);
+const swaps = e.kind === 'core:profession' ? goods(e.rec.goods) : [];
+const bait = kept ? (kept.rec.feed as string[]).flatMap((id) => find('core:item', id) ?? []) : [];
+---
+
+<Rows lang={lang} rows={ledger(lang, e)} />
+{sheets(lang, e).map((s) => <section><h3 class="sheet">{s.title}</h3><Rows lang={lang} rows={s.rows} /></section>)}
+{
+  live.length > 0 && (
+    <section>
+      <h2 id="beasts">{p('Its animals', 'Sus animales')}</h2>
+      <ul class="refs">
+        {live.map((b) => <li><Ref lang={lang} e={b.beast} small note={b.times > 1 ? p(`${num(lang, b.times, 1)} times as many as elsewhere`, `${num(lang, b.times, 1)} veces más que en otras partes`) : b.times === 0 ? p('none', 'ninguno') : p('fewer than elsewhere', 'menos que en otras partes')} /></li>)}
+      </ul>
+    </section>
+  )
+}
+{swaps.length > 0 && <section><h2 id="goods">{p('What they trade', 'Lo que cambia')}</h2><ul class="refs">{swaps.map((s) => <li><Ref lang={lang} e={s.i} count={s.count} /></li>)}</ul></section>}
+{
+  all.map((id) => (
+    <section>
+      <h2 id={id}>{titleOf(lang, e, id)}</h2>
+      {id === 'make' && (
+        <>
+          {how.from.map((m) => <Making lang={lang} e={m} named={!how.own && how.from.length > 1 && m.kind !== 'core:recipe'} />)}
+          {materials.some((m) => m.from.length + m.of.length > 0) && (
+            <dl class="whence">
+              {materials.filter((m) => m.from.length + m.of.length > 0).map((m) => (
+                <div>
+                  <dt><Ref lang={lang} e={m.i} small /></dt>
+                  <dd>{m.of.length > 0 && <>{p('Made with', 'Se hace con')} {m.of.map((x, j) => <>{j > 0 && ', '}<Ref lang={lang} e={x.i} count={x.count} plain /></>)}{m.at && <> ({p('at', 'en')}: <Ref lang={lang} e={m.at} plain />)</>}. </>}{m.from.map((w, i) => <>{i > 0 && ' '}{w[lang]}: {w.links.slice(0, 3).map((x, j) => <>{j > 0 && ', '}<Ref lang={lang} e={x.from} plain /></>)}{w.links.length > 3 ? '…' : '.'}</>)}</dd>
+                </div>
+              ))}
+            </dl>
+          )}
+        </>
+      )}
+      {id === 'get' && <Ways lang={lang} list={ways(e, 'get')} />}
+      {id === 'use' && told.uses.map((u) => <p><Keyed lang={lang} s={u[lang]} /></p>)}
+      {id === 'state' && (
+        <dl class="terms">
+          <dt>{p('Why you have it', 'Por qué lo tienes')}</dt><dd>{told.why?.[lang]}</dd>
+          <dt>{p('How it goes away', 'Cómo se quita')}</dt><dd>{told.cure?.[lang]}</dd>
+          <dt>{p('How to avoid or keep it', 'Cómo evitarlo o conservarlo')}</dt><dd>{told.avoid?.[lang]}</dd>
+        </dl>
+      )}
+      {id === 'blows' && <Blows lang={lang} e={e} />}
+      {id === 'yields' && (
+        <>
+          <ul class="refs">{goods(e.rec.yields).map((a) => <li><Ref lang={lang} e={a.i} count={a.count} /></li>)}</ul>
+          {later.map((y) => { const i = find('core:item', y.item); const s = find('core:season', y.season); return i && s && <p class="soft"><Ref lang={lang} e={s} plain />: <Ref lang={lang} e={i} count={y.count} plain /> {p('more', 'más')}.</p>; })}
+          {e.rec.butcher_tag === 'knife' && <p class="soft">{p('It takes a knife in the bag to butcher it.', 'Para despiezarlo hace falta llevar un cuchillo en la bolsa.')}</p>}
+        </>
+      )}
+      {id === 'keep' && kept && (
+        <>
+          <Rows lang={lang} rows={ledger(lang, kept)} />
+          <p>{p('It eats: ', 'Come: ')}{bait.map((x, i) => <>{i > 0 && ', '}<Ref lang={lang} e={x} plain /></>)}.</p>
+        </>
+      )}
+      {id === 'seasons' && <dl class="ledger">{seasons(lang, e).map((s) => <div><dt><Ref lang={lang} e={s.season} plain /></dt><dd>{s.text}</dd></div>)}</dl>}
+      {id === 'for' && <Ways lang={lang} list={[...ways(e, 'use'), ...ways(e, 'other')]} />}
+      {id === 'mend' && mend && (
+        <>
+          <p>
+            {p('When its condition runs out it is not lost: it stays in the bag, but it will not work until you mend it. ', 'Cuando se le acaba el estado no se pierde: se queda en la bolsa, pero no sirve hasta que lo repares. ')}
+            {mend.forge ? p('Being of iron, it is mended at a forge.', 'Como es de hierro, se repara en una fragua.') : p('It is mended at a workbench.', 'Se repara en un banco de trabajo.')}{' '}
+            {p('Completely worn out it costs this; the less worn, the less it costs:', 'Gastado del todo cuesta esto; cuanto menos gastado, menos cuesta:')}
+          </p>
+          <ul class="refs">{goods(mend.cost).map((a) => <li><Ref lang={lang} e={a.i} count={a.count} /></li>)}</ul>
+          {hones(e) && <p>{p('Before it wears out, a ', 'Antes de que se gaste del todo, una ')}<Ref lang={lang} e={find('core:item', 'core:whetstone') ?? e} plain />{p(' takes away half of its wear anywhere and at no cost in materials.', ' le quita la mitad del desgaste en cualquier sitio y sin gastar materiales.')}</p>}
+        </>
+      )}
+      {id === 'better' && <ul class="refs">{better(e).map((x) => <li><Ref lang={lang} e={x} /></li>)}</ul>}
+      {id === 'tips' && <ul>{told.tips.map((t) => <li><Keyed lang={lang} s={t[lang]} /></li>)}</ul>}
+      {id === 'more' && <ul class="on">{told.see.map((s) => <li><a href={page(lang, `players/${s}`)}>{chapterName(lang, s)}</a></li>)}</ul>}
+    </section>
+  ))
+}
+{!all.length && e.kind === 'core:piece' && <p>{p('It is not in your building catalogue: it is part of the world.', 'No está en tu catálogo de construcción: es parte del mundo.')}</p>}
+
+<style>
+  .sheet {
+    margin-top: 0;
+    color: var(--gold);
+  }
+  section > :is(p, ul:not(.refs)) {
+    max-width: var(--read);
+  }
+  .refs {
+    margin-bottom: var(--s4);
+  }
+  .whence {
+    max-width: var(--read);
+    margin: 0 0 var(--s5);
+  }
+  .whence > div {
+    display: grid;
+    grid-template-columns: 12rem minmax(0, 1fr);
+    gap: var(--s4);
+    padding: var(--s2) 0;
+    border-bottom: 1px solid var(--rule);
+  }
+  .whence dd {
+    margin: 0;
+    color: var(--ink-soft);
+  }
+  .on {
+    padding: 0;
+    list-style: none;
+    font: 700 var(--t-l) / 1.4 var(--title);
+  }
+  @media (max-width: 700px) {
+    .whence > div {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 0;
+    }
+  }
+</style>

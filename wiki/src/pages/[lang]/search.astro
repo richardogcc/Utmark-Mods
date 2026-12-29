@@ -9,8 +9,9 @@ interface Props {
   lang: Lang;
 }
 const { lang } = Astro.props;
-const text = pick(lang, 'Search every item, recipe, function, event, type and guide of the Utmark Wiki.', 'Busca entre todos los objetos, recetas, funciones, eventos, tipos y guías de la Utmark Wiki.');
+const text = pick(lang, 'Search the player guide and the creators’ portal at once: guides, items, recipes, functions, events and types.', 'Busca a la vez en la guía del jugador y en el portal de creadores: guías, objetos, recetas, funciones, eventos y tipos.');
 const lists = [
+  ['players', pick(lang, 'Player guide', 'Guía del jugador')],
   ['reference', pick(lang, 'The encyclopedia', 'La enciclopedia')],
   ['lua/functions', pick(lang, 'Functions', 'Funciones')],
   ['lua/events', pick(lang, 'Events', 'Eventos')],
@@ -32,14 +33,22 @@ const lists = [
   </noscript>
 </Base>
 <script>
-  import { finder } from '../../scripts/finder.ts';
+  import { type Scope, finder } from '../../scripts/finder.ts';
   const form = document.querySelector<HTMLFormElement>('[data-whole]');
   const input = form?.querySelector('input');
   const out = document.querySelector<HTMLElement>('main [data-answers]');
   if (form && input && out) {
-    const { show } = finder(input, out, document.documentElement.lang === 'es' ? 'es' : 'en', true);
-    input.value = new URLSearchParams(location.search).get('q') ?? '';
-    input.addEventListener('input', () => history.replaceState(null, '', input.value ? `?q=${encodeURIComponent(input.value)}` : location.pathname));
+    const asked = new URLSearchParams(location.search);
+    const from = asked.get('in');
+    let scope: Scope = from === 'players' || from === 'creators' ? from : 'all';
+    const own = asked.get('from') === 'creators' ? 'creators' : 'players';
+    const say = (): void => {
+      const p = new URLSearchParams({ ...(input.value && { q: input.value }), ...(scope !== 'all' && { in: scope }), ...(own === 'creators' && { from: own }) });
+      history.replaceState(null, '', p.size ? `?${p}` : location.pathname);
+    };
+    const { show } = finder(input, out, { lang: document.documentElement.lang === 'es' ? 'es' : 'en', wide: true, own, scope, scoped: (s) => ((scope = s), say()) });
+    input.value = asked.get('q') ?? '';
+    input.addEventListener('input', say);
     form.addEventListener('submit', (e) => e.preventDefault());
     input.focus();
     show();

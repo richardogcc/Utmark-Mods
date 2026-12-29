@@ -2,7 +2,7 @@
 import Base from '../../../layouts/Base.astro';
 import { type Lang, LANGS, entries, kindOf, read } from '../../../lib/data.ts';
 import { GROUPS, groupName, kindsOf } from '../../../lib/nav.ts';
-import { kindUrl } from '../../../lib/routes.ts';
+import { kindUrl, page } from '../../../lib/routes.ts';
 import { pick } from '../../../lib/ui.ts';
 export const getStaticPaths = () => LANGS.map((lang) => ({ params: { lang }, props: { lang } }));
 interface Props {
@@ -12,7 +12,7 @@ const { lang } = Astro.props;
 const categories = read<{ en: string; es: string; to: string; registry: boolean }[]>('editorial/categories.json');
 const at = (to: string): string => {
   const [path, query] = to.split('?');
-  return `/${lang}/${path}/${query && !query.endsWith('*') ? `?${query}` : ''}`;
+  return `${page(lang, path ?? '')}${query && !query.endsWith('*') ? `?${query}` : ''}`;
 };
 const title = pick(lang, 'Encyclopedia', 'Enciclopedia');
 ---

@@ -13,13 +13,13 @@ const at = (l: string): string => new URL(`/${l}/`, site).href;
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Utmark Wiki</title>
-    <meta name="description" content="Developer portal and modding encyclopedia of Utmark, in English and Spanish." />
+    <meta name="description" content="The player guide of Utmark and its portal for mod creators, in English and Spanish." />
     <link rel="canonical" href={site.href} />
     <link rel="alternate" hreflang="en" href={at('en')} />
     <link rel="alternate" hreflang="es" href={at('es')} />
     <link rel="alternate" hreflang="x-default" href={site.href} />
     <meta property="og:title" content="Utmark Wiki" />
-    <meta property="og:description" content="Developer portal and modding encyclopedia of Utmark." />
+    <meta property="og:description" content="The player guide of Utmark and its portal for mod creators." />
     <meta property="og:image" content={new URL('/media/captures/world-forest-mist-1920.webp', site).href} />
     <meta property="og:url" content={site.href} />
     <meta property="og:type" content="website" />

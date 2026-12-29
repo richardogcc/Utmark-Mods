@@ -1,0 +1,138 @@
+---
+// The page of one thing for whoever plays: what it is, how to get it, how to use it and what comes after it.
+import '../../styles/marks.css';
+import Base, { type TocEntry } from '../../layouts/Base.astro';
+import { type Entry, type Lang, entries, find, kindOf, picture } from '../../lib/data.ts';
+import { catalogueName } from '../../lib/nav.ts';
+import { making, tocOf } from '../../lib/players/body.ts';
+import { guideUrl } from '../../lib/players/links.ts';
+import { SHELVES, playerName, shelfOf } from '../../lib/players/names.ts';
+import { secret, unsaid } from '../../lib/players/secrets.ts';
+import { title } from '../../lib/players/words.ts';
+import { entryUrl, page } from '../../lib/routes.ts';
+import { summary } from '../../lib/summary.ts';
+import { pick } from '../../lib/ui.ts';
+import PlayerBody from './PlayerBody.astro';
+interface Props {
+  lang: Lang;
+  e: Entry;
+}
+const { lang, e } = Astro.props;
+const p = (en: string, es: string): string => pick(lang, en, es);
+const shelf = shelfOf(e.kind);
+const path = playerName(e);
+if (!shelf || !path) throw new Error(`no shelf for ${e.rec.id}`);
+const hint = secret(e);
+const mine = title(lang, e);
+const shown = hint ? unsaid(lang) : mine;
+const about = summary(lang, e);
+const src = picture(e) ?? picture(find('core:item', making(e).out) ?? e);
+const wide = !!src?.includes('/field/');
+const text = hint ? p('The guide keeps it to itself until you want to know.', 'La guía se lo guarda hasta que quieras saberlo.') : about;
+const toc: TocEntry[] = hint ? [] : tocOf(lang, e);
+// The neighbours by name, as whoever leafs through the guide expects; the secrets are not among them.
+const row = SHELVES[shelf].kinds.flatMap((k) => entries(k)).filter((x) => !secret(x)).toSorted((a, b) => title(lang, a).localeCompare(title(lang, b), lang));
+const at = row.indexOf(e);
+const link = (x: Entry | undefined) => (x ? { href: guideUrl(lang, x), text: title(lang, x) } : undefined);
+const before = at > 0 ? link(row[at - 1]) : undefined;
+const after = at >= 0 ? link(row[at + 1]) : undefined;
+---
+
+<Base lang={lang} path={path} title={shown} text={text.slice(0, 300)} crumbs={[{ href: page(lang, 'players'), text: p('Player guide', 'Guía del jugador') }, { href: page(lang, `players/${shelf}`), text: catalogueName(lang, shelf) }]} toc={toc} {...(before && { previous: before })} {...(after && { next: after })} {...(src && !hint && { picture: src })} quiet={!!hint}>
+  <header slot="top" class:list={['open', { wide: wide && !hint }]}>
+    {src && !hint && (wide ? <div class="engraving" style={`--plate:url(${src})`} /> : <img src={src} alt="" width="128" height="128" />)}
+    <div class="names">
+      <p class="kind"><a href={page(lang, `players/${shelf}`)}>{kindOf(e.kind)[lang].one}</a></p>
+      <h1>{hint ? <span data-secret={mine}>{shown}</span> : shown}</h1>
+      <p class="lead">{hint ? <span data-secret={hint[lang]} data-hint={hint[lang]}>{text}</span> : text}</p>
+      <p class="acts">
+        <button hidden type="button" class="keeps" data-keep={shelf === 'recipes' ? 'recipes' : 'saved'} data-id={path} data-name={mine} data-on={p('Saved ✓', 'Guardado ✓')} data-off={p('Save', 'Guardar')}></button>
+        <button hidden type="button" class="keeps" data-keep="todo" data-id={path} data-name={mine} data-on={p('On my to-do list ✓', 'En mis pendientes ✓')} data-off={p('To do', 'Pendiente')}></button>
+      </p>
+    </div>
+  </header>
+  {
+    hint ? (
+      <details class="veil" data-veil data-pagefind-ignore>
+        <summary><b>{p('Show this page', 'Mostrar esta página')}</b><span>{p('Contains spoilers', 'Contiene spoilers')}</span></summary>
+        <div class="told">
+          {src && !wide && <img src={src} alt="" width="96" height="96" loading="lazy" />}
+          <p class="lead">{about}</p>
+          <PlayerBody lang={lang} e={e} />
+        </div>
+      </details>
+    ) : (
+      <PlayerBody lang={lang} e={e} />
+    )
+  }
+  <p class="aside"><a href={entryUrl(lang, e)}>{p('See information for creators', 'Ver información para creadores')}</a></p>
+</Base>
+<script>
+  import { dressButtons } from '../../scripts/tools/lists.ts';
+  dressButtons();
+</script>
+
+<style>
+  .open {
+    position: relative;
+    display: flex;
+    gap: var(--s5);
+    align-items: center;
+    margin-bottom: var(--s5);
+  }
+  .open > img {
+    flex: none;
+    width: clamp(6rem, 12vw, 9rem);
+    height: auto;
+    aspect-ratio: 1;
+    object-fit: contain;
+    filter: drop-shadow(0 6px 10px rgb(0 0 0 / 0.45));
+  }
+  .names {
+    position: relative;
+    min-width: 0;
+  }
+  h1 {
+    margin-block: 0 var(--s2);
+  }
+  .kind a {
+    color: inherit;
+    text-decoration: none;
+  }
+  .open .lead {
+    margin: 0;
+  }
+  .open.wide {
+    display: block;
+    padding-top: clamp(6rem, 21vw, 16.5rem);
+  }
+  .engraving {
+    position: absolute;
+    inset: 0 0 auto;
+    height: clamp(8rem, 24vw, 19rem);
+    background: var(--plate) center / cover no-repeat;
+    -webkit-mask: linear-gradient(#000 45%, transparent 96%);
+    mask: linear-gradient(#000 45%, transparent 96%);
+  }
+  .aside {
+    margin-top: var(--s6);
+    font: 400 var(--t-s) / 1.5 var(--sans);
+  }
+  .aside a {
+    color: var(--ink-faint);
+  }
+  @media (max-width: 700px) {
+    .open:not(.wide) {
+      align-items: flex-start;
+      gap: var(--s4);
+    }
+    .open > img {
+      width: 5rem;
+    }
+  }
+  .kind a {
+    display: inline-block;
+    min-width: 1.5rem;
+    padding-block: 0.2rem;
+  }
+</style>

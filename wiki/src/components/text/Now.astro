@@ -1,0 +1,10 @@
+---
+// The version that this site describes, so that no text keeps an old one.
+import meta from '../../data/generated/meta.json';
+interface Props {
+  of: 'game' | 'launcher';
+}
+const { of } = Astro.props;
+---
+
+<span class="num">{meta[of]}</span>

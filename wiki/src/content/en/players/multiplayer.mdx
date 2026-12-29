@@ -1,0 +1,79 @@
+---
+title: "Multiplayer"
+text: "Open your world, join somebody else's and what to do when you cannot see each other."
+order: 29
+picture: multiplayer-company-at-dusk
+alt: "Several players beside a house at dusk"
+asks:
+  - "How do I play with friends?"
+  - "How do I change my name?"
+  - "Why can I not see the game?"
+  - "Which port does it use?"
+  - "Can Mac and Windows play together?"
+  - "Do I lose my character if I change my name?"
+see: ["mods", "help", "automation", "launcher"]
+---
+
+One person opens their world and the others join, up to **eight** in all. The world is kept on the computer of whoever opens it: when they close, the game ends for everybody. No accounts are needed.
+
+## Open your world
+
+1. In **Games**, tick **Open to friends** when you make or load a world. You can also do it from **Play together → Host a game**.
+2. If the system asks whether you allow connections, say yes. On Windows, for private networks.
+3. Press **Esc**: the pause menu shows the address your friends need.
+
+## Join another
+
+1. Choose **Play together** and type your name.
+2. If you are on the same network, the game **appears by itself** in the list. Double click it. You can mark it as a favourite.
+3. If it does not appear, type the address in **Join at address**.
+
+The island loads by itself. You need the **same version of the game** and the same mods that change the world.
+
+## From different homes
+
+Whoever opens has to let port **27015, UDP** through their router, to their computer, and give their public address. Some Internet companies do not allow it, and Utmark has no servers in between to get around that.
+
+Give your address only to people you trust and close the port when you stop using it.
+
+## Your character and your name
+
+Your character is tied to your installation, not to your name. Change your name whenever you like: type `/nick` and the new one in the chat (<Key a="chat" />), or do it in **Settings → Profile**. You keep your bag, your skills and what you built.
+
+**With a new character** begins another from nothing; use it only if that is what you want.
+
+## What is everybody's and what is yours
+
+| Everybody's | Each player's own |
+| --- | --- |
+| The ground and the buildings | The bag and the clothes |
+| Chests and fires | Skills, achievements and the journal |
+| The hour, the weather and the seasons | Hunger, thirst and warmth |
+| The settlements | The hands you hire |
+
+The night only passes if everybody goes to bed. If somebody falls, only that person can open their cairn.
+
+## Mods in company
+
+If whoever opens uses mods that change the world, the game shows you which ones you lack, what they will be able to do and their size, and **asks before downloading**. They are kept in a profile of their own: yours does not change.
+
+## If the connection breaks
+
+The game tries to get back into the same island. If it cannot, join again: you are where you were. After a break, look in your bag before repeating the last thing you did.
+
+## Dedicated server
+
+The game brings a program, `utmark_server`, that keeps a world open without anybody playing on that computer. The commands to start it are in the [multiplayer guide of the repository](https://github.com/richardogcc/Utmark/blob/main/docs/en/multiplayer.md).
+
+<Note title="What is still to be checked" warn>It has been tried with several players on one Mac. Mac and Windows are prepared to play together, but it has not been checked yet with two real computers.</Note>
+
+## When something fails
+
+| Message | What to do |
+| --- | --- |
+| Nobody answers at that address | Check the address, that the game is open and the firewall of whoever opens it |
+| Another version of the game | Update both installations from the Launcher |
+| The content is not the same | Join with the same mods, or repair the installation |
+| That name belongs to another player | Choose another name |
+| The game is full | Wait for somebody to leave |
+| The key of the server has changed | Do not join until whoever opens confirms to you, some other way, that it is theirs |

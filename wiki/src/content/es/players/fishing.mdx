@@ -1,0 +1,78 @@
+---
+title: "Pesca"
+text: "Dónde lanzar, cuándo tirar y cómo cansar a un pez sin romper el sedal."
+order: 16
+picture: fishing-faering-line
+alt: "Una caña con el sedal en el agua desde una færing"
+asks:
+  - "¿Cómo pesco?"
+  - "¿Por qué no pican?"
+  - "¿Por qué se me escapan los peces?"
+  - "¿Qué cebo uso?"
+  - "¿Cómo funciona la nasa?"
+  - "¿Se puede pescar en invierno?"
+see: ["fish", "tools/fishing", "skills", "cooking"]
+---
+
+## Lo que necesitas
+
+Una <R id="fishing_rod">caña</R>, que se hace a mano:
+
+<Recipe id="fishing_rod" />
+
+Y, si puedes, cebo. Sin él pican igual, pero tardan más.
+
+| Cebo | A quién le gusta | De dónde sale |
+| --- | --- | --- |
+| <R id="grubs" /> | Trucha común, trucha alpina, perca | Tocones, troncos caídos o comida estropeada |
+| <R id="herring" /> | Bacalao, lucio, salmón, carbonero | Pescándolo, de noche, en el mar |
+| <R id="raw_meat" /> | Bacalao, lucio | Cualquier pieza de caza |
+
+Las larvas se usan solas si no eliges otra cosa. <Key a="secondary" /> cambia de cebo con la caña en la mano.
+
+## Paso a paso
+
+1. **Equipa la caña** desde la barra rápida.
+2. **Apunta al agua.** Entre 3 y 16 metros. El juego dice a qué distancia caerá y si hay peces. <Say t="play.fish.aim" with="distance=9" />
+3. **Lanza** con <Key a="primary" /> y espera sin moverte mucho.
+4. **El flotador tiembla.** Un pez prueba el cebo. No tires todavía.
+5. **El flotador se hunde.** <Say t="play.fish.bite" /> Tienes un instante.
+6. **Recoge.** Mantén <Key a="primary" /> para traerlo y suelta cuando la barra de tensión se acerque al rojo o el pez huya.
+7. **Es tuyo** cuando llega a tus pies. Si la bolsa está llena, se queda en el suelo.
+
+
+
+## Leer la tensión
+
+- **Barra hacia el rojo:** suelta. Si se queda ahí, el sedal se rompe.
+- **Barra vacía:** recoge. Un sedal flojo demasiado tiempo suelta el anzuelo.
+- **El pez descansa:** es el momento de ganar metros.
+- **Te quedas sin aliento:** el pez se va. Descansa antes de lanzar.
+
+¿Te cuesta? En Ajustes puedes activar la **pesca asistida**: mantienes pulsado y la mano da sedal sola. Quien abre un mundo puede no permitirla.
+
+## Dónde y cuándo
+
+<Compare k="fish" />
+
+Los sitios buenos se ven: círculos en el agua, peces que saltan, bancos que pasan. El amanecer y el atardecer son buenas horas para casi todos. La [guía de pesca](/es/players/tools/fishing/) te dice qué pica según el agua, la hora y la estación.
+
+## Desde un barco y a través del hielo
+
+Desde una embarcación llegas al agua honda, donde está el bacalao grande. En invierno, abre un agujero en el hielo de un lago con un hacha o un pico y lanza dentro. Hay que hacerlo de cerca.
+
+## Con lanza
+
+En aguas claras y poco profundas, quédate quieto con una lanza en la mano: los peces se acercan. Clávala con <Key a="primary" />. Una misma zona se vacía después de unos pocos; déjala descansar.
+
+## Nasas
+
+Una <R id="fish_trap" kind="piece">nasa</R> trabaja sin ti. Colócala en el agua y vuelve en un par de días. <Key a="interact" /> saca la pesca y la deja puesta otra vez. Dos nasas muy juntas se reparten los mismos peces.
+
+## Que pesque mientras descansas
+
+Con la caña en la mano, abre la rueda de órdenes con <Key a="orders" /> y di cuántos peces o cuánto tiempo. Tu personaje lanza, tira y recoge. Se detiene si te atacan, si se llena la bolsa o si coges los mandos.
+
+## Peces grandes
+
+Cada especie tiene un peso máximo, y los ejemplares grandes dan varias <R id="fish_cut">tajadas gruesas</R>. El diario guarda tu mejor captura de cada una.

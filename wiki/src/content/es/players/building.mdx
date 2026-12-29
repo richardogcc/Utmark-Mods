@@ -1,0 +1,61 @@
+---
+title: "Construcción"
+text: "Levantar una casa que abrigue, resista la lluvia y tenga sentido por dentro."
+order: 11
+picture: building-hut-by-the-sea
+alt: "Una cabaña de madera levantada junto al mar"
+asks:
+  - "¿Cómo construyo?"
+  - "¿Por qué no puedo colocar un edificio?"
+  - "¿Cómo quito una pieza?"
+  - "¿Por qué se cae mi casa?"
+  - "¿Cómo caliento la casa?"
+  - "¿Cómo reparo una pared?"
+see: ["crafting", "survival", "tools/building", "buildings"]
+---
+
+## Colocar una pieza
+
+1. <Key a="build_mode" /> abre el catálogo. Las piezas van por grupos y hay un buscador.
+2. Elige una. Verás su contorno donde apuntas: claro si cabe, rojizo si no.
+3. Gíralo con <Key a="rotate" /> (un cuarto de vuelta) o con la rueda (poco a poco).
+4. <Key a="primary" /> la coloca y gasta los materiales de tu bolsa.
+5. <Key a="secondary" /> cierra el modo construcción.
+
+Cerca de otra pieza, el contorno se encaja solo con ella. Los números de la barra rápida eligen dentro del grupo; el mismo número otra vez pasa de página.
+
+<Picture name="building-catalogue-es" alt="El catálogo de construcción, con las piezas por grupos" caption="El catálogo. Cada ficha enseña lo que cuesta." />
+
+## Por qué no se deja colocar
+
+- **No tiene apoyo.** Toda pieza descansa en el suelo o en otra que no esté más arriba que ella. Un tejado necesita una pared, una viga o un poste.
+- **Pisa otra cosa:** una pieza, un tronco, tú.
+- **Está lejos**, o faltan materiales.
+- **El terreno sube demasiado.** Allana con <Key a="tool_cycle" /> o pon antes un <R id="stone_foundation" kind="piece">cimiento</R>.
+
+## Un orden que funciona
+
+<Flow label="Una casa sencilla" steps="Suelo::cimiento o tablones, en llano|Armazón::postes en las esquinas, vigas encima|Paredes::y el hueco de la puerta|Tejado::y frontones para cerrar los lados|Dentro::hogar, cama, arcón, luz" />
+
+Deja sitio para moverte de pie. Las casas enteras que verás por el mundo, como la <R id="longhouse" kind="piece">casa larga</R> o la <R id="hedeby_starter" kind="piece">vivienda de Hedeby</R>, las levantó su gente: no están en el catálogo, así que la tuya va pieza a pieza.
+
+## Que no se caiga
+
+No hay un cálculo de pesos: lo que importa es que cada pieza tenga en qué apoyarse. El juego no te deja quitar una que sujeta a otra. Pero si una se pudre o la derriban, lo que descansaba en ella cae detrás, y en el suelo queda la cuarta parte de lo que costó.
+
+La madera a la intemperie se estropea. Bajo la lluvia constante aguanta unos seis días del juego, y unos cuarenta en seco. Un tejado protege todo lo que tiene debajo, y la piedra no se desgasta.
+
+- **Reparar:** acércate con <Key a="interact" />. Cuesta como mucho la mitad de los materiales, según el daño.
+- **Desmontar:** <Key a="take_down" /> devuelve la mitad de lo que costó. La hoguera se recupera entera.
+
+## Calor y humo
+
+Un hogar encendido en una habitación cerrada la calienta de pared a pared. Cierra la puerta con <Key a="interact" />. Sin techo encima, la lluvia dobla el gasto de leña y un aguacero apaga el fuego. El <R id="chimney_hearth" kind="piece">hogar con chimenea</R> y el <R id="stone_hearth" kind="piece">hogar de piedra</R> hacen lo mismo por dentro. El humo no te daña: una casa cerrada no necesita ventilarse.
+
+## Comodidad
+
+Lo que pones cerca de la cama alarga el <R id="rested" kind="effect">descanso</R>: un fuego, una luz, un asiento, una mesa, un arcón, un tapiz. Al mirarla, la cama dice qué tiene cerca y qué la mejoraría.
+
+## Una casa que trabaja
+
+Un <R id="garden_plot" kind="piece">huerto</R>, un <R id="drying_rack" kind="piece">secadero</R>, una <R id="rain_catcher" kind="piece">cuba para la lluvia</R>, un <R id="fieldstone_well" kind="piece">pozo</R>, un <R id="loom" kind="piece">telar</R>. Todas las piezas, con su coste, están en [Construcciones](/es/players/buildings/), y el [planificador](/es/players/tools/building/) suma los materiales de tu proyecto.

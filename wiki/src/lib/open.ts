@@ -1,5 +1,6 @@
 // The reference for other programs: one file for each kind of record and for each part of the API, in both languages.
 // Its shape is described in src/data/editorial/reference.schema.json and FORMAT changes when that shape breaks.
+import { address } from './address.ts';
 import { capabilities, stateText } from './capabilities.ts';
 import { type Both, type Entry, type Lang, LANGS, description, engine, entries, eventText, fieldDoc, kindOf, kinds, lua, meta, name, picture, read, spoiler, stamp, structures } from './data.ts';
 import { onlyHere, sideOf, warning } from './event-notes.ts';
@@ -128,7 +129,7 @@ files.set('index', [
     date: stamp.date,
     stage: meta.stage,
     site: SITE,
-    guide: both((l) => `/${l}/assistants/`),
+    guide: both((l) => address(l, 'assistants')),
     text: { compact: '/llms.txt', whole: '/llms-full.txt' },
     schemas: SCHEMAS.map((s) => `/reference/schemas/${s}.schema.json`),
     lua_types: '/reference/utmark.lua',

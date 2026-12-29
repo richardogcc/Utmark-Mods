@@ -1,0 +1,143 @@
+---
+import Tool from '../../../../components/Tool.astro';
+import Ref from '../../../../components/Ref.astro';
+import { type Entry, entries, find, name, type Lang, LANGS } from '../../../../lib/data.ts';
+import { makersOf, whence } from '../../../../lib/players/kin.ts';
+import { ledger } from '../../../../lib/players/ledger.ts';
+import { secret } from '../../../../lib/players/secrets.ts';
+import { amounts } from '../../../../lib/relations.ts';
+import { DAY_REAL_S, TICKS, num } from '../../../../lib/units.ts';
+import { page } from '../../../../lib/routes.ts';
+import { pick } from '../../../../lib/ui.ts';
+export const getStaticPaths = () => LANGS.map((lang) => ({ params: { lang }, props: { lang } }));
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const p = (en: string, es: string): string => pick(lang, en, es);
+const n = (e: Entry, f: string): number => Number(e.rec[f] ?? 0);
+const vitals = entries('core:vitals')[0];
+if (!vitals) throw new Error('the game has no vitals');
+// What a body at rest spends in a day of the world, in the points of the bars.
+const spends = (f: string): number => (n(vitals, f) * TICKS * DAY_REAL_S) / 1000;
+const FOOD = spends('satiety_drain');
+const DRINK = spends('thirst_drain');
+const flask = entries('core:vessel').find((v) => v.rec.starter);
+const line = (e: Entry | undefined, field: string): string => (e && ledger(lang, e).find((r) => r.field === field)?.text) || '';
+const rows = entries('core:food')
+  .flatMap((f) => {
+    const item = find('core:item', f.rec.item);
+    if (!item) return [];
+    const maker = makersOf(item.rec.id)[0];
+    const made = maker && (amounts(maker.rec.inputs).length || item.rec.id === 'core:honey') ? maker : undefined;
+    const effect = find('core:effect', f.rec.effect);
+    return [{ f, item, made, effect, food: n(f, 'satiety') / 1000, drink: n(f, 'hydration') / 1000, hours: n(item, 'fresh_hours'), hidden: !!secret(item) }];
+  })
+  .toSorted((a, b) => b.food - a.food);
+// What nobody makes is told with the way to come by it: fishing, milking, picking. Honey has its hive.
+const found = (item: Entry): string => {
+  const how = whence(item.rec.id).find((m) => !/trad|promis/i.test(m.en))?.[lang].replace(/( de| from|:)$/, '').split(',')[0];
+  return how ?? p('Left too long on the fire', 'Olvidándola en el fuego');
+};
+const stationOf = (m: Entry): string => ledger(lang, m).find((r) => ['station', 'utensil', 'piece'].includes(r.field ?? ''))?.text ?? p('by hand', 'a mano');
+---
+
+<Tool
+  lang={lang}
+  path="players/tools/food"
+  title={p('Food planner', 'Planificador de comida')}
+  text={p('What each food gives, how long it keeps and how much you need for a trip or a winter.', 'Qué da cada comida, cuánto aguanta y cuánta hace falta para un viaje o para un invierno.')}
+>
+  <form class="tool-bar" onsubmit="return false">
+    <label>
+      <span>{p('People', 'Personas')}</span>
+      <input class="field num" type="number" name="people" value="1" min="1" max="99" inputmode="numeric" />
+    </label>
+    <label>
+      <span>{p('Days of the world', 'Días del mundo')}</span>
+      <input class="field num" type="number" name="days" value="3" min="1" max="99" inputmode="numeric" />
+    </label>
+    <label>
+      <span>{p('Sort by', 'Ordenar por')}</span>
+      <select class="field" name="sort">
+        <option value="food">{p('What fills most', 'Lo que más llena')}</option>
+        <option value="drink">{p('What quenches most', 'Lo que más quita la sed')}</option>
+        <option value="hours">{p('What keeps longest', 'Lo que más aguanta')}</option>
+        <option value="light">{p('What fills most for its weight', 'Lo que más llena por su peso')}</option>
+        <option value="name">{p('Name', 'Nombre')}</option>
+      </select>
+    </label>
+    <label class="grow">
+      <span>{p('Find', 'Buscar')}</span>
+      <input class="field" type="search" name="find" placeholder={p('A food, an effect or an ingredient', 'Una comida, un efecto o un ingrediente')} />
+    </label>
+    <label class="tick"><input type="checkbox" name="keeps" /> <span>{p('Only what keeps that long', 'Solo lo que aguanta esos días')}</span></label>
+  </form>
+  <div class="need" data-out data-food={FOOD} data-drink={DRINK} data-sip={flask ? n(flask, 'sip') / 1000 : 0} aria-live="polite">
+    <p>{p(`At rest, one person spends ${num(lang, FOOD)} points of food and ${num(lang, DRINK)} of drink in a day of the world, which is 40 minutes of play.`, `En reposo, una persona gasta ${num(lang, FOOD)} puntos de comida y ${num(lang, DRINK)} de bebida en un día del mundo, que son 40 minutos de juego.`)}</p>
+  </div>
+  <div class="scroll">
+    <table class="foods">
+      <thead>
+        <tr>
+          <th scope="col">{p('Food', 'Comida')}</th><th scope="col" data-scripted hidden>{p('I take', 'Llevo')}</th><th scope="col">{p('Fills', 'Llena')}</th><th scope="col">{p('Quenches', 'Quita la sed')}</th><th scope="col">{p('What it does', 'Qué te hace')}</th><th scope="col">{p('It keeps', 'Aguanta')}</th><th scope="col">{p('How it is made', 'Cómo se hace')}</th>
+        </tr>
+      </thead>
+      <tbody data-foods>
+        {rows.map(({ item, made, effect, food, drink, hours, hidden }) => (
+          <tr
+            data-id={item.rec.id}
+            data-name={name(lang, item)}
+            data-food={food}
+            data-drink={drink}
+            data-hours={hours}
+            data-g={n(item, 'weight_g')}
+            data-secret-row={hidden ? '' : undefined}
+            hidden={hidden}
+            data-find={[name(lang, item), effect && name(lang, effect), ...(made ? amounts(made.rec.inputs).map((a) => name(lang, find('core:item', a.item) ?? item)) : [])].filter(Boolean).join(' ')}
+          >
+            <th scope="row"><Ref lang={lang} e={item} /></th>
+            <td data-scripted hidden><input class="field num" type="number" min="0" max="999" placeholder="0" inputmode="numeric" aria-label={p(`How many: ${name(lang, item)}`, `Cuántas: ${name(lang, item)}`)} /></td>
+            <td class="num">{num(lang, food)}</td>
+            <td class="num">{drink ? num(lang, drink) : '—'}</td>
+            <td>{effect ? <Fragment><Ref lang={lang} e={effect} plain />{line(effect, 'duration_s') && <small>{line(effect, 'duration_s')}</small>}</Fragment> : '—'}</td>
+            <td>{hours ? line(item, 'fresh_hours') : p('Does not spoil', 'No se estropea')}</td>
+            <td>{made ? <Fragment>{stationOf(made)}<small>{amounts(made.rec.inputs).map((a) => `${a.count} × ${name(lang, find('core:item', a.item) ?? item)}`).join(', ')}</small></Fragment> : found(item)}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+  <p class="soft" data-none hidden>{p('Nothing fits that.', 'Nada encaja con eso.')}</p>
+  <section class="prose">
+    <h2>{p('To plan well', 'Para calcular bien')}</h2>
+    <ul>
+      <li>{p('These are the needs of somebody at rest. Running spends more of both, and the difficulty of the world changes them.', 'Son las necesidades de alguien en reposo. Correr gasta más de las dos, y la dificultad del mundo las cambia.')}</li>
+      <li>{p('A good cooked meal also makes you hungry more slowly for a while. That is not counted here: take it as a bonus.', 'Una buena comida cocinada hace además que tengas hambre más despacio durante un rato. Eso no se cuenta aquí: tómalo como propina.')}</li>
+      <li>{p('Water is not carried only in food: springs, rivers and lakes quench for nothing.', 'El agua no se lleva solo en la comida: manantiales, ríos y lagos quitan la sed gratis.')}</li>
+      <li>{p('Smoking, salting and drying are what lets you leave far away or face the winter.', 'Ahumar, salar y secar es lo que permite irse lejos o afrontar el invierno.')} <a href={page(lang, 'players/cooking')}>{p('Cooking and keeping food', 'Cocinar y conservar')}</a></li>
+    </ul>
+  </section>
+</Tool>
+<script>
+  import '../../../../scripts/tools/food.ts';
+</script>
+<style>
+  .need {
+    max-width: 60rem;
+    margin-bottom: var(--s5);
+    padding-block: var(--s4);
+    border-block: 1px solid var(--rule-gold);
+  }
+  .foods td,
+  .foods th {
+    vertical-align: middle;
+  }
+  .foods td > small {
+    display: block;
+    color: var(--ink-faint);
+  }
+  .foods input {
+    width: 4.5rem;
+  }
+</style>

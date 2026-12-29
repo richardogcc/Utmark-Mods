@@ -1,0 +1,14 @@
+---
+// What the game says on the screen, word for word, with the keys in it. `with` fills what the game would fill: name=Trout;n=3
+import { givenIn, say } from '../../lib/players/words.ts';
+import { langOf } from './lang.ts';
+interface Props {
+  t: string;
+  with?: string;
+}
+const { t } = Astro.props;
+const lang = langOf(Astro.url);
+const parts = say(lang, t, givenIn(Astro.props.with));
+---
+
+<q class="said">{parts.map((x) => (x.key ? <kbd>{x.key}</kbd> : x.text))}</q>

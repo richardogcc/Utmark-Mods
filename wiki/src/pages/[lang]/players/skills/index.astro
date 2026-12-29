@@ -1,0 +1,71 @@
+---
+// The skills, by what they are about: what each one gives when it is mastered, and how it is learnt.
+import Base from '../../../../layouts/Base.astro';
+import { type Lang, LANGS } from '../../../../lib/data.ts';
+import { catalogueName, shelfText } from '../../../../lib/nav.ts';
+import { book, signed } from '../../../../lib/players/skills.ts';
+import { page } from '../../../../lib/routes.ts';
+import { pick } from '../../../../lib/ui.ts';
+import { num } from '../../../../lib/units.ts';
+export const getStaticPaths = () => LANGS.map((lang) => ({ params: { lang }, props: { lang } }));
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const p = (en: string, es: string): string => pick(lang, en, es);
+const groups = Object.entries(book.groups);
+const at = (n: number): string => num(lang, book.curve[n] ?? 0);
+const toc = [{ id: 'how', text: p('How they grow', 'Cómo crecen') }, ...groups.map(([id, g]) => ({ id, text: g[lang] }))];
+---
+
+<Base lang={lang} path="players/skills" title={catalogueName(lang, 'skills')} text={shelfText(lang, 'skills')} crumbs={[{ href: page(lang, 'players'), text: p('Player guide', 'Guía del jugador') }]} toc={toc}>
+  <h1>{catalogueName(lang, 'skills')}</h1>
+  <p class="lead">{shelfText(lang, 'skills')}</p>
+  <h2 id="how">{p('How they grow', 'Cómo crecen')}</h2>
+  <p>{p('Nobody chooses a class. Whoever fells trees learns to fell them, and whoever cooks learns to cook. What you have learnt is never lost, not even when you die.', 'Nadie elige una clase. Quien tala aprende a talar y quien cocina aprende a cocinar. Lo aprendido no se pierde nunca, ni siquiera al morir.')}</p>
+  <p>{p(`Each skill goes from level 0 to ${book.levels}. The first level takes ${at(1)} points and each one after it about a tenth more: level 10 comes at ${at(10)} points in all and level 30, the last, at ${at(30)}.`, `Cada habilidad va del nivel 0 al ${book.levels}. El primero pide ${at(1)} puntos y cada uno de los siguientes, cerca de una décima parte más: al 10 se llega con ${at(10)} puntos en total y al 30, el último, con ${at(30)}.`)}</p>
+  <p>{p('Doing the same thing in the same place over and over is no way to learn. Digging one hole, casting the runes on one spot or hitting one ring of a target gives half as much each time, and at the fifth nothing, until a quarter of an hour has gone by.', 'Hacer lo mismo en el mismo sitio una y otra vez no es manera de aprender. Cavar un mismo hoyo, tirar las runas en un mismo punto o acertar en un mismo anillo del blanco da la mitad cada vez, y a la quinta nada, hasta que pasa un cuarto de hora.')}</p>
+  <p><a href={page(lang, 'players/tools/skills')}>{p('See what each level gives with the skill explorer', 'Mira qué da cada nivel con el explorador de habilidades')}</a></p>
+  {groups.map(([id, g]) => (
+    <section>
+      <h2 id={id}>{g[lang]}</h2>
+      <ul class="arts">
+        {book.skills.filter((s) => s.group === id).map((s) => (
+          <li>
+            <h3><a href={page(lang, `players/skills/${s.id}`)}>{s[lang].name}</a></h3>
+            <p>{s[lang].how.split('. ')[0]?.replace(/\.?$/, '.')}</p>
+            <p class="most">{p('At the end: ', 'Al final: ')}{s.effects.map((e) => `${e[lang].toLowerCase()} ${signed(lang, e.most, e.unit)}`).join('; ')}.</p>
+          </li>
+        ))}
+      </ul>
+    </section>
+  ))}
+</Base>
+
+<style>
+  .arts {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr));
+    gap: 0 var(--s6);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .arts li {
+    margin: 0;
+    padding-block: var(--s3);
+    border-bottom: 1px solid var(--rule);
+  }
+  .arts h3 {
+    margin: 0 0 var(--s1);
+  }
+  .arts p {
+    margin: 0;
+    color: var(--ink-soft);
+  }
+  .arts .most {
+    margin-top: var(--s1);
+    font: 400 var(--t-s) / 1.45 var(--sans);
+    color: var(--ink-faint);
+  }
+</style>

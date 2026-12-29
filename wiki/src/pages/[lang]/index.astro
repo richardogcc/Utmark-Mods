@@ -1,496 +1,451 @@
 ---
-// The first page: a field notebook left open. No number on it is written by hand.
-import { getEntry } from 'astro:content';
+// The door of the wiki: one landscape with two ways in, the warm one for who plays and the cold one for who writes mods.
 import Icon from '../../components/Icon.astro';
 import Base from '../../layouts/Base.astro';
-import { type Both, type Lang, LANGS, capture, engine, entries, kindOf, kinds, lua, meta, read } from '../../lib/data.ts';
+import { type Lang, LANGS, capture, meta } from '../../lib/data.ts';
 import { page } from '../../lib/routes.ts';
-import { pick, t } from '../../lib/ui.ts';
-import { num } from '../../lib/units.ts';
-import { shelf } from '../../lib/written.ts';
+import { pick } from '../../lib/ui.ts';
 export const getStaticPaths = () => LANGS.map((lang) => ({ params: { lang }, props: { lang } }));
 interface Props {
   lang: Lang;
 }
 const { lang } = Astro.props;
 const p = (en: string, es: string): string => pick(lang, en, es);
-const to = (path: string): string => {
-  const [at, mark] = path.split('#');
-  return page(lang, at ?? '') + (mark ? `#${mark}` : '');
-};
-const tutorials = await shelf(lang, 'tutorials');
-const lesson = await getEntry('tutorials', `${lang}/first-item`);
-const mod = await getEntry('mods', `${lang}/odin-mist`);
-if (!lesson || !mod) throw new Error('the first page has nothing to show');
-const news = read<({ date: string; to: string } & Both<{ title: string; text: string }>)[]>('editorial/news.json').slice(0, 3);
-const count = (...k: string[]): number => k.reduce((n, x) => n + entries(x).length, 0);
-const numbers: [number, string, string][] = [
-  [count('core:item'), p('items', 'objetos'), 'reference/items'],
-  [count('core:recipe', 'core:dish'), p('recipes and dishes', 'recetas y platos'), 'reference/recipes'],
-  [count('core:piece'), p('things to build', 'construcciones'), `reference/${kindOf('core:piece').slug}`],
-  [count('core:fauna', 'core:flora', 'core:fish'), p('species', 'especies'), `reference/${kindOf('core:fauna').slug}`],
-  [count('core:effect'), p('effects', 'efectos'), `reference/${kindOf('core:effect').slug}`],
-  [lua.functions.length, p('Lua functions', 'funciones de Lua'), 'lua/functions'],
-  [engine.events.length, p('events', 'eventos'), 'lua/events'],
-  [kinds.length, p('kinds of content', 'tipos de contenido'), 'reference'],
-  [tutorials.length, p('tutorials', 'tutoriales'), 'tutorials'],
+const doors = [
+  {
+    id: 'players',
+    shot: capture('multiplayer-company-at-dusk'),
+    who: p('For players', 'Para jugadores'),
+    title: p('Discover the world of Utmark', 'Descubre el mundo de Utmark'),
+    text: p('Learn to survive, explore, build, trade, master the runes and understand the secrets of the world.', 'Descubre cómo sobrevivir, explorar, construir, comerciar, dominar las runas y comprender los secretos del mundo.'),
+    go: p('Explore the guide', 'Explorar la guía'),
+    runes: 'ᚢᛁᚴᛅ',
+  },
+  {
+    id: 'creators',
+    shot: capture('mod-odin-mist-cover'),
+    who: p('For creators', 'Para creadores'),
+    title: p('Make the world of Utmark larger', 'Amplía el mundo de Utmark'),
+    text: p('Learn to make objects, mechanics, creatures, encounters, stories and experiences with the mod platform.', 'Aprende a crear objetos, mecánicas, criaturas, encuentros, historias y experiencias mediante la plataforma de mods.'),
+    go: p('Make a mod', 'Crear un mod'),
+    runes: 'ᛋᛘᛁᚦᛅ',
+  },
+] as const;
+const asked: [string, string][] = [
+  ['players/first-days/ten-minutes', p('I have just started. What do I do?', 'Acabo de empezar. ¿Qué hago?')],
+  ['players/first-days/first-night', p('How do I get through the first night?', '¿Cómo paso la primera noche?')],
+  ['players/fishing', p('How do I fish?', '¿Cómo pesco?')],
+  ['players/first-days/winter', p('What will I need for the winter?', '¿Qué me hará falta para el invierno?')],
+  ['players/tools/states', p('What is this icon on the screen?', '¿Qué es este icono de la pantalla?')],
+  ['players/help', p('Something does not work', 'Algo no funciona')],
 ];
-const shelves: [string, string, string][] = [
-  ['reference', p('Encyclopedia', 'Enciclopedia'), p('Everything in the world of Utmark, with its real values: items, recipes, animals, seasons.', 'Todo lo que hay en el mundo de Utmark, con sus valores reales: objetos, recetas, animales, estaciones.')],
-  ['mechanics', p('Mechanics', 'Mecánicas'), p('How the cold, the fire, trade or the harvest work, and where a mod fits in.', 'Cómo funcionan el frío, el fuego, el comercio o la cosecha, y dónde encaja un mod.')],
-  ['lua', p('Lua API', 'API de Lua'), p('Each function and each event with its permission, its limits and an example.', 'Cada función y cada evento con su permiso, sus límites y un ejemplo.')],
-  ['getting-started/work-cycle', 'SDK', p('The tool that comes with the game: create, check, try and pack.', 'La herramienta que viene con el juego: crear, comprobar, probar y empaquetar.')],
-  ['mods', p('Mods explained', 'Mods explicados'), p('The official ones, taken apart piece by piece.', 'Los oficiales, desmontados pieza a pieza.')],
-  ['tools', p('Tools', 'Herramientas'), p('Calculator, comparer, record editor and file checker, in your browser.', 'Calculadora, comparador, editor de registros y comprobador de archivos, en tu navegador.')],
-  ['publishing', p('Publish', 'Publicar'), p('From your folder to the catalogue in the Launcher.', 'De tu carpeta al catálogo del Launcher.')],
+const made: [string, string][] = [
+  ['getting-started', p('I have never made a mod', 'Nunca he hecho un mod')],
+  ['tutorials/first-item', p('I want a new object in the game', 'Quiero un objeto nuevo en el juego')],
+  ['lua', p('I want something to happen', 'Quiero que pase algo')],
+  ['reference', p('I need the exact values', 'Necesito los valores exactos')],
+  ['mods/odin-mist', p('How is Odin in the Mist made?', '¿Cómo está hecho Odín en la niebla?')],
+  ['publishing', p('Mine is ready to share', 'El mío está listo para compartir')],
 ];
-const road: [string, string][] = [
-  ['tutorials/desk', p('Set up your desk', 'Prepara tu mesa de trabajo')],
-  ['tutorials/first-item', p('Make your first item', 'Haz tu primer objeto')],
-  ['tutorials/first-script', p('Write your first script', 'Escribe tu primer script')],
-  ['tutorials/check-and-pack', p('Check it and pack it', 'Compruébalo y empaquétalo')],
-  ['tutorials/publish', p('Send it to everybody', 'Envíaselo a todo el mundo')],
-];
-const text = p('Make mods for Utmark. Guides from zero, an encyclopedia with the real data of the game and the whole Lua API.', 'Haz mods para Utmark. Guías desde cero, una enciclopedia con los datos reales del juego y toda la API de Lua.');
-const hero = capture('world-forest-mist');
-const cover = capture('mod-odin-mist-fog');
-const desk = capture('equipment-pack');
-const day = (d: string): string => new Date(`${d}T12:00:00Z`).toLocaleDateString(lang === 'es' ? 'es-ES' : 'en-GB', { day: 'numeric', month: 'long', timeZone: 'UTC' });
-const last = lua.versions.at(-1);
-const fresh = lua.functions.filter((f) => f.since === last?.api).length;
+const text = p('The official wiki of Utmark: a guide for whoever plays and a portal for whoever makes mods.', 'La wiki oficial de Utmark: una guía para quien juega y un portal para quien hace mods.');
 ---
 
-<Base lang={lang} path="" title={t(lang, 'tagline')} text={text} wide picture={hero.large}>
-  <section class="hero">
-    <img class="view" src={hero.small} srcset={`${hero.small} 960w, ${hero.large} ${hero.width}w`} sizes="100vw" width="1920" height="1080" alt="" fetchpriority="high" />
-    <div class="over">
-      <h1>
-        <img src="/media/brand/logo.webp" width="900" height="372" alt="Utmark" />
-        <span>Wiki</span>
-      </h1>
-      <p>{text}</p>
-      <a class="ask" href={page(lang, 'search')} data-search><Icon name="search" size={22} /><span>{t(lang, 'searchLong')}</span><kbd aria-hidden="true">/</kbd></a>
-      <p class="go">
-        <a class="button first" href={page(lang, 'getting-started')}>{p('Start from zero', 'Empieza desde cero')}</a>
-        <a class="button" href={page(lang, 'reference')}>{p('Open the encyclopedia', 'Abrir la enciclopedia')}</a>
-      </p>
+<Base lang={lang} path="" title={p('Player guide and creators’ portal', 'Guía del jugador y portal de creadores')} text={text} picture={doors[0].shot.large}>
+  <div class="gate">
+    <div class="crest">
+      <h1><img src="/media/brand/logo.webp" width="900" height="372" alt="Utmark" fetchpriority="high" /><span>Wiki</span></h1>
+      <a class="ask" href={page(lang, 'search')} data-search><Icon name="search" size={20} /><span>{p('Search the whole wiki', 'Busca en toda la wiki')}</span><kbd aria-hidden="true">/</kbd></a>
     </div>
-  </section>
-
-  <div class="spread">
-    <section class="contents" aria-labelledby="contents">
-      <h2 id="contents">{p('What is in these pages', 'Qué hay en estas páginas')}</h2>
-      <dl>
-        {shelves.map(([path, name, what]) => (
-          <div>
-            <dt><a href={page(lang, path)}>{name}</a></dt>
-            <dd>{what}</dd>
-          </div>
-        ))}
-      </dl>
-    </section>
-    <section class="road" aria-labelledby="road">
-      <h2 id="road">{p('Your first mod', 'Tu primer mod')}</h2>
-      <p>{p('In an afternoon, without knowing how to program.', 'En una tarde, sin saber programar.')}</p>
-      <ol>
-        {road.map(([path, name]) => <li><a href={page(lang, path)}>{name}</a></li>)}
-      </ol>
-    </section>
+    <div class="doors">
+      {
+        doors.map((d) => (
+          <section class={`door ${d.id}`} aria-labelledby={d.id}>
+            <img class="view" src={d.shot.small} srcset={`${d.shot.small} 960w, ${d.shot.large} ${d.shot.width}w`} sizes="(max-width: 800px) 100vw, 56vw" width="960" height={d.shot.height} alt="" />
+            <span class="air" aria-hidden="true" />
+            <div class="words">
+              <p class="who">{d.who}</p>
+              <h2 id={d.id}>{d.title}</h2>
+              <p class="what">{d.text}</p>
+              <a class="enter" href={page(lang, d.id)}>{d.go}</a>
+            </div>
+            <a class="stretch" href={page(lang, d.id)} tabindex="-1" aria-hidden="true" />
+            <span class="lintel" aria-hidden="true">{d.runes}</span>
+          </section>
+        ))
+      }
+    </div>
   </div>
 
-  <section class="numbers" aria-labelledby="numbers">
-    <h2 id="numbers">{p(`Utmark ${meta.game}, noted down`, `Utmark ${meta.game}, anotado`)}</h2>
-    <ul>
-      {numbers.map(([n, what, path]) => (
-        <li>
-          <a href={page(lang, path)}><b class="num">{num(lang, n, 0)}</b> {what}</a>
-        </li>
-      ))}
-    </ul>
-    <p>{p('Counted from the registries of that version each time these pages are made.', 'Contado a partir de los registros de esa versión cada vez que se hacen estas páginas.')} <a href={page(lang, 'coverage')}>{p('What is covered', 'Qué se cubre')}</a></p>
-  </section>
-
-  <section class="mod" aria-labelledby="mod">
-    <a class="plate" href={page(lang, 'mods/odin-mist')} tabindex="-1" aria-hidden="true"><img src={cover.small} srcset={`${cover.small} 960w, ${cover.large} ${cover.width}w`} sizes="(max-width: 900px) 100vw, 56rem" width="960" height={cover.height} alt="" loading="lazy" /></a>
-    <div>
-      <p class="kind">{p('An official mod, taken apart', 'Un mod oficial, desmontado')}</p>
-      <h2 id="mod"><a href={page(lang, 'mods/odin-mist')}>{mod.data.title}</a></h2>
-      <p>{mod.data.text}</p>
-      <p><a href={page(lang, 'mods/elf-ring')}>{p('And The Quiet Ring, made with the same pieces', 'Y El corro callado, hecho con las mismas piezas')}</a></p>
-    </div>
-  </section>
-
-  <div class="spread low">
-    <section aria-labelledby="news">
-      <h2 id="news">{p('News for creators', 'Novedades para creadores')}</h2>
-      <ol class="news">
-        {news.map((n) => (
-          <li>
-            <time datetime={n.date}>{day(n.date)}</time>
-            <h3><a href={to(n.to)}>{n[lang].title}</a></h3>
-            <p>{n[lang].text}</p>
-          </li>
-        ))}
-      </ol>
-      {last && (
-        <p class="api">
-          {p('The Lua API is at', 'La API de Lua va por la')} <a href={to('versions#api')}><code>{last.api}</code></a>{p(`, with ${fresh} new functions.`, `, con ${fresh} funciones nuevas.`)}
-        </p>
-      )}
+  <div class="paths">
+    <section aria-labelledby="asked">
+      <h2 id="asked">{p('What do you want to know?', '¿Qué quieres saber?')}</h2>
+      <ul>{asked.map(([to, words]) => <li><a href={page(lang, to)}>{words}</a></li>)}</ul>
     </section>
-    <section class="lesson" aria-labelledby="lesson">
-      <p class="kind">{p('A tutorial to begin with', 'Un tutorial para empezar')} · {lesson.data.minutes} min</p>
-      <h2 id="lesson"><a href={page(lang, 'tutorials/first-item')}>{lesson.data.title}</a></h2>
-      <a href={page(lang, 'tutorials/first-item')} tabindex="-1" aria-hidden="true"><img src={desk.small} width="960" height={desk.height} alt="" loading="lazy" /></a>
-      <p>{lesson.data.text}</p>
+    <section aria-labelledby="made">
+      <h2 id="made">{p('What do you want to make?', '¿Qué quieres crear?')}</h2>
+      <ul>{made.map(([to, words]) => <li><a href={page(lang, to)}>{words}</a></li>)}</ul>
     </section>
   </div>
-
-  <section class="hand">
-    <h2>{p('This notebook is written by many hands', 'Este cuaderno lo escriben muchas manos')}</h2>
-    <p>
-      {p('Correct a sentence, send an example or share your mod.', 'Corrige una frase, envía un ejemplo o comparte tu mod.')}{' '}
-      <a href={page(lang, 'publishing/community')}>{p('How to take part', 'Cómo participar')}</a>
-    </p>
-    <ul>
-      <li><a href="https://github.com/richardogcc/Utmark-Mods">Utmark-Mods {p('on GitHub', 'en GitHub')}</a></li>
-      <li><a href="https://github.com/richardogcc/Utmark/releases">{p('Download the Launcher', 'Descargar el Launcher')}</a></li>
-      <li><a href={page(lang, 'assistants')}>{p('For AI assistants', 'Para asistentes de IA')}</a></li>
-    </ul>
-  </section>
+  <p class="get">
+    {p('Utmark is in alpha for macOS and Windows. This wiki describes version', 'Utmark está en alfa para macOS y Windows. Esta wiki describe la versión')} {meta.game}.{' '}
+    <a href={page(lang, 'players/first-days/before-playing')}>{p('How to get the game', 'Cómo conseguir el juego')}</a> · <a href={page(lang, 'versions')}>{p('What is new', 'Qué hay de nuevo')}</a>
+  </p>
 </Base>
 
 <style>
-  .hero {
+  .gate {
     position: relative;
-    display: grid;
-    grid-template-columns: minmax(0, 1fr);
-    align-items: end;
-    min-height: min(44rem, calc(100vh - var(--head) - 3rem));
-    overflow: hidden;
-    background: #1b211d;
+    background: #10140f;
+    color: #ece2cc;
     border-bottom: 1px solid var(--rule-gold);
   }
-  .view {
+  .crest {
     position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    object-position: 50% 45%;
+    z-index: 3;
+    inset: 0 0 auto;
+    display: grid;
+    justify-items: center;
+    gap: var(--s3);
+    padding: clamp(1.25rem, 4.5vh, 3rem) var(--s4) 0;
+    pointer-events: none;
   }
-  .hero::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(78deg, rgb(12 16 14 / 0.94) 0%, rgb(12 16 14 / 0.8) 34%, rgb(12 16 14 / 0.12) 66%), linear-gradient(0deg, rgb(12 16 14 / 0.65), transparent 40%);
+  .crest > * {
+    pointer-events: auto;
   }
-  .over {
-    position: relative;
-    z-index: 1;
-    width: 100%;
-    max-width: 78rem;
-    min-width: 0;
-    margin-inline: auto;
-    padding: var(--s7) var(--s6) var(--s7);
-    color: #ece2cc;
-  }
-  .over h1 {
-    display: flex;
-    align-items: center;
-    gap: var(--s5);
-    margin-bottom: var(--s5);
+  h1 {
+    display: grid;
+    justify-items: center;
+    margin: 0;
     color: #ecc987;
-    font-size: clamp(2.6rem, 1.6rem + 3.4vw, 4.6rem);
+    font-size: clamp(1.5rem, 1.1rem + 1.2vw, 2.2rem);
     line-height: 1;
+    letter-spacing: 0.28em;
   }
-  .over h1 img {
-    width: clamp(12rem, 27vw, 24rem);
+  h1 img {
+    width: clamp(13rem, 27vw, 25rem);
     height: auto;
-    margin-left: -1.1rem;
+    filter: drop-shadow(0 2px 14px rgb(8 11 9 / 0.75));
   }
-  .over > p {
-    max-width: 33rem;
-    font-size: var(--t-l);
-    line-height: 1.5;
+  h1 span {
+    margin: -0.05em -0.28em 0 0;
+    text-shadow: 0 1px 10px rgb(8 11 9 / 0.9);
   }
   .ask {
     display: flex;
     align-items: center;
     gap: var(--s3);
-    max-width: 36rem;
-    height: 3.4rem;
-    margin-block: var(--s5);
+    width: min(27rem, 100%);
+    height: 3rem;
     padding-inline: var(--s4);
-    background: rgb(12 16 14 / 0.82);
+    background: rgb(12 16 14 / 0.84);
     border: 1px solid #a98549;
-    color: #d6ccb4;
-    font: 400 1.1rem / 1.2 var(--sans);
+    color: #ded3ba;
+    font: 400 1.05rem / 1.2 var(--sans);
     text-decoration: none;
   }
   .ask:hover {
     border-color: #ecc987;
     color: #f3e7cc;
   }
-  .ask span {
-    overflow: hidden;
-    white-space: nowrap;
-    text-overflow: ellipsis;
-  }
   .ask kbd {
     margin-left: auto;
     color: #b9b09a;
   }
-  .go {
+  .doors {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    height: calc(100svh - var(--head));
+    min-height: 41rem;
+    max-height: 66rem;
+    transition: grid-template-columns 700ms cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+  .doors:has(.players:hover),
+  .doors:has(.players :focus-visible) {
+    grid-template-columns: minmax(0, 1.14fr) minmax(0, 1fr);
+  }
+  .doors:has(.creators:hover),
+  .doors:has(.creators :focus-visible) {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.14fr);
+  }
+  .door {
+    position: relative;
     display: flex;
-    flex-wrap: wrap;
-    gap: var(--s3);
-    margin: 0;
+    align-items: flex-end;
+    overflow: hidden;
+    isolation: isolate;
   }
-  .over .button:not(.first) {
-    color: #f3e7cc;
-    background: rgb(12 16 14 / 0.6);
-    border-color: #96763f;
+  .view {
+    position: absolute;
+    inset: 0;
+    z-index: -3;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 1200ms cubic-bezier(0.2, 0.7, 0.2, 1);
   }
-  .over .button.first {
+  .players .view {
+    object-position: 44% 50%;
+  }
+  .creators .view {
+    object-position: 47% 50%;
+  }
+  .door:hover .view {
+    transform: scale(1.025);
+  }
+  /* The light of each side, dark enough under the words and behind the emblem. */
+  .door::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(0deg, rgb(15 13 9 / 0.94) 6%, rgb(15 13 9 / 0.74) 34%, rgb(15 13 9 / 0.06) 62%), linear-gradient(180deg, rgb(12 15 13 / 0.72), transparent 38%);
+  }
+  .creators::before {
+    background: linear-gradient(0deg, rgb(13 17 20 / 0.94) 6%, rgb(13 17 20 / 0.72) 34%, rgb(13 17 20 / 0.04) 62%), linear-gradient(180deg, rgb(12 15 17 / 0.72), transparent 38%);
+  }
+  .air {
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+  }
+  .players .air {
+    background: radial-gradient(60% 45% at 62% 40%, rgb(236 160 84 / 0.2), transparent 70%);
+    animation: glow 7s ease-in-out infinite alternate;
+  }
+  .creators .air {
+    inset: 20% -40%;
+    background: radial-gradient(34% 50% at 30% 50%, rgb(206 214 220 / 0.3), transparent 70%), radial-gradient(30% 40% at 68% 62%, rgb(206 214 220 / 0.24), transparent 70%);
+    animation: drift 38s ease-in-out infinite alternate;
+  }
+  @keyframes glow {
+    from {
+      opacity: 0.55;
+    }
+  }
+  @keyframes drift {
+    from {
+      transform: translateX(-9%);
+    }
+    to {
+      transform: translateX(9%);
+    }
+  }
+  .words {
+    width: min(100%, 37rem);
+    padding: 0 clamp(1.5rem, 4vw, 4.5rem) clamp(2rem, 6vh, 4.25rem);
+  }
+  .players .words {
+    margin-left: auto;
+    padding-left: clamp(1.5rem, 3vw, 3rem);
+  }
+  .creators .words {
+    padding-left: clamp(2.75rem, 5.5vw, 5.5rem);
+  }
+  .who {
+    margin: 0 0 var(--s1);
+    font: 700 1.05rem / 1.3 var(--sans);
+    color: #e3b566;
+  }
+  .creators .who {
+    color: #a9c0cc;
+  }
+  .door h2 {
+    margin: 0 0 var(--s3);
+    padding: 0;
+    border: 0;
+    color: #f6ecd6;
+    font-size: clamp(1.9rem, 1.2rem + 2vw, 3.1rem);
+    line-height: 1.08;
+    text-wrap: balance;
+  }
+  .what {
+    margin: 0 0 var(--s4);
+    color: #ddd2ba;
+    font-size: 1.14rem;
+    line-height: 1.5;
+  }
+  .enter {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.9rem;
+    min-height: 3.1rem;
+    padding: 0.4rem 1.5rem;
     background: #d3a75a;
-    border-color: #d3a75a;
-    color: #1b140a !important;
+    color: #1b140a;
+    font: 700 1.2rem / 1.2 var(--title);
+    text-decoration: none;
+    clip-path: polygon(0 0, calc(100% - 0.8rem) 0, 100% 50%, calc(100% - 0.8rem) 100%, 0 100%, 0.8rem 50%);
+    padding-left: 2.1rem;
+    padding-right: 2.1rem;
+    transition: background var(--quick);
   }
-  .spread,
-  .numbers,
-  .mod,
-  .hand {
+  .creators .enter {
+    background: #b9ccd4;
+    color: #10181c;
+  }
+  .door:hover .enter {
+    background: #eec67c;
+  }
+  .creators:hover .enter {
+    background: #dbe8ed;
+  }
+  /* The whole side is the door. */
+  .stretch {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+  }
+  .lintel {
+    position: absolute;
+    inset: auto 0 0;
+    padding-bottom: 0.45rem;
+    text-align: center;
+    font: 400 0.95rem / 1 var(--rune);
+    letter-spacing: 1.2em;
+    text-indent: 1.2em;
+    color: #e3b566;
+    opacity: 0.35;
+    transition: opacity 500ms;
+  }
+  .creators .lintel {
+    color: #a9c0cc;
+  }
+  .door:hover .lintel {
+    opacity: 1;
+  }
+  /* The carved post on which both doors hang. */
+  .creators::after {
+    content: 'ᚢᛏᛘᛅᚱᚴ';
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: 1.9rem;
+    display: grid;
+    align-items: end;
+    justify-items: center;
+    padding-bottom: 3.5rem;
+    box-sizing: border-box;
+    writing-mode: vertical-rl;
+    text-orientation: upright;
+    font: 400 1.05rem / 1.9rem var(--rune);
+    letter-spacing: 0.55em;
+    color: #c79a4d;
+    background: linear-gradient(90deg, #0d0f0c, #2b231a 22%, #3a2f22 50%, #241d15 82%, #0b0d0b);
+    box-shadow: inset 1px 0 0 rgb(199 154 77 / 0.35), inset -1px 0 0 rgb(199 154 77 / 0.35);
+    -webkit-mask: linear-gradient(transparent 19rem, #000 27rem);
+    mask: linear-gradient(transparent 19rem, #000 27rem);
+  }
+  .paths {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
     max-width: 78rem;
     margin-inline: auto;
-    padding-inline: var(--s6);
+    padding: var(--s6) var(--s6) 0;
   }
-  .spread {
-    display: grid;
-    grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr);
-    gap: var(--s7);
-    padding-top: var(--s6);
+  .paths section:first-child {
+    padding-right: var(--s6);
+    border-right: 1px solid var(--rule-gold);
   }
-  .spread h2 {
-    margin-top: 0;
-  }
-  .contents dl {
-    margin: 0;
-  }
-  .contents dl > div {
-    display: grid;
-    grid-template-columns: 11.5rem minmax(0, 1fr);
-    gap: var(--s4);
-    padding-block: 0.62rem;
-    border-bottom: 1px solid var(--rule);
-  }
-  .contents dt a {
-    font: 700 var(--t-l) / 1.25 var(--title);
-    text-decoration: none;
-  }
-  .contents dt a:hover {
-    text-decoration: underline;
-  }
-  .contents dd {
-    margin: 0;
-    color: var(--ink-soft);
-  }
-  .road {
+  .paths section:last-child {
     padding-left: var(--s6);
-    border-left: 1px solid var(--rule-gold);
   }
-  .road h2 {
-    border: 0;
-    padding: 0;
-    margin-bottom: var(--s1);
-  }
-  .road ol {
-    counter-reset: step;
-    margin: 0;
-    padding: 0;
-    list-style: none;
-  }
-  .road li {
-    display: flex;
-    align-items: baseline;
-    gap: var(--s4);
-    margin: 0;
-    padding-block: 0.5rem;
-    counter-increment: step;
-  }
-  .road li::before {
-    content: counter(step);
-    min-width: 1ch;
-    font: 700 1.9rem / 1 var(--title);
-    color: var(--gold);
-  }
-  .numbers {
-    margin-top: var(--s7);
-  }
-  .numbers h2 {
-    margin-top: 0;
-  }
-  .numbers ul {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.4rem 2.2rem;
-    margin: 0 0 var(--s4);
-    padding: 0;
-    list-style: none;
-    font: 400 var(--t-l) / 1.5 var(--serif);
-  }
-  .numbers li {
-    margin: 0;
-  }
-  .numbers a {
-    text-decoration: none;
-    color: var(--ink);
-  }
-  .numbers li a:hover {
-    text-decoration: underline;
-  }
-  .numbers p a {
-    color: var(--gold-bright);
-    text-decoration: underline;
-  }
-  .numbers b {
-    font: 700 2.1rem / 1.1 var(--title);
-    color: var(--gold-bright);
-  }
-  .numbers p {
-    font: 400 var(--t-s) / 1.5 var(--sans);
-    color: var(--ink-faint);
-  }
-  .mod {
-    display: grid;
-    grid-template-columns: minmax(0, 1.9fr) minmax(0, 1fr);
-    align-items: end;
-    gap: var(--s6);
-    margin-top: var(--s7);
-  }
-  .mod img,
-  .lesson img {
-    display: block;
-    width: 100%;
-    height: auto;
-    border: 1px solid var(--rule-gold);
-  }
-  .mod h2 {
-    margin: var(--s1) 0 var(--s3);
-    padding: 0;
-    border: 0;
-    font-size: var(--t-2xl);
-  }
-  .mod h2 a,
-  .lesson h2 a,
-  .news h3 a {
-    text-decoration: none;
-  }
-  .mod h2 a:hover,
-  .lesson h2 a:hover,
-  .news h3 a:hover {
-    text-decoration: underline;
-  }
-  .low {
-    margin-top: var(--s7);
-  }
-  .news {
-    margin: 0;
-    padding: 0;
-    list-style: none;
-  }
-  .news li {
-    display: grid;
-    grid-template-columns: 11.5rem minmax(0, 1fr);
-    column-gap: var(--s4);
-    margin: 0 0 var(--s4);
-  }
-  .news time {
-    padding-top: 0.25rem;
-    font: 400 var(--t-s) / 1.4 var(--sans);
-    color: var(--ink-faint);
-  }
-  .news h3 {
-    margin: 0;
-  }
-  .news p {
-    grid-column: 2;
-    margin: 0;
-    color: var(--ink-soft);
-  }
-  .lesson h2 {
+  .paths h2 {
     margin: 0 0 var(--s3);
     padding: 0;
     border: 0;
   }
-  .lesson p:last-child {
-    margin-top: var(--s3);
-  }
-  .hand {
-    margin-top: var(--s7);
-    text-align: center;
-  }
-  .hand h2 {
-    border: 0;
-    margin-bottom: var(--s1);
-  }
-  .hand ul {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: var(--s2) var(--s6);
+  .paths ul {
     margin: 0;
     padding: 0;
     list-style: none;
-    font-family: var(--sans);
   }
-  @media (max-width: 900px) {
-    .hero {
-      min-height: 34rem;
+  .paths li {
+    margin: 0;
+    border-top: 1px solid var(--rule);
+  }
+  .paths a {
+    display: block;
+    padding: 0.7rem 0;
+    color: var(--ink);
+    font-size: var(--t-l);
+    text-decoration: none;
+  }
+  .paths a:hover {
+    color: var(--gold-bright);
+    text-decoration: underline;
+  }
+  .get {
+    max-width: 78rem;
+    margin: var(--s6) auto 0;
+    padding-inline: var(--s6);
+    font: 400 var(--t-s) / 1.6 var(--sans);
+    color: var(--ink-soft);
+  }
+  @media (max-width: 800px) {
+    .crest {
+      position: relative;
+      padding-block: var(--s5) var(--s4);
+      background: #10140f;
     }
-    .hero::after {
-      background: linear-gradient(0deg, rgb(12 16 14 / 0.95) 30%, rgb(12 16 14 / 0.35));
+    h1 img {
+      width: 15rem;
     }
-    .over {
-      padding: var(--s6) var(--s4);
+    .doors {
+      grid-template-columns: minmax(0, 1fr) !important;
+      height: auto;
+      min-height: 0;
+      max-height: none;
     }
-    .over h1 {
-      gap: var(--s4);
+    .door {
+      min-height: 25rem;
+      padding-top: 11rem;
     }
-    .spread,
-    .mod {
+    .door::before {
+      background: linear-gradient(0deg, rgb(15 13 9 / 0.95) 20%, rgb(15 13 9 / 0.72) 52%, rgb(15 13 9 / 0.02) 82%);
+    }
+    .players .words,
+    .creators .words {
+      width: 100%;
+      margin: 0;
+      padding: 0 var(--s4) var(--s6);
+    }
+    .creators::after {
+      inset: 0 0 auto;
+      width: auto;
+      height: 1.6rem;
+      padding: 0;
+      align-items: center;
+      writing-mode: horizontal-tb;
+      line-height: 1.6rem;
+      background: linear-gradient(180deg, #0d0f0c, #2b231a 22%, #3a2f22 50%, #241d15 82%, #0b0d0b);
+      -webkit-mask: none;
+      mask: none;
+      box-shadow: inset 0 1px 0 rgb(199 154 77 / 0.35), inset 0 -1px 0 rgb(199 154 77 / 0.35);
+    }
+    .lintel {
+      display: none;
+    }
+    .paths {
       grid-template-columns: minmax(0, 1fr);
       gap: var(--s6);
+      padding: var(--s5) var(--s4) 0;
     }
-    .spread,
-    .numbers,
-    .mod,
-    .hand {
-      padding-inline: var(--s4);
-    }
-    .road {
+    .paths section:first-child,
+    .paths section:last-child {
       padding: 0;
       border: 0;
     }
+    .get {
+      padding-inline: var(--s4);
+    }
   }
-  @media (max-width: 620px) {
-    .contents dl > div,
-    .news li {
-      grid-template-columns: minmax(0, 1fr);
-      gap: 0.1rem;
+  @media (prefers-reduced-motion: reduce) {
+    .air {
+      animation: none !important;
     }
-    .news p {
-      grid-column: 1;
-    }
-    .numbers ul {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: var(--s3) var(--s4);
-      font-size: var(--t-m);
-      line-height: 1.3;
-    }
-    .numbers b {
-      display: block;
+    .doors,
+    .view {
+      transition: none;
     }
   }
 </style>

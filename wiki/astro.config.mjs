@@ -2,7 +2,21 @@
 import { unified } from '@astrojs/markdown-remark';
 import mdx from '@astrojs/mdx';
 import { defineConfig } from 'astro/config';
+import { nameAt } from './src/lib/players/names.ts';
 import { remarkBlocks } from './src/lib/remark-blocks.ts';
+
+// While the site is written each page is built where it is asked for; scripts/settle.mjs does the same with the finished files.
+const addresses = {
+  name: 'addresses',
+  configureServer(server) {
+    server.middlewares.use((ask, _, next) => {
+      const [path, query] = (ask.url ?? '').split('?');
+      const name = nameAt(path);
+      if (name) ask.url = `/${path.slice(1, 3)}/${name}/${query ? `?${query}` : ''}`;
+      next();
+    });
+  },
+};
 
 export default defineConfig({
   site: process.env.WIKI_SITE ?? 'https://utmark-wiki.vercel.app',
@@ -14,4 +28,6 @@ export default defineConfig({
   markdown: { syntaxHighlight: false, processor: unified({ smartypants: false, remarkPlugins: [remarkBlocks] }) },
   devToolbar: { enabled: false },
   prefetch: false,
+  // The rules of the site let no script run that is written inside a page: small ones stay in files too.
+  vite: { plugins: [addresses], build: { assetsInlineLimit: 0 } },
 });

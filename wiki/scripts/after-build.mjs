@@ -3,11 +3,16 @@ import { execFileSync } from 'node:child_process';
 import { globSync, readFileSync, statSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import * as pagefind from 'pagefind';
+import { settle } from './settle.mjs';
 
 const root = join(import.meta.dirname, '../dist');
 const at = (f) => join(root, f);
 const files = (what) => globSync(what, { cwd: root }).sort();
 const site = (process.env.WIKI_SITE ?? 'https://utmark-wiki.vercel.app').replace(/\/$/, '');
+
+// The pages are built under their names; here each goes to its address.
+const moved = settle(root);
+console.log(`${moved} pages at their addresses`);
 
 // Astro marks every element of a component with a long attribute. Only the elements that a rule of that component could
 // match keep theirs, and shorter: it takes a quarter off each page. A rule without a tag or a class keeps them all.
@@ -44,6 +49,7 @@ for (const f of html) {
 }
 for (const f of sheets) writeFileSync(at(f), readFileSync(at(f), 'utf8').replace(LONG, (m) => marks.get(m) ?? m));
 
+for (const f of html) if (/<script(?![^>]*\ssrc=)(?![^>]*json")[^>]*>/.test(readFileSync(at(f), 'utf8'))) throw new Error(`${f} has a script inside, which the rules of the site do not let run`);
 const pages = files('**/index.html');
 const map = [];
 for (const f of pages) {

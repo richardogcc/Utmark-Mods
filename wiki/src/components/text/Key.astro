@@ -1,0 +1,12 @@
+---
+// The key of one action or of several, as the game brings them. `a` is the name of the action: interact, or forward,left,back,right
+import { keyOf } from '../../lib/players/words.ts';
+import { langOf } from './lang.ts';
+interface Props {
+  a: string;
+}
+const lang = langOf(Astro.url);
+const keys = Astro.props.a.split(',').map((x) => keyOf(lang, x.trim()));
+---
+
+<span class="keys">{keys.map((k, i) => <>{i > 0 && ' '}<kbd>{k}</kbd></>)}</span>

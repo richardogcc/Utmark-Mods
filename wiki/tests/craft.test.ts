@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { catalogue } from '../src/lib/book.ts';
-import { type Book, type Maker, levels, makersOf, plan, proposed } from '../src/lib/craft.ts';
+import { type Book, type Maker, ORDER, levels, makersOf, orderOf, plan, proposed, times } from '../src/lib/craft.ts';
 
 const make = (id: string, i: Maker['i'], o: Maker['o']): Maker => ({ id, k: 'recipe', n: id, u: '', i, o });
 const book = (makers: Maker[], wild: string[] = []): Book => ({ makers, wild: new Set(wild) });
@@ -28,6 +28,24 @@ test('other ways can be chosen, and also to bring the thing', () => {
   const b = book([make('a', [['stone', 1]], [['x', 1]]), make('b', [['bone', 2]], [['x', 1]]), make('y', [['x', 2]], [['y', 1]])]);
   assert.deepEqual([...plan(b, 'y', 1, new Map([['x', 'b']])).raw], [['bone', 4]]);
   assert.deepEqual([...plan(b, 'y', 1, new Map([['x', '']])).raw], [['x', 2]]);
+});
+test('what is at hand is taken off before counting batches', () => {
+  const b = book([make('plank', [['log', 1]], [['plank', 4]]), make('door', [['plank', 6]], [['door', 1]])]);
+  const p = plan(b, 'door', 1, new Map(), new Map([['plank', 3], ['door', 5], ['log', 9]]));
+  assert.deepEqual([...p.had], [['plank', 3], ['log', 1]]);
+  assert.equal(p.raw.size, 0);
+  assert.deepEqual(p.steps.map((s) => [s.item, s.batches]), [['plank', 1], ['door', 1]]);
+  assert.deepEqual([...plan(b, 'door', 1, new Map(), new Map([['plank', 9]])).had], [['plank', 6]]);
+});
+test('several things ordered together share their batches', () => {
+  const b = book([make('plank', [['log', 1]], [['plank', 4]]), make('wall', [['plank', 2]], [['wall', 1]]), make('roof', [['plank', 2]], [['roof', 1]])]);
+  const p = plan(orderOf(b, [['wall', 1], ['roof', 1]]), ORDER, 1);
+  assert.deepEqual([...p.raw], [['log', 1]]);
+  assert.deepEqual([...p.left], []);
+});
+test('time counts the batches that fit at once', () => {
+  const dry: Maker = { ...make('dry', [['fish', 1]], [['stockfish', 1]]), wait: 100, room: 4 };
+  assert.deepEqual(times(plan(book([dry]), 'stockfish', 9)), { busy: 0, wait: 300 });
 });
 for (const lang of ['en', 'es'] as const)
   test(`every thing of the game can be planned (${lang})`, () => {

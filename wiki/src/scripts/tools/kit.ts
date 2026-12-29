@@ -75,8 +75,9 @@ export interface Option {
 }
 let pickers = 0;
 /** A field that filters a list while somebody types and answers to the arrows, Enter and Escape. */
-export function picker(input: HTMLInputElement, options: Option[], pick: (o: Option) => void): { show(id: string): void } {
-  const all = options.map((o) => ({ o, name: plain(o.n), find: plain(`${o.n} ${o.id}`) }));
+export function picker(input: HTMLInputElement, options: Option[], pick: (o: Option) => void): { show(id: string): void; fill(options: Option[]): void } {
+  const known = (list: Option[]) => list.map((o) => ({ o, name: plain(o.n), find: plain(`${o.n} ${o.id}`) }));
+  let all = known(options);
   const list = el('ul', 'options');
   list.id = `options-${++pickers}`;
   list.setAttribute('role', 'listbox');
@@ -157,7 +158,9 @@ export function picker(input: HTMLInputElement, options: Option[], pick: (o: Opt
   });
   return {
     show: (id) => {
-      last = input.value = options.find((o) => o.id === id)?.n ?? '';
+      last = input.value = all.find((x) => x.o.id === id)?.o.n ?? '';
     },
+    /** Another list to choose from. */
+    fill: (list) => void (all = known(list)),
   };
 }

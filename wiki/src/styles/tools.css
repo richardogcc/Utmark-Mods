@@ -18,6 +18,9 @@
 .tool-bar .grow {
   flex: 1 1 16rem;
 }
+.tool-bar .grow input {
+  width: 100%;
+}
 .tool-bar input[type='number'] {
   width: 7rem;
 }
@@ -339,4 +342,115 @@ input[type='radio'] {
     grid-template-columns: minmax(0, 1fr);
     gap: var(--s1);
   }
+}
+/* What each area adds: what the reader has, and the pieces of a building. */
+.had {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: var(--s2);
+  font: 400 var(--t-s) / 1.3 var(--sans);
+  color: var(--ink-faint);
+}
+.had input {
+  width: 5.5rem;
+}
+.order {
+  max-width: 60rem;
+  margin: 0 0 var(--s5);
+  padding: 0;
+  list-style: none;
+}
+.order li {
+  display: grid;
+  grid-template-columns: 5.5rem minmax(0, 1fr) auto;
+  gap: var(--s3);
+  align-items: center;
+  margin: 0;
+  padding: var(--s2) 0;
+  border-bottom: 1px solid var(--rule);
+}
+.result .total {
+  margin: 0;
+  font: 700 var(--t-xl) / 1.2 var(--title);
+}
+.keep {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem;
+}
+.versus td.best {
+  color: var(--gold-bright);
+  font-weight: 700;
+}
+.verdict .sides {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+  gap: var(--s5) var(--s6);
+}
+.verdict h3 {
+  margin: 0 0 var(--s2);
+}
+.verdict h4 {
+  margin: var(--s3) 0 var(--s1);
+  font: 700 var(--t-s) / 1.4 var(--sans);
+}
+.verdict h4.for {
+  color: var(--moss);
+}
+.verdict h4.against {
+  color: var(--ember);
+}
+.verdict p {
+  margin: 0;
+  font-family: var(--sans);
+}
+.tool-out + p {
+  margin-top: var(--s5);
+}
+.meter {
+  display: grid;
+  grid-template-columns: minmax(5rem, auto) minmax(0, 1fr) minmax(8rem, auto);
+  gap: var(--s3);
+  align-items: center;
+  max-width: 44rem;
+  margin: var(--s2) 0;
+  font-family: var(--sans);
+}
+.meter > span:nth-child(2) {
+  height: 0.6rem;
+  background: linear-gradient(var(--gold), var(--gold)) 0 / calc(var(--part) * 100%) 100% no-repeat var(--panel-raised);
+  border: 1px solid var(--rule-gold);
+}
+/* One out of several: the links that choose a panel. */
+.picks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s2) var(--s3);
+  margin: 0 0 var(--s5);
+  padding: 0;
+  list-style: none;
+}
+.picks li {
+  margin: 0;
+}
+.picks a {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-height: 2.75rem;
+  padding: 0.3rem 0.9rem;
+  font: 400 1rem / 1.2 var(--sans);
+  color: var(--ink);
+  text-decoration: none;
+  border: 1px solid var(--rule);
+}
+.picks a:hover {
+  border-color: var(--gold-deep);
+}
+.picks a[aria-current] {
+  color: var(--ink-title);
+  background: var(--select);
+  border-color: var(--gold);
 }

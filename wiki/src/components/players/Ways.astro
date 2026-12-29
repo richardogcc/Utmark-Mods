@@ -1,0 +1,47 @@
+---
+// The ways in which a thing is got or used, each with what it takes.
+import type { Lang } from '../../lib/data.ts';
+import type { Mention } from '../../lib/phrases.ts';
+import Ref from '../Ref.astro';
+interface Props {
+  lang: Lang;
+  list: Mention[];
+}
+const { lang, list } = Astro.props;
+---
+
+{
+  list.map((m) => (
+    <div class="way">
+      <h3>{m[lang]}</h3>
+      <ul class="refs">
+        {m.links.map((l) => (
+          <li>
+            <Ref lang={lang} e={l.from} count={l.count && l.count > 1 ? l.count : undefined} small />
+          </li>
+        ))}
+      </ul>
+    </div>
+  ))
+}
+
+<style>
+  .way {
+    display: grid;
+    grid-template-columns: 13rem minmax(0, 1fr);
+    gap: var(--s4);
+    padding: var(--s3) 0;
+    border-bottom: 1px solid var(--rule);
+  }
+  .way h3 {
+    margin: 0;
+    font: 400 1rem / 1.5 var(--sans);
+    color: var(--ink-soft);
+  }
+  @media (max-width: 700px) {
+    .way {
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--s1);
+    }
+  }
+</style>
