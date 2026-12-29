@@ -1,0 +1,15 @@
+{
+   "schema": 1,
+   "serial": 1,
+   "made": "2026-12-29",
+   "expires": "2028-12-28",
+   "floor": 0,
+   "publishers": [
+      {
+         "id": "82f9ca635643a48e",
+         "key": "1ef0c8e22b6c8f5264c9769a868c5704fa0e13ed942e1e0ee626ca3c7d9da9e7",
+         "from": "2026-12-29",
+         "until": "2028-12-28"
+      }
+   ]
+}

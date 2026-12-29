@@ -1,0 +1,120 @@
+{
+   "schema": 3,
+   "serial": 1,
+   "made": "2026-12-29",
+   "expires": "2027-03-29",
+   "mods": [
+      {
+         "id": "odin_mist",
+         "official": true,
+         "featured": false,
+         "source": "mods/odin_mist",
+         "contributors": [],
+         "about": {
+            "en": {
+               "path": "mods/odin_mist/README.md",
+               "sha256": "d71ae17f510cd003c5383c07ae12ff463596111996185427567edcd69285f4ff",
+               "size": 2179
+            },
+            "es": {
+               "path": "mods/odin_mist/README.es.md",
+               "sha256": "5295ee8b312aaade0b8f8a339c606efe9c5ab30d3dfb9184ccf04e052fe91c0a",
+               "size": 2323
+            }
+         },
+         "icon": {
+            "path": "mods/odin_mist/media/icon.png",
+            "sha256": "3cd5ccac11e5682e1959b4e9866f182085e54ace57473fdae97954fb80b284f9",
+            "size": 88032
+         },
+         "cover": {
+            "path": "mods/odin_mist/media/cover.jpg",
+            "sha256": "bcfb50316a767aea32977d3f96957f94a5a0f441ce9af352917eb5ee55eaf6a9",
+            "size": 58420
+         },
+         "gallery": [
+            {
+               "path": "mods/odin_mist/media/fog.jpg",
+               "sha256": "82ef4ed7fe8ca7153663541036716fd02fe522b82e21bbeba5653ae48f5d8b74",
+               "size": 114551
+            },
+            {
+               "path": "mods/odin_mist/media/night.jpg",
+               "sha256": "63d78c5b7dabd883357135c8cc5f74c9e1e307f7cb554a1a8a531bcf4f1d1f5d",
+               "size": 222091
+            },
+            {
+               "path": "mods/odin_mist/media/woods.jpg",
+               "sha256": "4ffbe521ffe336e7e95ea781da2cea9e89ac638c829b121075912b3839c9fe7f",
+               "size": 156249
+            }
+         ],
+         "releases": [
+            {
+               "version": "1.0.0",
+               "date": "2026-12-29",
+               "channel": "stable",
+               "withdrawn": "",
+               "withdrawn_es": "",
+               "revoked": false,
+               "file": "odin_mist.utmod",
+               "size": 4551638,
+               "sha256": "85d7709d65b796dab189e05ad04196f0c53198f76c91eb51b6c4a60b824923f4",
+               "content": "96cd08485290cd2d6244faa060a2c7707372574b117792b495a7a07b00c59079",
+               "unpacked": 6609447,
+               "script": {
+                  "scope": "server",
+                  "api": "1.0.0-rc.5",
+                  "first_game": "0.2.0-alpha.27",
+                  "permissions": [
+                     "apparitions",
+                     "players",
+                     "storage",
+                     "survival",
+                     "ui",
+                     "weather"
+                  ],
+                  "memory": 43873991,
+                  "triangles": 69862
+               },
+               "pack": {"id":"odin_mist","version":"1.0.0","api":1,"affects":["simulation","presentation"],"dependencies":{"core":"^0.1.0"},"after":[],"before":[],"conflicts":[],"overrides":[]},
+               "mod": {
+   "format": 1,
+   "name": {
+      "en": "Odin Among the Mist",
+      "es": "Odín entre la niebla"
+   },
+   "summary": {},
+   "description": {
+      "en": "On some nights, and in thick fog, a tall figure stands where nobody stood before. Two ravens circle it. How you meet it decides what it leaves you.",
+      "es": "Algunas noches, y con niebla espesa, hay una figura alta donde antes no había nadie. Dos cuervos vuelan a su alrededor. Lo que te deje depende de cómo lo recibas."
+   },
+   "features": {},
+   "author": "Utmark",
+   "category": "creatures",
+   "tags": [
+      "apparition",
+      "norse",
+      "lua"
+   ],
+   "gameVersion": ">=0.2.0",
+   "multiplayer": "required",
+   "optional": {},
+   "permissions": [],
+   "license": "CC0-1.0",
+   "links": {},
+   "icon": "media/icon.png",
+   "cover": "media/cover.jpg",
+   "gallery": [
+      "media/fog.jpg",
+      "media/night.jpg",
+      "media/woods.jpg"
+   ],
+   "changes": []
+}
+
+            }
+         ]
+      }
+   ]
+}
