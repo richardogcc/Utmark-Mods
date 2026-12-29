@@ -1,5 +1,5 @@
 // A field and its answers, for the dialog of every page and for the page of the search.
-import { type Found, type Hit, type Prepared, grouped, plain, prepare, search } from '../lib/rank.ts';
+import { type Found, type Hit, type Prepared, grouped, plain, prepare, search, typedWords } from '../lib/rank.ts';
 
 type Lang = 'en' | 'es';
 const KEY = 'utmark-searches';
@@ -71,7 +71,9 @@ function marked(into: HTMLElement, text: string, words: string[]): void {
     let long = 0;
     if (flat.length === text.length)
       for (const w of words) {
-        const i = flat.indexOf(w, at);
+        let i = flat.indexOf(w, at);
+        // A short word only counts where a word begins.
+        while (i > 0 && w.length < 4 && /[\p{L}\p{N}]/u.test(flat[i - 1] ?? '')) i = flat.indexOf(w, i + 1);
         if (i >= 0 && (first < 0 || i < first || (i === first && w.length > long))) [first, long] = [i, w.length];
       }
     if (first < 0) break;
@@ -178,7 +180,7 @@ export function finder(input: HTMLInputElement, out: HTMLElement, lang: Lang, wi
       return;
     }
     if (mine !== turn) return;
-    const words = plain(q).split(/[\s,]+/).filter(Boolean);
+    const words = typedWords(q);
     const hits: Hit[] = search(p, q, wide ? 400 : 60);
     options = [];
     at = -1;

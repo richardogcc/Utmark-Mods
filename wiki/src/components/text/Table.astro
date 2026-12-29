@@ -1,7 +1,7 @@
 ---
 // Records side by side, with the fields that matter to the text.
 import { type Entry, find, entries, kindDecl, name, valueText, withId } from '../../lib/data.ts';
-import { columns } from '../../lib/facts.ts';
+import { NOUGHT, columns } from '../../lib/facts.ts';
 import { entryUrl } from '../../lib/routes.ts';
 import { human, num } from '../../lib/units.ts';
 import { langOf } from './lang.ts';
@@ -28,7 +28,7 @@ const rows: Entry[] = ids
   : entries(kind);
 const told = (e: Entry, field: string): string => {
   const v = e.rec[field];
-  if (v === undefined || v === '' || v === 'none') return '—';
+  if (v === undefined || v === '' || v === 'none' || (v === 0 && !NOUGHT.has(field))) return '—';
   if (typeof v === 'number') return human(lang, kind, field, v) ?? num(lang, v);
   if (typeof v === 'boolean') return v ? (lang === 'es' ? 'sí' : 'yes') : '—';
   if (Array.isArray(v)) return v.map((x) => (typeof x === 'string' ? (valueText[x]?.[lang] ?? x) : '')).join(', ') || '—';

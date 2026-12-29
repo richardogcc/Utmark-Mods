@@ -39,7 +39,8 @@ const wanted = (tag, inside, long) => {
 for (const f of html) {
   const text = readFileSync(at(f), 'utf8').replace(/<([a-z][\w-]*)((?:\s[^<>"]*(?:"[^"]*"[^<>"]*)*))>/g, (all, tag, inside) =>
     all.replace(/ data-astro-cid-\w{8}/g, (m) => (wanted(tag, inside, m.trim()) ? ` ${marks.get(m.trim())}` : '')));
-  writeFileSync(at(f), text);
+  // The index of texts would join the cells of a table into one word.
+  writeFileSync(at(f), text.replace(/<\/t[dh]>(?=<t[dh])/g, '$& '));
 }
 for (const f of sheets) writeFileSync(at(f), readFileSync(at(f), 'utf8').replace(LONG, (m) => marks.get(m) ?? m));
 

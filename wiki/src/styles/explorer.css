@@ -27,6 +27,7 @@
   border-color: var(--gold);
 }
 .explorer thead button {
+  min-height: 1.75rem;
   padding: 0;
   background: none;
   border: 0;

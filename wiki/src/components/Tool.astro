@@ -22,7 +22,7 @@ const { lang, path, title, text, instead } = Astro.props;
   <p class="lead">{text}</p>
   <noscript>
     <p class="note warn">
-      {t(lang, 'noScript')}
+      {t(lang, 'noScript')}{' '}
       {instead && <a href={instead.href}>{instead.text}</a>}
     </p>
   </noscript>

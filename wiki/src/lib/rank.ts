@@ -33,6 +33,14 @@ export const plain = (s: string): string =>
     .replace(/\p{M}/gu, '')
     .toLowerCase();
 const wordsOf = (s: string): string[] => plain(s).split(/[^\p{L}\p{N}]+/u).filter(Boolean);
+// Words that say nothing about what is looked for, in both languages, without accents.
+const EMPTY = new Set('a al an and as at be but by can de del do does el en es esta for from have how i if in is it la las lo los me mi my no not of on or para pero por que se ser si sin so su that the their them then this to un una unas unos what when where which who will with y yo como con cual cuando donde hacer hago make puedo quiero want'.split(' '));
+/** The words of what was typed that are worth looking for: all of them if none is. */
+export function typedWords(typed: string): string[] {
+  const all = plain(typed).split(/[\s,;?¿!¡]+/).filter(Boolean);
+  const telling = all.filter((w) => !EMPTY.has(w));
+  return telling.length ? telling : all;
+}
 const stem = (s: string): string => (s.length > 4 ? s.replace(/(es|s)$/, '') : s);
 
 /** Whether two words are the same but for a slip or two of the fingers. */
@@ -112,23 +120,23 @@ function one(r: Ready, word: string, loose: boolean): number {
 
 export function search(p: Prepared, typed: string, most = 60): Hit[] {
   const query = plain(typed).trim();
-  const words = query.split(/[\s,]+/).filter(Boolean);
+  const words = typedWords(typed);
   if (!words.length) return [];
-  const run = (loose: boolean): Hit[] => {
+  /** `without`: how many of the words may be missing. */
+  const run = (loose: boolean, without = 0): Hit[] => {
     const hits: Hit[] = [];
     for (const r of p.ready) {
       let score = 0;
-      let all = true;
+      let missing = 0;
       for (const w of words) {
         let s = one(r, w, loose);
         for (const a of p.alias.get(w) ?? []) if (s < 20) s = Math.max(s, Math.min(20, one(r, a, false) * 0.5));
         if (!s) {
-          all = false;
-          break;
+          if (++missing > without) break;
         }
         score += s;
       }
-      if (!all) continue;
+      if (missing > without) continue;
       score /= words.length;
       if (r.id === query || r.bare === query) score += 60;
       else if (r.title === query) score += 50;
@@ -143,6 +151,8 @@ export function search(p: Prepared, typed: string, most = 60): Hit[] {
     const known = new Set(hits.map((h) => h.e));
     hits = [...hits, ...run(true).filter((h) => !known.has(h.e))];
   }
+  // A whole question: what answers most of it is better than nothing.
+  if (!hits.length && words.length > 1) hits = run(false, Math.floor(words.length / 2));
   return hits.sort((a, b) => b.score - a.score || a.e.t.localeCompare(b.e.t)).slice(0, most);
 }
 

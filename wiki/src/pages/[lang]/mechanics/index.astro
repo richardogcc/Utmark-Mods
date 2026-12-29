@@ -36,20 +36,16 @@ const text = pick(lang, 'How the systems of the game work, seen by somebody who 
 <style>
   .plates {
     list-style: none;
-    margin: 0;
+    margin: var(--s5) 0 0;
     padding: 0;
-    columns: 2 20rem;
+    columns: 2 17rem;
     column-gap: var(--s7);
   }
   li {
     break-inside: avoid;
-    margin: 0;
-    padding: var(--s4) 0;
-    border-top: 1px solid var(--rule);
-  }
-  li:first-child {
-    border-top: 0;
-    padding-top: 0;
+    margin: 0 0 var(--s4);
+    padding: 0 0 var(--s4);
+    border-bottom: 1px solid var(--rule);
   }
   img {
     display: block;

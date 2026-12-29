@@ -26,16 +26,7 @@ const at = (l: string): string => new URL(`/${l}/`, site).href;
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="icon" href="/icons/favicon.svg" type="image/svg+xml" />
     <script is:inline src="/theme.js"></script>
-    <script is:inline>
-      (function () {
-        var kept = null;
-        try {
-          kept = localStorage.getItem('utmark-lang');
-        } catch (e) {}
-        var first = kept || (navigator.languages || [navigator.language || 'en'])[0];
-        location.replace(/^es/i.test(first) ? '/es/' : '/en/');
-      })();
-    </script>
+    <script is:inline src="/door.js"></script>
   </head>
   <body>
     <main>

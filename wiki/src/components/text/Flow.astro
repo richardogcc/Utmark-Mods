@@ -8,7 +8,7 @@ const steps = Astro.props.steps.split('|').map((s) => s.trim().split('::').map((
 ---
 
 <ol class="flow" aria-label={Astro.props.label}>
-  {steps.map(([a, b]) => <li><b>{a}</b>{b && <span>{b}</span>}</li>)}
+  {steps.map(([a, b]) => <li><b>{a}</b>{b && ' '}{b && <span>{b}</span>}</li>)}
 </ol>
 
 <style>
