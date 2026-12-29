@@ -8,7 +8,7 @@ tus propios mods, son bienvenidos como pull request.
 | [Publishing your mod, step by step](docs/en/PUBLISHING.md) | [Publicar tu mod, paso a paso](docs/es/PUBLISHING.md) |
 | [What a mod may contain, licences, updates and withdrawal](docs/en/POLICIES.md) | [Qué puede contener un mod, licencias, actualización y retirada](docs/es/POLICIES.md) |
 | [What a reviewer checks](docs/REVIEWING.md) | [Qué mira quien revisa](docs/REVIEWING.md) |
-| [Requirements and checks, in the wiki](https://utmark-wiki.vercel.app/en/publishing/) | [Requisitos y comprobaciones, en la wiki](https://utmark-wiki.vercel.app/es/publishing/) |
+| [Requirements and checks, in the wiki](https://utmark-wiki.vercel.app/en/creators/publishing/) | [Requisitos y comprobaciones, en la wiki](https://utmark-wiki.vercel.app/es/creadores/publicar/) |
 | [Changing the wiki](wiki/README.md) | [Cambiar la wiki](wiki/README.md) |
 | [Security](SECURITY.md) | [Seguridad](SECURITY.md) |
 

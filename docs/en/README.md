@@ -1,6 +1,6 @@
 # Your first recipe
 
-More, with every field and id: [your first hour](https://utmark-wiki.vercel.app/en/getting-started/), [items](https://utmark-wiki.vercel.app/en/reference/items/), [recipes](https://utmark-wiki.vercel.app/en/reference/recipes/) · [checker](https://utmark-wiki.vercel.app/en/tools/).
+More, with every field and id: [your first hour](https://utmark-wiki.vercel.app/en/creators/getting-started/), [items](https://utmark-wiki.vercel.app/en/creators/reference/items/), [recipes](https://utmark-wiki.vercel.app/en/creators/reference/recipes/) · [checker](https://utmark-wiki.vercel.app/en/creators/tools/).
 
 Install [Utmark 0.2.0-alpha.27](https://github.com/richardogcc/Utmark/releases/tag/game-v0.2.0-alpha.27) with [Launcher 1.6.0](https://github.com/richardogcc/Utmark/releases/tag/launcher-v1.6.0) and choose Alpha for the game.
 On Windows use utmark-mod.exe beside the game. On macOS use Utmark.app/Contents/MacOS/utmark-mod.

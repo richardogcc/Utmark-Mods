@@ -7,4 +7,4 @@ el [SDK](../sdk/lua/Examples.md).
 - [Garden fence · Valla del huerto](garden_fence): a building piece · una pieza de construcción
 - [Late harvest · Cosecha tardía](autumn_carrot): a crop · un cultivo
 
-The wiki has more, each one explained: [tutorials](https://utmark-wiki.vercel.app/en/tutorials/). · La wiki tiene más, explicados uno a uno: [tutoriales](https://utmark-wiki.vercel.app/es/tutorials/).
+The wiki has more, each one explained: [tutorials](https://utmark-wiki.vercel.app/en/creators/tutorials/). · La wiki tiene más, explicados uno a uno: [tutoriales](https://utmark-wiki.vercel.app/es/creadores/tutoriales/).

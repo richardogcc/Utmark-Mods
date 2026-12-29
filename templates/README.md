@@ -10,7 +10,7 @@ utmark-mod create my_mod --with lua
 utmark-mod create my_mod --with apparition
 ```
 
-Step by step: [tutorials](https://utmark-wiki.vercel.app/en/tutorials/). · Paso a paso: [tutoriales](https://utmark-wiki.vercel.app/es/tutorials/).
+Step by step: [tutorials](https://utmark-wiki.vercel.app/en/creators/tutorials/). · Paso a paso: [tutoriales](https://utmark-wiki.vercel.app/es/creadores/tutoriales/).
 
 With Python 3.10 or later, `sdk/lua/project.py` starts one from any of the SDK's examples. · Con Python 3.10 o posterior,
 `sdk/lua/project.py` empieza uno a partir de cualquier ejemplo del SDK.

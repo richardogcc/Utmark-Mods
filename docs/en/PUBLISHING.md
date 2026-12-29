@@ -1,6 +1,6 @@
 # Publishing your mod
 
-[Castellano](../es/PUBLISHING.md) · [Contributing](../../CONTRIBUTING.md) · [Policies](POLICIES.md) · [Wiki](https://utmark-wiki.vercel.app/en/publishing/)
+[Castellano](../es/PUBLISHING.md) · [Contributing](../../CONTRIBUTING.md) · [Policies](POLICIES.md) · [Wiki](https://utmark-wiki.vercel.app/en/creators/publishing/)
 
 `GAME_FOLDER` and where `utmark-mod` is are explained in [Your first recipe](README.md).
 

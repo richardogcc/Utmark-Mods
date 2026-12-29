@@ -1,5 +1,10 @@
 [
   {
+    "date": "2026-12-29", "to": "tutorials/versions-and-migration",
+    "en": { "title": "compare, for every mod", "text": "From Utmark 0.2.0-alpha.30, utmark-mod compare also works for mods without a script, and for folders as well as packages." },
+    "es": { "title": "compare, para cualquier mod", "text": "Desde Utmark 0.2.0-alpha.30, utmark-mod compare sirve también para mods sin script, y para carpetas además de paquetes." }
+  },
+  {
     "date": "2026-12-29", "to": "versions#api",
     "en": { "title": "Figures, stories and the air", "text": "Lua API 1.0.0-rc.5 adds apparitions with their model and sound, stories on screen, and the fog as the world measures it." },
     "es": { "title": "Figuras, relatos y el aire", "text": "La API de Lua 1.0.0-rc.5 añade apariciones con su modelo y su sonido, relatos en pantalla y la niebla tal como la mide el mundo." }
