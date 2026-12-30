@@ -22,6 +22,9 @@ S se ejecuta con el mundo, C en el equipo de cada jugador y B en ambos.
 | `economy` | Ver los precios y las existencias de los asentamientos. | `economy.market` S | 0.2.0 |
 | `entities` | Ver los animales, objetos y construcciones cercanos a un lugar. | `entities.nearby` S, `entities.get` S | 0.2.0 |
 | `fishing` | Cambiar la suerte y los tiempos de la pesca. | `fishing.bonus` S, `fishing.window` S | 0.1.0 |
+| `gestures.cooperative` | Ofrecer a otros jugadores un gesto para hacerlo contigo; ellos siguen eligiendo. | `gestures.together` C | 1.0.0-rc.7 |
+| `gestures.play` | Hacer que tu propio personaje empiece y termine gestos. | `gestures.play` C, `gestures.stop` C | 1.0.0-rc.7 |
+| `gestures.read` | Ver los gestos que tienes y el que hace tu personaje. | `gestures.list` C, `gestures.get` C, `gestures.current` C, `gestures.available` C, `gestures.is_playing` C | 1.0.0-rc.7 |
 | `healing` | Curar a los jugadores. | `players.heal` S | 0.4.0 |
 | `inventory` | Dar, quitar, desgastar y reparar lo que llevan los jugadores, y anular hallazgos extra al recolectar. | `events.cancel` S, `inventory.give` S, `inventory.remove` S, `inventory.wear` S, `inventory.mend` S | 0.1.0 |
 | `map` | Añadir marcas a tu mapa y quitarlas. | `map.mark` C, `map.remove` C | 0.3.0 |
@@ -35,6 +38,8 @@ S se ejecuta con el mundo, C en el equipo de cada jugador y B en ambos.
 | `terrain` | Ver la forma del suelo, el agua y la vegetación. | `world.at` S | 0.2.0 |
 | `trade` | Intercambiar bienes y dinero de los jugadores. | `economy.exchange` S, `inventory.swap` S | 0.1.0 |
 | `ui` | Mostrar avisos, relatos y paneles en pantalla. | `ui.notify` B, `ui.indicator` C, `ui.panel` C, `ui.clear` C, `dialogue.show` C, `players.notify` S, `ui.table` C, `ui.story` S | 0.1.0 |
+| `ui.radial` | Ver tus ruedas radiales, abrirlas y cerrarlas, y añadir ruedas propias. | `radial.list` C, `radial.get` C, `radial.current` C, `radial.open` C, `radial.close` C, `radial.register` C, `radial.remove` C, `radial.add_entry` C, `radial.remove_entry` C | 1.0.0-rc.7 |
+| `ui.read` | Ver cómo está dispuesta tu interfaz, el tema en uso y los valores que muestra tu HUD. | `ui.components` C, `ui.component` C, `ui.bindings` C, `ui.theme` C, `ui.screen` C | 1.0.0-rc.7 |
 | `weather` | Ver el tiempo, la niebla y la luz. | `weather.at` S, `weather.player` S, `world.air` S | 0.2.0 |
 
 Ningún script puede leer tus archivos, usar la red ni abrir programas. El juego limita el trabajo y la memoria de cada uno y de todos juntos.

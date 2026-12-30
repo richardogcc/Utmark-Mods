@@ -22,6 +22,9 @@ S runs with the world, C on each player's machine, B on both.
 | `economy` | See the prices and stock of the settlements. | `economy.market` S | 0.2.0 |
 | `entities` | See the animals, objects and buildings near a place. | `entities.nearby` S, `entities.get` S | 0.2.0 |
 | `fishing` | Change the odds and timing of fishing. | `fishing.bonus` S, `fishing.window` S | 0.1.0 |
+| `gestures.cooperative` | Offer other players a gesture to make together with you; they still choose. | `gestures.together` C | 1.0.0-rc.7 |
+| `gestures.play` | Make your own character begin and end gestures. | `gestures.play` C, `gestures.stop` C | 1.0.0-rc.7 |
+| `gestures.read` | See the gestures you have and the one your character makes. | `gestures.list` C, `gestures.get` C, `gestures.current` C, `gestures.available` C, `gestures.is_playing` C | 1.0.0-rc.7 |
 | `healing` | Heal players. | `players.heal` S | 0.4.0 |
 | `inventory` | Give, take, wear out and mend what players carry, and cancel extra gathering finds. | `events.cancel` S, `inventory.give` S, `inventory.remove` S, `inventory.wear` S, `inventory.mend` S | 0.1.0 |
 | `map` | Add marks to your map and remove them. | `map.mark` C, `map.remove` C | 0.3.0 |
@@ -35,6 +38,8 @@ S runs with the world, C on each player's machine, B on both.
 | `terrain` | See the shape of the ground, the water and the vegetation. | `world.at` S | 0.2.0 |
 | `trade` | Exchange goods and money for players. | `economy.exchange` S, `inventory.swap` S | 0.1.0 |
 | `ui` | Show notices, stories and panels on screen. | `ui.notify` B, `ui.indicator` C, `ui.panel` C, `ui.clear` C, `dialogue.show` C, `players.notify` S, `ui.table` C, `ui.story` S | 0.1.0 |
+| `ui.radial` | See your radial wheels, open and close them, and add wheels of its own. | `radial.list` C, `radial.get` C, `radial.current` C, `radial.open` C, `radial.close` C, `radial.register` C, `radial.remove` C, `radial.add_entry` C, `radial.remove_entry` C | 1.0.0-rc.7 |
+| `ui.read` | See how your interface is laid out, the theme in use and the values your HUD shows. | `ui.components` C, `ui.component` C, `ui.bindings` C, `ui.theme` C, `ui.screen` C | 1.0.0-rc.7 |
 | `weather` | See the weather, the fog and the light. | `weather.at` S, `weather.player` S, `world.air` S | 0.2.0 |
 
 No script can read your files, use the network, or start programs. The game limits the work and memory of each, and of all together.

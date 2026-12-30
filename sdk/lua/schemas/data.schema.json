@@ -1801,6 +1801,45 @@
                   "maximum": 10000,
                   "description": "trunk or footprint radius at scale 1"
                },
+               "canopy_radius_mm": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 30000,
+                  "description": "widest reach of a tree's crown at scale 1; 0 = a quarter of its height"
+               },
+               "canopy_start_mm": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 60000,
+                  "description": "height of a tree's lowest foliage at scale 1; 0 = down to the ground"
+               },
+               "building_clearance_mm": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 60000,
+                  "description": "a settlement keeps its trunk this far from buildings; 0 = by its crown"
+               },
+               "path_clearance_mm": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 60000,
+                  "description": "a settlement keeps its trunk this far from its ways; 0 = by its crown"
+               },
+               "village_core": {
+                  "type": "string",
+                  "enum": [
+                     "auto",
+                     "allowed",
+                     "never"
+                  ],
+                  "description": "whether it may stand in a yard; auto = only with a clear trunk"
+               },
+               "village_keep_milli": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 1000,
+                  "description": "how many of them a settlement keeps among its houses, in a thousand"
+               },
                "yields": {
                   "type": "array",
                   "items": {
@@ -2036,6 +2075,209 @@
             },
             "required": [
                "id"
+            ]
+         }
+      },
+      "core:gesture": {
+         "type": "array",
+         "description": "A gesture of a pack: an animation for the player's own body, chosen from a wheel. It is only seen; it changes nothing in the world.",
+         "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+               "id": {
+                  "type": "string",
+                  "pattern": "^[a-z0-9_]+:[a-z0-9_.]+$"
+               },
+               "name": {
+                  "type": "string",
+                  "pattern": "^[a-z0-9_]+:[a-z0-9_.]+$",
+                  "description": "its name. A key of i18n/en.json"
+               },
+               "text": {
+                  "type": "string",
+                  "pattern": "^[a-z0-9_]+:[a-z0-9_.]+$",
+                  "description": "a sentence about it. A key of i18n/en.json"
+               },
+               "category": {
+                  "type": "string",
+                  "enum": [
+                     "greeting",
+                     "social",
+                     "ritual",
+                     "celebration",
+                     "mood",
+                     "dance",
+                     "cosmetic"
+                  ],
+                  "description": "where the lists put it"
+               },
+               "icon": {
+                  "type": "string",
+                  "maxLength": 128,
+                  "description": "a sign of the wheels, or a picture of the pack: ui/images/pray.png"
+               },
+               "animation": {
+                  "type": "string",
+                  "maxLength": 128,
+                  "description": "a GLB of the pack: animations/pray.glb"
+               },
+               "clip": {
+                  "type": "string",
+                  "maxLength": 64,
+                  "description": "which animation of the file (none: its only one)"
+               },
+               "duration": {
+                  "type": "number",
+                  "minimum": 0.3,
+                  "maximum": 60,
+                  "description": "seconds it lasts (none: as long as the animation)"
+               },
+               "loop": {
+                  "type": "boolean",
+                  "description": "the animation is repeated: for `duration`, or until the player ends it when there is none"
+               },
+               "loop_from": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 60,
+                  "description": "with loop_to: only this stretch of the animation is repeated; what is before it leads in, what is after it leads out"
+               },
+               "loop_to": {
+                  "type": "number",
+                  "minimum": 0.1,
+                  "maximum": 60,
+                  "description": "where that stretch ends, in seconds of the animation"
+               },
+               "layer": {
+                  "type": "string",
+                  "enum": [
+                     "body",
+                     "upper",
+                     "arms",
+                     "left_arm",
+                     "right_arm",
+                     "head"
+                  ],
+                  "description": "the part of the body it takes; only body needs the feet on the ground"
+               },
+               "bones": {
+                  "type": "array",
+                  "items": {
+                     "type": "string"
+                  },
+                  "maxItems": 65,
+                  "description": "only these bones of that part"
+               },
+               "intensity": {
+                  "type": "number",
+                  "minimum": 0.1,
+                  "maximum": 1,
+                  "description": "how much of the animation shows over the pose beneath"
+               },
+               "priority": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 9,
+                  "description": "one that plays is not replaced by one of a lower number"
+               },
+               "blend_in": {
+                  "type": "number",
+                  "minimum": 0.05,
+                  "maximum": 2,
+                  "description": "seconds to come in"
+               },
+               "blend_out": {
+                  "type": "number",
+                  "minimum": 0.05,
+                  "maximum": 2,
+                  "description": "seconds to go out"
+               },
+               "cancel_on_move": {
+                  "type": "boolean",
+                  "description": "walking ends it; one of the whole body always ends"
+               },
+               "cancel_on_damage": {
+                  "type": "boolean",
+                  "description": "a blow ends it"
+               },
+               "allow_in_combat": {
+                  "type": "boolean",
+                  "description": "it may be begun just after a blow, given or taken"
+               },
+               "hands": {
+                  "type": "string",
+                  "enum": [
+                     "any",
+                     "free"
+                  ],
+                  "description": "free: nothing may be in the hand"
+               },
+               "needs": {
+                  "type": "string",
+                  "pattern": "^[a-z0-9_]+:[a-z0-9_.]+$",
+                  "description": "an item that must be carried. The id of a core:item"
+               },
+               "time": {
+                  "type": "string",
+                  "enum": [
+                     "any",
+                     "day",
+                     "night"
+                  ],
+                  "description": "when it can be made"
+               },
+               "prop": {
+                  "type": "string",
+                  "pattern": "^[a-z0-9_]+:[a-z0-9_.]+$",
+                  "description": "an item seen in the hand meanwhile; none is made or used. The id of a core:item"
+               },
+               "sound": {
+                  "type": "string",
+                  "maxLength": 128,
+                  "description": "a sound of the pack, heard where the player stands: sounds/pray.ogg"
+               },
+               "effect": {
+                  "type": "string",
+                  "enum": [
+                     "none",
+                     "dust",
+                     "leaves"
+                  ],
+                  "description": "a small effect of the game's own as it begins"
+               },
+               "like": {
+                  "type": "string",
+                  "enum": [
+                     "wave",
+                     "point",
+                     "nod",
+                     "shake",
+                     "stretch",
+                     "dance"
+                  ],
+                  "description": "what a player without this pack sees (none: by the layer)"
+               },
+               "together": {
+                  "type": "boolean",
+                  "description": "two players make it: one offers it, the other takes it, and both begin at once"
+               },
+               "apart": {
+                  "type": "number",
+                  "minimum": 0.4,
+                  "maximum": 2,
+                  "description": "with together: metres between the two, middle to middle (none: 1)"
+               },
+               "partner_clip": {
+                  "type": "string",
+                  "maxLength": 64,
+                  "description": "with together: the animation of the one who takes it, in the same file and as long (none: the same as the other's)"
+               }
+            },
+            "required": [
+               "id",
+               "name",
+               "animation"
             ]
          }
       },

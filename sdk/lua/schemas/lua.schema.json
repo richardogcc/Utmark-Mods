@@ -22,7 +22,8 @@
         "1.0.0-rc.3",
         "1.0.0-rc.4",
         "1.0.0-rc.5",
-        "1.0.0-rc.6"
+        "1.0.0-rc.6",
+        "1.0.0-rc.7"
       ]
     },
     "scope": {
@@ -64,6 +65,9 @@
           "economy",
           "entities",
           "fishing",
+          "gestures.cooperative",
+          "gestures.play",
+          "gestures.read",
           "healing",
           "inventory",
           "map",
@@ -77,6 +81,8 @@
           "terrain",
           "trade",
           "ui",
+          "ui.radial",
+          "ui.read",
           "weather"
         ]
       }

@@ -1,0 +1,15 @@
+{
+  "api": "1.0.0-rc.7",
+  "scope": "client",
+  "revision": 1,
+  "entries": [
+    "scripts/main.lua"
+  ],
+  "permissions": [
+    "ui",
+    "ui.read",
+    "ui.radial",
+    "gestures.read",
+    "gestures.play"
+  ]
+}

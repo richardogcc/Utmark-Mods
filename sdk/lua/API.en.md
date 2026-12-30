@@ -1,4 +1,4 @@
-# Utmark Lua API 1.0.0-rc.6
+# Utmark Lua API 1.0.0-rc.7
 
 MP shows where a call runs in multiplayer. B means both, C client and S listen host or dedicated server. The server decides in multiplayer. Invalid arguments, scope or permissions stop that instance. Numeric player IDs last one session.
 
@@ -150,6 +150,28 @@ MP shows where a call runs in multiplayer. B means both, C client and S listen h
 | `utmark.modify.cancel()` | `boolean` | — | ✓ | ✓ | S | balance | 1.0.0-rc.6 | — | Only during food.before_consume or effect.before_apply. Refuses what is about to happen: the food is not eaten, the effect is not given. |
 | `utmark.modify.points()` | `table` | — | ✓ | ✓ | S | — | 1.0.0-rc.6 | — | The events during which the game lets scripts adjust a number, as rows {event, kind, value, scale_min, scale_max, add_min, add_max, min, max, cancel}. |
 | `utmark.modify.last(event:string)` | `table\|nil` | — | ✓ | ✓ | S | — | 1.0.0-rc.6 | — | The last answer at one of those events: {base, value, cancelled, mods}, base as the content gives it, value as the game used it, mods those that spoke. |
+| `utmark.ui.components()` | `string[]` | ✓ | — | — | C | ui.read | 1.0.0-rc.7 | — | Ids of the parts of the interface as they stand now: the game's and those a theme brought. |
+| `utmark.ui.component(id:string)` | `table\|nil` | ✓ | — | — | C | ui.read | 1.0.0-rc.7 | — | One part as the layers leave it: {id, own, visible, anchor, x, y, scale, width, height, opacity, gauge, binding}, in dp. Nil if there is none. |
+| `utmark.ui.bindings()` | `table` | ✓ | — | — | C | ui.read | 1.0.0-rc.7 | — | The values a theme may show, by name, as the player's own HUD has them now. |
+| `utmark.ui.theme()` | `table\|nil` | ✓ | — | — | C | ui.read | 1.0.0-rc.7 | — | The look in use: {id, plain}; plain when it is the game's own. |
+| `utmark.ui.screen()` | `string\|nil` | ✓ | — | — | C | ui.read | 1.0.0-rc.7 | — | The screen that is open, by the id themes name it with, or nil. |
+| `utmark.gestures.list()` | `string[]` | ✓ | — | — | C | gestures.read | 1.0.0-rc.7 | — | Ids of the gestures the player has: the game's and those of the mods in use. 128 at most. |
+| `utmark.gestures.get(id:string)` | `table\|nil` | ✓ | — | — | C | gestures.read | 1.0.0-rc.7 | — | One gesture: {id, name, pack, part, loop, seconds, together, playing} and, while it cannot be made, reason as a text key. |
+| `utmark.gestures.current()` | `string\|nil` | ✓ | — | — | C | gestures.read | 1.0.0-rc.7 | — | The gesture the player's own body makes now, or nil. |
+| `utmark.gestures.available(id:string)` | `boolean` | ✓ | — | — | C | gestures.read | 1.0.0-rc.7 | — | Whether the player could make it at this moment. |
+| `utmark.gestures.is_playing(id?:string)` | `boolean` | ✓ | — | — | C | gestures.read | 1.0.0-rc.7 | — | Whether the player makes that gesture, or any when none is named. |
+| `utmark.gestures.play(id:string)` | `boolean` | ✓ | — | — | C | gestures.play | 1.0.0-rc.7 | — | Ask for a gesture of the player's own body, as its wheel does: the rules and the server decide. One made together needs gestures.cooperative too, and the other player still chooses. Throttled. |
+| `utmark.gestures.stop()` | `boolean` | ✓ | — | — | C | gestures.play | 1.0.0-rc.7 | — | End the gesture the player makes. Throttled. |
+| `utmark.gestures.together()` | `boolean` | ✓ | — | — | C | gestures.cooperative | 1.0.0-rc.7 | — | Whether the player has a gesture offered to, or made with, another player now. |
+| `utmark.radial.list()` | `string[]` | ✓ | — | — | C | ui.radial | 1.0.0-rc.7 | — | Ids of the wheels within reach: the game's, the mods' and the player's. |
+| `utmark.radial.get(id:string)` | `table\|nil` | ✓ | — | — | C | ui.radial | 1.0.0-rc.7 | — | One wheel: {id, name, pack, icon, off, pages}, each page {name, sectors} and each sector {action}, {wheel} or {from}. |
+| `utmark.radial.current()` | `string\|nil` | ✓ | — | — | C | ui.radial | 1.0.0-rc.7 | — | The wheel that is up, or nil. |
+| `utmark.radial.open(id:string)` | `boolean` | ✓ | — | — | C | ui.radial | 1.0.0-rc.7 | — | Open a wheel as its key does: only in play, with no other screen up. Throttled. |
+| `utmark.radial.close()` | `boolean` | ✓ | — | — | C | ui.radial | 1.0.0-rc.7 | — | Close the wheel that is up. |
+| `utmark.radial.register(wheel:table)` | `boolean` | ✓ | — | — | C | ui.radial | 1.0.0-rc.7 | — | Make or replace a wheel of this mod, written as in ui/wheels.json, without a key. Four at most; it lasts while the script runs. |
+| `utmark.radial.remove(id:string)` | `boolean` | ✓ | — | — | C | ui.radial | 1.0.0-rc.7 | — | Take away a wheel this script made. |
+| `utmark.radial.add_entry(id:string,action:string)` | `boolean` | ✓ | — | — | C | ui.radial | 1.0.0-rc.7 | — | Add a sector for an action to the last page of a wheel this script made. |
+| `utmark.radial.remove_entry(id:string,action:string)` | `boolean` | ✓ | — | — | C | ui.radial | 1.0.0-rc.7 | — | Take the sectors of that action out of a wheel this script made. |
 
 ## Events
 
@@ -157,6 +179,6 @@ B · `mod.load`, `mod.init`, `mod.unload`, `world.start`, `session.end`, `storag
 
 S · `world.load`, `world.save`, `player.leaving`, `player.respawn`, `player.day`, `player.damage`, `player.heal`, `player.hunger`, `player.thirst`, `player.warmth`, `world.day`, `world.dawn`, `world.night`, `world.season`, `gather.before_bonus`, `gather.reward`, `fish.before_bite`, `food.before_consume`, `food.modify_nutrition`, `item.modify_durability_loss`, `gather.modify_yield`, `fishing.modify_reward`, `effect.before_apply`, `flora.modify_regrowth`, `core:player.spawned`, `core:player.left`, `core:player.died`, `core:region.entered`, `core:item.consumed`, `core:clothing.changed`, `core:effect.applied`, `core:effect.ended`, `core:bed.claimed`, `core:bed.slept`, `core:bed.morning`, `core:inventory.changed`, `core:craft.started`, `core:craft.completed`, `core:craft.cancelled`, `core:craft.blocked`, `core:flora.gathered`, `core:flora.struck`, `core:pile.taken`, `core:item.repaired`, `core:item.dropped`, `core:combat.equipped`, `core:combat.struck`, `core:combat.assisted`, `core:build.placed`, `core:build.removed`, `core:build.repaired`, `core:build.hinge_changed`, `core:build.fueled`, `core:fauna.spawned`, `core:fauna.bit`, `core:fauna.butchered`, `core:livestock.tended`, `core:settlement.traded`, `core:settlement.errand_done`, `core:favour.changed`, `core:promise.changed`, `core:achievement.changed`, `core:fish.cast_out`, `core:fish.reeled`, `core:fish.bite`, `core:fish.caught`, `core:fish.lost`, `core:fish.speared`, `core:weather.changed`, `core:weather.lightning`, `core:time.jumped`, `core:producer.taken`, `core:cook.started`, `core:cook.taken`, `core:arrow.taken`, `core:water.drunk`, `core:flask.filled`, `core:producer.put_in`, `core:achievement.unlocked`, `core:achievement.rewarded`, `commands.run`, `mods.message`, `recipes.timing`, `apparition.spawned`, `apparition.visible`, `apparition.approached`, `apparition.fading`, `apparition.expired`, `apparition.rejected`
 
-C · `ui.choice`, `localization.changed`, `player.moved`
+C · `ui.choice`, `localization.changed`, `player.moved`, `ui.theme_changed`, `ui.screen_opened`, `ui.screen_closed`, `radial.opened`, `radial.selected`, `radial.closed`, `gesture.started`, `gesture.finished`, `gesture.cancelled`
 
 [Guide](Guide.en.md) · [SDK](README.md)

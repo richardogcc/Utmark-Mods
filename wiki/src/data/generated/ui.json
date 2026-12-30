@@ -1,0 +1,1293 @@
+{
+ "components": [
+  {
+   "id": "core:hud.vitals",
+   "anchor": "bottom_left",
+   "offset": [
+    20,
+    -16
+   ],
+   "size": [
+    300,
+    96
+   ],
+   "binding": "",
+   "may": [
+    "move",
+    "scale",
+    "hide",
+    "opacity",
+    "panel"
+   ]
+  },
+  {
+   "id": "core:hud.health",
+   "anchor": "bottom_left",
+   "offset": [
+    20,
+    -16
+   ],
+   "size": [
+    68,
+    68
+   ],
+   "binding": "player.health.normalized",
+   "may": [
+    "move",
+    "scale",
+    "hide",
+    "opacity",
+    "gauge",
+    "panel"
+   ]
+  },
+  {
+   "id": "core:hud.stamina",
+   "anchor": "bottom_left",
+   "offset": [
+    94,
+    -16
+   ],
+   "size": [
+    56,
+    56
+   ],
+   "binding": "player.stamina.normalized",
+   "may": [
+    "move",
+    "scale",
+    "hide",
+    "opacity",
+    "gauge",
+    "panel"
+   ]
+  },
+  {
+   "id": "core:hud.hunger",
+   "anchor": "bottom_left",
+   "offset": [
+    156,
+    -16
+   ],
+   "size": [
+    56,
+    56
+   ],
+   "binding": "player.hunger.normalized",
+   "may": [
+    "move",
+    "scale",
+    "hide",
+    "opacity",
+    "gauge",
+    "panel"
+   ]
+  },
+  {
+   "id": "core:hud.temperature",
+   "anchor": "bottom_left",
+   "offset": [
+    218,
+    -16
+   ],
+   "size": [
+    56,
+    56
+   ],
+   "binding": "player.temperature.normalized",
+   "may": [
+    "move",
+    "scale",
+    "hide",
+    "opacity",
+    "gauge",
+    "panel"
+   ]
+  },
+  {
+   "id": "core:hud.thirst",
+   "anchor": "bottom_left",
+   "offset": [
+    280,
+    -16
+   ],
+   "size": [
+    56,
+    56
+   ],
+   "binding": "player.thirst.normalized",
+   "may": [
+    "move",
+    "scale",
+    "hide",
+    "opacity",
+    "gauge",
+    "panel"
+   ]
+  },
+  {
+   "id": "core:hud.hotbar",
+   "anchor": "bottom",
+   "offset": [
+    0,
+    -14
+   ],
+   "size": [
+    560,
+    57
+   ],
+   "binding": "player.hotbar.selected",
+   "may": [
+    "move",
+    "scale",
+    "hide",
+    "opacity",
+    "orientation",
+    "panel"
+   ]
+  },
+  {
+   "id": "core:hud.effects",
+   "anchor": "bottom",
+   "offset": [
+    446,
+    -12
+   ],
+   "size": [
+    312,
+    46
+   ],
+   "binding": "",
+   "may": [
+    "move",
+    "scale",
+    "hide",
+    "opacity"
+   ]
+  },
+  {
+   "id": "core:hud.compass",
+   "anchor": "top",
+   "offset": [
+    0,
+    6
+   ],
+   "size": [
+    420,
+    120
+   ],
+   "binding": "player.heading.degrees",
+   "may": [
+    "move",
+    "scale",
+    "hide",
+    "opacity",
+    "panel"
+   ]
+  },
+  {
+   "id": "core:hud.minimap",
+   "anchor": "top_right",
+   "offset": [
+    -18,
+    14
+   ],
+   "size": [
+    204,
+    204
+   ],
+   "binding": "",
+   "may": [
+    "move",
+    "scale",
+    "hide",
+    "opacity",
+    "panel"
+   ]
+  },
+  {
+   "id": "core:hud.notifications",
+   "anchor": "top_right",
+   "offset": [
+    -16,
+    226
+   ],
+   "size": [
+    310,
+    0
+   ],
+   "binding": "",
+   "may": [
+    "move",
+    "scale",
+    "hide",
+    "opacity"
+   ]
+  },
+  {
+   "id": "core:hud.pickups",
+   "anchor": "bottom_left",
+   "offset": [
+    20,
+    -132
+   ],
+   "size": [
+    320,
+    0
+   ],
+   "binding": "",
+   "may": [
+    "move",
+    "scale",
+    "hide",
+    "opacity"
+   ]
+  },
+  {
+   "id": "core:hud.quest_tracker",
+   "anchor": "top_left",
+   "offset": [
+    20,
+    108
+   ],
+   "size": [
+    300,
+    0
+   ],
+   "binding": "",
+   "may": [
+    "move",
+    "scale",
+    "hide",
+    "opacity",
+    "panel"
+   ]
+  },
+  {
+   "id": "core:hud.chat",
+   "anchor": "bottom_left",
+   "offset": [
+    20,
+    -320
+   ],
+   "size": [
+    460,
+    0
+   ],
+   "binding": "",
+   "may": [
+    "move",
+    "scale",
+    "hide",
+    "opacity"
+   ]
+  },
+  {
+   "id": "core:hud.now_playing",
+   "anchor": "bottom_right",
+   "offset": [
+    -18,
+    -84
+   ],
+   "size": [
+    290,
+    50
+   ],
+   "binding": "",
+   "may": [
+    "move",
+    "scale",
+    "hide"
+   ]
+  }
+ ],
+ "bindings": [
+  {
+   "name": "player.health.current",
+   "type": "number",
+   "since": 1,
+   "what": "Health in points, 0 to the maximum."
+  },
+  {
+   "name": "player.health.maximum",
+   "type": "number",
+   "since": 1,
+   "what": "Full health in points."
+  },
+  {
+   "name": "player.health.normalized",
+   "type": "fraction",
+   "since": 1,
+   "what": "Health as a part of the whole."
+  },
+  {
+   "name": "player.stamina.current",
+   "type": "number",
+   "since": 1,
+   "what": "Stamina in points."
+  },
+  {
+   "name": "player.stamina.maximum",
+   "type": "number",
+   "since": 1,
+   "what": "Full stamina in points."
+  },
+  {
+   "name": "player.stamina.normalized",
+   "type": "fraction",
+   "since": 1,
+   "what": "Stamina as a part of the whole."
+  },
+  {
+   "name": "player.hunger.current",
+   "type": "number",
+   "since": 1,
+   "what": "How fed the body is, in points (full is fed)."
+  },
+  {
+   "name": "player.hunger.maximum",
+   "type": "number",
+   "since": 1,
+   "what": "Fully fed, in points."
+  },
+  {
+   "name": "player.hunger.normalized",
+   "type": "fraction",
+   "since": 1,
+   "what": "How fed the body is, as a part of the whole."
+  },
+  {
+   "name": "player.thirst.current",
+   "type": "number",
+   "since": 1,
+   "what": "How watered the body is, in points (full is not thirsty)."
+  },
+  {
+   "name": "player.thirst.maximum",
+   "type": "number",
+   "since": 1,
+   "what": "Fully watered, in points."
+  },
+  {
+   "name": "player.thirst.normalized",
+   "type": "fraction",
+   "since": 1,
+   "what": "How watered the body is, as a part of the whole."
+  },
+  {
+   "name": "player.temperature.current",
+   "type": "number",
+   "since": 1,
+   "what": "The body's warmth in points (full is warm)."
+  },
+  {
+   "name": "player.temperature.maximum",
+   "type": "number",
+   "since": 1,
+   "what": "Fully warm, in points."
+  },
+  {
+   "name": "player.temperature.normalized",
+   "type": "fraction",
+   "since": 1,
+   "what": "The body's warmth as a part of the whole."
+  },
+  {
+   "name": "player.wetness.normalized",
+   "type": "fraction",
+   "since": 1,
+   "what": "How wet the clothes are."
+  },
+  {
+   "name": "player.breath.normalized",
+   "type": "fraction",
+   "since": 1,
+   "what": "The breath left under water."
+  },
+  {
+   "name": "player.stealth.normalized",
+   "type": "fraction",
+   "since": 1,
+   "what": "How aware the most aware animal nearby is of the player."
+  },
+  {
+   "name": "player.hotbar.selected",
+   "type": "integer",
+   "since": 1,
+   "what": "The chosen slot of the bar, 1 to 10; 0 with an empty hand."
+  },
+  {
+   "name": "player.heading.degrees",
+   "type": "number",
+   "since": 1,
+   "what": "Where the view points, 0 north and clockwise to 360."
+  },
+  {
+   "name": "world.time.hour",
+   "type": "number",
+   "since": 1,
+   "what": "The hour of the sun, 0 to 24."
+  },
+  {
+   "name": "world.time.day_fraction",
+   "type": "fraction",
+   "since": 1,
+   "what": "The day gone by, 0 at midnight."
+  },
+  {
+   "name": "world.calendar.day",
+   "type": "integer",
+   "since": 1,
+   "what": "The day of the year, from 1."
+  },
+  {
+   "name": "world.calendar.year_days",
+   "type": "integer",
+   "since": 1,
+   "what": "The days a year has in this world."
+  },
+  {
+   "name": "world.calendar.year_fraction",
+   "type": "fraction",
+   "since": 1,
+   "what": "The year gone by."
+  },
+  {
+   "name": "world.moon.illuminated",
+   "type": "fraction",
+   "since": 1,
+   "what": "The lit part of the moon's disc."
+  },
+  {
+   "name": "world.sun.elevation",
+   "type": "number",
+   "since": 1,
+   "what": "The sun above the horizon in degrees; below it when negative."
+  },
+  {
+   "name": "player.state.combat",
+   "type": "integer",
+   "since": 1,
+   "what": "1 while a weapon is drawn."
+  },
+  {
+   "name": "player.state.building",
+   "type": "integer",
+   "since": 1,
+   "what": "1 while the build bar is out."
+  }
+ ],
+ "gestures": [
+  {
+   "id": "core:gesture.wave",
+   "layer": "arms",
+   "category": "game",
+   "lasts": "2.5 s",
+   "public": true,
+   "en": "Wave",
+   "es": "Saludar"
+  },
+  {
+   "id": "core:gesture.point",
+   "layer": "arms",
+   "category": "game",
+   "lasts": "1.9 s",
+   "public": true,
+   "en": "Point",
+   "es": "Señalar"
+  },
+  {
+   "id": "core:gesture.nod",
+   "layer": "head",
+   "category": "game",
+   "lasts": "1.2 s",
+   "public": true,
+   "en": "Nod",
+   "es": "Asentir"
+  },
+  {
+   "id": "core:gesture.shake",
+   "layer": "head",
+   "category": "game",
+   "lasts": "1.5 s",
+   "public": true,
+   "en": "Shake head",
+   "es": "Negar"
+  },
+  {
+   "id": "core:gesture.stretch",
+   "layer": "body",
+   "category": "game",
+   "lasts": "3.8 s",
+   "public": true,
+   "en": "Stretch",
+   "es": "Estirarse"
+  },
+  {
+   "id": "core:gesture.dance",
+   "layer": "body",
+   "category": "game",
+   "lasts": "until ended",
+   "public": true,
+   "en": "Dance",
+   "es": "Bailar"
+  },
+  {
+   "id": "core:gesture.butcher",
+   "layer": "body",
+   "category": "game",
+   "lasts": "until ended",
+   "public": false
+  },
+  {
+   "id": "core:gesture.lyre",
+   "layer": "arms",
+   "category": "game",
+   "lasts": "until ended  needs core:lyre",
+   "public": true,
+   "en": "Play the lyre",
+   "es": "Tocar la lira"
+  },
+  {
+   "id": "core:gesture.cast",
+   "layer": "body",
+   "category": "game",
+   "lasts": "3.4 s",
+   "public": false
+  },
+  {
+   "id": "core:gesture.pour",
+   "layer": "arms",
+   "category": "game",
+   "lasts": "1.4 s",
+   "public": false
+  },
+  {
+   "id": "core:gesture.lift_grip",
+   "layer": "body",
+   "category": "game",
+   "lasts": "until ended",
+   "public": false
+  },
+  {
+   "id": "core:gesture.lift_lap",
+   "layer": "body",
+   "category": "game",
+   "lasts": "until ended",
+   "public": false
+  },
+  {
+   "id": "core:gesture.lift_chest",
+   "layer": "body",
+   "category": "game",
+   "lasts": "until ended",
+   "public": false
+  },
+  {
+   "id": "core:gesture.milk",
+   "layer": "body",
+   "category": "game",
+   "lasts": "4.4 s",
+   "public": false
+  },
+  {
+   "id": "core:gesture.glima",
+   "layer": "body",
+   "category": "game",
+   "lasts": "until ended",
+   "public": false
+  },
+  {
+   "id": "core:gesture.glima_throw",
+   "layer": "body",
+   "category": "game",
+   "lasts": "2.6 s",
+   "public": false
+  },
+  {
+   "id": "core:gesture.glima_fall",
+   "layer": "body",
+   "category": "game",
+   "lasts": "2.6 s",
+   "public": false
+  },
+  {
+   "id": "core:gesture.guest",
+   "layer": "body",
+   "category": "game",
+   "lasts": "until ended",
+   "public": false
+  },
+  {
+   "id": "core:clasp",
+   "layer": "body",
+   "category": "greeting",
+   "lasts": "for two",
+   "public": true,
+   "en": "Clasp arms",
+   "es": "Estrechar los brazos"
+  },
+  {
+   "id": "core:toast",
+   "layer": "body",
+   "category": "celebration",
+   "lasts": "for two  holds core:horn",
+   "public": true,
+   "en": "Drink together",
+   "es": "Brindar"
+  }
+ ],
+ "tokens": [
+  {
+   "name": "color.text",
+   "what": "Titles and the main text of the HUD."
+  },
+  {
+   "name": "color.text.dim",
+   "what": "Second lines and small labels."
+  },
+  {
+   "name": "color.accent",
+   "what": "The edge of cards, labels and the pickup lines."
+  },
+  {
+   "name": "color.highlight",
+   "what": "Runes, counts and the pins of the compass."
+  },
+  {
+   "name": "color.good",
+   "what": "The edge of a card with good news."
+  },
+  {
+   "name": "color.warning",
+   "what": "The edge of a card that warns."
+  },
+  {
+   "name": "color.danger",
+   "what": "The edge of a card that tells of danger."
+  },
+  {
+   "name": "color.panel",
+   "what": "The ground of cards and labels; the game paints charcoal there."
+  },
+  {
+   "name": "color.health",
+   "what": "Health, when a theme draws it as a gauge."
+  },
+  {
+   "name": "color.stamina",
+   "what": "Stamina as a gauge."
+  },
+  {
+   "name": "color.hunger",
+   "what": "Hunger as a gauge."
+  },
+  {
+   "name": "color.temperature",
+   "what": "Warmth as a gauge."
+  },
+  {
+   "name": "color.thirst",
+   "what": "Thirst as a gauge."
+  },
+  {
+   "name": "color.gauge.track",
+   "what": "The empty part of a gauge."
+  },
+  {
+   "name": "color.gauge.warning",
+   "what": "A gauge under a quarter."
+  },
+  {
+   "name": "color.gauge.critical",
+   "what": "A gauge under a tenth."
+  },
+  {
+   "name": "hud.scale",
+   "what": "The size of every part of the HUD at once."
+  },
+  {
+   "name": "hud.opacity",
+   "what": "How solid the HUD is."
+  },
+  {
+   "name": "font.text",
+   "what": "The letters of lines and labels."
+  },
+  {
+   "name": "font.title",
+   "what": "The letters of names and titles."
+  }
+ ],
+ "schemas": {
+  "theme": {
+   "type": "object",
+   "additionalProperties": false,
+   "properties": {
+    "schema": {
+     "const": 1
+    },
+    "id": {
+     "type": "string",
+     "description": "It begins with the mod's own id: \"my_mod:theme\"."
+    },
+    "name": {},
+    "extends": {},
+    "scope": {
+     "enum": [
+      "full",
+      "partial"
+     ]
+    },
+    "tokens": {
+     "type": "object",
+     "additionalProperties": false,
+     "properties": {
+      "color.text": {
+       "description": "Titles and the main text of the HUD."
+      },
+      "color.text.dim": {
+       "description": "Second lines and small labels."
+      },
+      "color.accent": {
+       "description": "The edge of cards, labels and the pickup lines."
+      },
+      "color.highlight": {
+       "description": "Runes, counts and the pins of the compass."
+      },
+      "color.good": {
+       "description": "The edge of a card with good news."
+      },
+      "color.warning": {
+       "description": "The edge of a card that warns."
+      },
+      "color.danger": {
+       "description": "The edge of a card that tells of danger."
+      },
+      "color.panel": {
+       "description": "The ground of cards and labels; the game paints charcoal there."
+      },
+      "color.health": {
+       "description": "Health, when a theme draws it as a gauge."
+      },
+      "color.stamina": {
+       "description": "Stamina as a gauge."
+      },
+      "color.hunger": {
+       "description": "Hunger as a gauge."
+      },
+      "color.temperature": {
+       "description": "Warmth as a gauge."
+      },
+      "color.thirst": {
+       "description": "Thirst as a gauge."
+      },
+      "color.gauge.track": {
+       "description": "The empty part of a gauge."
+      },
+      "color.gauge.warning": {
+       "description": "A gauge under a quarter."
+      },
+      "color.gauge.critical": {
+       "description": "A gauge under a tenth."
+      },
+      "hud.scale": {
+       "description": "The size of every part of the HUD at once."
+      },
+      "hud.opacity": {
+       "description": "How solid the HUD is."
+      },
+      "font.text": {
+       "description": "The letters of lines and labels."
+      },
+      "font.title": {
+       "description": "The letters of names and titles."
+      }
+     }
+    },
+    "components": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+       "target": {
+        "type": "string",
+        "description": "A part of the game, or an id of the mod's own for a new gauge.",
+        "examples": [
+         "core:hud.vitals",
+         "core:hud.health",
+         "core:hud.stamina",
+         "core:hud.hunger",
+         "core:hud.temperature",
+         "core:hud.thirst",
+         "core:hud.hotbar",
+         "core:hud.effects",
+         "core:hud.compass",
+         "core:hud.minimap",
+         "core:hud.notifications",
+         "core:hud.pickups",
+         "core:hud.quest_tracker",
+         "core:hud.chat",
+         "core:hud.now_playing"
+        ]
+       },
+       "visible": {},
+       "anchor": {
+        "enum": [
+         "top_left",
+         "top",
+         "top_right",
+         "left",
+         "center",
+         "right",
+         "bottom_left",
+         "bottom",
+         "bottom_right"
+        ]
+       },
+       "offset": {},
+       "size": {},
+       "scale": {},
+       "opacity": {},
+       "type": {
+        "enum": [
+         "bar",
+         "vertical_bar",
+         "ring",
+         "arc",
+         "segments",
+         "rune",
+         "text"
+        ]
+       },
+       "binding": {
+        "enum": [
+         "player.health.current",
+         "player.health.maximum",
+         "player.health.normalized",
+         "player.stamina.current",
+         "player.stamina.maximum",
+         "player.stamina.normalized",
+         "player.hunger.current",
+         "player.hunger.maximum",
+         "player.hunger.normalized",
+         "player.thirst.current",
+         "player.thirst.maximum",
+         "player.thirst.normalized",
+         "player.temperature.current",
+         "player.temperature.maximum",
+         "player.temperature.normalized",
+         "player.wetness.normalized",
+         "player.breath.normalized",
+         "player.stealth.normalized",
+         "player.hotbar.selected",
+         "player.heading.degrees",
+         "world.time.hour",
+         "world.time.day_fraction",
+         "world.calendar.day",
+         "world.calendar.year_days",
+         "world.calendar.year_fraction",
+         "world.moon.illuminated",
+         "world.sun.elevation",
+         "player.state.combat",
+         "player.state.building"
+        ]
+       },
+       "orientation": {
+        "enum": [
+         "horizontal",
+         "vertical"
+        ]
+       },
+       "style": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+         "foreground": {},
+         "background": {},
+         "warning": {},
+         "critical": {},
+         "thickness": {},
+         "segments": {},
+         "start": {},
+         "sweep": {},
+         "label": {},
+         "rune": {},
+         "icon": {},
+         "label_size": {},
+         "alert": {}
+        }
+       },
+       "transition": {},
+       "show": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+         "when": {},
+         "below": {},
+         "for": {},
+         "fade": {}
+        }
+       },
+       "layer": {},
+       "panel": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+         "material": {},
+         "colour": {},
+         "padding": {}
+        }
+       }
+      },
+      "required": [
+       "target"
+      ]
+     }
+    },
+    "screens": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+       "target": {
+        "enum": [
+         "core:screen",
+         "core:screen.menu",
+         "core:screen.pause",
+         "core:screen.settings",
+         "core:screen.games",
+         "core:screen.loading",
+         "core:screen.death",
+         "core:screen.inventory",
+         "core:screen.build",
+         "core:screen.progression",
+         "core:screen.journal",
+         "core:screen.market",
+         "core:screen.map",
+         "core:screen.help",
+         "core:screen.year",
+         "core:screen.gestures",
+         "core:screen.tafl",
+         "core:screen.chat",
+         "core:screen.players",
+         "core:screen.prompts"
+        ]
+       },
+       "colours": {},
+       "fonts": {},
+       "panel": {},
+       "anchor": {
+        "enum": [
+         "top_left",
+         "top",
+         "top_right",
+         "left",
+         "center",
+         "right",
+         "bottom_left",
+         "bottom",
+         "bottom_right"
+        ]
+       },
+       "offset": {},
+       "scale": {},
+       "calendar": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+         "layout": {
+          "enum": [
+           "wheel",
+           "rows",
+           "seasons",
+           "timeline",
+           "compact",
+           "staff"
+          ]
+         },
+         "material": {},
+         "seasons": {},
+         "signs": {},
+         "day": {},
+         "festival": {},
+         "guide": {},
+         "norse": {},
+         "hint": {},
+         "transition": {}
+        }
+       }
+      },
+      "required": [
+       "target"
+      ]
+     }
+    }
+   },
+   "required": [
+    "schema",
+    "id"
+   ],
+   "$schema": "https://json-schema.org/draft/2020-12/schema",
+   "title": "ui/theme.json in a mod of Utmark"
+  },
+  "wheels": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "schema",
+    "wheels"
+   ],
+   "properties": {
+    "schema": {
+     "const": 1
+    },
+    "wheels": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+       "id": {
+        "type": "string"
+       },
+       "name": {},
+       "icon": {
+        "examples": [
+         "none",
+         "health",
+         "stamina",
+         "hunger",
+         "thirst",
+         "warmth",
+         "cold",
+         "sun",
+         "moon",
+         "time",
+         "stealth",
+         "combat",
+         "building",
+         "fishing",
+         "strength",
+         "runes",
+         "wave",
+         "point",
+         "nod",
+         "shake",
+         "sit",
+         "stretch",
+         "dance",
+         "lyre",
+         "orders",
+         "map",
+         "journal",
+         "skills",
+         "progress",
+         "gathering",
+         "cooking",
+         "crafting",
+         "woodcutting",
+         "mining",
+         "hunting",
+         "archery",
+         "running",
+         "balance",
+         "tracks",
+         "star",
+         "diamond",
+         "fish",
+         "leaf",
+         "news",
+         "close",
+         "search",
+         "eye",
+         "achievements"
+        ]
+       },
+       "key": {},
+       "open": {
+        "enum": [
+         "press",
+         "hold"
+        ]
+       },
+       "confirm": {},
+       "style": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+         "inner": {},
+         "outer": {},
+         "gap": {},
+         "turn": {},
+         "dead": {},
+         "per_ring": {},
+         "rings": {},
+         "labels": {},
+         "numbers": {}
+        }
+       },
+       "pages": {
+        "type": "array",
+        "items": {
+         "type": "object",
+         "additionalProperties": false,
+         "properties": {
+          "name": {},
+          "sectors": {
+           "type": "array",
+           "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+             "action": {},
+             "wheel": {},
+             "from": {},
+             "name": {},
+             "icon": {
+              "examples": [
+               "none",
+               "health",
+               "stamina",
+               "hunger",
+               "thirst",
+               "warmth",
+               "cold",
+               "sun",
+               "moon",
+               "time",
+               "stealth",
+               "combat",
+               "building",
+               "fishing",
+               "strength",
+               "runes",
+               "wave",
+               "point",
+               "nod",
+               "shake",
+               "sit",
+               "stretch",
+               "dance",
+               "lyre",
+               "orders",
+               "map",
+               "journal",
+               "skills",
+               "progress",
+               "gathering",
+               "cooking",
+               "crafting",
+               "woodcutting",
+               "mining",
+               "hunting",
+               "archery",
+               "running",
+               "balance",
+               "tracks",
+               "star",
+               "diamond",
+               "fish",
+               "leaf",
+               "news",
+               "close",
+               "search",
+               "eye",
+               "achievements"
+              ]
+             }
+            }
+           }
+          }
+         }
+        }
+       },
+       "add": {
+        "type": "array",
+        "items": {
+         "type": "object",
+         "additionalProperties": false,
+         "properties": {
+          "name": {},
+          "sectors": {
+           "type": "array",
+           "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+             "action": {},
+             "wheel": {},
+             "from": {},
+             "name": {},
+             "icon": {
+              "examples": [
+               "none",
+               "health",
+               "stamina",
+               "hunger",
+               "thirst",
+               "warmth",
+               "cold",
+               "sun",
+               "moon",
+               "time",
+               "stealth",
+               "combat",
+               "building",
+               "fishing",
+               "strength",
+               "runes",
+               "wave",
+               "point",
+               "nod",
+               "shake",
+               "sit",
+               "stretch",
+               "dance",
+               "lyre",
+               "orders",
+               "map",
+               "journal",
+               "skills",
+               "progress",
+               "gathering",
+               "cooking",
+               "crafting",
+               "woodcutting",
+               "mining",
+               "hunting",
+               "archery",
+               "running",
+               "balance",
+               "tracks",
+               "star",
+               "diamond",
+               "fish",
+               "leaf",
+               "news",
+               "close",
+               "search",
+               "eye",
+               "achievements"
+              ]
+             }
+            }
+           }
+          }
+         }
+        }
+       }
+      },
+      "required": [
+       "id"
+      ]
+     }
+    }
+   },
+   "$schema": "https://json-schema.org/draft/2020-12/schema",
+   "title": "ui/wheels.json in a mod of Utmark"
+  }
+ }
+}

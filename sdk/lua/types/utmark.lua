@@ -1,5 +1,5 @@
 ---@meta
----Utmark Lua 1.0.0-rc.6 · editor only
+---Utmark Lua 1.0.0-rc.7 · editor only
 ---@alias UtScalar string|integer|boolean
 ---@alias UtScope integer|'world'|'global'|'profile'
 ---@alias UtEventName
@@ -103,6 +103,15 @@
 ---| 'ui.choice'
 ---| 'localization.changed'
 ---| 'player.moved'
+---| 'ui.theme_changed'
+---| 'ui.screen_opened'
+---| 'ui.screen_closed'
+---| 'radial.opened'
+---| 'radial.selected'
+---| 'radial.closed'
+---| 'gesture.started'
+---| 'gesture.finished'
+---| 'gesture.cancelled'
 ---@class UtEvent
 ---@field player? integer
 ---@field issuer? integer
@@ -1278,3 +1287,150 @@ function utmark.modify.points() end
 ---@param event string
 ---@return table|nil
 function utmark.modify.last(event) end
+
+---Ids of the parts of the interface as they stand now: the game's and those a theme brought.
+---Ids de las partes de la interfaz tal como están ahora: las del juego y las que trajo un tema.
+---C · ui.read · 1.0.0-rc.7
+---@return string[]
+function utmark.ui.components() end
+
+---One part as the layers leave it: {id, own, visible, anchor, x, y, scale, width, height, opacity, gauge, binding}, in dp. Nil if there is none.
+---Una parte tal como la dejan las capas: {id, own, visible, anchor, x, y, scale, width, height, opacity, gauge, binding}, en dp. Nil si no existe.
+---C · ui.read · 1.0.0-rc.7
+---@param id string
+---@return table|nil
+function utmark.ui.component(id) end
+
+---The values a theme may show, by name, as the player's own HUD has them now.
+---Los valores que un tema puede mostrar, por nombre, tal como los tiene ahora el HUD del jugador.
+---C · ui.read · 1.0.0-rc.7
+---@return table
+function utmark.ui.bindings() end
+
+---The look in use: {id, plain}; plain when it is the game's own.
+---El aspecto en uso: {id, plain}; plain cuando es el propio del juego.
+---C · ui.read · 1.0.0-rc.7
+---@return table|nil
+function utmark.ui.theme() end
+
+---The screen that is open, by the id themes name it with, or nil.
+---La pantalla abierta, por el id con que la nombran los temas, o nil.
+---C · ui.read · 1.0.0-rc.7
+---@return string|nil
+function utmark.ui.screen() end
+utmark.gestures = {}
+
+---Ids of the gestures the player has: the game's and those of the mods in use. 128 at most.
+---Ids de los gestos que tiene el jugador: los del juego y los de los mods en uso. 128 como mucho.
+---C · gestures.read · 1.0.0-rc.7
+---@return string[]
+function utmark.gestures.list() end
+
+---One gesture: {id, name, pack, part, loop, seconds, together, playing} and, while it cannot be made, reason as a text key.
+---Un gesto: {id, name, pack, part, loop, seconds, together, playing} y, mientras no pueda hacerse, reason como clave de texto.
+---C · gestures.read · 1.0.0-rc.7
+---@param id string
+---@return table|nil
+function utmark.gestures.get(id) end
+
+---The gesture the player's own body makes now, or nil.
+---El gesto que hace ahora el cuerpo del propio jugador, o nil.
+---C · gestures.read · 1.0.0-rc.7
+---@return string|nil
+function utmark.gestures.current() end
+
+---Whether the player could make it at this moment.
+---Si el jugador podría hacerlo en este momento.
+---C · gestures.read · 1.0.0-rc.7
+---@param id string
+---@return boolean
+function utmark.gestures.available(id) end
+
+---Whether the player makes that gesture, or any when none is named.
+---Si el jugador hace ese gesto, o alguno cuando no se nombra ninguno.
+---C · gestures.read · 1.0.0-rc.7
+---@param id? string
+---@return boolean
+function utmark.gestures.is_playing(id) end
+
+---Ask for a gesture of the player's own body, as its wheel does: the rules and the server decide. One made together needs gestures.cooperative too, and the other player still chooses. Throttled.
+---Pide un gesto del cuerpo del propio jugador, como lo hace su rueda: deciden las reglas y el servidor. Uno compartido necesita además gestures.cooperative, y el otro jugador sigue eligiendo. Frecuencia limitada.
+---C · gestures.play · 1.0.0-rc.7
+---@param id string
+---@return boolean
+function utmark.gestures.play(id) end
+
+---End the gesture the player makes. Throttled.
+---Termina el gesto que hace el jugador. Frecuencia limitada.
+---C · gestures.play · 1.0.0-rc.7
+---@return boolean
+function utmark.gestures.stop() end
+
+---Whether the player has a gesture offered to, or made with, another player now.
+---Si el jugador tiene ahora un gesto ofrecido a otro jugador o hecho con él.
+---C · gestures.cooperative · 1.0.0-rc.7
+---@return boolean
+function utmark.gestures.together() end
+utmark.radial = {}
+
+---Ids of the wheels within reach: the game's, the mods' and the player's.
+---Ids de las ruedas disponibles: las del juego, las de los mods y las del jugador.
+---C · ui.radial · 1.0.0-rc.7
+---@return string[]
+function utmark.radial.list() end
+
+---One wheel: {id, name, pack, icon, off, pages}, each page {name, sectors} and each sector {action}, {wheel} or {from}.
+---Una rueda: {id, name, pack, icon, off, pages}; cada página {name, sectors} y cada sector {action}, {wheel} o {from}.
+---C · ui.radial · 1.0.0-rc.7
+---@param id string
+---@return table|nil
+function utmark.radial.get(id) end
+
+---The wheel that is up, or nil.
+---La rueda abierta, o nil.
+---C · ui.radial · 1.0.0-rc.7
+---@return string|nil
+function utmark.radial.current() end
+
+---Open a wheel as its key does: only in play, with no other screen up. Throttled.
+---Abre una rueda como lo hace su tecla: solo jugando y sin otra pantalla abierta. Frecuencia limitada.
+---C · ui.radial · 1.0.0-rc.7
+---@param id string
+---@return boolean
+function utmark.radial.open(id) end
+
+---Close the wheel that is up.
+---Cierra la rueda abierta.
+---C · ui.radial · 1.0.0-rc.7
+---@return boolean
+function utmark.radial.close() end
+
+---Make or replace a wheel of this mod, written as in ui/wheels.json, without a key. Four at most; it lasts while the script runs.
+---Crea o sustituye una rueda de este mod, escrita como en ui/wheels.json y sin tecla. Cuatro como mucho; dura mientras el script funciona.
+---C · ui.radial · 1.0.0-rc.7
+---@param wheel table
+---@return boolean
+function utmark.radial.register(wheel) end
+
+---Take away a wheel this script made.
+---Retira una rueda creada por este script.
+---C · ui.radial · 1.0.0-rc.7
+---@param id string
+---@return boolean
+function utmark.radial.remove(id) end
+
+---Add a sector for an action to the last page of a wheel this script made.
+---Añade un sector para una acción a la última página de una rueda creada por este script.
+---C · ui.radial · 1.0.0-rc.7
+---@param id string
+---@param action string
+---@return boolean
+function utmark.radial.add_entry(id, action) end
+
+---Take the sectors of that action out of a wheel this script made.
+---Quita los sectores de esa acción de una rueda creada por este script.
+---C · ui.radial · 1.0.0-rc.7
+---@param id string
+---@param action string
+---@return boolean
+function utmark.radial.remove_entry(id, action) end

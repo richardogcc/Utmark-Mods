@@ -39,6 +39,10 @@
   {
    "api": "1.0.0-rc.6",
    "game": "0.2.0-alpha.31"
+  },
+  {
+   "api": "1.0.0-rc.7",
+   "game": "0.2.0-alpha.40"
   }
  ],
  "events": [
@@ -2249,6 +2253,42 @@
   {
    "name": "player.moved",
    "side": "client"
+  },
+  {
+   "name": "ui.theme_changed",
+   "side": "client"
+  },
+  {
+   "name": "ui.screen_opened",
+   "side": "client"
+  },
+  {
+   "name": "ui.screen_closed",
+   "side": "client"
+  },
+  {
+   "name": "radial.opened",
+   "side": "client"
+  },
+  {
+   "name": "radial.selected",
+   "side": "client"
+  },
+  {
+   "name": "radial.closed",
+   "side": "client"
+  },
+  {
+   "name": "gesture.started",
+   "side": "client"
+  },
+  {
+   "name": "gesture.finished",
+   "side": "client"
+  },
+  {
+   "name": "gesture.cancelled",
+   "side": "client"
   }
  ],
  "format": 1,
@@ -3420,6 +3460,182 @@
    "side": "S",
    "signature": "event:string",
    "since": "1.0.0-rc.6"
+  },
+  {
+   "name": "ui.components",
+   "permission": "ui.read",
+   "result": "string[]",
+   "side": "C",
+   "signature": "",
+   "since": "1.0.0-rc.7"
+  },
+  {
+   "name": "ui.component",
+   "permission": "ui.read",
+   "result": "table|nil",
+   "side": "C",
+   "signature": "id:string",
+   "since": "1.0.0-rc.7"
+  },
+  {
+   "name": "ui.bindings",
+   "permission": "ui.read",
+   "result": "table",
+   "side": "C",
+   "signature": "",
+   "since": "1.0.0-rc.7"
+  },
+  {
+   "name": "ui.theme",
+   "permission": "ui.read",
+   "result": "table|nil",
+   "side": "C",
+   "signature": "",
+   "since": "1.0.0-rc.7"
+  },
+  {
+   "name": "ui.screen",
+   "permission": "ui.read",
+   "result": "string|nil",
+   "side": "C",
+   "signature": "",
+   "since": "1.0.0-rc.7"
+  },
+  {
+   "name": "gestures.list",
+   "permission": "gestures.read",
+   "result": "string[]",
+   "side": "C",
+   "signature": "",
+   "since": "1.0.0-rc.7"
+  },
+  {
+   "name": "gestures.get",
+   "permission": "gestures.read",
+   "result": "table|nil",
+   "side": "C",
+   "signature": "id:string",
+   "since": "1.0.0-rc.7"
+  },
+  {
+   "name": "gestures.current",
+   "permission": "gestures.read",
+   "result": "string|nil",
+   "side": "C",
+   "signature": "",
+   "since": "1.0.0-rc.7"
+  },
+  {
+   "name": "gestures.available",
+   "permission": "gestures.read",
+   "result": "boolean",
+   "side": "C",
+   "signature": "id:string",
+   "since": "1.0.0-rc.7"
+  },
+  {
+   "name": "gestures.is_playing",
+   "permission": "gestures.read",
+   "result": "boolean",
+   "side": "C",
+   "signature": "id?:string",
+   "since": "1.0.0-rc.7"
+  },
+  {
+   "name": "gestures.play",
+   "permission": "gestures.play",
+   "result": "boolean",
+   "side": "C",
+   "signature": "id:string",
+   "since": "1.0.0-rc.7"
+  },
+  {
+   "name": "gestures.stop",
+   "permission": "gestures.play",
+   "result": "boolean",
+   "side": "C",
+   "signature": "",
+   "since": "1.0.0-rc.7"
+  },
+  {
+   "name": "gestures.together",
+   "permission": "gestures.cooperative",
+   "result": "boolean",
+   "side": "C",
+   "signature": "",
+   "since": "1.0.0-rc.7"
+  },
+  {
+   "name": "radial.list",
+   "permission": "ui.radial",
+   "result": "string[]",
+   "side": "C",
+   "signature": "",
+   "since": "1.0.0-rc.7"
+  },
+  {
+   "name": "radial.get",
+   "permission": "ui.radial",
+   "result": "table|nil",
+   "side": "C",
+   "signature": "id:string",
+   "since": "1.0.0-rc.7"
+  },
+  {
+   "name": "radial.current",
+   "permission": "ui.radial",
+   "result": "string|nil",
+   "side": "C",
+   "signature": "",
+   "since": "1.0.0-rc.7"
+  },
+  {
+   "name": "radial.open",
+   "permission": "ui.radial",
+   "result": "boolean",
+   "side": "C",
+   "signature": "id:string",
+   "since": "1.0.0-rc.7"
+  },
+  {
+   "name": "radial.close",
+   "permission": "ui.radial",
+   "result": "boolean",
+   "side": "C",
+   "signature": "",
+   "since": "1.0.0-rc.7"
+  },
+  {
+   "name": "radial.register",
+   "permission": "ui.radial",
+   "result": "boolean",
+   "side": "C",
+   "signature": "wheel:table",
+   "since": "1.0.0-rc.7"
+  },
+  {
+   "name": "radial.remove",
+   "permission": "ui.radial",
+   "result": "boolean",
+   "side": "C",
+   "signature": "id:string",
+   "since": "1.0.0-rc.7"
+  },
+  {
+   "name": "radial.add_entry",
+   "permission": "ui.radial",
+   "result": "boolean",
+   "side": "C",
+   "signature": "id:string,action:string",
+   "since": "1.0.0-rc.7"
+  },
+  {
+   "name": "radial.remove_entry",
+   "permission": "ui.radial",
+   "result": "boolean",
+   "side": "C",
+   "signature": "id:string,action:string",
+   "since": "1.0.0-rc.7"
   }
  ],
  "kinds": [
@@ -9488,7 +9704,7 @@
    "veil": ""
   }
  ],
- "lua_api": "1.0.0-rc.6",
+ "lua_api": "1.0.0-rc.7",
  "pack_api": 1,
  "points": [
   {

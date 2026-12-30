@@ -31,6 +31,7 @@
 | [merchant](examples/merchant/README.md) | Braid seller | Vendedor de trenzas | 0.3.0 | server |
 | [player_statistics](examples/player_statistics/README.md) | Player Statistics | Estadísticas | 0.3.0 | shared |
 | [quest_chain](examples/quest_chain/README.md) | First commission | Primer encargo | 0.3.0 | server |
+| [quick_gestures](examples/quick_gestures/README.md) | Quick gestures | Gestos rápidos | 1.0.0-rc.7 | client |
 | [read_content](examples/read_content/README.md) | Read the Content | Leer el contenido | 1.0.0-rc.6 | server |
 | [reputation](examples/reputation/README.md) | Good standing | Buen nombre | 0.3.0 | server |
 | [river_guild](examples/river_guild/README.md) | River guild | Gremio de la ribera | 1.0.0-rc.3 | shared |

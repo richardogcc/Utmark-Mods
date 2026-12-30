@@ -582,6 +582,10 @@
    "en": "Must be empty",
    "es": "Deben estar vacías"
   },
+  "gesture.view.holds": {
+   "en": "In the hand",
+   "es": "En la mano"
+  },
   "gesture.view.hour": {
    "en": "Time",
    "es": "Momento"
@@ -697,6 +701,14 @@
   "gesture.view.seconds": {
    "en": "{n} s",
    "es": "{n} s"
+  },
+  "gesture.view.sound": {
+   "en": "Sound",
+   "es": "Sonido"
+  },
+  "gesture.view.sound.own": {
+   "en": "Its own",
+   "es": "El suyo propio"
   },
   "gesture.view.source": {
    "en": "Comes from",

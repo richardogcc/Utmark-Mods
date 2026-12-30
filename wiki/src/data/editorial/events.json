@@ -2558,5 +2558,137 @@
     "es": "El tiempo hasta que vuelve a crecer, en milisegundos"
    }
   ]
+ },
+ "ui.theme_changed": {
+  "group": "interface",
+  "often": "rarely",
+  "en": "The local player chose another look for the interface, or changed something of the one in use.",
+  "es": "El jugador local ha elegido otro aspecto para la interfaz, o ha cambiado algo del que usa.",
+  "fields": [
+   {
+    "name": "name",
+    "type": "string",
+    "en": "Id of the look now in use",
+    "es": "Id del aspecto que queda en uso"
+   }
+  ]
+ },
+ "ui.screen_opened": {
+  "group": "interface",
+  "often": "sometimes",
+  "en": "A screen came up over the game: the inventory, the map, the pause menu.",
+  "es": "Se ha abierto una pantalla sobre el juego: el inventario, el mapa, el menú de pausa.",
+  "fields": [
+   {
+    "name": "name",
+    "type": "string",
+    "en": "Id of the screen, such as core:screen.inventory",
+    "es": "Id de la pantalla, por ejemplo core:screen.inventory"
+   }
+  ]
+ },
+ "ui.screen_closed": {
+  "group": "interface",
+  "often": "sometimes",
+  "en": "The screen that was up went away.",
+  "es": "La pantalla que estaba abierta se ha cerrado.",
+  "fields": [
+   {
+    "name": "name",
+    "type": "string",
+    "en": "Id of the screen that closed",
+    "es": "Id de la pantalla que se ha cerrado"
+   }
+  ]
+ },
+ "radial.opened": {
+  "group": "interface",
+  "often": "sometimes",
+  "en": "A wheel came up on the local player's screen.",
+  "es": "Se ha abierto una rueda en la pantalla del jugador local.",
+  "fields": [
+   {
+    "name": "name",
+    "type": "string",
+    "en": "Id of the wheel",
+    "es": "Id de la rueda"
+   }
+  ]
+ },
+ "radial.selected": {
+  "group": "interface",
+  "often": "sometimes",
+  "en": "The local player took a sector of a wheel.",
+  "es": "El jugador local ha elegido un sector de una rueda.",
+  "fields": [
+   {
+    "name": "name",
+    "type": "string",
+    "en": "Id of the wheel",
+    "es": "Id de la rueda"
+   },
+   {
+    "name": "value",
+    "type": "string",
+    "en": "The action of the sector taken",
+    "es": "La acción del sector elegido"
+   }
+  ]
+ },
+ "radial.closed": {
+  "group": "interface",
+  "often": "sometimes",
+  "en": "The wheel that was up went away, with or without a choice.",
+  "es": "La rueda que estaba abierta se ha cerrado, con elección o sin ella.",
+  "fields": [
+   {
+    "name": "name",
+    "type": "string",
+    "en": "Id of the wheel",
+    "es": "Id de la rueda"
+   }
+  ]
+ },
+ "gesture.started": {
+  "group": "interface",
+  "often": "sometimes",
+  "en": "The local player's body began a gesture.",
+  "es": "El cuerpo del jugador local ha empezado un gesto.",
+  "fields": [
+   {
+    "name": "name",
+    "type": "string",
+    "en": "Id of the gesture",
+    "es": "Id del gesto"
+   }
+  ]
+ },
+ "gesture.finished": {
+  "group": "interface",
+  "often": "sometimes",
+  "en": "A gesture of the local player ran to its end, or one that repeats was ended.",
+  "es": "Un gesto del jugador local ha llegado a su final, o se ha terminado uno de los que se repiten.",
+  "fields": [
+   {
+    "name": "name",
+    "type": "string",
+    "en": "Id of the gesture",
+    "es": "Id del gesto"
+   }
+  ]
+ },
+ "gesture.cancelled": {
+  "group": "interface",
+  "often": "sometimes",
+  "en": "A gesture with a length of its own was cut short before its end.",
+  "es": "Un gesto con duración propia se ha cortado antes de su final.",
+  "fields": [
+   {
+    "name": "name",
+    "type": "string",
+    "en": "Id of the gesture",
+    "es": "Id del gesto"
+   }
+  ]
  }
 }

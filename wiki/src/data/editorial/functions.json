@@ -3128,5 +3128,431 @@
    "    if last and last.value ~= last.base then utmark.log.info(\"a mod changed that meal\") end",
    "end)"
   ]
+ },
+ "ui.components": {
+  "en": {
+   "lead": "Lists the parts the interface has at this moment: the bars, the hotbar, the compass and the rest of the game's own, and any part the theme in use added. You get ids; ask ui.component for each one."
+  },
+  "es": {
+   "lead": "Enumera las partes que tiene la interfaz en este momento: las barras, la barra rápida, la brújula y el resto de las propias del juego, más las que haya añadido el tema en uso. Recibes ids; pide cada una a ui.component."
+  },
+  "code": [
+   "local ids = utmark.ui.components()",
+   "for i = 1, #ids do",
+   "    local part = utmark.ui.component(ids[i])",
+   "    if part and not part.visible then utmark.log.info(ids[i] .. \" is hidden\") end",
+   "end"
+  ]
+ },
+ "ui.component": {
+  "en": {
+   "lead": "Tells where one part is and how it looks after the game, the theme and the player have each had their say. It only reads: a script cannot move or hide a part, that is the work of a theme and of the player.",
+   "params": {
+    "id": "Id of a part, as ui.components gives it"
+   },
+   "none": "Nil when no part has that id."
+  },
+  "es": {
+   "lead": "Dice dónde está una parte y cómo se ve después de que el juego, el tema y el jugador hayan dicho lo suyo. Solo lee: un script no puede mover ni ocultar una parte, eso es cosa de un tema y del jugador.",
+   "params": {
+    "id": "Id de una parte, tal como lo da ui.components"
+   },
+   "none": "Nil cuando ninguna parte tiene ese id."
+  },
+  "code": [
+   "local bar = utmark.ui.component(\"core:hud.health\")",
+   "if bar and bar.visible then",
+   "    utmark.log.info(\"health at \" .. bar.x .. \", \" .. bar.y .. \" dp, from \" .. bar.anchor)",
+   "end"
+  ]
+ },
+ "ui.bindings": {
+  "en": {
+   "lead": "Gives the values a theme can show (health, hunger, warmth and the others) as the local player's HUD has them now. They are the player's own numbers, never those of somebody else."
+  },
+  "es": {
+   "lead": "Da los valores que un tema puede mostrar (salud, hambre, calor y los demás) tal como los tiene ahora el HUD del jugador local. Son los números del propio jugador, nunca los de otra persona."
+  },
+  "code": [
+   "local now = utmark.ui.bindings()",
+   "if now[\"player.health.normalized\"] < 0.25 then",
+   "    utmark.ui.indicator(\"Find a fire and rest\")",
+   "end"
+  ]
+ },
+ "ui.theme": {
+  "en": {
+   "lead": "Tells which look the interface wears. Use it to make your own notices fit the theme, or to keep quiet when the player went back to the game's own.",
+   "none": "Nil when the interface is not ready yet."
+  },
+  "es": {
+   "lead": "Dice qué aspecto lleva la interfaz. Sirve para que tus avisos encajen con el tema, o para callar cuando el jugador ha vuelto al propio del juego.",
+   "none": "Nil cuando la interfaz aún no está lista."
+  },
+  "code": [
+   "utmark.events.on(\"ui.theme_changed\", function(e)",
+   "    local look = utmark.ui.theme()",
+   "    if look and look.plain then utmark.log.info(\"back to the game's own look\") end",
+   "end)"
+  ]
+ },
+ "ui.screen": {
+  "en": {
+   "lead": "Tells which screen covers the game now: the inventory, the map, the pause menu and so on. In play, with nothing open, it gives nil.",
+   "none": "Nil when no screen is open."
+  },
+  "es": {
+   "lead": "Dice qué pantalla cubre ahora el juego: el inventario, el mapa, el menú de pausa, etcétera. Jugando, sin nada abierto, da nil.",
+   "none": "Nil cuando no hay ninguna pantalla abierta."
+  },
+  "code": [
+   "local function busy()",
+   "    return utmark.ui.screen() ~= nil",
+   "end",
+   "utmark.events.on(\"gesture.started\", function(e)",
+   "    if busy() then utmark.log.info(e.name .. \" began behind a screen\") end",
+   "end)"
+  ]
+ },
+ "gestures.list": {
+  "en": {
+   "lead": "Lists the gestures the local player can choose from: those of the game and those brought by the mods in use. The animations the engine keeps for its own work, such as butchering or pouring, are not in it."
+  },
+  "es": {
+   "lead": "Enumera los gestos entre los que puede elegir el jugador local: los del juego y los que traen los mods en uso. Las animaciones que el motor reserva para su propio trabajo, como despiezar o verter, no aparecen."
+  },
+  "code": [
+   "local ids = utmark.gestures.list()",
+   "for i = 1, #ids do",
+   "    local g = utmark.gestures.get(ids[i])",
+   "    if g and g.together then utmark.log.info(g.name .. \" is made by two\") end",
+   "end"
+  ]
+ },
+ "gestures.get": {
+  "en": {
+   "lead": "Describes one gesture: its name in the player's language, the mod it comes from, the part of the body it moves, whether it repeats until ended, how long it lasts and whether it needs another player. While it cannot be made, reason says why as a text key.",
+   "params": {
+    "id": "Id of a gesture, as gestures.list gives it"
+   },
+   "none": "Nil when the player has no gesture with that id."
+  },
+  "es": {
+   "lead": "Describe un gesto: su nombre en el idioma del jugador, el mod del que viene, la parte del cuerpo que mueve, si se repite hasta terminarlo, cuánto dura y si necesita a otro jugador. Mientras no pueda hacerse, reason dice por qué como clave de texto.",
+   "params": {
+    "id": "Id de un gesto, tal como lo da gestures.list"
+   },
+   "none": "Nil cuando el jugador no tiene ningún gesto con ese id."
+  },
+  "code": [
+   "local g = utmark.gestures.get(\"core:gesture.wave\")",
+   "if g then",
+   "    utmark.log.info(g.name .. \" moves the \" .. g.part .. \" for \" .. g.seconds .. \" s\")",
+   "    if g.reason then utmark.log.info(\"closed now: \" .. g.reason) end",
+   "end"
+  ]
+ },
+ "gestures.current": {
+  "en": {
+   "lead": "Tells which gesture the local player's body is making now.",
+   "none": "Nil when the player makes none."
+  },
+  "es": {
+   "lead": "Dice qué gesto está haciendo ahora el cuerpo del jugador local.",
+   "none": "Nil cuando el jugador no hace ninguno."
+  },
+  "code": [
+   "utmark.events.on(\"ui.screen_opened\", function(e)",
+   "    local now = utmark.gestures.current()",
+   "    if now then utmark.log.info(e.name .. \" opened during \" .. now) end",
+   "end)"
+  ]
+ },
+ "gestures.available": {
+  "en": {
+   "lead": "Asks whether the player could make a gesture right now. The answer changes with what the player is doing: swimming, carrying or fighting close some of them.",
+   "params": {
+    "id": "Id of a gesture, as gestures.list gives it"
+   }
+  },
+  "es": {
+   "lead": "Pregunta si el jugador podría hacer un gesto ahora mismo. La respuesta cambia con lo que esté haciendo: nadar, cargar o pelear cierran algunos.",
+   "params": {
+    "id": "Id de un gesto, tal como lo da gestures.list"
+   }
+  },
+  "code": [
+   "if utmark.gestures.available(\"core:gesture.stretch\") then",
+   "    utmark.gestures.play(\"core:gesture.stretch\")",
+   "end"
+  ]
+ },
+ "gestures.is_playing": {
+  "en": {
+   "lead": "Asks whether the player is making one gesture, or any at all when you name none.",
+   "params": {
+    "id": "Id of a gesture, as gestures.list gives it"
+   }
+  },
+  "es": {
+   "lead": "Pregunta si el jugador está haciendo un gesto concreto, o cualquiera si no nombras ninguno.",
+   "params": {
+    "id": "Id de un gesto, tal como lo da gestures.list"
+   }
+  },
+  "code": [
+   "utmark.events.on(\"ui.screen_closed\", function(e)",
+   "    if utmark.gestures.is_playing(\"core:gesture.dance\") then",
+   "        utmark.log.info(\"still dancing\")",
+   "    end",
+   "end)"
+  ]
+ },
+ "gestures.play": {
+  "en": {
+   "lead": "Asks for a gesture exactly as the player's wheel would: the rules of the game and the server decide, and nobody else's body is ever moved. A gesture for two is only offered; the other player still accepts or not, and your mod needs gestures.cooperative as well.",
+   "params": {
+    "id": "Id of a gesture, as gestures.list gives it"
+   },
+   "none": "False when it could not be asked: the gesture is closed now, or you asked too soon after the last time."
+  },
+  "es": {
+   "lead": "Pide un gesto exactamente como lo haría la rueda del jugador: deciden las reglas del juego y el servidor, y nunca se mueve el cuerpo de otra persona. Un gesto para dos solo se ofrece; el otro jugador sigue aceptando o no, y tu mod necesita además gestures.cooperative.",
+   "params": {
+    "id": "Id de un gesto, tal como lo da gestures.list"
+   },
+   "none": "False cuando no se ha podido pedir: el gesto está cerrado ahora, o lo has pedido demasiado pronto tras la última vez."
+  },
+  "code": [
+   "utmark.events.on(\"ui.screen_closed\", function(e)",
+   "    if e.name == \"core:screen.map\" and utmark.gestures.available(\"core:point\") then",
+   "        utmark.gestures.play(\"core:point\")",
+   "    end",
+   "end)"
+  ]
+ },
+ "gestures.stop": {
+  "en": {
+   "lead": "Ends the gesture the local player is making, as the player would by moving.",
+   "none": "False when there was nothing to end, or you asked too soon after the last time."
+  },
+  "es": {
+   "lead": "Termina el gesto que está haciendo el jugador local, como lo haría el jugador al moverse.",
+   "none": "False cuando no había nada que terminar, o lo has pedido demasiado pronto tras la última vez."
+  },
+  "code": [
+   "utmark.events.on(\"ui.screen_opened\", function(e)",
+   "    if e.name == \"core:screen.map\" and utmark.gestures.is_playing() then",
+   "        utmark.gestures.stop()",
+   "    end",
+   "end)"
+  ]
+ },
+ "gestures.together": {
+  "en": {
+   "lead": "Tells whether the local player has a gesture for two under way: offered and waiting for an answer, or being made with the other player."
+  },
+  "es": {
+   "lead": "Dice si el jugador local tiene en marcha un gesto para dos: ofrecido y a la espera de respuesta, o haciéndose con el otro jugador."
+  },
+  "code": [
+   "utmark.events.on(\"gesture.started\", function(e)",
+   "    if utmark.gestures.together() then",
+   "        utmark.log.info(e.name .. \" is shared with another player\")",
+   "    end",
+   "end)"
+  ]
+ },
+ "radial.list": {
+  "en": {
+   "lead": "Lists the wheels the local player can open: those of the game, those of the mods in use, the ones the player built and the ones scripts made."
+  },
+  "es": {
+   "lead": "Enumera las ruedas que puede abrir el jugador local: las del juego, las de los mods en uso, las que ha montado el jugador y las creadas por scripts."
+  },
+  "code": [
+   "local ids = utmark.radial.list()",
+   "for i = 1, #ids do",
+   "    local wheel = utmark.radial.get(ids[i])",
+   "    if wheel then utmark.log.info(ids[i] .. \": \" .. #wheel.pages .. \" pages\") end",
+   "end"
+  ]
+ },
+ "radial.get": {
+  "en": {
+   "lead": "Describes one wheel as it stands, with its pages and what each sector does: an action, another wheel, or a list the game fills in.",
+   "params": {
+    "id": "Id of a wheel, as radial.list gives it"
+   },
+   "none": "Nil when there is no wheel with that id."
+  },
+  "es": {
+   "lead": "Describe una rueda tal como está, con sus páginas y lo que hace cada sector: una acción, otra rueda o una lista que rellena el juego.",
+   "params": {
+    "id": "Id de una rueda, tal como lo da radial.list"
+   },
+   "none": "Nil cuando no hay ninguna rueda con ese id."
+  },
+  "code": [
+   "local wheel = utmark.radial.get(\"core:gestures\")",
+   "if wheel then",
+   "    for i = 1, #wheel.pages do",
+   "        utmark.log.info(\"page \" .. i .. \": \" .. #wheel.pages[i].sectors .. \" sectors\")",
+   "    end",
+   "end"
+  ]
+ },
+ "radial.current": {
+  "en": {
+   "lead": "Tells which wheel is up on the screen.",
+   "none": "Nil when no wheel is up."
+  },
+  "es": {
+   "lead": "Dice qué rueda está abierta en pantalla.",
+   "none": "Nil cuando no hay ninguna rueda abierta."
+  },
+  "code": [
+   "utmark.events.on(\"gesture.started\", function(e)",
+   "    local up = utmark.radial.current()",
+   "    if up then utmark.log.info(e.name .. \" chosen with \" .. up .. \" still up\") end",
+   "end)"
+  ]
+ },
+ "radial.open": {
+  "en": {
+   "lead": "Opens a wheel as its key would. It works only in play and with no other screen up: a script cannot put a wheel over the inventory or a menu.",
+   "params": {
+    "id": "Id of a wheel, as radial.list gives it"
+   },
+   "none": "False when it did not open: another screen is up, the wheel does not exist, or you asked too soon after the last time."
+  },
+  "es": {
+   "lead": "Abre una rueda como lo haría su tecla. Solo funciona jugando y sin otra pantalla abierta: un script no puede poner una rueda encima del inventario o de un menú.",
+   "params": {
+    "id": "Id de una rueda, tal como lo da radial.list"
+   },
+   "none": "False cuando no se ha abierto: hay otra pantalla, la rueda no existe o lo has pedido demasiado pronto tras la última vez."
+  },
+  "code": [
+   "utmark.events.on(\"ui.screen_closed\", function(e)",
+   "    if e.name == \"core:screen.inventory\" then",
+   "        utmark.radial.open(\"core:gestures\")",
+   "    end",
+   "end)"
+  ]
+ },
+ "radial.close": {
+  "en": {
+   "lead": "Closes the wheel that is up without choosing anything.",
+   "none": "False when no wheel was up."
+  },
+  "es": {
+   "lead": "Cierra la rueda abierta sin elegir nada.",
+   "none": "False cuando no había ninguna rueda abierta."
+  },
+  "code": [
+   "utmark.events.on(\"radial.opened\", function(e)",
+   "    if e.name == \"my_mod:greetings\" and utmark.gestures.is_playing() then",
+   "        utmark.radial.close()",
+   "    end",
+   "end)"
+  ]
+ },
+ "radial.register": {
+  "en": {
+   "lead": "Makes a wheel of your mod while the script runs, or replaces one you made before. Write it as one wheel of ui/wheels.json; a key cannot be given, so open it with radial.open or let the player add it to a wheel of theirs.",
+   "params": {
+    "wheel": "One wheel written as in ui/wheels.json: id, name and pages with their sectors"
+   },
+   "none": "A wheel that is badly written, or a fifth one, stops the script with an error that says what is wrong."
+  },
+  "es": {
+   "lead": "Crea una rueda de tu mod mientras el script funciona, o sustituye una que hiciste antes. Escríbela como una rueda de ui/wheels.json; no se le puede dar tecla, así que ábrela con radial.open o deja que el jugador la añada a una rueda suya.",
+   "params": {
+    "wheel": "Una rueda escrita como en ui/wheels.json: id, name y pages con sus sectores"
+   },
+   "none": "Una rueda mal escrita, o una quinta, detiene el script con un error que dice qué falla."
+  },
+  "code": [
+   "utmark.radial.register({",
+   "    id = \"greetings\",",
+   "    name = \"Greetings\",",
+   "    pages = { { sectors = {",
+   "        { action = \"core:wave\" },",
+   "        { action = \"core:bow\" },",
+   "    } } },",
+   "})",
+   "utmark.radial.open(\"my_mod:greetings\")"
+  ]
+ },
+ "radial.remove": {
+  "en": {
+   "lead": "Takes away a wheel your script made. The wheels of the game, of other mods and of the player stay out of reach.",
+   "params": {
+    "id": "Id of a wheel this script made"
+   },
+   "none": "False when this script made no wheel with that id."
+  },
+  "es": {
+   "lead": "Retira una rueda creada por tu script. Las ruedas del juego, de otros mods y del jugador quedan fuera de tu alcance.",
+   "params": {
+    "id": "Id de una rueda creada por este script"
+   },
+   "none": "False cuando este script no ha creado ninguna rueda con ese id."
+  },
+  "code": [
+   "utmark.events.on(\"radial.closed\", function(e)",
+   "    if e.name == \"my_mod:greetings\" then",
+   "        utmark.radial.remove(\"my_mod:greetings\")",
+   "    end",
+   "end)"
+  ]
+ },
+ "radial.add_entry": {
+  "en": {
+   "lead": "Adds one more sector to the last page of a wheel your script made, without writing the whole wheel again.",
+   "params": {
+    "id": "Id of a wheel this script made",
+    "action": "Id of an action or of a gesture, as a sector of ui/wheels.json names it"
+   },
+   "none": "False when the wheel is not yours or has no room left."
+  },
+  "es": {
+   "lead": "Añade un sector más a la última página de una rueda creada por tu script, sin volver a escribir la rueda entera.",
+   "params": {
+    "id": "Id de una rueda creada por este script",
+    "action": "Id de una acción o de un gesto, tal como lo nombra un sector de ui/wheels.json"
+   },
+   "none": "False cuando la rueda no es tuya o ya no le queda sitio."
+  },
+  "code": [
+   "utmark.radial.register({ id = \"my_mod:greetings\", name = \"Greetings\", pages = { { sectors = { { action = \"core:gesture.wave\" } } } } })",
+   "utmark.radial.add_entry(\"my_mod:greetings\", \"core:gesture.nod\")"
+  ]
+ },
+ "radial.remove_entry": {
+  "en": {
+   "lead": "Takes every sector of one action out of a wheel your script made.",
+   "params": {
+    "id": "Id of a wheel this script made",
+    "action": "Id of an action or of a gesture, as a sector of ui/wheels.json names it"
+   },
+   "none": "False when the wheel is not yours or had no such sector."
+  },
+  "es": {
+   "lead": "Quita todos los sectores de una acción de una rueda creada por tu script.",
+   "params": {
+    "id": "Id de una rueda creada por este script",
+    "action": "Id de una acción o de un gesto, tal como lo nombra un sector de ui/wheels.json"
+   },
+   "none": "False cuando la rueda no es tuya o no tenía ese sector."
+  },
+  "code": [
+   "utmark.events.on(\"radial.selected\", function(e)",
+   "    if e.name == \"my_mod:greetings\" then",
+   "        utmark.radial.remove_entry(\"my_mod:greetings\", e.value)",
+   "    end",
+   "end)"
+  ]
  }
 }

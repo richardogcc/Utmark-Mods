@@ -1,4 +1,4 @@
-# Utmark Lua SDK · 1.0.0-rc.5
+# Utmark Lua SDK · 1.0.0-rc.7
 
 Everything needed to make a mod for Utmark: no engine source, no compiler. The tool, `utmark-mod`, comes with the game.
 
@@ -13,6 +13,7 @@ el juego.
 | [Reading the content: utmark.content](Content.en.md) | [Leer el contenido: utmark.content](Content.es.md) |
 | [New content, variants and changes](Changing.en.md) | [Contenido nuevo, variantes y cambios](Changing.es.md) |
 | [Changing numbers while the game is played: utmark.modify](Dynamic.en.md) | [Cambiar números mientras se juega: utmark.modify](Dynamic.es.md) |
+| [The interface, gestures and wheels from a script](Interface.en.md) | [La interfaz, los gestos y las ruedas desde un script](Interface.es.md) |
 | [Functions and events](API.en.md) | [Funciones y eventos](API.es.md) |
 | [Which game runs what](Compatibility.en.md) | [Qué juego ejecuta qué](Compatibility.es.md) |
 | [Permissions](Permissions.en.md) | [Permisos](Permissions.es.md) |
