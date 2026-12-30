@@ -1,0 +1,97 @@
+---
+// Every field of ui/wheels.json, the wheels the game brings and what a wheel may call.
+import Code from "../../../components/Code.astro";
+import FieldRows from "../../../components/FieldRows.astro";
+import Base from "../../../layouts/Base.astro";
+import { type Lang, LANGS, meta } from "../../../lib/data.ts";
+import { page } from "../../../lib/routes.ts";
+import { pick } from "../../../lib/ui.ts";
+export const getStaticPaths = () => LANGS.map((lang) => ({ params: { lang }, props: { lang } }));
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const up = [{ href: page(lang, "interface"), text: pick(lang, "Interface", "Interfaz") }];
+import { fields, ui } from "../../../lib/interface.ts";
+const title = pick(lang, "Radial menu reference", "Referencia de menús radiales");
+const text = pick(lang, "Every field of ui/wheels.json as its schema names it, the wheels the game brings, what a sector may call and the wheels a script makes.", "Todos los campos de ui/wheels.json tal como los nombra su esquema, las ruedas que trae el juego, lo que puede llamar un sector y las ruedas que hace un script.");
+const rows = fields("wheels").filter((f) => f.path.startsWith("wheels[].")).map((f) => ({ ...f, depth: f.depth - 1 }));
+const top = fields("wheels").filter((f) => !f.path.startsWith("wheels[]."));
+const sample = '{\n  "schema": 1,\n  "wheels": [\n    { "id": "my_wheel:evening", "name": "my_wheel:wheel.evening", "icon": "warmth", "open": "press",\n      "pages": [\n        { "sectors": [ { "action": "core:gesture.sit" }, { "action": "core:gesture.lyre" }, { "action": "core:gesture.dance" }, { "wheel": "core:orders" } ] },\n        { "name": "core:wheel.page.food", "sectors": [ { "from": "core:food" } ] }\n      ] },\n    { "id": "core:wheels", "add": [ { "name": "my_wheel:wheel.evening", "sectors": [ { "wheel": "my_wheel:evening" } ] } ] }\n  ]\n}';
+const lua = 'utmark.radial.register({\n    id = "my_mod:greetings",\n    name = "Greetings",\n    pages = { { sectors = {\n        { action = "core:gesture.wave" },\n        { action = "core:gesture.nod" },\n    } } },\n})\nutmark.radial.open("my_mod:greetings")';
+const filled = (w: (typeof ui.wheels)[number]): string =>
+  [...w.from, ...w.wheels, ...(w.actions > 0 ? [pick(lang, `${w.actions} actions by name`, `${w.actions} acciones por su nombre`)] : [])].join(", ");
+const toc = [
+  { id: "game", text: pick(lang, "The wheels of the game", "Las ruedas del juego") },
+  { id: "file", text: pick(lang, "The file", "El archivo") },
+  { id: "wheel", text: pick(lang, "A wheel", "Una rueda") },
+  { id: "calls", text: pick(lang, "What a sector may call", "Qué puede llamar un sector") },
+  { id: "add", text: pick(lang, "Add to a wheel that is not yours", "Añadir a una rueda ajena") },
+  { id: "script", text: pick(lang, "Wheels of a script", "Ruedas de un script") },
+  { id: "limits", text: pick(lang, "Limits", "Límites") },
+];
+---
+
+<Base lang={lang} path="interface/wheels" title={title} text={text} shelf="ui" crumbs={up} toc={toc}>
+  <h1>{title}</h1>
+  <p class="lead">{text}</p>
+  <section>
+    <h2 id="game">{pick(lang, "The wheels of the game", "Las ruedas del juego")}</h2>
+    <p class="note">{pick(lang, "Read from the game's own ui/wheels.json, for Utmark ", "Leídas del ui/wheels.json del propio juego, para Utmark ")}{meta.game}.</p>
+    <div class="scroll">
+      <table class="stack spec">
+        <thead>
+          <tr>
+            <th scope="col">Id</th>
+            <th scope="col">{pick(lang, "Name", "Nombre")}</th>
+            <th scope="col">{pick(lang, "Pages", "Páginas")}</th>
+            <th scope="col">{pick(lang, "Filled from", "Se llena con")}</th>
+          </tr>
+        </thead>
+        <tbody>
+          {
+            ui.wheels.map((w) => (
+              <tr id={w.id.replace(":", "-")}>
+                <th scope="row"><code>{w.id}</code></th>
+                <td>{w[lang]}{w.key && <Fragment>{pick(lang, " · key ", " · tecla ")}<code>{w.key}</code></Fragment>}</td>
+                <td>{w.pages} {w.pages === 1 ? pick(lang, "page", "página") : pick(lang, "pages", "páginas")}</td>
+                <td><small>{filled(w)}</small></td>
+              </tr>
+            ))
+          }
+        </tbody>
+      </table>
+    </div>
+    <p>{pick(lang, "A wheel without a key is opened from another wheel, or with the key the player gives it in the settings.", "Una rueda sin tecla se abre desde otra rueda, o con la tecla que el jugador le ponga en los ajustes.")}</p>
+  </section>
+  <section>
+    <h2 id="file">{pick(lang, "The file", "El archivo")}</h2>
+    <p>{pick(lang, "utmark-mod create my_wheel --template radial-menu writes this: a wheel of its own, and a page added to the wheel of wheels so that the player finds it.", "utmark-mod create my_wheel --template radial-menu escribe esto: una rueda propia, y una página añadida a la rueda de ruedas para que el jugador la encuentre.")}</p>
+    <Code lang={lang} code={sample} as="json" file="ui/wheels.json" plain />
+    <FieldRows lang={lang} rows={top} />
+  </section>
+  <section>
+    <h2 id="wheel">{pick(lang, "A wheel", "Una rueda")}</h2>
+    <FieldRows lang={lang} rows={rows} />
+  </section>
+  <section class="prose">
+    <h2 id="calls">{pick(lang, "What a sector may call", "Qué puede llamar un sector")}</h2>
+    <p>{pick(lang, "A sector has one of three: action, one thing the player could do with a key; wheel, another wheel; or from, every action of a kind, which the game fills in as it stands now.", "Un sector tiene una de tres cosas: action, algo que el jugador podría hacer con una tecla; wheel, otra rueda; o from, todas las acciones de una clase, que el juego rellena según estén ahora.")}</p>
+    <p>
+      {pick(lang, "It calls nothing else: no commands, scripts, administration or messages. What cannot be done now is shown dark, with its reason. The kinds and their actions are listed in ", "No llama a nada más: ni comandos, ni scripts, ni administración, ni mensajes. Lo que no puede hacerse ahora se ve apagado, con su motivo. Las clases y sus acciones están en ")}<a href={page(lang, "tutorials/wheels")}>{pick(lang, "the tutorial of the wheels", "el tutorial de las ruedas")}</a>{pick(lang, ", and the gestures in ", ", y los gestos en ")}<a href={page(lang, "interface/gestures")}>{pick(lang, "their reference", "su referencia")}</a>.
+    </p>
+    <h2 id="add">{pick(lang, "Add to a wheel that is not yours", "Añadir a una rueda ajena")}</h2>
+    <p>{pick(lang, "A wheel of the game or of another mod is named with its id and add alone: the pages are added after its own. Nothing of it is copied, so it goes on working when its owner changes it. A whole wheel under an id that is not your mod's is refused.", "Una rueda del juego o de otro mod se nombra con su id y solo add: las páginas se añaden después de las suyas. No se copia nada de ella, así que sigue funcionando cuando su dueño la cambie. Una rueda entera con un id que no sea de tu mod se rechaza.")}</p>
+    <h2 id="script">{pick(lang, "Wheels of a script", "Ruedas de un script")}</h2>
+    <p>{pick(lang, "A client script makes a wheel with utmark.radial.register. Its id begins with the id of its mod, it takes no key and no add, and it stands only while the script runs. A script holds 4 wheels at most and makes 8 changes a tick at most.", "Un script de cliente hace una rueda con utmark.radial.register. Su id empieza por el id de su mod, no admite key ni add, y existe solo mientras el script corre. Un script tiene 4 ruedas como mucho y hace 8 cambios por tick como mucho.")}</p>
+    <Code lang={lang} code={lua} file="scripts/main.lua" />
+    <p><a href={page(lang, "lua/functions")}>{pick(lang, "All the functions of utmark.radial", "Todas las funciones de utmark.radial")}</a></p>
+    <h2 id="limits">{pick(lang, "Limits", "Límites")}</h2>
+    <ul>
+      <li>{pick(lang, "32 wheels in a file, 12 pages in a wheel, 48 sectors in a page, and wheels opened from wheels four deep.", "32 ruedas por archivo, 12 páginas por rueda, 48 sectores por página, y ruedas abiertas desde ruedas hasta cuatro niveles.")}</li>
+      <li>{pick(lang, "A ring shows 3 to 12 places and a page 1 or 2 rings; what does not fit goes on to another page.", "Un anillo enseña de 3 a 12 sitios y una página 1 o 2 anillos; lo que no cabe pasa a otra página.")}</li>
+      <li>{pick(lang, "A wheel is local: only its player sees it, and nobody else needs the mod. It says \"affects\": [\"presentation\"] in pack.json.", "Una rueda es local: solo la ve su jugador, y nadie más necesita el mod. Dice \"affects\": [\"presentation\"] en pack.json.")}</li>
+      <li>{pick(lang, "Check a folder with utmark-mod radial validate FOLDER.", "Comprueba una carpeta con utmark-mod radial validate CARPETA.")}</li>
+    </ul>
+  </section>
+</Base>

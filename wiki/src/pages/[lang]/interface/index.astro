@@ -1,0 +1,52 @@
+---
+// The door of the interface reference: what a theme, a wheel and a gesture are made of.
+import Toolbox, { type Row } from "../../../components/Toolbox.astro";
+import Base from "../../../layouts/Base.astro";
+import { type Lang, LANGS } from "../../../lib/data.ts";
+import { publicGestures, ui } from "../../../lib/interface.ts";
+import { pick } from "../../../lib/ui.ts";
+export const getStaticPaths = () => LANGS.map((lang) => ({ params: { lang }, props: { lang } }));
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const p = (en: string, es: string): string => pick(lang, en, es);
+const title = p("Interface, wheels and gestures", "Interfaz, ruedas y gestos");
+const text = p(
+  "What a mod may change of what the player sees and does with their hands: the parts of the HUD, the screens, the wheels and the gestures. Everything here is data that the game checks; none of it is code.",
+  "Lo que un mod puede cambiar de lo que el jugador ve y hace con las manos: las piezas del HUD, las pantallas, las ruedas y los gestos. Todo aquí son datos que el juego comprueba; nada es código.",
+);
+const groups: [string, Row[]][] = [
+  [
+    p("Themes", "Temas"),
+    [
+      ["interface/components", p("Parts of the interface", "Piezas de la interfaz"), p(`The ${ui.components.length} parts of the HUD: where each stands, what it shows, what a theme may change of it, with an example to copy.`, `Las ${ui.components.length} piezas del HUD: dónde está cada una, qué muestra, qué puede cambiarle un tema, con un ejemplo para copiar.`)],
+      ["interface/bindings", p("Values a part may show", "Valores que una pieza puede mostrar"), p(`The ${ui.bindings.length} numbers of the player and the world that a gauge follows and a script reads.`, `Los ${ui.bindings.length} números del jugador y del mundo que sigue un indicador y lee un script.`)],
+      ["interface/theme", p("Theme reference", "Referencia de temas"), p("The package, every field of ui/theme.json, the tokens, which layer wins and the limits.", "El paquete, todos los campos de ui/theme.json, los tokens, qué capa gana y los límites.")],
+    ],
+  ],
+  [
+    p("Wheels and gestures", "Ruedas y gestos"),
+    [
+      ["interface/wheels", p("Radial menu reference", "Referencia de menús radiales"), p("Every field of ui/wheels.json, the wheels of the game and what a sector may call.", "Todos los campos de ui/wheels.json, las ruedas del juego y lo que puede llamar un sector.")],
+      ["interface/gestures", p("Gesture reference", "Referencia de gestos"), p(`The ${publicGestures().length} public gestures, the animations the game keeps for itself and every field of a gesture.`, `Los ${publicGestures().length} gestos públicos, las animaciones que el juego se reserva y todos los campos de un gesto.`)],
+      ["interface/skeleton", p("Skeleton and animations", "Esqueleto y animaciones"), p(`The ${ui.skeleton.bones.length} bones of the player, the layers, and what an animation from Blender must keep to.`, `Los ${ui.skeleton.bones.length} huesos del jugador, las capas, y lo que debe cumplir una animación hecha en Blender.`)],
+    ],
+  ],
+  [
+    p("Step by step", "Paso a paso"),
+    [
+      ["mods/runic-interface", p("Runic Interface, explained", "Runic Interface, explicado"), p("A whole theme of the catalogue, read line by line.", "Un tema entero del catálogo, leído línea a línea.")],
+      ["tutorials/wheels", p("Your own wheel", "Tu propia rueda"), p("A wheel with its key, from the empty folder to the game.", "Una rueda con su tecla, de la carpeta vacía al juego.")],
+      ["tutorials/gestures", p("Your own gesture", "Tu propio gesto"), p("An animation made in Blender on the game's character.", "Una animación hecha en Blender sobre el personaje del juego.")],
+      ["lua/functions", p("Functions of Lua", "Funciones de Lua"), p("utmark.ui, utmark.gestures and utmark.radial, for a client script.", "utmark.ui, utmark.gestures y utmark.radial, para un script de cliente.")],
+    ],
+  ],
+];
+---
+
+<Base lang={lang} path="interface" title={title} text={text} shelf="ui">
+  <h1>{title}</h1>
+  <p class="lead">{text}</p>
+  <Toolbox lang={lang} groups={groups} />
+</Base>

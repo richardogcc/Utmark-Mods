@@ -1,0 +1,92 @@
+---
+// The values a part of the interface may show, from the game's own list.
+import Code from "../../../components/Code.astro";
+import Base from "../../../layouts/Base.astro";
+import { type Lang, LANGS, meta } from "../../../lib/data.ts";
+import { page } from "../../../lib/routes.ts";
+import { pick } from "../../../lib/ui.ts";
+export const getStaticPaths = () => LANGS.map((lang) => ({ params: { lang }, props: { lang } }));
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const up = [{ href: page(lang, "interface"), text: pick(lang, "Interface", "Interfaz") }];
+import { bindingText, bindingUnit, partName, ui } from "../../../lib/interface.ts";
+const title = pick(lang, "Values a part may show", "Valores que una pieza puede mostrar");
+const text = pick(
+  lang,
+  `The ${ui.bindings.length} read-only values a gauge of a theme can be bound to, and that a script reads with ui.bindings.`,
+  `Los ${ui.bindings.length} valores de solo lectura a los que puede ligarse un indicador de un tema, y que un script lee con ui.bindings.`,
+);
+const kinds = {
+  number: pick(lang, "number", "número"),
+  fraction: pick(lang, "fraction", "fracción"),
+  integer: pick(lang, "whole number", "número entero"),
+};
+const usedBy = (name: string) => ui.components.filter((p) => p.binding === name);
+const groups = [
+  { id: "player", text: pick(lang, "The player", "El jugador"), rows: ui.bindings.filter((b) => b.name.startsWith("player.")) },
+  { id: "world", text: pick(lang, "The world", "El mundo"), rows: ui.bindings.filter((b) => b.name.startsWith("world.")) },
+];
+const sample = '{ "target": "my_mod:moon", "type": "ring", "binding": "world.moon.illuminated", "anchor": "top_right", "offset": [-240, 24], "size": [40, 40] }';
+const lua = 'local now = utmark.ui.bindings()\nif now["world.sun.elevation"] < 0 then\n    utmark.ui.indicator("Night has fallen")\nend';
+---
+
+<Base lang={lang} path="interface/bindings" title={title} text={text} shelf="ui" crumbs={up} toc={[...groups.map((g) => ({ id: g.id, text: g.text })), { id: "rules", text: pick(lang, "What holds for all of them", "Lo que vale para todos") }, { id: "use", text: pick(lang, "Use one", "Usar uno") }]}>
+  <h1>{title}</h1>
+  <p class="lead">{text}</p>
+  <p class="note">{pick(lang, "This list is written by the game itself (utmark-mod ui list-bindings) for Utmark ", "Esta lista la escribe el propio juego (utmark-mod ui list-bindings) para Utmark ")}{meta.game}.</p>
+  {
+    groups.map((g) => (
+      <section>
+        <h2 id={g.id}>{g.text}</h2>
+        <div class="scroll">
+          <table class="stack spec">
+            <thead>
+              <tr>
+                <th scope="col">{pick(lang, "Value", "Valor")}</th>
+                <th scope="col">{pick(lang, "Type and unit", "Tipo y unidad")}</th>
+                <th scope="col">{pick(lang, "What it is", "Qué es")}</th>
+              </tr>
+            </thead>
+            <tbody>
+              {g.rows.map((b) => (
+                <tr id={b.name.replace(/\./g, "-")}>
+                  <th scope="row"><code>{b.name}</code></th>
+                  <td>
+                    {kinds[b.type]}
+                    <small>{bindingUnit(lang, b)}</small>
+                  </td>
+                  <td>
+                    {bindingText(lang, b)}
+                    {usedBy(b.name).length > 0 && (
+                      <small>
+                        {pick(lang, "The game shows it in: ", "El juego lo muestra en: ")}
+                        {usedBy(b.name).map((p) => partName(lang, p)).join(", ")}
+                      </small>
+                    )}
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </section>
+    ))
+  }
+  <section class="prose">
+    <h2 id="rules">{pick(lang, "What holds for all of them", "Lo que vale para todos")}</h2>
+    <ul>
+      <li><b>{pick(lang, "How often.", "Cada cuánto.")}</b> {pick(lang, "The game writes them once a frame; a gauge follows its value in the time its transition says.", "El juego los escribe una vez por fotograma; un indicador sigue su valor en el tiempo que diga su transition.")}</li>
+      <li><b>{pick(lang, "When.", "Cuándo.")}</b> {pick(lang, "In play, with a world open. All of them exist since theme schema 1.", "Jugando, con un mundo abierto. Todos existen desde el esquema de temas 1.")}</li>
+      <li><b>{pick(lang, "Whose.", "De quién.")}</b> {pick(lang, "They are the numbers of the player at this machine and of the world they stand in. No value tells anything of another player.", "Son los números del jugador de esta máquina y del mundo en el que está. Ningún valor dice nada de otro jugador.")}</li>
+      <li><b>{pick(lang, "Read only.", "Solo lectura.")}</b> {pick(lang, "A theme draws them and a script reads them; neither can change one.", "Un tema los dibuja y un script los lee; ninguno puede cambiarlos.")}</li>
+      <li><b>{pick(lang, "Shapes and texts.", "Formas y textos.")}</b> {pick(lang, "A bar, ring, arc, rune or gauge of segments takes a value from 0 to 1: one that ends in normalized or fraction. A gauge of type text takes any.", "Una barra, anillo, arco, runa o indicador de segmentos toma un valor de 0 a 1: uno que termine en normalized o fraction. Un indicador de tipo text toma cualquiera.")}</li>
+    </ul>
+    <h2 id="use">{pick(lang, "Use one", "Usar uno")}</h2>
+    <p>{pick(lang, "In a theme, as the binding of a part of your own:", "En un tema, como binding de una pieza propia:")}</p>
+    <Code lang={lang} code={sample} as="json" file="ui/theme.json" plain />
+    <p>{pick(lang, "In a client script, with the permission ui.read:", "En un script de cliente, con el permiso ui.read:")}</p>
+    <Code lang={lang} code={lua} file="scripts/main.lua" />
+  </section>
+</Base>

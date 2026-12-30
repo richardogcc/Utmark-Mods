@@ -1,0 +1,1281 @@
+{
+ "components": {
+  "core:hud.vitals": {
+   "en": "The group of the five vitals as the game draws it: one plank with health, stamina, food, warmth and water. Hide it when your theme draws each vital by itself.",
+   "es": "El grupo de las cinco constantes tal como lo dibuja el juego: una tabla con salud, aliento, sustento, calor y agua. Ocúltalo cuando tu tema dibuje cada constante por separado."
+  },
+  "core:hud.health": {
+   "en": "Health. It can be drawn as any gauge: bar, ring, arc, pieces, rune or a number.",
+   "es": "La salud. Puede dibujarse como cualquier indicador: barra, anillo, arco, segmentos, runa o una cifra."
+  },
+  "core:hud.stamina": {
+   "en": "Stamina, spent by running, swimming and striking.",
+   "es": "El aliento, que se gasta al correr, nadar y golpear."
+  },
+  "core:hud.hunger": {
+   "en": "How fed the body is. Full means fed.",
+   "es": "Lo alimentado que está el cuerpo. Lleno significa saciado."
+  },
+  "core:hud.temperature": {
+   "en": "The warmth of the body. Full means warm.",
+   "es": "El calor del cuerpo. Lleno significa caliente."
+  },
+  "core:hud.thirst": {
+   "en": "How watered the body is. Full means not thirsty.",
+   "es": "Lo hidratado que está el cuerpo. Lleno significa sin sed."
+  },
+  "core:hud.hotbar": {
+   "en": "The ten slots of the quick bar. It can be laid across or upright.",
+   "es": "Los diez huecos de la barra rápida. Puede ponerse en horizontal o en vertical."
+  },
+  "core:hud.effects": {
+   "en": "The small icons of the effects that last a while, each with its time.",
+   "es": "Los iconos de los efectos que duran un rato, cada uno con su tiempo."
+  },
+  "core:hud.compass": {
+   "en": "The strip of the compass with its pins.",
+   "es": "La cinta de la brújula con sus marcas."
+  },
+  "core:hud.minimap": {
+   "en": "The round map of what is near.",
+   "es": "El mapa redondo de lo que hay cerca."
+  },
+  "core:hud.notifications": {
+   "en": "The cards of notices, which pile downwards from where the part stands. Its height is the pile's.",
+   "es": "Las tarjetas de avisos, que se apilan hacia abajo desde donde está la pieza. Su alto es el de la pila."
+  },
+  "core:hud.pickups": {
+   "en": "The lines that tell what was just picked up.",
+   "es": "Las líneas que dicen lo que se acaba de recoger."
+  },
+  "core:hud.quest_tracker": {
+   "en": "The tasks the player follows, with their steps.",
+   "es": "Las tareas que sigue el jugador, con sus pasos."
+  },
+  "core:hud.chat": {
+   "en": "The last lines of the chat in company.",
+   "es": "Las últimas líneas del chat en compañía."
+  },
+  "core:hud.now_playing": {
+   "en": "The name of the music that begins. It can be moved, resized and hidden, not made fainter.",
+   "es": "El nombre de la música que empieza. Puede moverse, cambiar de tamaño y ocultarse, pero no atenuarse."
+  }
+ },
+ "bindings": {
+  "player.health.current": {
+   "es": "La salud en puntos, de 0 al máximo.",
+   "unit": "points"
+  },
+  "player.health.maximum": {
+   "es": "La salud completa, en puntos.",
+   "unit": "points"
+  },
+  "player.health.normalized": {
+   "es": "La salud como parte del total.",
+   "unit": "part"
+  },
+  "player.stamina.current": {
+   "es": "El aliento en puntos.",
+   "unit": "points"
+  },
+  "player.stamina.maximum": {
+   "es": "El aliento completo, en puntos.",
+   "unit": "points"
+  },
+  "player.stamina.normalized": {
+   "es": "El aliento como parte del total.",
+   "unit": "part"
+  },
+  "player.hunger.current": {
+   "es": "Lo alimentado que está el cuerpo, en puntos (lleno es saciado).",
+   "unit": "points"
+  },
+  "player.hunger.maximum": {
+   "es": "Saciado del todo, en puntos.",
+   "unit": "points"
+  },
+  "player.hunger.normalized": {
+   "es": "Lo alimentado que está el cuerpo, como parte del total.",
+   "unit": "part"
+  },
+  "player.thirst.current": {
+   "es": "Lo hidratado que está el cuerpo, en puntos (lleno es sin sed).",
+   "unit": "points"
+  },
+  "player.thirst.maximum": {
+   "es": "Hidratado del todo, en puntos.",
+   "unit": "points"
+  },
+  "player.thirst.normalized": {
+   "es": "Lo hidratado que está el cuerpo, como parte del total.",
+   "unit": "part"
+  },
+  "player.temperature.current": {
+   "es": "El calor del cuerpo en puntos (lleno es caliente).",
+   "unit": "points"
+  },
+  "player.temperature.maximum": {
+   "es": "Caliente del todo, en puntos.",
+   "unit": "points"
+  },
+  "player.temperature.normalized": {
+   "es": "El calor del cuerpo como parte del total.",
+   "unit": "part"
+  },
+  "player.wetness.normalized": {
+   "es": "Lo mojada que está la ropa.",
+   "unit": "part"
+  },
+  "player.breath.normalized": {
+   "es": "El aire que queda bajo el agua.",
+   "unit": "part"
+  },
+  "player.stealth.normalized": {
+   "es": "Cuánto ha advertido al jugador el animal cercano que más lo ha advertido.",
+   "unit": "part"
+  },
+  "player.hotbar.selected": {
+   "es": "El hueco elegido de la barra, de 1 a 10; 0 con la mano vacía.",
+   "unit": "slot"
+  },
+  "player.heading.degrees": {
+   "es": "Hacia dónde mira la vista: 0 es el norte y crece en el sentido del reloj hasta 360.",
+   "unit": "degrees"
+  },
+  "world.time.hour": {
+   "es": "La hora solar, de 0 a 24.",
+   "unit": "hours"
+  },
+  "world.time.day_fraction": {
+   "es": "El día transcurrido; 0 a medianoche.",
+   "unit": "part"
+  },
+  "world.calendar.day": {
+   "es": "El día del año, desde 1.",
+   "unit": "days"
+  },
+  "world.calendar.year_days": {
+   "es": "Los días que tiene un año en este mundo.",
+   "unit": "days"
+  },
+  "world.calendar.year_fraction": {
+   "es": "El año transcurrido.",
+   "unit": "part"
+  },
+  "world.moon.illuminated": {
+   "es": "La parte iluminada del disco de la luna.",
+   "unit": "part"
+  },
+  "world.sun.elevation": {
+   "es": "El sol sobre el horizonte, en grados; por debajo cuando es negativo.",
+   "unit": "degrees"
+  },
+  "player.state.combat": {
+   "es": "1 mientras hay un arma desenvainada.",
+   "unit": "flag"
+  },
+  "player.state.building": {
+   "es": "1 mientras está fuera la barra de construcción.",
+   "unit": "flag"
+  }
+ },
+ "tokens": {
+  "color.text": {
+   "es": "Los títulos y el texto principal del HUD."
+  },
+  "color.text.dim": {
+   "es": "Las segundas líneas y las etiquetas pequeñas."
+  },
+  "color.accent": {
+   "es": "El borde de las tarjetas, las etiquetas y las líneas de objetos recogidos."
+  },
+  "color.highlight": {
+   "es": "Las runas, las cantidades y las marcas de la brújula."
+  },
+  "color.good": {
+   "es": "El borde de una tarjeta con buenas noticias."
+  },
+  "color.warning": {
+   "es": "El borde de una tarjeta que advierte."
+  },
+  "color.danger": {
+   "es": "El borde de una tarjeta que avisa de un peligro."
+  },
+  "color.panel": {
+   "es": "El fondo de tarjetas y etiquetas; el juego lo pinta de carbón."
+  },
+  "color.health": {
+   "es": "La salud, cuando un tema la dibuja como indicador."
+  },
+  "color.stamina": {
+   "es": "El aliento como indicador."
+  },
+  "color.hunger": {
+   "es": "El sustento como indicador."
+  },
+  "color.temperature": {
+   "es": "El calor como indicador."
+  },
+  "color.thirst": {
+   "es": "El agua como indicador."
+  },
+  "color.gauge.track": {
+   "es": "La parte vacía de un indicador."
+  },
+  "color.gauge.warning": {
+   "es": "Un indicador por debajo de un cuarto."
+  },
+  "color.gauge.critical": {
+   "es": "Un indicador por debajo de un décimo."
+  },
+  "hud.scale": {
+   "es": "El tamaño de todas las piezas del HUD a la vez."
+  },
+  "hud.opacity": {
+   "es": "Lo opaco que es el HUD."
+  },
+  "font.text": {
+   "es": "La letra de líneas y etiquetas."
+  },
+  "font.title": {
+   "es": "La letra de nombres y títulos."
+  }
+ },
+ "units": {
+  "points": {
+   "en": "points",
+   "es": "puntos"
+  },
+  "part": {
+   "en": "a part of the whole, 0 to 1",
+   "es": "parte del total, de 0 a 1"
+  },
+  "slot": {
+   "en": "a slot, 0 to 10",
+   "es": "un hueco, de 0 a 10"
+  },
+  "degrees": {
+   "en": "degrees",
+   "es": "grados"
+  },
+  "hours": {
+   "en": "hours, 0 to 24",
+   "es": "horas, de 0 a 24"
+  },
+  "days": {
+   "en": "days",
+   "es": "días"
+  },
+  "flag": {
+   "en": "0 or 1",
+   "es": "0 o 1"
+  }
+ },
+ "may": {
+  "move": {
+   "en": "anchor and offset",
+   "es": "anchor y offset"
+  },
+  "scale": {
+   "en": "scale and size",
+   "es": "scale y size"
+  },
+  "hide": {
+   "en": "visible and show",
+   "es": "visible y show"
+  },
+  "opacity": {
+   "en": "opacity",
+   "es": "opacity"
+  },
+  "gauge": {
+   "en": "type, binding and style",
+   "es": "type, binding y style"
+  },
+  "panel": {
+   "en": "panel",
+   "es": "panel"
+  },
+  "orientation": {
+   "en": "orientation",
+   "es": "orientation"
+  }
+ },
+ "examples": {
+  "core:hud.vitals": {
+   "minimal": {
+    "target": "core:hud.vitals",
+    "visible": false
+   },
+   "advanced": {
+    "target": "core:hud.vitals",
+    "anchor": "top_left",
+    "offset": [
+     24,
+     24
+    ],
+    "scale": 0.9,
+    "opacity": 0.85,
+    "panel": {
+     "material": "slate",
+     "padding": 10
+    }
+   }
+  },
+  "core:hud.health": {
+   "minimal": {
+    "target": "core:hud.health",
+    "type": "ring"
+   },
+   "advanced": {
+    "target": "core:hud.health",
+    "type": "ring",
+    "anchor": "bottom_left",
+    "offset": [
+     28,
+     -28
+    ],
+    "size": [
+     88,
+     88
+    ],
+    "style": {
+     "thickness": 9,
+     "icon": "health",
+     "label": "value",
+     "label_size": 16,
+     "alert": true,
+     "foreground": "#b0503f",
+     "background": "#0c0a08d8"
+    },
+    "panel": {
+     "material": "charcoal",
+     "padding": 8
+    },
+    "transition": {
+     "duration": 0.3
+    }
+   }
+  },
+  "core:hud.stamina": {
+   "minimal": {
+    "target": "core:hud.stamina",
+    "type": "bar",
+    "size": [
+     180,
+     12
+    ]
+   },
+   "advanced": {
+    "target": "core:hud.stamina",
+    "type": "arc",
+    "size": [
+     64,
+     64
+    ],
+    "style": {
+     "thickness": 6,
+     "start": -120,
+     "sweep": 240,
+     "icon": "stamina"
+    },
+    "show": {
+     "when": [
+      "changed",
+      "low"
+     ],
+     "below": 0.3,
+     "for": 4,
+     "fade": 0.6
+    }
+   }
+  },
+  "core:hud.hunger": {
+   "minimal": {
+    "target": "core:hud.hunger",
+    "type": "segments"
+   },
+   "advanced": {
+    "target": "core:hud.hunger",
+    "type": "segments",
+    "size": [
+     160,
+     14
+    ],
+    "style": {
+     "segments": 10,
+     "thickness": 14,
+     "warning": "#d9a441",
+     "critical": "#d8553f",
+     "alert": true
+    },
+    "show": {
+     "when": [
+      "low"
+     ],
+     "below": 0.5,
+     "fade": 0.4
+    }
+   }
+  },
+  "core:hud.temperature": {
+   "minimal": {
+    "target": "core:hud.temperature",
+    "type": "rune"
+   },
+   "advanced": {
+    "target": "core:hud.temperature",
+    "type": "rune",
+    "size": [
+     48,
+     48
+    ],
+    "style": {
+     "rune": "ᛋ",
+     "label": "percent",
+     "label_size": 12
+    },
+    "opacity": 0.9
+   }
+  },
+  "core:hud.thirst": {
+   "minimal": {
+    "target": "core:hud.thirst",
+    "type": "vertical_bar",
+    "size": [
+     12,
+     72
+    ]
+   },
+   "advanced": {
+    "target": "core:hud.thirst",
+    "type": "text",
+    "binding": "player.thirst.current",
+    "size": [
+     72,
+     24
+    ],
+    "style": {
+     "label": "value",
+     "label_size": 18
+    },
+    "anchor": "bottom_right",
+    "offset": [
+     -24,
+     -120
+    ]
+   }
+  },
+  "core:hud.hotbar": {
+   "minimal": {
+    "target": "core:hud.hotbar",
+    "orientation": "vertical",
+    "anchor": "right",
+    "offset": [
+     -16,
+     0
+    ]
+   },
+   "advanced": {
+    "target": "core:hud.hotbar",
+    "anchor": "bottom",
+    "offset": [
+     0,
+     -20
+    ],
+    "scale": 0.9,
+    "opacity": 0.95,
+    "panel": {
+     "material": "wood",
+     "padding": 12
+    },
+    "show": {
+     "when": [
+      "changed",
+      "combat",
+      "building"
+     ],
+     "for": 6,
+     "fade": 0.5
+    }
+   }
+  },
+  "core:hud.effects": {
+   "minimal": {
+    "target": "core:hud.effects",
+    "anchor": "top_left",
+    "offset": [
+     20,
+     20
+    ]
+   },
+   "advanced": {
+    "target": "core:hud.effects",
+    "anchor": "bottom",
+    "offset": [
+     0,
+     -84
+    ],
+    "scale": 1.1,
+    "opacity": 0.9
+   }
+  },
+  "core:hud.compass": {
+   "minimal": {
+    "target": "core:hud.compass",
+    "scale": 1.1
+   },
+   "advanced": {
+    "target": "core:hud.compass",
+    "anchor": "bottom",
+    "offset": [
+     0,
+     -90
+    ],
+    "scale": 0.8,
+    "opacity": 0.8,
+    "panel": {
+     "material": "stone",
+     "padding": 6
+    }
+   }
+  },
+  "core:hud.minimap": {
+   "minimal": {
+    "target": "core:hud.minimap",
+    "anchor": "bottom_right",
+    "offset": [
+     -18,
+     -18
+    ]
+   },
+   "advanced": {
+    "target": "core:hud.minimap",
+    "anchor": "top_left",
+    "offset": [
+     18,
+     18
+    ],
+    "scale": 0.8,
+    "opacity": 0.85,
+    "panel": {
+     "material": "brass",
+     "padding": 4
+    }
+   }
+  },
+  "core:hud.notifications": {
+   "minimal": {
+    "target": "core:hud.notifications",
+    "anchor": "top_left",
+    "offset": [
+     20,
+     20
+    ]
+   },
+   "advanced": {
+    "target": "core:hud.notifications",
+    "anchor": "top",
+    "offset": [
+     0,
+     140
+    ],
+    "scale": 0.9,
+    "opacity": 0.9
+   }
+  },
+  "core:hud.pickups": {
+   "minimal": {
+    "target": "core:hud.pickups",
+    "offset": [
+     20,
+     -200
+    ]
+   },
+   "advanced": {
+    "target": "core:hud.pickups",
+    "anchor": "right",
+    "offset": [
+     -20,
+     0
+    ],
+    "scale": 0.9,
+    "opacity": 0.8
+   }
+  },
+  "core:hud.quest_tracker": {
+   "minimal": {
+    "target": "core:hud.quest_tracker",
+    "visible": false
+   },
+   "advanced": {
+    "target": "core:hud.quest_tracker",
+    "anchor": "right",
+    "offset": [
+     -20,
+     -120
+    ],
+    "scale": 0.9,
+    "panel": {
+     "material": "slate",
+     "padding": 14
+    }
+   }
+  },
+  "core:hud.chat": {
+   "minimal": {
+    "target": "core:hud.chat",
+    "opacity": 0.7
+   },
+   "advanced": {
+    "target": "core:hud.chat",
+    "anchor": "top_left",
+    "offset": [
+     20,
+     120
+    ],
+    "scale": 0.9,
+    "opacity": 0.75
+   }
+  },
+  "core:hud.now_playing": {
+   "minimal": {
+    "target": "core:hud.now_playing",
+    "visible": false
+   },
+   "advanced": {
+    "target": "core:hud.now_playing",
+    "anchor": "top_right",
+    "offset": [
+     -18,
+     240
+    ],
+    "scale": 0.9
+   }
+  },
+  "my_mod:breath": {
+   "minimal": {
+    "target": "my_mod:breath",
+    "type": "arc",
+    "binding": "player.breath.normalized",
+    "anchor": "bottom",
+    "offset": [
+     0,
+     -120
+    ],
+    "size": [
+     72,
+     72
+    ],
+    "style": {
+     "thickness": 6
+    },
+    "show": {
+     "when": [
+      "low"
+     ],
+     "below": 0.99,
+     "fade": 0.4
+    }
+   }
+  }
+ },
+ "fields": {
+  "theme": {
+   "schema": {
+    "values": "1",
+    "en": "The version of the format. Always 1 today.",
+    "es": "La versión del formato. Hoy siempre 1."
+   },
+   "id": {
+    "values": "mod:name",
+    "en": "The id of the theme. It begins with the id of your mod.",
+    "es": "El id del tema. Empieza por el id de tu mod."
+   },
+   "name": {
+    "values": "text key",
+    "en": "The name the player reads, as a key of your i18n files.",
+    "es": "El nombre que lee el jugador, como clave de tus archivos i18n."
+   },
+   "extends": {
+    "values": "theme id",
+    "en": "The theme this one starts from, usually core:classic. A line of at most 8 themes.",
+    "es": "El tema del que parte este, normalmente core:classic. Una cadena de 8 temas como mucho."
+   },
+   "scope": {
+    "values": "full, partial",
+    "en": "full replaces the theme in use; partial lies on top of whichever theme the player wears.",
+    "es": "full sustituye al tema en uso; partial se pone encima del tema que lleve el jugador."
+   },
+   "tokens": {
+    "values": "object",
+    "en": "Named colours and measures. Each one is listed below.",
+    "es": "Colores y medidas con nombre. Cada uno aparece más abajo."
+   },
+   "components[]": {
+    "values": "list, 128 at most",
+    "en": "The parts of the HUD this theme changes or adds.",
+    "es": "Las piezas del HUD que este tema cambia o añade."
+   },
+   "components[].target": {
+    "values": "part id",
+    "en": "A part of the game, or an id of your mod for a gauge of your own (32 at most).",
+    "es": "Una pieza del juego, o un id de tu mod para un indicador propio (32 como mucho)."
+   },
+   "components[].visible": {
+    "values": "true, false",
+    "en": "Whether the part is drawn at all.",
+    "es": "Si la pieza se dibuja."
+   },
+   "components[].anchor": {
+    "values": "top_left, top, top_right, left, center, right, bottom_left, bottom, bottom_right",
+    "en": "The corner or side of the screen the part holds on to.",
+    "es": "La esquina o el lado de la pantalla al que se ancla la pieza."
+   },
+   "components[].offset": {
+    "values": "[x, y], each −4000 to 4000 dp",
+    "en": "How far from the anchor, across and down.",
+    "es": "A qué distancia del ancla, en horizontal y en vertical."
+   },
+   "components[].size": {
+    "values": "[width, height], each 3 to 1024 dp",
+    "en": "The box of the part.",
+    "es": "La caja de la pieza."
+   },
+   "components[].scale": {
+    "values": "0.5 to 3",
+    "en": "The size of the part as a whole.",
+    "es": "El tamaño de la pieza en conjunto."
+   },
+   "components[].opacity": {
+    "values": "0.1 to 1",
+    "en": "How solid the part is.",
+    "es": "Lo opaca que es la pieza."
+   },
+   "components[].type": {
+    "values": "bar, vertical_bar, ring, arc, segments, rune, text",
+    "en": "The shape of a gauge. Needed in a part of your own.",
+    "es": "La forma de un indicador. Obligatorio en una pieza propia."
+   },
+   "components[].binding": {
+    "values": "a value",
+    "en": "What the gauge shows. A shape takes a value from 0 to 1; a text takes any. Needed in a part of your own.",
+    "es": "Lo que muestra el indicador. Una forma toma un valor de 0 a 1; un texto, cualquiera. Obligatorio en una pieza propia."
+   },
+   "components[].orientation": {
+    "values": "horizontal, vertical",
+    "en": "Only the hotbar: across or upright.",
+    "es": "Solo la barra rápida: en horizontal o en vertical."
+   },
+   "components[].style": {
+    "values": "object",
+    "en": "How a gauge is drawn.",
+    "es": "Cómo se dibuja un indicador."
+   },
+   "components[].style.foreground": {
+    "values": "#rrggbb, #rrggbbaa",
+    "en": "The filled part.",
+    "es": "La parte llena."
+   },
+   "components[].style.background": {
+    "values": "#rrggbb, #rrggbbaa",
+    "en": "The empty part.",
+    "es": "La parte vacía."
+   },
+   "components[].style.warning": {
+    "values": "#rrggbb, #rrggbbaa",
+    "en": "The fill when the value is low.",
+    "es": "El relleno cuando el valor está bajo."
+   },
+   "components[].style.critical": {
+    "values": "#rrggbb, #rrggbbaa",
+    "en": "The fill when the value is critical.",
+    "es": "El relleno cuando el valor es crítico."
+   },
+   "components[].style.thickness": {
+    "values": "1 to 64 dp",
+    "en": "The width of the line of a ring, an arc or a bar.",
+    "es": "El grosor de la línea de un anillo, un arco o una barra."
+   },
+   "components[].style.segments": {
+    "values": "2 to 40",
+    "en": "How many pieces a gauge of segments has.",
+    "es": "Cuántas piezas tiene un indicador de segmentos."
+   },
+   "components[].style.start": {
+    "values": "−360 to 360 degrees",
+    "en": "Where a ring or an arc begins.",
+    "es": "Dónde empieza un anillo o un arco."
+   },
+   "components[].style.sweep": {
+    "values": "10 to 360 degrees",
+    "en": "How far an arc opens.",
+    "es": "Cuánto se abre un arco."
+   },
+   "components[].style.label": {
+    "values": "none, percent, value",
+    "en": "The figure written with the gauge.",
+    "es": "La cifra que se escribe con el indicador."
+   },
+   "components[].style.rune": {
+    "values": "one character",
+    "en": "The sign a gauge of type rune fills. Not <, >, &, \" or '.",
+    "es": "El signo que rellena un indicador de tipo rune. Ni <, >, &, \" ni '."
+   },
+   "components[].style.icon": {
+    "values": "an icon name",
+    "en": "A small picture of the game inside the gauge: health, stamina, hunger, thirst, warmth, cold, sun, moon, time, stealth, combat, building, fishing, strength, runes or none.",
+    "es": "Un dibujo del juego dentro del indicador: health, stamina, hunger, thirst, warmth, cold, sun, moon, time, stealth, combat, building, fishing, strength, runes o none."
+   },
+   "components[].style.label_size": {
+    "values": "8 to 48 dp",
+    "en": "The size of the figure.",
+    "es": "El tamaño de la cifra."
+   },
+   "components[].style.alert": {
+    "values": "true, false",
+    "en": "Whether the gauge marks itself when the value is low.",
+    "es": "Si el indicador se marca cuando el valor está bajo."
+   },
+   "components[].transition": {
+    "values": "{ \"duration\": 0 to 2 }",
+    "en": "Seconds the gauge takes to follow its value.",
+    "es": "Segundos que tarda el indicador en seguir su valor."
+   },
+   "components[].show": {
+    "values": "\"always\" or an object",
+    "en": "When the part is on screen.",
+    "es": "Cuándo está la pieza en pantalla."
+   },
+   "components[].show.when": {
+    "values": "list of low, changed, combat, building",
+    "en": "The reasons that bring the part to the screen.",
+    "es": "Los motivos que traen la pieza a la pantalla."
+   },
+   "components[].show.below": {
+    "values": "0 to 1",
+    "en": "Under which value low begins.",
+    "es": "Por debajo de qué valor empieza low."
+   },
+   "components[].show.for": {
+    "values": "0 to 60 s",
+    "en": "How long it stays after the reason is gone.",
+    "es": "Cuánto se queda cuando el motivo desaparece."
+   },
+   "components[].show.fade": {
+    "values": "0 to 3 s",
+    "en": "How long it takes to come and go.",
+    "es": "Cuánto tarda en aparecer y desaparecer."
+   },
+   "components[].layer": {
+    "values": "−10 to 10",
+    "en": "Which part lies over which when two overlap.",
+    "es": "Qué pieza queda encima cuando dos se solapan."
+   },
+   "components[].panel": {
+    "values": "object",
+    "en": "The ground behind the part.",
+    "es": "El fondo que hay detrás de la pieza."
+   },
+   "components[].panel.material": {
+    "values": "none, colour, charcoal, slate, wood, stone, iron, brass, or a picture of ui/images/",
+    "en": "What the ground is made of. A picture of your own is at most 512 KiB and 1024 px a side.",
+    "es": "De qué está hecho el fondo. Una imagen propia ocupa como mucho 512 KiB y 1024 px de lado."
+   },
+   "components[].panel.colour": {
+    "values": "#rrggbb, #rrggbbaa",
+    "en": "The colour of the ground, or the tint of its material.",
+    "es": "El color del fondo, o el tinte de su material."
+   },
+   "components[].panel.padding": {
+    "values": "0 to 64 dp",
+    "en": "The margin between the ground and what it holds.",
+    "es": "El margen entre el fondo y lo que contiene."
+   },
+   "screens[]": {
+    "values": "list",
+    "en": "The menus and full screens this theme dresses.",
+    "es": "Los menús y pantallas completas que viste este tema."
+   },
+   "screens[].target": {
+    "values": "core:screen or one screen",
+    "en": "core:screen speaks of all of them at once; core:screen.pause of one.",
+    "es": "core:screen habla de todas a la vez; core:screen.pause, de una."
+   },
+   "screens[].colours": {
+    "values": "object",
+    "en": "ground, line, text, dim, accent, highlight, good, warning, danger. A text that could not be read on its ground is moved until it can.",
+    "es": "ground, line, text, dim, accent, highlight, good, warning, danger. Un texto que no se leería sobre su fondo se corrige hasta que se lea."
+   },
+   "screens[].fonts": {
+    "values": "object",
+    "en": "text and title, each sans, small_caps or uncial.",
+    "es": "text y title, cada uno sans, small_caps o uncial."
+   },
+   "screens[].panel": {
+    "values": "object",
+    "en": "material, colour, radius (0 to 32) and border (0 to 6).",
+    "es": "material, colour, radius (de 0 a 32) y border (de 0 a 6)."
+   },
+   "screens[].anchor": {
+    "values": "as in a part",
+    "en": "Only the calendar and the wheels, which lie over the game.",
+    "es": "Solo el calendario y las ruedas, que se dibujan sobre el juego."
+   },
+   "screens[].offset": {
+    "values": "[x, y] dp",
+    "en": "Only the calendar and the wheels.",
+    "es": "Solo el calendario y las ruedas."
+   },
+   "screens[].scale": {
+    "values": "0.6 to 1.4",
+    "en": "Only the calendar and the wheels.",
+    "es": "Solo el calendario y las ruedas."
+   },
+   "screens[].calendar": {
+    "values": "object",
+    "en": "How the year is drawn; only in core:screen.year. Never its days, seasons or festivals.",
+    "es": "Cómo se dibuja el año; solo en core:screen.year. Nunca sus días, estaciones o fiestas."
+   },
+   "screens[].calendar.layout": {
+    "values": "wheel, rows, seasons, timeline, compact, staff",
+    "en": "The way the year is laid out. What the player chooses in Settings goes first.",
+    "es": "La distribución del año. Lo que el jugador elija en Ajustes va primero."
+   },
+   "screens[].calendar.material": {
+    "values": "as a panel material",
+    "en": "The ground of the staff.",
+    "es": "El fondo de la vara."
+   },
+   "screens[].calendar.seasons": {
+    "values": "object of colours",
+    "en": "A colour for each season: var, sumar, haust, vetr.",
+    "es": "Un color para cada estación: var, sumar, haust, vetr."
+   },
+   "screens[].calendar.signs": {
+    "values": "object",
+    "en": "A rune or a picture for each season and festival.",
+    "es": "Una runa o una imagen para cada estación y fiesta."
+   },
+   "screens[].calendar.day": {
+    "values": "object",
+    "en": "shape (round, square or notch) and the colours past, today and coming.",
+    "es": "shape (round, square o notch) y los colores past, today y coming."
+   },
+   "screens[].calendar.festival": {
+    "values": "object of colours",
+    "en": "colour, open and chosen.",
+    "es": "colour, open y chosen."
+   },
+   "screens[].calendar.guide": {
+    "values": "true, false",
+    "en": "false hides the advice for the season.",
+    "es": "false oculta los consejos de la estación."
+   },
+   "screens[].calendar.norse": {
+    "values": "true, false",
+    "en": "false hides the Old Norse names.",
+    "es": "false oculta los nombres en nórdico antiguo."
+   },
+   "screens[].calendar.hint": {
+    "values": "true, false",
+    "en": "false hides the line of keys.",
+    "es": "false oculta la línea de teclas."
+   },
+   "screens[].calendar.transition": {
+    "values": "{ \"duration\": 0 to 2 }",
+    "en": "Seconds the calendar takes to appear.",
+    "es": "Segundos que tarda en aparecer el calendario."
+   }
+  },
+  "wheels": {
+   "schema": {
+    "values": "1",
+    "en": "The version of the format. Always 1 today.",
+    "es": "La versión del formato. Hoy siempre 1."
+   },
+   "wheels[]": {
+    "values": "list, 32 at most",
+    "en": "The wheels of this mod, and what it adds to others.",
+    "es": "Las ruedas de este mod, y lo que añade a otras."
+   },
+   "wheels[].id": {
+    "values": "mod:name",
+    "en": "The id of the wheel. One of another mod or of the game may only take add.",
+    "es": "El id de la rueda. Una de otro mod o del juego solo admite add."
+   },
+   "wheels[].name": {
+    "values": "text key, 48 bytes",
+    "en": "The name the player reads.",
+    "es": "El nombre que lee el jugador."
+   },
+   "wheels[].icon": {
+    "values": "a sign of the game, item:id, or a picture of ui/images/",
+    "en": "The picture of the wheel: a sign of the game, item: and the id of an item, or a picture of yours.",
+    "es": "El dibujo de la rueda: un signo del juego, item: y el id de un objeto, o una imagen tuya."
+   },
+   "wheels[].key": {
+    "values": "a key, as \"j\"",
+    "en": "A key that opens it. If the game already uses it, the game keeps it; the player can always choose another.",
+    "es": "Una tecla que la abre. Si el juego ya la usa, se la queda el juego; el jugador siempre puede elegir otra."
+   },
+   "wheels[].open": {
+    "values": "press, hold",
+    "en": "Whether a press opens it, or it stays up while the key is held.",
+    "es": "Si se abre con una pulsación, o permanece abierta mientras se mantiene la tecla."
+   },
+   "wheels[].confirm": {
+    "values": "click, release",
+    "en": "Whether a sector is taken with a click, or by letting go of the key.",
+    "es": "Si un sector se elige con un clic, o al soltar la tecla."
+   },
+   "wheels[].style": {
+    "values": "object",
+    "en": "The measures of the wheel.",
+    "es": "Las medidas de la rueda."
+   },
+   "wheels[].style.inner": {
+    "values": "48 to 160 dp",
+    "en": "The radius of the hole in the middle.",
+    "es": "El radio del hueco central."
+   },
+   "wheels[].style.outer": {
+    "values": "140 to 320 dp",
+    "en": "The radius of the whole wheel.",
+    "es": "El radio de toda la rueda."
+   },
+   "wheels[].style.gap": {
+    "values": "0 to 12 degrees",
+    "en": "The space between two sectors.",
+    "es": "El espacio entre dos sectores."
+   },
+   "wheels[].style.turn": {
+    "values": "−180 to 180 degrees",
+    "en": "How far the first sector is turned from the top.",
+    "es": "Cuánto se gira el primer sector desde arriba."
+   },
+   "wheels[].style.dead": {
+    "values": "0.1 to 0.9",
+    "en": "How far the stick of a gamepad must be pushed to point.",
+    "es": "Cuánto hay que empujar la palanca de un mando para señalar."
+   },
+   "wheels[].style.per_ring": {
+    "values": "3 to 12",
+    "en": "How many places a ring has.",
+    "es": "Cuántos sitios tiene un anillo."
+   },
+   "wheels[].style.rings": {
+    "values": "1 or 2",
+    "en": "How many rings a page has.",
+    "es": "Cuántos anillos tiene una página."
+   },
+   "wheels[].style.labels": {
+    "values": "true, false",
+    "en": "Whether the names are written.",
+    "es": "Si se escriben los nombres."
+   },
+   "wheels[].style.numbers": {
+    "values": "true, false",
+    "en": "Whether each place shows its number.",
+    "es": "Si cada sitio muestra su número."
+   },
+   "wheels[].pages[]": {
+    "values": "list, 12 at most",
+    "en": "The pages of the wheel, turned with the mouse wheel or Tab.",
+    "es": "Las páginas de la rueda, que se pasan con la rueda del ratón o con Tab."
+   },
+   "wheels[].pages[].name": {
+    "values": "text key",
+    "en": "The name of the page.",
+    "es": "El nombre de la página."
+   },
+   "wheels[].pages[].sectors[]": {
+    "values": "list, 48 at most",
+    "en": "The places of the page. What does not fit in its rings goes on to another page.",
+    "es": "Los sitios de la página. Lo que no cabe en sus anillos pasa a otra página."
+   },
+   "wheels[].pages[].sectors[].action": {
+    "values": "action id",
+    "en": "One action of the game: a gesture, an order, a key, a thing of the bag. A sector has one of action, wheel and from.",
+    "es": "Una acción del juego: un gesto, una orden, una tecla, algo de la bolsa. Un sector tiene uno de action, wheel y from."
+   },
+   "wheels[].pages[].sectors[].wheel": {
+    "values": "wheel id",
+    "en": "Another wheel, opened from this one. Four deep at most.",
+    "es": "Otra rueda, que se abre desde esta. Cuatro niveles como mucho."
+   },
+   "wheels[].pages[].sectors[].from": {
+    "values": "a kind of actions",
+    "en": "Every action of a kind, filled in by the game: core:gestures, core:orders, core:keys, core:tools, core:food, core:clothes, core:items, core:hand, core:favourites.",
+    "es": "Todas las acciones de un tipo, que rellena el juego: core:gestures, core:orders, core:keys, core:tools, core:food, core:clothes, core:items, core:hand, core:favourites."
+   },
+   "wheels[].pages[].sectors[].name": {
+    "values": "text key",
+    "en": "Another name for the sector.",
+    "es": "Otro nombre para el sector."
+   },
+   "wheels[].pages[].sectors[].icon": {
+    "values": "a sign of the game, item:id, or a picture of ui/images/",
+    "en": "Another picture for the sector.",
+    "es": "Otro dibujo para el sector."
+   },
+   "wheels[].add[]": {
+    "values": "list of pages",
+    "en": "Pages added to a wheel that is not yours. It goes on working when its owner changes it.",
+    "es": "Páginas que se añaden a una rueda que no es tuya. Sigue funcionando cuando su dueño la cambia."
+   }
+  },
+  "gesture": {
+   "id": {
+    "values": "mod:name",
+    "en": "The id of the gesture. A wheel and a script call it by this.",
+    "es": "El id del gesto. Una rueda y un script lo llaman con él."
+   },
+   "name": {
+    "values": "text key",
+    "en": "Its name. A key of i18n/en.json. Always needed.",
+    "es": "Su nombre. Una clave de i18n/en.json. Siempre hace falta."
+   },
+   "text": {
+    "values": "text key",
+    "en": "A sentence about it, shown in the lists.",
+    "es": "Una frase sobre él, que se lee en las listas."
+   },
+   "category": {
+    "values": "greeting, social, ritual, celebration, mood, dance, cosmetic",
+    "en": "Where the lists put it.",
+    "es": "Dónde lo ponen las listas."
+   },
+   "icon": {
+    "values": "a sign of the wheels, or ui/images/name.png, 128 bytes",
+    "en": "Its picture on a wheel.",
+    "es": "Su imagen en una rueda."
+   },
+   "animation": {
+    "values": "animations/name.glb, 128 bytes",
+    "en": "The GLB of the pack that holds the animation. Always needed.",
+    "es": "El GLB del paquete que contiene la animación. Siempre hace falta."
+   },
+   "clip": {
+    "values": "text, 64 bytes",
+    "en": "Which animation of the file. Without it, the only one the file has.",
+    "es": "Qué animación del archivo. Sin él, la única que tenga el archivo."
+   },
+   "duration": {
+    "values": "0.3 to 60 s",
+    "en": "Seconds it lasts. Without it, as long as the animation.",
+    "es": "Segundos que dura. Sin él, lo que dure la animación."
+   },
+   "loop": {
+    "values": "true, false",
+    "en": "The animation is repeated: for duration, or until the player ends it when there is none.",
+    "es": "La animación se repite: durante duration o, si no lo hay, hasta que el jugador la termina."
+   },
+   "loop_from": {
+    "values": "0 to 60 s",
+    "en": "With loop_to: only this stretch is repeated. What is before it leads in and what is after it leads out.",
+    "es": "Con loop_to: solo se repite este tramo. Lo anterior sirve de entrada y lo posterior de salida."
+   },
+   "loop_to": {
+    "values": "0.1 to 60 s",
+    "en": "Where that stretch ends, in seconds of the animation.",
+    "es": "Dónde acaba ese tramo, en segundos de la animación."
+   },
+   "layer": {
+    "values": "body, upper, arms, left_arm, right_arm, head",
+    "en": "The part of the body it takes. Only body needs the feet on the ground; the others can be made while walking.",
+    "es": "La parte del cuerpo que ocupa. Solo body necesita los pies en el suelo; las demás pueden hacerse andando."
+   },
+   "bones[]": {
+    "values": "list of bones, 65 at most",
+    "en": "Only these bones of that part.",
+    "es": "Solo estos huesos de esa parte."
+   },
+   "intensity": {
+    "values": "0.1 to 1",
+    "en": "How much of the animation shows over the pose beneath.",
+    "es": "Cuánto de la animación se ve sobre la postura que hay debajo."
+   },
+   "priority": {
+    "values": "0 to 9",
+    "en": "A gesture that plays is not replaced by one of a lower number.",
+    "es": "Un gesto en marcha no lo sustituye otro de número menor."
+   },
+   "blend_in": {
+    "values": "0.05 to 2 s",
+    "en": "Seconds to come in.",
+    "es": "Segundos que tarda en entrar."
+   },
+   "blend_out": {
+    "values": "0.05 to 2 s",
+    "en": "Seconds to go out.",
+    "es": "Segundos que tarda en salir."
+   },
+   "cancel_on_move": {
+    "values": "true, false",
+    "en": "Walking ends it. One of the whole body always ends.",
+    "es": "Andar lo termina. Uno de cuerpo entero termina siempre."
+   },
+   "cancel_on_damage": {
+    "values": "true, false",
+    "en": "A blow ends it.",
+    "es": "Un golpe lo termina."
+   },
+   "allow_in_combat": {
+    "values": "true, false",
+    "en": "It may be begun just after a blow, given or taken.",
+    "es": "Puede empezarse justo después de un golpe, dado o recibido."
+   },
+   "hands": {
+    "values": "any, free",
+    "en": "free: nothing may be in the hand.",
+    "es": "free: no puede haber nada en la mano."
+   },
+   "needs": {
+    "values": "item id",
+    "en": "An item that must be carried.",
+    "es": "Un objeto que hay que llevar encima."
+   },
+   "time": {
+    "values": "any, day, night",
+    "en": "When it can be made.",
+    "es": "Cuándo puede hacerse."
+   },
+   "prop": {
+    "values": "item id",
+    "en": "An item seen in the hand meanwhile. None is made or used.",
+    "es": "Un objeto que se ve en la mano mientras dura. No se crea ni se gasta ninguno."
+   },
+   "sound": {
+    "values": "sounds/name.ogg, 128 bytes",
+    "en": "A sound of the pack, heard where the player stands.",
+    "es": "Un sonido del paquete, que se oye donde está el jugador."
+   },
+   "effect": {
+    "values": "none, dust, leaves",
+    "en": "A small effect of the game's own as it begins.",
+    "es": "Un pequeño efecto del propio juego al empezar."
+   },
+   "like": {
+    "values": "wave, point, nod, shake, stretch, dance",
+    "en": "What a player without this pack sees. Without it, the game chooses by the layer.",
+    "es": "Lo que ve un jugador sin este paquete. Sin él, el juego elige según la capa."
+   },
+   "together": {
+    "values": "true, false",
+    "en": "Two players make it: one offers it, the other takes it, and both begin at once.",
+    "es": "Lo hacen dos jugadores: uno lo ofrece, el otro lo acepta y los dos empiezan a la vez."
+   },
+   "apart": {
+    "values": "0.4 to 2 m",
+    "en": "With together: metres between the two, middle to middle. Without it, 1.",
+    "es": "Con together: metros entre los dos, de centro a centro. Sin él, 1."
+   },
+   "partner_clip": {
+    "values": "text, 64 bytes",
+    "en": "With together: the animation of the one who takes it, in the same file and as long. Without it, the same as the other's.",
+    "es": "Con together: la animación de quien lo acepta, en el mismo archivo e igual de larga. Sin él, la misma que la del otro."
+   }
+  }
+ }
+}

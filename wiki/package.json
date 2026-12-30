@@ -11,7 +11,7 @@
     "dev": "astro dev",
     "build": "astro build && node --no-warnings scripts/after-build.mjs",
     "preview": "node scripts/serve.mjs",
-    "check": "astro check && node --no-warnings --test 'tests/*.test.ts' && node --no-warnings scripts/check-examples.mjs && node --no-warnings scripts/check-snippets.mjs && node --no-warnings scripts/coverage.mjs",
+    "check": "astro check && node --no-warnings --test 'tests/*.test.ts' && node --no-warnings scripts/check-examples.mjs && node --no-warnings scripts/check-snippets.mjs && node --no-warnings scripts/check-interface.mjs && node --no-warnings scripts/coverage.mjs",
     "links": "node scripts/links.mjs",
     "verify": "npm run check && npm run build && npm run links",
     "send": "node scripts/send.mjs"

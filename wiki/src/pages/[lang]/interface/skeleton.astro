@@ -1,0 +1,137 @@
+---
+// The bones of the player's model, the layers of a gesture that move each, and what an animation may do.
+import Code from "../../../components/Code.astro";
+import Base from "../../../layouts/Base.astro";
+import { type Lang, LANGS, meta } from "../../../lib/data.ts";
+import { page } from "../../../lib/routes.ts";
+import { pick } from "../../../lib/ui.ts";
+export const getStaticPaths = () => LANGS.map((lang) => ({ params: { lang }, props: { lang } }));
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const up = [{ href: page(lang, "interface"), text: pick(lang, "Interface", "Interfaz") }];
+import { boneDepth, layerName, ui } from "../../../lib/interface.ts";
+const bones = ui.skeleton.bones;
+const title = pick(lang, "Skeleton and animations", "Esqueleto y animaciones");
+const text = pick(
+  lang,
+  `The ${bones.length} bones of the player, which layer of a gesture moves each, and what the game asks of an animation made in Blender or Sculta.`,
+  `Los ${bones.length} huesos del jugador, qué capa de un gesto mueve cada uno, y lo que el juego pide a una animación hecha en Blender o Sculta.`,
+);
+const count = (id: string) => bones.filter((b) => b.layers.includes(id)).length;
+const turn = (name: string): number =>
+  /^(neck|Head|spine|clavicle)/.test(name) ? 85 : /^(foot|ball)/.test(name) ? 95 : /^hand/.test(name) ? 115 : /^(lowerarm|calf)/.test(name) ? 165 : 180;
+const check = "utmark-mod gestures validate-animation my_gestures/animations/gestures.glb\nutmark-mod validate my_gestures";
+const toc = [
+  { id: "model", text: pick(lang, "The model", "El modelo") },
+  { id: "layers", text: pick(lang, "Layers", "Capas") },
+  { id: "bones", text: pick(lang, "Every bone", "Todos los huesos") },
+  { id: "limits", text: pick(lang, "Limits of an animation", "Límites de una animación") },
+  { id: "blender", text: pick(lang, "From Blender or Sculta", "Desde Blender o Sculta") },
+  { id: "mistakes", text: pick(lang, "Common mistakes", "Errores habituales") },
+];
+---
+
+<Base lang={lang} path="interface/skeleton" title={title} text={text} shelf="ui" crumbs={up} toc={toc}>
+  <h1>{title}</h1>
+  <p class="lead">{text}</p>
+  <p class="note">{pick(lang, "The bones are read from the model that comes with Utmark ", "Los huesos se leen del modelo que viene con Utmark ")}{meta.game}.</p>
+  <section class="prose">
+    <h2 id="model">{pick(lang, "The model", "El modelo")}</h2>
+    <dl class="ledger">
+      <div><dt>{pick(lang, "File", "Archivo")}</dt><dd><code>content/core/models/avatar/avatar.glb</code>{pick(lang, ", in the folder of the installed game", ", en la carpeta del juego instalado")}</dd></div>
+      <div><dt>{pick(lang, "Licence", "Licencia")}</dt><dd>{pick(lang, "CC0 1.0. You may open it, pose it and share what you make on it.", "CC0 1.0. Puedes abrirlo, posarlo y compartir lo que hagas sobre él.")}</dd></div>
+      <div><dt>{pick(lang, "Format", "Formato")}</dt><dd>{pick(lang, "glTF 2.0 binary: metres, Y up. Blender turns it to its own Z up when it imports and back when it exports.", "glTF 2.0 binario: metros, Y hacia arriba. Blender lo gira a su Z hacia arriba al importar y lo devuelve al exportar.")}</dd></div>
+      <div><dt>{pick(lang, "Bones", "Huesos")}</dt><dd>{bones.length}{pick(lang, ", from root down. Sides end in _l and _r.", ", desde root hacia abajo. Los lados acaban en _l y _r.")}</dd></div>
+      <div><dt>{pick(lang, "Its own animations", "Sus animaciones")}</dt><dd>{ui.skeleton.clips.join(", ")}{pick(lang, ". They are the game's; a gesture brings its own.", ". Son del juego; un gesto trae las suyas.")}</dd></div>
+    </dl>
+    <p>{pick(lang, "It is the reference rig: an animation is held against these bones by name, and nothing is adapted from another skeleton.", "Es el esqueleto de referencia: una animación se compara con estos huesos por su nombre, y nada se adapta desde otro esqueleto.")}</p>
+  </section>
+  <section>
+    <h2 id="layers">{pick(lang, "Layers", "Capas")}</h2>
+    <p>{pick(lang, "The layer of a gesture says which bones its animation may move. What the animation does to any other bone is left out, and the pose beneath shows there: walking, standing, sitting.", "La capa de un gesto dice qué huesos puede mover su animación. Lo que la animación haga con cualquier otro hueso se descarta, y ahí se ve la postura de debajo: andar, estar de pie, estar sentado.")}</p>
+    <div class="scroll">
+      <table class="stack spec">
+        <thead>
+          <tr>
+            <th scope="col">layer</th>
+            <th scope="col">{pick(lang, "Part", "Parte")}</th>
+            <th scope="col">{pick(lang, "Bones", "Huesos")}</th>
+            <th scope="col">{pick(lang, "Which", "Cuáles")}</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row"><code>body</code></th><td>{layerName(lang, "body")}</td><td class="num">{count("body")}</td><td>{pick(lang, "All but root. The only layer that needs the feet on the ground, and the only one that may move the hips.", "Todos menos root. La única capa que necesita los pies en el suelo, y la única que puede desplazar la cadera.")}</td></tr>
+          <tr><th scope="row"><code>upper</code></th><td>{layerName(lang, "upper")}</td><td class="num">{count("upper")}</td><td>{pick(lang, "The spine, the neck, the head and both arms with their hands.", "La columna, el cuello, la cabeza y los dos brazos con sus manos.")}</td></tr>
+          <tr><th scope="row"><code>arms</code></th><td>{layerName(lang, "arms")}</td><td class="num">{count("arms")}</td><td>{pick(lang, "Both arms, from the collarbone to the fingers.", "Los dos brazos, de la clavícula a los dedos.")}</td></tr>
+          <tr><th scope="row"><code>left_arm</code></th><td>{layerName(lang, "left_arm")}</td><td class="num">{count("left_arm")}</td><td>{pick(lang, "The bones of the arm that end in _l.", "Los huesos del brazo que acaban en _l.")}</td></tr>
+          <tr><th scope="row"><code>right_arm</code></th><td>{layerName(lang, "right_arm")}</td><td class="num">{count("right_arm")}</td><td>{pick(lang, "The bones of the arm that end in _r.", "Los huesos del brazo que acaban en _r.")}</td></tr>
+          <tr><th scope="row"><code>head</code></th><td>{layerName(lang, "head")}</td><td class="num">{count("head")}</td><td>{pick(lang, "neck_01 and Head.", "neck_01 y Head.")}</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>{pick(lang, "With bones, a gesture keeps only some bones of its layer.", "Con bones, un gesto se queda solo con algunos huesos de su capa.")}</p>
+  </section>
+  <section>
+    <h2 id="bones">{pick(lang, "Every bone", "Todos los huesos")}</h2>
+    <div class="scroll">
+      <table class="stack spec">
+        <thead>
+          <tr>
+            <th scope="col">{pick(lang, "Bone", "Hueso")}</th>
+            <th scope="col">{pick(lang, "Hangs from", "Cuelga de")}</th>
+            <th scope="col">{pick(lang, "Layers that move it", "Capas que lo mueven")}</th>
+            <th scope="col">{pick(lang, "May turn from rest", "Puede girar desde el reposo")}</th>
+          </tr>
+        </thead>
+        <tbody>
+          {
+            bones.map((b) => (
+              <tr id={`bone-${b.name.toLowerCase().replace(/_/g, "-")}`}>
+                <th scope="row" style={`padding-inline-start: calc(var(--space-2, 0.5rem) + ${boneDepth(b) * 0.7}rem)`}><code>{b.name}</code></th>
+                <td>{b.parent ? <code>{b.parent}</code> : "—"}</td>
+                <td><small>{b.layers.length > 0 ? b.layers.join(", ") : pick(lang, "none: it stays where the game puts it", "ninguna: se queda donde lo pone el juego")}</small></td>
+                <td class="num">{b.name === "root" ? "—" : `${turn(b.name)}°`}</td>
+              </tr>
+            ))
+          }
+        </tbody>
+      </table>
+    </div>
+  </section>
+  <section class="prose">
+    <h2 id="limits">{pick(lang, "Limits of an animation", "Límites de una animación")}</h2>
+    <p>{pick(lang, "The game holds each animation against the model before it shows it. What does not fit is told with its bone, its second and by how much, and in the game the gesture is shown as its stand-in.", "El juego compara cada animación con el modelo antes de mostrarla. Lo que no encaja se dice con su hueso, su segundo y por cuánto, y en el juego el gesto se ve como su sustituto.")}</p>
+    <ul>
+      <li><b>{pick(lang, "Same rest.", "Mismo reposo.")}</b> {pick(lang, "The rest pose of the file must be the model's: within 1.5 cm, 2 degrees and 2 % of size for each bone.", "La postura de reposo del archivo debe ser la del modelo: con 1,5 cm, 2 grados y un 2 % de tamaño de margen por hueso.")}</li>
+      <li><b>{pick(lang, "Turning.", "Girar.")}</b> {pick(lang, "A bone turns from its rest no further than the table says: past that the skin folds into itself.", "Un hueso no gira desde su reposo más de lo que dice la tabla: más allá la piel se dobla sobre sí misma.")}</li>
+      <li><b>{pick(lang, "Moving.", "Desplazar.")}</b> {pick(lang, "Only pelvis may be moved, and only in the layer body: 0.6 m aside, 1 m down and 0.5 m up from rest. The turning of root is left out: turn pelvis instead.", "Solo pelvis puede desplazarse, y solo en la capa body: 0,6 m a un lado, 1 m hacia abajo y 0,5 m hacia arriba desde el reposo. El giro de root se descarta: gira pelvis.")}</li>
+      <li><b>{pick(lang, "Size.", "Tamaño.")}</b> {pick(lang, "Scaling a bone is always refused.", "Escalar un hueso se rechaza siempre.")}</li>
+      <li><b>{pick(lang, "The ground.", "El suelo.")}</b> {pick(lang, "In body, no joint goes more than 12 cm under the ground and the lowest one is never more than 45 cm above it.", "En body, ninguna articulación baja más de 12 cm bajo el suelo y la más baja nunca está a más de 45 cm sobre él.")}</li>
+      <li><b>{pick(lang, "Leaps.", "Saltos.")}</b> {pick(lang, "No joint travels more than 0.7 m in a thirtieth of a second.", "Ninguna articulación recorre más de 0,7 m en una treintava parte de segundo.")}</li>
+      <li><b>{pick(lang, "Length.", "Duración.")}</b> {pick(lang, "From 0.2 to 60 seconds, 3601 keys for a bone at most, in a file of 8 MB at most.", "De 0,2 a 60 segundos, 3601 claves por hueso como mucho, en un archivo de 8 MB como mucho.")}</li>
+      <li><b>{pick(lang, "Strangers.", "Extraños.")}</b> {pick(lang, "Nodes that are no bones of the player are left out, with a note.", "Los nodos que no son huesos del jugador se descartan, con un aviso.")}</li>
+    </ul>
+    <h2 id="blender">{pick(lang, "From Blender or Sculta", "Desde Blender o Sculta")}</h2>
+    <ol>
+      <li>{pick(lang, "Import avatar.glb as glTF 2.0. Do not rename, scale or re-rest the bones.", "Importa avatar.glb como glTF 2.0. No renombres, escales ni cambies el reposo de los huesos.")}</li>
+      <li>{pick(lang, "Delete the animations it brings, so that only yours travel.", "Borra las animaciones que trae, para que solo viajen las tuyas.")}</li>
+      <li>{pick(lang, "Pose and key the bones of the layer you chose. Begin and end near the standing pose: the game blends the way in and the way out.", "Posa y pon claves en los huesos de la capa elegida. Empieza y acaba cerca de la postura de pie: el juego funde la entrada y la salida.")}</li>
+      <li>{pick(lang, "Name each action as the clip of its gesture. One file may hold many.", "Da a cada acción el nombre del clip de su gesto. Un archivo puede contener muchas.")}</li>
+      <li>{pick(lang, "Delete the mesh and export glTF Binary (.glb) with the animations. Any tool that writes a GLB on these bones serves: the game reads the file, not the program.", "Borra la malla y exporta glTF Binary (.glb) con las animaciones. Sirve cualquier herramienta que escriba un GLB sobre estos huesos: el juego lee el archivo, no el programa.")}</li>
+    </ol>
+    <Code lang={lang} code={check} as="sh" plain />
+    <p>
+      {pick(lang, "Then look at it in Settings → Interface → Gesture viewer. Step by step: ", "Después míralo en Ajustes → Interfaz → Visor de gestos. Paso a paso: ")}<a href={page(lang, "tutorials/gestures")}>{pick(lang, "Your own gesture", "Tu propio gesto")}</a>.
+    </p>
+    <h2 id="mistakes">{pick(lang, "Common mistakes", "Errores habituales")}</h2>
+    <ul>
+      <li>{pick(lang, "An animation of another skeleton, such as Mixamo's: transfer it to these bones first.", "Una animación de otro esqueleto, como el de Mixamo: pásala antes a estos huesos.")}</li>
+      <li>{pick(lang, "Applying a scale or a rotation to the armature before exporting: the rest pose no longer matches.", "Aplicar una escala o una rotación al esqueleto antes de exportar: el reposo deja de coincidir.")}</li>
+      <li>{pick(lang, "Moving root, or moving a bone other than pelvis.", "Desplazar root, o desplazar un hueso que no sea pelvis.")}</li>
+      <li>{pick(lang, "Keys on bones outside the layer: they are left out, and the gesture looks smaller than in Blender.", "Claves en huesos fuera de la capa: se descartan, y el gesto se ve más pequeño que en Blender.")}</li>
+      <li>{pick(lang, "An animation that moves no bone of its layer: it is refused.", "Una animación que no mueve ningún hueso de su capa: se rechaza.")}</li>
+    </ul>
+  </section>
+</Base>

@@ -134,6 +134,14 @@
 .note.warn b:first-child {
   color: var(--ember);
 }
+/* A table of a reference: the id in the first cell, and under a cell the small print that belongs to it. */
+table.spec :is(td, th) > small {
+  display: block;
+  color: var(--ink-soft, inherit);
+}
+table.spec th[scope='row'] code {
+  white-space: nowrap;
+}
 @media (max-width: 700px) {
   table.stack thead {
     display: none;

@@ -637,6 +637,718 @@
    "es": "Brindar"
   }
  ],
+ "skeleton": {
+  "bones": [
+   {
+    "name": "root",
+    "parent": "",
+    "layers": []
+   },
+   {
+    "name": "pelvis",
+    "parent": "root",
+    "layers": [
+     "body"
+    ]
+   },
+   {
+    "name": "spine_01",
+    "parent": "pelvis",
+    "layers": [
+     "body",
+     "upper"
+    ]
+   },
+   {
+    "name": "spine_02",
+    "parent": "spine_01",
+    "layers": [
+     "body",
+     "upper"
+    ]
+   },
+   {
+    "name": "spine_03",
+    "parent": "spine_02",
+    "layers": [
+     "body",
+     "upper"
+    ]
+   },
+   {
+    "name": "clavicle_l",
+    "parent": "spine_03",
+    "layers": [
+     "body",
+     "upper",
+     "arms",
+     "left_arm"
+    ]
+   },
+   {
+    "name": "upperarm_l",
+    "parent": "clavicle_l",
+    "layers": [
+     "body",
+     "upper",
+     "arms",
+     "left_arm"
+    ]
+   },
+   {
+    "name": "lowerarm_l",
+    "parent": "upperarm_l",
+    "layers": [
+     "body",
+     "upper",
+     "arms",
+     "left_arm"
+    ]
+   },
+   {
+    "name": "hand_l",
+    "parent": "lowerarm_l",
+    "layers": [
+     "body",
+     "upper",
+     "arms",
+     "left_arm"
+    ]
+   },
+   {
+    "name": "index_01_l",
+    "parent": "hand_l",
+    "layers": [
+     "body",
+     "upper",
+     "arms",
+     "left_arm"
+    ]
+   },
+   {
+    "name": "index_02_l",
+    "parent": "index_01_l",
+    "layers": [
+     "body",
+     "upper",
+     "arms",
+     "left_arm"
+    ]
+   },
+   {
+    "name": "index_03_l",
+    "parent": "index_02_l",
+    "layers": [
+     "body",
+     "upper",
+     "arms",
+     "left_arm"
+    ]
+   },
+   {
+    "name": "index_04_leaf_l",
+    "parent": "index_03_l",
+    "layers": [
+     "body",
+     "upper",
+     "arms",
+     "left_arm"
+    ]
+   },
+   {
+    "name": "middle_01_l",
+    "parent": "hand_l",
+    "layers": [
+     "body",
+     "upper",
+     "arms",
+     "left_arm"
+    ]
+   },
+   {
+    "name": "middle_02_l",
+    "parent": "middle_01_l",
+    "layers": [
+     "body",
+     "upper",
+     "arms",
+     "left_arm"
+    ]
+   },
+   {
+    "name": "middle_03_l",
+    "parent": "middle_02_l",
+    "layers": [
+     "body",
+     "upper",
+     "arms",
+     "left_arm"
+    ]
+   },
+   {
+    "name": "middle_04_leaf_l",
+    "parent": "middle_03_l",
+    "layers": [
+     "body",
+     "upper",
+     "arms",
+     "left_arm"
+    ]
+   },
+   {
+    "name": "pinky_01_l",
+    "parent": "hand_l",
+    "layers": [
+     "body",
+     "upper",
+     "arms",
+     "left_arm"
+    ]
+   },
+   {
+    "name": "pinky_02_l",
+    "parent": "pinky_01_l",
+    "layers": [
+     "body",
+     "upper",
+     "arms",
+     "left_arm"
+    ]
+   },
+   {
+    "name": "pinky_03_l",
+    "parent": "pinky_02_l",
+    "layers": [
+     "body",
+     "upper",
+     "arms",
+     "left_arm"
+    ]
+   },
+   {
+    "name": "pinky_04_leaf_l",
+    "parent": "pinky_03_l",
+    "layers": [
+     "body",
+     "upper",
+     "arms",
+     "left_arm"
+    ]
+   },
+   {
+    "name": "ring_01_l",
+    "parent": "hand_l",
+    "layers": [
+     "body",
+     "upper",
+     "arms",
+     "left_arm"
+    ]
+   },
+   {
+    "name": "ring_02_l",
+    "parent": "ring_01_l",
+    "layers": [
+     "body",
+     "upper",
+     "arms",
+     "left_arm"
+    ]
+   },
+   {
+    "name": "ring_03_l",
+    "parent": "ring_02_l",
+    "layers": [
+     "body",
+     "upper",
+     "arms",
+     "left_arm"
+    ]
+   },
+   {
+    "name": "ring_04_leaf_l",
+    "parent": "ring_03_l",
+    "layers": [
+     "body",
+     "upper",
+     "arms",
+     "left_arm"
+    ]
+   },
+   {
+    "name": "thumb_01_l",
+    "parent": "hand_l",
+    "layers": [
+     "body",
+     "upper",
+     "arms",
+     "left_arm"
+    ]
+   },
+   {
+    "name": "thumb_02_l",
+    "parent": "thumb_01_l",
+    "layers": [
+     "body",
+     "upper",
+     "arms",
+     "left_arm"
+    ]
+   },
+   {
+    "name": "thumb_03_l",
+    "parent": "thumb_02_l",
+    "layers": [
+     "body",
+     "upper",
+     "arms",
+     "left_arm"
+    ]
+   },
+   {
+    "name": "thumb_04_leaf_l",
+    "parent": "thumb_03_l",
+    "layers": [
+     "body",
+     "upper",
+     "arms",
+     "left_arm"
+    ]
+   },
+   {
+    "name": "clavicle_r",
+    "parent": "spine_03",
+    "layers": [
+     "body",
+     "upper",
+     "arms",
+     "right_arm"
+    ]
+   },
+   {
+    "name": "upperarm_r",
+    "parent": "clavicle_r",
+    "layers": [
+     "body",
+     "upper",
+     "arms",
+     "right_arm"
+    ]
+   },
+   {
+    "name": "lowerarm_r",
+    "parent": "upperarm_r",
+    "layers": [
+     "body",
+     "upper",
+     "arms",
+     "right_arm"
+    ]
+   },
+   {
+    "name": "hand_r",
+    "parent": "lowerarm_r",
+    "layers": [
+     "body",
+     "upper",
+     "arms",
+     "right_arm"
+    ]
+   },
+   {
+    "name": "index_01_r",
+    "parent": "hand_r",
+    "layers": [
+     "body",
+     "upper",
+     "arms",
+     "right_arm"
+    ]
+   },
+   {
+    "name": "index_02_r",
+    "parent": "index_01_r",
+    "layers": [
+     "body",
+     "upper",
+     "arms",
+     "right_arm"
+    ]
+   },
+   {
+    "name": "index_03_r",
+    "parent": "index_02_r",
+    "layers": [
+     "body",
+     "upper",
+     "arms",
+     "right_arm"
+    ]
+   },
+   {
+    "name": "index_04_leaf_r",
+    "parent": "index_03_r",
+    "layers": [
+     "body",
+     "upper",
+     "arms",
+     "right_arm"
+    ]
+   },
+   {
+    "name": "middle_01_r",
+    "parent": "hand_r",
+    "layers": [
+     "body",
+     "upper",
+     "arms",
+     "right_arm"
+    ]
+   },
+   {
+    "name": "middle_02_r",
+    "parent": "middle_01_r",
+    "layers": [
+     "body",
+     "upper",
+     "arms",
+     "right_arm"
+    ]
+   },
+   {
+    "name": "middle_03_r",
+    "parent": "middle_02_r",
+    "layers": [
+     "body",
+     "upper",
+     "arms",
+     "right_arm"
+    ]
+   },
+   {
+    "name": "middle_04_leaf_r",
+    "parent": "middle_03_r",
+    "layers": [
+     "body",
+     "upper",
+     "arms",
+     "right_arm"
+    ]
+   },
+   {
+    "name": "pinky_01_r",
+    "parent": "hand_r",
+    "layers": [
+     "body",
+     "upper",
+     "arms",
+     "right_arm"
+    ]
+   },
+   {
+    "name": "pinky_02_r",
+    "parent": "pinky_01_r",
+    "layers": [
+     "body",
+     "upper",
+     "arms",
+     "right_arm"
+    ]
+   },
+   {
+    "name": "pinky_03_r",
+    "parent": "pinky_02_r",
+    "layers": [
+     "body",
+     "upper",
+     "arms",
+     "right_arm"
+    ]
+   },
+   {
+    "name": "pinky_04_leaf_r",
+    "parent": "pinky_03_r",
+    "layers": [
+     "body",
+     "upper",
+     "arms",
+     "right_arm"
+    ]
+   },
+   {
+    "name": "ring_01_r",
+    "parent": "hand_r",
+    "layers": [
+     "body",
+     "upper",
+     "arms",
+     "right_arm"
+    ]
+   },
+   {
+    "name": "ring_02_r",
+    "parent": "ring_01_r",
+    "layers": [
+     "body",
+     "upper",
+     "arms",
+     "right_arm"
+    ]
+   },
+   {
+    "name": "ring_03_r",
+    "parent": "ring_02_r",
+    "layers": [
+     "body",
+     "upper",
+     "arms",
+     "right_arm"
+    ]
+   },
+   {
+    "name": "ring_04_leaf_r",
+    "parent": "ring_03_r",
+    "layers": [
+     "body",
+     "upper",
+     "arms",
+     "right_arm"
+    ]
+   },
+   {
+    "name": "thumb_01_r",
+    "parent": "hand_r",
+    "layers": [
+     "body",
+     "upper",
+     "arms",
+     "right_arm"
+    ]
+   },
+   {
+    "name": "thumb_02_r",
+    "parent": "thumb_01_r",
+    "layers": [
+     "body",
+     "upper",
+     "arms",
+     "right_arm"
+    ]
+   },
+   {
+    "name": "thumb_03_r",
+    "parent": "thumb_02_r",
+    "layers": [
+     "body",
+     "upper",
+     "arms",
+     "right_arm"
+    ]
+   },
+   {
+    "name": "thumb_04_leaf_r",
+    "parent": "thumb_03_r",
+    "layers": [
+     "body",
+     "upper",
+     "arms",
+     "right_arm"
+    ]
+   },
+   {
+    "name": "neck_01",
+    "parent": "spine_03",
+    "layers": [
+     "body",
+     "upper",
+     "head"
+    ]
+   },
+   {
+    "name": "Head",
+    "parent": "neck_01",
+    "layers": [
+     "body",
+     "upper",
+     "head"
+    ]
+   },
+   {
+    "name": "thigh_l",
+    "parent": "pelvis",
+    "layers": [
+     "body"
+    ]
+   },
+   {
+    "name": "calf_l",
+    "parent": "thigh_l",
+    "layers": [
+     "body"
+    ]
+   },
+   {
+    "name": "foot_l",
+    "parent": "calf_l",
+    "layers": [
+     "body"
+    ]
+   },
+   {
+    "name": "ball_l",
+    "parent": "foot_l",
+    "layers": [
+     "body"
+    ]
+   },
+   {
+    "name": "ball_leaf_l",
+    "parent": "ball_l",
+    "layers": [
+     "body"
+    ]
+   },
+   {
+    "name": "thigh_r",
+    "parent": "pelvis",
+    "layers": [
+     "body"
+    ]
+   },
+   {
+    "name": "calf_r",
+    "parent": "thigh_r",
+    "layers": [
+     "body"
+    ]
+   },
+   {
+    "name": "foot_r",
+    "parent": "calf_r",
+    "layers": [
+     "body"
+    ]
+   },
+   {
+    "name": "ball_r",
+    "parent": "foot_r",
+    "layers": [
+     "body"
+    ]
+   },
+   {
+    "name": "ball_leaf_r",
+    "parent": "ball_r",
+    "layers": [
+     "body"
+    ]
+   }
+  ],
+  "clips": [
+   "chop",
+   "fall",
+   "idle",
+   "jog",
+   "jump_land",
+   "jump_start",
+   "sprint",
+   "swim",
+   "swim_idle",
+   "walk"
+  ]
+ },
+ "wheels": [
+  {
+   "id": "core:gestures",
+   "en": "Gestures",
+   "es": "Gestos",
+   "key": "",
+   "pages": 1,
+   "from": [
+    "core:gestures"
+   ],
+   "wheels": [],
+   "actions": 0
+  },
+  {
+   "id": "core:orders",
+   "en": "Orders",
+   "es": "Órdenes",
+   "key": "",
+   "pages": 2,
+   "from": [
+    "core:orders",
+    "core:hand"
+   ],
+   "wheels": [],
+   "actions": 0
+  },
+  {
+   "id": "core:bag",
+   "en": "Bag",
+   "es": "Bolsa",
+   "key": "",
+   "pages": 3,
+   "from": [
+    "core:tools",
+    "core:food",
+    "core:clothes"
+   ],
+   "wheels": [],
+   "actions": 0
+  },
+  {
+   "id": "core:build",
+   "en": "Building",
+   "es": "Construir",
+   "key": "",
+   "pages": 12,
+   "from": [
+    "core:build.structure",
+    "core:build.walls",
+    "core:build.roofs",
+    "core:build.fire",
+    "core:build.metalwork",
+    "core:build.production",
+    "core:build.water",
+    "core:build.furniture",
+    "core:build.storage",
+    "core:build.agriculture",
+    "core:build.decoration",
+    "core:build.festive"
+   ],
+   "wheels": [],
+   "actions": 0
+  },
+  {
+   "id": "core:actions",
+   "en": "Actions",
+   "es": "Acciones",
+   "key": "",
+   "pages": 2,
+   "from": [],
+   "wheels": [],
+   "actions": 18
+  },
+  {
+   "id": "core:wheels",
+   "en": "Wheels",
+   "es": "Ruedas",
+   "key": "grave",
+   "pages": 2,
+   "from": [
+    "core:favourites"
+   ],
+   "wheels": [
+    "core:gestures",
+    "core:bag",
+    "core:build",
+    "core:orders",
+    "core:actions"
+   ],
+   "actions": 0
+  }
+ ],
  "tokens": [
   {
    "name": "color.text",
@@ -719,6 +1431,728 @@
    "what": "The letters of names and titles."
   }
  ],
+ "names": {
+  "parts": {
+   "core:hud.vitals": {
+    "en": "Health and needs",
+    "es": "Salud y necesidades"
+   },
+   "core:hud.health": {
+    "en": "Health",
+    "es": "Salud"
+   },
+   "core:hud.stamina": {
+    "en": "Stamina",
+    "es": "Aliento"
+   },
+   "core:hud.hunger": {
+    "en": "Food",
+    "es": "Sustento"
+   },
+   "core:hud.temperature": {
+    "en": "Warmth",
+    "es": "Calor"
+   },
+   "core:hud.thirst": {
+    "en": "Water",
+    "es": "Agua"
+   },
+   "core:hud.hotbar": {
+    "en": "Hotbar",
+    "es": "Barra rápida"
+   },
+   "core:hud.effects": {
+    "en": "Timed effects",
+    "es": "Efectos temporales"
+   },
+   "core:hud.compass": {
+    "en": "Compass",
+    "es": "Brújula"
+   },
+   "core:hud.minimap": {
+    "en": "Minimap",
+    "es": "Minimapa"
+   },
+   "core:hud.notifications": {
+    "en": "Notices",
+    "es": "Avisos"
+   },
+   "core:hud.pickups": {
+    "en": "Picked-up items",
+    "es": "Objetos recogidos"
+   },
+   "core:hud.quest_tracker": {
+    "en": "Tasks in progress",
+    "es": "Tareas en curso"
+   },
+   "core:hud.chat": {
+    "en": "Chat lines",
+    "es": "Líneas del chat"
+   },
+   "core:hud.now_playing": {
+    "en": "Music playing",
+    "es": "Música que suena"
+   }
+  },
+  "fields": {
+   "anchor": {
+    "en": "Holds on to",
+    "es": "Anclado a"
+   },
+   "x": {
+    "en": "Across",
+    "es": "Horizontal"
+   },
+   "y": {
+    "en": "Down",
+    "es": "Vertical"
+   },
+   "visible": {
+    "en": "Shown",
+    "es": "Visible"
+   },
+   "scale": {
+    "en": "Size",
+    "es": "Tamaño"
+   },
+   "width": {
+    "en": "Width",
+    "es": "Ancho"
+   },
+   "height": {
+    "en": "Height",
+    "es": "Alto"
+   },
+   "vertical": {
+    "en": "Upright",
+    "es": "En vertical"
+   },
+   "layer": {
+    "en": "Layer",
+    "es": "Capa"
+   },
+   "type": {
+    "en": "Shape",
+    "es": "Forma"
+   },
+   "binding": {
+    "en": "Shows",
+    "es": "Muestra"
+   },
+   "style.foreground": {
+    "en": "Fill",
+    "es": "Relleno"
+   },
+   "style.background": {
+    "en": "Empty part",
+    "es": "Parte vacía"
+   },
+   "style.warning": {
+    "en": "When low",
+    "es": "Al bajar"
+   },
+   "style.critical": {
+    "en": "When critical",
+    "es": "En estado crítico"
+   },
+   "style.thickness": {
+    "en": "Thickness",
+    "es": "Grosor"
+   },
+   "style.segments": {
+    "en": "Pieces",
+    "es": "Segmentos"
+   },
+   "style.start": {
+    "en": "Starts at",
+    "es": "Empieza en"
+   },
+   "style.sweep": {
+    "en": "Opening",
+    "es": "Apertura"
+   },
+   "style.rune": {
+    "en": "Rune",
+    "es": "Runa"
+   },
+   "style.icon": {
+    "en": "Icon",
+    "es": "Icono"
+   },
+   "style.label": {
+    "en": "Figure",
+    "es": "Cifra"
+   },
+   "style.label_size": {
+    "en": "Figure size",
+    "es": "Tamaño de cifra"
+   },
+   "style.alert": {
+    "en": "Mark when low",
+    "es": "Marca al bajar"
+   },
+   "opacity": {
+    "en": "Opacity",
+    "es": "Opacidad"
+   },
+   "panel.material": {
+    "en": "Material",
+    "es": "Material"
+   },
+   "panel.colour": {
+    "en": "Colour",
+    "es": "Color"
+   },
+   "panel.padding": {
+    "en": "Margin",
+    "es": "Margen"
+   },
+   "show.low": {
+    "en": "Only when low",
+    "es": "Solo si está bajo"
+   },
+   "show.changed": {
+    "en": "Only on a change",
+    "es": "Solo si cambia"
+   },
+   "show.combat": {
+    "en": "In combat",
+    "es": "En combate"
+   },
+   "show.building": {
+    "en": "While building",
+    "es": "Al construir"
+   },
+   "show.below": {
+    "en": "Low is under",
+    "es": "Bajo es menos de"
+   },
+   "show.for": {
+    "en": "Stays for",
+    "es": "Permanece"
+   },
+   "show.fade": {
+    "en": "Fades in",
+    "es": "Se desvanece en"
+   },
+   "transition": {
+    "en": "Smoothing",
+    "es": "Suavizado"
+   },
+   "theme": {
+    "en": "Theme",
+    "es": "Tema"
+   },
+   "tint.hue": {
+    "en": "Hue",
+    "es": "Tono"
+   },
+   "tint.strength": {
+    "en": "Strength",
+    "es": "Intensidad"
+   },
+   "tint.light": {
+    "en": "Light",
+    "es": "Luz"
+   },
+   "tint.alpha": {
+    "en": "Opacity",
+    "es": "Opacidad"
+   },
+   "tint.hex": {
+    "en": "Code",
+    "es": "Código"
+   },
+   "color.text": {
+    "en": "Text",
+    "es": "Texto"
+   },
+   "color.text.dim": {
+    "en": "Second lines",
+    "es": "Texto secundario"
+   },
+   "color.accent": {
+    "en": "Edges",
+    "es": "Bordes"
+   },
+   "color.highlight": {
+    "en": "Runes and counts",
+    "es": "Runas y cantidades"
+   },
+   "color.good": {
+    "en": "Good news",
+    "es": "Buenas noticias"
+   },
+   "color.warning": {
+    "en": "Warnings",
+    "es": "Advertencias"
+   },
+   "color.danger": {
+    "en": "Danger",
+    "es": "Peligro"
+   },
+   "color.panel": {
+    "en": "Card background",
+    "es": "Fondo de avisos"
+   },
+   "color.health": {
+    "en": "Health",
+    "es": "Salud"
+   },
+   "color.stamina": {
+    "en": "Stamina",
+    "es": "Aguante"
+   },
+   "color.hunger": {
+    "en": "Hunger",
+    "es": "Hambre"
+   },
+   "color.temperature": {
+    "en": "Warmth",
+    "es": "Calor corporal"
+   },
+   "color.thirst": {
+    "en": "Thirst",
+    "es": "Sed"
+   },
+   "color.gauge.track": {
+    "en": "Empty part",
+    "es": "Parte vacía"
+   },
+   "color.gauge.warning": {
+    "en": "When low",
+    "es": "Al bajar"
+   },
+   "color.gauge.critical": {
+    "en": "When critical",
+    "es": "En estado crítico"
+   },
+   "hud.scale": {
+    "en": "Everything's size",
+    "es": "Tamaño de todo"
+   },
+   "hud.opacity": {
+    "en": "Everything's opacity",
+    "es": "Opacidad de todo"
+   },
+   "font.text": {
+    "en": "Text letters",
+    "es": "Letra del texto"
+   },
+   "font.title": {
+    "en": "Title letters",
+    "es": "Letra de los títulos"
+   },
+   "screen.ground": {
+    "en": "Background",
+    "es": "Fondo"
+   },
+   "screen.line": {
+    "en": "Lines",
+    "es": "Líneas"
+   },
+   "screen.text": {
+    "en": "Text",
+    "es": "Texto"
+   },
+   "screen.dim": {
+    "en": "Quiet text",
+    "es": "Texto secundario"
+   },
+   "screen.accent": {
+    "en": "Accent",
+    "es": "Acento"
+   },
+   "screen.highlight": {
+    "en": "Chosen",
+    "es": "Elegido"
+   },
+   "screen.good": {
+    "en": "Good news",
+    "es": "Buenas noticias"
+   },
+   "screen.warning": {
+    "en": "Warning",
+    "es": "Aviso"
+   },
+   "screen.danger": {
+    "en": "Danger",
+    "es": "Peligro"
+   },
+   "screen.material": {
+    "en": "Panel material",
+    "es": "Material de los paneles"
+   },
+   "screen.font_text": {
+    "en": "Text letters",
+    "es": "Letra del texto"
+   },
+   "screen.font_title": {
+    "en": "Title letters",
+    "es": "Letra de los títulos"
+   },
+   "screen.radius": {
+    "en": "Rounded corners",
+    "es": "Esquinas redondeadas"
+   },
+   "screen.border": {
+    "en": "Border width",
+    "es": "Grosor del borde"
+   },
+   "calendar.layout": {
+    "en": "Layout",
+    "es": "Distribución"
+   },
+   "calendar.material": {
+    "en": "Wood of the staff",
+    "es": "Madera de la vara"
+   },
+   "calendar.day_shape": {
+    "en": "Shape of the days",
+    "es": "Forma de los días"
+   },
+   "calendar.anchor": {
+    "en": "Place",
+    "es": "Lugar"
+   },
+   "calendar.scale": {
+    "en": "Size",
+    "es": "Tamaño"
+   },
+   "calendar.season.var": {
+    "en": "Spring",
+    "es": "Primavera"
+   },
+   "calendar.season.sumar": {
+    "en": "Summer",
+    "es": "Verano"
+   },
+   "calendar.season.haust": {
+    "en": "Autumn",
+    "es": "Otoño"
+   },
+   "calendar.season.vetr": {
+    "en": "Winter",
+    "es": "Invierno"
+   },
+   "calendar.today": {
+    "en": "Today",
+    "es": "Hoy"
+   },
+   "calendar.festival": {
+    "en": "Festivals",
+    "es": "Festividades"
+   },
+   "calendar.chosen": {
+    "en": "Pointed at",
+    "es": "Señalado"
+   },
+   "calendar.guide": {
+    "en": "Advice for the season",
+    "es": "Consejos de la estación"
+   },
+   "calendar.norse": {
+    "en": "Norse names",
+    "es": "Nombres nórdicos"
+   },
+   "calendar.hint": {
+    "en": "Key to close",
+    "es": "Tecla para cerrar"
+   },
+   "calendar.transition": {
+    "en": "Time to appear",
+    "es": "Tiempo en aparecer"
+   },
+   "wheel.name": {
+    "en": "Name",
+    "es": "Nombre"
+   },
+   "wheel.icon": {
+    "en": "Icon",
+    "es": "Icono"
+   },
+   "wheel.on": {
+    "en": "In use",
+    "es": "En uso"
+   },
+   "wheel.key": {
+    "en": "Key",
+    "es": "Tecla"
+   },
+   "wheel.opens": {
+    "en": "It is open",
+    "es": "Se abre"
+   },
+   "wheel.confirms": {
+    "en": "It takes",
+    "es": "Se confirma"
+   },
+   "wheel.per_ring": {
+    "en": "Places per ring",
+    "es": "Sitios por anillo"
+   },
+   "wheel.rings": {
+    "en": "Rings",
+    "es": "Anillos"
+   },
+   "wheel.outer": {
+    "en": "Outer radius",
+    "es": "Radio exterior"
+   },
+   "wheel.inner": {
+    "en": "Inner radius",
+    "es": "Radio interior"
+   },
+   "wheel.gap": {
+    "en": "Gap",
+    "es": "Separación"
+   },
+   "wheel.turn": {
+    "en": "Turned",
+    "es": "Giro"
+   },
+   "wheel.dead": {
+    "en": "Dead zone",
+    "es": "Zona muerta"
+   },
+   "wheel.labels": {
+    "en": "Names",
+    "es": "Nombres"
+   },
+   "wheel.numbers": {
+    "en": "Numbers",
+    "es": "Números"
+   },
+   "sector.at": {
+    "en": "Place",
+    "es": "Sitio"
+   },
+   "sector.name": {
+    "en": "Name",
+    "es": "Nombre"
+   },
+   "sector.icon": {
+    "en": "Icon",
+    "es": "Icono"
+   },
+   "page.at": {
+    "en": "Page",
+    "es": "Página"
+   },
+   "page.name": {
+    "en": "Name",
+    "es": "Nombre"
+   }
+  },
+  "anchors": {
+   "top_left": {
+    "en": "Top left",
+    "es": "Arriba izq."
+   },
+   "top": {
+    "en": "Top",
+    "es": "Arriba"
+   },
+   "top_right": {
+    "en": "Top right",
+    "es": "Arriba dcha."
+   },
+   "left": {
+    "en": "Left",
+    "es": "Izquierda"
+   },
+   "center": {
+    "en": "Centre",
+    "es": "Centro"
+   },
+   "right": {
+    "en": "Right",
+    "es": "Derecha"
+   },
+   "bottom_left": {
+    "en": "Bottom left",
+    "es": "Abajo izq."
+   },
+   "bottom": {
+    "en": "Bottom",
+    "es": "Abajo"
+   },
+   "bottom_right": {
+    "en": "Bottom right",
+    "es": "Abajo dcha."
+   }
+  },
+  "types": {
+   "native": {
+    "en": "The game's",
+    "es": "La del juego"
+   },
+   "bar": {
+    "en": "Bar",
+    "es": "Barra"
+   },
+   "vertical_bar": {
+    "en": "Upright bar",
+    "es": "Barra vertical"
+   },
+   "ring": {
+    "en": "Ring",
+    "es": "Anillo"
+   },
+   "arc": {
+    "en": "Arc",
+    "es": "Arco"
+   },
+   "segments": {
+    "en": "Pieces",
+    "es": "Segmentos"
+   },
+   "rune": {
+    "en": "Rune",
+    "es": "Runa"
+   },
+   "text": {
+    "en": "Text",
+    "es": "Texto"
+   }
+  },
+  "labels": {
+   "none": {
+    "en": "None",
+    "es": "Ninguna"
+   },
+   "percent": {
+    "en": "Percent",
+    "es": "Porcentaje"
+   },
+   "value": {
+    "en": "Number",
+    "es": "Número"
+   }
+  },
+  "icons": {
+   "none": {
+    "en": "None",
+    "es": "Ninguno"
+   },
+   "health": {
+    "en": "Health",
+    "es": "Salud"
+   },
+   "stamina": {
+    "en": "Stamina",
+    "es": "Aguante"
+   },
+   "hunger": {
+    "en": "Food",
+    "es": "Comida"
+   },
+   "thirst": {
+    "en": "Water",
+    "es": "Agua"
+   },
+   "warmth": {
+    "en": "Fire",
+    "es": "Fuego"
+   },
+   "cold": {
+    "en": "Snow",
+    "es": "Nieve"
+   },
+   "sun": {
+    "en": "Sun",
+    "es": "Sol"
+   },
+   "moon": {
+    "en": "Moon",
+    "es": "Luna"
+   },
+   "time": {
+    "en": "Time",
+    "es": "Tiempo"
+   },
+   "stealth": {
+    "en": "Stealth",
+    "es": "Sigilo"
+   },
+   "combat": {
+    "en": "Combat",
+    "es": "Combate"
+   },
+   "building": {
+    "en": "Building",
+    "es": "Construcción"
+   },
+   "fishing": {
+    "en": "Fishing",
+    "es": "Pesca"
+   },
+   "strength": {
+    "en": "Strength",
+    "es": "Fuerza"
+   },
+   "runes": {
+    "en": "Runes",
+    "es": "Runas"
+   }
+  },
+  "materials": {
+   "none": {
+    "en": "None",
+    "es": "Ninguno"
+   },
+   "colour": {
+    "en": "Colour",
+    "es": "Color liso"
+   },
+   "charcoal": {
+    "en": "Charcoal",
+    "es": "Carbón"
+   },
+   "slate": {
+    "en": "Slate",
+    "es": "Pizarra"
+   },
+   "wood": {
+    "en": "Wood",
+    "es": "Madera"
+   },
+   "stone": {
+    "en": "Stone",
+    "es": "Piedra"
+   },
+   "iron": {
+    "en": "Iron",
+    "es": "Hierro"
+   },
+   "brass": {
+    "en": "Brass",
+    "es": "Latón"
+   },
+   "own": {
+    "en": "As in the game",
+    "es": "Como en el juego"
+   }
+  },
+  "fonts": {
+   "sans": {
+    "en": "Plain",
+    "es": "Sencilla"
+   },
+   "small_caps": {
+    "en": "Small capitals",
+    "es": "Versalitas"
+   },
+   "uncial": {
+    "en": "Uncial",
+    "es": "Uncial"
+   },
+   "own": {
+    "en": "As in the game",
+    "es": "Como en el juego"
+   }
+  }
+ },
  "schemas": {
   "theme": {
    "type": "object",
@@ -1288,6 +2722,205 @@
    },
    "$schema": "https://json-schema.org/draft/2020-12/schema",
    "title": "ui/wheels.json in a mod of Utmark"
+  },
+  "gesture": {
+   "type": "object",
+   "additionalProperties": false,
+   "properties": {
+    "id": {
+     "type": "string",
+     "pattern": "^[a-z0-9_]+:[a-z0-9_.]+$"
+    },
+    "name": {
+     "type": "string",
+     "pattern": "^[a-z0-9_]+:[a-z0-9_.]+$",
+     "description": "its name. A key of i18n/en.json"
+    },
+    "text": {
+     "type": "string",
+     "pattern": "^[a-z0-9_]+:[a-z0-9_.]+$",
+     "description": "a sentence about it. A key of i18n/en.json"
+    },
+    "category": {
+     "type": "string",
+     "enum": [
+      "greeting",
+      "social",
+      "ritual",
+      "celebration",
+      "mood",
+      "dance",
+      "cosmetic"
+     ],
+     "description": "where the lists put it"
+    },
+    "icon": {
+     "type": "string",
+     "maxLength": 128,
+     "description": "a sign of the wheels, or a picture of the pack: ui/images/pray.png"
+    },
+    "animation": {
+     "type": "string",
+     "maxLength": 128,
+     "description": "a GLB of the pack: animations/pray.glb"
+    },
+    "clip": {
+     "type": "string",
+     "maxLength": 64,
+     "description": "which animation of the file (none: its only one)"
+    },
+    "duration": {
+     "type": "number",
+     "minimum": 0.3,
+     "maximum": 60,
+     "description": "seconds it lasts (none: as long as the animation)"
+    },
+    "loop": {
+     "type": "boolean",
+     "description": "the animation is repeated: for `duration`, or until the player ends it when there is none"
+    },
+    "loop_from": {
+     "type": "number",
+     "minimum": 0,
+     "maximum": 60,
+     "description": "with loop_to: only this stretch of the animation is repeated; what is before it leads in, what is after it leads out"
+    },
+    "loop_to": {
+     "type": "number",
+     "minimum": 0.1,
+     "maximum": 60,
+     "description": "where that stretch ends, in seconds of the animation"
+    },
+    "layer": {
+     "type": "string",
+     "enum": [
+      "body",
+      "upper",
+      "arms",
+      "left_arm",
+      "right_arm",
+      "head"
+     ],
+     "description": "the part of the body it takes; only body needs the feet on the ground"
+    },
+    "bones": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     },
+     "maxItems": 65,
+     "description": "only these bones of that part"
+    },
+    "intensity": {
+     "type": "number",
+     "minimum": 0.1,
+     "maximum": 1,
+     "description": "how much of the animation shows over the pose beneath"
+    },
+    "priority": {
+     "type": "integer",
+     "minimum": 0,
+     "maximum": 9,
+     "description": "one that plays is not replaced by one of a lower number"
+    },
+    "blend_in": {
+     "type": "number",
+     "minimum": 0.05,
+     "maximum": 2,
+     "description": "seconds to come in"
+    },
+    "blend_out": {
+     "type": "number",
+     "minimum": 0.05,
+     "maximum": 2,
+     "description": "seconds to go out"
+    },
+    "cancel_on_move": {
+     "type": "boolean",
+     "description": "walking ends it; one of the whole body always ends"
+    },
+    "cancel_on_damage": {
+     "type": "boolean",
+     "description": "a blow ends it"
+    },
+    "allow_in_combat": {
+     "type": "boolean",
+     "description": "it may be begun just after a blow, given or taken"
+    },
+    "hands": {
+     "type": "string",
+     "enum": [
+      "any",
+      "free"
+     ],
+     "description": "free: nothing may be in the hand"
+    },
+    "needs": {
+     "type": "string",
+     "pattern": "^[a-z0-9_]+:[a-z0-9_.]+$",
+     "description": "an item that must be carried. The id of a core:item"
+    },
+    "time": {
+     "type": "string",
+     "enum": [
+      "any",
+      "day",
+      "night"
+     ],
+     "description": "when it can be made"
+    },
+    "prop": {
+     "type": "string",
+     "pattern": "^[a-z0-9_]+:[a-z0-9_.]+$",
+     "description": "an item seen in the hand meanwhile; none is made or used. The id of a core:item"
+    },
+    "sound": {
+     "type": "string",
+     "maxLength": 128,
+     "description": "a sound of the pack, heard where the player stands: sounds/pray.ogg"
+    },
+    "effect": {
+     "type": "string",
+     "enum": [
+      "none",
+      "dust",
+      "leaves"
+     ],
+     "description": "a small effect of the game's own as it begins"
+    },
+    "like": {
+     "type": "string",
+     "enum": [
+      "wave",
+      "point",
+      "nod",
+      "shake",
+      "stretch",
+      "dance"
+     ],
+     "description": "what a player without this pack sees (none: by the layer)"
+    },
+    "together": {
+     "type": "boolean",
+     "description": "two players make it: one offers it, the other takes it, and both begin at once"
+    },
+    "apart": {
+     "type": "number",
+     "minimum": 0.4,
+     "maximum": 2,
+     "description": "with together: metres between the two, middle to middle (none: 1)"
+    },
+    "partner_clip": {
+     "type": "string",
+     "maxLength": 64,
+     "description": "with together: the animation of the one who takes it, in the same file and as long (none: the same as the other's)"
+    }
+   },
+   "required": [
+    "id",
+    "name",
+    "animation"
+   ]
   }
  }
 }

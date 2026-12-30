@@ -1,0 +1,132 @@
+---
+// Every part of the interface a theme may change, from the game's own list.
+import Code from '../../../components/Code.astro';
+import Base from '../../../layouts/Base.astro';
+import { type Lang, LANGS, meta } from '../../../lib/data.ts';
+import { bindingText, example, mayText, partName, partSlug, partText, ui, word } from '../../../lib/interface.ts';
+import { page } from '../../../lib/routes.ts';
+import { pick } from '../../../lib/ui.ts';
+export const getStaticPaths = () => LANGS.map((lang) => ({ params: { lang }, props: { lang } }));
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const title = pick(lang, 'Parts of the interface', 'Piezas de la interfaz');
+const text = pick(
+  lang,
+  `The ${ui.components.length} parts of the HUD that a theme, a profile or the player may move, resize, hide or redraw, as the game lists them.`,
+  `Las ${ui.components.length} piezas del HUD que un tema, un perfil o el jugador pueden mover, cambiar de tamaño, ocultar o redibujar, tal como las enumera el juego.`,
+);
+const shown = (name: string) => ui.bindings.find((b) => b.name === name);
+const dp = (n: number): string => `${n < 0 ? '−' : ''}${Math.abs(n)}`;
+const size = ([w, h]: [number, number]): string => (h === 0 ? pick(lang, `${w} dp wide, as tall as what it holds`, `${w} dp de ancho, tan alta como lo que contiene`) : `${w} × ${h} dp`);
+---
+
+<Base
+  lang={lang}
+  path="interface/components"
+  title={title}
+  text={text}
+  shelf="ui"
+  crumbs={[{ href: page(lang, 'interface'), text: pick(lang, 'Interface', 'Interfaz') }]}
+  toc={[{ id: 'all', text: pick(lang, 'All the parts', 'Todas las piezas') }, ...ui.components.map((p) => ({ id: partSlug(p.id), text: partName(lang, p), depth: 3 })), { id: 'own', text: pick(lang, 'A part of your own', 'Una pieza propia') }]}
+>
+  <h1>{title}</h1>
+  <p class="lead">{text}</p>
+  <p class="note">
+    {
+      pick(
+        lang,
+        'This list is written by the game itself (utmark-mod ui list-components) for Utmark ',
+        'Esta lista la escribe el propio juego (utmark-mod ui list-components) para Utmark ',
+      )
+    }{meta.game}. {pick(lang, 'All of them belong to the screen of play, the HUD. Measures are in dp: points of the screen that do not change with its resolution.', 'Todas pertenecen a la pantalla de juego, el HUD. Las medidas van en dp: puntos de pantalla que no cambian con su resolución.')}
+  </p>
+  <section>
+    <h2 id="all">{pick(lang, 'All the parts', 'Todas las piezas')}</h2>
+    <div class="scroll">
+      <table class="stack spec">
+        <thead>
+          <tr>
+            <th scope="col">{pick(lang, 'Part', 'Pieza')}</th>
+            <th scope="col">{pick(lang, 'Where the game puts it', 'Dónde la pone el juego')}</th>
+            <th scope="col">{pick(lang, 'What may be changed', 'Qué se puede cambiar')}</th>
+          </tr>
+        </thead>
+        <tbody>
+          {
+            ui.components.map((p) => (
+              <tr>
+                <th scope="row">
+                  <a href={`#${partSlug(p.id)}`}>{partName(lang, p)}</a>
+                  <small><code>{p.id}</code></small>
+                </th>
+                <td>
+                  {word(lang, 'anchors', p.anchor)}
+                  <small class="num">{dp(p.offset[0])}, {dp(p.offset[1])} dp</small>
+                </td>
+                <td>{p.may.map((m) => <><code>{m}</code>{' '}</>)}</td>
+              </tr>
+            ))
+          }
+        </tbody>
+      </table>
+    </div>
+    <p class="prose">
+      {
+        pick(
+          lang,
+          'Each word of the last column opens some fields of a part: a field outside them is left out and the game says where.',
+          'Cada palabra de la última columna abre unos campos de la pieza: un campo fuera de ellos se descarta y el juego dice dónde.',
+        )
+      }
+    </p>
+    <ul>
+      {[...new Set(ui.components.flatMap((p) => p.may))].map((m) => <li><code>{m}</code>: {mayText(lang, m)}</li>)}
+    </ul>
+    {
+      ui.components.map((p) => {
+        const b = shown(p.binding);
+        return (
+          <section>
+            <h3 id={partSlug(p.id)}>{partName(lang, p)}</h3>
+            <p>{partText(lang, p)}</p>
+            <dl class="ledger">
+              <div><dt>Id</dt>
+              <dd><code>{p.id}</code></dd></div>
+              <div><dt>{pick(lang, 'Screen', 'Pantalla')}</dt>
+              <dd>{pick(lang, 'Play (HUD)', 'Juego (HUD)')}</dd></div>
+              <div><dt>{pick(lang, 'Holds on to', 'Anclada a')}</dt>
+              <dd><code>{p.anchor}</code> ({word(lang, 'anchors', p.anchor)}), {pick(lang, 'offset', 'desplazada')} [{dp(p.offset[0])}, {dp(p.offset[1])}] dp</dd></div>
+              <div><dt>{pick(lang, 'Size', 'Tamaño')}</dt>
+              <dd>{size(p.size)}</dd></div>
+              <div><dt>{pick(lang, 'Shows', 'Muestra')}</dt>
+              <dd>{b ? <><a href={`${page(lang, 'interface/bindings')}#${b.name.replace(/\./g, '-')}`}><code>{b.name}</code></a>: {bindingText(lang, b)}</> : pick(lang, 'Nothing a theme can point elsewhere: the game fills it.', 'Nada que un tema pueda redirigir: la rellena el juego.')}</dd></div>
+              <div><dt>{pick(lang, 'May be changed', 'Se puede cambiar')}</dt>
+              <dd>{p.may.map((m) => mayText(lang, m)).join(', ')}</dd></div>
+              <div><dt>{pick(lang, 'Since', 'Desde')}</dt>
+              <dd>{pick(lang, 'Theme schema 1', 'Esquema de temas 1')}</dd></div>
+            </dl>
+            <h4>{pick(lang, 'The least', 'Lo mínimo')}</h4>
+            <Code lang={lang} code={example(p.id, 'minimal')} as="json" file="ui/theme.json" mark={[7]} />
+            <h4>{pick(lang, 'With more', 'Con más')}</h4>
+            <Code lang={lang} code={example(p.id, 'advanced')} as="json" file="ui/theme.json" mark={[7]} />
+          </section>
+        );
+      })
+    }
+  </section>
+  <section>
+    <h2 id="own">{pick(lang, 'A part of your own', 'Una pieza propia')}</h2>
+    <p>
+      {
+        pick(
+          lang,
+          'A theme may add up to 32 gauges of its own. Give target an id of your mod, a type and a binding; the rest is as in a part of the game. A theme holds 128 parts at most.',
+          'Un tema puede añadir hasta 32 indicadores propios. Dale a target un id de tu mod, un type y un binding; lo demás es como en una pieza del juego. Un tema admite 128 piezas como mucho.',
+        )
+      }
+    </p>
+    <Code lang={lang} code={example('my_mod:breath', 'minimal')} as="json" file="ui/theme.json" mark={[7]} />
+  </section>
+</Base>

@@ -1,0 +1,129 @@
+---
+// The gestures a wheel or a script may ask for, apart from the animations the game keeps for itself, and every field of a gesture.
+import Code from "../../../components/Code.astro";
+import FieldRows from "../../../components/FieldRows.astro";
+import Base from "../../../layouts/Base.astro";
+import { type Lang, LANGS, meta } from "../../../lib/data.ts";
+import { page } from "../../../lib/routes.ts";
+import { pick } from "../../../lib/ui.ts";
+export const getStaticPaths = () => LANGS.map((lang) => ({ params: { lang }, props: { lang } }));
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const up = [{ href: page(lang, "interface"), text: pick(lang, "Interface", "Interfaz") }];
+import { engineGestures, fields, type Gesture, lasts, layer, publicGestures } from "../../../lib/interface.ts";
+const title = pick(lang, "Gesture reference", "Referencia de gestos");
+const open = publicGestures();
+const kept = engineGestures();
+const text = pick(
+  lang,
+  `The ${open.length} gestures of the game that a wheel, a key or a script may ask for, the ${kept.length} animations the game keeps for itself, and every field of a gesture of your own.`,
+  `Los ${open.length} gestos del juego que puede pedir una rueda, una tecla o un script, las ${kept.length} animaciones que el juego se reserva, y todos los campos de un gesto propio.`,
+);
+const sample = '{\n  "core:gesture": [\n    { "id": "my_gestures:bow", "name": "my_gestures:gesture.bow.name", "text": "my_gestures:gesture.bow.text", "category": "greeting",\n      "animation": "animations/gestures.glb", "clip": "bow", "layer": "upper", "like": "nod" }\n  ]\n}';
+const two = '{ "id": "my_gestures:embrace", "name": "my_gestures:gesture.embrace.name", "category": "greeting",\n  "animation": "animations/gestures.glb", "clip": "embrace_a", "partner_clip": "embrace_b",\n  "layer": "body", "together": true, "apart": 0.6, "like": "nod" }';
+const lua = 'utmark.gestures.play("core:gesture.wave")';
+const rows = (list: Gesture[]) => list.map((g) => ({ g, name: g[lang] ?? "" }));
+const toc = [
+  { id: "public", text: pick(lang, "Public gestures", "Gestos públicos") },
+  { id: "engine", text: pick(lang, "Kept by the game", "Reservadas al juego") },
+  { id: "own", text: pick(lang, "A gesture of your own", "Un gesto propio") },
+  { id: "fields", text: pick(lang, "Every field", "Todos los campos") },
+  { id: "two", text: pick(lang, "A gesture for two", "Un gesto entre dos") },
+  { id: "company", text: pick(lang, "In company", "En compañía") },
+  { id: "limits", text: pick(lang, "Limits", "Límites") },
+];
+---
+
+<Base lang={lang} path="interface/gestures" title={title} text={text} shelf="ui" crumbs={up} toc={toc}>
+  <h1>{title}</h1>
+  <p class="lead">{text}</p>
+  <p class="note">{pick(lang, "Both lists are written by the game itself (utmark-mod gestures list) for Utmark ", "Las dos listas las escribe el propio juego (utmark-mod gestures list) para Utmark ")}{meta.game}.</p>
+  <section>
+    <h2 id="public">{pick(lang, "Public gestures", "Gestos públicos")}</h2>
+    <p>{pick(lang, "A wheel names them in a sector, the player gives them a key, and a client script asks for them with utmark.gestures.play.", "Una rueda los nombra en un sector, el jugador les pone una tecla, y un script de cliente los pide con utmark.gestures.play.")}</p>
+    <div class="scroll">
+      <table class="stack spec">
+        <thead>
+          <tr>
+            <th scope="col">Id</th>
+            <th scope="col">{pick(lang, "Name", "Nombre")}</th>
+            <th scope="col">{pick(lang, "Takes", "Ocupa")}</th>
+            <th scope="col">{pick(lang, "Lasts", "Dura")}</th>
+          </tr>
+        </thead>
+        <tbody>
+          {
+            rows(open).map(({ g, name }) => (
+              <tr id={g.id.replace(/[:.]/g, "-")}>
+                <th scope="row"><code>{g.id}</code></th>
+                <td>{name}</td>
+                <td>{layer(lang, g)}</td>
+                <td>{lasts(lang, g)}</td>
+              </tr>
+            ))
+          }
+        </tbody>
+      </table>
+    </div>
+    <p>{pick(lang, "The gestures of the mods you have installed are public too, under the id their mod gives them. utmark-mod gestures list --mod FOLDER prints those of a folder.", "Los gestos de los mods que tengas instalados también son públicos, con el id que les dé su mod. utmark-mod gestures list --mod CARPETA escribe los de una carpeta.")}</p>
+  </section>
+  <section>
+    <h2 id="engine">{pick(lang, "Kept by the game", "Reservadas al juego")}</h2>
+    <p>{pick(lang, "These animations belong to something the player does: butchering, casting a line, lifting a stone, wrestling. The game plays them when that happens. No wheel offers them, no script may ask for them, and a mod cannot stand in for one of them with like.", "Estas animaciones pertenecen a algo que el jugador hace: despiezar, lanzar el sedal, levantar una piedra, luchar. El juego las reproduce cuando eso ocurre. Ninguna rueda las ofrece, ningún script puede pedirlas, y un mod no puede tomar una como sustituta con like.")}</p>
+    <div class="scroll">
+      <table class="stack spec">
+        <thead>
+          <tr>
+            <th scope="col">Id</th>
+            <th scope="col">{pick(lang, "Takes", "Ocupa")}</th>
+            <th scope="col">{pick(lang, "Lasts", "Dura")}</th>
+          </tr>
+        </thead>
+        <tbody>
+          {
+            kept.map((g) => (
+              <tr>
+                <th scope="row"><code>{g.id}</code></th>
+                <td>{layer(lang, g)}</td>
+                <td>{lasts(lang, g)}</td>
+              </tr>
+            ))
+          }
+        </tbody>
+      </table>
+    </div>
+  </section>
+  <section class="prose">
+    <h2 id="own">{pick(lang, "A gesture of your own", "Un gesto propio")}</h2>
+    <p>{pick(lang, "A gesture is a line of data/gestures.json and an animation in a GLB, made on the bones of the player. utmark-mod create my_gestures --template gesture-pack writes this, with an animation that already fits:", "Un gesto es una línea de data/gestures.json y una animación en un GLB, hecha sobre los huesos del jugador. utmark-mod create my_gestures --template gesture-pack escribe esto, con una animación que ya encaja:")}</p>
+    <Code lang={lang} code={sample} as="json" file="data/gestures.json" plain />
+    <p>
+      {pick(lang, "The tutorial ", "El tutorial ")}<a href={page(lang, "tutorials/gestures")}>{pick(lang, "Your own gesture", "Tu propio gesto")}</a>{pick(lang, " goes through it step by step, and ", " lo recorre paso a paso, y ")}<a href={page(lang, "interface/skeleton")}>{pick(lang, "the skeleton", "el esqueleto")}</a>{pick(lang, " names every bone.", " nombra cada hueso.")}
+    </p>
+  </section>
+  <section>
+    <h2 id="fields">{pick(lang, "Every field", "Todos los campos")}</h2>
+    <FieldRows lang={lang} rows={fields("gesture")} />
+  </section>
+  <section class="prose">
+    <h2 id="two">{pick(lang, "A gesture for two", "Un gesto entre dos")}</h2>
+    <p>{pick(lang, "With together, one player offers the gesture and another, standing near, takes it or lets it pass. Nothing plays before both have said so, and nobody is moved: the two step into place themselves, standing still, facing each other, at about the distance apart says. Then the gesture begins for both at once, and when it ends for one it ends for both. The one who takes it plays partner_clip, which must be in the same file and last as long.", "Con together, un jugador ofrece el gesto y otro, que esté cerca, lo acepta o lo deja pasar. Nada empieza antes de que los dos lo hayan dicho, y a nadie se le mueve: los dos se colocan por sí mismos, quietos, mirándose, más o menos a la distancia que diga apart. Entonces el gesto empieza para los dos a la vez, y cuando acaba para uno acaba para los dos. Quien lo acepta reproduce partner_clip, que debe estar en el mismo archivo y durar lo mismo.")}</p>
+    <p>{pick(lang, "An offer lapses after 12 seconds, a player can turn every offer down in the settings, and a script needs the permission gestures.cooperative to offer one. Who lacks the mod is asked with the name of the stand-in, and sees the stand-in made by both.", "Una oferta caduca a los 12 segundos, un jugador puede rechazarlas todas desde los ajustes, y un script necesita el permiso gestures.cooperative para ofrecer uno. A quien no tenga el mod se le pregunta con el nombre del sustituto, y ve a los dos hacer el sustituto.")}</p>
+    <Code lang={lang} code={two} as="json" file="data/gestures.json" plain />
+    <h2 id="company">{pick(lang, "In company", "En compañía")}</h2>
+    <ul>
+      <li>{pick(lang, "A pack of gestures says \"affects\": [\"presentation\"] in pack.json. Nobody else needs it to play together.", "Un paquete de gestos dice \"affects\": [\"presentation\"] en pack.json. Nadie más lo necesita para jugar juntos.")}</li>
+      <li>{pick(lang, "Who has the pack sees your animation. Who does not sees the gesture of the game named in like.", "Quien tiene el paquete ve tu animación. Quien no lo tiene ve el gesto del juego que diga like.")}</li>
+      <li>{pick(lang, "A gesture is only seen. It moves nobody, does no damage, spends nothing, and cannot pass for a blow or a job.", "Un gesto solo se ve. No mueve a nadie, no hace daño, no gasta nada, y no puede pasar por un golpe ni por un trabajo.")}</li>
+    </ul>
+    <h2 id="limits">{pick(lang, "Limits", "Límites")}</h2>
+    <ul>
+      <li>{pick(lang, "64 gestures in a mod; a GLB of 8 MB at most; an animation of 0.2 to 60 seconds, with at most 3601 keys for a bone.", "64 gestos por mod; un GLB de 8 MB como mucho; una animación de 0,2 a 60 segundos, con 3601 claves por hueso como mucho.")}</li>
+      <li>{pick(lang, "From a client script: utmark.gestures.play, with the permission gestures.play. It asks as the wheel does: the rules and the server decide.", "Desde un script de cliente: utmark.gestures.play, con el permiso gestures.play. Pide como lo hace la rueda: deciden las reglas y el servidor.")} <a href={page(lang, "lua/functions")}>{pick(lang, "Functions", "Funciones")}</a></li>
+      <li>{pick(lang, "What the animation itself may do is told with the skeleton.", "Lo que puede hacer la animación en sí se cuenta con el esqueleto.")} <a href={page(lang, "interface/skeleton") + "#limits"}>{pick(lang, "Limits of an animation", "Límites de una animación")}</a></li>
+    </ul>
+    <Code lang={lang} code={lua} file="scripts/main.lua" />
+  </section>
+</Base>

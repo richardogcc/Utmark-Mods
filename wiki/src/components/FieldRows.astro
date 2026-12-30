@@ -1,0 +1,34 @@
+---
+// The fields of a file of the interface, as its schema names them, with what each takes and what it means.
+import type { Lang } from '../lib/data.ts';
+import { type Field, takes } from '../lib/interface.ts';
+import { pick, t } from '../lib/ui.ts';
+interface Props {
+  lang: Lang;
+  rows: Field[];
+}
+const { lang, rows } = Astro.props;
+---
+
+<div class="scroll">
+  <table class="stack spec">
+    <thead>
+      <tr>
+        <th scope="col">{t(lang, 'field')}</th>
+        <th scope="col">{pick(lang, 'What it takes', 'Qué admite')}</th>
+        <th scope="col">{t(lang, 'meaning')}</th>
+      </tr>
+    </thead>
+    <tbody>
+      {
+        rows.map((f) => (
+          <tr id={`field-${f.path.replace(/\[\]/g, '').replace(/\./g, '-')}`}>
+            <th scope="row" style={`padding-inline-start: calc(var(--space-2, 0.5rem) + ${f.depth * 1.1}rem)`}><code>{f.name}</code></th>
+            <td><small class="num">{takes(lang, f.values)}</small></td>
+            <td>{f.text[lang]}</td>
+          </tr>
+        ))
+      }
+    </tbody>
+  </table>
+</div>

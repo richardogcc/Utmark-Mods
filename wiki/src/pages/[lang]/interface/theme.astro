@@ -1,0 +1,118 @@
+---
+// Every field of ui/theme.json as its schema names it, and every token.
+import Code from "../../../components/Code.astro";
+import FieldRows from "../../../components/FieldRows.astro";
+import Base from "../../../layouts/Base.astro";
+import { type Lang, LANGS } from "../../../lib/data.ts";
+import { page } from "../../../lib/routes.ts";
+import { pick } from "../../../lib/ui.ts";
+export const getStaticPaths = () => LANGS.map((lang) => ({ params: { lang }, props: { lang } }));
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const up = [{ href: page(lang, "interface"), text: pick(lang, "Interface", "Interfaz") }];
+import { fields, tokenName, tokenText, ui } from "../../../lib/interface.ts";
+const title = pick(lang, "Theme reference", "Referencia de temas");
+const text = pick(lang, "Every field of ui/theme.json and every token, with what each one takes. The names come from the schema the game writes; a field that is not here is refused.", "Todos los campos de ui/theme.json y todos los tokens, con lo que admite cada uno. Los nombres salen del esquema que escribe el juego; un campo que no esté aquí se rechaza.");
+const rows = fields("theme");
+const top = rows.filter((f) => !f.path.startsWith("components[].") && !f.path.startsWith("screens[]."));
+const parts = rows.filter((f) => f.path.startsWith("components[].")).map((f) => ({ ...f, depth: f.depth - 1 }));
+const screens = rows.filter((f) => f.path.startsWith("screens[].")).map((f) => ({ ...f, depth: f.depth - 1 }));
+const takes = (name: string): string =>
+  name.startsWith("color.") ? "#rrggbb, #rrggbbaa" : name === "hud.scale" ? pick(lang, "0.5 to 2", "de 0,5 a 2") : name === "hud.opacity" ? pick(lang, "0.2 to 1", "de 0,2 a 1") : "sans, small_caps, uncial";
+const tree = "my_mod/\n  pack.json          id, version, and \"affects\": [\"presentation\"]\n  mod.json           what the Launcher shows\n  i18n/en.json       the names, in English\n  i18n/es.json       and in Spanish\n  ui/theme.json      the theme\n  ui/tokens.json     its tokens, if you keep them apart\n  ui/components/     one file a part, if you keep them apart\n  ui/screens/        one file a screen, up to 64\n  ui/images/         pictures for panels and signs";
+const toc = [
+  { id: "package", text: pick(lang, "The package", "El paquete") },
+  { id: "file", text: pick(lang, "The file", "El archivo") },
+  { id: "tokens", text: "Tokens" },
+  { id: "parts", text: pick(lang, "A part", "Una pieza") },
+  { id: "screens", text: pick(lang, "A screen", "Una pantalla") },
+  { id: "layers", text: pick(lang, "Which layer wins", "Qué capa gana") },
+  { id: "limits", text: pick(lang, "Limits and safety", "Límites y seguridad") },
+  { id: "access", text: pick(lang, "Readable for everybody", "Legible para todos") },
+];
+---
+
+<Base lang={lang} path="interface/theme" title={title} text={text} shelf="ui" crumbs={up} toc={toc}>
+  <h1>{title}</h1>
+  <p class="lead">{text}</p>
+  <section class="prose">
+    <h2 id="package">{pick(lang, "The package", "El paquete")}</h2>
+    <p>{pick(lang, "A theme is data: JSON and, if you like, pictures. No script, no style sheet, no web page and no shader goes into the game with it.", "Un tema son datos: JSON y, si quieres, imágenes. Con él no entra en el juego ningún script, hoja de estilo, página web ni shader.")}</p>
+    <Code lang={lang} code={tree} as="text" plain />
+    <p>{pick(lang, "utmark-mod create my_mod --template ui-theme writes this folder. In company a theme is local: only its player sees it, and nobody else needs it.", "utmark-mod create my_mod --template ui-theme escribe esta carpeta. En compañía un tema es local: solo lo ve su jugador, y nadie más lo necesita.")}</p>
+  </section>
+  <section>
+    <h2 id="file">{pick(lang, "The file", "El archivo")}</h2>
+    <FieldRows lang={lang} rows={top} />
+  </section>
+  <section>
+    <h2 id="tokens">Tokens</h2>
+    <p>{pick(lang, "A token is a colour or a measure with a name. The game knows where each is used; a theme only gives values.", "Un token es un color o una medida con nombre. El juego sabe dónde se usa cada uno; un tema solo da valores.")}</p>
+    <div class="scroll">
+      <table class="stack spec">
+        <thead>
+          <tr>
+            <th scope="col">Token</th>
+            <th scope="col">{pick(lang, "What it takes", "Qué admite")}</th>
+            <th scope="col">{pick(lang, "Where it is used", "Dónde se usa")}</th>
+          </tr>
+        </thead>
+        <tbody>
+          {
+            ui.tokens.map((k) => (
+              <tr id={`token-${k.name.replace(/\./g, "-")}`}>
+                <th scope="row">
+                  <code>{k.name}</code>
+                  <small>{tokenName(lang, k)}</small>
+                </th>
+                <td><small class="num">{takes(k.name)}</small></td>
+                <td>{tokenText(lang, k)}</td>
+              </tr>
+            ))
+          }
+        </tbody>
+      </table>
+    </div>
+  </section>
+  <section>
+    <h2 id="parts">{pick(lang, "A part", "Una pieza")}</h2>
+    <p>
+      {pick(lang, "Each entry of components. Which fields a part of the game takes is told ", "Cada entrada de components. Qué campos admite cada pieza del juego se dice ")}
+      <a href={page(lang, "interface/components")}>{pick(lang, "part by part", "pieza a pieza")}</a>.
+    </p>
+    <FieldRows lang={lang} rows={parts} />
+  </section>
+  <section>
+    <h2 id="screens">{pick(lang, "A screen", "Una pantalla")}</h2>
+    <p>{pick(lang, "Each entry of screens. What asks for trust, a permission or a deletion takes nothing from a theme.", "Cada entrada de screens. Lo que pide confianza, un permiso o un borrado no toma nada de un tema.")}</p>
+    <FieldRows lang={lang} rows={screens} />
+  </section>
+  <section class="prose">
+    <h2 id="layers">{pick(lang, "Which layer wins", "Qué capa gana")}</h2>
+    <p>{pick(lang, "Where two layers speak of the same value, the later of this list wins. A value nobody names stays as the game has it.", "Cuando dos capas hablan del mismo valor, gana la que va después en esta lista. Un valor que nadie nombra queda como lo tiene el juego.")}</p>
+    <ol>
+      <li>{pick(lang, "The game.", "El juego.")}</li>
+      <li>{pick(lang, "The theme the player wears, after the themes it extends.", "El tema que lleva el jugador, después de los temas de los que parte.")}</li>
+      <li>{pick(lang, "The partial themes laid over it.", "Los temas parciales puestos encima.")}</li>
+      <li>{pick(lang, "A theme chosen for one part alone.", "Un tema elegido para una sola pieza.")}</li>
+      <li>{pick(lang, "What the player changed in the editor.", "Lo que el jugador cambió en el editor.")}</li>
+    </ol>
+    <h2 id="limits">{pick(lang, "Limits and safety", "Límites y seguridad")}</h2>
+    <ul>
+      <li>{pick(lang, "A file of 256 KiB at most; 64 themes installed; 128 parts and 32 gauges of its own a theme; a line of 8 themes with extends.", "Un archivo de 256 KiB como mucho; 64 temas instalados; 128 piezas y 32 indicadores propios por tema; una cadena de 8 temas con extends.")}</li>
+      <li>{pick(lang, "A picture of ui/images/ of 512 KiB and 1024 px a side at most.", "Una imagen de ui/images/ de 512 KiB y 1024 px de lado como mucho.")}</li>
+      <li>{pick(lang, "A fault costs the value it is in, or the part, never the game. A value out of its range is brought to the nearest, and utmark-mod validate says where.", "Un fallo cuesta el valor en el que está, o la pieza, nunca el juego. Un valor fuera de su rango se lleva al más cercano, y utmark-mod validate dice dónde.")}</li>
+      <li>{pick(lang, "A part never leaves the screen: the game brings it back inside.", "Una pieza nunca se sale de la pantalla: el juego la devuelve dentro.")}</li>
+      <li>{pick(lang, "Started with --safe-ui the game wears its own look and reads no theme.", "Arrancado con --safe-ui el juego lleva su propio aspecto y no lee ningún tema.")}</li>
+    </ul>
+    <h2 id="access">{pick(lang, "Readable for everybody", "Legible para todos")}</h2>
+    <ul>
+      <li>{pick(lang, "On the full screens the game moves the colour of a text until it can be read on its ground. On the HUD that is your work: try it over snow and at night.", "En las pantallas completas el juego corrige el color de un texto hasta que se lee sobre su fondo. En el HUD es trabajo tuyo: pruébalo sobre nieve y de noche.")}</li>
+      <li>{pick(lang, "Do not tell low health by colour alone: alert, an icon or a figure say it too.", "No avises de la salud baja solo con el color: alert, un icono o una cifra también lo dicen.")}</li>
+      <li>{pick(lang, "utmark-mod ui validate-layout tries the theme on four screens, from 1024×768 to 2560×1080, and names the parts that overlap.", "utmark-mod ui validate-layout prueba el tema en cuatro pantallas, de 1024×768 a 2560×1080, y nombra las piezas que se solapan.")}</li>
+      <li>{pick(lang, "The player can always resize the whole HUD and every part; leave room for it.", "El jugador siempre puede cambiar el tamaño de todo el HUD y de cada pieza; deja sitio para ello.")}</li>
+    </ul>
+  </section>
+</Base>

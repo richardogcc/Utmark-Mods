@@ -52,6 +52,15 @@ export const PAGES = {
     ['lua/coverage', 'API coverage', 'Cobertura de la API'],
     ['types', 'Types and structures', 'Tipos y estructuras'],
   ],
+  ui: [
+    ['interface', 'Overview', 'Vista general'],
+    ['interface/components', 'Parts of the interface', 'Piezas de la interfaz'],
+    ['interface/bindings', 'Values a part may show', 'Valores que una pieza puede mostrar'],
+    ['interface/theme', 'Theme reference', 'Referencia de temas'],
+    ['interface/wheels', 'Radial menus', 'Menús radiales'],
+    ['interface/gestures', 'Gestures', 'Gestos'],
+    ['interface/skeleton', 'Skeleton and animations', 'Esqueleto y animaciones'],
+  ],
   tools: [
     ['tools', 'All the tools', 'Todas las herramientas'],
     ['tools/calculator', 'Ingredient calculator', 'Calculadora de ingredientes'],
@@ -190,6 +199,7 @@ export function shelves(l: Lang, written: Written): Shelf[] {
     },
     { id: 'mechanics', text: s('Mechanics', 'Mecánicas'), href: page(l, 'mechanics'), groups: [{ links: written.mechanics }] },
     { id: 'lua', text: s('Lua API', 'API de Lua'), href: page(l, 'lua'), groups: [{ links: links(l, PAGES.lua) }] },
+    { id: 'ui', text: s('Interface', 'Interfaz'), href: page(l, 'interface'), groups: [{ links: links(l, PAGES.ui) }] },
     { id: 'mods', text: s('Mods explained', 'Mods explicados'), href: page(l, 'mods'), groups: [{ links: written.mods }] },
     { id: 'tools', text: s('Tools', 'Herramientas'), href: page(l, 'tools'), groups: [{ links: links(l, PAGES.tools) }] },
     { id: 'publish', text: s('Publish', 'Publicar'), href: page(l, 'publishing'), groups: [{ links: links(l, PAGES.publish) }] },

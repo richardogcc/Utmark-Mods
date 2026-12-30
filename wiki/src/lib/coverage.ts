@@ -3,6 +3,7 @@
 import { globSync, readFileSync } from 'node:fs';
 import { type Both, LANGS, type Lang, allEntries, description, engine, entries, eventText, fieldDoc, kindOf, kindText, kinds, lua, name, picture, structures } from './data.ts';
 import { quoteEvent, quoteFunction } from './lua-examples.ts';
+import { bindingText, bindingUnit, fields as uiFields, mayText, partName, partText, publicGestures, tokenName, tokenText, ui } from './interface.ts';
 import { notes, params } from './luaapi.ts';
 import { playerName, shelfOf } from './players/names.ts';
 import { notes as advice } from './players/notes.ts';
@@ -44,6 +45,11 @@ export const rows = (): Row[] => [
   row('parameters', b('Functions with parameters, all of them explained', 'Funciones con parámetros, todos explicados'), true, inputs, (f) => f.name, (l, f) => params(l, f).every((p) => p.text)),
   row('events', b('Events, explained field by field', 'Eventos, explicados campo a campo'), true, engine.events, (e) => e.name, (l, e) => Boolean(eventText[e.name]?.[l] && eventText[e.name]?.fields.every((f) => f[l]))),
   row('structures', b('Structures of the API', 'Estructuras de la API'), true, structures, (s) => s.id, (l, s) => Boolean(s[l].text && s.fields.every((f) => f[l]))),
+  row('parts', b('Parts of the interface, named and described', 'Piezas de la interfaz, con nombre y descripción'), true, ui.components, (p) => p.id, (l, p) => Boolean(partName(l, p) && partText(l, p) && p.may.every((m) => mayText(l, m)))),
+  row('bindings', b('Values a part may show, with their unit', 'Valores que una pieza puede mostrar, con su unidad'), true, ui.bindings, (x) => x.name, (l, x) => Boolean(bindingText(l, x) && bindingUnit(l, x))),
+  row('tokens', b('Tokens of a theme', 'Tokens de un tema'), true, ui.tokens, (x) => x.name, (l, x) => Boolean(tokenText(l, x) && tokenName(l, x))),
+  row('ui-fields', b('Fields of a theme, of a file of wheels and of a gesture', 'Campos de un tema, de un archivo de ruedas y de un gesto'), true, (['theme', 'wheels', 'gesture'] as const).flatMap((file) => uiFields(file).map((f) => ({ ...f, path: `${file}: ${f.path}` }))), (f) => f.path, (l, f) => Boolean(f.text[l] && f.values)),
+  row('gestures', b('Public gestures, with their name', 'Gestos públicos, con su nombre'), true, publicGestures(), (g) => g.id, (l, g) => Boolean(g[l])),
   row('permissions', b('Permissions', 'Permisos'), true, lua.permissions, (p) => p.id, (l, p) => Boolean(p[l])),
   row('pages', b('Written pages: player guide, first steps, mechanics, tutorials and mods', 'Páginas escritas: guía del jugador, primeros pasos, mecánicas, tutoriales y mods'), true, pages, (p) => p, lead),
   row('met', b('Things of the player guide, each with its page', 'Cosas de la guía del jugador, cada una con su página'), true, met, (e) => `${e.kind} ${e.rec.id}`, (l, e) => Boolean(playerName(e) && title(l, e))),
