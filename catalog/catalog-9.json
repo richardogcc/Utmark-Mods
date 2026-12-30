@@ -1,9 +1,219 @@
 {
    "schema": 3,
-   "serial": 6,
+   "serial": 9,
    "made": "2026-12-30",
    "expires": "2027-03-30",
    "mods": [
+      {
+         "id": "clear_ui",
+         "official": true,
+         "featured": false,
+         "source": "mods/clear_ui",
+         "contributors": [],
+         "about": {
+            "en": {
+               "path": "mods/clear_ui/README.md",
+               "sha256": "bda3a95a2cb9237b1478a480ea878243d005445b904c5890b429aeee8676f351",
+               "size": 1154
+            },
+            "es": {
+               "path": "mods/clear_ui/README.es.md",
+               "sha256": "3b8bf6b060034de293cd19fded620a8d09ed0052bb0f99ec6347f143104d33ca",
+               "size": 1224
+            }
+         },
+         "icon": {
+            "path": "mods/clear_ui/media/icon.png",
+            "sha256": "f4a058eddf1157b327dafc985edab639b09b01fe1a87db744afbe9db9e144488",
+            "size": 70437
+         },
+         "cover": {
+            "path": "mods/clear_ui/media/cover.jpg",
+            "sha256": "d87762dacad0b5589d75550a6f2c1a3abd7ca3afc8d9e39b6168bcfd5e80c054",
+            "size": 89378
+         },
+         "gallery": [
+            {
+               "path": "mods/clear_ui/media/cover.jpg",
+               "sha256": "d87762dacad0b5589d75550a6f2c1a3abd7ca3afc8d9e39b6168bcfd5e80c054",
+               "size": 89378
+            },
+            {
+               "path": "mods/clear_ui/media/combat.jpg",
+               "sha256": "fa81006db6400491a1e7422a5bbfbddb9717ede49bd364d7ebf146bfe215e268",
+               "size": 240981
+            },
+            {
+               "path": "mods/clear_ui/media/critical.jpg",
+               "sha256": "22b350d30477558f3f6ef2c308beef358d90e2d575618c2ce4bffe2846d151f2",
+               "size": 240195
+            }
+         ],
+         "releases": [
+            {
+               "version": "1.0.0",
+               "date": "2026-12-30",
+               "channel": "stable",
+               "withdrawn": "",
+               "withdrawn_es": "",
+               "revoked": false,
+               "file": "clear_ui.utmod",
+               "size": 481051,
+               "sha256": "583e585a77fe3dffd97f0295ced8d4fb41cfe7c759251a80ad8ff7009c353dfd",
+               "content": "a452c2f2802d6748aeee727d733d8aa385a55fb9ef54cc683b10a039273be9ba",
+               "unpacked": 654705,
+               "script": {
+                  "scope": "",
+                  "api": "",
+                  "first_game": "",
+                  "permissions": [],
+                  "memory": 0,
+                  "triangles": 0
+               },
+               "pack": {"id":"clear_ui","version":"1.0.0","api":1,"affects":["presentation"],"dependencies":{"core":"^0.1.0"},"after":[],"before":[],"conflicts":[],"overrides":[]},
+               "mod": {
+   "format": 1,
+   "name": {
+      "en": "Clear Sight",
+      "es": "Vista clara"
+   },
+   "summary": {},
+   "description": {
+      "en": "Large, solid and in high contrast. Every state is told by its shape, its sign and its number as well as by its colour, and nothing slides or fades.",
+      "es": "Grande, sólida y de alto contraste. Cada estado se distingue por su forma, su señal y su cifra además del color, y nada se desliza ni se desvanece."
+   },
+   "features": {},
+   "author": "Utmark",
+   "category": "interface",
+   "tags": [
+      "interface",
+      "theme",
+      "accessibility"
+   ],
+   "gameVersion": ">=0.2.0",
+   "multiplayer": "optional",
+   "optional": {},
+   "permissions": [],
+   "license": "CC0-1.0",
+   "links": {},
+   "icon": "media/icon.png",
+   "cover": "media/cover.jpg",
+   "gallery": [
+      "media/cover.jpg",
+      "media/combat.jpg",
+      "media/critical.jpg"
+   ],
+   "changes": []
+}
+
+            }
+         ]
+      },
+      {
+         "id": "compact_ui",
+         "official": true,
+         "featured": false,
+         "source": "mods/compact_ui",
+         "contributors": [],
+         "about": {
+            "en": {
+               "path": "mods/compact_ui/README.md",
+               "sha256": "9d05c53c0adacf4f8fd86fa2c430eeda468bb26c8f55cd1ab4e07bba7987e45e",
+               "size": 922
+            },
+            "es": {
+               "path": "mods/compact_ui/README.es.md",
+               "sha256": "1b09c07f752754d08913c412f6801e2956553e88149979ac1bd05c58778feac4",
+               "size": 970
+            }
+         },
+         "icon": {
+            "path": "mods/compact_ui/media/icon.png",
+            "sha256": "9926729623818c7b55e6ba183a560cbc63ec9fc87c80478ed4c4b032536165c7",
+            "size": 106620
+         },
+         "cover": {
+            "path": "mods/compact_ui/media/cover.jpg",
+            "sha256": "f40a224d512f07dc74f64872121931035ec5257564eb6598019187b63aa0149c",
+            "size": 75168
+         },
+         "gallery": [
+            {
+               "path": "mods/compact_ui/media/cover.jpg",
+               "sha256": "f40a224d512f07dc74f64872121931035ec5257564eb6598019187b63aa0149c",
+               "size": 75168
+            },
+            {
+               "path": "mods/compact_ui/media/combat.jpg",
+               "sha256": "f7938a4585b2d1373f27801a300c661b39a7272bb6b24f844fd57a8842983cf7",
+               "size": 217953
+            },
+            {
+               "path": "mods/compact_ui/media/critical.jpg",
+               "sha256": "b21edc8fa26c8e21ced08e7268d66540829a871fa956d75a493f6e21554e8451",
+               "size": 218565
+            }
+         ],
+         "releases": [
+            {
+               "version": "1.0.0",
+               "date": "2026-12-30",
+               "channel": "stable",
+               "withdrawn": "",
+               "withdrawn_es": "",
+               "revoked": false,
+               "file": "compact_ui.utmod",
+               "size": 425401,
+               "sha256": "917a6b9e644f1a6b85e0421642cf40cb8acf2e5f61db399ccb2153bc5c046cef",
+               "content": "b7f993b4c7286e87040bda321c2fc918c16dd87290a47882c2515221692de32c",
+               "unpacked": 630102,
+               "script": {
+                  "scope": "",
+                  "api": "",
+                  "first_game": "",
+                  "permissions": [],
+                  "memory": 0,
+                  "triangles": 0
+               },
+               "pack": {"id":"compact_ui","version":"1.0.0","api":1,"affects":["presentation"],"dependencies":{"core":"^0.1.0"},"after":[],"before":[],"conflicts":[],"overrides":[]},
+               "mod": {
+   "format": 1,
+   "name": {
+      "en": "Compact",
+      "es": "Compacta"
+   },
+   "summary": {},
+   "description": {
+      "en": "For small screens and windows: everything in one strip at the foot, and more of the land in sight.",
+      "es": "Para pantallas y ventanas pequeñas: todo en una franja al pie y más tierra a la vista."
+   },
+   "features": {},
+   "author": "Utmark",
+   "category": "interface",
+   "tags": [
+      "interface",
+      "theme",
+      "compact"
+   ],
+   "gameVersion": ">=0.2.0",
+   "multiplayer": "optional",
+   "optional": {},
+   "permissions": [],
+   "license": "CC0-1.0",
+   "links": {},
+   "icon": "media/icon.png",
+   "cover": "media/cover.jpg",
+   "gallery": [
+      "media/cover.jpg",
+      "media/combat.jpg",
+      "media/critical.jpg"
+   ],
+   "changes": []
+}
+
+            }
+         ]
+      },
       {
          "id": "elf_ring",
          "official": true,
@@ -504,6 +714,111 @@
       "media/fog.jpg",
       "media/night.jpg",
       "media/woods.jpg"
+   ],
+   "changes": []
+}
+
+            }
+         ]
+      },
+      {
+         "id": "runic_interface",
+         "official": true,
+         "featured": false,
+         "source": "mods/runic_interface",
+         "contributors": [],
+         "about": {
+            "en": {
+               "path": "mods/runic_interface/README.md",
+               "sha256": "4a9c08ff5655b5975ba8082ecc47289ebad254aeea6ee1a52ed030dcb26d250b",
+               "size": 985
+            },
+            "es": {
+               "path": "mods/runic_interface/README.es.md",
+               "sha256": "a555e4a1cff3ebf7fd53eac6635e2413362d1decab176cc7020b63f14d3bad7d",
+               "size": 1063
+            }
+         },
+         "icon": {
+            "path": "mods/runic_interface/media/icon.png",
+            "sha256": "13eb017b6ef2edb141e54f52056b94f7b77dc7cad5a7df5fa2f2844c52399497",
+            "size": 132578
+         },
+         "cover": {
+            "path": "mods/runic_interface/media/cover.jpg",
+            "sha256": "2ae06268190e864ab941da7200c2f37b84bfbc35df050183dea58c69106d7d41",
+            "size": 87466
+         },
+         "gallery": [
+            {
+               "path": "mods/runic_interface/media/cover.jpg",
+               "sha256": "2ae06268190e864ab941da7200c2f37b84bfbc35df050183dea58c69106d7d41",
+               "size": 87466
+            },
+            {
+               "path": "mods/runic_interface/media/combat.jpg",
+               "sha256": "ad6498e23c79e0931e0b091b7d761fe927f9d4f6f74d3371e3e247d3894bd658",
+               "size": 241795
+            },
+            {
+               "path": "mods/runic_interface/media/critical.jpg",
+               "sha256": "514441db2a0f045a771bcac061aa987472385e6f50336d5f62813c7ae3ffc17b",
+               "size": 241833
+            }
+         ],
+         "releases": [
+            {
+               "version": "1.0.0",
+               "date": "2026-12-30",
+               "channel": "stable",
+               "withdrawn": "",
+               "withdrawn_es": "",
+               "revoked": false,
+               "file": "runic_interface.utmod",
+               "size": 738846,
+               "sha256": "967836bfb83dfd66dcd9faa023a50d2ea1022fa1c3c7afb3a666a98a1679e7aa",
+               "content": "5228b58bad663a3fbda4d92ee5e7500d83490c7ffb5e013fc5a48b97d1cf5aba",
+               "unpacked": 928278,
+               "script": {
+                  "scope": "",
+                  "api": "",
+                  "first_game": "",
+                  "permissions": [],
+                  "memory": 0,
+                  "triangles": 0
+               },
+               "pack": {"id":"runic_interface","version":"1.0.0","api":1,"affects":["presentation"],"dependencies":{"core":"^0.1.0"},"after":[],"before":[],"conflicts":[],"overrides":[]},
+               "mod": {
+   "format": 1,
+   "name": {
+      "en": "Runic Interface",
+      "es": "Interfaz rúnica"
+   },
+   "summary": {},
+   "description": {
+      "en": "Discs of carved stone rimmed with old bronze, ivory letters and dark wood. Your strength is read around a ring of runes.",
+      "es": "Discos de piedra tallada con cerco de bronce viejo, letras de marfil y madera oscura. Tu fuerza se lee en torno a un anillo de runas."
+   },
+   "features": {},
+   "author": "Utmark",
+   "category": "interface",
+   "tags": [
+      "interface",
+      "theme",
+      "runes"
+   ],
+   "gameVersion": ">=0.2.0",
+   "multiplayer": "optional",
+   "optional": {},
+   "permissions": [],
+   "license": "CC0-1.0",
+   "links": {},
+   "icon": "media/icon.png",
+   "cover": "media/cover.jpg",
+   "gallery": [
+      "media/cover.jpg",
+      "media/combat.jpg",
+      "media/critical.jpg"
    ],
    "changes": []
 }
