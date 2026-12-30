@@ -36,6 +36,7 @@ export const CHAPTERS = [
   ['mods', 'mods', 'mods'],
   ['control-center', 'control-center', 'control-center'],
   ['controls', 'controls', 'controles'],
+  ['interface', 'interface', 'interfaz'],
   ['help', 'troubleshooting', 'solucion-de-problemas'],
   ['tools', 'tools', 'herramientas'],
   ['tools/crafting', 'tools/crafting-calculator', 'herramientas/calculadora-de-fabricacion'],

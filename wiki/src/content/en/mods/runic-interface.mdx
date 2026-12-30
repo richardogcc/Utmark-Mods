@@ -1,0 +1,86 @@
+---
+title: "Runic Interface"
+short: "Runic Interface"
+text: "An official interface theme, read part by part: how a mod changes the HUD with data alone, and every field you can use."
+alt: "The HUD with vitals in carved rings and the hotbar on a plank"
+order: 3
+mod: runic_interface
+picture: mod-runic-interface-cover
+---
+
+An interface theme is **data**: one JSON file and, if you like, some pictures. No script, no permission, no web page inside the game. The game reads the file, checks it and does the drawing itself. That is why a theme cannot break a world or play for anybody.
+
+It needs Utmark 0.2.0-alpha.33 and Launcher 1.10.0.
+
+## Begin one
+
+```sh
+utmark-mod create my_look --with theme
+utmark-mod validate my_look
+```
+
+`validate` uses the reader of the game and names every fault with its place. The game is kinder: it leaves out the faulty value and keeps the rest.
+
+You can also begin in the game: arrange your interface in the editor, **Export to a file**, and copy its fields. They are the same.
+
+## The colours
+
+<File of="mods/runic_interface" path="ui/theme.json" lines="1-21" mark="3,5" />
+
+- Line 3: the `id` begins with that of the mod.
+- Line 5: `extends` is what it stands on. `core:classic` is the game's own look; it can be another mod's theme, which then goes in `dependencies`.
+- `tokens` change something everywhere at once. What you do not name stays as it was.
+
+All there are: `color.text`, `color.text.dim`, `color.accent`, `color.highlight`, `color.good`, `color.warning`, `color.danger`, `color.panel`, `color.health`, `color.stamina`, `color.hunger`, `color.temperature`, `color.thirst`, `color.gauge.track`, `color.gauge.warning`, `color.gauge.critical`, `font.text`, `font.title`, `hud.scale`, `hud.opacity`.
+
+## The rings
+
+<File of="mods/runic_interface" path="ui/theme.json" lines="24-28" mark="24" />
+
+Each vital is taken out of its row and given a `type`, an `anchor`, an `offset` and a `size`. The offset goes from the anchor, right and down: at the bottom the y is negative. The ground of each ring is a picture of the mod.
+
+`type` can be `native`, `bar`, `vertical_bar`, `ring`, `arc`, `segments`, `rune` or `text`. In `style`: `foreground`, `background`, `warning`, `critical`, `thickness`, `segments`, `start`, `sweep`, `label` (`none`, `percent`, `value`), `label_size`, `rune`, `icon` and `alert`, a mark when the value is low, for whoever does not tell the colours apart.
+
+## Wood and stone
+
+<File of="mods/runic_interface" path="ui/theme.json" lines="29-33" />
+
+`panel` puts a ground under a part: one of the game's (`charcoal`, `slate`, `wood`, `stone`, `iron`, `brass`, `colour`) or an image in `ui/images`. It stretches with the part, so keep the pattern plain.
+
+## What can be changed
+
+| Part | What it is |
+| --- | --- |
+| `core:hud.vitals` | The row of vitals as a whole |
+| `core:hud.health`, `.stamina`, `.hunger`, `.temperature`, `.thirst` | Each vital, which can also be drawn as a gauge |
+| `core:hud.hotbar` | The hotbar; also `"orientation": "vertical"` |
+| `core:hud.effects`, `.compass`, `.minimap`, `.notifications`, `.pickups`, `.quest_tracker`, `.chat`, `.now_playing` | The rest of the HUD |
+| `your_mod:anything` | A gauge of your own, with `type` and `binding`. At most 32 |
+
+All of them take `visible`, `anchor`, `offset`, `scale` (0.5 to 3), `opacity` (0.1 to 1), `panel` and `layer`.
+
+## Appearing only when it matters
+
+This is how [Immersive](https://github.com/richardogcc/Utmark-Mods/tree/main/mods/immersive_ui) keeps the screen clean:
+
+```json
+"show": { "when": ["low", "changed", "combat"], "below": 0.3, "for": 4, "fade": 0.5 }
+```
+
+It shows under 30 %, on changing or in a fight, and leaves four seconds after the reason is gone. There is also `building`.
+
+## What a gauge can show
+
+`player.health`, `player.stamina`, `player.hunger`, `player.thirst`, `player.temperature` (`.current`, `.maximum`, `.normalized`), `player.wetness.normalized`, `player.breath.normalized`, `player.stealth.normalized`, `player.hotbar.selected`, `player.heading.degrees`, `world.time.hour`, `world.time.day_fraction`, `world.calendar.day`, `world.calendar.year_days`, `world.calendar.year_fraction`, `world.moon.illuminated`, `world.sun.elevation`.
+
+A shape takes a value from 0 to 1. A `text` takes any.
+
+## Look at it properly
+
+In the editor, **Preview**: badly hurt, in a fight, with effects, in Spanish, on a small window. The usual faults are a text that does not fit, a light colour over snow, and two parts one over the other when there are many effects.
+
+## The others
+
+[Minimal](https://github.com/richardogcc/Utmark-Mods/tree/main/mods/minimal_ui), [Immersive](https://github.com/richardogcc/Utmark-Mods/tree/main/mods/immersive_ui), [Compact](https://github.com/richardogcc/Utmark-Mods/tree/main/mods/compact_ui) and [Clear Sight](https://github.com/richardogcc/Utmark-Mods/tree/main/mods/clear_ui) use the same fields and nothing else. All are CC0: copy whichever is nearest to yours.
+
+In `pack.json`, `"affects": ["presentation"]` says that nobody else needs it to play together.

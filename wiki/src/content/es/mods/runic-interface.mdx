@@ -1,0 +1,86 @@
+---
+title: "Interfaz rúnica"
+short: "Interfaz rúnica"
+text: "Un tema de interfaz oficial, leído parte por parte: cómo un mod cambia la interfaz de juego solo con datos y todos los campos que puedes usar."
+alt: "La interfaz con la salud y las necesidades en anillos tallados y la barra rápida sobre una tabla"
+order: 3
+mod: runic_interface
+picture: mod-runic-interface-cover
+---
+
+Un tema de interfaz son **datos**: un archivo JSON y, si quieres, algunas imágenes. Sin script, sin permisos y sin páginas web dentro del juego. El juego lee el archivo, lo comprueba y dibuja él mismo. Por eso un tema no puede romper un mundo ni jugar por nadie.
+
+Necesita Utmark 0.2.0-alpha.33 y el Launcher 1.10.0.
+
+## Empieza uno
+
+```sh
+utmark-mod create my_look --with theme
+utmark-mod validate my_look
+```
+
+`validate` usa el mismo lector que el juego y nombra cada fallo con su sitio. El juego es más amable: deja fuera el valor equivocado y conserva lo demás.
+
+También puedes empezar en el juego: coloca tu interfaz en el editor, **Exportar a un archivo**, y copia sus campos. Son los mismos.
+
+## Los colores
+
+<File of="mods/runic_interface" path="ui/theme.json" lines="1-21" mark="3,5" />
+
+- Línea 3: el `id` empieza por el del mod.
+- Línea 5: `extends` es la base. `core:classic` es el aspecto del juego; puede ser el tema de otro mod, que entonces va en `dependencies`.
+- `tokens` cambia algo en todas partes a la vez. Lo que no nombras se queda como estaba.
+
+Estos son todos: `color.text`, `color.text.dim`, `color.accent`, `color.highlight`, `color.good`, `color.warning`, `color.danger`, `color.panel`, `color.health`, `color.stamina`, `color.hunger`, `color.temperature`, `color.thirst`, `color.gauge.track`, `color.gauge.warning`, `color.gauge.critical`, `font.text`, `font.title`, `hud.scale`, `hud.opacity`.
+
+## Los anillos
+
+<File of="mods/runic_interface" path="ui/theme.json" lines="24-28" mark="24" />
+
+Cada necesidad sale de su fila y recibe un `type`, un `anchor`, un `offset` y un `size`. El desplazamiento va desde el ancla hacia la derecha y hacia abajo: abajo del todo, la y es negativa. El fondo de cada anillo es una imagen del mod.
+
+`type` puede ser `native`, `bar`, `vertical_bar`, `ring`, `arc`, `segments`, `rune` o `text`. En `style`: `foreground`, `background`, `warning`, `critical`, `thickness`, `segments`, `start`, `sweep`, `label` (`none`, `percent`, `value`), `label_size`, `rune`, `icon` y `alert`, una marca cuando el valor está bajo, para quien no distingue los colores.
+
+## Madera y piedra
+
+<File of="mods/runic_interface" path="ui/theme.json" lines="29-33" />
+
+`panel` pone un fondo bajo un elemento: uno del juego (`charcoal`, `slate`, `wood`, `stone`, `iron`, `brass`, `colour`) o una imagen de `ui/images`. Se estira con el elemento, así que usa un dibujo sencillo.
+
+## Qué se puede cambiar
+
+| Elemento | Qué es |
+| --- | --- |
+| `core:hud.vitals` | La fila de salud y necesidades, entera |
+| `core:hud.health`, `.stamina`, `.hunger`, `.temperature`, `.thirst` | Cada una por separado; también se puede dibujar como indicador |
+| `core:hud.hotbar` | La barra rápida; admite `"orientation": "vertical"` |
+| `core:hud.effects`, `.compass`, `.minimap`, `.notifications`, `.pickups`, `.quest_tracker`, `.chat`, `.now_playing` | El resto de la interfaz de juego |
+| `tu_mod:lo_que_sea` | Un indicador propio, con `type` y `binding`. Como mucho, 32 |
+
+Todos admiten `visible`, `anchor`, `offset`, `scale` (de 0.5 a 3), `opacity` (de 0.1 a 1), `panel` y `layer`.
+
+## Aparecer solo cuando importa
+
+Así mantiene limpia la pantalla la [Inmersiva](https://github.com/richardogcc/Utmark-Mods/tree/main/mods/immersive_ui):
+
+```json
+"show": { "when": ["low", "changed", "combat"], "below": 0.3, "for": 4, "fade": 0.5 }
+```
+
+Sale por debajo del 30 %, al cambiar o en combate, y se va cuatro segundos después de que acabe el motivo. También existe `building`.
+
+## Qué puede enseñar un indicador
+
+`player.health`, `player.stamina`, `player.hunger`, `player.thirst`, `player.temperature` (`.current`, `.maximum`, `.normalized`), `player.wetness.normalized`, `player.breath.normalized`, `player.stealth.normalized`, `player.hotbar.selected`, `player.heading.degrees`, `world.time.hour`, `world.time.day_fraction`, `world.calendar.day`, `world.calendar.year_days`, `world.calendar.year_fraction`, `world.moon.illuminated`, `world.sun.elevation`.
+
+Una forma necesita un valor de 0 a 1. Un `text` admite cualquiera.
+
+## Míralo bien
+
+En el editor, **Vista previa**: malherido, en combate, con efectos, en inglés, en una ventana pequeña. Los fallos habituales son un texto que no cabe, un color claro sobre la nieve y dos elementos encimados cuando hay muchos efectos.
+
+## Los demás
+
+[Minimalista](https://github.com/richardogcc/Utmark-Mods/tree/main/mods/minimal_ui), [Inmersiva](https://github.com/richardogcc/Utmark-Mods/tree/main/mods/immersive_ui), [Compacta](https://github.com/richardogcc/Utmark-Mods/tree/main/mods/compact_ui) y [Vista clara](https://github.com/richardogcc/Utmark-Mods/tree/main/mods/clear_ui) usan los mismos campos y nada más. Todos son CC0: copia el que más se parezca al tuyo.
+
+En `pack.json`, `"affects": ["presentation"]` dice que nadie más lo necesita para jugar juntos.

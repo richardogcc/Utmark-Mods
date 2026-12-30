@@ -379,6 +379,10 @@
  "captures/fishing-karve-side-960.webp": "3d73dfe443c154e9a77343d915384bc9:960:76",
  "captures/fishing-karve-against-the-light-1920.webp": "c678e8040cfef346ba69da15db971245:1920:76",
  "captures/fishing-karve-against-the-light-960.webp": "c678e8040cfef346ba69da15db971245:960:76",
+ "captures/interface-editor-en-1920.webp": "835f2685c78be2edf778540b33d2611b:1920:76",
+ "captures/interface-editor-en-960.webp": "835f2685c78be2edf778540b33d2611b:960:76",
+ "captures/interface-editor-es-1920.webp": "95f14a04a5e5f0a2980cf5f420e53f38:1920:76",
+ "captures/interface-editor-es-960.webp": "95f14a04a5e5f0a2980cf5f420e53f38:960:76",
  "captures/journal-journal-1920.webp": "6950bc7e4917a7dfa53ee2617c27cd3b:1920:76",
  "captures/journal-journal-960.webp": "6950bc7e4917a7dfa53ee2617c27cd3b:960:76",
  "captures/journal-quests-1920.webp": "706b9f130cc06e7fbc97ed9c50f2211e:1920:76",
@@ -454,5 +458,7 @@
  "captures/mod-elf-ring-dusk-1600.webp": "37b76fb5c1eb62984fe88a3ba0b823f8:1600:80",
  "captures/mod-elf-ring-dusk-960.webp": "37b76fb5c1eb62984fe88a3ba0b823f8:960:80",
  "captures/mod-elf-ring-woods-1600.webp": "0203f1e7a10d2086c97a8e8afed3afda:1600:80",
- "captures/mod-elf-ring-woods-960.webp": "0203f1e7a10d2086c97a8e8afed3afda:960:80"
+ "captures/mod-elf-ring-woods-960.webp": "0203f1e7a10d2086c97a8e8afed3afda:960:80",
+ "captures/mod-runic-interface-cover-1280.webp": "2ae06268190e864ab941da7200c2f37b:1280:80",
+ "captures/mod-runic-interface-cover-960.webp": "2ae06268190e864ab941da7200c2f37b:960:80"
 }

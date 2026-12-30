@@ -118,6 +118,7 @@ export const GUIDE = {
   ],
   game: [
     ['players/controls', 'Controls', 'Controles'],
+    ['players/interface', 'Your interface', 'Tu interfaz'],
     ['players/multiplayer', 'Playing together', 'Jugar juntos'],
     ['players/launcher', 'The Launcher', 'El Launcher'],
     ['players/mods', 'Playing with mods', 'Jugar con mods'],

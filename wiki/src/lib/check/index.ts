@@ -16,8 +16,11 @@ export interface Report {
   whole: boolean;
 }
 /** Where a package can have files; the rest is refused when it is packed. */
-const PLACES = /^((pack|mod|lua)\.json|(README|LICENSE|CHANGELOG|NOTICE)(\.md|\.txt|\.es\.md)?|scripts\/[\w.-]+\.lua|(i18n|data)\/[\w.-]+\.json|(media|docs|textures)\/[\w./-]+\.(png|jpg)|docs\/[\w./-]+\.md|models\/[\w./-]+\.glb|textures\/[\w./-]+\.ktx2|sounds\/[\w./-]+\.(ogg|wav))$/;
+const PLACES = /^((pack|mod|lua)\.json|(README|LICENSE|CHANGELOG|NOTICE)(\.md|\.txt|\.es\.md)?|scripts\/[\w.-]+\.lua|(i18n|data|ui|ui\/components)\/[\w.-]+\.json|ui\/images\/[\w.-]+\.png|(media|docs|textures)\/[\w./-]+\.(png|jpg)|docs\/[\w./-]+\.md|models\/[\w./-]+\.glb|textures\/[\w./-]+\.ktx2|sounds\/[\w./-]+\.(ogg|wav))$/;
 const READ = /^(pack|mod|lua)\.json$|^data\/[^/]+\.json$|^i18n\/(en|es)\.json$/;
+
+/** Of an interface theme only the JSON is read here; what it says is for `utmark-mod validate`. */
+const THEME = /^ui\/([\w.-]+|components\/[\w.-]+)\.json$/;
 
 export function check(files: Files, rules: Rules, lang: Lang): Report {
   const d = new Desk(rules, lang);
@@ -27,10 +30,11 @@ export function check(files: Files, rules: Rules, lang: Lang): Report {
     if (!READ.test(file)) {
       if (!PLACES.test(file)) d.no(file, undefined, 'a package cannot have this file here', 'un paquete no puede llevar este archivo aquí');
       else if (!file.startsWith('scripts/')) unread.push(file);
-      continue;
+      if (!THEME.test(file)) continue;
     }
     try {
-      reads.set(file, readJson(text, lang));
+      const read = readJson(text, lang);
+      if (!THEME.test(file)) reads.set(file, read);
     } catch (e) {
       if (!(e instanceof JsonError)) throw e;
       d.problems.push({ level: 'no', file, line: e.line, text: e.message });
