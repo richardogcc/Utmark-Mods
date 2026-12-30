@@ -125,6 +125,17 @@ export const GUIDE = {
     ['players/runes', 'Runes', 'Runas'],
     ['players/mythology', 'Myths and legends', 'Mitos y leyendas'],
   ],
+  looks: [
+    ['players/customise', 'Customising Utmark', 'Personalización de Utmark'],
+    ['players/customise/themes', 'Themes', 'Temas'],
+    ['players/customise/hud', 'The HUD, the gauges and the hotbar', 'El HUD, los indicadores y la barra rápida'],
+    ['players/customise/screens', 'The bag and the calendar', 'La bolsa y el calendario'],
+    ['players/customise/profiles', 'Profiles', 'Perfiles'],
+    ['players/customise/gestures', 'Gestures', 'Gestos'],
+    ['players/customise/wheels', 'Wheels', 'Ruedas'],
+    ['players/customise/multiplayer', 'With other players', 'Con otros jugadores'],
+    ['players/customise/trouble', 'When something goes wrong', 'Si algo sale mal'],
+  ],
   game: [
     ['players/controls', 'Controls', 'Controles'],
     ['players/interface', 'Your interface', 'Tu interfaz'],
@@ -217,6 +228,7 @@ export function guide(l: Lang): Shelf[] {
     one('world', s('The world and its people', 'El mundo y su gente'), GUIDE.world),
     one('catalogue', s('Everything, one by one', 'Todo, una cosa a una'), catalogue()),
     one('tools', s('Tools', 'Herramientas'), GUIDE.tools),
+    one('looks', s('Customising Utmark', 'Personalización de Utmark'), GUIDE.looks),
     one('game', s('The game', 'El juego'), GUIDE.game),
   ];
 }

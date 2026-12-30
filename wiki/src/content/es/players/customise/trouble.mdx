@@ -1,0 +1,72 @@
+---
+title: "Si algo sale mal"
+text: "Dos mods que chocan, un tema que tapa lo que necesitas, una interfaz que no puedes usar: cómo arreglar cada cosa y recuperar la original."
+order: 28.68
+asks:
+  - "¿Cómo recupero la interfaz si no veo nada?"
+  - "¿Qué hago si dos temas chocan?"
+  - "¿Por qué un tema no se ve como en sus imágenes?"
+  - "¿Qué significa la marca Conflicto en un mod?"
+  - "¿Cómo arranco el juego sin mi tema?"
+see: ["help", "customise/profiles", "customise/themes", "mods"]
+---
+
+Nada de lo que hagas con la interfaz puede estropear un mundo ni perder una partida. Lo peor que puede pasar es una pantalla incómoda de usar, y hay cinco salidas, de la más rápida a la más completa.
+
+## Recuperar una interfaz defectuosa
+
+| Salida | Cómo | Cuándo |
+| --- | --- | --- |
+| **1. Mirar la original** | **Ctrl + Mayús + U**, en el juego. Las mismas teclas devuelven la tuya | Un tema o un cambio tapa algo y lo necesitas ya |
+| **2. Cambiar de tema** | **Ajustes → Interfaz → Tema de la interfaz → El del juego** | El fallo está en el tema |
+| **3. Restaurarla en el juego** | **Ajustes → Interfaz → Restaurar la interfaz original** | Quieres empezar de nuevo. Tus perfiles siguen en la lista y queda una copia |
+| **4. Restaurarla desde el Launcher** | La ficha de un tema, **Restaurar la interfaz por defecto** | No consigues llegar a los ajustes del juego |
+| **5. Arrancar sin ella** | Arranca el juego con `--safe-ui` | Los temas y los cambios se dejan aparte por esa vez, sin borrar nada |
+
+<Picture name="launcher-restore-interface-es" alt="El Launcher pregunta antes de restaurar la interfaz por defecto" caption="Desde el Launcher, sin abrir el juego. Lo que tenías se aparta en una copia." />
+
+### El juego lo hace solo
+
+Si el juego se cierra mal con un tema puesto, el siguiente arranque muestra la interfaz propia del juego y lo dice: «Se muestra la interfaz propia del juego». El tema se prueba de nuevo la vez siguiente.
+
+Si el archivo de un tema tiene un fallo, el juego no lo usa, dice «No se pudo usar un tema» y sigue con su propio aspecto. En el Launcher, **Verificar** en la ficha del mod busca el daño, y **Reparar** lo arregla.
+
+## Solucionar conflictos
+
+### Entre temas
+
+| Lo que pasa | Por qué | Qué hacer |
+| --- | --- | --- |
+| He instalado un tema y no cambia nada | Hay otro elegido | Elígelo en **Ajustes → Interfaz → Tema de la interfaz**, o con **Usar como tema del juego** en el Launcher |
+| El Launcher no me deja usarlo | El mod está desactivado | Actívalo primero: el juego solo lee los mods activos |
+| Un elemento no se parece al tema | Lo cambiaste a mano, o le diste otro tema | Elígelo en el editor y pulsa **Restablecer el elemento** |
+| Nada se parece al tema | El perfil lleva muchos cambios | **Restablecer esta pantalla**, o crea un perfil nuevo a partir de **Predeterminado** |
+| Dos temas cambian lo mismo | Solo manda un tema general a la vez | Elige uno como general y, si quieres, da el otro a elementos sueltos. [Temas](/es/players/customise/themes/) cuenta el orden |
+| El calendario no es el del tema | Elegiste una manera en **Ajustes → Interfaz → Calendario**, o hay activo un tema solo para el calendario | Cambia ese ajuste, o desactiva ese mod |
+
+### En el editor
+
+- **«… se sale de la pantalla»** y **«… y … se superponen»**: el editor avisa, y te deja guardarlo igualmente. Mueve uno de los dos, o prueba otras pantallas en **Vista previa**.
+- **Un elemento no se mueve**: está bloqueado. Ctrl L lo suelta.
+- **Una tecla para un perfil o una rueda no se acepta**: ya la usa el juego. Elige otra.
+
+### Entre mods
+
+El Launcher pone una marca en el mod que tiene un problema.
+
+| Marca | Qué significa | Qué hacer |
+| --- | --- | --- |
+| **Conflicto** | Dos mods no pueden ir juntos | Desactiva uno de los dos, o déjalos en perfiles de mods distintos |
+| **Dependencia ausente** | Necesita otro mod | Instala el que nombra |
+| **Incompatible** | Pide otra versión de Utmark | Actualiza el juego o el mod |
+| **Dañado** | Un archivo no está como se publicó | **Verificar** y **Reparar** |
+
+### Con los gestos
+
+- **Un gesto está oscuro en la rueda**: apunta a él y el centro dice por qué. [Gestos](/es/players/customise/gestures/) tiene la lista.
+- **«Su animación no funciona»**: el archivo del pack está dañado o es de otra versión. Verifica el mod en el Launcher.
+- **Mi amigo ve otro gesto**: no tiene el mod, y ve el del juego que se le parece. No hay ningún fallo.
+
+## Si nada funciona
+
+[Algo va mal](/es/players/help/) tiene lo demás: qué mirar cuando el juego falla, y cómo contárnoslo.

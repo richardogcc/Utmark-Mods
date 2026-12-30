@@ -30,10 +30,11 @@ const days: [string, string][] = [
   ['first-days/first-week', p('A house, and what lies beyond it.', 'Una casa, y lo que hay más allá.')],
   ['first-days/winter', p('What has to be in the chest before the snow.', 'Lo que ha de estar en el arcón antes de la nieve.')],
 ];
-const parts: { id: 'live' | 'work' | 'world' | 'game'; title: string; shot?: string; alt?: string }[] = [
+const parts: { id: 'live' | 'work' | 'world' | 'looks' | 'game'; title: string; shot?: string; alt?: string }[] = [
   { id: 'live', title: p('Living in Utmark', 'Vivir en Utmark'), shot: 'building-hut-by-the-sea', alt: p('A hut of logs beside the sea', 'Una cabaña de troncos junto al mar') },
   { id: 'work', title: p('Work with your hands', 'Trabajos del campo'), shot: 'fishing-karve-side', alt: p('Fishing from a karve', 'Pescando desde una karve') },
   { id: 'world', title: p('The world and its people', 'El mundo y su gente'), shot: 'settlements-hamlet-people', alt: p('People among the houses of a settlement', 'Gente entre las casas de un asentamiento') },
+  { id: 'looks', title: p('Customising Utmark', 'Personalización de Utmark'), shot: 'mod-runic-interface-cover', alt: p('The game with the Runic Interface theme', 'El juego con el tema Interfaz rúnica') },
   { id: 'game', title: p('The game', 'El juego') },
 ];
 const many = (s: ShelfId): number => (s === 'skills' ? book.skills.length : SHELVES[s].kinds.reduce((n, k) => n + entries(k).length, 0));
