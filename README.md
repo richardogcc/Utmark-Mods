@@ -25,6 +25,7 @@ juego, tutoriales y herramientas que comprueban tu mod en el navegador. Para jug
 | Clear Sight (interface theme) | Vista clara (tema de interfaz) | [`mods/clear_ui`](mods/clear_ui/README.md) · [castellano](mods/clear_ui/README.es.md) · [`.utmod`](https://github.com/richardogcc/Utmark-Mods/releases/tag/clear_ui-v1.0.0) |
 | Nordic Calendar (theme of the calendar) | Calendario nórdico (tema del calendario) | [`mods/nordic_calendar`](mods/nordic_calendar/README.md) · [castellano](mods/nordic_calendar/README.es.md) · [`.utmod`](https://github.com/richardogcc/Utmark-Mods/releases/tag/nordic_calendar-v1.0.0) |
 | Viking Gestures (fifteen gestures, three for two) | Gestos vikingos (quince gestos, tres para dos) | [`mods/viking_gestures`](mods/viking_gestures/README.md) · [castellano](mods/viking_gestures/README.es.md) · [`.utmod`](https://github.com/richardogcc/Utmark-Mods/releases/tag/viking_gestures-v1.1.0) |
+| Rituals of the North (eight ceremonial gestures, one for two) | Ritos del Norte (ocho gestos ceremoniales, uno para dos) | [`mods/rituals_of_the_north`](mods/rituals_of_the_north/README.md) · [castellano](mods/rituals_of_the_north/README.es.md) · [`.utmod`](https://github.com/richardogcc/Utmark-Mods/releases/tag/rituals_of_the_north-v1.0.0) |
 
 | To make mods | Para hacer mods |
 |---|---|

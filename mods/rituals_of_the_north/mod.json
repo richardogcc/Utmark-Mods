@@ -1,0 +1,45 @@
+{
+  "format": 1,
+  "name": {
+    "en": "Rituals of the North",
+    "es": "Ritos del Norte"
+  },
+  "description": {
+    "en": "Eight ceremonial gestures for your character: hailing the sun, holding the moonlight, pouring a libation, laying an offering, the sign of the hammer, mourning, chanting galdr to a drum, and hallowing together with another player, by invitation. They are only seen and heard: nothing in the game changes. Every animation and sound was made for this mod.",
+    "es": "Ocho gestos ceremoniales para tu personaje: saludar al sol, recoger la luz de la luna, verter una libación, dejar una ofrenda, la señal del martillo, el duelo, entonar galdr al son de un tambor y consagrar junto a otro jugador, por invitación. Solo se ven y se oyen: nada cambia en el juego. Todas las animaciones y sonidos se han hecho para este mod."
+  },
+  "author": "Utmark",
+  "category": "visuals",
+  "multiplayer": "optional",
+  "license": "CC0-1.0",
+  "tags": [
+    "gestures",
+    "animations",
+    "roleplay",
+    "rituals"
+  ],
+  "icon": "media/icon.png",
+  "cover": "media/cover.jpg",
+  "gallery": [
+    "media/cover.jpg",
+    "media/sunhail.jpg",
+    "media/libation.jpg",
+    "media/offering.jpg",
+    "media/moonwatch.jpg"
+  ],
+  "gameVersion": ">=0.2.0",
+  "changes": [
+    {
+      "version": "1.0.0",
+      "date": "2026-12-30",
+      "text": {
+        "en": [
+          "Eight ceremonial gestures with animations of their own, two of them with a sound."
+        ],
+        "es": [
+          "Ocho gestos ceremoniales con animaciones propias, dos de ellos con sonido."
+        ]
+      }
+    }
+  ]
+}

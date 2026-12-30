@@ -1,0 +1,113 @@
+{
+ "core:gesture": [
+  {
+   "id": "rituals_of_the_north:sunhail",
+   "name": "rituals_of_the_north:sunhail.name",
+   "text": "rituals_of_the_north:sunhail.text",
+   "category": "ritual",
+   "icon": "ui/images/sunhail.png",
+   "animation": "animations/rituals.glb",
+   "clip": "sunhail",
+   "layer": "body",
+   "like": "wave",
+   "time": "day",
+   "hands": "free"
+  },
+  {
+   "id": "rituals_of_the_north:moonwatch",
+   "name": "rituals_of_the_north:moonwatch.name",
+   "text": "rituals_of_the_north:moonwatch.text",
+   "category": "ritual",
+   "icon": "ui/images/moonwatch.png",
+   "animation": "animations/rituals.glb",
+   "clip": "moonwatch",
+   "layer": "body",
+   "like": "stretch",
+   "time": "night",
+   "hands": "free",
+   "loop_from": 1.5,
+   "loop_to": 6.5
+  },
+  {
+   "id": "rituals_of_the_north:libation",
+   "name": "rituals_of_the_north:libation.name",
+   "text": "rituals_of_the_north:libation.text",
+   "category": "ritual",
+   "icon": "ui/images/libation.png",
+   "animation": "animations/rituals.glb",
+   "clip": "libation",
+   "layer": "upper",
+   "like": "wave",
+   "prop": "core:horn",
+   "hands": "free",
+   "sound": "sounds/pour.ogg"
+  },
+  {
+   "id": "rituals_of_the_north:offering",
+   "name": "rituals_of_the_north:offering.name",
+   "text": "rituals_of_the_north:offering.text",
+   "category": "ritual",
+   "icon": "ui/images/offering.png",
+   "animation": "animations/rituals.glb",
+   "clip": "offering",
+   "layer": "body",
+   "like": "nod",
+   "prop": "core:flatbread",
+   "hands": "free"
+  },
+  {
+   "id": "rituals_of_the_north:hammer_sign",
+   "name": "rituals_of_the_north:hammer_sign.name",
+   "text": "rituals_of_the_north:hammer_sign.text",
+   "category": "ritual",
+   "icon": "ui/images/hammer_sign.png",
+   "animation": "animations/rituals.glb",
+   "clip": "hammer_sign",
+   "layer": "upper",
+   "like": "nod",
+   "hands": "free"
+  },
+  {
+   "id": "rituals_of_the_north:mourn",
+   "name": "rituals_of_the_north:mourn.name",
+   "text": "rituals_of_the_north:mourn.text",
+   "category": "ritual",
+   "icon": "ui/images/mourn.png",
+   "animation": "animations/rituals.glb",
+   "clip": "mourn",
+   "layer": "body",
+   "like": "nod",
+   "loop_from": 1.3,
+   "loop_to": 6.5
+  },
+  {
+   "id": "rituals_of_the_north:galdr",
+   "name": "rituals_of_the_north:galdr.name",
+   "text": "rituals_of_the_north:galdr.text",
+   "category": "ritual",
+   "icon": "ui/images/galdr.png",
+   "animation": "animations/rituals.glb",
+   "clip": "galdr",
+   "layer": "body",
+   "like": "dance",
+   "loop": true,
+   "effect": "dust",
+   "sound": "sounds/drum.ogg",
+   "hands": "free"
+  },
+  {
+   "id": "rituals_of_the_north:hallow",
+   "name": "rituals_of_the_north:hallow.name",
+   "text": "rituals_of_the_north:hallow.text",
+   "category": "ritual",
+   "icon": "ui/images/hallow.png",
+   "animation": "animations/rituals.glb",
+   "clip": "hallow",
+   "layer": "body",
+   "like": "wave",
+   "together": true,
+   "apart": 0.8,
+   "hands": "free"
+  }
+ ]
+}

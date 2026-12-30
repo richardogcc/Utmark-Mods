@@ -1,0 +1,18 @@
+{
+  "rituals_of_the_north:sunhail.name": "Hail the sun",
+  "rituals_of_the_north:sunhail.text": "Gather your hands and open them to the sky. By day.",
+  "rituals_of_the_north:moonwatch.name": "Hold the moonlight",
+  "rituals_of_the_north:moonwatch.text": "Lift your cupped hands to the moon and stay. By night; move to end it.",
+  "rituals_of_the_north:libation.name": "Pour a libation",
+  "rituals_of_the_north:libation.text": "Lift the horn to the powers and pour it out on the ground.",
+  "rituals_of_the_north:offering.name": "Lay an offering",
+  "rituals_of_the_north:offering.text": "Kneel, show the bread and lower it to the ground before you.",
+  "rituals_of_the_north:hammer_sign.name": "Sign of the hammer",
+  "rituals_of_the_north:hammer_sign.text": "Draw the hammer with your fist, brow to belly and across the breast.",
+  "rituals_of_the_north:mourn.name": "Mourn",
+  "rituals_of_the_north:mourn.text": "Head sunk and hands folded, for those who are gone. Move to end it.",
+  "rituals_of_the_north:galdr.name": "Chant galdr",
+  "rituals_of_the_north:galdr.text": "Stamp and strike your breast on the beat of a drum. Move to stop.",
+  "rituals_of_the_north:hallow.name": "Hallow together",
+  "rituals_of_the_north:hallow.text": "With another player: palms against palms, lifted over your heads."
+}
