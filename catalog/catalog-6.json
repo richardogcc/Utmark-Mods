@@ -1,8 +1,8 @@
 {
    "schema": 3,
-   "serial": 3,
-   "made": "2026-12-29",
-   "expires": "2027-03-29",
+   "serial": 6,
+   "made": "2026-12-30",
+   "expires": "2027-03-30",
    "mods": [
       {
          "id": "elf_ring",
@@ -29,19 +29,19 @@
          },
          "cover": {
             "path": "mods/elf_ring/media/cover.jpg",
-            "sha256": "fdf880bf7d181305cdf0bc3abdfa950284ee9bf6b2be97e73c56668ccc336fc9",
-            "size": 235864
+            "sha256": "769b73ba1694b3f4732d18eb9a7de565fe8abfe16ec6037822af0063e11a911b",
+            "size": 132309
          },
          "gallery": [
             {
                "path": "mods/elf_ring/media/dusk.jpg",
-               "sha256": "79248703cdca9ec9e7fe5c01827cd63ed7f2f2e75ff3faa52da8903ed98ce5c4",
-               "size": 356019
+               "sha256": "37b76fb5c1eb62984fe88a3ba0b823f8514c26cfebca96713ea943e0a812607a",
+               "size": 220672
             },
             {
                "path": "mods/elf_ring/media/woods.jpg",
-               "sha256": "a0116a811145b11de653ffdd313f37af881ed274fa7d454d53b21ba5bb673a33",
-               "size": 292502
+               "sha256": "0203f1e7a10d2086c97a8e8afed3afdad72433407dc46d29a73d06de22b644fc",
+               "size": 191497
             }
          ],
          "releases": [
@@ -113,6 +113,216 @@
          ]
       },
       {
+         "id": "immersive_ui",
+         "official": true,
+         "featured": false,
+         "source": "mods/immersive_ui",
+         "contributors": [],
+         "about": {
+            "en": {
+               "path": "mods/immersive_ui/README.md",
+               "sha256": "e20d3843756e98ea858fb9c7bae46dda3ef6a6d07fa823390903c8c268246268",
+               "size": 1083
+            },
+            "es": {
+               "path": "mods/immersive_ui/README.es.md",
+               "sha256": "bc8b028702a6077794606aea7a6aa16696f6bd6e1b1c36eae0771bc761b9f537",
+               "size": 1127
+            }
+         },
+         "icon": {
+            "path": "mods/immersive_ui/media/icon.png",
+            "sha256": "1dd2e9612cc3af6eb19be8e6dfaefe4030a408b0ea66a6e2805d027fe667979e",
+            "size": 85558
+         },
+         "cover": {
+            "path": "mods/immersive_ui/media/cover.jpg",
+            "sha256": "e16de4487d1f0a3aa03e3f1a58135d05a188737cb8b76f2b71fb5b9fd9ea0e16",
+            "size": 68685
+         },
+         "gallery": [
+            {
+               "path": "mods/immersive_ui/media/cover.jpg",
+               "sha256": "e16de4487d1f0a3aa03e3f1a58135d05a188737cb8b76f2b71fb5b9fd9ea0e16",
+               "size": 68685
+            },
+            {
+               "path": "mods/immersive_ui/media/combat.jpg",
+               "sha256": "7d0641d915e78502b4f77455ac56781e520142d181d802e56327c5832de3354e",
+               "size": 215224
+            },
+            {
+               "path": "mods/immersive_ui/media/critical.jpg",
+               "sha256": "c6cf2a5fa44b2ca90af88730bbaa17354ecca1c283b87bdceb2c2a0d982cd8ad",
+               "size": 216024
+            }
+         ],
+         "releases": [
+            {
+               "version": "1.0.0",
+               "date": "2026-12-30",
+               "channel": "stable",
+               "withdrawn": "",
+               "withdrawn_es": "",
+               "revoked": false,
+               "file": "immersive_ui.utmod",
+               "size": 416610,
+               "sha256": "ea5c0d06d421592f85bbd10588321344fea74f1b0bda9d0033e5969d173fd7fd",
+               "content": "fa186531d2e08bc7556500dec0f82d1f1849b5e6b040e0e1f57297e67f1d97c8",
+               "unpacked": 598419,
+               "script": {
+                  "scope": "",
+                  "api": "",
+                  "first_game": "",
+                  "permissions": [],
+                  "memory": 0,
+                  "triangles": 0
+               },
+               "pack": {"id":"immersive_ui","version":"1.0.0","api":1,"affects":["presentation"],"dependencies":{"core":"^0.1.0"},"after":[],"before":[],"conflicts":[],"overrides":[]},
+               "mod": {
+   "format": 1,
+   "name": {
+      "en": "Immersive",
+      "es": "Inmersiva"
+   },
+   "summary": {},
+   "description": {
+      "en": "The land and nothing in front of it. What you need comes when it matters and fades again; what is critical always shows.",
+      "es": "La tierra y nada delante. Lo que necesitas aparece cuando importa y se desvanece; lo crítico se ve siempre."
+   },
+   "features": {},
+   "author": "Utmark",
+   "category": "interface",
+   "tags": [
+      "interface",
+      "theme",
+      "immersive"
+   ],
+   "gameVersion": ">=0.2.0",
+   "multiplayer": "optional",
+   "optional": {},
+   "permissions": [],
+   "license": "CC0-1.0",
+   "links": {},
+   "icon": "media/icon.png",
+   "cover": "media/cover.jpg",
+   "gallery": [
+      "media/cover.jpg",
+      "media/combat.jpg",
+      "media/critical.jpg"
+   ],
+   "changes": []
+}
+
+            }
+         ]
+      },
+      {
+         "id": "minimal_ui",
+         "official": true,
+         "featured": false,
+         "source": "mods/minimal_ui",
+         "contributors": [],
+         "about": {
+            "en": {
+               "path": "mods/minimal_ui/README.md",
+               "sha256": "c6cf8bf2edd2db1ef753e3bad8168852de1f010c9095b6691856730b1dab496d",
+               "size": 992
+            },
+            "es": {
+               "path": "mods/minimal_ui/README.es.md",
+               "sha256": "9e4f377d5729c2144b136228fddee4129492d710cdc95840cd45da8a9ac9e8ae",
+               "size": 1031
+            }
+         },
+         "icon": {
+            "path": "mods/minimal_ui/media/icon.png",
+            "sha256": "534b5b4aeac722b519351d209bab8b30d5bc43e016a695473a34c1116d2862f9",
+            "size": 127176
+         },
+         "cover": {
+            "path": "mods/minimal_ui/media/cover.jpg",
+            "sha256": "de70474d234b0ccb04e842711b0e8339d05bd12c2d4b0ae166b64c1fc691fafc",
+            "size": 75373
+         },
+         "gallery": [
+            {
+               "path": "mods/minimal_ui/media/cover.jpg",
+               "sha256": "de70474d234b0ccb04e842711b0e8339d05bd12c2d4b0ae166b64c1fc691fafc",
+               "size": 75373
+            },
+            {
+               "path": "mods/minimal_ui/media/combat.jpg",
+               "sha256": "1402920d6d3989b2ee60f11a59bdeb673bef5fe0b6b2b5b46a2ce94a9576524e",
+               "size": 219934
+            },
+            {
+               "path": "mods/minimal_ui/media/critical.jpg",
+               "sha256": "3e1bbbce9aa090586e8222ea2cf7aff2d4f451c176374012c4bc3f2454140963",
+               "size": 220556
+            }
+         ],
+         "releases": [
+            {
+               "version": "1.0.0",
+               "date": "2026-12-30",
+               "channel": "stable",
+               "withdrawn": "",
+               "withdrawn_es": "",
+               "revoked": false,
+               "file": "minimal_ui.utmod",
+               "size": 458999,
+               "sha256": "63f277c9f5dc60f5106d048da087ce15bbde3ae7d43ecd848f7d7cce4c66ed09",
+               "content": "d41b78fb1b3f35ae91abbcb24f7e6806facdb24560fd26bf58d4eceacf092009",
+               "unpacked": 655040,
+               "script": {
+                  "scope": "",
+                  "api": "",
+                  "first_game": "",
+                  "permissions": [],
+                  "memory": 0,
+                  "triangles": 0
+               },
+               "pack": {"id":"minimal_ui","version":"1.0.0","api":1,"affects":["presentation"],"dependencies":{"core":"^0.1.0"},"after":[],"before":[],"conflicts":[],"overrides":[]},
+               "mod": {
+   "format": 1,
+   "name": {
+      "en": "Minimal",
+      "es": "Minimalista"
+   },
+   "summary": {},
+   "description": {
+      "en": "The least that tells you everything: hair-thin lines under the hotbar, small signs, pale colours.",
+      "es": "Lo mínimo que lo dice todo: líneas muy finas bajo la barra rápida, señales pequeñas y colores pálidos."
+   },
+   "features": {},
+   "author": "Utmark",
+   "category": "interface",
+   "tags": [
+      "interface",
+      "theme",
+      "minimal"
+   ],
+   "gameVersion": ">=0.2.0",
+   "multiplayer": "optional",
+   "optional": {},
+   "permissions": [],
+   "license": "CC0-1.0",
+   "links": {},
+   "icon": "media/icon.png",
+   "cover": "media/cover.jpg",
+   "gallery": [
+      "media/cover.jpg",
+      "media/combat.jpg",
+      "media/critical.jpg"
+   ],
+   "changes": []
+}
+
+            }
+         ]
+      },
+      {
          "id": "odin_mist",
          "official": true,
          "featured": false,
@@ -137,24 +347,24 @@
          },
          "cover": {
             "path": "mods/odin_mist/media/cover.jpg",
-            "sha256": "bcfb50316a767aea32977d3f96957f94a5a0f441ce9af352917eb5ee55eaf6a9",
-            "size": 58420
+            "sha256": "b1128589b4c4905898f18878e5784fc9da163a77f1dd2d712f7ef9154657e482",
+            "size": 133593
          },
          "gallery": [
             {
                "path": "mods/odin_mist/media/fog.jpg",
-               "sha256": "82ef4ed7fe8ca7153663541036716fd02fe522b82e21bbeba5653ae48f5d8b74",
-               "size": 114551
+               "sha256": "57de5ed050f3094e4425aa80c24a6d53379973355ecc820834a3758d488cc255",
+               "size": 199729
             },
             {
                "path": "mods/odin_mist/media/night.jpg",
-               "sha256": "63d78c5b7dabd883357135c8cc5f74c9e1e307f7cb554a1a8a531bcf4f1d1f5d",
-               "size": 222091
+               "sha256": "4acec1787e2187b1e600a66dcfa2e04a5bd92ec8138a283967e66a61520a0004",
+               "size": 205152
             },
             {
                "path": "mods/odin_mist/media/woods.jpg",
-               "sha256": "4ffbe521ffe336e7e95ea781da2cea9e89ac638c829b121075912b3839c9fe7f",
-               "size": 156249
+               "sha256": "68bb3aadede85733d619fbe02fa39599a7581977f16e86de059f78a6835af27e",
+               "size": 199575
             }
          ],
          "releases": [
