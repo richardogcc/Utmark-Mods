@@ -4,6 +4,15 @@
    "contributors": [],
    "releases": [
       {
+         "version": "1.1.0",
+         "date": "2026-12-30",
+         "file": "minimal_ui.utmod",
+         "channel": "stable",
+         "withdrawn": "",
+         "withdrawn_es": "",
+         "revoked": false
+      },
+      {
          "version": "1.0.0",
          "date": "2026-12-30",
          "file": "minimal_ui.utmod",

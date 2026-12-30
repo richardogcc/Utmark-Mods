@@ -1,6 +1,6 @@
 {
    "schema": 3,
-   "serial": 12,
+   "serial": 15,
    "made": "2026-12-30",
    "expires": "2027-03-30",
    "mods": [
@@ -47,9 +47,85 @@
                "path": "mods/clear_ui/media/critical.jpg",
                "sha256": "22b350d30477558f3f6ef2c308beef358d90e2d575618c2ce4bffe2846d151f2",
                "size": 240195
+            },
+            {
+               "path": "mods/clear_ui/media/menus.jpg",
+               "sha256": "d14dd8a55a7ea17d1e6bf26eed9c164ac030cddbdec90472c9c06f24613c304d",
+               "size": 221432
             }
          ],
          "releases": [
+            {
+               "version": "1.1.0",
+               "date": "2026-12-30",
+               "channel": "stable",
+               "withdrawn": "",
+               "withdrawn_es": "",
+               "revoked": false,
+               "file": "clear_ui.utmod",
+               "size": 676103,
+               "sha256": "88249b0e76b974fd896d0b67ea0a65c550102aedd8cea3ae4eb395cde5def85d",
+               "content": "120bbd5f9a8a4d5d9f195dd806d454909aa4e4cc84fdff7f82e215e832a42943",
+               "unpacked": 877346,
+               "script": {
+                  "scope": "",
+                  "api": "",
+                  "first_game": "",
+                  "permissions": [],
+                  "memory": 0,
+                  "triangles": 0
+               },
+               "pack": {"id":"clear_ui","version":"1.1.0","api":1,"affects":["presentation"],"dependencies":{"core":"^0.1.0"},"after":[],"before":[],"conflicts":[],"overrides":[]},
+               "mod": {
+   "format": 1,
+   "name": {
+      "en": "Clear Sight",
+      "es": "Vista clara"
+   },
+   "summary": {},
+   "description": {
+      "en": "Large, solid and in high contrast. Every state is told by its shape, its sign and its number as well as by its colour, and nothing slides or fades.",
+      "es": "Grande, sólida y de alto contraste. Cada estado se distingue por su forma, su señal y su cifra además del color, y nada se desliza ni se desvanece."
+   },
+   "features": {},
+   "author": "Utmark",
+   "category": "interface",
+   "tags": [
+      "interface",
+      "theme",
+      "accessibility"
+   ],
+   "gameVersion": ">=0.2.0",
+   "multiplayer": "optional",
+   "optional": {},
+   "permissions": [],
+   "license": "CC0-1.0",
+   "links": {},
+   "icon": "media/icon.png",
+   "cover": "media/cover.jpg",
+   "gallery": [
+      "media/cover.jpg",
+      "media/combat.jpg",
+      "media/critical.jpg",
+      "media/menus.jpg"
+   ],
+   "changes": [
+      {
+         "version": "1.1.0",
+         "date": "2026-12-30",
+         "text": {
+            "en": [
+               "The menus and full screens are now white and yellow on black, and the calendar rows of large days. It needs Utmark 0.2.0-alpha.34."
+            ],
+            "es": [
+               "Los menús y las pantallas completas van ahora en blanco y amarillo sobre negro, y el calendario en filas de días grandes. Necesita Utmark 0.2.0-alpha.34."
+            ]
+         }
+      }
+   ]
+}
+
+            },
             {
                "version": "1.0.0",
                "date": "2026-12-30",
@@ -152,9 +228,85 @@
                "path": "mods/compact_ui/media/critical.jpg",
                "sha256": "b21edc8fa26c8e21ced08e7268d66540829a871fa956d75a493f6e21554e8451",
                "size": 218565
+            },
+            {
+               "path": "mods/compact_ui/media/menus.jpg",
+               "sha256": "38f0c4f3bf8c50c347c59cd94cc6857ef9fdf01cfb74f4d0e9e48c81a7fb1668",
+               "size": 220335
             }
          ],
          "releases": [
+            {
+               "version": "1.1.0",
+               "date": "2026-12-30",
+               "channel": "stable",
+               "withdrawn": "",
+               "withdrawn_es": "",
+               "revoked": false,
+               "file": "compact_ui.utmod",
+               "size": 632085,
+               "sha256": "fb61956071085bfb536feb6b1badeec836b213f00af9aeaeb0c615efdd6fed07",
+               "content": "0b823f000757efb962991de1cd89d7093d5a98f7455533988e68cb1098d60941",
+               "unpacked": 851372,
+               "script": {
+                  "scope": "",
+                  "api": "",
+                  "first_game": "",
+                  "permissions": [],
+                  "memory": 0,
+                  "triangles": 0
+               },
+               "pack": {"id":"compact_ui","version":"1.1.0","api":1,"affects":["presentation"],"dependencies":{"core":"^0.1.0"},"after":[],"before":[],"conflicts":[],"overrides":[]},
+               "mod": {
+   "format": 1,
+   "name": {
+      "en": "Compact",
+      "es": "Compacta"
+   },
+   "summary": {},
+   "description": {
+      "en": "For small screens and windows: everything in one strip at the foot, and more of the land in sight.",
+      "es": "Para pantallas y ventanas pequeñas: todo en una franja al pie y más tierra a la vista."
+   },
+   "features": {},
+   "author": "Utmark",
+   "category": "interface",
+   "tags": [
+      "interface",
+      "theme",
+      "compact"
+   ],
+   "gameVersion": ">=0.2.0",
+   "multiplayer": "optional",
+   "optional": {},
+   "permissions": [],
+   "license": "CC0-1.0",
+   "links": {},
+   "icon": "media/icon.png",
+   "cover": "media/cover.jpg",
+   "gallery": [
+      "media/cover.jpg",
+      "media/combat.jpg",
+      "media/critical.jpg",
+      "media/menus.jpg"
+   ],
+   "changes": [
+      {
+         "version": "1.1.0",
+         "date": "2026-12-30",
+         "text": {
+            "en": [
+               "The menus and full screens follow the theme, and the calendar is a small sheet at the right that leaves the view free. It needs Utmark 0.2.0-alpha.34."
+            ],
+            "es": [
+               "Los menús y las pantallas completas siguen el tema, y el calendario es una hoja pequeña a la derecha que deja libre la vista. Necesita Utmark 0.2.0-alpha.34."
+            ]
+         }
+      }
+   ]
+}
+
+            },
             {
                "version": "1.0.0",
                "date": "2026-12-30",
@@ -546,9 +698,85 @@
                "path": "mods/minimal_ui/media/critical.jpg",
                "sha256": "3e1bbbce9aa090586e8222ea2cf7aff2d4f451c176374012c4bc3f2454140963",
                "size": 220556
+            },
+            {
+               "path": "mods/minimal_ui/media/menus.jpg",
+               "sha256": "286cfe5fa832e8e3be8e8c74298202257c252a4fc6486c3b43e75c11638ba162",
+               "size": 186337
             }
          ],
          "releases": [
+            {
+               "version": "1.1.0",
+               "date": "2026-12-30",
+               "channel": "stable",
+               "withdrawn": "",
+               "withdrawn_es": "",
+               "revoked": false,
+               "file": "minimal_ui.utmod",
+               "size": 630786,
+               "sha256": "4d212855cf2fe16bb7768ff5227fbdd7301951ec4d08efeea5fb31503f2d5878",
+               "content": "2a2f3889218ed9eb35b706162cfc1cc193054a42938d75a1c1bcbe49569b5543",
+               "unpacked": 842516,
+               "script": {
+                  "scope": "",
+                  "api": "",
+                  "first_game": "",
+                  "permissions": [],
+                  "memory": 0,
+                  "triangles": 0
+               },
+               "pack": {"id":"minimal_ui","version":"1.1.0","api":1,"affects":["presentation"],"dependencies":{"core":"^0.1.0"},"after":[],"before":[],"conflicts":[],"overrides":[]},
+               "mod": {
+   "format": 1,
+   "name": {
+      "en": "Minimal",
+      "es": "Minimalista"
+   },
+   "summary": {},
+   "description": {
+      "en": "The least that tells you everything: hair-thin lines under the hotbar, small signs, pale colours.",
+      "es": "Lo mínimo que lo dice todo: líneas muy finas bajo la barra rápida, señales pequeñas y colores pálidos."
+   },
+   "features": {},
+   "author": "Utmark",
+   "category": "interface",
+   "tags": [
+      "interface",
+      "theme",
+      "minimal"
+   ],
+   "gameVersion": ">=0.2.0",
+   "multiplayer": "optional",
+   "optional": {},
+   "permissions": [],
+   "license": "CC0-1.0",
+   "links": {},
+   "icon": "media/icon.png",
+   "cover": "media/cover.jpg",
+   "gallery": [
+      "media/cover.jpg",
+      "media/combat.jpg",
+      "media/critical.jpg",
+      "media/menus.jpg"
+   ],
+   "changes": [
+      {
+         "version": "1.1.0",
+         "date": "2026-12-30",
+         "text": {
+            "en": [
+               "The menus and full screens are now flat and quiet, in blue greys, and the calendar a single line of the year. It needs Utmark 0.2.0-alpha.34."
+            ],
+            "es": [
+               "Los menús y las pantallas completas son ahora planos y discretos, en grises azulados, y el calendario una sola línea del año. Necesita Utmark 0.2.0-alpha.34."
+            ]
+         }
+      }
+   ]
+}
+
+            },
             {
                "version": "1.0.0",
                "date": "2026-12-30",
