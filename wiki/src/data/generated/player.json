@@ -2778,6 +2778,10 @@
    "en": "Nothing within reach to gather.",
    "es": "No hay nada a tu alcance que recoger."
   },
+  "play.gather_picked": {
+   "en": "{name}: picked, not grown back yet",
+   "es": "{name}: ya recogido, aún no ha vuelto a dar"
+  },
   "play.gather_plenty": {
    "en": "{name}: in plenty",
    "es": "{name}: en abundancia"

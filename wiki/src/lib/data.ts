@@ -187,6 +187,9 @@ const NAMED_BY: Record<string, [string, string]> = {
 export function carrier(e: Entry): Entry | undefined {
   const by = NAMED_BY[e.kind];
   if (by) return find(by[1], e.rec[by[0]]);
+  // How a plant is drawn goes by the plant that wears it: the species of the same id, or the first that names it.
+  if (e.kind === 'core:plant_look')
+    return find('core:flora', e.rec.id) ?? entries('core:flora').find((f) => f.rec.look === e.rec.id);
   return find('core:item', e.rec.item);
 }
 

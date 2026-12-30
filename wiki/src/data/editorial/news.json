@@ -1,5 +1,10 @@
 [
   {
+    "date": "2026-12-30", "to": "reference/plant-looks",
+    "en": { "title": "Plants drawn from data: berries and wild flowers", "text": "From Utmark 0.2.0-alpha.41 a pack can say how a plant looks with a core:plant_look record: habit, leaves, flowers, fruit and what it shows in each season, with no model or texture. A plant with keeps_plant stays standing when its fruit is picked. The game's own eleven berry plants and thirty flowers are made this way." },
+    "es": { "title": "Plantas dibujadas por datos: bayas y flores silvestres", "text": "Desde Utmark 0.2.0-alpha.41 un paquete puede decir cómo es una planta con un registro core:plant_look: porte, hojas, flores, fruto y lo que muestra en cada estación, sin modelo ni textura. Una planta con keeps_plant sigue en pie cuando se recoge su fruto. Las once plantas de bayas y las treinta flores del juego están hechas así." }
+  },
+  {
     "date": "2026-12-30", "to": "tutorials/gestures",
     "en": { "title": "Trees that keep clear of a village, and gestures for two", "text": "From Utmark 0.2.0-alpha.37 a tree species can say how wide its crown is and how low it begins, and a village keeps it away from houses and paths by that. A gesture can be made by two players with together, apart and partner_clip." },
     "es": { "title": "Árboles que dejan sitio a la aldea, y gestos para dos", "text": "Desde Utmark 0.2.0-alpha.37 una especie de árbol puede decir cuánto mide su copa y a qué altura empieza, y la aldea la aparta de casas y caminos según eso. Un gesto puede ser de dos jugadores con together, apart y partner_clip." }
