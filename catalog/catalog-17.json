@@ -1,6 +1,6 @@
 {
    "schema": 3,
-   "serial": 14,
+   "serial": 17,
    "made": "2026-12-30",
    "expires": "2027-03-30",
    "mods": [
@@ -698,9 +698,85 @@
                "path": "mods/minimal_ui/media/critical.jpg",
                "sha256": "3e1bbbce9aa090586e8222ea2cf7aff2d4f451c176374012c4bc3f2454140963",
                "size": 220556
+            },
+            {
+               "path": "mods/minimal_ui/media/menus.jpg",
+               "sha256": "286cfe5fa832e8e3be8e8c74298202257c252a4fc6486c3b43e75c11638ba162",
+               "size": 186337
             }
          ],
          "releases": [
+            {
+               "version": "1.1.0",
+               "date": "2026-12-30",
+               "channel": "stable",
+               "withdrawn": "",
+               "withdrawn_es": "",
+               "revoked": false,
+               "file": "minimal_ui.utmod",
+               "size": 630786,
+               "sha256": "4d212855cf2fe16bb7768ff5227fbdd7301951ec4d08efeea5fb31503f2d5878",
+               "content": "2a2f3889218ed9eb35b706162cfc1cc193054a42938d75a1c1bcbe49569b5543",
+               "unpacked": 842516,
+               "script": {
+                  "scope": "",
+                  "api": "",
+                  "first_game": "",
+                  "permissions": [],
+                  "memory": 0,
+                  "triangles": 0
+               },
+               "pack": {"id":"minimal_ui","version":"1.1.0","api":1,"affects":["presentation"],"dependencies":{"core":"^0.1.0"},"after":[],"before":[],"conflicts":[],"overrides":[]},
+               "mod": {
+   "format": 1,
+   "name": {
+      "en": "Minimal",
+      "es": "Minimalista"
+   },
+   "summary": {},
+   "description": {
+      "en": "The least that tells you everything: hair-thin lines under the hotbar, small signs, pale colours.",
+      "es": "Lo mínimo que lo dice todo: líneas muy finas bajo la barra rápida, señales pequeñas y colores pálidos."
+   },
+   "features": {},
+   "author": "Utmark",
+   "category": "interface",
+   "tags": [
+      "interface",
+      "theme",
+      "minimal"
+   ],
+   "gameVersion": ">=0.2.0",
+   "multiplayer": "optional",
+   "optional": {},
+   "permissions": [],
+   "license": "CC0-1.0",
+   "links": {},
+   "icon": "media/icon.png",
+   "cover": "media/cover.jpg",
+   "gallery": [
+      "media/cover.jpg",
+      "media/combat.jpg",
+      "media/critical.jpg",
+      "media/menus.jpg"
+   ],
+   "changes": [
+      {
+         "version": "1.1.0",
+         "date": "2026-12-30",
+         "text": {
+            "en": [
+               "The menus and full screens are now flat and quiet, in blue greys, and the calendar a single line of the year. It needs Utmark 0.2.0-alpha.34."
+            ],
+            "es": [
+               "Los menús y las pantallas completas son ahora planos y discretos, en grises azulados, y el calendario una sola línea del año. Necesita Utmark 0.2.0-alpha.34."
+            ]
+         }
+      }
+   ]
+}
+
+            },
             {
                "version": "1.0.0",
                "date": "2026-12-30",
@@ -1228,6 +1304,200 @@
       "media/cover.jpg",
       "media/combat.jpg",
       "media/critical.jpg"
+   ],
+   "changes": []
+}
+
+            }
+         ]
+      },
+      {
+         "id": "viking_gestures",
+         "official": true,
+         "featured": false,
+         "source": "mods/viking_gestures",
+         "contributors": [],
+         "about": {
+            "en": {
+               "path": "mods/viking_gestures/README.md",
+               "sha256": "ebf81f698801ef966d9aa8644cba3696ecf71afee120979ea3fec0ab939b1368",
+               "size": 3261
+            },
+            "es": {
+               "path": "mods/viking_gestures/README.es.md",
+               "sha256": "d0f9c0e1cb7a3453131f1a5a604ac85460134fb183216e9285e171415ae47489",
+               "size": 3439
+            }
+         },
+         "icon": {
+            "path": "mods/viking_gestures/media/icon.png",
+            "sha256": "420c04ef3bdcaf137c3698d2c4f23381bd30c9b881490252d7f57eaddc5a5784",
+            "size": 62807
+         },
+         "cover": {
+            "path": "mods/viking_gestures/media/cover.jpg",
+            "sha256": "fee029eff5e3f3f4d56e4f38dba9d09a5d2cd062c9e0c03a25e5988ae42db877",
+            "size": 231117
+         },
+         "gallery": [
+            {
+               "path": "mods/viking_gestures/media/cover.jpg",
+               "sha256": "fee029eff5e3f3f4d56e4f38dba9d09a5d2cd062c9e0c03a25e5988ae42db877",
+               "size": 231117
+            },
+            {
+               "path": "mods/viking_gestures/media/cheer.jpg",
+               "sha256": "4c1425582b2e34bde439e97905e42b3bad143029ca7e07dc6b206566d9cb56fa",
+               "size": 227527
+            },
+            {
+               "path": "mods/viking_gestures/media/viewer.jpg",
+               "sha256": "fad9b43eb59f6632d784c8ffb62c7ad16a82c536a7407bbfa810f44c90fe4ac7",
+               "size": 113685
+            },
+            {
+               "path": "mods/viking_gestures/media/wheel.jpg",
+               "sha256": "29da9842f8b16bd0d421c20f64319503c75c0fedab084ff67075c1b89f5415d7",
+               "size": 187418
+            }
+         ],
+         "releases": [
+            {
+               "version": "1.1.0",
+               "date": "2026-12-30",
+               "channel": "stable",
+               "withdrawn": "",
+               "withdrawn_es": "",
+               "revoked": false,
+               "file": "viking_gestures.utmod",
+               "size": 1512519,
+               "sha256": "f361692f3b3dbbffcf7cccf6ca7ad11da86e3ee6c22094077ac34969a5d7d0c4",
+               "content": "772a030e892bdcbe99eb3a4febbeb23d9d550b35a219e280582880ace3cf82ae",
+               "unpacked": 2828555,
+               "script": {
+                  "scope": "",
+                  "api": "",
+                  "first_game": "",
+                  "permissions": [],
+                  "memory": 0,
+                  "triangles": 0
+               },
+               "pack": {"id":"viking_gestures","version":"1.1.0","api":1,"affects":["presentation"],"dependencies":{"core":"^0.1.0"},"after":[],"before":[],"conflicts":[],"overrides":[]},
+               "mod": {
+   "format": 1,
+   "name": {
+      "en": "Viking Gestures",
+      "es": "Gestos vikingos"
+   },
+   "summary": {},
+   "description": {
+      "en": "Fifteen new gestures for your character. Twelve of your own: bow, fist to the chest, farewell, raising the horn, cheering, applause, a fireside jig, a challenge, surrender, kneeling, praying and meditating. Three to make with another player, by invitation: knocking forearms, a reel for two and swearing an oath. Every animation was made for this mod.",
+      "es": "Quince gestos nuevos para tu personaje. Doce propios: reverencia, puño al pecho, despedida, brindis, celebración, aplauso, una danza del hogar, desafío, rendición, arrodillarse, rezar y meditar. Tres para hacer con otro jugador, por invitación: chocar antebrazos, una danza en pareja y prestar juramento. Todas las animaciones se han hecho para este mod."
+   },
+   "features": {},
+   "author": "Utmark",
+   "category": "visuals",
+   "tags": [
+      "gestures",
+      "animations",
+      "roleplay"
+   ],
+   "gameVersion": ">=0.2.0",
+   "multiplayer": "optional",
+   "optional": {},
+   "permissions": [],
+   "license": "CC0-1.0",
+   "links": {},
+   "icon": "media/icon.png",
+   "cover": "media/cover.jpg",
+   "gallery": [
+      "media/cover.jpg",
+      "media/cheer.jpg",
+      "media/viewer.jpg",
+      "media/wheel.jpg"
+   ],
+   "changes": [
+      {
+         "version": "1.1.0",
+         "date": "2026-12-30",
+         "text": {
+            "en": [
+               "Three gestures for two, by invitation: knock forearms, a reel for two and swearing an oath. They need game 0.2.0-alpha.37 or later."
+            ],
+            "es": [
+               "Tres gestos para dos, por invitación: chocar antebrazos, danza en pareja y prestar juramento. Necesitan el juego 0.2.0-alpha.37 o posterior."
+            ]
+         }
+      },
+      {
+         "version": "1.0.0",
+         "date": "2026-12-30",
+         "text": {
+            "en": [
+               "Twelve gestures with animations of their own."
+            ],
+            "es": [
+               "Doce gestos con animaciones propias."
+            ]
+         }
+      }
+   ]
+}
+
+            },
+            {
+               "version": "1.0.0",
+               "date": "2026-12-30",
+               "channel": "stable",
+               "withdrawn": "",
+               "withdrawn_es": "",
+               "revoked": false,
+               "file": "viking_gestures.utmod",
+               "size": 1368446,
+               "sha256": "72222add29e608ef1d07d622100a694712259086c8a92c44e48aad2b2679e921",
+               "content": "df100a751722997cd7143c0156e7e2dddfede1f4739eed96ba59643d7182488a",
+               "unpacked": 2357927,
+               "script": {
+                  "scope": "",
+                  "api": "",
+                  "first_game": "",
+                  "permissions": [],
+                  "memory": 0,
+                  "triangles": 0
+               },
+               "pack": {"id":"viking_gestures","version":"1.0.0","api":1,"affects":["presentation"],"dependencies":{"core":"^0.1.0"},"after":[],"before":[],"conflicts":[],"overrides":[]},
+               "mod": {
+   "format": 1,
+   "name": {
+      "en": "Viking Gestures",
+      "es": "Gestos vikingos"
+   },
+   "summary": {},
+   "description": {
+      "en": "Twelve new gestures for your character: bow, fist to the chest, farewell, raising the horn, cheering, applause, a fireside jig, a challenge, surrender, kneeling, praying and meditating. Every animation was made for this mod.",
+      "es": "Doce gestos nuevos para tu personaje: reverencia, puño al pecho, despedida, brindis, celebración, aplauso, una danza del hogar, desafío, rendición, arrodillarse, rezar y meditar. Todas las animaciones se han hecho para este mod."
+   },
+   "features": {},
+   "author": "Utmark",
+   "category": "visuals",
+   "tags": [
+      "gestures",
+      "animations",
+      "roleplay"
+   ],
+   "gameVersion": ">=0.2.0",
+   "multiplayer": "optional",
+   "optional": {},
+   "permissions": [],
+   "license": "CC0-1.0",
+   "links": {},
+   "icon": "media/icon.png",
+   "cover": "media/cover.jpg",
+   "gallery": [
+      "media/cover.jpg",
+      "media/cheer.jpg",
+      "media/viewer.jpg",
+      "media/wheel.jpg"
    ],
    "changes": []
 }
