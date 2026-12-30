@@ -1,0 +1,29 @@
+{
+  "format": 1,
+  "name": {
+    "en": "Viking Gestures",
+    "es": "Gestos vikingos"
+  },
+  "description": {
+    "en": "Twelve new gestures for your character: bow, fist to the chest, farewell, raising the horn, cheering, applause, a fireside jig, a challenge, surrender, kneeling, praying and meditating. Every animation was made for this mod.",
+    "es": "Doce gestos nuevos para tu personaje: reverencia, puño al pecho, despedida, brindis, celebración, aplauso, una danza del hogar, desafío, rendición, arrodillarse, rezar y meditar. Todas las animaciones se han hecho para este mod."
+  },
+  "author": "Utmark",
+  "category": "visuals",
+  "multiplayer": "optional",
+  "license": "CC0-1.0",
+  "tags": [
+    "gestures",
+    "animations",
+    "roleplay"
+  ],
+  "icon": "media/icon.png",
+  "cover": "media/cover.jpg",
+  "gallery": [
+    "media/cover.jpg",
+    "media/cheer.jpg",
+    "media/viewer.jpg",
+    "media/wheel.jpg"
+  ],
+  "gameVersion": ">=0.2.0"
+}
