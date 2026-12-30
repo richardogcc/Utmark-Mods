@@ -1,5 +1,5 @@
 // Where each part of the HUD stands and how it is drawn once a theme has spoken: the game's parts first, then the
-// theme's own gauges. It follows the game's rules for anchors, sizes and colours; the row the five vitals share and
+// theme's own gauges. It follows the game's rules for anchors, sizes and colours, and for the row the five vitals share;
 // the lists that grow with their lines are simplified, and the page says so.
 import type { GaugeType, Look } from './gauge.ts';
 import { TOKENS, fillToken } from './game.ts';
@@ -141,9 +141,42 @@ export function resolve(theme: Table, core: CorePart[], screen: { w: number; h: 
     };
   };
   const out = core.map((def) => build(changes.find((c) => c.target === def.id), def, def.id));
+  row(out, changes, hudScale, hudOpacity);
   const own = changes.filter((c) => typeof c.target === 'string' && !core.some((d) => d.id === c.target) && GAUGES.includes(String(c.type)) && typeof c.binding === 'string');
   for (const c of own.toSorted((a, b) => String(a.target).localeCompare(String(b.target)))) out.push(build(c, undefined, String(c.target)));
   return out;
+}
+const ROW = 'core:hud.vitals';
+const IN_ROW = ['health', 'stamina', 'hunger', 'temperature', 'thirst'].map((x) => `core:hud.${x}`);
+const ROW_WIDTH = 300;
+const ROW_GAP = 6;
+/** The vitals a theme has not moved stay in the row of the game, which lays them out itself: one after another from
+ * its left, each with 6 dp after it, on its lower edge. The row is 300 dp wide, and when they do not fit they all give
+ * up width in proportion, not height. A scale is a size there; a hidden one leaves its room to the next. */
+function row(parts: Placed[], changes: Table[], hudScale: number, hudOpacity: number): void {
+  const box = parts.find((p) => p.id === ROW);
+  if (!box) return;
+  const inside = parts.filter((p) => {
+    const c = changes.find((x) => x.target === p.id);
+    return IN_ROW.includes(p.id) && !text(c?.anchor) && !pair(c?.offset);
+  });
+  for (const p of inside) {
+    const own = p.scale / hudScale; // the row has the scale of the HUD, not each of them
+    [p.w, p.h, p.scale] = [p.w * own, p.h * own, box.scale];
+    p.opacity = (p.opacity / hudOpacity) * box.opacity;
+    const c = changes.find((x) => x.target === p.id);
+    if (num(isTable(c?.style) ? c.style.thickness : undefined) === undefined) p.look.thickness = Math.max(0.14 * Math.min(p.w, p.h), 3);
+  }
+  const shown = inside.filter((p) => p.visible);
+  const wide = shown.reduce((sum, p) => sum + p.w, 0);
+  const over = Math.max(wide + ROW_GAP * shown.length - ROW_WIDTH, 0);
+  let at = 0;
+  for (const p of shown) {
+    p.w -= (over * p.w) / wide;
+    p.x = box.x + at * box.scale;
+    p.y = box.y + (box.h - p.h) * box.scale;
+    at += p.w + ROW_GAP;
+  }
 }
 /** The change a theme makes to one part: made if it is not there. */
 export function changeOf(theme: Table, id: string): Table {

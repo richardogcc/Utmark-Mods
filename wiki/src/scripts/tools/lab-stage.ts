@@ -78,9 +78,10 @@ function drawn(p: Placed, s: Scene, clips: SVGElement): SVGElement[] {
   const fill = state === 2 ? p.critical : state === 1 ? p.warning : p.look.fill;
   const words = p.type === 'text';
   if (p.type === 'rune') {
+    // It fills from below, as the game's does.
     const size = Math.min(p.w * 1.4, p.h);
     const id = `cut-${clips.childElementCount}`;
-    clips.append(svg('clipPath', { id }, svg('rect', { x: 0, y: 0, width: p.w, height: p.h * f })));
+    clips.append(svg('clipPath', { id }, svg('rect', { x: 0, y: p.h * (1 - f), width: p.w, height: p.h * f })));
     const rune = (colour: string): SVGElement => svg('text', { x: p.w / 2, y: p.h / 2, 'text-anchor': 'middle', 'dominant-baseline': 'central', 'font-size': size, 'font-family': 'var(--rune)', fill: colour }, p.rune);
     const lit = rune(fill);
     lit.setAttribute('clip-path', `url(#${id})`);

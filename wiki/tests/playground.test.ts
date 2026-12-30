@@ -39,6 +39,11 @@ test('a part stands where its anchor and its offset say', () => {
   assert.equal(plain.length, ui.components.length);
   const health = plain.find((p) => p.id === 'core:hud.health');
   assert.deepEqual([health?.x, health?.y, health?.type], [20, 720 - 16 - 68, 'native']);
+  // The five vitals share a row of 300 dp: they need 322, and each gives up width in proportion, never height.
+  const food = plain.find((p) => p.id === 'core:hud.hunger');
+  assert.deepEqual([Math.round((health?.w ?? 0) * 10), Math.round((food?.w ?? 0) * 10), food?.h, Math.round((food?.x ?? 0) * 10)], [629, 518, 56, 1467]);
+  const fewer = resolve({ components: [{ target: 'core:hud.stamina', visible: false }, { target: 'core:hud.thirst', anchor: 'top' }] }, ui.components, screen);
+  assert.deepEqual(fewer.filter((p) => /health|hunger|temperature/.test(p.id)).map((p) => [p.x, p.w]), [[20, 68], [94, 56], [156, 56]]); // three fit
   const map = plain.find((p) => p.id === 'core:hud.minimap');
   assert.deepEqual([map?.x, map?.y], [1280 - 18 - 204, 14]);
   const theme = { tokens: { 'color.health': '#112233', 'hud.scale': 9 }, components: [{ target: 'core:hud.health', type: 'ring', anchor: 'top_right' }, { target: 'my_mod:moon', type: 'arc', binding: 'world.moon.illuminated' }, { target: 'my_mod:no_type' }] };
