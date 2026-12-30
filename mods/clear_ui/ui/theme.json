@@ -1,0 +1,41 @@
+{
+  "schema": 1,
+  "id": "clear_ui:theme",
+  "name": "clear_ui:theme.name",
+  "extends": "core:classic",
+  "tokens": {
+    "color.text": "#ffffff",
+    "color.text.dim": "#f2ecdf",
+    "color.accent": "#ffffff",
+    "color.highlight": "#ffe08a",
+    "color.good": "#9be38a",
+    "color.warning": "#ffd23f",
+    "color.danger": "#ff8a7a",
+    "color.panel": "#000000f0",
+    "color.health": "#d23a30",
+    "color.stamina": "#2f7f3a",
+    "color.hunger": "#a85a00",
+    "color.temperature": "#b0467e",
+    "color.thirst": "#1f6fb8",
+    "color.gauge.track": "#000000ff",
+    "color.gauge.warning": "#8a6d00",
+    "color.gauge.critical": "#e02b20",
+    "font.text": "sans",
+    "font.title": "sans"
+  },
+  "components": [
+    {"target": "core:hud.health", "type": "bar", "anchor": "bottom_left", "offset": [64, -264], "size": [240, 28], "style": {"icon": "health", "label": "percent", "label_size": 20, "alert": true}, "panel": {"material": "colour", "colour": "#000000e8", "padding": 5}, "transition": {"duration": 0}},
+    {"target": "core:hud.stamina", "type": "segments", "anchor": "bottom_left", "offset": [64, -222], "size": [240, 28], "style": {"icon": "stamina", "label": "percent", "label_size": 20, "alert": true, "segments": 5}, "panel": {"material": "colour", "colour": "#000000e8", "padding": 5}, "transition": {"duration": 0}},
+    {"target": "core:hud.hunger", "type": "bar", "anchor": "bottom_left", "offset": [64, -180], "size": [240, 28], "style": {"icon": "hunger", "label": "percent", "label_size": 20, "alert": true}, "panel": {"material": "colour", "colour": "#000000e8", "padding": 5}, "transition": {"duration": 0}},
+    {"target": "core:hud.temperature", "type": "bar", "anchor": "bottom_left", "offset": [64, -138], "size": [240, 28], "style": {"icon": "warmth", "label": "percent", "label_size": 20, "alert": true}, "panel": {"material": "colour", "colour": "#000000e8", "padding": 5}, "transition": {"duration": 0}},
+    {"target": "core:hud.thirst", "type": "segments", "anchor": "bottom_left", "offset": [64, -96], "size": [240, 28], "style": {"icon": "thirst", "label": "percent", "label_size": 20, "alert": true, "segments": 5}, "panel": {"material": "colour", "colour": "#000000e8", "padding": 5}, "transition": {"duration": 0}},
+    {"target": "core:hud.hotbar", "scale": 1.12, "panel": {"material": "colour", "colour": "#000000e0", "padding": 6}},
+    {"target": "core:hud.compass", "scale": 1.1, "panel": {"material": "colour", "colour": "#000000b0", "padding": 4}},
+    {"target": "core:hud.minimap", "scale": 1.1, "panel": {"material": "colour", "colour": "#000000e0", "padding": 4}},
+    {"target": "core:hud.quest_tracker", "scale": 1.15, "panel": {"material": "colour", "colour": "#000000e0", "padding": 8}},
+    {"target": "core:hud.notifications", "scale": 1.12, "offset": [-16, 252]},
+    {"target": "core:hud.pickups", "scale": 1.12, "offset": [330, -124]},
+    {"target": "core:hud.effects", "offset": [482, -14]},
+    {"target": "core:hud.now_playing", "offset": [-18, -104]}
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "format": 1,
+  "name": {
+    "en": "Clear Sight",
+    "es": "Vista clara"
+  },
+  "description": {
+    "en": "Large, solid and in high contrast. Every state is told by its shape, its sign and its number as well as by its colour, and nothing slides or fades.",
+    "es": "Grande, sólida y de alto contraste. Cada estado se distingue por su forma, su señal y su cifra además del color, y nada se desliza ni se desvanece."
+  },
+  "author": "Utmark",
+  "category": "interface",
+  "multiplayer": "optional",
+  "license": "CC0-1.0",
+  "tags": [
+    "interface",
+    "theme",
+    "accessibility"
+  ],
+  "icon": "media/icon.png",
+  "cover": "media/cover.jpg",
+  "gallery": [
+    "media/cover.jpg",
+    "media/combat.jpg",
+    "media/critical.jpg"
+  ],
+  "gameVersion": ">=0.2.0"
+}

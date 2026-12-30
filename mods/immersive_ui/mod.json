@@ -1,0 +1,28 @@
+{
+  "format": 1,
+  "name": {
+    "en": "Immersive",
+    "es": "Inmersiva"
+  },
+  "description": {
+    "en": "The land and nothing in front of it. What you need comes when it matters and fades again; what is critical always shows.",
+    "es": "La tierra y nada delante. Lo que necesitas aparece cuando importa y se desvanece; lo crítico se ve siempre."
+  },
+  "author": "Utmark",
+  "category": "interface",
+  "multiplayer": "optional",
+  "license": "CC0-1.0",
+  "tags": [
+    "interface",
+    "theme",
+    "immersive"
+  ],
+  "icon": "media/icon.png",
+  "cover": "media/cover.jpg",
+  "gallery": [
+    "media/cover.jpg",
+    "media/combat.jpg",
+    "media/critical.jpg"
+  ],
+  "gameVersion": ">=0.2.0"
+}

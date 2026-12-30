@@ -1,0 +1,35 @@
+{
+  "schema": 1,
+  "id": "minimal_ui:theme",
+  "name": "minimal_ui:theme.name",
+  "extends": "core:classic",
+  "tokens": {
+    "color.text": "#eef0ee",
+    "color.text.dim": "#c3c9c7",
+    "color.accent": "#8d979a",
+    "color.highlight": "#eef0ee",
+    "color.panel": "#10151899",
+    "color.health": "#d98a80",
+    "color.stamina": "#dccf9c",
+    "color.hunger": "#cfa97e",
+    "color.temperature": "#dba184",
+    "color.thirst": "#9cc0d3",
+    "color.gauge.track": "#0c101280",
+    "font.title": "sans",
+    "hud.opacity": 0.92
+  },
+  "components": [
+    {"target": "core:hud.health", "type": "bar", "anchor": "bottom", "offset": [-142, -15], "size": [276, 4], "style": {"alert": true}, "transition": {"duration": 0.25}},
+    {"target": "core:hud.stamina", "type": "bar", "anchor": "bottom", "offset": [142, -15], "size": [276, 4], "style": {"alert": true}, "transition": {"duration": 0.25}},
+    {"target": "core:hud.hunger", "type": "bar", "anchor": "bottom", "offset": [-189, -6], "size": [182, 3], "style": {"alert": true}},
+    {"target": "core:hud.temperature", "type": "bar", "anchor": "bottom", "offset": [0, -6], "size": [182, 3], "style": {"alert": true}},
+    {"target": "core:hud.thirst", "type": "bar", "anchor": "bottom", "offset": [189, -6], "size": [182, 3], "style": {"alert": true}},
+    {"target": "core:hud.hotbar", "offset": [0, -27]},
+    {"target": "core:hud.compass", "scale": 0.72, "opacity": 0.8},
+    {"target": "core:hud.minimap", "scale": 0.68, "opacity": 0.85},
+    {"target": "core:hud.quest_tracker", "scale": 0.88, "opacity": 0.85, "offset": [20, 20]},
+    {"target": "core:hud.effects", "scale": 0.8},
+    {"target": "core:hud.pickups", "offset": [20, -50], "opacity": 0.85},
+    {"target": "core:hud.now_playing", "scale": 0.8}
+  ]
+}

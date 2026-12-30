@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "id": "compact_ui:theme",
+  "name": "compact_ui:theme.name",
+  "extends": "core:classic",
+  "tokens": {
+    "font.title": "sans",
+    "color.panel": "#15110dd0",
+    "color.gauge.track": "#0f0c0ac0"
+  },
+  "components": [
+    {"target": "core:hud.health", "type": "vertical_bar", "anchor": "bottom", "offset": [-382, -30], "size": [12, 40], "style": {"icon": "health", "alert": true}},
+    {"target": "core:hud.stamina", "type": "vertical_bar", "anchor": "bottom", "offset": [-352, -30], "size": [12, 40], "style": {"icon": "stamina", "alert": true}},
+    {"target": "core:hud.hunger", "type": "vertical_bar", "anchor": "bottom", "offset": [-322, -30], "size": [12, 40], "style": {"icon": "hunger", "alert": true}},
+    {"target": "core:hud.temperature", "type": "vertical_bar", "anchor": "bottom", "offset": [-292, -30], "size": [12, 40], "style": {"icon": "warmth", "alert": true}},
+    {"target": "core:hud.thirst", "type": "vertical_bar", "anchor": "bottom", "offset": [-262, -30], "size": [12, 40], "style": {"icon": "thirst", "alert": true}},
+    {"target": "core:hud.hotbar", "scale": 0.8, "offset": [0, -8]},
+    {"target": "core:hud.compass", "scale": 0.62, "offset": [0, 2]},
+    {"target": "core:hud.minimap", "scale": 0.6, "offset": [-10, 8]},
+    {"target": "core:hud.quest_tracker", "scale": 0.8, "offset": [10, 10]},
+    {"target": "core:hud.effects", "scale": 0.72, "offset": [410, -10]},
+    {"target": "core:hud.pickups", "scale": 0.8, "offset": [10, -70]},
+    {"target": "core:hud.notifications", "scale": 0.82, "offset": [-10, 140]},
+    {"target": "core:hud.chat", "scale": 0.85, "offset": [10, -150]},
+    {"target": "core:hud.now_playing", "scale": 0.75, "offset": [-10, -64]}
+  ]
+}

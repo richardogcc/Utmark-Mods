@@ -1,0 +1,28 @@
+{
+  "format": 1,
+  "name": {
+    "en": "Minimal",
+    "es": "Minimalista"
+  },
+  "description": {
+    "en": "The least that tells you everything: hair-thin lines under the hotbar, small signs, pale colours.",
+    "es": "Lo mínimo que lo dice todo: líneas muy finas bajo la barra rápida, señales pequeñas y colores pálidos."
+  },
+  "author": "Utmark",
+  "category": "interface",
+  "multiplayer": "optional",
+  "license": "CC0-1.0",
+  "tags": [
+    "interface",
+    "theme",
+    "minimal"
+  ],
+  "icon": "media/icon.png",
+  "cover": "media/cover.jpg",
+  "gallery": [
+    "media/cover.jpg",
+    "media/combat.jpg",
+    "media/critical.jpg"
+  ],
+  "gameVersion": ">=0.2.0"
+}

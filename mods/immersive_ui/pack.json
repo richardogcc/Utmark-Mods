@@ -1,0 +1,11 @@
+{
+  "id": "immersive_ui",
+  "version": "1.0.0",
+  "api": 1,
+  "affects": [
+    "presentation"
+  ],
+  "dependencies": {
+    "core": "^0.1.0"
+  }
+}

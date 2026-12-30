@@ -11,3 +11,5 @@ Cada archivo dice su orden en la segunda o tercera línea. Los `.glb` de los mod
 - `elf_ring/ring.py`, `elf_ring/sounds.py`: the ring and its sounds · el corro y sus sonidos
 - `elf_ring/wood.jpg`, `elf_ring/wood_n.jpg`: old ash wood, made from noise for these mods, not from a photograph · madera
   vieja de fresno, hecha con ruido para estos mods, no a partir de una fotografía
+- `runic_interface/plates.py`: the stone, bronze and wood of the Runic Interface, from noise. Only Python 3 · la piedra, el
+  bronce y la madera de la Interfaz rúnica, a partir de ruido. Solo Python 3

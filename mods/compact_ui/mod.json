@@ -1,0 +1,28 @@
+{
+  "format": 1,
+  "name": {
+    "en": "Compact",
+    "es": "Compacta"
+  },
+  "description": {
+    "en": "For small screens and windows: everything in one strip at the foot, and more of the land in sight.",
+    "es": "Para pantallas y ventanas pequeñas: todo en una franja al pie y más tierra a la vista."
+  },
+  "author": "Utmark",
+  "category": "interface",
+  "multiplayer": "optional",
+  "license": "CC0-1.0",
+  "tags": [
+    "interface",
+    "theme",
+    "compact"
+  ],
+  "icon": "media/icon.png",
+  "cover": "media/cover.jpg",
+  "gallery": [
+    "media/cover.jpg",
+    "media/combat.jpg",
+    "media/critical.jpg"
+  ],
+  "gameVersion": ">=0.2.0"
+}

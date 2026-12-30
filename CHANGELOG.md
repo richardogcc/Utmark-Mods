@@ -1,5 +1,15 @@
 # Changes · Cambios
 
+## 2026-12-30
+
+- Interface themes: *Runic Interface*, *Minimal*, *Immersive*, *Compact* and *Clear Sight* 1.0.0. They need
+  [Utmark 0.2.0-alpha.33](https://github.com/richardogcc/Utmark/releases/tag/game-v0.2.0-alpha.33) and [Launcher 1.10.0](https://github.com/richardogcc/Utmark/releases/tag/launcher-v1.10.0).
+- The wiki tells how to arrange your interface and how to make a theme.
+
+- Temas de interfaz: *Interfaz rúnica*, *Minimalista*, *Inmersiva*, *Compacta* y *Vista clara* 1.0.0. Necesitan
+  [Utmark 0.2.0-alpha.33](https://github.com/richardogcc/Utmark/releases/tag/game-v0.2.0-alpha.33) y el [Launcher 1.10.0](https://github.com/richardogcc/Utmark/releases/tag/launcher-v1.10.0).
+- La wiki cuenta cómo colocar tu interfaz y cómo hacer un tema.
+
 ## 2026-12-29
 
 - *Odin Among the Mist* 1.0.1: its page says what you hear. · *Odín entre la niebla* 1.0.1: su ficha cuenta qué se oye.

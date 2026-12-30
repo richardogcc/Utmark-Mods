@@ -6,6 +6,11 @@ Each folder is a whole mod, as its author edits it. · Cada carpeta es un mod co
 |---|---|---|---|
 | [Odin Among the Mist](odin_mist/README.md) · [Odín entre la niebla](odin_mist/README.es.md) | 1.0.1 | 0.2.0-alpha.27 | [Download · Descargar](https://github.com/richardogcc/Utmark-Mods/releases/tag/odin_mist-v1.0.1) |
 | [The Quiet Ring](elf_ring/README.md) · [El corro callado](elf_ring/README.es.md) | 1.0.0 | 0.2.0-alpha.27 | [Download · Descargar](https://github.com/richardogcc/Utmark-Mods/releases/tag/elf_ring-v1.0.0) |
+| [Runic Interface](runic_interface/README.md) · [Interfaz rúnica](runic_interface/README.es.md) | 1.0.0 | 0.2.0-alpha.33 | [Download · Descargar](https://github.com/richardogcc/Utmark-Mods/releases/tag/runic_interface-v1.0.0) |
+| [Minimal](minimal_ui/README.md) · [Minimalista](minimal_ui/README.es.md) | 1.0.0 | 0.2.0-alpha.33 | [Download · Descargar](https://github.com/richardogcc/Utmark-Mods/releases/tag/minimal_ui-v1.0.0) |
+| [Immersive](immersive_ui/README.md) · [Inmersiva](immersive_ui/README.es.md) | 1.0.0 | 0.2.0-alpha.33 | [Download · Descargar](https://github.com/richardogcc/Utmark-Mods/releases/tag/immersive_ui-v1.0.0) |
+| [Compact](compact_ui/README.md) · [Compacta](compact_ui/README.es.md) | 1.0.0 | 0.2.0-alpha.33 | [Download · Descargar](https://github.com/richardogcc/Utmark-Mods/releases/tag/compact_ui-v1.0.0) |
+| [Clear Sight](clear_ui/README.md) · [Vista clara](clear_ui/README.es.md) | 1.0.0 | 0.2.0-alpha.33 | [Download · Descargar](https://github.com/richardogcc/Utmark-Mods/releases/tag/clear_ui-v1.0.0) |
 
 To try a change · Para probar un cambio:
 

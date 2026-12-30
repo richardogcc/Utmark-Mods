@@ -1,0 +1,35 @@
+{
+  "schema": 1,
+  "id": "runic_interface:theme",
+  "name": "runic_interface:theme.name",
+  "extends": "core:classic",
+  "tokens": {
+    "color.text": "#eadfc6",
+    "color.text.dim": "#c2b392",
+    "color.accent": "#8a6f45",
+    "color.highlight": "#d9b777",
+    "color.panel": "#17130fe8",
+    "color.health": "#b0503f",
+    "color.stamina": "#c79a4b",
+    "color.hunger": "#a9713f",
+    "color.temperature": "#c0683c",
+    "color.thirst": "#5f8ea3",
+    "color.gauge.track": "#0c0a08d8",
+    "color.gauge.warning": "#d9a441",
+    "color.gauge.critical": "#d8553f",
+    "font.title": "uncial"
+  },
+  "components": [
+    {"target": "core:hud.vitals", "offset": [24, -224]},
+    {"target": "core:hud.health", "type": "ring", "anchor": "bottom_left", "offset": [34, -34], "size": [92, 92], "style": {"thickness": 9, "icon": "health", "label": "value", "label_size": 16, "alert": true}, "panel": {"material": "ui/images/disc_large.png", "padding": 22}, "transition": {"duration": 0.3}},
+    {"target": "core:hud.stamina", "type": "ring", "anchor": "bottom_left", "offset": [61, -170], "size": [38, 38], "style": {"thickness": 5, "icon": "stamina", "alert": true}, "panel": {"material": "ui/images/disc_small.png", "padding": 9}, "transition": {"duration": 0.3}},
+    {"target": "core:hud.hunger", "type": "ring", "anchor": "bottom_left", "offset": [116, -155], "size": [38, 38], "style": {"thickness": 5, "icon": "hunger", "alert": true}, "panel": {"material": "ui/images/disc_small.png", "padding": 9}, "transition": {"duration": 0.3}},
+    {"target": "core:hud.temperature", "type": "ring", "anchor": "bottom_left", "offset": [155, -116], "size": [38, 38], "style": {"thickness": 5, "icon": "warmth", "alert": true}, "panel": {"material": "ui/images/disc_small.png", "padding": 9}, "transition": {"duration": 0.3}},
+    {"target": "core:hud.thirst", "type": "ring", "anchor": "bottom_left", "offset": [170, -61], "size": [38, 38], "style": {"thickness": 5, "icon": "thirst", "alert": true}, "panel": {"material": "ui/images/disc_small.png", "padding": 9}, "transition": {"duration": 0.3}},
+    {"target": "core:hud.hotbar", "panel": {"material": "ui/images/plank.png", "padding": 12}, "offset": [0, -20]},
+    {"target": "core:hud.quest_tracker", "panel": {"material": "ui/images/slab.png", "padding": 14}},
+    {"target": "core:hud.compass", "scale": 1.05},
+    {"target": "core:hud.now_playing", "offset": [-18, -104]},
+    {"target": "core:hud.pickups", "offset": [24, -256]}
+  ]
+}

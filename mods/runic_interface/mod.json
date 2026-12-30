@@ -1,0 +1,28 @@
+{
+  "format": 1,
+  "name": {
+    "en": "Runic Interface",
+    "es": "Interfaz rúnica"
+  },
+  "description": {
+    "en": "Discs of carved stone rimmed with old bronze, ivory letters and dark wood. Your strength is read around a ring of runes.",
+    "es": "Discos de piedra tallada con cerco de bronce viejo, letras de marfil y madera oscura. Tu fuerza se lee en torno a un anillo de runas."
+  },
+  "author": "Utmark",
+  "category": "interface",
+  "multiplayer": "optional",
+  "license": "CC0-1.0",
+  "tags": [
+    "interface",
+    "theme",
+    "runes"
+  ],
+  "icon": "media/icon.png",
+  "cover": "media/cover.jpg",
+  "gallery": [
+    "media/cover.jpg",
+    "media/combat.jpg",
+    "media/critical.jpg"
+  ],
+  "gameVersion": ">=0.2.0"
+}

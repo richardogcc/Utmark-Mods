@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "id": "immersive_ui:theme",
+  "name": "immersive_ui:theme.name",
+  "extends": "core:classic",
+  "tokens": {
+    "color.text": "#f1ead9",
+    "color.accent": "#9a8a6a",
+    "color.panel": "#12100cb0",
+    "color.gauge.track": "#0d0b0860",
+    "color.health": "#c9695c",
+    "color.stamina": "#d6bd78",
+    "hud.opacity": 0.9
+  },
+  "components": [
+    {"target": "core:hud.vitals", "offset": [28, -88]},
+    {"target": "core:hud.health", "type": "arc", "anchor": "center", "offset": [0, 0], "size": [230, 230], "style": {"thickness": 4, "start": 236, "sweep": 68}, "show": {"when": ["low", "changed", "combat"], "below": 0.35, "for": 4, "fade": 0.8}, "transition": {"duration": 0.4}, "opacity": 0.85},
+    {"target": "core:hud.stamina", "type": "arc", "anchor": "center", "offset": [0, 0], "size": [230, 230], "style": {"thickness": 4, "start": 56, "sweep": 68}, "show": {"when": ["low", "changed", "combat"], "below": 0.35, "for": 1.5, "fade": 0.6}, "transition": {"duration": 0.2}, "opacity": 0.85},
+    {"target": "core:hud.hunger", "type": "arc", "anchor": "bottom_left", "offset": [30, -28], "size": [46, 46], "style": {"thickness": 3, "start": 210, "sweep": 300, "icon": "hunger", "alert": true}, "show": {"when": ["low"], "below": 0.35, "for": 6, "fade": 1.2}, "transition": {"duration": 0.5}},
+    {"target": "core:hud.temperature", "type": "arc", "anchor": "bottom_left", "offset": [92, -28], "size": [46, 46], "style": {"thickness": 3, "start": 210, "sweep": 300, "icon": "warmth", "alert": true}, "show": {"when": ["low"], "below": 0.35, "for": 6, "fade": 1.2}, "transition": {"duration": 0.5}},
+    {"target": "core:hud.thirst", "type": "arc", "anchor": "bottom_left", "offset": [154, -28], "size": [46, 46], "style": {"thickness": 3, "start": 210, "sweep": 300, "icon": "thirst", "alert": true}, "show": {"when": ["low"], "below": 0.35, "for": 6, "fade": 1.2}, "transition": {"duration": 0.5}},
+    {"target": "core:hud.hotbar", "show": {"when": ["changed", "combat", "building"], "for": 4, "fade": 0.8}},
+    {"target": "core:hud.compass", "scale": 0.8, "opacity": 0.75},
+    {"target": "core:hud.minimap", "visible": false},
+    {"target": "core:hud.quest_tracker", "scale": 0.9, "opacity": 0.88, "offset": [24, 24]},
+    {"target": "core:hud.effects", "scale": 0.85, "opacity": 0.8},
+    {"target": "core:hud.pickups", "anchor": "bottom_right", "offset": [-24, -90], "opacity": 0.8},
+    {"target": "core:hud.now_playing", "visible": false}
+  ]
+}

@@ -18,6 +18,11 @@ juego, tutoriales y herramientas que comprueban tu mod en el navegador. Para jug
 |---|---|---|
 | Odin Among the Mist | Odín entre la niebla | [`mods/odin_mist`](mods/odin_mist/README.md) · [castellano](mods/odin_mist/README.es.md) · [`.utmod`](https://github.com/richardogcc/Utmark-Mods/releases/tag/odin_mist-v1.0.1) |
 | The Quiet Ring | El corro callado | [`mods/elf_ring`](mods/elf_ring/README.md) · [castellano](mods/elf_ring/README.es.md) · [`.utmod`](https://github.com/richardogcc/Utmark-Mods/releases/tag/elf_ring-v1.0.0) |
+| Runic Interface (interface theme) | Interfaz rúnica (tema de interfaz) | [`mods/runic_interface`](mods/runic_interface/README.md) · [castellano](mods/runic_interface/README.es.md) · [`.utmod`](https://github.com/richardogcc/Utmark-Mods/releases/tag/runic_interface-v1.0.0) |
+| Minimal (interface theme) | Minimalista (tema de interfaz) | [`mods/minimal_ui`](mods/minimal_ui/README.md) · [castellano](mods/minimal_ui/README.es.md) · [`.utmod`](https://github.com/richardogcc/Utmark-Mods/releases/tag/minimal_ui-v1.0.0) |
+| Immersive (interface theme) | Inmersiva (tema de interfaz) | [`mods/immersive_ui`](mods/immersive_ui/README.md) · [castellano](mods/immersive_ui/README.es.md) · [`.utmod`](https://github.com/richardogcc/Utmark-Mods/releases/tag/immersive_ui-v1.0.0) |
+| Compact (interface theme) | Compacta (tema de interfaz) | [`mods/compact_ui`](mods/compact_ui/README.md) · [castellano](mods/compact_ui/README.es.md) · [`.utmod`](https://github.com/richardogcc/Utmark-Mods/releases/tag/compact_ui-v1.0.0) |
+| Clear Sight (interface theme) | Vista clara (tema de interfaz) | [`mods/clear_ui`](mods/clear_ui/README.md) · [castellano](mods/clear_ui/README.es.md) · [`.utmod`](https://github.com/richardogcc/Utmark-Mods/releases/tag/clear_ui-v1.0.0) |
 
 | To make mods | Para hacer mods |
 |---|---|
