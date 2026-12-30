@@ -197,7 +197,13 @@
   "regrow_days": "días hasta que vuelve lo recolectado (0: nunca)",
   "stands_in": "estaciones en las que está. Vacío es todo el año",
   "overlay": "1: tirada superpuesta antigua. 2: tirada aparte para los huecos pequeños que siguen vacíos",
-  "look": "el tipo de malla del cliente (solo presentación)"
+  "look": "el tipo de malla del cliente (solo presentación)",
+  "canopy_radius_mm": "hasta dónde llega la copa de un árbol con tamaño 1 (0: un cuarto de su altura)",
+  "canopy_start_mm": "altura a la que empieza su follaje con tamaño 1 (0: desde el suelo)",
+  "building_clearance_mm": "una aldea mantiene su tronco a esta distancia de los edificios (0: según su copa)",
+  "path_clearance_mm": "una aldea mantiene su tronco a esta distancia de sus caminos (0: según su copa)",
+  "village_core": "si puede quedar en el patio de una aldea; auto: solo con el tronco despejado",
+  "village_keep_milli": "cuántos de ellos conserva una aldea entre sus casas, de cada mil"
  },
  "food": {
   "item": "el objeto que se come",
@@ -663,6 +669,9 @@
   "prop": "un objeto que se ve en la mano mientras tanto; no se crea ni se gasta ninguno",
   "sound": "un sonido del paquete, que se oye donde está el jugador: sounds/pray.ogg",
   "effect": "un efecto pequeño del propio juego al empezar",
-  "like": "lo que ve un jugador sin este paquete (sin él: según layer)"
+  "like": "lo que ve un jugador sin este paquete (sin él: según layer)",
+  "together": "lo hacen dos jugadores: uno lo ofrece, el otro lo acepta y empiezan a la vez",
+  "apart": "con together: metros entre los dos, de centro a centro (sin él: 1)",
+  "partner_clip": "con together: la animación de quien acepta, en el mismo archivo e igual de larga (sin ella: la misma)"
  }
 }

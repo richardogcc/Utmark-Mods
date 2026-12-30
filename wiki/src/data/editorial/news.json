@@ -1,6 +1,11 @@
 [
   {
     "date": "2026-12-30", "to": "tutorials/gestures",
+    "en": { "title": "Trees that keep clear of a village, and gestures for two", "text": "From Utmark 0.2.0-alpha.37 a tree species can say how wide its crown is and how low it begins, and a village keeps it away from houses and paths by that. A gesture can be made by two players with together, apart and partner_clip." },
+    "es": { "title": "Árboles que dejan sitio a la aldea, y gestos para dos", "text": "Desde Utmark 0.2.0-alpha.37 una especie de árbol puede decir cuánto mide su copa y a qué altura empieza, y la aldea la aparta de casas y caminos según eso. Un gesto puede ser de dos jugadores con together, apart y partner_clip." }
+  },
+  {
+    "date": "2026-12-30", "to": "tutorials/gestures",
     "en": { "title": "Gestures with animations of your own", "text": "From Utmark 0.2.0-alpha.36 a mod can bring gestures: an animation made in Blender on the game's character and a few lines of data. utmark-mod says which bone does not fit. Viking Gestures has twelve to learn from." },
     "es": { "title": "Gestos con animaciones propias", "text": "Desde Utmark 0.2.0-alpha.36 un mod puede traer gestos: una animación hecha en Blender sobre el personaje del juego y unas líneas de datos. utmark-mod dice qué hueso no encaja. Gestos vikingos trae doce de los que aprender." }
   },

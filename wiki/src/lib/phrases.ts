@@ -45,6 +45,7 @@ const rules: readonly (readonly [kind: string, path: string, phrase: Phrase])[] 
   ['promise', 'ends[].wanted', p('use', 'Asked for in promises', 'Lo piden en promesas')],
   ['region', 'prized', p('use', 'Well paid in', 'Se paga bien en')],
   ['achievement', 'condition', p('use', 'Counts for achievements', 'Cuenta para logros')],
+  ['gesture', 'prop', p('use', 'Held in a gesture', 'Se sostiene en un gesto')],
   ['producer', 'piece', p('use', 'Makes', 'Produce')],
   ['producer', 'chance', p('other', 'Taken by', 'Cae en')],
   ['producer', 'offering_at', p('use', 'Offerings of the day', 'Ofrendas de esos días')],

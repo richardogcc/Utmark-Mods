@@ -19,6 +19,7 @@ const CHAPTER: Record<string, string> = {
   wilds: 'hunting',
   notice_kind: 'journal',
   build_category: 'buildings',
+  gesture: 'multiplayer',
 };
 export function guideUrl(l: Lang, e: Entry): string {
   const own = playerUrl(l, e);

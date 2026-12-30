@@ -6017,6 +6017,63 @@
      "type": "integer"
     },
     {
+     "default": 0,
+     "doc": "widest reach of a tree's crown at scale 1; 0 = a quarter of its height",
+     "max": 30000,
+     "min": 0,
+     "name": "canopy_radius_mm",
+     "patch": "free",
+     "type": "integer"
+    },
+    {
+     "default": 0,
+     "doc": "height of a tree's lowest foliage at scale 1; 0 = down to the ground",
+     "max": 60000,
+     "min": 0,
+     "name": "canopy_start_mm",
+     "patch": "free",
+     "type": "integer"
+    },
+    {
+     "default": 0,
+     "doc": "a settlement keeps its trunk this far from buildings; 0 = by its crown",
+     "max": 60000,
+     "min": 0,
+     "name": "building_clearance_mm",
+     "patch": "free",
+     "type": "integer"
+    },
+    {
+     "default": 0,
+     "doc": "a settlement keeps its trunk this far from its ways; 0 = by its crown",
+     "max": 60000,
+     "min": 0,
+     "name": "path_clearance_mm",
+     "patch": "free",
+     "type": "integer"
+    },
+    {
+     "default": "auto",
+     "doc": "whether it may stand in a yard; auto = only with a clear trunk",
+     "name": "village_core",
+     "one_of": [
+      "auto",
+      "allowed",
+      "never"
+     ],
+     "patch": "free",
+     "type": "string"
+    },
+    {
+     "default": 500,
+     "doc": "how many of them a settlement keeps among its houses, in a thousand",
+     "max": 1000,
+     "min": 0,
+     "name": "village_keep_milli",
+     "patch": "free",
+     "type": "integer"
+    },
+    {
      "default": [],
      "doc": "item ids a future gathering step gives",
      "max": 8,
@@ -6588,6 +6645,28 @@
       "stretch",
       "dance"
      ],
+     "patch": "fixed",
+     "type": "string"
+    },
+    {
+     "default": false,
+     "doc": "two players make it: one offers it, the other takes it, and both begin at once",
+     "name": "together",
+     "patch": "fixed",
+     "type": "bool"
+    },
+    {
+     "doc": "with together: metres between the two, middle to middle (none: 1)",
+     "max": 2,
+     "min": 0.4,
+     "name": "apart",
+     "patch": "fixed",
+     "type": "number"
+    },
+    {
+     "doc": "with together: the animation of the one who takes it, in the same file and as long (none: the same as the other's)",
+     "max": 64,
+     "name": "partner_clip",
      "patch": "fixed",
      "type": "string"
     }
@@ -19939,6 +20018,9 @@
    {
     "alt_max_cm": 16000,
     "alt_min_cm": -4000,
+    "building_clearance_mm": 0,
+    "canopy_radius_mm": 0,
+    "canopy_start_mm": 0,
     "cluster_cut_milli": 0,
     "cluster_m": 0,
     "density_milli": 0,
@@ -19961,6 +20043,7 @@
     "moisture_min_milli": 0,
     "name": "core:flora.bed_stone.name",
     "overlay": 0,
+    "path_clearance_mm": 0,
     "radius_mm": 400,
     "reap_count": 0,
     "reap_item": "",
@@ -19978,6 +20061,8 @@
     "strike_bonus_milli": 0,
     "strike_tools": "mine",
     "strike_work": 0,
+    "village_core": "auto",
+    "village_keep_milli": 500,
     "yields": [
      "core:stone"
     ]
@@ -19985,6 +20070,9 @@
    {
     "alt_max_cm": 20000,
     "alt_min_cm": 150,
+    "building_clearance_mm": 0,
+    "canopy_radius_mm": 3300,
+    "canopy_start_mm": 3000,
     "cluster_cut_milli": 470,
     "cluster_m": 112,
     "density_milli": 420,
@@ -20005,6 +20093,7 @@
     "moisture_min_milli": 0,
     "name": "core:flora.birch.name",
     "overlay": 0,
+    "path_clearance_mm": 0,
     "radius_mm": 180,
     "reap_count": 0,
     "reap_item": "",
@@ -20022,6 +20111,8 @@
     "strike_bonus_milli": 0,
     "strike_tools": "mine",
     "strike_work": 0,
+    "village_core": "auto",
+    "village_keep_milli": 900,
     "yields": [
      "core:log",
      "core:bark",
@@ -20033,6 +20124,9 @@
    {
     "alt_max_cm": 16000,
     "alt_min_cm": -4000,
+    "building_clearance_mm": 0,
+    "canopy_radius_mm": 0,
+    "canopy_start_mm": 0,
     "cluster_cut_milli": 0,
     "cluster_m": 0,
     "density_milli": 0,
@@ -20054,6 +20148,7 @@
     "moisture_min_milli": 0,
     "name": "core:flora.bladder_wrack.name",
     "overlay": 0,
+    "path_clearance_mm": 0,
     "radius_mm": 350,
     "reap_count": 0,
     "reap_item": "",
@@ -20071,6 +20166,8 @@
     "strike_bonus_milli": 0,
     "strike_tools": "mine",
     "strike_work": 0,
+    "village_core": "auto",
+    "village_keep_milli": 500,
     "yields": [
      "core:fibre"
     ]
@@ -20078,6 +20175,9 @@
    {
     "alt_max_cm": 40000,
     "alt_min_cm": -50,
+    "building_clearance_mm": 0,
+    "canopy_radius_mm": 0,
+    "canopy_start_mm": 0,
     "cluster_cut_milli": 300,
     "cluster_m": 64,
     "density_milli": 22,
@@ -20102,6 +20202,7 @@
     "moisture_min_milli": 0,
     "name": "core:flora.boulder.name",
     "overlay": 0,
+    "path_clearance_mm": 0,
     "radius_mm": 900,
     "reap_count": 0,
     "reap_item": "",
@@ -20119,6 +20220,8 @@
     "strike_bonus_milli": 350,
     "strike_tools": "mine",
     "strike_work": 1200,
+    "village_core": "auto",
+    "village_keep_milli": 500,
     "yields": [
      "core:stone",
      "core:stone",
@@ -20133,6 +20236,9 @@
    {
     "alt_max_cm": 16000,
     "alt_min_cm": 200,
+    "building_clearance_mm": 0,
+    "canopy_radius_mm": 0,
+    "canopy_start_mm": 0,
     "cluster_cut_milli": 0,
     "cluster_m": 0,
     "density_milli": 0,
@@ -20153,6 +20259,7 @@
     "moisture_min_milli": 0,
     "name": "core:flora.deadfall.name",
     "overlay": 0,
+    "path_clearance_mm": 0,
     "radius_mm": 600,
     "reap_count": 0,
     "reap_item": "",
@@ -20170,6 +20277,8 @@
     "strike_bonus_milli": 0,
     "strike_tools": "mine",
     "strike_work": 0,
+    "village_core": "auto",
+    "village_keep_milli": 500,
     "yields": [
      "core:stick"
     ]
@@ -20177,6 +20286,9 @@
    {
     "alt_max_cm": 260,
     "alt_min_cm": 60,
+    "building_clearance_mm": 0,
+    "canopy_radius_mm": 0,
+    "canopy_start_mm": 0,
     "cluster_cut_milli": 350,
     "cluster_m": 48,
     "density_milli": 90,
@@ -20197,6 +20309,7 @@
     "moisture_min_milli": 0,
     "name": "core:flora.driftwood.name",
     "overlay": 0,
+    "path_clearance_mm": 0,
     "radius_mm": 1800,
     "reap_count": 0,
     "reap_item": "",
@@ -20214,6 +20327,8 @@
     "strike_bonus_milli": 0,
     "strike_tools": "mine",
     "strike_work": 0,
+    "village_core": "auto",
+    "village_keep_milli": 500,
     "yields": [
      "core:log",
      "core:stick",
@@ -20223,6 +20338,9 @@
    {
     "alt_max_cm": 16000,
     "alt_min_cm": -4000,
+    "building_clearance_mm": 0,
+    "canopy_radius_mm": 0,
+    "canopy_start_mm": 0,
     "cluster_cut_milli": 0,
     "cluster_m": 0,
     "density_milli": 0,
@@ -20243,6 +20361,7 @@
     "moisture_min_milli": 0,
     "name": "core:flora.eelgrass.name",
     "overlay": 0,
+    "path_clearance_mm": 0,
     "radius_mm": 950,
     "reap_count": 0,
     "reap_item": "",
@@ -20260,6 +20379,8 @@
     "strike_bonus_milli": 0,
     "strike_tools": "mine",
     "strike_work": 0,
+    "village_core": "auto",
+    "village_keep_milli": 500,
     "yields": [
      "core:fibre"
     ]
@@ -20267,6 +20388,9 @@
    {
     "alt_max_cm": 420,
     "alt_min_cm": 60,
+    "building_clearance_mm": 0,
+    "canopy_radius_mm": 0,
+    "canopy_start_mm": 0,
     "cluster_cut_milli": 520,
     "cluster_m": 56,
     "density_milli": 90,
@@ -20289,6 +20413,7 @@
     "moisture_min_milli": 0,
     "name": "core:flora.eider_nest.name",
     "overlay": 2,
+    "path_clearance_mm": 0,
     "radius_mm": 190,
     "reap_count": 0,
     "reap_item": "",
@@ -20309,6 +20434,8 @@
     "strike_bonus_milli": 0,
     "strike_tools": "mine",
     "strike_work": 0,
+    "village_core": "auto",
+    "village_keep_milli": 500,
     "yields": [
      "core:eiderdown",
      "core:eiderdown",
@@ -20321,6 +20448,9 @@
    {
     "alt_max_cm": 14000,
     "alt_min_cm": 200,
+    "building_clearance_mm": 0,
+    "canopy_radius_mm": 0,
+    "canopy_start_mm": 0,
     "cluster_cut_milli": 520,
     "cluster_m": 36,
     "density_milli": 160,
@@ -20341,6 +20471,7 @@
     "moisture_min_milli": 0,
     "name": "core:flora.fern.name",
     "overlay": 0,
+    "path_clearance_mm": 0,
     "radius_mm": 500,
     "reap_count": 0,
     "reap_item": "",
@@ -20363,6 +20494,8 @@
     "strike_bonus_milli": 0,
     "strike_tools": "mine",
     "strike_work": 0,
+    "village_core": "auto",
+    "village_keep_milli": 500,
     "yields": [
      "core:fibre",
      "core:mushroom"
@@ -20371,6 +20504,9 @@
    {
     "alt_max_cm": 20000,
     "alt_min_cm": 40,
+    "building_clearance_mm": 0,
+    "canopy_radius_mm": 0,
+    "canopy_start_mm": 0,
     "cluster_cut_milli": 180,
     "cluster_m": 24,
     "density_milli": 900,
@@ -20392,6 +20528,7 @@
     "moisture_min_milli": 0,
     "name": "core:flora.grass_tussock.name",
     "overlay": 0,
+    "path_clearance_mm": 0,
     "radius_mm": 250,
     "reap_count": 2,
     "reap_item": "core:hay",
@@ -20409,6 +20546,8 @@
     "strike_bonus_milli": 0,
     "strike_tools": "mine",
     "strike_work": 0,
+    "village_core": "auto",
+    "village_keep_milli": 500,
     "yields": [
      "core:fibre",
      "core:fibre"
@@ -20417,6 +20556,9 @@
    {
     "alt_max_cm": 26000,
     "alt_min_cm": 300,
+    "building_clearance_mm": 0,
+    "canopy_radius_mm": 0,
+    "canopy_start_mm": 0,
     "cluster_cut_milli": 420,
     "cluster_m": 56,
     "density_milli": 200,
@@ -20438,6 +20580,7 @@
     "moisture_min_milli": 0,
     "name": "core:flora.heather.name",
     "overlay": 0,
+    "path_clearance_mm": 0,
     "radius_mm": 450,
     "reap_count": 0,
     "reap_item": "",
@@ -20460,6 +20603,8 @@
     "strike_bonus_milli": 0,
     "strike_tools": "mine",
     "strike_work": 0,
+    "village_core": "auto",
+    "village_keep_milli": 500,
     "yields": [
      "core:fibre",
      "core:fibre",
@@ -20469,6 +20614,9 @@
    {
     "alt_max_cm": 26000,
     "alt_min_cm": 200,
+    "building_clearance_mm": 0,
+    "canopy_radius_mm": 0,
+    "canopy_start_mm": 0,
     "cluster_cut_milli": 450,
     "cluster_m": 40,
     "density_milli": 42,
@@ -20491,6 +20639,7 @@
     "moisture_min_milli": 0,
     "name": "core:flora.juniper.name",
     "overlay": 0,
+    "path_clearance_mm": 0,
     "radius_mm": 700,
     "reap_count": 0,
     "reap_item": "",
@@ -20508,6 +20657,8 @@
     "strike_bonus_milli": 0,
     "strike_tools": "mine",
     "strike_work": 0,
+    "village_core": "auto",
+    "village_keep_milli": 500,
     "yields": [
      "core:stick",
      "core:stick",
@@ -20517,6 +20668,9 @@
    {
     "alt_max_cm": 16000,
     "alt_min_cm": -4000,
+    "building_clearance_mm": 0,
+    "canopy_radius_mm": 0,
+    "canopy_start_mm": 0,
     "cluster_cut_milli": 0,
     "cluster_m": 0,
     "density_milli": 0,
@@ -20538,6 +20692,7 @@
     "moisture_min_milli": 0,
     "name": "core:flora.kelp.name",
     "overlay": 0,
+    "path_clearance_mm": 0,
     "radius_mm": 450,
     "reap_count": 0,
     "reap_item": "",
@@ -20555,6 +20710,8 @@
     "strike_bonus_milli": 0,
     "strike_tools": "mine",
     "strike_work": 0,
+    "village_core": "auto",
+    "village_keep_milli": 500,
     "yields": [
      "core:fibre"
     ]
@@ -20562,6 +20719,9 @@
    {
     "alt_max_cm": 16000,
     "alt_min_cm": 200,
+    "building_clearance_mm": 0,
+    "canopy_radius_mm": 0,
+    "canopy_start_mm": 0,
     "cluster_cut_milli": 0,
     "cluster_m": 0,
     "density_milli": 0,
@@ -20582,6 +20742,7 @@
     "moisture_min_milli": 0,
     "name": "core:flora.mossy_stone.name",
     "overlay": 0,
+    "path_clearance_mm": 0,
     "radius_mm": 350,
     "reap_count": 0,
     "reap_item": "",
@@ -20599,6 +20760,8 @@
     "strike_bonus_milli": 0,
     "strike_tools": "mine",
     "strike_work": 0,
+    "village_core": "auto",
+    "village_keep_milli": 500,
     "yields": [
      "core:stone"
     ]
@@ -20606,6 +20769,9 @@
    {
     "alt_max_cm": 14000,
     "alt_min_cm": 200,
+    "building_clearance_mm": 0,
+    "canopy_radius_mm": 0,
+    "canopy_start_mm": 0,
     "cluster_cut_milli": 0,
     "cluster_m": 0,
     "density_milli": 0,
@@ -20626,6 +20792,7 @@
     "moisture_min_milli": 0,
     "name": "core:flora.nettle.name",
     "overlay": 0,
+    "path_clearance_mm": 0,
     "radius_mm": 300,
     "reap_count": 0,
     "reap_item": "",
@@ -20643,6 +20810,8 @@
     "strike_bonus_milli": 0,
     "strike_tools": "mine",
     "strike_work": 0,
+    "village_core": "auto",
+    "village_keep_milli": 500,
     "yields": [
      "core:fibre"
     ]
@@ -20650,6 +20819,9 @@
    {
     "alt_max_cm": 18000,
     "alt_min_cm": 1500,
+    "building_clearance_mm": 0,
+    "canopy_radius_mm": 3400,
+    "canopy_start_mm": 5600,
     "cluster_cut_milli": 480,
     "cluster_m": 144,
     "density_milli": 330,
@@ -20670,6 +20842,7 @@
     "moisture_min_milli": 0,
     "name": "core:flora.pine.name",
     "overlay": 0,
+    "path_clearance_mm": 0,
     "radius_mm": 220,
     "reap_count": 0,
     "reap_item": "",
@@ -20687,6 +20860,8 @@
     "strike_bonus_milli": 0,
     "strike_tools": "mine",
     "strike_work": 0,
+    "village_core": "auto",
+    "village_keep_milli": 550,
     "yields": [
      "core:log",
      "core:resin",
@@ -20697,6 +20872,9 @@
    {
     "alt_max_cm": 16000,
     "alt_min_cm": -4000,
+    "building_clearance_mm": 0,
+    "canopy_radius_mm": 0,
+    "canopy_start_mm": 0,
     "cluster_cut_milli": 0,
     "cluster_m": 0,
     "density_milli": 0,
@@ -20718,6 +20896,7 @@
     "moisture_min_milli": 0,
     "name": "core:flora.pondweed.name",
     "overlay": 0,
+    "path_clearance_mm": 0,
     "radius_mm": 600,
     "reap_count": 0,
     "reap_item": "",
@@ -20735,6 +20914,8 @@
     "strike_bonus_milli": 0,
     "strike_tools": "mine",
     "strike_work": 0,
+    "village_core": "auto",
+    "village_keep_milli": 500,
     "yields": [
      "core:fibre"
     ]
@@ -20742,6 +20923,9 @@
    {
     "alt_max_cm": 16000,
     "alt_min_cm": -4000,
+    "building_clearance_mm": 0,
+    "canopy_radius_mm": 0,
+    "canopy_start_mm": 0,
     "cluster_cut_milli": 0,
     "cluster_m": 0,
     "density_milli": 0,
@@ -20763,6 +20947,7 @@
     "moisture_min_milli": 0,
     "name": "core:flora.red_weed.name",
     "overlay": 0,
+    "path_clearance_mm": 0,
     "radius_mm": 300,
     "reap_count": 0,
     "reap_item": "",
@@ -20780,6 +20965,8 @@
     "strike_bonus_milli": 0,
     "strike_tools": "mine",
     "strike_work": 0,
+    "village_core": "auto",
+    "village_keep_milli": 500,
     "yields": [
      "core:fibre"
     ]
@@ -20787,6 +20974,9 @@
    {
     "alt_max_cm": 12000,
     "alt_min_cm": 100,
+    "building_clearance_mm": 0,
+    "canopy_radius_mm": 0,
+    "canopy_start_mm": 0,
     "cluster_cut_milli": 0,
     "cluster_m": 0,
     "density_milli": 110,
@@ -20808,6 +20998,7 @@
     "moisture_min_milli": 120,
     "name": "core:flora.rust_seep.name",
     "overlay": 2,
+    "path_clearance_mm": 0,
     "radius_mm": 360,
     "reap_count": 0,
     "reap_item": "",
@@ -20825,6 +21016,8 @@
     "strike_bonus_milli": 0,
     "strike_tools": "dig",
     "strike_work": 430,
+    "village_core": "auto",
+    "village_keep_milli": 500,
     "yields": [
      "core:bog_iron"
     ]
@@ -20832,6 +21025,9 @@
    {
     "alt_max_cm": 16000,
     "alt_min_cm": -4000,
+    "building_clearance_mm": 0,
+    "canopy_radius_mm": 0,
+    "canopy_start_mm": 0,
     "cluster_cut_milli": 0,
     "cluster_m": 0,
     "density_milli": 0,
@@ -20853,6 +21049,7 @@
     "moisture_min_milli": 0,
     "name": "core:flora.sea_fingers.name",
     "overlay": 0,
+    "path_clearance_mm": 0,
     "radius_mm": 220,
     "reap_count": 0,
     "reap_item": "",
@@ -20870,6 +21067,8 @@
     "strike_bonus_milli": 0,
     "strike_tools": "mine",
     "strike_work": 0,
+    "village_core": "auto",
+    "village_keep_milli": 500,
     "yields": [
      "core:fibre"
     ]
@@ -20877,6 +21076,9 @@
    {
     "alt_max_cm": 50000,
     "alt_min_cm": 1500,
+    "building_clearance_mm": 0,
+    "canopy_radius_mm": 0,
+    "canopy_start_mm": 0,
     "cluster_cut_milli": 560,
     "cluster_m": 96,
     "density_milli": 400,
@@ -20898,6 +21100,7 @@
     "moisture_min_milli": 0,
     "name": "core:flora.soapstone_ledge.name",
     "overlay": 2,
+    "path_clearance_mm": 0,
     "radius_mm": 700,
     "reap_count": 0,
     "reap_item": "",
@@ -20915,6 +21118,8 @@
     "strike_bonus_milli": 0,
     "strike_tools": "cut",
     "strike_work": 900,
+    "village_core": "auto",
+    "village_keep_milli": 500,
     "yields": [
      "core:soapstone",
      "core:soapstone"
@@ -20923,6 +21128,9 @@
    {
     "alt_max_cm": 16000,
     "alt_min_cm": 3000,
+    "building_clearance_mm": 0,
+    "canopy_radius_mm": 2700,
+    "canopy_start_mm": 0,
     "cluster_cut_milli": 560,
     "cluster_m": 88,
     "density_milli": 300,
@@ -20943,6 +21151,7 @@
     "moisture_min_milli": 0,
     "name": "core:flora.spruce.name",
     "overlay": 0,
+    "path_clearance_mm": 0,
     "radius_mm": 200,
     "reap_count": 0,
     "reap_item": "",
@@ -20960,6 +21169,8 @@
     "strike_bonus_milli": 0,
     "strike_tools": "mine",
     "strike_work": 0,
+    "village_core": "auto",
+    "village_keep_milli": 100,
     "yields": [
      "core:log",
      "core:resin"
@@ -20968,6 +21179,9 @@
    {
     "alt_max_cm": 50000,
     "alt_min_cm": -50,
+    "building_clearance_mm": 0,
+    "canopy_radius_mm": 0,
+    "canopy_start_mm": 0,
     "cluster_cut_milli": 0,
     "cluster_m": 0,
     "density_milli": 14,
@@ -20993,6 +21207,7 @@
     "moisture_min_milli": 0,
     "name": "core:flora.stone_scatter.name",
     "overlay": 0,
+    "path_clearance_mm": 0,
     "radius_mm": 300,
     "reap_count": 0,
     "reap_item": "",
@@ -21010,6 +21225,8 @@
     "strike_bonus_milli": 0,
     "strike_tools": "mine",
     "strike_work": 0,
+    "village_core": "auto",
+    "village_keep_milli": 500,
     "yields": [
      "core:stone"
     ]
@@ -21017,6 +21234,9 @@
    {
     "alt_max_cm": 16000,
     "alt_min_cm": 200,
+    "building_clearance_mm": 0,
+    "canopy_radius_mm": 0,
+    "canopy_start_mm": 0,
     "cluster_cut_milli": 380,
     "cluster_m": 72,
     "density_milli": 70,
@@ -21037,6 +21257,7 @@
     "moisture_min_milli": 0,
     "name": "core:flora.stump.name",
     "overlay": 0,
+    "path_clearance_mm": 0,
     "radius_mm": 850,
     "reap_count": 0,
     "reap_item": "",
@@ -21054,6 +21275,8 @@
     "strike_bonus_milli": 0,
     "strike_tools": "mine",
     "strike_work": 0,
+    "village_core": "auto",
+    "village_keep_milli": 500,
     "yields": [
      "core:bark",
      "core:stick",
@@ -21065,6 +21288,9 @@
    {
     "alt_max_cm": 4000,
     "alt_min_cm": 0,
+    "building_clearance_mm": 0,
+    "canopy_radius_mm": 0,
+    "canopy_start_mm": 0,
     "cluster_cut_milli": 450,
     "cluster_m": 56,
     "density_milli": 60,
@@ -21087,6 +21313,7 @@
     "moisture_min_milli": 120,
     "name": "core:flora.wetland_ore.name",
     "overlay": 1,
+    "path_clearance_mm": 0,
     "radius_mm": 330,
     "reap_count": 0,
     "reap_item": "",
@@ -21104,6 +21331,8 @@
     "strike_bonus_milli": 0,
     "strike_tools": "mine_or_dig",
     "strike_work": 500,
+    "village_core": "auto",
+    "village_keep_milli": 500,
     "yields": [
      "core:bog_iron",
      "core:bog_iron"
@@ -21112,6 +21341,9 @@
    {
     "alt_max_cm": 16000,
     "alt_min_cm": 200,
+    "building_clearance_mm": 0,
+    "canopy_radius_mm": 0,
+    "canopy_start_mm": 0,
     "cluster_cut_milli": 420,
     "cluster_m": 80,
     "density_milli": 55,
@@ -21132,6 +21364,7 @@
     "moisture_min_milli": 0,
     "name": "core:flora.windfall.name",
     "overlay": 0,
+    "path_clearance_mm": 0,
     "radius_mm": 2300,
     "reap_count": 0,
     "reap_item": "",
@@ -21149,6 +21382,8 @@
     "strike_bonus_milli": 0,
     "strike_tools": "mine",
     "strike_work": 0,
+    "village_core": "auto",
+    "village_keep_milli": 500,
     "yields": [
      "core:log",
      "core:bark",
@@ -21536,7 +21771,57 @@
     "winter_snow_milli": 800
    }
   ],
-  "core:gesture": [],
+  "core:gesture": [
+   {
+    "allow_in_combat": false,
+    "animation": "animations/gestures.glb",
+    "apart": 0.7,
+    "blend_in": 0.25,
+    "blend_out": 0.3,
+    "cancel_on_damage": true,
+    "cancel_on_move": true,
+    "category": "greeting",
+    "clip": "clasp",
+    "effect": "none",
+    "hands": "free",
+    "icon": "ui/images/gesture_clasp.png",
+    "id": "core:clasp",
+    "intensity": 1,
+    "layer": "body",
+    "like": "nod",
+    "loop": false,
+    "name": "core:gesture.clasp",
+    "priority": 5,
+    "text": "core:gesture.clasp.text",
+    "time": "any",
+    "together": true
+   },
+   {
+    "allow_in_combat": false,
+    "animation": "animations/gestures.glb",
+    "apart": 1,
+    "blend_in": 0.25,
+    "blend_out": 0.3,
+    "cancel_on_damage": true,
+    "cancel_on_move": true,
+    "category": "celebration",
+    "clip": "toast",
+    "effect": "none",
+    "hands": "free",
+    "icon": "ui/images/gesture_toast.png",
+    "id": "core:toast",
+    "intensity": 1,
+    "layer": "body",
+    "like": "wave",
+    "loop": false,
+    "name": "core:gesture.toast",
+    "priority": 5,
+    "prop": "core:horn",
+    "text": "core:gesture.toast.text",
+    "time": "any",
+    "together": true
+   }
+  ],
   "core:ground": [
    {
     "biome": "wetland_valley",
@@ -33486,6 +33771,10 @@
    "core:flora.stump.name": "Stump",
    "core:flora.wetland_ore.name": "Bog ore nodules",
    "core:flora.windfall.name": "Fallen log",
+   "core:gesture.clasp": "Clasp arms",
+   "core:gesture.clasp.text": "A greeting between two: each takes the other by the forearm.",
+   "core:gesture.toast": "Drink together",
+   "core:gesture.toast.text": "Two raise their cups, touch them and drink.",
    "core:hud.armour_broken": "Your armour is finished",
    "core:hud.armour_broken.tip": "A piece you wear took its last blow: it warms, but no longer shields. Take it off in the bag and mend it, leather at a workbench and iron at a forge.",
    "core:hud.boar.broke": "The battle boar went straight through",
@@ -34933,6 +35222,10 @@
    "core:flora.stump.name": "Tocón",
    "core:flora.wetland_ore.name": "Nódulos de mena de pantano",
    "core:flora.windfall.name": "Tronco caído",
+   "core:gesture.clasp": "Estrechar los brazos",
+   "core:gesture.clasp.text": "Un saludo entre dos: cada uno toma el antebrazo del otro.",
+   "core:gesture.toast": "Brindar",
+   "core:gesture.toast.text": "Los dos alzan el cuenco, los chocan y beben.",
    "core:hud.armour_broken": "Tu armadura ya no aguanta",
    "core:hud.armour_broken.tip": "Una pieza que llevas ha recibido su último golpe: abriga, pero ya no protege. Quítatela en la bolsa y repárala: el cuero en un banco de trabajo y el hierro en una forja.",
    "core:hud.boar.broke": "El jabalí de batalla se lo ha llevado por delante",

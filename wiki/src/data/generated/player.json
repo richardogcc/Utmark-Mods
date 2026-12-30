@@ -239,6 +239,20 @@
    "es": "Gestos"
   },
   {
+   "id": "pair_yes",
+   "group": "social",
+   "key": "RIGHTBRACKET",
+   "en": "Accept a shared gesture",
+   "es": "Aceptar un gesto en pareja"
+  },
+  {
+   "id": "pair_no",
+   "group": "social",
+   "key": "LEFTBRACKET",
+   "en": "Decline a shared gesture",
+   "es": "Rechazar un gesto en pareja"
+  },
+  {
    "id": "orders",
    "group": "hands",
    "key": "COMMA",
@@ -456,6 +470,14 @@
    "en": "World archetype",
    "es": "Arquetipo de mundo"
   },
+  "gesture.clasp": {
+   "en": "Clasp arms",
+   "es": "Estrechar los brazos"
+  },
+  "gesture.clasp.text": {
+   "en": "A greeting between two: each takes the other by the forearm.",
+   "es": "Un saludo entre dos: cada uno toma el antebrazo del otro."
+  },
   "gesture.dance": {
    "en": "Dance",
    "es": "Bailar"
@@ -491,6 +513,14 @@
   "gesture.title": {
    "en": "Gestures",
    "es": "Gestos"
+  },
+  "gesture.toast": {
+   "en": "Drink together",
+   "es": "Brindar"
+  },
+  "gesture.toast.text": {
+   "en": "Two raise their cups, touch them and drink.",
+   "es": "Los dos alzan el cuenco, los chocan y beben."
   },
   "gesture.view.blend": {
    "en": "Eases",
@@ -739,6 +769,10 @@
   "gesture.why.no_lyre": {
    "en": "You need a lyre",
    "es": "Necesitas una lira"
+  },
+  "gesture.why.nobody": {
+   "en": "Nobody in front of you",
+   "es": "No hay nadie delante"
   },
   "gesture.why.unavailable": {
    "en": "Not available",
@@ -4723,6 +4757,14 @@
   "ui.controls.orders": {
    "en": "Orders",
    "es": "Órdenes"
+  },
+  "ui.controls.pair_no": {
+   "en": "Decline a shared gesture",
+   "es": "Rechazar un gesto en pareja"
+  },
+  "ui.controls.pair_yes": {
+   "en": "Accept a shared gesture",
+   "es": "Aceptar un gesto en pareja"
   },
   "ui.controls.players": {
    "en": "Player list (hold)",
