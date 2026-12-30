@@ -1,0 +1,63 @@
+{
+  "schema": 1,
+  "wheels": [
+    { "id": "radial_plus:quick", "name": "radial_plus:wheel.quick", "icon": "running", "open": "hold", "confirm": "release",
+      "style": { "per_ring": 6, "outer": 220, "gap": 4 },
+      "pages": [
+        { "sectors": [ { "action": "core:key.quick_eat" }, { "action": "core:key.weapon_cycle" }, { "action": "core:key.tool_cycle" },
+                       { "action": "core:key.sit" }, { "action": "core:key.map" }, { "action": "core:key.inventory" } ] }
+      ] },
+    { "id": "radial_plus:camp", "name": "radial_plus:wheel.camp", "icon": "warmth",
+      "pages": [
+        { "name": "radial_plus:page.rest", "sectors": [ { "action": "core:gesture.sit" }, { "action": "core:gesture.stretch" }, { "action": "core:gesture.lyre" },
+                       { "action": "core:gesture.dance" }, { "action": "core:key.quick_eat" }, { "action": "core:key.year" } ] },
+        { "name": "core:wheel.page.food", "sectors": [ { "from": "core:food" } ] },
+        { "name": "core:build.category.fire", "sectors": [ { "from": "core:build.fire" } ] },
+        { "name": "core:wheel.page.clothes", "sectors": [ { "from": "core:clothes" } ] }
+      ] },
+    { "id": "radial_plus:work", "name": "radial_plus:wheel.work", "icon": "woodcutting",
+      "pages": [
+        { "name": "core:wheel.page.tools", "sectors": [ { "from": "core:tools" } ] },
+        { "name": "radial_plus:page.orders", "sectors": [ { "from": "core:orders" } ] },
+        { "name": "core:wheel.page.hand", "sectors": [ { "from": "core:hand" } ] }
+      ] },
+    { "id": "radial_plus:site", "name": "radial_plus:wheel.site", "icon": "building",
+      "style": { "per_ring": 12, "rings": 1, "outer": 300, "inner": 120, "gap": 2, "turn": 15 },
+      "pages": [
+        { "name": "radial_plus:page.site", "sectors": [ { "action": "core:key.build_mode" }, { "action": "core:key.rotate" }, { "action": "core:key.take_down" },
+                       { "action": "core:key.tool_cycle" }, { "action": "core:key.camera_view" } ] },
+        { "name": "core:build.category.structure", "sectors": [ { "from": "core:build.structure" } ] },
+        { "name": "core:build.category.walls", "sectors": [ { "from": "core:build.walls" } ] },
+        { "name": "core:build.category.roofs", "sectors": [ { "from": "core:build.roofs" } ] },
+        { "name": "core:build.category.storage", "sectors": [ { "from": "core:build.storage" } ] },
+        { "name": "core:build.category.furniture", "sectors": [ { "from": "core:build.furniture" } ] }
+      ] },
+    { "id": "radial_plus:company", "name": "radial_plus:wheel.company", "icon": "wave", "open": "hold", "confirm": "release",
+      "style": { "per_ring": 10, "outer": 290, "inner": 110 },
+      "pages": [
+        { "sectors": [ { "from": "core:gestures" } ] },
+        { "name": "radial_plus:page.words", "sectors": [ { "action": "core:key.chat" }, { "action": "core:gesture.wave" }, { "action": "core:gesture.point" },
+                       { "action": "core:gesture.nod" }, { "action": "core:gesture.shake" } ] }
+      ] },
+    { "id": "radial_plus:books", "name": "radial_plus:wheel.books", "icon": "journal",
+      "style": { "per_ring": 7, "outer": 220, "turn": -90 },
+      "pages": [
+        { "sectors": [ { "action": "core:key.map" }, { "action": "core:key.year" }, { "action": "core:key.journal" }, { "action": "core:key.quests" },
+                       { "action": "core:key.history" }, { "action": "core:key.progression" }, { "action": "core:key.inventory" } ] }
+      ] },
+    { "id": "radial_plus:favourites", "name": "radial_plus:wheel.favourites", "icon": "star", "open": "hold", "confirm": "release",
+      "style": { "per_ring": 8, "rings": 2, "outer": 300, "inner": 72, "gap": 2, "labels": false },
+      "pages": [
+        { "sectors": [ { "from": "core:favourites" } ] }
+      ] },
+    { "id": "radial_plus:all", "name": "radial_plus:wheel.all", "icon": "diamond",
+      "style": { "per_ring": 7, "outer": 230 },
+      "pages": [
+        { "sectors": [ { "wheel": "radial_plus:quick" }, { "wheel": "radial_plus:camp" }, { "wheel": "radial_plus:work" }, { "wheel": "radial_plus:site" },
+                       { "wheel": "radial_plus:company" }, { "wheel": "radial_plus:books" }, { "wheel": "radial_plus:favourites" } ] }
+      ] },
+    { "id": "core:wheels", "add": [ { "name": "radial_plus:wheel.all", "sectors": [ { "wheel": "radial_plus:quick" }, { "wheel": "radial_plus:camp" },
+                       { "wheel": "radial_plus:work" }, { "wheel": "radial_plus:site" }, { "wheel": "radial_plus:company" }, { "wheel": "radial_plus:books" },
+                       { "wheel": "radial_plus:favourites" } ] } ] }
+  ]
+}

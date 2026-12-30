@@ -1,0 +1,45 @@
+{
+  "format": 1,
+  "name": {
+    "en": "Radial Plus",
+    "es": "Radial Plus"
+  },
+  "description": {
+    "en": "Seven more radial wheels made of what the game already lets you do: what is always at hand, the camp, work and orders, the building site, company, books and maps, and every favourite at once. Each has its own layout and all of them are reached from a new page of the wheel of wheels. They wear whichever theme you use.",
+    "es": "Siete ruedas radiales más, hechas con lo que el juego ya te deja hacer: lo que siempre está a mano, el campamento, la faena y las órdenes, la obra, la compañía, libros y mapas, y todos los favoritos a la vez. Cada una tiene su propia distribución y a todas se llega desde una página nueva de la rueda de ruedas. Se visten con el tema que uses."
+  },
+  "author": "Utmark",
+  "category": "interface",
+  "multiplayer": "optional",
+  "license": "CC0-1.0",
+  "tags": [
+    "interface",
+    "wheels",
+    "radial"
+  ],
+  "icon": "media/icon.png",
+  "cover": "media/cover.jpg",
+  "gallery": [
+    "media/cover.jpg",
+    "media/at_hand.jpg",
+    "media/camp.jpg",
+    "media/company.jpg",
+    "media/favourites.jpg",
+    "media/site_es.jpg"
+  ],
+  "gameVersion": ">=0.2.0",
+  "changes": [
+    {
+      "version": "1.0.0",
+      "date": "2026-12-30",
+      "text": {
+        "en": [
+          "Seven wheels and a page of the wheel of wheels that opens them."
+        ],
+        "es": [
+          "Siete ruedas y una página de la rueda de ruedas que las abre."
+        ]
+      }
+    }
+  ]
+}
