@@ -1,6 +1,6 @@
 {
    "schema": 3,
-   "serial": 16,
+   "serial": 19,
    "made": "2026-12-30",
    "expires": "2027-03-30",
    "mods": [
@@ -1131,6 +1131,273 @@
          ]
       },
       {
+         "id": "radial_plus",
+         "official": true,
+         "featured": false,
+         "source": "mods/radial_plus",
+         "contributors": [],
+         "about": {
+            "en": {
+               "path": "mods/radial_plus/README.md",
+               "sha256": "e38975fa62df4a06c517057835c5c47f79125ca327d8514d54105e6896a96faa",
+               "size": 2352
+            },
+            "es": {
+               "path": "mods/radial_plus/README.es.md",
+               "sha256": "d0a017ad266f697d5a67632406630fd88cb4aac70c073fcc057763fe60eda4ef",
+               "size": 2589
+            }
+         },
+         "icon": {
+            "path": "mods/radial_plus/media/icon.png",
+            "sha256": "2b556f800daa1235a60637273e0c57763c62379375907ee7ae8655ceffb193bf",
+            "size": 67167
+         },
+         "cover": {
+            "path": "mods/radial_plus/media/cover.jpg",
+            "sha256": "5e1763ebd47c7ee2cd66a452e25fa4846326f0a94b8916ad6d50ef6d0f85b28b",
+            "size": 251204
+         },
+         "gallery": [
+            {
+               "path": "mods/radial_plus/media/cover.jpg",
+               "sha256": "5e1763ebd47c7ee2cd66a452e25fa4846326f0a94b8916ad6d50ef6d0f85b28b",
+               "size": 251204
+            },
+            {
+               "path": "mods/radial_plus/media/at_hand.jpg",
+               "sha256": "e0f7f2d33976462210e4af5a9d3ffbf49cf208916b465aeb841749e7b3b17cc4",
+               "size": 250201
+            },
+            {
+               "path": "mods/radial_plus/media/camp.jpg",
+               "sha256": "2afd0823fc809fd5b03935e663eb7a25895bf06d1c6fa1e46470b83942da2152",
+               "size": 261790
+            },
+            {
+               "path": "mods/radial_plus/media/company.jpg",
+               "sha256": "2b18ae2501dc74a527f6d716a2fe3e7470087e93170edf3d845f17cc62b79e0e",
+               "size": 250027
+            },
+            {
+               "path": "mods/radial_plus/media/favourites.jpg",
+               "sha256": "19cb4a82f58905da6f7488d8c634dbb78cdfe91152da46d14c83b7bc1fcd05c2",
+               "size": 245604
+            },
+            {
+               "path": "mods/radial_plus/media/site_es.jpg",
+               "sha256": "732b8cdc8ba801e2c4e93deceebf97a3de3c911c2c3b6c907263d7366b26063a",
+               "size": 260443
+            }
+         ],
+         "releases": [
+            {
+               "version": "1.0.0",
+               "date": "2026-12-30",
+               "channel": "stable",
+               "withdrawn": "",
+               "withdrawn_es": "",
+               "revoked": false,
+               "file": "radial_plus.utmod",
+               "size": 1554227,
+               "sha256": "7d37c107de45cbee86ced917b8ca6ef134ff04dfa2ea0b9138e4000e270686a7",
+               "content": "af728f9998470d2dbbc7ebc01b81acd37c67edf0b42cde638d96cd527cd5e4de",
+               "unpacked": 1606397,
+               "script": {
+                  "scope": "",
+                  "api": "",
+                  "first_game": "",
+                  "permissions": [],
+                  "memory": 0,
+                  "triangles": 0
+               },
+               "pack": {"id":"radial_plus","version":"1.0.0","api":1,"affects":["presentation"],"dependencies":{"core":"^0.1.0"},"after":[],"before":[],"conflicts":[],"overrides":[]},
+               "mod": {
+   "format": 1,
+   "name": {
+      "en": "Radial Plus",
+      "es": "Radial Plus"
+   },
+   "summary": {},
+   "description": {
+      "en": "Seven more radial wheels made of what the game already lets you do: what is always at hand, the camp, work and orders, the building site, company, books and maps, and every favourite at once. Each has its own layout and all of them are reached from a new page of the wheel of wheels. They wear whichever theme you use.",
+      "es": "Siete ruedas radiales más, hechas con lo que el juego ya te deja hacer: lo que siempre está a mano, el campamento, la faena y las órdenes, la obra, la compañía, libros y mapas, y todos los favoritos a la vez. Cada una tiene su propia distribución y a todas se llega desde una página nueva de la rueda de ruedas. Se visten con el tema que uses."
+   },
+   "features": {},
+   "author": "Utmark",
+   "category": "interface",
+   "tags": [
+      "interface",
+      "wheels",
+      "radial"
+   ],
+   "gameVersion": ">=0.2.0",
+   "multiplayer": "optional",
+   "optional": {},
+   "permissions": [],
+   "license": "CC0-1.0",
+   "links": {},
+   "icon": "media/icon.png",
+   "cover": "media/cover.jpg",
+   "gallery": [
+      "media/cover.jpg",
+      "media/at_hand.jpg",
+      "media/camp.jpg",
+      "media/company.jpg",
+      "media/favourites.jpg",
+      "media/site_es.jpg"
+   ],
+   "changes": [
+      {
+         "version": "1.0.0",
+         "date": "2026-12-30",
+         "text": {
+            "en": [
+               "Seven wheels and a page of the wheel of wheels that opens them."
+            ],
+            "es": [
+               "Siete ruedas y una página de la rueda de ruedas que las abre."
+            ]
+         }
+      }
+   ]
+}
+
+            }
+         ]
+      },
+      {
+         "id": "rituals_of_the_north",
+         "official": true,
+         "featured": false,
+         "source": "mods/rituals_of_the_north",
+         "contributors": [],
+         "about": {
+            "en": {
+               "path": "mods/rituals_of_the_north/README.md",
+               "sha256": "e873e9a338a1f83c60b7f88dcc2465ba54d89c252dc33d8af1692f4f5115b993",
+               "size": 2999
+            },
+            "es": {
+               "path": "mods/rituals_of_the_north/README.es.md",
+               "sha256": "07471385875aae8eb285a4fb02dea1510fa356c7cca3760b95f9c57e046092f1",
+               "size": 3059
+            }
+         },
+         "icon": {
+            "path": "mods/rituals_of_the_north/media/icon.png",
+            "sha256": "26dc2ef6628fa573550f7173852de31eaed7f6fc451f30d626e0e185372b45a9",
+            "size": 63690
+         },
+         "cover": {
+            "path": "mods/rituals_of_the_north/media/cover.jpg",
+            "sha256": "8de9fff2fb1238d360d855c51e6c3ca89dee747fe385b9eb6a6e93f968f45863",
+            "size": 134943
+         },
+         "gallery": [
+            {
+               "path": "mods/rituals_of_the_north/media/cover.jpg",
+               "sha256": "8de9fff2fb1238d360d855c51e6c3ca89dee747fe385b9eb6a6e93f968f45863",
+               "size": 134943
+            },
+            {
+               "path": "mods/rituals_of_the_north/media/sunhail.jpg",
+               "sha256": "f0211626408fa89a0e05b960ed0c0f97f4f067a5a43d2f1bac31aa4df7364c86",
+               "size": 204748
+            },
+            {
+               "path": "mods/rituals_of_the_north/media/libation.jpg",
+               "sha256": "6990be1edaa6932124b452661dca2bc47548fef89a693e53b54dcc99663ec498",
+               "size": 217345
+            },
+            {
+               "path": "mods/rituals_of_the_north/media/offering.jpg",
+               "sha256": "caa1b7dc6041f9d2d405bf14bc57fed39e03ba69ac896628d5aa9198b8339c9c",
+               "size": 223909
+            },
+            {
+               "path": "mods/rituals_of_the_north/media/moonwatch.jpg",
+               "sha256": "5788a8c65b0cc8e5133a8eab3a624dc5f42a0ee6cb79b280ef0301b7fd6a5444",
+               "size": 122904
+            }
+         ],
+         "releases": [
+            {
+               "version": "1.0.0",
+               "date": "2026-12-30",
+               "channel": "stable",
+               "withdrawn": "",
+               "withdrawn_es": "",
+               "revoked": false,
+               "file": "rituals_of_the_north.utmod",
+               "size": 1503879,
+               "sha256": "8648f85fba13e500bc749519a92377a315bb97392f4dd276fc47804e3f5f7223",
+               "content": "d7627351c0eb0b8d49c2be9177f2530905ee4dae59aab4ff677736babefa4670",
+               "unpacked": 2313793,
+               "script": {
+                  "scope": "",
+                  "api": "",
+                  "first_game": "",
+                  "permissions": [],
+                  "memory": 0,
+                  "triangles": 0
+               },
+               "pack": {"id":"rituals_of_the_north","version":"1.0.0","api":1,"affects":["presentation"],"dependencies":{"core":"^0.1.0"},"after":[],"before":[],"conflicts":[],"overrides":[]},
+               "mod": {
+   "format": 1,
+   "name": {
+      "en": "Rituals of the North",
+      "es": "Ritos del Norte"
+   },
+   "summary": {},
+   "description": {
+      "en": "Eight ceremonial gestures for your character: hailing the sun, holding the moonlight, pouring a libation, laying an offering, the sign of the hammer, mourning, chanting galdr to a drum, and hallowing together with another player, by invitation. They are only seen and heard: nothing in the game changes. Every animation and sound was made for this mod.",
+      "es": "Ocho gestos ceremoniales para tu personaje: saludar al sol, recoger la luz de la luna, verter una libación, dejar una ofrenda, la señal del martillo, el duelo, entonar galdr al son de un tambor y consagrar junto a otro jugador, por invitación. Solo se ven y se oyen: nada cambia en el juego. Todas las animaciones y sonidos se han hecho para este mod."
+   },
+   "features": {},
+   "author": "Utmark",
+   "category": "visuals",
+   "tags": [
+      "gestures",
+      "animations",
+      "roleplay",
+      "rituals"
+   ],
+   "gameVersion": ">=0.2.0",
+   "multiplayer": "optional",
+   "optional": {},
+   "permissions": [],
+   "license": "CC0-1.0",
+   "links": {},
+   "icon": "media/icon.png",
+   "cover": "media/cover.jpg",
+   "gallery": [
+      "media/cover.jpg",
+      "media/sunhail.jpg",
+      "media/libation.jpg",
+      "media/offering.jpg",
+      "media/moonwatch.jpg"
+   ],
+   "changes": [
+      {
+         "version": "1.0.0",
+         "date": "2026-12-30",
+         "text": {
+            "en": [
+               "Eight ceremonial gestures with animations of their own, two of them with a sound."
+            ],
+            "es": [
+               "Ocho gestos ceremoniales con animaciones propias, dos de ellos con sonido."
+            ]
+         }
+      }
+   ]
+}
+
+            }
+         ]
+      },
+      {
          "id": "runic_interface",
          "official": true,
          "featured": false,
@@ -1320,13 +1587,13 @@
          "about": {
             "en": {
                "path": "mods/viking_gestures/README.md",
-               "sha256": "2a5c4db0de408c2028a214c9c91583ec9d22b852ddc07f86df40b0dc22cd8480",
-               "size": 2361
+               "sha256": "ebf81f698801ef966d9aa8644cba3696ecf71afee120979ea3fec0ab939b1368",
+               "size": 3261
             },
             "es": {
                "path": "mods/viking_gestures/README.es.md",
-               "sha256": "aa935898dca479a84f1fe457c385d00ea03fd2d436213fea657aa6719b89dead",
-               "size": 2506
+               "sha256": "d0f9c0e1cb7a3453131f1a5a604ac85460134fb183216e9285e171415ae47489",
+               "size": 3439
             }
          },
          "icon": {
@@ -1362,6 +1629,89 @@
             }
          ],
          "releases": [
+            {
+               "version": "1.1.0",
+               "date": "2026-12-30",
+               "channel": "stable",
+               "withdrawn": "",
+               "withdrawn_es": "",
+               "revoked": false,
+               "file": "viking_gestures.utmod",
+               "size": 1512519,
+               "sha256": "f361692f3b3dbbffcf7cccf6ca7ad11da86e3ee6c22094077ac34969a5d7d0c4",
+               "content": "772a030e892bdcbe99eb3a4febbeb23d9d550b35a219e280582880ace3cf82ae",
+               "unpacked": 2828555,
+               "script": {
+                  "scope": "",
+                  "api": "",
+                  "first_game": "",
+                  "permissions": [],
+                  "memory": 0,
+                  "triangles": 0
+               },
+               "pack": {"id":"viking_gestures","version":"1.1.0","api":1,"affects":["presentation"],"dependencies":{"core":"^0.1.0"},"after":[],"before":[],"conflicts":[],"overrides":[]},
+               "mod": {
+   "format": 1,
+   "name": {
+      "en": "Viking Gestures",
+      "es": "Gestos vikingos"
+   },
+   "summary": {},
+   "description": {
+      "en": "Fifteen new gestures for your character. Twelve of your own: bow, fist to the chest, farewell, raising the horn, cheering, applause, a fireside jig, a challenge, surrender, kneeling, praying and meditating. Three to make with another player, by invitation: knocking forearms, a reel for two and swearing an oath. Every animation was made for this mod.",
+      "es": "Quince gestos nuevos para tu personaje. Doce propios: reverencia, puño al pecho, despedida, brindis, celebración, aplauso, una danza del hogar, desafío, rendición, arrodillarse, rezar y meditar. Tres para hacer con otro jugador, por invitación: chocar antebrazos, una danza en pareja y prestar juramento. Todas las animaciones se han hecho para este mod."
+   },
+   "features": {},
+   "author": "Utmark",
+   "category": "visuals",
+   "tags": [
+      "gestures",
+      "animations",
+      "roleplay"
+   ],
+   "gameVersion": ">=0.2.0",
+   "multiplayer": "optional",
+   "optional": {},
+   "permissions": [],
+   "license": "CC0-1.0",
+   "links": {},
+   "icon": "media/icon.png",
+   "cover": "media/cover.jpg",
+   "gallery": [
+      "media/cover.jpg",
+      "media/cheer.jpg",
+      "media/viewer.jpg",
+      "media/wheel.jpg"
+   ],
+   "changes": [
+      {
+         "version": "1.1.0",
+         "date": "2026-12-30",
+         "text": {
+            "en": [
+               "Three gestures for two, by invitation: knock forearms, a reel for two and swearing an oath. They need game 0.2.0-alpha.37 or later."
+            ],
+            "es": [
+               "Tres gestos para dos, por invitación: chocar antebrazos, danza en pareja y prestar juramento. Necesitan el juego 0.2.0-alpha.37 o posterior."
+            ]
+         }
+      },
+      {
+         "version": "1.0.0",
+         "date": "2026-12-30",
+         "text": {
+            "en": [
+               "Twelve gestures with animations of their own."
+            ],
+            "es": [
+               "Doce gestos con animaciones propias."
+            ]
+         }
+      }
+   ]
+}
+
+            },
             {
                "version": "1.0.0",
                "date": "2026-12-30",
