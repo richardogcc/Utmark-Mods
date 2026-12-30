@@ -1,6 +1,6 @@
 {
    "schema": 3,
-   "serial": 10,
+   "serial": 13,
    "made": "2026-12-30",
    "expires": "2027-03-30",
    "mods": [
@@ -47,9 +47,85 @@
                "path": "mods/clear_ui/media/critical.jpg",
                "sha256": "22b350d30477558f3f6ef2c308beef358d90e2d575618c2ce4bffe2846d151f2",
                "size": 240195
+            },
+            {
+               "path": "mods/clear_ui/media/menus.jpg",
+               "sha256": "d14dd8a55a7ea17d1e6bf26eed9c164ac030cddbdec90472c9c06f24613c304d",
+               "size": 221432
             }
          ],
          "releases": [
+            {
+               "version": "1.1.0",
+               "date": "2026-12-30",
+               "channel": "stable",
+               "withdrawn": "",
+               "withdrawn_es": "",
+               "revoked": false,
+               "file": "clear_ui.utmod",
+               "size": 676103,
+               "sha256": "88249b0e76b974fd896d0b67ea0a65c550102aedd8cea3ae4eb395cde5def85d",
+               "content": "120bbd5f9a8a4d5d9f195dd806d454909aa4e4cc84fdff7f82e215e832a42943",
+               "unpacked": 877346,
+               "script": {
+                  "scope": "",
+                  "api": "",
+                  "first_game": "",
+                  "permissions": [],
+                  "memory": 0,
+                  "triangles": 0
+               },
+               "pack": {"id":"clear_ui","version":"1.1.0","api":1,"affects":["presentation"],"dependencies":{"core":"^0.1.0"},"after":[],"before":[],"conflicts":[],"overrides":[]},
+               "mod": {
+   "format": 1,
+   "name": {
+      "en": "Clear Sight",
+      "es": "Vista clara"
+   },
+   "summary": {},
+   "description": {
+      "en": "Large, solid and in high contrast. Every state is told by its shape, its sign and its number as well as by its colour, and nothing slides or fades.",
+      "es": "Grande, sólida y de alto contraste. Cada estado se distingue por su forma, su señal y su cifra además del color, y nada se desliza ni se desvanece."
+   },
+   "features": {},
+   "author": "Utmark",
+   "category": "interface",
+   "tags": [
+      "interface",
+      "theme",
+      "accessibility"
+   ],
+   "gameVersion": ">=0.2.0",
+   "multiplayer": "optional",
+   "optional": {},
+   "permissions": [],
+   "license": "CC0-1.0",
+   "links": {},
+   "icon": "media/icon.png",
+   "cover": "media/cover.jpg",
+   "gallery": [
+      "media/cover.jpg",
+      "media/combat.jpg",
+      "media/critical.jpg",
+      "media/menus.jpg"
+   ],
+   "changes": [
+      {
+         "version": "1.1.0",
+         "date": "2026-12-30",
+         "text": {
+            "en": [
+               "The menus and full screens are now white and yellow on black, and the calendar rows of large days. It needs Utmark 0.2.0-alpha.34."
+            ],
+            "es": [
+               "Los menús y las pantallas completas van ahora en blanco y amarillo sobre negro, y el calendario en filas de días grandes. Necesita Utmark 0.2.0-alpha.34."
+            ]
+         }
+      }
+   ]
+}
+
+            },
             {
                "version": "1.0.0",
                "date": "2026-12-30",
@@ -365,9 +441,85 @@
                "path": "mods/immersive_ui/media/critical.jpg",
                "sha256": "c6cf2a5fa44b2ca90af88730bbaa17354ecca1c283b87bdceb2c2a0d982cd8ad",
                "size": 216024
+            },
+            {
+               "path": "mods/immersive_ui/media/menus.jpg",
+               "sha256": "9fc140234c3e80d440a66ff463ba28a5832eca10ef98709845b2e18725715b25",
+               "size": 205669
             }
          ],
          "releases": [
+            {
+               "version": "1.1.0",
+               "date": "2026-12-30",
+               "channel": "stable",
+               "withdrawn": "",
+               "withdrawn_es": "",
+               "revoked": false,
+               "file": "immersive_ui.utmod",
+               "size": 611753,
+               "sha256": "df082bc5ea68c6515f790e49aa7ada05e31d410d9162855006b401493fca26a3",
+               "content": "aec3d66a3d1edc25dc19d4988907ad0213e207ed3cfd6e64068172fff10064bf",
+               "unpacked": 805132,
+               "script": {
+                  "scope": "",
+                  "api": "",
+                  "first_game": "",
+                  "permissions": [],
+                  "memory": 0,
+                  "triangles": 0
+               },
+               "pack": {"id":"immersive_ui","version":"1.1.0","api":1,"affects":["presentation"],"dependencies":{"core":"^0.1.0"},"after":[],"before":[],"conflicts":[],"overrides":[]},
+               "mod": {
+   "format": 1,
+   "name": {
+      "en": "Immersive",
+      "es": "Inmersiva"
+   },
+   "summary": {},
+   "description": {
+      "en": "The land and nothing in front of it. What you need comes when it matters and fades again; what is critical always shows.",
+      "es": "La tierra y nada delante. Lo que necesitas aparece cuando importa y se desvanece; lo crítico se ve siempre."
+   },
+   "features": {},
+   "author": "Utmark",
+   "category": "interface",
+   "tags": [
+      "interface",
+      "theme",
+      "immersive"
+   ],
+   "gameVersion": ">=0.2.0",
+   "multiplayer": "optional",
+   "optional": {},
+   "permissions": [],
+   "license": "CC0-1.0",
+   "links": {},
+   "icon": "media/icon.png",
+   "cover": "media/cover.jpg",
+   "gallery": [
+      "media/cover.jpg",
+      "media/combat.jpg",
+      "media/critical.jpg",
+      "media/menus.jpg"
+   ],
+   "changes": [
+      {
+         "version": "1.1.0",
+         "date": "2026-12-30",
+         "text": {
+            "en": [
+               "The menus and full screens are now dark cloth with small capitals, and the calendar a bare wheel with nothing written round it. It needs Utmark 0.2.0-alpha.34."
+            ],
+            "es": [
+               "Los menús y las pantallas completas son ahora de tela oscura con versalitas, y el calendario una rueda desnuda sin nada escrito alrededor. Necesita Utmark 0.2.0-alpha.34."
+            ]
+         }
+      }
+   ]
+}
+
+            },
             {
                "version": "1.0.0",
                "date": "2026-12-30",
@@ -869,9 +1021,85 @@
                "path": "mods/runic_interface/media/critical.jpg",
                "sha256": "514441db2a0f045a771bcac061aa987472385e6f50336d5f62813c7ae3ffc17b",
                "size": 241833
+            },
+            {
+               "path": "mods/runic_interface/media/menus.jpg",
+               "sha256": "6bb60ebd46feefc4666c364d87d2ac1a7de726d2dfeaf92dd43cc6dd4db2d0c9",
+               "size": 231674
             }
          ],
          "releases": [
+            {
+               "version": "1.1.0",
+               "date": "2026-12-30",
+               "channel": "stable",
+               "withdrawn": "",
+               "withdrawn_es": "",
+               "revoked": false,
+               "file": "runic_interface.utmod",
+               "size": 954239,
+               "sha256": "abdaf8bf54a360b98be9f3af9e837e11e0dd24a8ed899317a20a8a1f6ad0bdc1",
+               "content": "71bd7071ebd040fe4f6172d7e47b75c09898e211ce39515a5ab18f70d130c093",
+               "unpacked": 1161294,
+               "script": {
+                  "scope": "",
+                  "api": "",
+                  "first_game": "",
+                  "permissions": [],
+                  "memory": 0,
+                  "triangles": 0
+               },
+               "pack": {"id":"runic_interface","version":"1.1.0","api":1,"affects":["presentation"],"dependencies":{"core":"^0.1.0"},"after":[],"before":[],"conflicts":[],"overrides":[]},
+               "mod": {
+   "format": 1,
+   "name": {
+      "en": "Runic Interface",
+      "es": "Interfaz rúnica"
+   },
+   "summary": {},
+   "description": {
+      "en": "Discs of carved stone rimmed with old bronze, ivory letters and dark wood. Your strength is read around a ring of runes.",
+      "es": "Discos de piedra tallada con cerco de bronce viejo, letras de marfil y madera oscura. Tu fuerza se lee en torno a un anillo de runas."
+   },
+   "features": {},
+   "author": "Utmark",
+   "category": "interface",
+   "tags": [
+      "interface",
+      "theme",
+      "runes"
+   ],
+   "gameVersion": ">=0.2.0",
+   "multiplayer": "optional",
+   "optional": {},
+   "permissions": [],
+   "license": "CC0-1.0",
+   "links": {},
+   "icon": "media/icon.png",
+   "cover": "media/cover.jpg",
+   "gallery": [
+      "media/cover.jpg",
+      "media/combat.jpg",
+      "media/critical.jpg",
+      "media/menus.jpg"
+   ],
+   "changes": [
+      {
+         "version": "1.1.0",
+         "date": "2026-12-30",
+         "text": {
+            "en": [
+               "The menus and full screens are now slabs of slate with bronze, their titles in uncial letters, and the calendar has its own colours. It needs Utmark 0.2.0-alpha.34."
+            ],
+            "es": [
+               "Los menús y las pantallas completas son ahora losas de pizarra con bronce, con títulos en letra uncial, y el calendario tiene sus propios colores. Necesita Utmark 0.2.0-alpha.34."
+            ]
+         }
+      }
+   ]
+}
+
+            },
             {
                "version": "1.0.0",
                "date": "2026-12-30",
