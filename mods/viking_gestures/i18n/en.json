@@ -22,5 +22,11 @@
   "viking_gestures:pray.name": "Pray",
   "viking_gestures:pray.text": "Kneel and lift your hands to whoever listens. Move to get up.",
   "viking_gestures:meditate.name": "Meditate",
-  "viking_gestures:meditate.text": "Sit with crossed legs and breathe slowly. Move to get up."
+  "viking_gestures:meditate.text": "Sit with crossed legs and breathe slowly. Move to get up.",
+  "viking_gestures:knock.name": "Knock forearms",
+  "viking_gestures:knock.text": "With another player: raise your fists and strike forearms together, twice.",
+  "viking_gestures:reel.name": "Reel for two",
+  "viking_gestures:reel.text": "With another player: palms joined high and a skip on every beat. Move to stop.",
+  "viking_gestures:oath.name": "Swear an oath",
+  "viking_gestures:oath.text": "With another player: you kneel and hold out your open hand, and they lay theirs on it."
 }

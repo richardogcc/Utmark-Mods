@@ -22,5 +22,11 @@
   "viking_gestures:pray.name": "Rezo",
   "viking_gestures:pray.text": "Arrodíllate y levanta las manos a quien escuche. Muévete para levantarte.",
   "viking_gestures:meditate.name": "Meditación",
-  "viking_gestures:meditate.text": "Siéntate con las piernas cruzadas y respira despacio. Muévete para levantarte."
+  "viking_gestures:meditate.text": "Siéntate con las piernas cruzadas y respira despacio. Muévete para levantarte.",
+  "viking_gestures:knock.name": "Chocar antebrazos",
+  "viking_gestures:knock.text": "Con otro jugador: levantad el puño y golpead los antebrazos, dos veces.",
+  "viking_gestures:reel.name": "Danza en pareja",
+  "viking_gestures:reel.text": "Con otro jugador: las palmas unidas en alto y un salto en cada compás. Muévete para parar.",
+  "viking_gestures:oath.name": "Prestar juramento",
+  "viking_gestures:oath.text": "Con otro jugador: te arrodillas y tiendes la mano abierta, y el otro posa la suya encima."
 }

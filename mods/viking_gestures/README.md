@@ -1,9 +1,9 @@
 # Viking Gestures
 
-Twelve new gestures for your character, each with an animation made for this mod. They appear by themselves on the wheel of
-gestures (K).
+Fifteen new gestures for your character, each with an animation made for this mod: twelve of your own and three to make with
+another player. They appear by themselves on the wheel of gestures (K).
 
-It needs Utmark 0.2.0-alpha.36 or later. A gesture is only seen: it changes no speed, damage, stamina or time of the game, and worlds are not
+It needs Utmark 0.2.0-alpha.37 or later (version 1.0.0 of the mod is the one for alpha.36). A gesture is only seen: it changes no speed, damage, stamina or time of the game, and worlds are not
 touched. Nobody else in a game needs the mod. Those who have it see the gesture; the rest see one of the game's that is like it.
 
 | Gesture | | Good to know | Without the mod |
@@ -21,6 +21,17 @@ touched. Nobody else in a game needs the mod. Those who have it see the gesture;
 | Pray | Kneel and lift your hands to whoever listens. Move to get up. | stays until you move | nod |
 | Meditate | Sit with crossed legs and breathe slowly. Move to get up. | stays until you move; empty hands | stretch |
 
+## Gestures for two
+
+Stand beside another player and choose the gesture: they get an invitation and nothing happens until they say yes.
+Nobody is moved or made to do anything, and either of you ends it by walking away. Each one plays a part of their own.
+
+| Gesture | You | The other | Good to know | Without the mod |
+|---|---|---|---|---|
+| Knock forearms | Raise a fist and knock forearms, twice. | The same, facing you. | empty hands | nod |
+| Reel for two | Palms joined high and a hop on every beat. | The same, facing you. | empty hands; goes on until one of you moves | dance |
+| Swear an oath | Kneel and hold out an open hand. | Stands and lays a hand on yours. | empty hands | nod |
+
 ## Using it
 
 Turn it on in the Launcher (Mods, Installed). In the game press K and go to the next page with the mouse wheel or Tab. To see them at ease on
@@ -29,6 +40,6 @@ gesture on any wheel. Walking ends a gesture, and so does a blow. A gesture cann
 
 ## For mod makers
 
-It is data only: `data/gestures.json`, one GLB with twelve animations and twelve signs. It shows a stretch that repeats
+It is data only: `data/gestures.json`, one GLB with sixteen animations and fifteen signs. It shows a stretch that repeats
 (`loop_from`, `loop_to` in `kneel`), gestures of the upper body that can be made sitting down (`"layer": "upper"`), an object
-that is only seen (`prop` in `toast`) and an effect (`jig`). Who made what: [docs/CREDITS.md](docs/CREDITS.md).
+that is only seen (`prop` in `toast`) an effect (`jig`) and gestures for two (`together`, `apart`, and `partner_clip` in `oath` for a part that differs). Who made what: [docs/CREDITS.md](docs/CREDITS.md).

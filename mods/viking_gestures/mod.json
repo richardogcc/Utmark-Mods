@@ -5,8 +5,8 @@
     "es": "Gestos vikingos"
   },
   "description": {
-    "en": "Twelve new gestures for your character: bow, fist to the chest, farewell, raising the horn, cheering, applause, a fireside jig, a challenge, surrender, kneeling, praying and meditating. Every animation was made for this mod.",
-    "es": "Doce gestos nuevos para tu personaje: reverencia, puño al pecho, despedida, brindis, celebración, aplauso, una danza del hogar, desafío, rendición, arrodillarse, rezar y meditar. Todas las animaciones se han hecho para este mod."
+    "en": "Fifteen new gestures for your character. Twelve of your own: bow, fist to the chest, farewell, raising the horn, cheering, applause, a fireside jig, a challenge, surrender, kneeling, praying and meditating. Three to make with another player, by invitation: knocking forearms, a reel for two and swearing an oath. Every animation was made for this mod.",
+    "es": "Quince gestos nuevos para tu personaje. Doce propios: reverencia, puño al pecho, despedida, brindis, celebración, aplauso, una danza del hogar, desafío, rendición, arrodillarse, rezar y meditar. Tres para hacer con otro jugador, por invitación: chocar antebrazos, una danza en pareja y prestar juramento. Todas las animaciones se han hecho para este mod."
   },
   "author": "Utmark",
   "category": "visuals",
@@ -25,5 +25,31 @@
     "media/viewer.jpg",
     "media/wheel.jpg"
   ],
-  "gameVersion": ">=0.2.0"
+  "gameVersion": ">=0.2.0",
+  "changes": [
+    {
+      "version": "1.1.0",
+      "date": "2026-12-30",
+      "text": {
+        "en": [
+          "Three gestures for two, by invitation: knock forearms, a reel for two and swearing an oath. They need game 0.2.0-alpha.37 or later."
+        ],
+        "es": [
+          "Tres gestos para dos, por invitación: chocar antebrazos, danza en pareja y prestar juramento. Necesitan el juego 0.2.0-alpha.37 o posterior."
+        ]
+      }
+    },
+    {
+      "version": "1.0.0",
+      "date": "2026-12-30",
+      "text": {
+        "en": [
+          "Twelve gestures with animations of their own."
+        ],
+        "es": [
+          "Doce gestos con animaciones propias."
+        ]
+      }
+    }
+  ]
 }
