@@ -1,4 +1,5 @@
 // The whole folder of a mod, or as much of it as there is.
+import { type UiRules, checkUi, uiKind } from './interface.ts';
 import { JsonError, type Read, readJson } from './json.ts';
 import { checkMod, checkPack } from './manifests.ts';
 import type { Target } from './patches.ts';
@@ -19,22 +20,24 @@ export interface Report {
 const PLACES = /^((pack|mod|lua)\.json|(README|LICENSE|CHANGELOG|NOTICE)(\.md|\.txt|\.es\.md)?|scripts\/[\w.-]+\.lua|(i18n|data|ui|ui\/components|ui\/screens)\/[\w.-]+\.json|ui\/images\/[\w.-]+\.png|(media|docs|textures)\/[\w./-]+\.(png|jpg)|docs\/[\w./-]+\.md|(models|animations)\/[\w./-]+\.glb|textures\/[\w./-]+\.ktx2|sounds\/[\w./-]+\.(ogg|wav))$/;
 const READ = /^(pack|mod|lua)\.json$|^data\/[^/]+\.json$|^i18n\/(en|es)\.json$/;
 
-/** Of an interface theme only the JSON is read here; what it says is for `utmark-mod validate`. */
+/** The files of ui/: a theme and the wheels are read against their schemas; of the others only the JSON. */
 const THEME = /^ui\/([\w.-]+|(components|screens)\/[\w.-]+)\.json$/;
 
 export function check(files: Files, rules: Rules, lang: Lang): Report {
   const d = new Desk(rules, lang);
   const reads = new Map<string, Read>();
   const unread: string[] = [];
+  const ui: [string, Read][] = [];
   for (const [file, text] of files) {
     if (!READ.test(file)) {
       if (!PLACES.test(file)) d.no(file, undefined, 'a package cannot have this file here', 'un paquete no puede llevar este archivo aquí');
-      else if (!file.startsWith('scripts/')) unread.push(file);
+      else if (!file.startsWith('scripts/') && !THEME.test(file)) unread.push(file);
       if (!THEME.test(file)) continue;
     }
     try {
       const read = readJson(text, lang);
       if (!THEME.test(file)) reads.set(file, read);
+      else ui.push([file, read]);
     } catch (e) {
       if (!(e instanceof JsonError)) throw e;
       d.problems.push({ level: 'no', file, line: e.line, text: e.message });
@@ -47,6 +50,10 @@ export function check(files: Files, rules: Rules, lang: Lang): Report {
   const [p, m, l] = [get('pack.json'), get('mod.json'), get('lua.json')];
   const pack = p && checkPack(d, ...p);
   if (m) checkMod(d, ...m, pack);
+  for (const [file, read] of ui) {
+    const kind = uiKind(file, read.value);
+    if (kind) checkUi(d, file, read, kind, d.rules.ui as UiRules, pack?.id);
+  }
   const script = l && checkLua(d, ...l, pack);
   const seen = new Set<string>();
   const targets: Target[] = [];

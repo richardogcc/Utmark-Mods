@@ -1,0 +1,82 @@
+---
+// The wheel builder: a radial wheel made sector by sector, with its ui/wheels.json written below.
+import '../../../styles/lab.css';
+import Tool from '../../../components/Tool.astro';
+import { type Lang, LANGS } from '../../../lib/data.ts';
+import { page } from '../../../lib/routes.ts';
+import { pick } from '../../../lib/ui.ts';
+export const getStaticPaths = () => LANGS.map((lang) => ({ params: { lang }, props: { lang } }));
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const p = (en: string, es: string): string => pick(lang, en, es);
+---
+
+<Tool
+  lang={lang}
+  path="tools/wheel"
+  title={p('Wheel builder', 'Constructor de ruedas')}
+  text={p('Make a radial wheel sector by sector: what each one calls, how many go in a ring, how wide the wheel is. The file ui/wheels.json is written as you go, and it can be opened, checked and saved here.', 'Haz una rueda radial sector a sector: a qué llama cada uno, cuántos caben en un anillo, cómo de ancha es la rueda. El archivo ui/wheels.json se escribe mientras tanto, y aquí se puede abrir, comprobar y guardar.')}
+  instead={{ href: page(lang, 'interface/wheels'), text: p('Every field of a wheel, written.', 'Todos los campos de una rueda, por escrito.') }}
+>
+  <p class="note">
+    <b>{p('A drawing of this page, not the game.', 'Un dibujo de esta página, no el juego.')}</b>{' '}
+    {p('The rings and the slices are cut with the sums of the game, in its measures. The pictures of the sectors, the names the game gives them and the look of the wheel are not drawn; a sector that brings every action of a kind is filled by the game as it plays, and here it stands for a few places.', 'Los anillos y los sectores se cortan con las cuentas del juego, en sus medidas. Las imágenes de los sectores, los nombres que les da el juego y el aspecto de la rueda no se dibujan; un sector que trae todas las acciones de una clase lo rellena el juego mientras se juega, y aquí ocupa unos pocos huecos.')}
+  </p>
+  <div class="tool-bar">
+    <label>
+      <span>{p('Start from', 'Partir de')}</span>
+      <select class="field" name="from"><option value="">{p('A wheel of your own', 'Una rueda tuya')}</option></select>
+    </label>
+    <button type="button" class="button" data-add>{p('Add a wheel', 'Añadir una rueda')}</button>
+    <label class="button open">{p('Open a wheels.json', 'Abrir un wheels.json')}<input type="file" accept=".json,application/json" data-open /></label>
+    <button type="button" class="quiet" data-clear>{p('Start again', 'Empezar de nuevo')}</button>
+  </div>
+  <div class="lab">
+    <div class="lab-main">
+      <figure class="wheel-stage">
+        <svg data-stage role="img" aria-label={p('The wheel, with the sectors of the page shown.', 'La rueda, con los sectores de la página que se ve.')}></svg>
+        <div class="acts" data-pages></div>
+        <figcaption>{p('Web approximation. The dotted circles are the smallest and the largest a wheel can be. Click a sector to choose it.', 'Aproximación web. Los círculos de puntos son lo más pequeña y lo más grande que puede ser una rueda. Pulsa un sector para elegirlo.')}</figcaption>
+      </figure>
+      <h2 id="file">ui/wheels.json</h2>
+      <label class="wide-box">
+        <span class="hidden-text">{p('The file of the wheels', 'El archivo de las ruedas')}</span>
+        <textarea class="field mono" data-json rows="16" spellcheck="false" autocomplete="off"></textarea>
+      </label>
+      <div class="acts">
+        <button type="button" class="button" data-save>{p('Save wheels.json', 'Guardar wheels.json')}</button>
+        <button type="button" class="quiet" data-copy>{p('Copy', 'Copiar')}</button>
+      </div>
+      <div class="tool-out" data-out aria-live="polite"></div>
+    </div>
+    <div class="lab-side">
+      <section>
+        <h2>{p('The wheel', 'La rueda')}</h2>
+        <div data-pane="wheel"></div>
+      </section>
+      <section>
+        <h2>{p('Its pages and sectors', 'Sus páginas y sectores')}</h2>
+        <div data-pane="sectors"></div>
+      </section>
+    </div>
+  </div>
+  <section class="read">
+    <h2>{p('From here to the game', 'De aquí al juego')}</h2>
+    <ol>
+      <li>{p('Save the file as ui/wheels.json in the folder of your mod. ', 'Guarda el archivo como ui/wheels.json en la carpeta de tu mod. ')}<code>utmark-mod create my_mod --template radial-menu</code>{p(' writes that folder.', ' escribe esa carpeta.')}</li>
+      <li>{p('Change my_mod in the ids and in the names for the id of your mod, and give the names in i18n/en.json and i18n/es.json.', 'Cambia my_mod en los ids y en los nombres por el id de tu mod, y da los nombres en i18n/en.json e i18n/es.json.')}</li>
+      <li><code>utmark-mod radial validate</code>{p(' reads it as the game does and says whether each action exists.', ' lo lee como lo hace el juego y dice si existe cada acción.')}</li>
+      <li>{p('In the game, Settings → Interface → Edit the wheels → Try it opens the wheel without anything happening.', 'En el juego, Ajustes → Interfaz → Editar las ruedas → Probar abre la rueda sin que ocurra nada.')}</li>
+    </ol>
+    <p>
+      <a href={page(lang, 'tutorials/wheels')}>{p('The tutorial of the wheels, with everything a sector can call', 'El tutorial de las ruedas, con todo aquello a lo que puede llamar un sector')}</a>{' · '}
+      <a href={page(lang, 'tools/interface')}>{p('Interface workshop', 'Taller de interfaz')}</a>{' · '}
+      <a href={page(lang, 'tools/validator')}>{p('File checker', 'Comprobador de archivos')}</a>
+    </p>
+  </section>
+</Tool>
+<script>
+  import '../../../scripts/tools/wheel-lab.ts';
+</script>

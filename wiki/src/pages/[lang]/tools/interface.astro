@@ -1,0 +1,102 @@
+---
+// The interface workshop: a theme of the HUD made on a drawing of it, with the file written below.
+import '../../../styles/lab.css';
+import Shot from '../../../components/Shot.astro';
+import Tool from '../../../components/Tool.astro';
+import { type Lang, LANGS } from '../../../lib/data.ts';
+import { page } from '../../../lib/routes.ts';
+import { pick } from '../../../lib/ui.ts';
+export const getStaticPaths = () => LANGS.map((lang) => ({ params: { lang }, props: { lang } }));
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const p = (en: string, es: string): string => pick(lang, en, es);
+---
+
+<Tool
+  lang={lang}
+  path="tools/interface"
+  title={p('Interface workshop', 'Taller de interfaz')}
+  text={p('Make a theme of the HUD by moving its parts: gauges as bars, rings, arcs or runes, the bar of slots, colours and sizes. The file ui/theme.json is written as you go, and it can be opened, checked and saved here.', 'Haz un tema del HUD moviendo sus piezas: indicadores como barras, anillos, arcos o runas, la barra rápida, colores y tamaños. El archivo ui/theme.json se escribe mientras tanto, y aquí se puede abrir, comprobar y guardar.')}
+  instead={{ href: page(lang, 'interface/theme'), text: p('Every field of a theme, written.', 'Todos los campos de un tema, por escrito.') }}
+>
+  <p class="note">
+    <b>{p('A drawing of this page, not the game.', 'Un dibujo de esta página, no el juego.')}</b>{' '}
+    {p('Gauges, places and sizes follow the measures of the game. What the game draws by itself (the slots, the compass, the map, the lists, its own vitals), its materials and its letters are only sketched. The picture at the foot of the page is a capture of the game.', 'Los indicadores, los lugares y los tamaños siguen las medidas del juego. Lo que el juego dibuja por sí mismo (los huecos, la brújula, el mapa, las listas, sus propios indicadores), sus materiales y sus letras solo están esbozados. La imagen del pie de la página es una captura del juego.')}
+  </p>
+  <div class="tool-bar">
+    <label>
+      <span>{p('Start from', 'Partir de')}</span>
+      <select class="field" name="from"><option value="">{p('The look of the game', 'El aspecto del juego')}</option></select>
+    </label>
+    <label>
+      <span>{p('Screen', 'Pantalla')}</span>
+      <select class="field" name="screen"></select>
+    </label>
+    <label>
+      <span>{p('Over', 'Sobre')}</span>
+      <select class="field" name="ground">
+        <option value="day">{p('A day outdoors', 'Un día al aire libre')}</option>
+        <option value="snow">{p('Snow', 'Nieve')}</option>
+        <option value="night">{p('Night', 'Noche')}</option>
+      </select>
+    </label>
+    <button type="button" class="button" data-add>{p('Add a gauge of your own', 'Añadir un indicador propio')}</button>
+    <label class="button open">{p('Open a theme.json', 'Abrir un theme.json')}<input type="file" accept=".json,application/json" data-open /></label>
+    <button type="button" class="quiet" data-clear>{p('Start again', 'Empezar de nuevo')}</button>
+  </div>
+  <div class="lab">
+    <div class="lab-main">
+      <figure class="lab-stage">
+        <svg data-stage tabindex="0" role="application" aria-label={p('The HUD. Click a part to choose it, drag it or use the arrows to move it.', 'El HUD. Pulsa una pieza para elegirla; arrástrala o usa las flechas para moverla.')}></svg>
+        <figcaption>{p('Web approximation. Click a part to choose it; drag it, or use the arrows, to move it.', 'Aproximación web. Pulsa una pieza para elegirla; arrástrala, o usa las flechas, para moverla.')}</figcaption>
+      </figure>
+      <h2 id="file">ui/theme.json</h2>
+      <label class="wide-box">
+        <span class="hidden-text">{p('The file of the theme', 'El archivo del tema')}</span>
+        <textarea class="field mono" data-json rows="16" spellcheck="false" autocomplete="off"></textarea>
+      </label>
+      <div class="acts">
+        <button type="button" class="button" data-save>{p('Save theme.json', 'Guardar theme.json')}</button>
+        <button type="button" class="quiet" data-copy>{p('Copy', 'Copiar')}</button>
+      </div>
+      <div class="tool-out" data-out aria-live="polite"></div>
+    </div>
+    <div class="lab-side">
+      <section>
+        <h2>{p('The part', 'La pieza')}</h2>
+        <div data-pane="part"></div>
+      </section>
+      <details class="lab-fold">
+        <summary>{p('Colours and sizes of the whole theme', 'Colores y tamaños de todo el tema')}</summary>
+        <div data-pane="tokens"></div>
+      </details>
+      <details class="lab-fold" open>
+        <summary>{p('The body and the day', 'El cuerpo y el día')}</summary>
+        <p class="faint small">{p('Move them to see every gauge at work. They are numbers of this page: no game is read.', 'Muévelos para ver trabajar cada indicador. Son números de esta página: no se lee ninguna partida.')}</p>
+        <div data-pane="values"></div>
+      </details>
+    </div>
+  </div>
+  <section class="read">
+    <h2>{p('From here to the game', 'De aquí al juego')}</h2>
+    <ol>
+      <li>{p('Save the file as ui/theme.json in the folder of your mod. ', 'Guarda el archivo como ui/theme.json en la carpeta de tu mod. ')}<code>utmark-mod create my_mod --template ui-theme</code>{p(' writes that folder.', ' escribe esa carpeta.')}</li>
+      <li>{p('Change my_mod in the id and in the name for the id of your mod, and give the name in i18n/en.json and i18n/es.json.', 'Cambia my_mod en el id y en el nombre por el id de tu mod, y da el nombre en i18n/en.json e i18n/es.json.')}</li>
+      <li><code>utmark-mod validate</code>{p(' loads it as the game does, and ', ' lo carga como lo hace el juego, y ')}<code>utmark-mod ui validate-layout</code>{p(' tries it on four screens.', ' lo prueba en cuatro pantallas.')}</li>
+      <li>{p('Look at it in the game: over snow, at night and with low health.', 'Míralo en el juego: sobre nieve, de noche y con poca salud.')}</li>
+    </ol>
+    <p>
+      <a href={page(lang, 'interface/components')}>{p('What each part takes', 'Qué admite cada pieza')}</a>{' · '}
+      <a href={page(lang, 'interface/bindings')}>{p('Every value a gauge can show', 'Todos los valores que puede mostrar un indicador')}</a>{' · '}
+      <a href={page(lang, 'tools/wheel')}>{p('Wheel builder', 'Constructor de ruedas')}</a>{' · '}
+      <a href={page(lang, 'tools/validator')}>{p('File checker', 'Comprobador de archivos')}</a>
+    </p>
+    <h2>{p('The game itself', 'El juego mismo')}</h2>
+    <Shot lang={lang} name={`interface-editor-${lang}`} alt={p('The interface editor of the game, with the HUD and the list of its parts.', 'El editor de interfaz del juego, con el HUD y la lista de sus piezas.')} caption={p('A capture of the game: its own interface editor, where a player moves the same parts.', 'Una captura del juego: su propio editor de interfaz, donde un jugador mueve las mismas piezas.')} />
+  </section>
+</Tool>
+<script>
+  import '../../../scripts/tools/interface-lab.ts';
+</script>

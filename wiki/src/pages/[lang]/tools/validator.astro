@@ -21,7 +21,7 @@ const p = (en: string, es: string): string => pick(lang, en, es);
   <div class="drop" data-drop>
     <label class="wide-box">
       <span class="hidden-text">{p('The text of a file', 'El texto de un archivo')}</span>
-      <textarea class="field mono" name="text" rows="14" spellcheck="false" autocomplete="off" placeholder={p('Paste here a pack.json, mod.json, lua.json, a file of data/ or i18n/, or a script. You can also drop files or a folder.', 'Pega aquí un pack.json, mod.json, lua.json, un archivo de data/ o i18n/, o un script. También puedes soltar archivos o una carpeta.')}></textarea>
+      <textarea class="field mono" name="text" rows="14" spellcheck="false" autocomplete="off" placeholder={p('Paste here a pack.json, mod.json, lua.json, a file of data/, i18n/ or ui/, or a script. You can also drop files or a folder.', 'Pega aquí un pack.json, mod.json, lua.json, un archivo de data/, i18n/ o ui/, o un script. También puedes soltar archivos o una carpeta.')}></textarea>
     </label>
     <div class="tool-bar">
       <label>
@@ -32,6 +32,8 @@ const p = (en: string, es: string): string => pick(lang, en, es);
           <option value="mod.json">mod.json</option>
           <option value="lua.json">lua.json</option>
           <option value="data/things.json">data/*.json</option>
+          <option value="ui/theme.json">ui/theme.json</option>
+          <option value="ui/wheels.json">ui/wheels.json</option>
           <option value="i18n/en.json">i18n/en.json</option>
           <option value="i18n/es.json">i18n/es.json</option>
           <option value="scripts/main.lua">scripts/*.lua</option>
@@ -47,7 +49,7 @@ const p = (en: string, es: string): string => pick(lang, en, es);
   <section class="read">
     <h2>{p('What it does not do', 'Lo que no hace')}</h2>
     <p>
-      {p('This page looks at how files are written: JSON, required fields, types, limits, ids, texts, dependencies and the names that scripts use. It does not run scripts, look at pictures or models, or know the mods that yours depends on.', 'Esta página mira cómo están escritos los archivos: JSON, campos obligatorios, tipos, límites, ids, textos, dependencias y los nombres que usan los scripts. No ejecuta scripts, no mira imágenes ni modelos y no conoce los mods de los que depende el tuyo.')}
+      {p('This page looks at how files are written: JSON, required fields, types, limits, ids, texts, dependencies, the names that scripts use, and the fields of a theme and of the wheels. It does not run scripts, look at pictures or models, or know the mods that yours depends on.', 'Esta página mira cómo están escritos los archivos: JSON, campos obligatorios, tipos, límites, ids, textos, dependencias, los nombres que usan los scripts y los campos de un tema y de las ruedas. No ejecuta scripts, no mira imágenes ni modelos y no conoce los mods de los que depende el tuyo.')}
     </p>
     <p>
       {p('Before you play with a mod or publish it, pass', 'Antes de jugar con un mod o publicarlo, pásale')}{' '}<code>utmark-mod validate</code>{p(', which loads it as the game does, and then', ', que lo carga como lo hace el juego, y después')}{' '}<code>utmark-mod test</code>.{' '}<a href={page(lang, 'getting-started/work-cycle')}>{p('The whole cycle of work', 'El ciclo de trabajo completo')}</a>

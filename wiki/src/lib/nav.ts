@@ -70,6 +70,8 @@ export const PAGES = {
     ['tools/record', 'Record editor', 'Editor de registros'],
     ['tools/validator', 'File checker', 'Comprobador de archivos'],
     ['tools/patch', 'Patch maker', 'Generador de parches'],
+    ['tools/interface', 'Interface workshop', 'Taller de interfaz'],
+    ['tools/wheel', 'Wheel builder', 'Constructor de ruedas'],
     ['tools/content', 'Content explorer for Lua', 'Explorador de contenido para Lua'],
   ],
   publish: [

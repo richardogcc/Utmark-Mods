@@ -42,6 +42,8 @@ export interface Rules {
   events: Record<string, string>;
   permissions: { id: string; text: string }[];
   categories: { id: string; text: string }[];
+  /** The schemas of ui/theme.json and ui/wheels.json, as the game writes them. */
+  ui: { theme: object; wheels: object };
 }
 export interface Problem {
   /** «no» stops the game from loading the pack; «look» deserves a look. */

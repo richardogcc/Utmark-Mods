@@ -53,7 +53,10 @@ test('a small mod has nothing to say but its missing mod.json', () => {
 });
 test('an interface theme has its places, and its JSON is read', () => {
   const theme = (file: string, text = '{ "schema": 1 }'): Files => base().set(file, text);
-  for (const file of ['ui/theme.json', 'ui/components/health.json', 'ui/images/plank.png']) assert.equal(problems(theme(file)).length, 1, file);
+  for (const file of ['ui/components/health.json', 'ui/images/plank.png']) assert.equal(problems(theme(file)).length, 1, file);
+  // The theme itself is read against its schema: one that says who it is has nothing more said of it.
+  has(theme('ui/theme.json'), 'ui/theme.json', 1, /"id" is missing/);
+  assert.equal(problems(theme('ui/theme.json', '{ "schema": 1, "id": "my_mod:theme", "name": "my_mod:theme.name", "extends": "core:classic" }')).length, 1);
   for (const file of ['ui/menu.rml', 'ui/style.rcss', 'ui/images/plank.svg', 'ui/images/deep/plank.png']) has(theme(file), file, undefined, /cannot have this file/);
   has(theme('ui/theme.json', '{\n  "schema": 1,\n}'), 'ui/theme.json', 3, /comma after the last/);
 });

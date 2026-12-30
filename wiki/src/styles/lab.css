@@ -1,0 +1,194 @@
+/* The playground of the interface: a stage that stays in sight and the values beside it. */
+.lab {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 23rem;
+  gap: var(--s6);
+  align-items: start;
+}
+.lab-main {
+  min-width: 0;
+}
+.lab-stage {
+  position: sticky;
+  top: calc(var(--head) + var(--s2));
+  z-index: 2;
+  margin: 0 0 var(--s5);
+  padding-bottom: var(--s2);
+  background: var(--ground);
+}
+.lab-stage svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--rule-gold);
+  touch-action: none;
+  user-select: none;
+  cursor: default;
+  font-family: var(--sans);
+}
+.lab-stage svg:focus-visible {
+  outline: 2px solid var(--gold-bright);
+  outline-offset: 2px;
+}
+.lab-stage [data-part] {
+  cursor: grab;
+}
+.lab-stage figcaption,
+.wheel-stage figcaption {
+  margin-top: var(--s2);
+  font: 400 var(--t-xs) / 1.4 var(--sans);
+  color: var(--ink-faint);
+}
+.lab-main textarea {
+  width: 100%;
+  font-size: var(--t-xs);
+}
+.lab-side {
+  font: 400 var(--t-s) / 1.35 var(--sans);
+}
+.lab-side h2 {
+  margin-top: 0;
+}
+.lab-side h3 {
+  margin: var(--s5) 0 var(--s2);
+}
+.lab-head select {
+  width: 100%;
+}
+.lab-head p {
+  margin: var(--s2) 0 0;
+}
+.lab-group,
+.lab-fold {
+  margin-top: var(--s4);
+  border-top: 1px solid var(--rule-gold);
+}
+.lab-group > summary,
+.lab-fold > summary {
+  padding-block: var(--s3);
+  font-family: var(--title);
+  color: var(--ink-title);
+  cursor: pointer;
+}
+.lab-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto 8.5rem 1.6rem;
+  gap: var(--s2);
+  align-items: center;
+  min-height: 2.4rem;
+  padding-block: 0.15rem;
+}
+.lab-row label {
+  grid-column: 1;
+  color: var(--ink-soft);
+}
+.lab-row.said label {
+  color: var(--gold-bright);
+}
+.lab-row > :is(input, select):not(.lab-swatch) {
+  grid-column: 3;
+  width: 100%;
+  min-width: 0;
+}
+.lab-row > input[type='checkbox'] {
+  justify-self: start;
+  width: 1.1rem;
+}
+.lab-swatch {
+  grid-column: 2;
+  width: 2rem;
+  height: 2rem;
+  padding: 0;
+  border: 1px solid var(--rule-gold);
+  background: none;
+  cursor: pointer;
+}
+.lab-forget {
+  grid-column: 4;
+  min-width: 0;
+  padding: 0;
+  line-height: 1.6rem;
+}
+.lab-row [aria-invalid='true'] {
+  border-color: var(--ember);
+}
+.lab-slide {
+  display: grid;
+  grid-template-columns: 8.5rem minmax(0, 1fr) 3.2rem;
+  gap: var(--s2);
+  align-items: center;
+  min-height: 2.2rem;
+}
+.lab-slide span {
+  color: var(--ink-soft);
+}
+.lab-slide output {
+  text-align: right;
+}
+.lab-slide input {
+  width: 100%;
+  accent-color: var(--gold);
+}
+.lab-ticks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s2) var(--s5);
+}
+.lab-values th small {
+  display: block;
+  font-weight: 400;
+  color: var(--ink-faint);
+}
+.lab-values td.warn {
+  color: var(--ember);
+}
+.wheel-stage {
+  margin: 0 0 var(--s5);
+}
+.wheel-stage svg {
+  display: block;
+  width: 100%;
+  max-width: 34rem;
+  height: auto;
+  margin-inline: auto;
+  font-family: var(--sans);
+}
+.wheel-stage [data-sector] {
+  cursor: pointer;
+}
+.sector-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.sector-list li {
+  display: grid;
+  grid-template-columns: 1.6rem minmax(0, 1fr) auto;
+  gap: var(--s2);
+  align-items: center;
+  margin: 0;
+  padding-block: 0.2rem;
+  border-bottom: 1px solid var(--rule);
+}
+.sector-list li[aria-current='true'] {
+  background: var(--select);
+}
+.sector-list .acts {
+  margin: 0;
+  gap: 0.2rem;
+}
+@media (max-width: 1100px) {
+  .lab {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 700px) {
+  .lab-stage {
+    position: static;
+  }
+}
+/* Every value at once is a long table: it keeps to a window of its own. */
+.lab-side .scroll:has(.lab-values) {
+  max-height: 26rem;
+  overflow-y: auto;
+}

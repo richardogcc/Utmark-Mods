@@ -19,6 +19,8 @@ function guess(text: string): string {
     const v = readJson(text, lang).value;
     if (!isTable(v)) return PAGE.data as string;
     if (v.affects || (v.api && v.version)) return 'pack.json';
+    if (Array.isArray(v.wheels)) return 'ui/wheels.json';
+    if (v.schema && (v.tokens || v.components || v.screens || v.extends)) return 'ui/theme.json';
     if (v.entries || v.scope) return 'lua.json';
     if (v.format || v.summary) return 'mod.json';
     const all = Object.values(v);

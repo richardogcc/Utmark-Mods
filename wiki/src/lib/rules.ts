@@ -1,6 +1,7 @@
 // What the tools of the browser are told about the game: the fields of every kind, the known ids and the functions.
 import { type Rules } from './check/types.ts';
 import { type Both, type Lang, engine, entries, fieldDoc, kindOf, kinds, lua, meta, name, picture, read } from './data.ts';
+import { ui } from './interface.ts';
 import { fileOf, kindUrl } from './routes.ts';
 
 const categories = read<Record<string, Both>>('editorial/mod-categories.json');
@@ -23,4 +24,5 @@ export const rules = (l: Lang): Rules => ({
   events: Object.fromEntries(engine.events.map((e) => [e.name, e.side])),
   permissions: lua.permissions.map((p) => ({ id: p.id, text: p[l] })),
   categories: Object.entries(categories).map(([id, t]) => ({ id, text: t[l] })),
+  ui: { theme: ui.schemas.theme, wheels: ui.schemas.wheels },
 });
