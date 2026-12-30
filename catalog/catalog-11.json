@@ -1,6 +1,6 @@
 {
    "schema": 3,
-   "serial": 8,
+   "serial": 11,
    "made": "2026-12-30",
    "expires": "2027-03-30",
    "mods": [
@@ -13,13 +13,13 @@
          "about": {
             "en": {
                "path": "mods/clear_ui/README.md",
-               "sha256": "bda3a95a2cb9237b1478a480ea878243d005445b904c5890b429aeee8676f351",
-               "size": 1154
+               "sha256": "008916044768c730c84123d18d31f4266a4188a8159e630470ef25c42ae1c073",
+               "size": 1233
             },
             "es": {
                "path": "mods/clear_ui/README.es.md",
-               "sha256": "3b8bf6b060034de293cd19fded620a8d09ed0052bb0f99ec6347f143104d33ca",
-               "size": 1224
+               "sha256": "d415534a95f05f6a247cc6a95fc9affa25f006bd1842861cd3f25743708dfce6",
+               "size": 1314
             }
          },
          "icon": {
@@ -118,13 +118,13 @@
          "about": {
             "en": {
                "path": "mods/compact_ui/README.md",
-               "sha256": "9d05c53c0adacf4f8fd86fa2c430eeda468bb26c8f55cd1ab4e07bba7987e45e",
-               "size": 922
+               "sha256": "50b8a7fee763e3a91edafea9b7b4de569f1c7853a8da9968a1b31de50038929e",
+               "size": 1036
             },
             "es": {
                "path": "mods/compact_ui/README.es.md",
-               "sha256": "1b09c07f752754d08913c412f6801e2956553e88149979ac1bd05c58778feac4",
-               "size": 970
+               "sha256": "79c4c21d460f07697142bb6ba3566aaddf3b629bef3c1afa4b0fa83694043f56",
+               "size": 1084
             }
          },
          "icon": {
@@ -331,13 +331,13 @@
          "about": {
             "en": {
                "path": "mods/immersive_ui/README.md",
-               "sha256": "e20d3843756e98ea858fb9c7bae46dda3ef6a6d07fa823390903c8c268246268",
-               "size": 1083
+               "sha256": "b498fa9f31dd19e8d3e9c80816ccfb626e580cfc9c891177efcad9d2e19b92a8",
+               "size": 1191
             },
             "es": {
                "path": "mods/immersive_ui/README.es.md",
-               "sha256": "bc8b028702a6077794606aea7a6aa16696f6bd6e1b1c36eae0771bc761b9f537",
-               "size": 1127
+               "sha256": "d466949ef90f992898a6c5b382c05663c04d2f113a5da6fa86b80f3d1de94a77",
+               "size": 1238
             }
          },
          "icon": {
@@ -436,13 +436,13 @@
          "about": {
             "en": {
                "path": "mods/minimal_ui/README.md",
-               "sha256": "c6cf8bf2edd2db1ef753e3bad8168852de1f010c9095b6691856730b1dab496d",
-               "size": 992
+               "sha256": "1828066804f87f50fbdf34012d3e358a01eec15b1a7a92e994f1a31696e60325",
+               "size": 1082
             },
             "es": {
                "path": "mods/minimal_ui/README.es.md",
-               "sha256": "9e4f377d5729c2144b136228fddee4129492d710cdc95840cd45da8a9ac9e8ae",
-               "size": 1031
+               "sha256": "9833dd9ea518bbecb06873ee8ae56c7669886d57a827029877ea79440c648293",
+               "size": 1129
             }
          },
          "icon": {
@@ -525,6 +525,111 @@
       "media/cover.jpg",
       "media/combat.jpg",
       "media/critical.jpg"
+   ],
+   "changes": []
+}
+
+            }
+         ]
+      },
+      {
+         "id": "nordic_calendar",
+         "official": true,
+         "featured": false,
+         "source": "mods/nordic_calendar",
+         "contributors": [],
+         "about": {
+            "en": {
+               "path": "mods/nordic_calendar/README.md",
+               "sha256": "0d5caddccab059e4c1f3205873507de3284ee5592b9a14c2aa7140bd0527a105",
+               "size": 1365
+            },
+            "es": {
+               "path": "mods/nordic_calendar/README.es.md",
+               "sha256": "96531677f90d28071b14cf248833594c6a9e3eb0b32810e8fa0c72ea2e8f121e",
+               "size": 1415
+            }
+         },
+         "icon": {
+            "path": "mods/nordic_calendar/media/icon.png",
+            "sha256": "e9a81a60648ea17fda9df779fcfd13b29413933e49a61d904de73bf44ae7c301",
+            "size": 64730
+         },
+         "cover": {
+            "path": "mods/nordic_calendar/media/cover.jpg",
+            "sha256": "59e1304dc3d34cf802a1dccf969157f89b1618de9a47a1dec1d7b3a7fff16928",
+            "size": 139979
+         },
+         "gallery": [
+            {
+               "path": "mods/nordic_calendar/media/cover.jpg",
+               "sha256": "59e1304dc3d34cf802a1dccf969157f89b1618de9a47a1dec1d7b3a7fff16928",
+               "size": 139979
+            },
+            {
+               "path": "mods/nordic_calendar/media/festival.jpg",
+               "sha256": "51ee8f7bc5d9bbf22c36dbd757c1494ceaffff40577f080397be870e74ddcc57",
+               "size": 214807
+            },
+            {
+               "path": "mods/nordic_calendar/media/runic.jpg",
+               "sha256": "494f46a121b5e168424620339a8ac9d13797cc88d964207b382f62a3ad7fc8f7",
+               "size": 222020
+            }
+         ],
+         "releases": [
+            {
+               "version": "1.0.0",
+               "date": "2026-12-30",
+               "channel": "stable",
+               "withdrawn": "",
+               "withdrawn_es": "",
+               "revoked": false,
+               "file": "nordic_calendar.utmod",
+               "size": 885084,
+               "sha256": "79ec0fe96cfb332650171e7f94c1df4fa34834782d481145be75da419a0818da",
+               "content": "b6c32688996d858c66ab2e79b6b4f8690e9c1e862c6a7c10d6d497f6a1621fa8",
+               "unpacked": 913804,
+               "script": {
+                  "scope": "",
+                  "api": "",
+                  "first_game": "",
+                  "permissions": [],
+                  "memory": 0,
+                  "triangles": 0
+               },
+               "pack": {"id":"nordic_calendar","version":"1.0.0","api":1,"affects":["presentation"],"dependencies":{"core":"^0.1.0"},"after":[],"before":[],"conflicts":[],"overrides":[]},
+               "mod": {
+   "format": 1,
+   "name": {
+      "en": "Nordic Calendar",
+      "es": "Calendario nórdico"
+   },
+   "summary": {},
+   "description": {
+      "en": "The year on a carved staff, like the wooden calendars of the North: one face for the light half and one for the dark, and a sign cut for every season and festival.",
+      "es": "El año en una vara tallada, como los calendarios de madera del norte: una cara para la mitad clara y otra para la oscura, y un signo grabado para cada estación y cada fiesta."
+   },
+   "features": {},
+   "author": "Utmark",
+   "category": "interface",
+   "tags": [
+      "interface",
+      "theme",
+      "calendar"
+   ],
+   "gameVersion": ">=0.2.0",
+   "multiplayer": "optional",
+   "optional": {},
+   "permissions": [],
+   "license": "CC0-1.0",
+   "links": {},
+   "icon": "media/icon.png",
+   "cover": "media/cover.jpg",
+   "gallery": [
+      "media/cover.jpg",
+      "media/festival.jpg",
+      "media/runic.jpg"
    ],
    "changes": []
 }
@@ -714,6 +819,187 @@
       "media/fog.jpg",
       "media/night.jpg",
       "media/woods.jpg"
+   ],
+   "changes": []
+}
+
+            }
+         ]
+      },
+      {
+         "id": "runic_interface",
+         "official": true,
+         "featured": false,
+         "source": "mods/runic_interface",
+         "contributors": [],
+         "about": {
+            "en": {
+               "path": "mods/runic_interface/README.md",
+               "sha256": "1fa9c4db536129e4a1ec6b405db9edfd7cd87de18ac7004caceb7eaa5cff8481",
+               "size": 1086
+            },
+            "es": {
+               "path": "mods/runic_interface/README.es.md",
+               "sha256": "69f64cd96e88a9536a91928d6226dbfb3bd956bbe5a6cb2297ed949d8e6602d6",
+               "size": 1170
+            }
+         },
+         "icon": {
+            "path": "mods/runic_interface/media/icon.png",
+            "sha256": "13eb017b6ef2edb141e54f52056b94f7b77dc7cad5a7df5fa2f2844c52399497",
+            "size": 132578
+         },
+         "cover": {
+            "path": "mods/runic_interface/media/cover.jpg",
+            "sha256": "2ae06268190e864ab941da7200c2f37b84bfbc35df050183dea58c69106d7d41",
+            "size": 87466
+         },
+         "gallery": [
+            {
+               "path": "mods/runic_interface/media/cover.jpg",
+               "sha256": "2ae06268190e864ab941da7200c2f37b84bfbc35df050183dea58c69106d7d41",
+               "size": 87466
+            },
+            {
+               "path": "mods/runic_interface/media/combat.jpg",
+               "sha256": "ad6498e23c79e0931e0b091b7d761fe927f9d4f6f74d3371e3e247d3894bd658",
+               "size": 241795
+            },
+            {
+               "path": "mods/runic_interface/media/critical.jpg",
+               "sha256": "514441db2a0f045a771bcac061aa987472385e6f50336d5f62813c7ae3ffc17b",
+               "size": 241833
+            },
+            {
+               "path": "mods/runic_interface/media/menus.jpg",
+               "sha256": "6bb60ebd46feefc4666c364d87d2ac1a7de726d2dfeaf92dd43cc6dd4db2d0c9",
+               "size": 231674
+            }
+         ],
+         "releases": [
+            {
+               "version": "1.1.0",
+               "date": "2026-12-30",
+               "channel": "stable",
+               "withdrawn": "",
+               "withdrawn_es": "",
+               "revoked": false,
+               "file": "runic_interface.utmod",
+               "size": 954239,
+               "sha256": "abdaf8bf54a360b98be9f3af9e837e11e0dd24a8ed899317a20a8a1f6ad0bdc1",
+               "content": "71bd7071ebd040fe4f6172d7e47b75c09898e211ce39515a5ab18f70d130c093",
+               "unpacked": 1161294,
+               "script": {
+                  "scope": "",
+                  "api": "",
+                  "first_game": "",
+                  "permissions": [],
+                  "memory": 0,
+                  "triangles": 0
+               },
+               "pack": {"id":"runic_interface","version":"1.1.0","api":1,"affects":["presentation"],"dependencies":{"core":"^0.1.0"},"after":[],"before":[],"conflicts":[],"overrides":[]},
+               "mod": {
+   "format": 1,
+   "name": {
+      "en": "Runic Interface",
+      "es": "Interfaz rúnica"
+   },
+   "summary": {},
+   "description": {
+      "en": "Discs of carved stone rimmed with old bronze, ivory letters and dark wood. Your strength is read around a ring of runes.",
+      "es": "Discos de piedra tallada con cerco de bronce viejo, letras de marfil y madera oscura. Tu fuerza se lee en torno a un anillo de runas."
+   },
+   "features": {},
+   "author": "Utmark",
+   "category": "interface",
+   "tags": [
+      "interface",
+      "theme",
+      "runes"
+   ],
+   "gameVersion": ">=0.2.0",
+   "multiplayer": "optional",
+   "optional": {},
+   "permissions": [],
+   "license": "CC0-1.0",
+   "links": {},
+   "icon": "media/icon.png",
+   "cover": "media/cover.jpg",
+   "gallery": [
+      "media/cover.jpg",
+      "media/combat.jpg",
+      "media/critical.jpg",
+      "media/menus.jpg"
+   ],
+   "changes": [
+      {
+         "version": "1.1.0",
+         "date": "2026-12-30",
+         "text": {
+            "en": [
+               "The menus and full screens are now slabs of slate with bronze, their titles in uncial letters, and the calendar has its own colours. It needs Utmark 0.2.0-alpha.34."
+            ],
+            "es": [
+               "Los menús y las pantallas completas son ahora losas de pizarra con bronce, con títulos en letra uncial, y el calendario tiene sus propios colores. Necesita Utmark 0.2.0-alpha.34."
+            ]
+         }
+      }
+   ]
+}
+
+            },
+            {
+               "version": "1.0.0",
+               "date": "2026-12-30",
+               "channel": "stable",
+               "withdrawn": "",
+               "withdrawn_es": "",
+               "revoked": false,
+               "file": "runic_interface.utmod",
+               "size": 738846,
+               "sha256": "967836bfb83dfd66dcd9faa023a50d2ea1022fa1c3c7afb3a666a98a1679e7aa",
+               "content": "5228b58bad663a3fbda4d92ee5e7500d83490c7ffb5e013fc5a48b97d1cf5aba",
+               "unpacked": 928278,
+               "script": {
+                  "scope": "",
+                  "api": "",
+                  "first_game": "",
+                  "permissions": [],
+                  "memory": 0,
+                  "triangles": 0
+               },
+               "pack": {"id":"runic_interface","version":"1.0.0","api":1,"affects":["presentation"],"dependencies":{"core":"^0.1.0"},"after":[],"before":[],"conflicts":[],"overrides":[]},
+               "mod": {
+   "format": 1,
+   "name": {
+      "en": "Runic Interface",
+      "es": "Interfaz rúnica"
+   },
+   "summary": {},
+   "description": {
+      "en": "Discs of carved stone rimmed with old bronze, ivory letters and dark wood. Your strength is read around a ring of runes.",
+      "es": "Discos de piedra tallada con cerco de bronce viejo, letras de marfil y madera oscura. Tu fuerza se lee en torno a un anillo de runas."
+   },
+   "features": {},
+   "author": "Utmark",
+   "category": "interface",
+   "tags": [
+      "interface",
+      "theme",
+      "runes"
+   ],
+   "gameVersion": ">=0.2.0",
+   "multiplayer": "optional",
+   "optional": {},
+   "permissions": [],
+   "license": "CC0-1.0",
+   "links": {},
+   "icon": "media/icon.png",
+   "cover": "media/cover.jpg",
+   "gallery": [
+      "media/cover.jpg",
+      "media/combat.jpg",
+      "media/critical.jpg"
    ],
    "changes": []
 }
