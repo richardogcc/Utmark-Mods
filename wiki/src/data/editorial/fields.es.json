@@ -196,7 +196,7 @@
   "season_times": "{objeto que da: {ID de estación: veces, de 0 a 4}}. Lo que falta da una vez",
   "regrow_days": "días hasta que vuelve lo recolectado (0: nunca)",
   "stands_in": "estaciones en las que está. Vacío es todo el año",
-  "overlay": "1: tirada superpuesta antigua. 2: tirada aparte para los huecos pequeños que siguen vacíos",
+  "overlay": "Con 1 se usa el reparto antiguo. Con 2 se aprovechan huecos pequeños libres. Con 3 se intenta después por orden de wave.",
   "look": "el tipo de malla del cliente (solo presentación)",
   "canopy_radius_mm": "hasta dónde llega la copa de un árbol con tamaño 1 (0: un cuarto de su altura)",
   "canopy_start_mm": "altura a la que empieza su follaje con tamaño 1 (0: desde el suelo)",
@@ -205,7 +205,23 @@
   "village_core": "si puede quedar en el patio de una aldea; auto: solo con el tronco despejado",
   "village_keep_milli": "cuántos de ellos conserva una aldea entre sus casas, de cada mil",
   "keeps_plant": "al recogerla se lleva lo que da y la planta sigue en pie; vuelve a dar pasados sus días",
-  "wave": "con overlay 3: las de número menor se sortean antes; una especie añadida después lleva un número mayor"
+  "wave": "con overlay 3: las de número menor se sortean antes; una especie añadida después lleva un número mayor",
+  "canopy_min_milli": "Cobertura mínima de copas sobre la colonia en milésimas.",
+  "canopy_max_milli": "Cobertura máxima de copas en milésimas. Los valores bajos favorecen los claros.",
+  "exposure_min_milli": "Exposición mínima al viento. −1000 corresponde a una hondonada protegida.",
+  "exposure_max_milli": "Exposición máxima al viento. 1000 corresponde a una cresta expuesta.",
+  "warmth_min_milli": "Calidez mínima del clima. Va de 0 en las zonas frías a 1000 en las templadas.",
+  "warmth_max_milli": "Calidez máxima del clima en milésimas.",
+  "damp_min_milli": "Humedad climática mínima en milésimas, independiente de la lluvia reciente.",
+  "damp_max_milli": "Humedad climática máxima en milésimas.",
+  "biomes": "Peso de cada bioma entre 0 y 3000. Los omitidos valen 1000. Un objeto vacío usa los pesos del juego.",
+  "colony_per_cell_milli": "Intentos por celda de 16 m a densidad normal, en milésimas. 1000 intenta una colonia por celda. 0 las desactiva.",
+  "colony_size_min": "Número mínimo de ejemplares que se intentan colocar en una colonia.",
+  "colony_size_max": "Número máximo de ejemplares que se intentan colocar. El terreno puede admitir menos.",
+  "colony_spread_mm": "Distancia máxima en milímetros al centro de la colonia.",
+  "colony_near": "Hasta ocho identificadores de core:flora o tipos de soporte de la misma celda (tree, shrub, rock o driftwood).",
+  "colony_near_mm": "Radio en milímetros en el que se busca el centro de la colonia alrededor del soporte.",
+  "colony_on_host": "La colonia crece sobre el soporte y desaparece al retirarlo. Requiere colony_near."
  },
  "food": {
   "item": "el objeto que se come",
@@ -677,7 +693,7 @@
   "partner_clip": "con together: la animación de quien acepta, en el mismo archivo e igual de larga (sin ella: la misma)"
  },
  "plant_look": {
-  "habit": "porte: mat, un cojín bajo; bush, tallos leñosos que se ramifican; cane, tallos largos en arco; herb, tallos erguidos desde el suelo; rosette, hojas en el suelo y un tallo desnudo; creeper, estolones por el suelo; tuft, hojas estrechas en macolla; cap, una seta",
+  "habit": "Porte de la planta. mat forma una mata baja, bush un arbusto, cane una vara arqueada, herb tallos erguidos, rosette una roseta, creeper estolones y tuft una macolla. Usa cap para hongos, litter para restos del suelo y cushion para cojines de musgo o líquenes.",
   "variants": "cuántas formas distintas se construyen",
   "stems": "tallos, cañas o varas de una planta crecida",
   "patch": "cuántas plantas crecen juntas donde sale la especie: una mancha, como vienen las matas bajas y las flores de pradera",
@@ -712,6 +728,10 @@
   "fruit_in": "estaciones del fruto maduro, para una especie que no conserva la planta al recogerla",
   "bears_at": "dónde van las flores y el fruto: tips, en las puntas; along, a lo largo; top, arriba; low, abajo",
   "winter": "evergreen: como en verano; bare: solo tallos; brown: quedan las hojas secas (una especie que desaparece en invierno lo dice en su `stands_in`)",
-  "winter_in": "estaciones del estado de invierno"
+  "winter_in": "estaciones del estado de invierno",
+  "cap": "Forma del sombrero. dome es convexo, flat plano, funnel un embudo y shelf una repisa sin pie.",
+  "cap_spots": "Número de motas del color de la flor en el sombrero.",
+  "piece": "Cada pieza de litter puede ser una piña (cone), ramita (twig), hoja (leaf), concha (shell), guijarro (pebble) o alga varada (wrack).",
+  "piece_size_mm": "Longitud de cada pieza en milímetros."
  }
 }

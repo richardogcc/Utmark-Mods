@@ -230,13 +230,13 @@
    "one": "Plant or stone",
    "many": "Plants and stones",
    "intro": "Everything the world grows or scatters: trees, bushes, plants, rocks, ore and driftwood, with where it appears and what it yields.",
-   "make": "New plants need new terrain: they only appear where the world is generated with your pack."
+   "make": "For a colony, choose the small layer. Set density_milli to 0 and colony_per_cell_milli to 1000 to try one group per 16 m cell at normal density. Set colony_near to [\"core:birch\"] to grow near birches in that cell. Add colony_on_host only for growth that should disappear with its host."
   },
   "es": {
    "one": "Planta o piedra",
    "many": "Plantas y piedras",
    "intro": "Todo lo que el mundo hace crecer o esparce: árboles, arbustos, plantas, rocas, vetas y madera de deriva, con el lugar donde aparece y lo que da.",
-   "make": "Las plantas nuevas necesitan terreno nuevo: solo aparecen donde el mundo se genera con tu paquete."
+   "make": "Para crear una colonia, elige la capa small. Con density_milli a 0 y colony_per_cell_milli a 1000 se intenta un grupo por celda de 16 m a densidad normal. Usa [\"core:birch\"] en colony_near para que crezca junto a los abedules de esa celda. Activa colony_on_host solo si debe desaparecer al retirar el soporte."
   }
  },
  "core:fauna": {

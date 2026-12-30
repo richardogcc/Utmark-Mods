@@ -24,7 +24,11 @@
   "slope_max_milli": "steepest ground, as tan x 1000",
   "moisture_max_milli": "wettest ground, normalised drainage x 1000",
   "scale_min_milli": "the smallest it grows, thousandths of the usual size",
-  "scale_max_milli": "the largest it grows, thousandths of the usual size"
+  "scale_max_milli": "the largest it grows, thousandths of the usual size",
+  "exposure_max_milli": "Highest wind exposure the species tolerates, up to 1000 on an exposed ridge.",
+  "warmth_max_milli": "Upper climate warmth limit in thousandths.",
+  "damp_max_milli": "Upper climate dampness limit in thousandths, independent of recent rain.",
+  "colony_size_max": "Most plants attempted per colony. The ground may admit fewer."
  },
  "notice_kind": {
   "look": "plain, or runic with its signs",

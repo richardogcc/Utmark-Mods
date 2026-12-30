@@ -82,6 +82,7 @@ const rules: readonly (readonly [kind: string, path: string, phrase: Phrase])[] 
   ['flora', 'season_times', p('other', 'Changes what is gathered from', 'Cambia lo que se recoge de')],
   ['flora', 'stands_in', p('other', 'Seen then', 'Se ve entonces')],
   ['fauna', 'season_yields', p('other', 'Changes what is taken from', 'Cambia lo que se saca de')],
+  ['flora', 'colony_near', p('other', 'Nearby or attached colonies', 'Colonias que crecen cerca o sobre este soporte')],
   ['flora', 'look', p('other', 'Drawn like this', 'Se dibuja así')],
   ['plant_look', 'flower_in', p('other', 'In flower then', 'En flor entonces')],
   ['plant_look', 'unripe_in', p('other', 'With green fruit then', 'Con fruto verde entonces')],
