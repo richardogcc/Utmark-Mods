@@ -1,6 +1,11 @@
 [
   {
     "date": "2026-12-30", "to": "mods/runic-interface",
+    "en": { "title": "Themes reach the menus and the calendar", "text": "From Utmark 0.2.0-alpha.34 a theme also dresses the full screens, and the calendar can be drawn in six ways. Nordic Calendar is a whole theme in 39 lines." },
+    "es": { "title": "Los temas llegan a los menús y al calendario", "text": "Desde Utmark 0.2.0-alpha.34 un tema viste también las pantallas completas, y el calendario se puede dibujar de seis maneras. Calendario nórdico es un tema entero en 39 líneas." }
+  },
+  {
+    "date": "2026-12-30", "to": "mods/runic-interface",
     "en": { "title": "Interface themes", "text": "From Utmark 0.2.0-alpha.33 a mod can change the whole HUD with data alone: gauges, places, colours, grounds and when each thing shows. Five official themes to copy from." },
     "es": { "title": "Temas de interfaz", "text": "Desde Utmark 0.2.0-alpha.33 un mod puede cambiar toda la interfaz de juego solo con datos: indicadores, sitios, colores, fondos y cuándo aparece cada cosa. Hay cinco temas oficiales de los que copiar." }
   },

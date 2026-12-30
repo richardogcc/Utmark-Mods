@@ -1,7 +1,7 @@
 ---
 title: "Runic Interface"
 short: "Runic Interface"
-text: "An official interface theme, read part by part: how a mod changes the HUD with data alone, and every field you can use."
+text: "An official interface theme, read part by part: how a mod changes the HUD, the menus and the calendar with data alone, and every field you can use."
 alt: "The HUD with vitals in carved rings and the hotbar on a plank"
 order: 3
 mod: runic_interface
@@ -10,7 +10,7 @@ picture: mod-runic-interface-cover
 
 An interface theme is **data**: one JSON file and, if you like, some pictures. No script, no permission, no web page inside the game. The game reads the file, checks it and does the drawing itself. That is why a theme cannot break a world or play for anybody.
 
-It needs Utmark 0.2.0-alpha.33 and Launcher 1.10.0.
+It needs Utmark 0.2.0-alpha.34 and Launcher 1.11.0. A theme that leaves `screens` out also works from 0.2.0-alpha.33.
 
 ## Begin one
 
@@ -35,7 +35,7 @@ All there are: `color.text`, `color.text.dim`, `color.accent`, `color.highlight`
 
 ## The rings
 
-<File of="mods/runic_interface" path="ui/theme.json" lines="24-28" mark="24" />
+<File of="mods/runic_interface" path="ui/theme.json" lines="28-32" mark="28" />
 
 Each vital is taken out of its row and given a `type`, an `anchor`, an `offset` and a `size`. The offset goes from the anchor, right and down: at the bottom the y is negative. The ground of each ring is a picture of the mod.
 
@@ -43,9 +43,38 @@ Each vital is taken out of its row and given a `type`, an `anchor`, an `offset` 
 
 ## Wood and stone
 
-<File of="mods/runic_interface" path="ui/theme.json" lines="29-33" />
+<File of="mods/runic_interface" path="ui/theme.json" lines="33-37" />
 
 `panel` puts a ground under a part: one of the game's (`charcoal`, `slate`, `wood`, `stone`, `iron`, `brass`, `colour`) or an image in `ui/images`. It stretches with the part, so keep the pattern plain.
+
+## The menus and full screens
+
+<File of="mods/runic_interface" path="ui/theme.json" lines="22-25" mark="23" />
+
+`core:screen` speaks of all of them at once. For a single one, add its name: `.menu`, `.pause`, `.settings`, `.games`, `.loading`, `.death`, `.inventory`, `.build`, `.progression`, `.journal`, `.market`, `.map`, `.help`, `.year`, `.gestures`, `.tafl`, `.chat`, `.players` or `.prompts`.
+
+- `colours`: `ground`, `line`, `text`, `dim`, `accent`, `highlight`, `good`, `warning`, `danger`. If a text could not be read on its ground, the game moves its colour until it can.
+- `fonts`: `text` and `title`, each `sans`, `small_caps` or `uncial`.
+- `panel`: `material`, `colour`, `radius` (0 to 32) and `border` (0 to 6).
+- `anchor`, `offset` and `scale` (0.6 to 1.4) only in `.year` and `.gestures`, which lie over the game.
+
+What asks for trust, a permission or a deletion takes nothing from a theme.
+
+With many screens, write each in a file of its own in `ui/screens/`, up to 64.
+
+## The calendar
+
+A theme changes how the year is drawn, never its days, seasons or festivals. This is the whole of [Nordic Calendar](https://github.com/richardogcc/Utmark-Mods/tree/main/mods/nordic_calendar):
+
+<File of="mods/nordic_calendar" path="ui/theme.json" mark="5,20" />
+
+- Line 5: `"scope": "partial"` puts it on top of whichever theme the player wears.
+- Line 20: `layout` is `wheel`, `rows`, `seasons`, `timeline`, `compact` or `staff`.
+- `material` is the ground of the staff, and `signs` takes a rune or a picture for each season and festival.
+- `day` also takes a `shape`: `round`, `square` or `notch`.
+- `guide`, `norse` and `hint` set to `false` hide the advice, the Old Norse name and the line of keys.
+
+What the player chooses in Settings goes before the `layout` of the theme. Try yours in the six.
 
 ## What can be changed
 
@@ -81,6 +110,6 @@ In the editor, **Preview**: badly hurt, in a fight, with effects, in Spanish, on
 
 ## The others
 
-[Minimal](https://github.com/richardogcc/Utmark-Mods/tree/main/mods/minimal_ui), [Immersive](https://github.com/richardogcc/Utmark-Mods/tree/main/mods/immersive_ui), [Compact](https://github.com/richardogcc/Utmark-Mods/tree/main/mods/compact_ui) and [Clear Sight](https://github.com/richardogcc/Utmark-Mods/tree/main/mods/clear_ui) use the same fields and nothing else. All are CC0: copy whichever is nearest to yours.
+[Minimal](https://github.com/richardogcc/Utmark-Mods/tree/main/mods/minimal_ui), [Immersive](https://github.com/richardogcc/Utmark-Mods/tree/main/mods/immersive_ui), [Compact](https://github.com/richardogcc/Utmark-Mods/tree/main/mods/compact_ui), [Nordic Calendar](https://github.com/richardogcc/Utmark-Mods/tree/main/mods/nordic_calendar) and [Clear Sight](https://github.com/richardogcc/Utmark-Mods/tree/main/mods/clear_ui) use the same fields and nothing else. All are CC0: copy whichever is nearest to yours.
 
 In `pack.json`, `"affects": ["presentation"]` says that nobody else needs it to play together.

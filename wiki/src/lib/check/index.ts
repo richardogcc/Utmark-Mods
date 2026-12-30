@@ -16,11 +16,11 @@ export interface Report {
   whole: boolean;
 }
 /** Where a package can have files; the rest is refused when it is packed. */
-const PLACES = /^((pack|mod|lua)\.json|(README|LICENSE|CHANGELOG|NOTICE)(\.md|\.txt|\.es\.md)?|scripts\/[\w.-]+\.lua|(i18n|data|ui|ui\/components)\/[\w.-]+\.json|ui\/images\/[\w.-]+\.png|(media|docs|textures)\/[\w./-]+\.(png|jpg)|docs\/[\w./-]+\.md|models\/[\w./-]+\.glb|textures\/[\w./-]+\.ktx2|sounds\/[\w./-]+\.(ogg|wav))$/;
+const PLACES = /^((pack|mod|lua)\.json|(README|LICENSE|CHANGELOG|NOTICE)(\.md|\.txt|\.es\.md)?|scripts\/[\w.-]+\.lua|(i18n|data|ui|ui\/components|ui\/screens)\/[\w.-]+\.json|ui\/images\/[\w.-]+\.png|(media|docs|textures)\/[\w./-]+\.(png|jpg)|docs\/[\w./-]+\.md|models\/[\w./-]+\.glb|textures\/[\w./-]+\.ktx2|sounds\/[\w./-]+\.(ogg|wav))$/;
 const READ = /^(pack|mod|lua)\.json$|^data\/[^/]+\.json$|^i18n\/(en|es)\.json$/;
 
 /** Of an interface theme only the JSON is read here; what it says is for `utmark-mod validate`. */
-const THEME = /^ui\/([\w.-]+|components\/[\w.-]+)\.json$/;
+const THEME = /^ui\/([\w.-]+|(components|screens)\/[\w.-]+)\.json$/;
 
 export function check(files: Files, rules: Rules, lang: Lang): Report {
   const d = new Desk(rules, lang);

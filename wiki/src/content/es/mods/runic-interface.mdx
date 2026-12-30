@@ -1,7 +1,7 @@
 ---
 title: "Interfaz rúnica"
 short: "Interfaz rúnica"
-text: "Un tema de interfaz oficial, leído parte por parte: cómo un mod cambia la interfaz de juego solo con datos y todos los campos que puedes usar."
+text: "Un tema de interfaz oficial, leído parte por parte: cómo un mod cambia la interfaz de juego, los menús y el calendario solo con datos y todos los campos que puedes usar."
 alt: "La interfaz con la salud y las necesidades en anillos tallados y la barra rápida sobre una tabla"
 order: 3
 mod: runic_interface
@@ -10,7 +10,7 @@ picture: mod-runic-interface-cover
 
 Un tema de interfaz son **datos**: un archivo JSON y, si quieres, algunas imágenes. Sin script, sin permisos y sin páginas web dentro del juego. El juego lee el archivo, lo comprueba y dibuja él mismo. Por eso un tema no puede romper un mundo ni jugar por nadie.
 
-Necesita Utmark 0.2.0-alpha.33 y el Launcher 1.10.0.
+Necesita Utmark 0.2.0-alpha.34 y el Launcher 1.11.0. Un tema sin `screens` funciona también desde 0.2.0-alpha.33.
 
 ## Empieza uno
 
@@ -35,7 +35,7 @@ Estos son todos: `color.text`, `color.text.dim`, `color.accent`, `color.highligh
 
 ## Los anillos
 
-<File of="mods/runic_interface" path="ui/theme.json" lines="24-28" mark="24" />
+<File of="mods/runic_interface" path="ui/theme.json" lines="28-32" mark="28" />
 
 Cada necesidad sale de su fila y recibe un `type`, un `anchor`, un `offset` y un `size`. El desplazamiento va desde el ancla hacia la derecha y hacia abajo: abajo del todo, la y es negativa. El fondo de cada anillo es una imagen del mod.
 
@@ -43,9 +43,38 @@ Cada necesidad sale de su fila y recibe un `type`, un `anchor`, un `offset` y un
 
 ## Madera y piedra
 
-<File of="mods/runic_interface" path="ui/theme.json" lines="29-33" />
+<File of="mods/runic_interface" path="ui/theme.json" lines="33-37" />
 
 `panel` pone un fondo bajo un elemento: uno del juego (`charcoal`, `slate`, `wood`, `stone`, `iron`, `brass`, `colour`) o una imagen de `ui/images`. Se estira con el elemento, así que usa un dibujo sencillo.
+
+## Los menús y las pantallas completas
+
+<File of="mods/runic_interface" path="ui/theme.json" lines="22-25" mark="23" />
+
+`core:screen` habla de todas a la vez. Para una sola, añade su nombre: `.menu`, `.pause`, `.settings`, `.games`, `.loading`, `.death`, `.inventory`, `.build`, `.progression`, `.journal`, `.market`, `.map`, `.help`, `.year`, `.gestures`, `.tafl`, `.chat`, `.players` o `.prompts`.
+
+- `colours`: `ground`, `line`, `text`, `dim`, `accent`, `highlight`, `good`, `warning`, `danger`. Si un texto no se pudiera leer sobre su fondo, el juego mueve su color hasta que se lea.
+- `fonts`: `text` y `title`, cada una `sans`, `small_caps` o `uncial`.
+- `panel`: `material`, `colour`, `radius` (de 0 a 32) y `border` (de 0 a 6).
+- `anchor`, `offset` y `scale` (de 0.6 a 1.4) solo en `.year` y `.gestures`, que se abren sobre el juego.
+
+Lo que pide confianza, un permiso o borrar algo no toma nada de un tema.
+
+Si son muchas pantallas, escribe cada una en su archivo dentro de `ui/screens/`, hasta 64.
+
+## El calendario
+
+Un tema cambia cómo se dibuja el año, nunca sus días, sus estaciones ni sus fiestas. Esto es todo el [Calendario nórdico](https://github.com/richardogcc/Utmark-Mods/tree/main/mods/nordic_calendar):
+
+<File of="mods/nordic_calendar" path="ui/theme.json" mark="5,20" />
+
+- Línea 5: `"scope": "partial"` lo pone encima del tema que lleve quien juega.
+- Línea 20: `layout` es `wheel`, `rows`, `seasons`, `timeline`, `compact` o `staff`.
+- `material` es el fondo de la vara, y `signs` admite una runa o una imagen para cada estación y cada fiesta.
+- `day` admite también `shape`: `round`, `square` o `notch`.
+- `guide`, `norse` y `hint` en `false` ocultan el consejo, el nombre en nórdico antiguo y la línea de teclas.
+
+Lo que se elige en Ajustes va por delante del `layout` del tema. Prueba el tuyo en los seis.
 
 ## Qué se puede cambiar
 
@@ -81,6 +110,6 @@ En el editor, **Vista previa**: malherido, en combate, con efectos, en inglés, 
 
 ## Los demás
 
-[Minimalista](https://github.com/richardogcc/Utmark-Mods/tree/main/mods/minimal_ui), [Inmersiva](https://github.com/richardogcc/Utmark-Mods/tree/main/mods/immersive_ui), [Compacta](https://github.com/richardogcc/Utmark-Mods/tree/main/mods/compact_ui) y [Vista clara](https://github.com/richardogcc/Utmark-Mods/tree/main/mods/clear_ui) usan los mismos campos y nada más. Todos son CC0: copia el que más se parezca al tuyo.
+[Minimalista](https://github.com/richardogcc/Utmark-Mods/tree/main/mods/minimal_ui), [Inmersiva](https://github.com/richardogcc/Utmark-Mods/tree/main/mods/immersive_ui), [Compacta](https://github.com/richardogcc/Utmark-Mods/tree/main/mods/compact_ui), [Calendario nórdico](https://github.com/richardogcc/Utmark-Mods/tree/main/mods/nordic_calendar) y [Vista clara](https://github.com/richardogcc/Utmark-Mods/tree/main/mods/clear_ui) usan los mismos campos y nada más. Todos son CC0: copia el que más se parezca al tuyo.
 
 En `pack.json`, `"affects": ["presentation"]` dice que nadie más lo necesita para jugar juntos.
