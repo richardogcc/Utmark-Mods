@@ -1,0 +1,78 @@
+---
+title: "Tu propia rueda"
+short: "Ruedas radiales"
+text: "Pon acciones del juego alrededor del puntero: una rueda con páginas, otra rueda dentro y su puerta en la rueda de ruedas del juego."
+needs: ["Tu primer objeto"]
+order: 3.5
+level: 2
+minutes: 15
+example: evening_wheel
+picture: interface-wheel-evening-es
+alt: "La rueda del ejemplo abierta en el juego, con sentarse, tocar la lira, bailar y órdenes"
+---
+
+## Objetivo
+
+Una rueda para la tarde: sentarse, tocar, bailar, dar una orden y cenar. Es un archivo de datos, sin script ni permisos. Necesita Utmark 0.2.0-alpha.35 o posterior.
+
+## 1. Empieza
+
+```sh
+utmark-mod create my_wheels --with wheels
+```
+
+Escribe un mod pequeño con su `ui/wheels.json`. En `pack.json`, `"affects": ["presentation"]` dice que nadie más lo necesita para jugar juntos.
+
+## 2. La rueda
+
+<File of="evening_wheel" path="ui/wheels.json" lines="4-20" mark="5,8,15,18" />
+
+- Línea 2: el `id` empieza por el del mod.
+- Línea 5: cuántos sectores caben en un anillo, de 3 a 12. Lo que no cabe sigue en otra página.
+- Línea 12: un sector puede abrir otra rueda, hasta cuatro niveles.
+- Línea 15: `from` trae todo lo de una clase tal como está en ese momento. Aquí, lo que hay de comer en la bolsa.
+
+Un sector puede llevar también su `name` y su `icon`. El icono es un signo del juego, `item:` y el id de un objeto, o una imagen tuya en `ui/images`.
+
+## 3. La puerta
+
+<File of="evening_wheel" path="ui/wheels.json" lines="21-24" />
+
+A una rueda del juego o de otro mod solo le puedes **añadir** páginas. Esta le da a la tuya un sector en la rueda de ruedas, que se abre con la tecla a la izquierda del 1.
+
+También puedes darle una tecla a tu rueda con `key`, por ejemplo `"j"`. Si el juego ya la usa, se la queda el juego; y el jugador siempre puede elegir otra. No la pongas salvo que la rueda sea todo el mod.
+
+## 4. Compruébala
+
+```sh
+utmark-mod validate my_wheels
+```
+
+Lee el archivo como lo hace el juego y nombra cada fallo. Si una acción no existe, lo dice. En el juego, ese sector se queda oscuro y no hace nada.
+
+En **Ajustes → Interfaz → Editar las ruedas**, **Probar** abre tu rueda sin que pase nada.
+
+## Qué puede llamar una rueda
+
+| Clase, para `from` | Qué trae |
+|---|---|
+| `core:gestures` | `core:gesture.sit`, `.wave`, `.point`, `.nod`, `.shake`, `.stretch`, `.dance`, `.lyre` |
+| `core:orders` | `core:order.fish_count`, `.fish_time`, `.gather_kind`, `.gather_all`, `.cook_all`, `.fell_one`, `.fell_here`, `.mine_here`, `.tend_take`, `.tend_refill`, `.follow`, `.pause`, `.cancel` |
+| `core:keys` | `core:key.interact`, `.quick_eat`, `.weapon_cycle`, `.tool_cycle`, `.crouch`, `.walk_toggle`, `.sit`, `.auto_forward`, `.camera_view`, `.build_mode`, `.rotate`, `.take_down`, `.inventory`, `.map`, `.year`, `.journal`, `.quests`, `.history`, `.progression`, `.chat` |
+| `core:tools`, `core:food`, `core:clothes`, `core:items` | Lo que hay en la bolsa. Uno solo: `core:item@core:stone_axe` |
+| `core:hand` | Lo que se le puede mandar a tu jornalero |
+| `core:favourites` | Lo que el jugador marcó con una estrella |
+
+No llama a nada más: ni comandos, ni scripts, ni administración, ni mensajes. Lo que no se puede hacer ahora se ve oscuro con su motivo, igual que si se pidiera con su tecla.
+
+## Todos los campos
+
+- Rueda: `id`, `name`, `icon`, `key`, `open` (`press` o `hold`), `confirm` (`click` o `release`), `style`, `pages`; o bien `id` y `add`.
+- `style`: `per_ring` de 3 a 12, `rings` 1 o 2, `outer` de 140 a 320, `inner` de 48 a 160, `gap` de 0 a 12 grados, `turn` de −180 a 180, `dead` de 0.1 a 0.9 para la palanca, `labels`, `numbers`.
+- Hasta 32 ruedas, 12 páginas en cada una y 48 sectores por página. Nombres de hasta 48 bytes.
+
+## Errores frecuentes
+
+- **Copiar entera una rueda del juego para añadir algo.** Usa `add`: seguirá funcionando cuando el juego cambie la suya.
+- **Escribir los nombres en el archivo.** Sácalos de `i18n`, o solo los entenderá un idioma.
+- **Llenar el anillo.** Seis u ocho sectores se encuentran sin mirar. Doce hay que leerlos.

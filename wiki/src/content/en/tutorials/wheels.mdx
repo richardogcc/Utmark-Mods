@@ -1,0 +1,78 @@
+---
+title: "Your own wheel"
+short: "Radial wheels"
+text: "Put actions of the game round the pointer: a wheel with pages, another wheel inside, and its door in the game's wheel of wheels."
+needs: ["Your first item"]
+order: 3.5
+level: 2
+minutes: 15
+example: evening_wheel
+picture: interface-wheel-evening-en
+alt: "The wheel of the example open in the game, with sit, play the lyre, dance and orders"
+---
+
+## Goal
+
+A wheel for the evening: sit, play, dance, give an order and have supper. It is one file of data, without a script or a permission. It needs Utmark 0.2.0-alpha.35 or later.
+
+## 1. Begin
+
+```sh
+utmark-mod create my_wheels --with wheels
+```
+
+It writes a small mod with its `ui/wheels.json`. In `pack.json`, `"affects": ["presentation"]` says that nobody else needs it to play together.
+
+## 2. The wheel
+
+<File of="evening_wheel" path="ui/wheels.json" lines="4-20" mark="5,8,15,18" />
+
+- Line 2: the `id` begins with that of the mod.
+- Line 5: how many sectors fit in a ring, from 3 to 12. What does not fit goes on in another page.
+- Line 12: a sector can open another wheel, up to four deep.
+- Line 15: `from` brings everything of a kind as it is at that moment. Here, what there is to eat in the bag.
+
+A sector may also have its own `name` and `icon`. The icon is a sign of the game, `item:` and the id of an item, or a picture of yours in `ui/images`.
+
+## 3. The door
+
+<File of="evening_wheel" path="ui/wheels.json" lines="21-24" />
+
+To a wheel of the game or of another mod you can only **add** pages. This one gives yours a sector in the wheel of wheels, which opens with the key left of 1.
+
+You can also give your wheel a `key`, such as `"j"`. If the game already uses it, the game keeps it; and the player can always choose another. Leave it out unless the wheel is the whole mod.
+
+## 4. Check it
+
+```sh
+utmark-mod validate my_wheels
+```
+
+It reads the file as the game does and names each fault. If an action does not exist, it says so. In the game, that sector stays dark and does nothing.
+
+In **Settings → Interface → Edit the wheels**, **Try it** opens your wheel without anything happening.
+
+## What a wheel can call
+
+| Kind, for `from` | What it brings |
+|---|---|
+| `core:gestures` | `core:gesture.sit`, `.wave`, `.point`, `.nod`, `.shake`, `.stretch`, `.dance`, `.lyre` |
+| `core:orders` | `core:order.fish_count`, `.fish_time`, `.gather_kind`, `.gather_all`, `.cook_all`, `.fell_one`, `.fell_here`, `.mine_here`, `.tend_take`, `.tend_refill`, `.follow`, `.pause`, `.cancel` |
+| `core:keys` | `core:key.interact`, `.quick_eat`, `.weapon_cycle`, `.tool_cycle`, `.crouch`, `.walk_toggle`, `.sit`, `.auto_forward`, `.camera_view`, `.build_mode`, `.rotate`, `.take_down`, `.inventory`, `.map`, `.year`, `.journal`, `.quests`, `.history`, `.progression`, `.chat` |
+| `core:tools`, `core:food`, `core:clothes`, `core:items` | What the bag holds. One alone: `core:item@core:stone_axe` |
+| `core:hand` | What your hired hand may be told |
+| `core:favourites` | What the player marked with a star |
+
+It calls nothing else: no commands, scripts, administration or messages. What cannot be done now is shown dark with its reason, as if it were asked for with its key.
+
+## Every field
+
+- Wheel: `id`, `name`, `icon`, `key`, `open` (`press` or `hold`), `confirm` (`click` or `release`), `style`, `pages`; or `id` and `add`.
+- `style`: `per_ring` 3 to 12, `rings` 1 or 2, `outer` 140 to 320, `inner` 48 to 160, `gap` 0 to 12 degrees, `turn` −180 to 180, `dead` 0.1 to 0.9 for the stick, `labels`, `numbers`.
+- Up to 32 wheels, 12 pages for each and 48 sectors for each page. Names of up to 48 bytes.
+
+## Common mistakes
+
+- **Copying a whole wheel of the game to add something.** Use `add`: it goes on working when the game changes its own.
+- **Writing names in the file.** Take them from `i18n`, or only one language will understand them.
+- **Filling the ring.** Six or eight sectors are found without looking. Twelve are read.

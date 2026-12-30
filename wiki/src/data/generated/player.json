@@ -460,10 +460,6 @@
    "en": "Dance",
    "es": "Bailar"
   },
-  "gesture.hint": {
-   "en": "Click or 1–8 · {key:gestures} / Esc to close",
-   "es": "Clic o 1–8 · {key:gestures} / Esc para cerrar"
-  },
   "gesture.horn": {
    "en": "Blow the horn",
    "es": "Tocar el cuerno"
@@ -1711,10 +1707,6 @@
   "order.end.tool_worn": {
    "en": "the tool is too worn",
    "es": "la herramienta está muy gastada"
-  },
-  "order.hint": {
-   "en": "Click or 1–8 · {key:orders} / Esc to close",
-   "es": "Clic o 1–8 · {key:orders} / Esc para cerrar"
   },
   "order.hud.gained": {
    "en": "Gained: {name}",
@@ -5223,6 +5215,14 @@
   "ui.help.social.players.text": {
    "en": "Hold for the player list: ping, mute",
    "es": "Mantener para la lista de jugadores: ping, silenciar"
+  },
+  "ui.help.social.wheels.keys": {
+   "en": "`  (left of 1)",
+   "es": "`  (a la izquierda del 1)"
+  },
+  "ui.help.social.wheels.text": {
+   "en": "Wheel of wheels: bag, building, actions and your own. Edit them in Settings, Interface",
+   "es": "Rueda de ruedas: bolsa, construir, acciones y las tuyas. Se editan en Ajustes, Interfaz"
   },
   "ui.help.terraform": {
    "en": "Terraform tools",

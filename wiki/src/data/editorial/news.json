@@ -1,5 +1,10 @@
 [
   {
+    "date": "2026-12-30", "to": "tutorials/wheels",
+    "en": { "title": "Radial wheels from a mod", "text": "From Utmark 0.2.0-alpha.35 a mod can bring wheels, or add pages to the game's, with one file of data. A new tutorial makes one from beginning to end." },
+    "es": { "title": "Ruedas radiales desde un mod", "text": "Desde Utmark 0.2.0-alpha.35 un mod puede traer ruedas, o añadir páginas a las del juego, con un solo archivo de datos. Un tutorial nuevo hace una de principio a fin." }
+  },
+  {
     "date": "2026-12-30", "to": "mods/runic-interface",
     "en": { "title": "Themes reach the menus and the calendar", "text": "From Utmark 0.2.0-alpha.34 a theme also dresses the full screens, and the calendar can be drawn in six ways. Nordic Calendar is a whole theme in 39 lines." },
     "es": { "title": "Los temas llegan a los menús y al calendario", "text": "Desde Utmark 0.2.0-alpha.34 un tema viste también las pantallas completas, y el calendario se puede dibujar de seis maneras. Calendario nórdico es un tema entero en 39 líneas." }

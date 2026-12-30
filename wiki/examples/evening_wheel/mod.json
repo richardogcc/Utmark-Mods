@@ -1,0 +1,10 @@
+{
+  "format": 1,
+  "name": { "en": "Evening wheel", "es": "Rueda de la tarde" },
+  "summary": { "en": "A wheel for sitting by the fire.", "es": "Una rueda para sentarse junto al fuego." },
+  "author": "Utmark",
+  "category": "interface",
+  "gameVersion": ">=0.2.0",
+  "multiplayer": "optional",
+  "license": "CC0-1.0"
+}

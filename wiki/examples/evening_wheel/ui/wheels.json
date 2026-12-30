@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "wheels": [
+    {
+      "id": "evening_wheel:evening",
+      "name": "evening_wheel:wheel.evening",
+      "icon": "warmth",
+      "style": { "per_ring": 6 },
+      "pages": [
+        {
+          "sectors": [
+            { "action": "core:gesture.sit" },
+            { "action": "core:gesture.lyre" },
+            { "action": "core:gesture.dance" },
+            { "wheel": "core:orders" }
+          ]
+        },
+        { "name": "evening_wheel:page.food", "sectors": [ { "from": "core:food" } ] }
+      ]
+    },
+    {
+      "id": "core:wheels",
+      "add": [ { "name": "evening_wheel:wheel.evening", "sectors": [ { "wheel": "evening_wheel:evening" } ] } ]
+    }
+  ]
+}
