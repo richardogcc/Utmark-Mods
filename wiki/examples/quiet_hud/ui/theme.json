@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "id": "quiet_hud:theme",
+  "name": "quiet_hud:theme.name",
+  "scope": "partial",
+  "components": [
+    { "target": "core:hud.vitals",
+      "show": { "when": ["low", "combat"], "below": 0.4, "for": 4, "fade": 0.6 } },
+    { "target": "core:hud.hotbar",
+      "show": { "when": ["changed", "combat", "building"], "for": 6, "fade": 0.5 } },
+    { "target": "quiet_hud:breath", "type": "arc", "binding": "player.breath.normalized",
+      "anchor": "bottom", "offset": [0, -120], "size": [72, 72],
+      "style": { "thickness": 6, "start": -120, "sweep": 240, "foreground": "#7fb0c8", "alert": true },
+      "show": { "when": ["low"], "below": 0.99, "fade": 0.4 } },
+    { "target": "quiet_hud:noticed", "type": "rune", "binding": "player.stealth.normalized",
+      "anchor": "bottom", "offset": [0, -210], "size": [40, 40],
+      "style": { "rune": "ᛁ", "foreground": "#cfe0b4" },
+      "show": { "when": ["changed"], "for": 3, "fade": 0.5 } }
+  ]
+}

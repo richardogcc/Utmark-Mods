@@ -1,0 +1,70 @@
+---
+title: "Una barra rápida a tu manera"
+short: "La barra rápida"
+text: "Pon la barra rápida en vertical a un lado de la pantalla, dale un fondo de madera y hazle sitio."
+needs: ["Tu primer tema"]
+order: 3.64
+level: 2
+minutes: 15
+example: side_hotbar
+---
+
+## Objetivo
+
+Los diez huecos en vertical a la derecha de la pantalla, más pequeños y sobre madera. Necesita Utmark 0.2.0-alpha.34 o posterior.
+
+## 1. Empieza
+
+```sh
+utmark-mod create my_hotbar --with theme
+```
+
+## 2. La barra rápida
+
+<File of="side_hotbar" path="ui/theme.json" lines="6-12" mark="7,8,9" />
+
+- Línea 2: `orientation` es solo para la barra rápida: `horizontal` o `vertical`.
+- Línea 3: la esquina inferior derecha, 16 puntos hacia dentro y 96 hacia arriba. `scale` hace más pequeña la pieza entera; de 0.5 a 3.
+- Línea 4: `panel` es el fondo de una pieza. Los materiales del juego son `charcoal`, `slate`, `wood`, `stone`, `iron` y `brass`, y `colour` para uno liso. `padding` es el margen alrededor de los huecos.
+
+Un tema mueve, gira, cambia de tamaño y viste la barra rápida. No puede cambiar cuántos huecos tiene, qué guardan ni qué teclas los eligen: eso es del juego.
+
+## 3. Hazle sitio
+
+En vertical, la barra mide 43 puntos de ancho y 420 de alto. A la derecha se encontraría con el minimapa por arriba y con el nombre de la música por abajo.
+
+- Línea 5: el minimapa, un poco más pequeño.
+- Línea 6: el nombre de la música, movido a la izquierda.
+
+Una pieza que no nombras se queda donde la tenga el tema en uso.
+
+## 4. Compruébalo
+
+```sh
+utmark-mod validate my_hotbar
+utmark-mod ui preview my_hotbar
+```
+
+`ui preview` escribe dónde acaba cada pieza en una pantalla de 1280 por 720 puntos. Compara las esquinas de la barra con las de sus vecinas.
+
+Después mírala en el juego, en **Personalizar interfaz → Vista previa**, con la pantalla más pequeña y con la más ancha.
+
+## Un fondo tuyo
+
+Un panel también puede ser una imagen tuya:
+
+```json
+"panel": { "material": "ui/images/plank.png", "padding": 12 }
+```
+
+La imagen va en `ui/images`, como PNG de 512 KiB y 1024 píxeles de lado como mucho.
+
+## Resultado esperado
+
+Los huecos en columna a la derecha, con el elegido marcado como siempre y las teclas de número funcionando como antes.
+
+## Errores frecuentes
+
+- **Tapar el centro de la pantalla.** Ahí está lo que se apunta. Deja la barra en un borde.
+- **Una escala muy pequeña.** Las cantidades de los huecos tienen que leerse también en una pantalla pequeña.
+- **Olvidar a las vecinas.** Una pieza que se mueve casi siempre se encuentra con otra. Mueve las dos en el mismo tema.

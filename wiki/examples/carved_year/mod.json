@@ -1,0 +1,10 @@
+{
+  "format": 1,
+  "name": { "en": "Year in rows", "es": "Año en filas" },
+  "summary": { "en": "The year as rows of notches, without the Norse names.", "es": "El año como filas de muescas, sin los nombres nórdicos." },
+  "author": "Utmark",
+  "category": "interface",
+  "gameVersion": ">=0.2.0",
+  "multiplayer": "optional",
+  "license": "CC0-1.0"
+}

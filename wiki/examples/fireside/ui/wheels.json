@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "wheels": [
+    { "id": "fireside:evening", "name": "fireside:wheel.name", "icon": "warmth",
+      "style": { "per_ring": 6 },
+      "pages": [
+        { "sectors": [
+          { "action": "core:gesture.sit" },
+          { "action": "core:gesture.lyre" },
+          { "action": "core:gesture.dance" },
+          { "action": "core:gesture.wave" }
+        ] }
+      ] },
+    { "id": "core:wheels", "add": [ { "sectors": [ { "wheel": "fireside:evening" } ] } ] }
+  ]
+}

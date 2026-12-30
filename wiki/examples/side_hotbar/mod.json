@@ -1,0 +1,10 @@
+{
+  "format": 1,
+  "name": { "en": "Hotbar at the side", "es": "Barra rápida al lado" },
+  "summary": { "en": "The hotbar upright on the right, on wood.", "es": "La barra rápida en vertical a la derecha, sobre madera." },
+  "author": "Utmark",
+  "category": "interface",
+  "gameVersion": ">=0.2.0",
+  "multiplayer": "optional",
+  "license": "CC0-1.0"
+}

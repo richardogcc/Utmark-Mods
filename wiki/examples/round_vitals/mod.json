@@ -1,0 +1,10 @@
+{
+  "format": 1,
+  "name": { "en": "Five rings", "es": "Cinco anillos" },
+  "summary": { "en": "Health and the four needs as rings in a corner.", "es": "La salud y las cuatro necesidades como anillos en una esquina." },
+  "author": "Utmark",
+  "category": "interface",
+  "gameVersion": ">=0.2.0",
+  "multiplayer": "optional",
+  "license": "CC0-1.0"
+}

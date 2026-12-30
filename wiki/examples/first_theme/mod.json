@@ -1,0 +1,10 @@
+{
+  "format": 1,
+  "name": { "en": "Birch bark", "es": "Corteza de abedul" },
+  "summary": { "en": "Pale letters and green edges.", "es": "Letras claras y bordes verdes." },
+  "author": "Utmark",
+  "category": "interface",
+  "gameVersion": ">=0.2.0",
+  "multiplayer": "optional",
+  "license": "CC0-1.0"
+}

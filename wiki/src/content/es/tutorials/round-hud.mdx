@@ -1,0 +1,68 @@
+---
+title: "Un HUD circular"
+short: "Anillos y arcos"
+text: "Oculta la tabla de constantes y dibuja la salud y las cuatro necesidades como anillos, con el aliento como un arco alrededor de la salud."
+needs: ["Cambiar la barra de salud"]
+order: 3.66
+level: 4
+minutes: 25
+example: round_vitals
+picture: mod-runic-interface-cover
+alt: "Interfaz rúnica, un tema oficial que dibuja las constantes como anillos"
+---
+
+## Objetivo
+
+Cinco indicadores redondos en la esquina inferior izquierda en lugar de la tabla. La imagen es de [Interfaz rúnica](https://github.com/richardogcc/Utmark-Mods/tree/main/mods/runic_interface), un tema oficial hecho de la misma forma; su carpeta se puede leer. Necesita Utmark 0.2.0-alpha.34 o posterior.
+
+## 1. Un tema entero
+
+<File of="round_vitals" path="ui/theme.json" lines="1-9" mark="5,6,9" />
+
+- Líneas 5 y 6: este tema es `full` y parte del tema del juego.
+- Línea 9: la tabla se oculta. Desde aquí, cada constante se dibuja por separado.
+
+## 2. La salud, grande
+
+<File of="round_vitals" path="ui/theme.json" lines="10-11" />
+
+Un `ring` da la vuelta entera. `thickness` es el grosor de su línea, `icon` un dibujo del juego en su interior y `label` la cifra.
+
+## 3. El aliento, alrededor
+
+<File of="round_vitals" path="ui/theme.json" lines="12-13" mark="13" />
+
+- Línea 2: un `arc` es un trozo de anillo. `start` dice dónde empieza, en grados, y `sweep` cuánto se abre, de 10 a 360.
+
+Su caja mide 112 puntos, la de la salud 88, y las dos tienen el mismo centro: el arco rodea al anillo.
+
+## 4. Los tres pequeños
+
+<File of="round_vitals" path="ui/theme.json" lines="14-19" />
+
+Los iconos son `health`, `stamina`, `hunger`, `thirst`, `warmth`, `cold`, `sun`, `moon`, `time`, `stealth`, `combat`, `building`, `fishing`, `strength` y `runes`.
+
+Aquí no se escribe ningún color. Cada indicador toma el de su constante de los tokens: `color.health`, `color.stamina`, `color.hunger`, `color.thirst` y `color.temperature`.
+
+## 5. Compruébalo
+
+```sh
+utmark-mod ui validate-layout my_rings
+```
+
+```text
+  note: core:hud.stamina: on a screen of 1024x768 it lies over core:hud.health
+The layout of 'round_vitals:theme' is right: the 5 parts it places fit on 4 screens (from 1024x768 to 2560x1080 dp), with 4 notes.
+```
+
+Una nota no es un fallo. Aquí el arco queda encima del anillo a propósito. Lee cada nota y decide.
+
+## Resultado esperado
+
+Un anillo grande con su número, un arco a su alrededor que se vacía al correr, y tres anillos pequeños que se marcan cuando falta sustento, agua o calor.
+
+## Errores frecuentes
+
+- **Anillos sin icono.** Cinco anillos iguales no se distinguen. Da a cada uno su dibujo, o su color.
+- **Líneas finas.** Un anillo de línea muy fina se pierde sobre la nieve. Pruébalo ahí.
+- **Dejar la tabla y los anillos.** El mismo valor dos veces. Oculta una de las dos cosas.

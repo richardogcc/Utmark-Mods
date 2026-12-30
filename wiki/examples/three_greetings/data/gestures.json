@@ -1,0 +1,13 @@
+{
+  "core:gesture": [
+    { "id": "three_greetings:salute", "name": "three_greetings:salute.name", "text": "three_greetings:salute.text",
+      "category": "greeting", "icon": "wave",
+      "animation": "animations/greetings.glb", "clip": "salute", "layer": "upper", "like": "wave", "hands": "free" },
+    { "id": "three_greetings:farewell", "name": "three_greetings:farewell.name", "text": "three_greetings:farewell.text",
+      "category": "greeting", "icon": "wave",
+      "animation": "animations/greetings.glb", "clip": "farewell", "layer": "upper", "like": "wave" },
+    { "id": "three_greetings:cheer", "name": "three_greetings:cheer.name", "text": "three_greetings:cheer.text",
+      "category": "celebration", "icon": "star",
+      "animation": "animations/greetings.glb", "clip": "cheer", "layer": "body", "like": "wave" }
+  ]
+}

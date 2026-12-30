@@ -1,0 +1,62 @@
+---
+title: "Your own calendar"
+short: "The calendar"
+text: "Lay the year out in rows of notches with your colours, at the side of the screen, without changing a single day."
+needs: ["Another look for the bag"]
+order: 3.7
+level: 2
+minutes: 15
+example: carved_year
+---
+
+## Goal
+
+The year as rows of notched days, at the right of the screen, on top of any theme. It needs Utmark 0.2.0-alpha.34 or later.
+
+## 1. Begin
+
+```sh
+utmark-mod create my_year --template calendar-theme
+```
+
+## 2. The screen of the year
+
+The calendar is a screen like the bag, `core:screen.year`, and takes the same colours and letters. It is also the only screen that a theme may lay out and place.
+
+<File of="carved_year" path="ui/theme.json" lines="6-11" mark="8" />
+
+- Line 3: the calendar lies over the game, so it has an `anchor`, an `offset` and a `scale`, from 0.6 to 1.4. Other full screens refuse them.
+
+## 3. How the year is drawn
+
+<File of="carved_year" path="ui/theme.json" lines="11-18" mark="12,13,16" />
+
+- Line 2: `layout` is `wheel`, `rows`, `seasons`, `timeline`, `compact` or `staff`.
+- Line 3: a day is `round`, `square` or a `notch`, with a colour for the days gone, for today and for those to come.
+- Line 4: a festival, the one that is open and the one pointed at.
+- Line 5: a colour for each season: `var`, `sumar`, `haust` and `vetr`.
+- Line 6: `norse: false` hides the Old Norse names. `guide: false` would hide the advice for the season, and `hint: false` the line of keys.
+
+## What it cannot change
+
+The days, the seasons, the festivals and the key that opens the calendar belong to the game and to the world. A theme draws the year; it does not decide it.
+
+What the player picks in **Settings → Interface → Calendar** goes before the `layout` of any theme.
+
+## 4. Check it
+
+```sh
+utmark-mod validate my_year
+```
+
+In the game, open the calendar on a day with a festival near, and on the first and the last day of a season. Those are the days where a colour too close to another shows.
+
+## Expected result
+
+The year in rows at the right, today in red, the festivals in gold, and the same days as before.
+
+## Common mistakes
+
+- **Four seasons in four similar colours.** The year is read by them. Keep them far apart.
+- **`today` like `past`.** It is the one day that has to be found at once.
+- **A large calendar in the middle.** With an `anchor` at a side the player still sees the game behind it.

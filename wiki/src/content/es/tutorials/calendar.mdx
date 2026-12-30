@@ -1,0 +1,62 @@
+---
+title: "Tu propio calendario"
+short: "El calendario"
+text: "Distribuye el año en filas de muescas con tus colores, a un lado de la pantalla, sin cambiar un solo día."
+needs: ["Otro aspecto para el inventario"]
+order: 3.7
+level: 2
+minutes: 15
+example: carved_year
+---
+
+## Objetivo
+
+El año como filas de días en muesca, a la derecha de la pantalla, encima de cualquier tema. Necesita Utmark 0.2.0-alpha.34 o posterior.
+
+## 1. Empieza
+
+```sh
+utmark-mod create my_year --template calendar-theme
+```
+
+## 2. La pantalla del año
+
+El calendario es una pantalla como la bolsa, `core:screen.year`, y toma los mismos colores y letras. Es además la única pantalla que un tema puede distribuir y colocar.
+
+<File of="carved_year" path="ui/theme.json" lines="6-11" mark="8" />
+
+- Línea 3: el calendario va encima del juego, así que tiene `anchor`, `offset` y `scale`, de 0.6 a 1.4. Las demás pantallas completas los rechazan.
+
+## 3. Cómo se dibuja el año
+
+<File of="carved_year" path="ui/theme.json" lines="11-18" mark="12,13,16" />
+
+- Línea 2: `layout` es `wheel`, `rows`, `seasons`, `timeline`, `compact` o `staff`.
+- Línea 3: un día es `round`, `square` o una `notch`, con un color para los días pasados, para hoy y para los que vienen.
+- Línea 4: una festividad, la que está abierta y la señalada.
+- Línea 5: un color para cada estación: `var`, `sumar`, `haust` y `vetr`.
+- Línea 6: `norse: false` oculta los nombres nórdicos. `guide: false` ocultaría los consejos de la estación, y `hint: false` la línea de teclas.
+
+## Lo que no puede cambiar
+
+Los días, las estaciones, las festividades y la tecla que abre el calendario son del juego y del mundo. Un tema dibuja el año; no lo decide.
+
+Lo que el jugador elige en **Ajustes → Interfaz → Calendario** va antes que el `layout` de cualquier tema.
+
+## 4. Compruébalo
+
+```sh
+utmark-mod validate my_year
+```
+
+En el juego, abre el calendario un día con una festividad cerca, y el primer y el último día de una estación. Son los días en que se nota un color demasiado parecido a otro.
+
+## Resultado esperado
+
+El año en filas a la derecha, hoy en rojo, las festividades en dorado, y los mismos días que antes.
+
+## Errores frecuentes
+
+- **Cuatro estaciones en cuatro colores parecidos.** El año se lee por ellas. Sepáralas bien.
+- **`today` como `past`.** Es el único día que hay que encontrar de un vistazo.
+- **Un calendario grande en el centro.** Con un `anchor` a un lado el jugador sigue viendo el juego detrás.

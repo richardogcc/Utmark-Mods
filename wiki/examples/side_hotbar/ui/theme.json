@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "id": "side_hotbar:theme",
+  "name": "side_hotbar:theme.name",
+  "scope": "partial",
+  "components": [
+    { "target": "core:hud.hotbar", "orientation": "vertical",
+      "anchor": "bottom_right", "offset": [-16, -96], "scale": 0.75, "opacity": 0.95,
+      "panel": { "material": "wood", "padding": 10 } },
+    { "target": "core:hud.minimap", "scale": 0.8 },
+    { "target": "core:hud.now_playing", "offset": [-96, -24] }
+  ]
+}

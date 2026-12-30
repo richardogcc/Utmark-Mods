@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "id": "dark_bag:theme",
+  "name": "dark_bag:theme.name",
+  "scope": "partial",
+  "screens": [
+    { "target": "core:screen.inventory",
+      "colours": { "ground": "#1b130d", "line": "#a8854a", "text": "#f2e6cc", "dim": "#c4b08a", "accent": "#d0a55a", "highlight": "#ffe2a8" },
+      "fonts": { "text": "sans", "title": "uncial" },
+      "panel": { "material": "wood", "colour": "#8a6a4a", "radius": 2, "border": 2 } }
+  ]
+}

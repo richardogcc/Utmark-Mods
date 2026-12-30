@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "id": "fireside:theme",
+  "name": "fireside:theme.name",
+  "scope": "partial",
+  "tokens": {
+    "color.accent": "#b8743c",
+    "color.highlight": "#f0c98a"
+  },
+  "components": [
+    { "target": "core:hud.chat", "opacity": 0.8 }
+  ]
+}

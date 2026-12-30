@@ -1,0 +1,68 @@
+---
+title: "A round HUD"
+short: "Rings and arcs"
+text: "Hide the plank of vitals and draw health and the four needs as rings, with stamina as an arc round health."
+needs: ["Change the health bar"]
+order: 3.66
+level: 4
+minutes: 25
+example: round_vitals
+picture: mod-runic-interface-cover
+alt: "Runic Interface, an official theme that draws the vitals as rings"
+---
+
+## Goal
+
+Five round gauges in the lower left corner in place of the plank. The picture is of [Runic Interface](https://github.com/richardogcc/Utmark-Mods/tree/main/mods/runic_interface), an official theme made the same way; its folder is open to read. It needs Utmark 0.2.0-alpha.34 or later.
+
+## 1. A whole theme
+
+<File of="round_vitals" path="ui/theme.json" lines="1-9" mark="5,6,9" />
+
+- Lines 5 and 6: this theme is `full` and starts from the game's.
+- Line 9: the plank is hidden. From here on, each vital is drawn by itself.
+
+## 2. Health, large
+
+<File of="round_vitals" path="ui/theme.json" lines="10-11" />
+
+A `ring` goes all the way round. `thickness` is the width of its line, `icon` a small picture of the game inside it, and `label` the figure.
+
+## 3. Stamina, round it
+
+<File of="round_vitals" path="ui/theme.json" lines="12-13" mark="13" />
+
+- Line 2: an `arc` is a piece of a ring. `start` says where it begins, in degrees, and `sweep` how far it opens, from 10 to 360.
+
+Its box is 112 points, that of health 88, and both have the same middle: the arc goes round the ring.
+
+## 4. The three small ones
+
+<File of="round_vitals" path="ui/theme.json" lines="14-19" />
+
+The icons are `health`, `stamina`, `hunger`, `thirst`, `warmth`, `cold`, `sun`, `moon`, `time`, `stealth`, `combat`, `building`, `fishing`, `strength` and `runes`.
+
+No colour is written here. Each gauge takes that of its vital from the tokens: `color.health`, `color.stamina`, `color.hunger`, `color.thirst` and `color.temperature`.
+
+## 5. Check it
+
+```sh
+utmark-mod ui validate-layout my_rings
+```
+
+```text
+  note: core:hud.stamina: on a screen of 1024x768 it lies over core:hud.health
+The layout of 'round_vitals:theme' is right: the 5 parts it places fit on 4 screens (from 1024x768 to 2560x1080 dp), with 4 notes.
+```
+
+A note is not a fault. Here the arc lies over the ring on purpose. Read each note and decide.
+
+## Expected result
+
+One large ring with its number, an arc round it that empties as you run, and three small rings that mark themselves when food, water or warmth is low.
+
+## Common mistakes
+
+- **Rings without icons.** Five equal rings cannot be told apart. Give each its picture, or its own colour.
+- **Thin lines.** A ring with a very thin line is lost over snow. Try it there.
+- **Leaving the plank and the rings.** The same value twice. Hide one of the two.

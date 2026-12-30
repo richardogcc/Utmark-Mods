@@ -1,0 +1,65 @@
+---
+title: "Another look for the bag"
+short: "A full screen"
+text: "Dress the bag alone: its ground, its lines, its letters and its panels, without touching the other screens."
+needs: ["Your first theme"]
+order: 3.68
+level: 2
+minutes: 15
+example: dark_bag
+---
+
+## Goal
+
+The bag on dark leather with brass lines and titles in uncial, on top of any theme. It needs Utmark 0.2.0-alpha.34 or later.
+
+## What a theme can do to a screen
+
+A theme gives a full screen its colours, its letters and the ground of its panels. It does not move what is on it: the slots, the lists and the buttons of the bag stay in their places. Only the calendar can be [laid out in another way](/en/tutorials/calendar/).
+
+## 1. The screen
+
+<File of="dark_bag" path="ui/theme.json" mark="7,8,9,10" />
+
+- Line 7: one screen. The others are `core:screen.menu`, `.pause`, `.settings`, `.map`, `.journal`, `.progression`, `.market`, `.build`, `.players`, `.chat`, `.help`, `.games`, `.gestures`, `.tafl`, `.prompts`, `.loading`, `.death` and `.year`. `core:screen` alone speaks of all of them.
+- Line 8: `ground` is the background, `line` the borders, `text` and `dim` the two inks, `accent` what stands out and `highlight` what is chosen. There are also `good`, `warning` and `danger`.
+- Line 9: `text` and `title`, each `sans`, `small_caps` or `uncial`.
+- Line 10: the panels: a material and its tint, how round the corners are (0 to 32) and how wide the border (0 to 6).
+
+If a text could not be read on its ground, the game moves its colour until it can. So a theme cannot hide a line of a screen by painting it the colour of the ground.
+
+## 2. All of them, then one
+
+A theme may speak of all the screens and then of one. What is said of one wins:
+
+```json
+"screens": [
+  { "target": "core:screen", "fonts": { "title": "small_caps" } },
+  { "target": "core:screen.inventory", "fonts": { "title": "uncial" } }
+]
+```
+
+## 3. Check it
+
+```sh
+utmark-mod validate my_bag
+utmark-mod ui preview my_bag
+```
+
+```text
+core:screen.inventory        screen changed
+```
+
+## What keeps the look of the game
+
+What asks for trust, a permission or a deletion takes nothing from a theme: the question about a mod, the warnings and the confirmations always look the same, so that the player knows who is asking.
+
+## Expected result
+
+Open the bag: leather and brass. Open the map: as it was.
+
+## Common mistakes
+
+- **Painting `text` and `ground` alike.** The game will move one of them, and not to the colour you wanted.
+- **Uncial for everything.** It is a letter for titles. Long lines in it are hard to read.
+- **Expecting more slots or another order.** That is not the look of the bag, it is the bag.

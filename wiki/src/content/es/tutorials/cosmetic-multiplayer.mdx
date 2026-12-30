@@ -1,0 +1,92 @@
+---
+title: "Un mod cosmético que funciona con amigos"
+short: "Cosmético y multijugador"
+text: "Qué hace que un mod sea solo cuestión de aspecto, qué ven de él los demás en una partida compartida y cómo comprobarlo antes de enviarlo."
+needs: ["Tu primer tema", "Tu propia rueda"]
+order: 3.74
+level: 4
+minutes: 20
+example: fireside
+---
+
+## Objetivo
+
+Un mod con un aspecto y una rueda que puedes llevar en cualquier partida con otros, lo tengan o no. Necesita Utmark 0.2.0-alpha.35 o posterior.
+
+## Tres clases de mod
+
+En una partida con otros, el juego clasifica cada mod por lo que contiene:
+
+| Clase | Qué contiene | En una partida compartida |
+|---|---|---|
+| Local | Temas, piezas del HUD, pantallas, el calendario, ruedas | Solo lo ve su jugador. A nadie se le pide |
+| Compartido | Gestos | Los demás los ven. Quien no tiene el mod ve un gesto sencillo del juego |
+| Del mundo | Objetos, recetas, construcciones, cultivos, scripts que cambian el mundo | Lo necesitan todos, en la misma versión |
+
+Las dos primeras son cosméticas: nadie más necesita el mod, y el mundo es el mismo con él y sin él.
+
+## 1. Dilo
+
+<File of="fireside" path="pack.json" mark="5" />
+
+- Línea 5: `"affects": ["presentation"]` dice que el mod solo cambia cómo se ven las cosas.
+
+En `mod.json`, `"multiplayer": "optional"` le dice lo mismo al Launcher, para la ficha del mod.
+
+## 2. Contén solo aspecto
+
+<File of="fireside" path="ui/theme.json" lines="5-13" mark="5" />
+
+Un tema parcial con dos colores, y una rueda:
+
+<File of="fireside" path="ui/wheels.json" lines="4-13" />
+
+La rueda llama a gestos del juego. Una rueda solo puede llamar a lo que el jugador ya podía hacer con una tecla, así que no da ventaja a nadie.
+
+## 3. El juego comprueba lo que has dicho
+
+La palabra de `pack.json` no se cree sin más. Si un mod que dice `presentation` contiene algo que el mundo lee, se rechaza:
+
+```text
+  its data has records of 'core:item', which the simulation reads
+utmark-mod: it changes the game while pack.json says it only looks: add "simulation" to "affects", or take those records out
+```
+
+Así, un mod que cambia el juego no puede pasar por cosmético, ni en la herramienta ni al unirse a una partida.
+
+## 4. Compruébalo
+
+```sh
+utmark-mod package my_look my_look.utmod
+utmark-mod inspect my_look.utmod
+```
+
+```text
+changes       only how things look to its player: nobody else needs it
+with others   local
+holds         theme
+holds         hud
+holds         wheels
+```
+
+Lee las dos líneas `changes` y `with others`. Con gestos dentro, como en [Un pack de gestos](/es/tutorials/gesture-pack/), dicen:
+
+```text
+changes       how its player looks to others: nobody else needs it, and who lacks it sees a plain gesture
+with others   shared
+  because     3 gestures that others see
+```
+
+## 5. Con otra persona
+
+La prueba que cuenta es con otra persona: una con el mod y otra sin él. Entrad en la misma partida. Quien lo tiene ve el aspecto y abre la rueda; a quien no lo tiene no se le pide nada y ve los gestos del juego.
+
+## Resultado esperado
+
+Un `.utmod` que dice `local` o `shared`, y una partida con un amigo que nunca tuvo que instalar nada.
+
+## Errores frecuentes
+
+- **Añadir «solo un objeto».** Con él el mod es del mundo, y lo necesitan todos. Haz dos mods.
+- **Un gesto sin `like`.** Quien no tiene el pack ve lo que el juego elija por la parte del cuerpo. Elígelo tú.
+- **Colores que dicen otra cosa.** Un tema que pinta el peligro de verde no cambia nada para los demás, y confunde a su propio jugador.

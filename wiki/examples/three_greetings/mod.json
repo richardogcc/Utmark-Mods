@@ -1,0 +1,10 @@
+{
+  "format": 1,
+  "name": { "en": "Three greetings", "es": "Tres saludos" },
+  "summary": { "en": "A salute, a farewell and a cheer.", "es": "Un saludo, una despedida y un vítor." },
+  "author": "Utmark",
+  "category": "interface",
+  "gameVersion": ">=0.2.0",
+  "multiplayer": "optional",
+  "license": "CC0-1.0"
+}

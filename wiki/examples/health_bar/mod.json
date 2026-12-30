@@ -1,0 +1,10 @@
+{
+  "format": 1,
+  "name": { "en": "Long health", "es": "Salud larga" },
+  "summary": { "en": "Health as a long bar over the hotbar.", "es": "La salud como una barra larga sobre la barra rápida." },
+  "author": "Utmark",
+  "category": "interface",
+  "gameVersion": ">=0.2.0",
+  "multiplayer": "optional",
+  "license": "CC0-1.0"
+}

@@ -1,0 +1,58 @@
+---
+title: "Cambiar la barra de salud"
+short: "Un indicador"
+text: "Saca la salud de la tabla de constantes y dibújala como una barra larga con sus colores, su cifra y su sitio."
+needs: ["Tu primer tema"]
+order: 3.62
+level: 2
+minutes: 15
+example: health_bar
+---
+
+## Objetivo
+
+La salud como una barra larga sobre la barra rápida, con su número, encima del tema que lleve el jugador. Necesita Utmark 0.2.0-alpha.34 o posterior.
+
+## 1. Un tema que solo añade
+
+<File of="health_bar" path="ui/theme.json" lines="1-5" mark="5" />
+
+- Línea 5: `partial`, y sin `extends`. El tema toca una pieza y deja el resto al tema en uso.
+
+## 2. La pieza
+
+El juego dibuja las cinco constantes en una tabla. Cada una es además una pieza por sí misma: `core:hud.health`, `core:hud.stamina`, `core:hud.hunger`, `core:hud.temperature` y `core:hud.thirst`.
+
+<File of="health_bar" path="ui/theme.json" lines="6-13" mark="7,8,9,10" />
+
+- Línea 2: `type` es la forma: `bar`, `vertical_bar`, `ring`, `arc`, `segments`, `rune` o `text`.
+- Línea 3: con un `anchor` o un `offset` la pieza sale de la tabla y se pone donde digas. Las otras cuatro siguen en la tabla. `size` es su caja, en puntos de pantalla.
+- Línea 4: el relleno, la parte vacía, y el relleno cuando la salud está baja y cuando es crítica.
+- Línea 5: `label` escribe la cifra: `value` para los puntos, `percent` o `none`. `alert` hace que el indicador se marque cuando el valor está bajo.
+
+El desplazamiento cuenta desde el ancla: `[0, -84]` desde `bottom` es el centro de la pantalla, 84 puntos por encima del borde inferior.
+
+Sin los colores, la barra los tomaría de los tokens del tema en uso: `color.health`, `color.gauge.track`, `color.gauge.warning` y `color.gauge.critical`. Déjalos fuera cuando quieras que tu barra siga a cada tema.
+
+## 3. Compruébalo
+
+```sh
+utmark-mod validate my_bar
+utmark-mod ui validate-layout my_bar
+```
+
+El segundo coloca el tema en cuatro pantallas, de 1024×768 a 2560×1080, y nombra las piezas que se salen de la pantalla o quedan encima de otra.
+
+## 4. Míralo
+
+Instálalo como en [Tu primer tema](/es/tutorials/first-theme/). En **Personalizar interfaz**, la barra se puede elegir y mover como cualquier otra pieza: lo que el jugador cambie ahí queda encima de tu tema.
+
+## Resultado esperado
+
+Una barra que se vacía al bajar la salud, se vuelve ámbar por debajo de un cuarto y roja por debajo de un décimo.
+
+## Errores frecuentes
+
+- **Dar un `binding` a una pieza del juego.** La salud ya muestra la salud. `binding` es para [una pieza propia](/es/tutorials/reacting-hud/).
+- **Una barra demasiado fina para su cifra.** Mírala en el editor con la pantalla más pequeña antes de compartirla.
+- **Ocultar la tabla para mover una constante.** Oculta también las otras cuatro. Mueve la que quieras; la tabla sigue con el resto.

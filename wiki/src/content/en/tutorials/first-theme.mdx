@@ -1,0 +1,81 @@
+---
+title: "Your first theme"
+short: "Colours and letters"
+text: "Give the HUD and the menus your own colours and letters with one file of data, starting from the game's own look."
+needs: ["Set up your desk"]
+order: 3.6
+level: 1
+minutes: 15
+example: first_theme
+picture: interface-editor-en
+alt: "The interface editor of the game, where a theme is chosen and tried"
+---
+
+## Goal
+
+A theme called Birch bark: pale letters, green edges and titles in small capitals, on the HUD and on the menus. It is one file of data, without a script or a permission. It needs Utmark 0.2.0-alpha.34 or later.
+
+## 1. Begin
+
+```sh
+utmark-mod create my_theme --template ui-theme
+```
+
+It writes a small mod with `ui/theme.json` and the name of the theme in `i18n`. In `pack.json`, `"affects": ["presentation"]` says that the mod only changes how things look.
+
+The example has everything in one file, which is easier to read. The template keeps the tokens in `ui/tokens.json`; both ways are the same to the game.
+
+## 2. Where it starts from
+
+<File of="first_theme" path="ui/theme.json" lines="1-6" mark="3,4,5,6" />
+
+- Line 3: the `id` begins with that of the mod.
+- Line 4: the name the player reads is a key of `i18n/en.json` and `i18n/es.json`, never the words themselves.
+- Line 5: `extends` takes everything from another theme. What you do not say stays as in `core:classic`, the look of the game.
+- Line 6: `full` takes the place of the theme in use. `partial` lies on top of whichever theme the player wears.
+
+## 3. The tokens
+
+A token is a colour or a measure with a name. Change one and every part of the HUD that uses it follows.
+
+<File of="first_theme" path="ui/theme.json" lines="7-14" mark="10,13" />
+
+- Line 4: `color.accent` is the edge of cards and labels.
+- Line 7: `font.title` takes `sans`, `small_caps` or `uncial`. A theme cannot bring a font of its own.
+
+A colour is `#rrggbb`, or `#rrggbbaa` when it lets what is behind show through. [All twenty tokens](/en/interface/theme/) are listed with what each one paints.
+
+## 4. The menus
+
+The tokens are for the HUD. The menus and the full screens have their own colours, in `screens`.
+
+<File of="first_theme" path="ui/theme.json" lines="15-20" mark="16" />
+
+- Line 2: `core:screen` speaks of all the screens at once. One alone would be `core:screen.pause` or `core:screen.inventory`.
+
+On these screens the game moves the colour of a text until it can be read on its ground. On the HUD that is your work.
+
+## 5. Check it
+
+```sh
+utmark-mod validate my_theme
+utmark-mod ui preview my_theme
+```
+
+The first reads the folder as the game does and names each fault. The second lists what the theme changes, part by part.
+
+## 6. See it
+
+Close the folder with `utmark-mod package my_theme my_theme.utmod` and install the file by hand in the Launcher. In the game, **Settings → Interface → Interface theme** has your theme by its name.
+
+**Customise the interface → Preview** shows it in made-up situations: badly hurt, freezing, in a fight, at sea. Look at all of them before you share it.
+
+## Expected result
+
+The game with your colours. **Ctrl + Shift + U** shows the game's own look, and the same keys bring yours back.
+
+## Common mistakes
+
+- **Writing the name in the file.** `"name": "Birch bark"` is read as a key that does not exist. Put the words in `i18n`.
+- **Pale text on a pale HUD.** The HUD lies over snow, sea and night. Try the theme on all three.
+- **Changing everything at once.** Change six tokens, look, and go on.

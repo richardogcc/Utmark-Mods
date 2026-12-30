@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "id": "first_theme:theme",
+  "name": "first_theme:theme.name",
+  "extends": "core:classic",
+  "scope": "full",
+  "tokens": {
+    "color.text": "#f1ecdf",
+    "color.text.dim": "#b9b6a6",
+    "color.accent": "#6f8f6a",
+    "color.highlight": "#cfe0b4",
+    "color.panel": "#141a15e6",
+    "font.title": "small_caps"
+  },
+  "screens": [
+    { "target": "core:screen",
+      "colours": { "ground": "#121713", "line": "#6f8f6a", "text": "#f1ecdf", "dim": "#b9b6a6", "accent": "#9dbb8c", "highlight": "#cfe0b4" },
+      "fonts": { "title": "small_caps" },
+      "panel": { "material": "slate", "radius": 4, "border": 1 } }
+  ]
+}

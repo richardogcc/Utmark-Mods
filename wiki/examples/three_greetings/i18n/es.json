@@ -1,0 +1,9 @@
+{
+  "three_greetings:salute.name": "Saludo",
+  "three_greetings:salute.text": "Un puño en el pecho.",
+  "three_greetings:farewell.name": "Despedida",
+  "three_greetings:farewell.text": "Un largo adiós con el brazo.",
+  "three_greetings:cheer.name": "Vítor",
+  "three_greetings:cheer.text": "Los dos brazos arriba.",
+  "three_greetings:wheel.name": "Saludos"
+}

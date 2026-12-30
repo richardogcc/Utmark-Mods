@@ -1,0 +1,65 @@
+---
+title: "Otro aspecto para el inventario"
+short: "Una pantalla completa"
+text: "Viste solo la bolsa: su fondo, sus líneas, sus letras y sus paneles, sin tocar las demás pantallas."
+needs: ["Tu primer tema"]
+order: 3.68
+level: 2
+minutes: 15
+example: dark_bag
+---
+
+## Objetivo
+
+La bolsa sobre cuero oscuro con líneas de latón y títulos en uncial, encima de cualquier tema. Necesita Utmark 0.2.0-alpha.34 o posterior.
+
+## Lo que un tema puede hacer con una pantalla
+
+Un tema da a una pantalla completa sus colores, sus letras y el fondo de sus paneles. No mueve lo que hay en ella: los huecos, las listas y los botones de la bolsa siguen en su sitio. Solo el calendario se puede [distribuir de otra forma](/es/tutorials/calendar/).
+
+## 1. La pantalla
+
+<File of="dark_bag" path="ui/theme.json" mark="7,8,9,10" />
+
+- Línea 7: una pantalla. Las otras son `core:screen.menu`, `.pause`, `.settings`, `.map`, `.journal`, `.progression`, `.market`, `.build`, `.players`, `.chat`, `.help`, `.games`, `.gestures`, `.tafl`, `.prompts`, `.loading`, `.death` y `.year`. `core:screen` a secas habla de todas.
+- Línea 8: `ground` es el fondo, `line` los bordes, `text` y `dim` las dos tintas, `accent` lo que destaca y `highlight` lo elegido. También hay `good`, `warning` y `danger`.
+- Línea 9: `text` y `title`, cada una `sans`, `small_caps` o `uncial`.
+- Línea 10: los paneles: un material y su tinte, lo redondas que son las esquinas (de 0 a 32) y el grosor del borde (de 0 a 6).
+
+Si un texto no se pudiera leer sobre su fondo, el juego corrige su color hasta que se lee. Por eso un tema no puede esconder una línea de una pantalla pintándola del color del fondo.
+
+## 2. Todas, y luego una
+
+Un tema puede hablar de todas las pantallas y después de una. Lo que se dice de una gana:
+
+```json
+"screens": [
+  { "target": "core:screen", "fonts": { "title": "small_caps" } },
+  { "target": "core:screen.inventory", "fonts": { "title": "uncial" } }
+]
+```
+
+## 3. Compruébalo
+
+```sh
+utmark-mod validate my_bag
+utmark-mod ui preview my_bag
+```
+
+```text
+core:screen.inventory        screen changed
+```
+
+## Lo que conserva el aspecto del juego
+
+Lo que pide confianza, un permiso o un borrado no toma nada de un tema: la pregunta sobre un mod, los avisos y las confirmaciones se ven siempre igual, para que el jugador sepa quién pregunta.
+
+## Resultado esperado
+
+Abre la bolsa: cuero y latón. Abre el mapa: como estaba.
+
+## Errores frecuentes
+
+- **Pintar `text` y `ground` iguales.** El juego moverá uno de los dos, y no al color que querías.
+- **Uncial para todo.** Es una letra de títulos. Las líneas largas con ella cuestan de leer.
+- **Esperar más huecos u otro orden.** Eso no es el aspecto de la bolsa, es la bolsa.

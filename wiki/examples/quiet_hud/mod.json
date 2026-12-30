@@ -1,0 +1,10 @@
+{
+  "format": 1,
+  "name": { "en": "Quiet screen", "es": "Pantalla tranquila" },
+  "summary": { "en": "A clean screen: each thing comes when it matters.", "es": "Una pantalla limpia: cada cosa aparece cuando importa." },
+  "author": "Utmark",
+  "category": "interface",
+  "gameVersion": ">=0.2.0",
+  "multiplayer": "optional",
+  "license": "CC0-1.0"
+}

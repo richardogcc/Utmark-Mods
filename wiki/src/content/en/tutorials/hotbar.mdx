@@ -1,0 +1,70 @@
+---
+title: "A hotbar of your own"
+short: "The hotbar"
+text: "Stand the hotbar upright at the side of the screen, give it a ground of wood and make room for it."
+needs: ["Your first theme"]
+order: 3.64
+level: 2
+minutes: 15
+example: side_hotbar
+---
+
+## Goal
+
+The ten slots upright at the right of the screen, smaller and on wood. It needs Utmark 0.2.0-alpha.34 or later.
+
+## 1. Begin
+
+```sh
+utmark-mod create my_hotbar --with theme
+```
+
+## 2. The hotbar
+
+<File of="side_hotbar" path="ui/theme.json" lines="6-12" mark="7,8,9" />
+
+- Line 2: `orientation` is only for the hotbar: `horizontal` or `vertical`.
+- Line 3: the lower right corner, 16 points in and 96 up. `scale` makes the whole part smaller; from 0.5 to 3.
+- Line 4: `panel` is the ground behind a part. The materials of the game are `charcoal`, `slate`, `wood`, `stone`, `iron` and `brass`, and `colour` for a plain one. `padding` is the margin round the slots.
+
+A theme moves, turns, resizes and dresses the hotbar. It cannot change how many slots it has, what they hold or which keys choose them: those belong to the game.
+
+## 3. Make room
+
+Upright, the hotbar is 43 points wide and 420 tall. At the right it would meet the minimap above and the name of the music below.
+
+- Line 5: the minimap, a little smaller.
+- Line 6: the name of the music, moved to the left.
+
+A part you do not name stays where the theme in use has it.
+
+## 4. Check it
+
+```sh
+utmark-mod validate my_hotbar
+utmark-mod ui preview my_hotbar
+```
+
+`ui preview` writes where each part ends up on a screen of 1280 by 720 points. Compare the corners of the hotbar with those of its neighbours.
+
+Then look at it in the game, in **Customise the interface → Preview**, on the smallest screen and on the widest.
+
+## A ground of your own
+
+A panel can also be a picture of yours:
+
+```json
+"panel": { "material": "ui/images/plank.png", "padding": 12 }
+```
+
+The picture goes in `ui/images`, as a PNG of at most 512 KiB and 1024 pixels a side.
+
+## Expected result
+
+The slots in a column at the right, with the chosen one marked as always and the number keys working as before.
+
+## Common mistakes
+
+- **Covering the middle of the screen.** What is aimed at is there. Keep the hotbar on an edge.
+- **A very small scale.** The counts on the slots must still be read on a small screen.
+- **Forgetting the neighbours.** A part that moves almost always meets another. Move both in the same theme.

@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "wheels": [
+    { "id": "three_greetings:wheel", "name": "three_greetings:wheel.name",
+      "style": { "per_ring": 3 },
+      "pages": [
+        { "sectors": [
+          { "action": "three_greetings:salute" },
+          { "action": "three_greetings:farewell" },
+          { "action": "three_greetings:cheer" }
+        ] }
+      ] },
+    { "id": "core:wheels", "add": [ { "sectors": [ { "wheel": "three_greetings:wheel" } ] } ] }
+  ]
+}

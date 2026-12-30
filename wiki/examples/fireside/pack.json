@@ -1,0 +1,7 @@
+{
+  "id": "fireside",
+  "version": "0.1.0",
+  "api": 1,
+  "affects": ["presentation"],
+  "dependencies": { "core": "^0.1.0" }
+}

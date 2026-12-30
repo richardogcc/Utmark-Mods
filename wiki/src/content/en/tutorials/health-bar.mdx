@@ -1,0 +1,58 @@
+---
+title: "Change the health bar"
+short: "One gauge"
+text: "Take health out of the plank of vitals and draw it as a long bar with its own colours, figure and place."
+needs: ["Your first theme"]
+order: 3.62
+level: 2
+minutes: 15
+example: health_bar
+---
+
+## Goal
+
+Health as a long bar over the hotbar, with its number, on top of whatever theme the player wears. It needs Utmark 0.2.0-alpha.34 or later.
+
+## 1. A theme that only adds
+
+<File of="health_bar" path="ui/theme.json" lines="1-5" mark="5" />
+
+- Line 5: `partial`, and no `extends`. The theme touches one part and leaves the rest to the theme in use.
+
+## 2. The part
+
+The game draws the five vitals on one plank. Each of them is also a part by itself: `core:hud.health`, `core:hud.stamina`, `core:hud.hunger`, `core:hud.temperature` and `core:hud.thirst`.
+
+<File of="health_bar" path="ui/theme.json" lines="6-13" mark="7,8,9,10" />
+
+- Line 2: `type` is the shape: `bar`, `vertical_bar`, `ring`, `arc`, `segments`, `rune` or `text`.
+- Line 3: with an `anchor` or an `offset` the part leaves the plank and stands where you say. The other four stay on the plank. `size` is its box, in points of the screen.
+- Line 4: the fill, the empty part, and the fill when health is low and when it is critical.
+- Line 5: `label` writes the figure: `value` for the points, `percent`, or `none`. `alert` makes the gauge mark itself when the value is low.
+
+The offset counts from the anchor: `[0, -84]` from `bottom` is the middle of the screen, 84 points above the lower edge.
+
+Without the colours, the bar would take them from the tokens of the theme in use: `color.health`, `color.gauge.track`, `color.gauge.warning` and `color.gauge.critical`. Leave them out when you want your bar to follow each theme.
+
+## 3. Check it
+
+```sh
+utmark-mod validate my_bar
+utmark-mod ui validate-layout my_bar
+```
+
+The second places the theme on four screens, from 1024×768 to 2560×1080, and names the parts that leave the screen or lie over another.
+
+## 4. See it
+
+Install it as in [Your first theme](/en/tutorials/first-theme/). In **Customise the interface**, the bar can be picked and moved like any other part: what the player changes there stays on top of your theme.
+
+## Expected result
+
+A bar that empties as health goes down, turns amber under a quarter and red under a tenth.
+
+## Common mistakes
+
+- **Giving a `binding` to a part of the game.** Health already shows health. `binding` is for [a part of your own](/en/tutorials/reacting-hud/).
+- **A bar too thin for its figure.** Look at it in the editor on the smallest screen before you share it.
+- **Hiding the plank to move one vital.** It hides the other four as well. Move the one you want; the plank goes on with the rest.

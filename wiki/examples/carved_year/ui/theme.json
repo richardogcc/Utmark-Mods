@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "id": "carved_year:theme",
+  "name": "carved_year:theme.name",
+  "scope": "partial",
+  "screens": [
+    { "target": "core:screen.year",
+      "anchor": "right", "offset": [-32, 0], "scale": 0.9,
+      "colours": { "ground": "#1c130b", "line": "#7d5a34", "text": "#f0e2c4", "dim": "#c9b48c", "accent": "#d98a52", "highlight": "#ffe2a8" },
+      "fonts": { "title": "uncial" },
+      "calendar": {
+        "layout": "rows",
+        "day": { "shape": "notch", "past": "#7f5c38", "today": "#c02a12", "coming": "#4e2f18" },
+        "festival": { "colour": "#d9a441", "open": "#ffc56a", "chosen": "#fff2d0" },
+        "seasons": { "var": "#8fae6b", "sumar": "#d9b24a", "haust": "#b5653a", "vetr": "#7f9fb0" },
+        "norse": false,
+        "transition": { "duration": 0.3 } } }
+  ]
+}

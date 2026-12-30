@@ -1,0 +1,92 @@
+---
+title: "A cosmetic mod that works with friends"
+short: "Cosmetic and multiplayer"
+text: "What makes a mod only a matter of looks, what the others see of it in a shared game, and how to check that before you send it."
+needs: ["Your first theme", "Your own wheel"]
+order: 3.74
+level: 4
+minutes: 20
+example: fireside
+---
+
+## Goal
+
+A mod with a look and a wheel that you can wear in any game with others, whether they have it or not. It needs Utmark 0.2.0-alpha.35 or later.
+
+## Three kinds of mod
+
+In a game with others, the game sorts each mod by what it holds:
+
+| Kind | What it holds | In a shared game |
+|---|---|---|
+| Local | Themes, parts of the HUD, screens, the calendar, wheels | Only its player sees it. Nobody is asked for it |
+| Shared | Gestures | The others see them. Who lacks the mod sees a plain gesture of the game |
+| Of the world | Items, recipes, buildings, crops, scripts that change the world | Everybody needs it, in the same version |
+
+The first two are cosmetic: no one else needs the mod, and the world is the same with it and without it.
+
+## 1. Say it
+
+<File of="fireside" path="pack.json" mark="5" />
+
+- Line 5: `"affects": ["presentation"]` says that the mod only changes how things look.
+
+In `mod.json`, `"multiplayer": "optional"` tells the Launcher the same, for the page of the mod.
+
+## 2. Hold only what looks
+
+<File of="fireside" path="ui/theme.json" lines="5-13" mark="5" />
+
+A partial theme with two colours, and a wheel:
+
+<File of="fireside" path="ui/wheels.json" lines="4-13" />
+
+The wheel calls gestures of the game. A wheel can only call what the player could already do with a key, so it gives nobody an advantage.
+
+## 3. The game checks what you said
+
+The word in `pack.json` is not taken on trust. If a mod that says `presentation` holds something the world reads, it is refused:
+
+```text
+  its data has records of 'core:item', which the simulation reads
+utmark-mod: it changes the game while pack.json says it only looks: add "simulation" to "affects", or take those records out
+```
+
+So a mod that changes the game cannot pass for a cosmetic one, neither in the tool nor on joining a game.
+
+## 4. Check it
+
+```sh
+utmark-mod package my_look my_look.utmod
+utmark-mod inspect my_look.utmod
+```
+
+```text
+changes       only how things look to its player: nobody else needs it
+with others   local
+holds         theme
+holds         hud
+holds         wheels
+```
+
+Read the two lines `changes` and `with others`. With gestures inside, as in [A pack of gestures](/en/tutorials/gesture-pack/), they say:
+
+```text
+changes       how its player looks to others: nobody else needs it, and who lacks it sees a plain gesture
+with others   shared
+  because     3 gestures that others see
+```
+
+## 5. With somebody else
+
+The trial that counts is with another person: one with the mod and one without. Join the same game. Who has it sees the look and opens the wheel; who lacks it is asked for nothing and sees the gestures of the game.
+
+## Expected result
+
+A `.utmod` that says `local` or `shared`, and a game with a friend who never had to install anything.
+
+## Common mistakes
+
+- **Adding "just one item".** With it the mod is of the world, and everybody needs it. Make two mods.
+- **A gesture without `like`.** Who lacks the pack sees what the game chooses by the part of the body. Choose it yourself.
+- **Colours that say something else.** A theme that paints danger green changes nothing for the others, and confuses its own player.

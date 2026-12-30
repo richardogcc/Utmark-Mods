@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "id": "round_vitals:theme",
+  "name": "round_vitals:theme.name",
+  "extends": "core:classic",
+  "scope": "full",
+  "tokens": { "color.gauge.track": "#0c0a08d8" },
+  "components": [
+    { "target": "core:hud.vitals", "visible": false },
+    { "target": "core:hud.health", "type": "ring", "anchor": "bottom_left", "offset": [28, -28], "size": [88, 88],
+      "style": { "thickness": 9, "icon": "health", "label": "value", "label_size": 16, "alert": true } },
+    { "target": "core:hud.stamina", "type": "arc", "anchor": "bottom_left", "offset": [16, -16], "size": [112, 112],
+      "style": { "thickness": 5, "start": -150, "sweep": 120 } },
+    { "target": "core:hud.hunger", "type": "ring", "anchor": "bottom_left", "offset": [136, -28], "size": [44, 44],
+      "style": { "thickness": 5, "icon": "hunger", "alert": true } },
+    { "target": "core:hud.thirst", "type": "ring", "anchor": "bottom_left", "offset": [188, -28], "size": [44, 44],
+      "style": { "thickness": 5, "icon": "thirst", "alert": true } },
+    { "target": "core:hud.temperature", "type": "ring", "anchor": "bottom_left", "offset": [240, -28], "size": [44, 44],
+      "style": { "thickness": 5, "icon": "warmth", "alert": true } }
+  ]
+}

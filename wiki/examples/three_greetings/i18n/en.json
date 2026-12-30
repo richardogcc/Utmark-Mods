@@ -1,0 +1,9 @@
+{
+  "three_greetings:salute.name": "Salute",
+  "three_greetings:salute.text": "A fist on the chest.",
+  "three_greetings:farewell.name": "Farewell",
+  "three_greetings:farewell.text": "A long wave of the arm.",
+  "three_greetings:cheer.name": "Cheer",
+  "three_greetings:cheer.text": "Both arms up.",
+  "three_greetings:wheel.name": "Greetings"
+}

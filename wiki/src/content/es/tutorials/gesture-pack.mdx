@@ -1,0 +1,90 @@
+---
+title: "Un pack de gestos"
+short: "Varios gestos"
+text: "Tres gestos en un archivo de animaciones, cada uno con su nombre, su parte del cuerpo y su sustituto, y una rueda que los reúne."
+needs: ["Tu propio gesto", "Tu propia rueda"]
+order: 11.6
+level: 4
+minutes: 30
+example: three_greetings
+picture: interface-gestures-es
+alt: "El visor de gestos del juego, donde se mira cada gesto de un pack"
+---
+
+## Objetivo
+
+Un pack con un saludo, una despedida y un vítor, y una rueda propia. Son datos y un archivo de animaciones, sin script ni permisos. Necesita Utmark 0.2.0-alpha.36 o posterior.
+
+Las tres animaciones del ejemplo están tomadas de [Gestos vikingos](https://github.com/richardogcc/Utmark-Mods/tree/main/mods/viking_gestures), con licencia CC0, para que puedas seguir los pasos sin abrir Blender. En un pack tuyo serían las tuyas.
+
+## 1. Empieza
+
+```sh
+utmark-mod create my_gestures --template gesture-pack
+```
+
+Escribe un pack con un gesto y su animación, para crecer desde ahí.
+
+## 2. Un archivo, muchas animaciones
+
+Haz las animaciones como en [Tu propio gesto](/es/tutorials/gestures/), cada una como una acción con su nombre, y expórtalas juntas en un GLB. Cada gesto nombra su acción en `clip`.
+
+<File of="three_greetings" path="data/gestures.json" mark="5,8,11" />
+
+- Línea 5: el saludo toma el cuerpo de cintura para arriba, `upper`, así que se puede hacer andando. `"hands": "free"` pide las manos vacías: el puño va al pecho.
+- Línea 8: la despedida usa el mismo archivo y otro `clip`.
+- Línea 11: el vítor toma todo el cuerpo, `body`, así que necesita los pies en el suelo y termina al andar.
+
+Cada gesto tiene su `like`: el gesto del juego que ve quien no tiene el pack.
+
+## 3. Nombres y orden
+
+La `category` dice dónde lo ponen las listas: `greeting`, `social`, `ritual`, `celebration`, `mood`, `dance` o `cosmetic`. El `icon` es un signo de las ruedas, o una imagen tuya como `ui/images/salute.png`.
+
+Cada nombre y cada frase es una clave de `i18n`, en los dos idiomas.
+
+## 4. Una rueda para el pack
+
+Los gestos de un mod aparecen solos en la rueda de gestos, en las páginas siguientes a la primera. Un pack puede traer además su propia rueda:
+
+<File of="three_greetings" path="ui/wheels.json" lines="4-13" mark="8,9,10" />
+
+Un sector nombra un gesto por su id. La segunda entrada del archivo añade una puerta a la rueda de ruedas, como en [Tu propia rueda](/es/tutorials/wheels/).
+
+## 5. Compruébalo
+
+```sh
+utmark-mod validate my_gestures
+utmark-mod gestures list --mod my_gestures
+utmark-mod gestures inspect my_gestures:cheer --mod my_gestures
+```
+
+```text
+three_greetings:cheer
+  name three_greetings:cheer.name  category celebration  layer body  priority 5  intensity 1
+  animation greetings.glb  clip cheer
+  blends in 0.25 s, out 0.3 s; plays once, ends on walking, ends on a blow
+  the animation lasts 3.00 s and moves 65 channels of the player; one turn of the gesture lasts 3.00 s
+```
+
+`validate` compara cada animación con el personaje. `inspect` dice lo que el juego ha entendido de un gesto: léelo para cada uno del pack.
+
+Después mira cada gesto en **Ajustes → Interfaz → Visor de gestos**.
+
+## Los límites
+
+| Qué | Como mucho |
+|---|---|
+| Gestos de un pack | 64 |
+| El archivo de animaciones | 8 MB |
+| Una animación | 60 segundos |
+
+## Resultado esperado
+
+Tres gestos nuevos en la rueda de gestos, una rueda del pack en la rueda de ruedas, y un amigo sin el pack que te ve saludar con la mano.
+
+## Errores frecuentes
+
+- **La misma animación con dos nombres.** Dos gestos que se ven igual son un gesto. Da a cada uno un movimiento propio.
+- **Un `clip` que no está en el archivo.** El nombre es el de la acción en Blender, letra por letra.
+- **`body` para todo.** Un gesto de brazos que impide andar se usa menos.

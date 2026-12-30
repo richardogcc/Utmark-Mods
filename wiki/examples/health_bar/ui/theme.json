@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "id": "health_bar:theme",
+  "name": "health_bar:theme.name",
+  "scope": "partial",
+  "components": [
+    { "target": "core:hud.health", "type": "bar",
+      "anchor": "bottom", "offset": [0, -84], "size": [320, 14],
+      "style": { "foreground": "#b0503f", "background": "#0c0a08d8", "warning": "#d9a441", "critical": "#d8553f",
+                 "icon": "health", "label": "value", "label_size": 12, "alert": true },
+      "panel": { "material": "charcoal", "padding": 6 },
+      "transition": { "duration": 0.3 } }
+  ]
+}

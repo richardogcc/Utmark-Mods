@@ -1,0 +1,77 @@
+---
+title: "An interface that reacts"
+short: "When it is shown"
+text: "A clean screen where each part comes when it matters: when a value is low, when it changes, with a weapon drawn or while building. And two gauges of your own."
+needs: ["Change the health bar"]
+order: 3.72
+level: 4
+minutes: 25
+example: quiet_hud
+---
+
+## Goal
+
+Nothing on screen while all is well. The vitals come when one is low, the hotbar when you change slot, and two new gauges tell of the air left under water and of the animal that has noticed you. No script: it is all in the theme. It needs Utmark 0.2.0-alpha.34 or later.
+
+## 1. When a part is shown
+
+<File of="quiet_hud" path="ui/theme.json" lines="6-10" mark="8,10" />
+
+`show` is `"always"` or a rule with up to four reasons in `when`:
+
+| Reason | It brings the part when |
+|---|---|
+| `low` | its value is under `below`, a part of the whole from 0 to 1 |
+| `changed` | its value has just changed |
+| `combat` | a weapon is drawn |
+| `building` | the player is building |
+
+- Line 3: the plank comes when the lowest of its vitals is under four tenths, or with a weapon drawn. `for` keeps it four seconds after the reason is gone, and `fade` is the time it takes to come and to go.
+- Line 5: the hotbar comes when another slot is chosen.
+
+Under one tenth a value is always shown, whatever the rule says: a theme cannot hide that the player is dying. And the player can call the whole interface at any time.
+
+## 2. A gauge of your own
+
+A part whose `target` begins with the id of your mod is new. It needs a `type` and a `binding`: the value it shows.
+
+<File of="quiet_hud" path="ui/theme.json" lines="11-14" mark="11,14" />
+
+- Line 1: `player.breath.normalized` is the air left under water, from 0 to 1.
+- Line 4: it is only shown when it is not full, so it appears on diving and goes when you come up.
+
+A shape takes a value that is a part of the whole, from 0 to 1, such as those that end in `.normalized`. A gauge of type `text` takes any, such as `player.health.current` or `world.time.hour`. [All the values](/en/interface/bindings/) are listed with what each one counts.
+
+## 3. One that tells of a change
+
+<File of="quiet_hud" path="ui/theme.json" lines="15-18" mark="15,18" />
+
+- Line 1: `player.stealth.normalized` is how much the nearest animal has noticed the player.
+- Line 4: the rune appears when that changes and stays three seconds.
+
+A theme may add up to 32 gauges of its own.
+
+## 4. Check it
+
+```sh
+utmark-mod validate my_hud
+utmark-mod ui list-bindings
+```
+
+The second lists every value with its unit. A name that is not there is refused: a theme reads what the game offers and nothing else.
+
+In **Customise the interface → Preview**, go through the situations: badly hurt, in a fight, at sea. Each should bring what it needs and no more.
+
+## From a script
+
+A script reads the same values with <F n="ui.bindings" />, since the Lua API 1.0.0-rc.7 and with the permission `ui.read`. A theme needs neither a script nor a permission; use the script only for what a rule of `show` cannot say.
+
+## Expected result
+
+A walk with a clean screen. Draw the axe and the vitals and the hotbar come; go under water and the arc counts your air.
+
+## Common mistakes
+
+- **`below` too low.** With 0.1 the part comes when it is already too late. Between 0.3 and 0.5 gives time to act.
+- **`for` at 0 with `changed`.** The part blinks. Give it a few seconds.
+- **Hiding everything.** Somebody new to the game needs to see the vitals. Say in the description of the mod that the screen is clean.

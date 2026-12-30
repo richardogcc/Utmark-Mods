@@ -1,0 +1,90 @@
+---
+title: "A pack of gestures"
+short: "Several gestures"
+text: "Three gestures in one file of animations, each with its name, its part of the body and its stand-in, and a wheel that holds them."
+needs: ["Your own gesture", "Your own wheel"]
+order: 11.6
+level: 4
+minutes: 30
+example: three_greetings
+picture: interface-gestures-en
+alt: "The gesture viewer of the game, where each gesture of a pack is looked at"
+---
+
+## Goal
+
+A pack with a salute, a farewell and a cheer, and a wheel of its own. It is data and one file of animations, without a script or a permission. It needs Utmark 0.2.0-alpha.36 or later.
+
+The three animations of the example are taken from [Viking Gestures](https://github.com/richardogcc/Utmark-Mods/tree/main/mods/viking_gestures), under CC0, so that you can follow the steps without opening Blender. In a pack of yours they would be your own.
+
+## 1. Begin
+
+```sh
+utmark-mod create my_gestures --template gesture-pack
+```
+
+It writes a pack with one gesture and its animation, to grow from.
+
+## 2. One file, many animations
+
+Make the animations as in [Your own gesture](/en/tutorials/gestures/), each as an action with its own name, and export them together in one GLB. Each gesture names its action in `clip`.
+
+<File of="three_greetings" path="data/gestures.json" mark="5,8,11" />
+
+- Line 5: the salute takes the `upper` body, so it can be made while walking. `"hands": "free"` asks for empty hands: the fist goes to the chest.
+- Line 8: the farewell uses the same file and another `clip`.
+- Line 11: the cheer takes the whole `body`, so it needs the feet on the ground and ends on walking.
+
+Every gesture has its `like`: the gesture of the game that is seen by whoever does not have the pack.
+
+## 3. Names and order
+
+The `category` says where the lists put each one: `greeting`, `social`, `ritual`, `celebration`, `mood`, `dance` or `cosmetic`. The `icon` is a sign of the wheels, or a picture of yours such as `ui/images/salute.png`.
+
+Each name and each sentence is a key of `i18n`, in both languages.
+
+## 4. A wheel for the pack
+
+The gestures of a mod appear by themselves on the wheel of gestures, on the pages after the first. A pack can also bring its own wheel:
+
+<File of="three_greetings" path="ui/wheels.json" lines="4-13" mark="8,9,10" />
+
+A sector names a gesture by its id. The second entry of the file adds a door to the wheel of wheels, as in [Your own wheel](/en/tutorials/wheels/).
+
+## 5. Check it
+
+```sh
+utmark-mod validate my_gestures
+utmark-mod gestures list --mod my_gestures
+utmark-mod gestures inspect my_gestures:cheer --mod my_gestures
+```
+
+```text
+three_greetings:cheer
+  name three_greetings:cheer.name  category celebration  layer body  priority 5  intensity 1
+  animation greetings.glb  clip cheer
+  blends in 0.25 s, out 0.3 s; plays once, ends on walking, ends on a blow
+  the animation lasts 3.00 s and moves 65 channels of the player; one turn of the gesture lasts 3.00 s
+```
+
+`validate` holds each animation against the character. `inspect` says what the game understood of one gesture: read it for each one of the pack.
+
+Then look at every gesture in **Settings → Interface → Gesture viewer**.
+
+## The limits
+
+| What | At most |
+|---|---|
+| Gestures of a pack | 64 |
+| The file of animations | 8 MB |
+| An animation | 60 seconds |
+
+## Expected result
+
+Three new gestures on the wheel of gestures, a wheel of the pack in the wheel of wheels, and a friend without the pack who sees you wave.
+
+## Common mistakes
+
+- **The same animation under two names.** Two gestures that look alike are one gesture. Give each a movement of its own.
+- **A `clip` that is not in the file.** The name is that of the action in Blender, letter by letter.
+- **`body` for everything.** A gesture of the arms that stops the player from walking is used less.

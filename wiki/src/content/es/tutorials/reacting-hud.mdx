@@ -1,0 +1,77 @@
+---
+title: "Una interfaz que reacciona"
+short: "Cuándo se muestra"
+text: "Una pantalla limpia donde cada pieza aparece cuando importa: cuando un valor está bajo, cuando cambia, con un arma desenvainada o al construir. Y dos indicadores propios."
+needs: ["Cambiar la barra de salud"]
+order: 3.72
+level: 4
+minutes: 25
+example: quiet_hud
+---
+
+## Objetivo
+
+Nada en pantalla mientras todo va bien. Las constantes aparecen cuando una está baja, la barra rápida cuando cambias de hueco, y dos indicadores nuevos avisan del aire que queda bajo el agua y del animal que te ha advertido. Sin script: todo está en el tema. Necesita Utmark 0.2.0-alpha.34 o posterior.
+
+## 1. Cuándo se muestra una pieza
+
+<File of="quiet_hud" path="ui/theme.json" lines="6-10" mark="8,10" />
+
+`show` es `"always"` o una regla con hasta cuatro motivos en `when`:
+
+| Motivo | Trae la pieza cuando |
+|---|---|
+| `low` | su valor está por debajo de `below`, una parte del total de 0 a 1 |
+| `changed` | su valor acaba de cambiar |
+| `combat` | hay un arma desenvainada |
+| `building` | el jugador está construyendo |
+
+- Línea 3: la tabla aparece cuando la más baja de sus constantes está por debajo de cuatro décimos, o con un arma desenvainada. `for` la mantiene cuatro segundos después de que el motivo se vaya, y `fade` es lo que tarda en aparecer y en irse.
+- Línea 5: la barra rápida aparece cuando se elige otro hueco.
+
+Por debajo de un décimo un valor se muestra siempre, diga lo que diga la regla: un tema no puede ocultar que el jugador se muere. Y el jugador puede llamar a toda la interfaz en cualquier momento.
+
+## 2. Un indicador propio
+
+Una pieza cuyo `target` empieza por el id de tu mod es nueva. Necesita un `type` y un `binding`: el valor que muestra.
+
+<File of="quiet_hud" path="ui/theme.json" lines="11-14" mark="11,14" />
+
+- Línea 1: `player.breath.normalized` es el aire que queda bajo el agua, de 0 a 1.
+- Línea 4: solo se muestra cuando no está lleno, así que aparece al sumergirte y se va al salir.
+
+Una forma toma un valor que sea una parte del total, de 0 a 1, como los que acaban en `.normalized`. Un indicador de tipo `text` toma cualquiera, como `player.health.current` o `world.time.hour`. [Todos los valores](/es/interface/bindings/) están en una lista con lo que cuenta cada uno.
+
+## 3. Uno que avisa de un cambio
+
+<File of="quiet_hud" path="ui/theme.json" lines="15-18" mark="15,18" />
+
+- Línea 1: `player.stealth.normalized` es cuánto ha advertido al jugador el animal cercano que más lo ha advertido.
+- Línea 4: la runa aparece cuando eso cambia y se queda tres segundos.
+
+Un tema puede añadir hasta 32 indicadores propios.
+
+## 4. Compruébalo
+
+```sh
+utmark-mod validate my_hud
+utmark-mod ui list-bindings
+```
+
+El segundo enumera cada valor con su unidad. Un nombre que no esté ahí se rechaza: un tema lee lo que el juego ofrece y nada más.
+
+En **Personalizar interfaz → Vista previa**, recorre las situaciones: malherido, en combate, en el mar. Cada una debería traer lo que necesita y nada más.
+
+## Desde un script
+
+Un script lee los mismos valores con <F n="ui.bindings" />, desde la API de Lua 1.0.0-rc.7 y con el permiso `ui.read`. Un tema no necesita ni script ni permiso; usa el script solo para lo que una regla de `show` no puede decir.
+
+## Resultado esperado
+
+Un paseo con la pantalla limpia. Desenvaina el hacha y aparecen las constantes y la barra rápida; métete bajo el agua y el arco cuenta tu aire.
+
+## Errores frecuentes
+
+- **`below` demasiado bajo.** Con 0.1 la pieza aparece cuando ya es tarde. Entre 0.3 y 0.5 da tiempo a actuar.
+- **`for` a 0 con `changed`.** La pieza parpadea. Dale unos segundos.
+- **Ocultarlo todo.** Quien empieza a jugar necesita ver las constantes. Di en la descripción del mod que la pantalla queda limpia.

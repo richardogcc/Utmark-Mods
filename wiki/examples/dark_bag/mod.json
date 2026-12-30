@@ -1,0 +1,10 @@
+{
+  "format": 1,
+  "name": { "en": "Leather bag", "es": "Bolsa de cuero" },
+  "summary": { "en": "The bag on dark leather with brass lines.", "es": "La bolsa sobre cuero oscuro con líneas de latón." },
+  "author": "Utmark",
+  "category": "interface",
+  "gameVersion": ">=0.2.0",
+  "multiplayer": "optional",
+  "license": "CC0-1.0"
+}
