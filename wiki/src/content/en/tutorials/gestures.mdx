@@ -1,0 +1,94 @@
+---
+title: "Your own gesture"
+short: "Gestures and animations"
+text: "An animation made in Blender on the game's character, with the wheel, the viewer and what the others see without your mod."
+needs: ["Your first item", "Blender, only if you want to make your own animation"]
+order: 11.5
+level: 4
+minutes: 40
+example: look_up
+picture: interface-gestures-en
+alt: "The gesture viewer with the character kneeling and both hands raised"
+---
+
+## Goal
+
+A new gesture for the player's body. It is one file of data and one animation, without a script or a permission. It needs Utmark 0.2.0-alpha.36 or later.
+
+The example comes with its animation, so you can follow the steps without opening Blender.
+
+## 1. The gesture
+
+<File of="look_up" path="data/gestures.json" mark="9,10,11,12" />
+
+- Line 9: the file with the animation. One file can hold many.
+- Line 10: which animation of the file.
+- Line 11: the part of the body it takes. Of the head alone, it can be made sitting down.
+- Line 12: which gesture of the game is seen by whoever does not have your mod.
+
+In `pack.json`, `"affects": ["presentation"]` says that nobody else needs it to play together. The gesture appears by itself on the wheel of gestures, and [a wheel of yours](/en/tutorials/wheels/) can name it by its id.
+
+## 2. The character in Blender
+
+The character of the game opens in Blender. It is in the folder of the installed game: `content/core/models/avatar/avatar.glb`.
+
+1. **File → Import → glTF 2.0** and choose it. The armature has 65 bones. Do not rename them, scale them or change their rest pose.
+2. Delete the animations that come with it, so that only yours travels, and hide the mesh while you do not need it.
+3. In **Pose Mode**, turn bones and insert keys. Begin and end near the standing pose: the game blends the way in and the way out.
+4. Only the hips, `pelvis`, may also be moved. Leave `root` where it is.
+5. Give the action the name you wrote in `clip`.
+6. Delete the mesh and export: **File → Export → glTF 2.0**, format **glTF Binary (.glb)**.
+
+## 3. Check it
+
+```sh
+utmark-mod validate look_up
+```
+
+It holds each animation against the character, bone by bone. If something does not fit it says which bone, at which second and by how much. In the game, a gesture that does not fit is shown as its stand-in.
+
+Then look at it in **Settings → Interface → Gesture viewer**. Turn the figure and slow it down: the knees, the hands and the ground are where faults show.
+
+## A gesture that stays
+
+To kneel until the player moves, one animation goes down, stays and gets up. This is a line of [Viking Gestures](https://github.com/richardogcc/Utmark-Mods/tree/main/mods/viking_gestures):
+
+```json
+{ "id": "viking_gestures:kneel", "clip": "kneel", "layer": "body", "loop_from": 1.4, "loop_to": 4.6 }
+```
+
+What lies between `loop_from` and `loop_to` repeats. Make the pose at both moments the same, or a jump will be seen.
+
+## Every field
+
+| Field | Takes |
+|---|---|
+| `name`, `animation` | Always needed: a text of `i18n` and the GLB |
+| `text`, `icon`, `category` | A sentence; a sign of the wheels or `ui/images/mine.png`; `greeting`, `social`, `ritual`, `celebration`, `mood`, `dance` or `cosmetic` |
+| `clip`, `duration`, `loop`, `loop_from`, `loop_to` | Which animation, for how long (0.3 to 60 s) and what repeats |
+| `layer`, `bones` | `body`, `upper`, `arms`, `left_arm`, `right_arm` or `head`; and, of that part, only some bones |
+| `intensity`, `blend_in`, `blend_out` | 0.1 to 1; seconds to come in and go out |
+| `priority` | 0 to 9. A lower one does not cut it short |
+| `cancel_on_move`, `cancel_on_damage`, `allow_in_combat` | When it ends, and whether it may begin after a blow |
+| `hands`, `needs`, `time` | `free` for empty hands; an item to carry; `day` or `night` |
+| `prop`, `sound`, `effect` | An item only seen in the hand; `sounds/mine.ogg`; `dust` or `leaves` |
+| `like` | `wave`, `point`, `nod`, `shake`, `stretch` or `dance` |
+
+## The limits
+
+| What | At most |
+|---|---|
+| Gestures of a mod | 64 |
+| The file | 8 MB |
+| An animation | 60 seconds |
+| The hips, from rest | 0.6 m aside, 1 m down, 0.5 m up |
+| The body, in `body` | 12 cm under the ground, 45 cm above it |
+
+A gesture is only seen. It moves nobody, does no damage, spends nothing and cannot pass for a blow, a job or something done between two people.
+
+## Common mistakes
+
+- **Using an animation of another skeleton**, such as Mixamo's. The game does not adapt it: transfer it to these bones in Blender first.
+- **Sharing an animation that is not yours.** Read its licence and name its author in the credits.
+- **Scaling a bone.** It is always refused: a gesture cannot change the size of the body.
+- **Forgetting `like`.** Without it the game chooses by the part of the body, and a prayer may look like stretching.

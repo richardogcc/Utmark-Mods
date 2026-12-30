@@ -1,0 +1,94 @@
+---
+title: "Tu propio gesto"
+short: "Gestos y animaciones"
+text: "Una animación hecha en Blender sobre el personaje del juego, con la rueda, el visor y lo que ven los demás sin tu mod."
+needs: ["Tu primer objeto", "Blender, solo si quieres hacer tu propia animación"]
+order: 11.5
+level: 4
+minutes: 40
+example: look_up
+picture: interface-gestures-es
+alt: "El visor de gestos con el personaje de rodillas y las dos manos en alto"
+---
+
+## Objetivo
+
+Un gesto nuevo para el cuerpo del jugador. Es un archivo de datos y una animación, sin script ni permisos. Necesita Utmark 0.2.0-alpha.36 o posterior.
+
+El ejemplo trae su animación, así que puedes seguir los pasos sin abrir Blender.
+
+## 1. El gesto
+
+<File of="look_up" path="data/gestures.json" mark="9,10,11,12" />
+
+- Línea 9: el archivo con la animación. Uno solo puede llevar muchas.
+- Línea 10: qué animación del archivo.
+- Línea 11: la parte del cuerpo que toma. Si es solo la cabeza, se puede hacer sentado.
+- Línea 12: qué gesto del juego ve quien no tiene tu mod.
+
+En `pack.json`, `"affects": ["presentation"]` dice que nadie más lo necesita para jugar juntos. El gesto aparece solo en la rueda de gestos, y [una rueda tuya](/es/tutorials/wheels/) puede nombrarlo por su id.
+
+## 2. El personaje en Blender
+
+El personaje del juego se abre en Blender. Está en la carpeta del juego instalado: `content/core/models/avatar/avatar.glb`.
+
+1. **File → Import → glTF 2.0** y elígelo. El esqueleto tiene 65 huesos. No los renombres, no los escales y no cambies su pose de reposo.
+2. Borra las animaciones que trae, para que solo viaje la tuya, y oculta la malla mientras no la necesites.
+3. En **Pose Mode**, gira huesos e inserta claves. Empieza y acaba cerca de la postura de pie: el juego funde la entrada y la salida.
+4. Solo la cadera, `pelvis`, se puede además mover. Deja `root` donde está.
+5. Dale a la acción el nombre que escribiste en `clip`.
+6. Borra la malla y exporta: **File → Export → glTF 2.0**, formato **glTF Binary (.glb)**.
+
+## 3. Compruébalo
+
+```sh
+utmark-mod validate look_up
+```
+
+Compara cada animación con el personaje, hueso a hueso. Si algo no encaja dice qué hueso, en qué segundo y por cuánto. En el juego, un gesto que no encaja se ve como su sustituto.
+
+Después míralo en **Ajustes → Interfaz → Visor de gestos**. Gira la figura y ponla despacio: los fallos se ven en las rodillas, las manos y el suelo.
+
+## Un gesto que se queda
+
+Para arrodillarse hasta que el jugador se mueva, una sola animación baja, se queda y se levanta. Esta es una línea de [Gestos vikingos](https://github.com/richardogcc/Utmark-Mods/tree/main/mods/viking_gestures):
+
+```json
+{ "id": "viking_gestures:kneel", "clip": "kneel", "layer": "body", "loop_from": 1.4, "loop_to": 4.6 }
+```
+
+Lo que hay entre `loop_from` y `loop_to` se repite. Haz que la postura en los dos momentos sea la misma, o se verá un salto.
+
+## Todos los campos
+
+| Campo | Admite |
+|---|---|
+| `name`, `animation` | Siempre hacen falta: un texto de `i18n` y el GLB |
+| `text`, `icon`, `category` | Una frase; un signo de las ruedas o `ui/images/mio.png`; `greeting`, `social`, `ritual`, `celebration`, `mood`, `dance` o `cosmetic` |
+| `clip`, `duration`, `loop`, `loop_from`, `loop_to` | Qué animación, cuánto dura (0,3 a 60 s) y qué se repite |
+| `layer`, `bones` | `body`, `upper`, `arms`, `left_arm`, `right_arm` o `head`; y, de esa parte, solo algunos huesos |
+| `intensity`, `blend_in`, `blend_out` | 0,1 a 1; segundos de entrada y de salida |
+| `priority` | 0 a 9. Uno menor no lo interrumpe |
+| `cancel_on_move`, `cancel_on_damage`, `allow_in_combat` | Cuándo termina, y si puede empezar tras un golpe |
+| `hands`, `needs`, `time` | `free` para manos vacías; un objeto que llevar; `day` o `night` |
+| `prop`, `sound`, `effect` | Un objeto que solo se ve en la mano; `sounds/mio.ogg`; `dust` o `leaves` |
+| `like` | `wave`, `point`, `nod`, `shake`, `stretch` o `dance` |
+
+## Los límites
+
+| Qué | Como mucho |
+|---|---|
+| Gestos de un mod | 64 |
+| El archivo | 8 MB |
+| Una animación | 60 segundos |
+| La cadera, desde el reposo | 0,6 m a un lado, 1 m abajo, 0,5 m arriba |
+| El cuerpo, en `body` | 12 cm bajo el suelo, 45 cm por encima |
+
+Un gesto solo se ve. No mueve a nadie, no hace daño, no gasta nada y no puede pasar por un golpe, un trabajo o algo hecho entre dos personas.
+
+## Errores frecuentes
+
+- **Usar una animación de otro esqueleto**, como los de Mixamo. El juego no la adapta: pásala antes a estos huesos en Blender.
+- **Compartir una animación que no es tuya.** Lee su licencia y nombra a su autor en los créditos.
+- **Escalar un hueso.** Se rechaza siempre: un gesto no puede cambiar el tamaño del cuerpo.
+- **Olvidar `like`.** Sin él el juego elige por la parte del cuerpo, y un rezo puede parecer un estiramiento.

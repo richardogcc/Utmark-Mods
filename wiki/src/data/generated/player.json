@@ -492,6 +492,210 @@
    "en": "Gestures",
    "es": "Gestos"
   },
+  "gesture.view.blend": {
+   "en": "Eases",
+   "es": "Transición"
+  },
+  "gesture.view.blend.of": {
+   "en": "{in} in, {out} out",
+   "es": "{in} al entrar, {out} al salir"
+  },
+  "gesture.view.ends": {
+   "en": "Ends early",
+   "es": "Se corta"
+  },
+  "gesture.view.ends.both": {
+   "en": "If you walk or are hurt",
+   "es": "Si caminas o te hieren"
+  },
+  "gesture.view.ends.hurt": {
+   "en": "If you are hurt",
+   "es": "Si te hieren"
+  },
+  "gesture.view.ends.move": {
+   "en": "If you walk",
+   "es": "Si caminas"
+  },
+  "gesture.view.ends.self": {
+   "en": "Only by itself or by you",
+   "es": "Solo cuando acaba o tú quieras"
+  },
+  "gesture.view.fight": {
+   "en": "In a fight",
+   "es": "En combate"
+  },
+  "gesture.view.fight.no": {
+   "en": "Not allowed",
+   "es": "No se puede"
+  },
+  "gesture.view.fight.yes": {
+   "en": "Allowed",
+   "es": "Se puede"
+  },
+  "gesture.view.front": {
+   "en": "From the front",
+   "es": "De frente"
+  },
+  "gesture.view.game": {
+   "en": "The game",
+   "es": "El juego"
+  },
+  "gesture.view.hands": {
+   "en": "Hands",
+   "es": "Manos"
+  },
+  "gesture.view.hands.any": {
+   "en": "Whatever they hold",
+   "es": "Con lo que lleven"
+  },
+  "gesture.view.hands.free": {
+   "en": "Must be empty",
+   "es": "Deben estar vacías"
+  },
+  "gesture.view.hour": {
+   "en": "Time",
+   "es": "Momento"
+  },
+  "gesture.view.hour.day": {
+   "en": "Only by day",
+   "es": "Solo de día"
+  },
+  "gesture.view.hour.night": {
+   "en": "Only by night",
+   "es": "Solo de noche"
+  },
+  "gesture.view.kind": {
+   "en": "Kind",
+   "es": "Tipo"
+  },
+  "gesture.view.kind.celebration": {
+   "en": "Celebration",
+   "es": "Celebración"
+  },
+  "gesture.view.kind.cosmetic": {
+   "en": "For show",
+   "es": "Adorno"
+  },
+  "gesture.view.kind.dance": {
+   "en": "Dance",
+   "es": "Baile"
+  },
+  "gesture.view.kind.greeting": {
+   "en": "Greeting",
+   "es": "Saludo"
+  },
+  "gesture.view.kind.mood": {
+   "en": "Mood",
+   "es": "Ánimo"
+  },
+  "gesture.view.kind.ritual": {
+   "en": "Ritual",
+   "es": "Ritual"
+  },
+  "gesture.view.kind.social": {
+   "en": "Social",
+   "es": "Social"
+  },
+  "gesture.view.length": {
+   "en": "Lasts",
+   "es": "Dura"
+  },
+  "gesture.view.length.endless": {
+   "en": "Until you end it",
+   "es": "Hasta que lo termines"
+  },
+  "gesture.view.needs": {
+   "en": "Needs",
+   "es": "Necesita"
+  },
+  "gesture.view.new_page": {
+   "en": "A new one",
+   "es": "Una nueva"
+  },
+  "gesture.view.on_wheel": {
+   "en": "On a wheel",
+   "es": "En una rueda"
+  },
+  "gesture.view.others": {
+   "en": "Others see",
+   "es": "Los demás ven"
+  },
+  "gesture.view.others.like": {
+   "en": "Without the mod: {name}",
+   "es": "Sin el mod: {name}"
+  },
+  "gesture.view.others.same": {
+   "en": "The same",
+   "es": "Lo mismo"
+  },
+  "gesture.view.page": {
+   "en": "Page",
+   "es": "Página"
+  },
+  "gesture.view.part": {
+   "en": "Moves",
+   "es": "Mueve"
+  },
+  "gesture.view.part.arms": {
+   "en": "Both arms",
+   "es": "Los dos brazos"
+  },
+  "gesture.view.part.body": {
+   "en": "The whole body",
+   "es": "Todo el cuerpo"
+  },
+  "gesture.view.part.head": {
+   "en": "The head",
+   "es": "La cabeza"
+  },
+  "gesture.view.part.left_arm": {
+   "en": "The left arm",
+   "es": "El brazo izquierdo"
+  },
+  "gesture.view.part.right_arm": {
+   "en": "The right arm",
+   "es": "El brazo derecho"
+  },
+  "gesture.view.part.upper": {
+   "en": "From the waist up",
+   "es": "De cintura para arriba"
+  },
+  "gesture.view.put_done": {
+   "en": "Added to {name}",
+   "es": "Añadido a {name}"
+  },
+  "gesture.view.seconds": {
+   "en": "{n} s",
+   "es": "{n} s"
+  },
+  "gesture.view.source": {
+   "en": "Comes from",
+   "es": "Viene de"
+  },
+  "gesture.view.starred": {
+   "en": "{name} is a favourite now",
+   "es": "{name} ya es favorito"
+  },
+  "gesture.view.there": {
+   "en": "It is on that page already",
+   "es": "Ya está en esa página"
+  },
+  "gesture.view.tip": {
+   "en": "Drag the figure to turn it · Mouse wheel: nearer · Space holds it still · R begins again",
+   "es": "Arrastra la figura para girarla · Rueda del ratón: acercar · Espacio la detiene · R empieza de nuevo"
+  },
+  "gesture.view.title": {
+   "en": "Gesture viewer",
+   "es": "Visor de gestos"
+  },
+  "gesture.view.unstarred": {
+   "en": "{name} is no longer a favourite",
+   "es": "{name} ya no es favorito"
+  },
+  "gesture.view.wheel": {
+   "en": "Wheel",
+   "es": "Rueda"
+  },
   "gesture.wave": {
    "en": "Wave",
    "es": "Saludar"
@@ -500,6 +704,10 @@
    "en": "Not in the air",
    "es": "No en el aire"
   },
+  "gesture.why.broken": {
+   "en": "Its animation does not work",
+   "es": "Su animación no funciona"
+  },
   "gesture.why.busy": {
    "en": "Busy right now",
    "es": "Ocupado ahora"
@@ -507,6 +715,26 @@
   "gesture.why.crouched": {
    "en": "Stand up first",
    "es": "Levántate primero"
+  },
+  "gesture.why.day": {
+   "en": "Only by day",
+   "es": "Solo de día"
+  },
+  "gesture.why.fight": {
+   "en": "Not in a fight",
+   "es": "No en plena pelea"
+  },
+  "gesture.why.hands": {
+   "en": "Empty your hands first",
+   "es": "Antes, vacía las manos"
+  },
+  "gesture.why.needs": {
+   "en": "You lack what it needs",
+   "es": "Te falta lo que requiere"
+  },
+  "gesture.why.night": {
+   "en": "Only by night",
+   "es": "Solo de noche"
   },
   "gesture.why.no_lyre": {
    "en": "You need a lyre",

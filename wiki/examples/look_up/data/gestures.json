@@ -1,0 +1,15 @@
+{
+  "core:gesture": [
+    {
+      "id": "look_up:sky",
+      "name": "look_up:sky.name",
+      "text": "look_up:sky.text",
+      "category": "mood",
+      "icon": "eye",
+      "animation": "animations/look.glb",
+      "clip": "look_up",
+      "layer": "head",
+      "like": "nod"
+    }
+  ]
+}

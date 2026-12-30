@@ -636,5 +636,33 @@
   "fist_cooldown_ticks": "ticks entre golpes sin arma",
   "fist_stamina": "energía de cada golpe sin arma",
   "aim_slack_mm": "se suma al radio del cuerpo de un animal al comprobar si el golpe da"
+ },
+ "gesture": {
+  "name": "su nombre",
+  "text": "una frase sobre él",
+  "category": "en qué grupo lo ponen las listas",
+  "icon": "un signo de las ruedas, o una imagen del paquete: ui/images/pray.png",
+  "animation": "un GLB del paquete: animations/pray.glb",
+  "clip": "qué animación del archivo (sin ella: la única que tenga)",
+  "duration": "segundos que dura (sin ella: lo que dure la animación)",
+  "loop": "la animación se repite: durante `duration`, o hasta que el jugador la termine si no hay",
+  "loop_from": "con loop_to: solo se repite este tramo de la animación; lo de antes lleva a él y lo de después sale de él",
+  "loop_to": "dónde acaba ese tramo, en segundos de la animación",
+  "layer": "la parte del cuerpo que ocupa; solo body necesita los pies en el suelo",
+  "bones": "solo estos huesos de esa parte",
+  "intensity": "cuánto se nota la animación sobre la postura de debajo",
+  "priority": "uno en marcha no se cambia por otro de número menor",
+  "blend_in": "segundos que tarda en entrar",
+  "blend_out": "segundos que tarda en salir",
+  "cancel_on_move": "caminar lo termina; uno de todo el cuerpo termina siempre",
+  "cancel_on_damage": "un golpe lo termina",
+  "allow_in_combat": "puede empezarse justo después de un golpe, dado o recibido",
+  "hands": "free: no puede haber nada en la mano",
+  "needs": "un objeto que hay que llevar encima",
+  "time": "cuándo puede hacerse",
+  "prop": "un objeto que se ve en la mano mientras tanto; no se crea ni se gasta ninguno",
+  "sound": "un sonido del paquete, que se oye donde está el jugador: sounds/pray.ogg",
+  "effect": "un efecto pequeño del propio juego al empezar",
+  "like": "lo que ve un jugador sin este paquete (sin él: según layer)"
  }
 }

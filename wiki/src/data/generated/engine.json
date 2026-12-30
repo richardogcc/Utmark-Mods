@@ -6353,6 +6353,257 @@
    "veil": ""
   },
   {
+   "class": "presentation",
+   "closed": false,
+   "doc": "A gesture of a pack: an animation for the player's own body, chosen from a wheel. It is only seen; it changes nothing in the world.",
+   "fields": [
+    {
+     "doc": "its name",
+     "name": "name",
+     "patch": "fixed",
+     "required": true,
+     "type": "i18n key"
+    },
+    {
+     "doc": "a sentence about it",
+     "name": "text",
+     "patch": "fixed",
+     "type": "i18n key"
+    },
+    {
+     "default": "social",
+     "doc": "where the lists put it",
+     "name": "category",
+     "one_of": [
+      "greeting",
+      "social",
+      "ritual",
+      "celebration",
+      "mood",
+      "dance",
+      "cosmetic"
+     ],
+     "patch": "fixed",
+     "type": "string"
+    },
+    {
+     "default": "dance",
+     "doc": "a sign of the wheels, or a picture of the pack: ui/images/pray.png",
+     "max": 128,
+     "name": "icon",
+     "patch": "fixed",
+     "type": "string"
+    },
+    {
+     "doc": "a GLB of the pack: animations/pray.glb",
+     "max": 128,
+     "name": "animation",
+     "patch": "fixed",
+     "required": true,
+     "type": "string"
+    },
+    {
+     "doc": "which animation of the file (none: its only one)",
+     "max": 64,
+     "name": "clip",
+     "patch": "fixed",
+     "type": "string"
+    },
+    {
+     "doc": "seconds it lasts (none: as long as the animation)",
+     "max": 60,
+     "min": 0.3,
+     "name": "duration",
+     "patch": "fixed",
+     "type": "number"
+    },
+    {
+     "default": false,
+     "doc": "the animation is repeated: for `duration`, or until the player ends it when there is none",
+     "name": "loop",
+     "patch": "fixed",
+     "type": "bool"
+    },
+    {
+     "doc": "with loop_to: only this stretch of the animation is repeated; what is before it leads in, what is after it leads out",
+     "max": 60,
+     "min": 0,
+     "name": "loop_from",
+     "patch": "fixed",
+     "type": "number"
+    },
+    {
+     "doc": "where that stretch ends, in seconds of the animation",
+     "max": 60,
+     "min": 0.1,
+     "name": "loop_to",
+     "patch": "fixed",
+     "type": "number"
+    },
+    {
+     "default": "body",
+     "doc": "the part of the body it takes; only body needs the feet on the ground",
+     "name": "layer",
+     "one_of": [
+      "body",
+      "upper",
+      "arms",
+      "left_arm",
+      "right_arm",
+      "head"
+     ],
+     "patch": "fixed",
+     "type": "string"
+    },
+    {
+     "doc": "only these bones of that part",
+     "max": 65,
+     "name": "bones",
+     "patch": "fixed",
+     "type": "string list"
+    },
+    {
+     "default": 1,
+     "doc": "how much of the animation shows over the pose beneath",
+     "max": 1,
+     "min": 0.1,
+     "name": "intensity",
+     "patch": "fixed",
+     "type": "number"
+    },
+    {
+     "default": 5,
+     "doc": "one that plays is not replaced by one of a lower number",
+     "max": 9,
+     "min": 0,
+     "name": "priority",
+     "patch": "fixed",
+     "type": "integer"
+    },
+    {
+     "default": 0.25,
+     "doc": "seconds to come in",
+     "max": 2,
+     "min": 0.05,
+     "name": "blend_in",
+     "patch": "fixed",
+     "type": "number"
+    },
+    {
+     "default": 0.3,
+     "doc": "seconds to go out",
+     "max": 2,
+     "min": 0.05,
+     "name": "blend_out",
+     "patch": "fixed",
+     "type": "number"
+    },
+    {
+     "default": true,
+     "doc": "walking ends it; one of the whole body always ends",
+     "name": "cancel_on_move",
+     "patch": "fixed",
+     "type": "bool"
+    },
+    {
+     "default": true,
+     "doc": "a blow ends it",
+     "name": "cancel_on_damage",
+     "patch": "fixed",
+     "type": "bool"
+    },
+    {
+     "default": false,
+     "doc": "it may be begun just after a blow, given or taken",
+     "name": "allow_in_combat",
+     "patch": "fixed",
+     "type": "bool"
+    },
+    {
+     "default": "any",
+     "doc": "free: nothing may be in the hand",
+     "name": "hands",
+     "one_of": [
+      "any",
+      "free"
+     ],
+     "patch": "fixed",
+     "type": "string"
+    },
+    {
+     "doc": "an item that must be carried",
+     "name": "needs",
+     "names": "core:item",
+     "patch": "fixed",
+     "ref": "core:item",
+     "type": "id"
+    },
+    {
+     "default": "any",
+     "doc": "when it can be made",
+     "name": "time",
+     "one_of": [
+      "any",
+      "day",
+      "night"
+     ],
+     "patch": "fixed",
+     "type": "string"
+    },
+    {
+     "doc": "an item seen in the hand meanwhile; none is made or used",
+     "name": "prop",
+     "names": "core:item",
+     "patch": "fixed",
+     "ref": "core:item",
+     "type": "id"
+    },
+    {
+     "doc": "a sound of the pack, heard where the player stands: sounds/pray.ogg",
+     "max": 128,
+     "name": "sound",
+     "patch": "fixed",
+     "type": "string"
+    },
+    {
+     "default": "none",
+     "doc": "a small effect of the game's own as it begins",
+     "name": "effect",
+     "one_of": [
+      "none",
+      "dust",
+      "leaves"
+     ],
+     "patch": "fixed",
+     "type": "string"
+    },
+    {
+     "doc": "what a player without this pack sees (none: by the layer)",
+     "name": "like",
+     "one_of": [
+      "wave",
+      "point",
+      "nod",
+      "shake",
+      "stretch",
+      "dance"
+     ],
+     "patch": "fixed",
+     "type": "string"
+    }
+   ],
+   "id": "core:gesture",
+   "levels": {
+    "define": true,
+    "dynamic": false,
+    "list": true,
+    "patch": true,
+    "read": true,
+    "replace": true
+   },
+   "veil": ""
+  },
+  {
    "class": "simulation",
    "closed": false,
    "doc": "Ground that changes the gait speed: matched by biome, top material and fresh-water depth.",
@@ -21285,6 +21536,7 @@
     "winter_snow_milli": 800
    }
   ],
+  "core:gesture": [],
   "core:ground": [
    {
     "biome": "wetland_valley",

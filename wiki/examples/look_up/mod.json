@@ -1,0 +1,10 @@
+{
+  "format": 1,
+  "name": { "en": "Look at the sky", "es": "Mirar al cielo" },
+  "summary": { "en": "One gesture of the head.", "es": "Un gesto de la cabeza." },
+  "author": "Utmark",
+  "category": "visuals",
+  "gameVersion": ">=0.2.0",
+  "multiplayer": "optional",
+  "license": "CC0-1.0"
+}

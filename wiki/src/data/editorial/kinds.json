@@ -574,5 +574,21 @@
    "intro": "Una línea breve en la pantalla cuando ocurre un evento del juego.",
    "make": "Elige un evento poco frecuente o la línea será una molestia."
   }
+ },
+ "core:gesture": {
+  "slug": "gestures",
+  "group": "mods",
+  "en": {
+   "one": "Gesture",
+   "many": "Gestures",
+   "intro": "An animation for the player's own body, chosen from a wheel. It is only seen: it changes nothing in the world. The game's own gestures are not records.",
+   "make": "Animate the player's armature, save it as animations/<name>.glb in your pack, declare the record and look at it in the gesture viewer."
+  },
+  "es": {
+   "one": "Gesto",
+   "many": "Gestos",
+   "intro": "Una animación para el cuerpo del propio jugador, que se elige en una rueda. Solo se ve: no cambia nada en el mundo. Los gestos del juego no son registros.",
+   "make": "Anima el esqueleto del jugador, guárdalo como animations/<nombre>.glb en tu paquete, declara el registro y míralo en el visor de gestos."
+  }
  }
 }

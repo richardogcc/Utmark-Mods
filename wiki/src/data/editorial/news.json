@@ -1,5 +1,10 @@
 [
   {
+    "date": "2026-12-30", "to": "tutorials/gestures",
+    "en": { "title": "Gestures with animations of your own", "text": "From Utmark 0.2.0-alpha.36 a mod can bring gestures: an animation made in Blender on the game's character and a few lines of data. utmark-mod says which bone does not fit. Viking Gestures has twelve to learn from." },
+    "es": { "title": "Gestos con animaciones propias", "text": "Desde Utmark 0.2.0-alpha.36 un mod puede traer gestos: una animación hecha en Blender sobre el personaje del juego y unas líneas de datos. utmark-mod dice qué hueso no encaja. Gestos vikingos trae doce de los que aprender." }
+  },
+  {
     "date": "2026-12-30", "to": "tutorials/wheels",
     "en": { "title": "Radial wheels from a mod", "text": "From Utmark 0.2.0-alpha.35 a mod can bring wheels, or add pages to the game's, with one file of data. A new tutorial makes one from beginning to end." },
     "es": { "title": "Ruedas radiales desde un mod", "text": "Desde Utmark 0.2.0-alpha.35 un mod puede traer ruedas, o añadir páginas a las del juego, con un solo archivo de datos. Un tutorial nuevo hace una de principio a fin." }
