@@ -1,0 +1,620 @@
+{
+   "schema": 3,
+   "serial": 7,
+   "made": "2026-12-30",
+   "expires": "2027-03-30",
+   "mods": [
+      {
+         "id": "compact_ui",
+         "official": true,
+         "featured": false,
+         "source": "mods/compact_ui",
+         "contributors": [],
+         "about": {
+            "en": {
+               "path": "mods/compact_ui/README.md",
+               "sha256": "9d05c53c0adacf4f8fd86fa2c430eeda468bb26c8f55cd1ab4e07bba7987e45e",
+               "size": 922
+            },
+            "es": {
+               "path": "mods/compact_ui/README.es.md",
+               "sha256": "1b09c07f752754d08913c412f6801e2956553e88149979ac1bd05c58778feac4",
+               "size": 970
+            }
+         },
+         "icon": {
+            "path": "mods/compact_ui/media/icon.png",
+            "sha256": "9926729623818c7b55e6ba183a560cbc63ec9fc87c80478ed4c4b032536165c7",
+            "size": 106620
+         },
+         "cover": {
+            "path": "mods/compact_ui/media/cover.jpg",
+            "sha256": "f40a224d512f07dc74f64872121931035ec5257564eb6598019187b63aa0149c",
+            "size": 75168
+         },
+         "gallery": [
+            {
+               "path": "mods/compact_ui/media/cover.jpg",
+               "sha256": "f40a224d512f07dc74f64872121931035ec5257564eb6598019187b63aa0149c",
+               "size": 75168
+            },
+            {
+               "path": "mods/compact_ui/media/combat.jpg",
+               "sha256": "f7938a4585b2d1373f27801a300c661b39a7272bb6b24f844fd57a8842983cf7",
+               "size": 217953
+            },
+            {
+               "path": "mods/compact_ui/media/critical.jpg",
+               "sha256": "b21edc8fa26c8e21ced08e7268d66540829a871fa956d75a493f6e21554e8451",
+               "size": 218565
+            }
+         ],
+         "releases": [
+            {
+               "version": "1.0.0",
+               "date": "2026-12-30",
+               "channel": "stable",
+               "withdrawn": "",
+               "withdrawn_es": "",
+               "revoked": false,
+               "file": "compact_ui.utmod",
+               "size": 425401,
+               "sha256": "917a6b9e644f1a6b85e0421642cf40cb8acf2e5f61db399ccb2153bc5c046cef",
+               "content": "b7f993b4c7286e87040bda321c2fc918c16dd87290a47882c2515221692de32c",
+               "unpacked": 630102,
+               "script": {
+                  "scope": "",
+                  "api": "",
+                  "first_game": "",
+                  "permissions": [],
+                  "memory": 0,
+                  "triangles": 0
+               },
+               "pack": {"id":"compact_ui","version":"1.0.0","api":1,"affects":["presentation"],"dependencies":{"core":"^0.1.0"},"after":[],"before":[],"conflicts":[],"overrides":[]},
+               "mod": {
+   "format": 1,
+   "name": {
+      "en": "Compact",
+      "es": "Compacta"
+   },
+   "summary": {},
+   "description": {
+      "en": "For small screens and windows: everything in one strip at the foot, and more of the land in sight.",
+      "es": "Para pantallas y ventanas pequeñas: todo en una franja al pie y más tierra a la vista."
+   },
+   "features": {},
+   "author": "Utmark",
+   "category": "interface",
+   "tags": [
+      "interface",
+      "theme",
+      "compact"
+   ],
+   "gameVersion": ">=0.2.0",
+   "multiplayer": "optional",
+   "optional": {},
+   "permissions": [],
+   "license": "CC0-1.0",
+   "links": {},
+   "icon": "media/icon.png",
+   "cover": "media/cover.jpg",
+   "gallery": [
+      "media/cover.jpg",
+      "media/combat.jpg",
+      "media/critical.jpg"
+   ],
+   "changes": []
+}
+
+            }
+         ]
+      },
+      {
+         "id": "elf_ring",
+         "official": true,
+         "featured": false,
+         "source": "mods/elf_ring",
+         "contributors": [],
+         "about": {
+            "en": {
+               "path": "mods/elf_ring/README.md",
+               "sha256": "e56318161bfecc320b86f4db58f906fef44d395d52f2d6f118635cf3db01def6",
+               "size": 1795
+            },
+            "es": {
+               "path": "mods/elf_ring/README.es.md",
+               "sha256": "4525d0cc109fd7234d758e74e20afd173bf05fd4cd1bdbf0cd543dbc06add136",
+               "size": 1935
+            }
+         },
+         "icon": {
+            "path": "mods/elf_ring/media/icon.png",
+            "sha256": "ed4c44346368ef0d511a092106cbfda82400a06f3a7499f8ac4f7427809783f3",
+            "size": 147434
+         },
+         "cover": {
+            "path": "mods/elf_ring/media/cover.jpg",
+            "sha256": "769b73ba1694b3f4732d18eb9a7de565fe8abfe16ec6037822af0063e11a911b",
+            "size": 132309
+         },
+         "gallery": [
+            {
+               "path": "mods/elf_ring/media/dusk.jpg",
+               "sha256": "37b76fb5c1eb62984fe88a3ba0b823f8514c26cfebca96713ea943e0a812607a",
+               "size": 220672
+            },
+            {
+               "path": "mods/elf_ring/media/woods.jpg",
+               "sha256": "0203f1e7a10d2086c97a8e8afed3afdad72433407dc46d29a73d06de22b644fc",
+               "size": 191497
+            }
+         ],
+         "releases": [
+            {
+               "version": "1.0.0",
+               "date": "2026-12-29",
+               "channel": "stable",
+               "withdrawn": "",
+               "withdrawn_es": "",
+               "revoked": false,
+               "file": "elf_ring.utmod",
+               "size": 1465408,
+               "sha256": "a84b0773f0c2b077b8037475bb72476d093344e45aa7330e296ef5f9930b18af",
+               "content": "c5bcf2570894801f004697e7f47b276e6d5e274a8fc8f9751f68bab3373250fd",
+               "unpacked": 1947762,
+               "script": {
+                  "scope": "server",
+                  "api": "1.0.0-rc.5",
+                  "first_game": "0.2.0-alpha.27",
+                  "permissions": [
+                     "apparitions",
+                     "inventory",
+                     "players",
+                     "storage",
+                     "survival",
+                     "ui",
+                     "weather"
+                  ],
+                  "memory": 10120028,
+                  "triangles": 9296
+               },
+               "pack": {"id":"elf_ring","version":"1.0.0","api":1,"affects":["simulation","presentation"],"dependencies":{"core":"^0.1.0"},"after":[],"before":[],"conflicts":[],"overrides":[]},
+               "mod": {
+   "format": 1,
+   "name": {
+      "en": "The Quiet Ring",
+      "es": "El corro callado"
+   },
+   "summary": {},
+   "description": {
+      "en": "On clear nights, seven lanterns go round among the trees and nobody carries them. Stand still and they leave you something. Walk in and they go out.",
+      "es": "Algunas noches claras, siete faroles dan vueltas entre los árboles y nadie los lleva. Quédate quieto y te dejan algo. Entra en el corro y se apagan."
+   },
+   "features": {},
+   "author": "Utmark",
+   "category": "creatures",
+   "tags": [
+      "apparition",
+      "norse",
+      "lua",
+      "example"
+   ],
+   "gameVersion": ">=0.2.0",
+   "multiplayer": "required",
+   "optional": {},
+   "permissions": [],
+   "license": "CC0-1.0",
+   "links": {},
+   "icon": "media/icon.png",
+   "cover": "media/cover.jpg",
+   "gallery": [
+      "media/dusk.jpg",
+      "media/woods.jpg"
+   ],
+   "changes": []
+}
+
+            }
+         ]
+      },
+      {
+         "id": "immersive_ui",
+         "official": true,
+         "featured": false,
+         "source": "mods/immersive_ui",
+         "contributors": [],
+         "about": {
+            "en": {
+               "path": "mods/immersive_ui/README.md",
+               "sha256": "e20d3843756e98ea858fb9c7bae46dda3ef6a6d07fa823390903c8c268246268",
+               "size": 1083
+            },
+            "es": {
+               "path": "mods/immersive_ui/README.es.md",
+               "sha256": "bc8b028702a6077794606aea7a6aa16696f6bd6e1b1c36eae0771bc761b9f537",
+               "size": 1127
+            }
+         },
+         "icon": {
+            "path": "mods/immersive_ui/media/icon.png",
+            "sha256": "1dd2e9612cc3af6eb19be8e6dfaefe4030a408b0ea66a6e2805d027fe667979e",
+            "size": 85558
+         },
+         "cover": {
+            "path": "mods/immersive_ui/media/cover.jpg",
+            "sha256": "e16de4487d1f0a3aa03e3f1a58135d05a188737cb8b76f2b71fb5b9fd9ea0e16",
+            "size": 68685
+         },
+         "gallery": [
+            {
+               "path": "mods/immersive_ui/media/cover.jpg",
+               "sha256": "e16de4487d1f0a3aa03e3f1a58135d05a188737cb8b76f2b71fb5b9fd9ea0e16",
+               "size": 68685
+            },
+            {
+               "path": "mods/immersive_ui/media/combat.jpg",
+               "sha256": "7d0641d915e78502b4f77455ac56781e520142d181d802e56327c5832de3354e",
+               "size": 215224
+            },
+            {
+               "path": "mods/immersive_ui/media/critical.jpg",
+               "sha256": "c6cf2a5fa44b2ca90af88730bbaa17354ecca1c283b87bdceb2c2a0d982cd8ad",
+               "size": 216024
+            }
+         ],
+         "releases": [
+            {
+               "version": "1.0.0",
+               "date": "2026-12-30",
+               "channel": "stable",
+               "withdrawn": "",
+               "withdrawn_es": "",
+               "revoked": false,
+               "file": "immersive_ui.utmod",
+               "size": 416610,
+               "sha256": "ea5c0d06d421592f85bbd10588321344fea74f1b0bda9d0033e5969d173fd7fd",
+               "content": "fa186531d2e08bc7556500dec0f82d1f1849b5e6b040e0e1f57297e67f1d97c8",
+               "unpacked": 598419,
+               "script": {
+                  "scope": "",
+                  "api": "",
+                  "first_game": "",
+                  "permissions": [],
+                  "memory": 0,
+                  "triangles": 0
+               },
+               "pack": {"id":"immersive_ui","version":"1.0.0","api":1,"affects":["presentation"],"dependencies":{"core":"^0.1.0"},"after":[],"before":[],"conflicts":[],"overrides":[]},
+               "mod": {
+   "format": 1,
+   "name": {
+      "en": "Immersive",
+      "es": "Inmersiva"
+   },
+   "summary": {},
+   "description": {
+      "en": "The land and nothing in front of it. What you need comes when it matters and fades again; what is critical always shows.",
+      "es": "La tierra y nada delante. Lo que necesitas aparece cuando importa y se desvanece; lo crítico se ve siempre."
+   },
+   "features": {},
+   "author": "Utmark",
+   "category": "interface",
+   "tags": [
+      "interface",
+      "theme",
+      "immersive"
+   ],
+   "gameVersion": ">=0.2.0",
+   "multiplayer": "optional",
+   "optional": {},
+   "permissions": [],
+   "license": "CC0-1.0",
+   "links": {},
+   "icon": "media/icon.png",
+   "cover": "media/cover.jpg",
+   "gallery": [
+      "media/cover.jpg",
+      "media/combat.jpg",
+      "media/critical.jpg"
+   ],
+   "changes": []
+}
+
+            }
+         ]
+      },
+      {
+         "id": "minimal_ui",
+         "official": true,
+         "featured": false,
+         "source": "mods/minimal_ui",
+         "contributors": [],
+         "about": {
+            "en": {
+               "path": "mods/minimal_ui/README.md",
+               "sha256": "c6cf8bf2edd2db1ef753e3bad8168852de1f010c9095b6691856730b1dab496d",
+               "size": 992
+            },
+            "es": {
+               "path": "mods/minimal_ui/README.es.md",
+               "sha256": "9e4f377d5729c2144b136228fddee4129492d710cdc95840cd45da8a9ac9e8ae",
+               "size": 1031
+            }
+         },
+         "icon": {
+            "path": "mods/minimal_ui/media/icon.png",
+            "sha256": "534b5b4aeac722b519351d209bab8b30d5bc43e016a695473a34c1116d2862f9",
+            "size": 127176
+         },
+         "cover": {
+            "path": "mods/minimal_ui/media/cover.jpg",
+            "sha256": "de70474d234b0ccb04e842711b0e8339d05bd12c2d4b0ae166b64c1fc691fafc",
+            "size": 75373
+         },
+         "gallery": [
+            {
+               "path": "mods/minimal_ui/media/cover.jpg",
+               "sha256": "de70474d234b0ccb04e842711b0e8339d05bd12c2d4b0ae166b64c1fc691fafc",
+               "size": 75373
+            },
+            {
+               "path": "mods/minimal_ui/media/combat.jpg",
+               "sha256": "1402920d6d3989b2ee60f11a59bdeb673bef5fe0b6b2b5b46a2ce94a9576524e",
+               "size": 219934
+            },
+            {
+               "path": "mods/minimal_ui/media/critical.jpg",
+               "sha256": "3e1bbbce9aa090586e8222ea2cf7aff2d4f451c176374012c4bc3f2454140963",
+               "size": 220556
+            }
+         ],
+         "releases": [
+            {
+               "version": "1.0.0",
+               "date": "2026-12-30",
+               "channel": "stable",
+               "withdrawn": "",
+               "withdrawn_es": "",
+               "revoked": false,
+               "file": "minimal_ui.utmod",
+               "size": 458999,
+               "sha256": "63f277c9f5dc60f5106d048da087ce15bbde3ae7d43ecd848f7d7cce4c66ed09",
+               "content": "d41b78fb1b3f35ae91abbcb24f7e6806facdb24560fd26bf58d4eceacf092009",
+               "unpacked": 655040,
+               "script": {
+                  "scope": "",
+                  "api": "",
+                  "first_game": "",
+                  "permissions": [],
+                  "memory": 0,
+                  "triangles": 0
+               },
+               "pack": {"id":"minimal_ui","version":"1.0.0","api":1,"affects":["presentation"],"dependencies":{"core":"^0.1.0"},"after":[],"before":[],"conflicts":[],"overrides":[]},
+               "mod": {
+   "format": 1,
+   "name": {
+      "en": "Minimal",
+      "es": "Minimalista"
+   },
+   "summary": {},
+   "description": {
+      "en": "The least that tells you everything: hair-thin lines under the hotbar, small signs, pale colours.",
+      "es": "Lo mínimo que lo dice todo: líneas muy finas bajo la barra rápida, señales pequeñas y colores pálidos."
+   },
+   "features": {},
+   "author": "Utmark",
+   "category": "interface",
+   "tags": [
+      "interface",
+      "theme",
+      "minimal"
+   ],
+   "gameVersion": ">=0.2.0",
+   "multiplayer": "optional",
+   "optional": {},
+   "permissions": [],
+   "license": "CC0-1.0",
+   "links": {},
+   "icon": "media/icon.png",
+   "cover": "media/cover.jpg",
+   "gallery": [
+      "media/cover.jpg",
+      "media/combat.jpg",
+      "media/critical.jpg"
+   ],
+   "changes": []
+}
+
+            }
+         ]
+      },
+      {
+         "id": "odin_mist",
+         "official": true,
+         "featured": false,
+         "source": "mods/odin_mist",
+         "contributors": [],
+         "about": {
+            "en": {
+               "path": "mods/odin_mist/README.md",
+               "sha256": "330cae8697d6ecc7ffeea6e3e9343739ffc25b6584610eb25fd567a99c6039fb",
+               "size": 2386
+            },
+            "es": {
+               "path": "mods/odin_mist/README.es.md",
+               "sha256": "1cdea53c3a021a7fe9bd0ae5e4a03600d5abaa72d609b2d789ff49047707a46c",
+               "size": 2534
+            }
+         },
+         "icon": {
+            "path": "mods/odin_mist/media/icon.png",
+            "sha256": "3cd5ccac11e5682e1959b4e9866f182085e54ace57473fdae97954fb80b284f9",
+            "size": 88032
+         },
+         "cover": {
+            "path": "mods/odin_mist/media/cover.jpg",
+            "sha256": "b1128589b4c4905898f18878e5784fc9da163a77f1dd2d712f7ef9154657e482",
+            "size": 133593
+         },
+         "gallery": [
+            {
+               "path": "mods/odin_mist/media/fog.jpg",
+               "sha256": "57de5ed050f3094e4425aa80c24a6d53379973355ecc820834a3758d488cc255",
+               "size": 199729
+            },
+            {
+               "path": "mods/odin_mist/media/night.jpg",
+               "sha256": "4acec1787e2187b1e600a66dcfa2e04a5bd92ec8138a283967e66a61520a0004",
+               "size": 205152
+            },
+            {
+               "path": "mods/odin_mist/media/woods.jpg",
+               "sha256": "68bb3aadede85733d619fbe02fa39599a7581977f16e86de059f78a6835af27e",
+               "size": 199575
+            }
+         ],
+         "releases": [
+            {
+               "version": "1.0.1",
+               "date": "2026-12-29",
+               "channel": "stable",
+               "withdrawn": "",
+               "withdrawn_es": "",
+               "revoked": false,
+               "file": "odin_mist.utmod",
+               "size": 4552301,
+               "sha256": "3a9a202afd31db8b2b8e14920344b0d029092d250e59e7e552af0382b7fa0b4a",
+               "content": "e7a7594cf22e7bfeb032a00391cb41fac0271f0fb47277df8a9f5e655b9c29b3",
+               "unpacked": 6610172,
+               "script": {
+                  "scope": "server",
+                  "api": "1.0.0-rc.5",
+                  "first_game": "0.2.0-alpha.27",
+                  "permissions": [
+                     "apparitions",
+                     "players",
+                     "storage",
+                     "survival",
+                     "ui",
+                     "weather"
+                  ],
+                  "memory": 43873991,
+                  "triangles": 69862
+               },
+               "pack": {"id":"odin_mist","version":"1.0.1","api":1,"affects":["simulation","presentation"],"dependencies":{"core":"^0.1.0"},"after":[],"before":[],"conflicts":[],"overrides":[]},
+               "mod": {
+   "format": 1,
+   "name": {
+      "en": "Odin Among the Mist",
+      "es": "Odín entre la niebla"
+   },
+   "summary": {},
+   "description": {
+      "en": "On some nights, and in thick fog, a tall figure stands where nobody stood before. Two ravens circle it. How you meet it decides what it leaves you.",
+      "es": "Algunas noches, y con niebla espesa, hay una figura alta donde antes no había nadie. Dos cuervos vuelan a su alrededor. Lo que te deje depende de cómo lo recibas."
+   },
+   "features": {},
+   "author": "Utmark",
+   "category": "creatures",
+   "tags": [
+      "apparition",
+      "norse",
+      "lua"
+   ],
+   "gameVersion": ">=0.2.0",
+   "multiplayer": "required",
+   "optional": {},
+   "permissions": [],
+   "license": "CC0-1.0",
+   "links": {},
+   "icon": "media/icon.png",
+   "cover": "media/cover.jpg",
+   "gallery": [
+      "media/fog.jpg",
+      "media/night.jpg",
+      "media/woods.jpg"
+   ],
+   "changes": [
+      {
+         "version": "1.0.1",
+         "date": "2026-12-29",
+         "text": {
+            "en": [
+               "Its page now says what you hear when he is near. Nothing changes in the game."
+            ],
+            "es": [
+               "Su ficha cuenta ahora qué se oye cuando está cerca. En el juego no cambia nada."
+            ]
+         }
+      }
+   ]
+}
+
+            },
+            {
+               "version": "1.0.0",
+               "date": "2026-12-29",
+               "channel": "stable",
+               "withdrawn": "",
+               "withdrawn_es": "",
+               "revoked": false,
+               "file": "odin_mist.utmod",
+               "size": 4551638,
+               "sha256": "85d7709d65b796dab189e05ad04196f0c53198f76c91eb51b6c4a60b824923f4",
+               "content": "96cd08485290cd2d6244faa060a2c7707372574b117792b495a7a07b00c59079",
+               "unpacked": 6609447,
+               "script": {
+                  "scope": "server",
+                  "api": "1.0.0-rc.5",
+                  "first_game": "0.2.0-alpha.27",
+                  "permissions": [
+                     "apparitions",
+                     "players",
+                     "storage",
+                     "survival",
+                     "ui",
+                     "weather"
+                  ],
+                  "memory": 43873991,
+                  "triangles": 69862
+               },
+               "pack": {"id":"odin_mist","version":"1.0.0","api":1,"affects":["simulation","presentation"],"dependencies":{"core":"^0.1.0"},"after":[],"before":[],"conflicts":[],"overrides":[]},
+               "mod": {
+   "format": 1,
+   "name": {
+      "en": "Odin Among the Mist",
+      "es": "Odín entre la niebla"
+   },
+   "summary": {},
+   "description": {
+      "en": "On some nights, and in thick fog, a tall figure stands where nobody stood before. Two ravens circle it. How you meet it decides what it leaves you.",
+      "es": "Algunas noches, y con niebla espesa, hay una figura alta donde antes no había nadie. Dos cuervos vuelan a su alrededor. Lo que te deje depende de cómo lo recibas."
+   },
+   "features": {},
+   "author": "Utmark",
+   "category": "creatures",
+   "tags": [
+      "apparition",
+      "norse",
+      "lua"
+   ],
+   "gameVersion": ">=0.2.0",
+   "multiplayer": "required",
+   "optional": {},
+   "permissions": [],
+   "license": "CC0-1.0",
+   "links": {},
+   "icon": "media/icon.png",
+   "cover": "media/cover.jpg",
+   "gallery": [
+      "media/fog.jpg",
+      "media/night.jpg",
+      "media/woods.jpg"
+   ],
+   "changes": []
+}
+
+            }
+         ]
+      }
+   ]
+}
