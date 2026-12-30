@@ -1,0 +1,39 @@
+{
+  "schema": 1,
+  "id": "nordic_calendar:theme",
+  "name": "nordic_calendar:theme.name",
+  "scope": "partial",
+  "screens": [
+    {
+      "target": "core:screen.year",
+      "colours": {
+        "ground": "#1c130b",
+        "line": "#7d5a34",
+        "text": "#f0e2c4",
+        "dim": "#c9b48c",
+        "accent": "#d98a52",
+        "highlight": "#ffe2a8"
+      },
+      "fonts": {"title": "uncial"},
+      "panel": {"border": 0, "radius": 4},
+      "calendar": {
+        "layout": "staff",
+        "material": "ui/images/staff.png",
+        "signs": {
+          "var": "ui/images/var.png",
+          "sumar": "ui/images/sumar.png",
+          "haust": "ui/images/haust.png",
+          "vetr": "ui/images/vetr.png",
+          "sigrblot": "ui/images/sigrblot.png",
+          "thing": "ui/images/thing.png",
+          "vetrnaetr": "ui/images/vetrnaetr.png",
+          "jol": "ui/images/jol.png",
+          "disablot": "ui/images/disablot.png"
+        },
+        "day": {"past": "#7f5c38", "today": "#c02a12", "coming": "#4e2f18"},
+        "festival": {"open": "#ffc56a", "chosen": "#fff2d0"},
+        "transition": {"duration": 0.35}
+      }
+    }
+  ]
+}

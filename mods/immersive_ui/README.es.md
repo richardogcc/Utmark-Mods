@@ -2,9 +2,11 @@
 
 Un tema de interfaz. La salud y el aguante son dos arcos finos en torno al centro y solo aparecen cuando cambian, cuando están bajos o en combate. La comida, el calor y el agua salen cuando escasean, y la barra rápida cuando la usas. No hay mapa en pantalla: se abre con M.
 
+Los menús son de paño oscuro con versalitas, y el calendario, una rueda desnuda sin nada escrito alrededor.
+
 **Para:** caminar y mirar. Lo crítico siempre vuelve a aparecer solo.
 
-Necesita Utmark 0.2.0-alpha.33 o posterior. Solo cambia lo que ves tú: nadie más lo necesita y los mundos no se tocan.
+Necesita Utmark 0.2.0-alpha.34 o posterior. Solo cambia lo que ves tú: nadie más lo necesita y los mundos no se tocan.
 
 ## Cómo se usa
 

@@ -2,9 +2,11 @@
 
 Un tema de interfaz. Cinco barras verticales pequeñas junto a una barra rápida menor, y todo lo demás recogido en los bordes.
 
+Los menús llevan sus mismos colores, y el calendario es una hoja pequeña a la derecha que deja libre la vista.
+
 **Para:** ventanas y pantallas pequeñas, desde 1024 por 640.
 
-Necesita Utmark 0.2.0-alpha.33 o posterior. Solo cambia lo que ves tú: nadie más lo necesita y los mundos no se tocan.
+Necesita Utmark 0.2.0-alpha.34 o posterior. Solo cambia lo que ves tú: nadie más lo necesita y los mundos no se tocan.
 
 ## Cómo se usa
 

@@ -22,7 +22,18 @@
   "gallery": [
     "media/cover.jpg",
     "media/combat.jpg",
-    "media/critical.jpg"
+    "media/critical.jpg",
+    "media/menus.jpg"
   ],
-  "gameVersion": ">=0.2.0"
+  "gameVersion": ">=0.2.0",
+  "changes": [
+    {
+      "version": "1.1.0",
+      "date": "2026-12-30",
+      "text": {
+        "en": ["The menus and full screens are now dark cloth with small capitals, and the calendar a bare wheel with nothing written round it. It needs Utmark 0.2.0-alpha.34."],
+        "es": ["Los menús y las pantallas completas son ahora de tela oscura con versalitas, y el calendario una rueda desnuda sin nada escrito alrededor. Necesita Utmark 0.2.0-alpha.34."]
+      }
+    }
+  ]
 }

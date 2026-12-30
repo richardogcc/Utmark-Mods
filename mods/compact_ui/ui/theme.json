@@ -8,6 +8,10 @@
     "color.panel": "#15110dd0",
     "color.gauge.track": "#0f0c0ac0"
   },
+  "screens": [
+    {"target": "core:screen", "fonts": {"title": "sans"}, "panel": {"radius": 2, "border": 1}},
+    {"target": "core:screen.year", "anchor": "right", "offset": [-24, 40], "calendar": {"layout": "compact"}}
+  ],
   "components": [
     {"target": "core:hud.health", "type": "vertical_bar", "anchor": "bottom", "offset": [-382, -30], "size": [12, 40], "style": {"icon": "health", "alert": true}},
     {"target": "core:hud.stamina", "type": "vertical_bar", "anchor": "bottom", "offset": [-352, -30], "size": [12, 40], "style": {"icon": "stamina", "alert": true}},

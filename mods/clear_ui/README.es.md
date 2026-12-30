@@ -2,9 +2,11 @@
 
 Un tema de interfaz. Barras grandes con su icono y su porcentaje sobre negro. El aguante y el agua van en cinco trozos, para distinguirlos sin depender del color. Una marca avisa de que algo está bajo y dos, de que es crítico. Los medidores cambian sin movimiento. Las cifras mantienen un contraste mínimo de 4,6 a 1 con todas las barras.
 
+Los menús son blancos y amarillos sobre negro, y el calendario, filas de días grandes.
+
 **Para:** quien lee con dificultad la interfaz habitual. Su tamaño se cambia en Ajustes, Interfaz.
 
-Necesita Utmark 0.2.0-alpha.33 o posterior. Solo cambia lo que ves tú: nadie más lo necesita y los mundos no se tocan.
+Necesita Utmark 0.2.0-alpha.34 o posterior. Solo cambia lo que ves tú: nadie más lo necesita y los mundos no se tocan.
 
 ## Cómo se usa
 

@@ -2,9 +2,11 @@
 
 An interface theme. Your health in a ring of carved stone and bronze, the four needs in an arc round it, the hotbar on a tarred plank and the quest on a slab. Names in uncial letters.
 
+The menus are slabs of slate with bronze, their titles in uncial letters, and the calendar a wheel.
+
 **For:** Any screen from 1024 pixels wide.
 
-It needs Utmark 0.2.0-alpha.33 or later. It changes only what you see: nobody else needs it, and worlds are not touched.
+It needs Utmark 0.2.0-alpha.34 or later. It changes only what you see: nobody else needs it, and worlds are not touched.
 
 ## Using it
 

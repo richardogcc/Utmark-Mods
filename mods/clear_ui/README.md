@@ -2,9 +2,11 @@
 
 An interface theme. Large bars with their icon and their percentage, on black. Stamina and water are cut into five pieces, so they are told apart without colour. One mark says low, two say critical. Gauges change without movement. The figures keep a contrast of at least 4.6 to 1 with every bar.
 
+The menus are white and yellow on black, and the calendar rows of large days.
+
 **For:** Anyone who finds the usual interface hard to read. Its size is changed in Settings, Interface.
 
-It needs Utmark 0.2.0-alpha.33 or later. It changes only what you see: nobody else needs it, and worlds are not touched.
+It needs Utmark 0.2.0-alpha.34 or later. It changes only what you see: nobody else needs it, and worlds are not touched.
 
 ## Using it
 

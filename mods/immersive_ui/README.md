@@ -2,9 +2,11 @@
 
 An interface theme. Health and stamina are two thin arcs round the centre, there only when they change, when they are low or in a fight. Food, warmth and water show when they run low, the hotbar when you use it. There is no map on the screen: M opens it.
 
+The menus are dark cloth with small capitals, and the calendar a bare wheel with nothing written round it.
+
 **For:** Walking and looking. What is critical always comes back by itself.
 
-It needs Utmark 0.2.0-alpha.33 or later. It changes only what you see: nobody else needs it, and worlds are not touched.
+It needs Utmark 0.2.0-alpha.34 or later. It changes only what you see: nobody else needs it, and worlds are not touched.
 
 ## Using it
 

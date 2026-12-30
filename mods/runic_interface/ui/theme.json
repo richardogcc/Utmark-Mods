@@ -19,6 +19,10 @@
     "color.gauge.critical": "#d8553f",
     "font.title": "uncial"
   },
+  "screens": [
+    {"target": "core:screen", "colours": {"ground": "#16120e", "line": "#8a6f45", "text": "#eadfc6", "dim": "#c2b392", "accent": "#c39a5c", "highlight": "#e6c78c", "good": "#8fae7a", "warning": "#d9a441", "danger": "#d8553f"}, "fonts": {"title": "uncial"}, "panel": {"material": "slate", "colour": "#d8cbb4", "border": 0}},
+    {"target": "core:screen.year", "calendar": {"seasons": {"var": "#8fae7a", "sumar": "#e6c78c", "haust": "#c98350", "vetr": "#9fb6bf"}, "day": {"past": "#6f5836", "today": "#d8553f"}, "festival": {"colour": "#d9b777", "open": "#ffd890"}, "transition": {"duration": 0.3}}}
+  ],
   "components": [
     {"target": "core:hud.vitals", "offset": [24, -224]},
     {"target": "core:hud.health", "type": "ring", "anchor": "bottom_left", "offset": [34, -34], "size": [92, 92], "style": {"thickness": 9, "icon": "health", "label": "value", "label_size": 16, "alert": true}, "panel": {"material": "ui/images/disc_large.png", "padding": 22}, "transition": {"duration": 0.3}},

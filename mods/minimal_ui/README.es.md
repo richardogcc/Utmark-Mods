@@ -2,9 +2,11 @@
 
 Un tema de interfaz. Líneas finísimas bajo la barra rápida: arriba salud y aguante, debajo comida, calor y agua. La brújula y el mapa son más pequeños y todo se transparenta un poco.
 
+Los menús son planos y callados, en grises azulados, y el calendario, una sola línea del año.
+
 **Para:** quien ya conoce el juego y quiere ver el paisaje.
 
-Necesita Utmark 0.2.0-alpha.33 o posterior. Solo cambia lo que ves tú: nadie más lo necesita y los mundos no se tocan.
+Necesita Utmark 0.2.0-alpha.34 o posterior. Solo cambia lo que ves tú: nadie más lo necesita y los mundos no se tocan.
 
 ## Cómo se usa
 

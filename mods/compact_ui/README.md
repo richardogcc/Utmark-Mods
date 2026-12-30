@@ -2,9 +2,11 @@
 
 An interface theme. Five small upright bars beside a smaller hotbar, and everything else drawn in to the edges.
 
+The menus follow in their own colours, and the calendar is a small sheet at the right that leaves the view free.
+
 **For:** Small windows and small screens, from 1024 by 640.
 
-It needs Utmark 0.2.0-alpha.33 or later. It changes only what you see: nobody else needs it, and worlds are not touched.
+It needs Utmark 0.2.0-alpha.34 or later. It changes only what you see: nobody else needs it, and worlds are not touched.
 
 ## Using it
 

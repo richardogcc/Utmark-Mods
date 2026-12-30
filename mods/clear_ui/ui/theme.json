@@ -23,6 +23,10 @@
     "font.text": "sans",
     "font.title": "sans"
   },
+  "screens": [
+    {"target": "core:screen", "colours": {"ground": "#000000", "line": "#ffffff", "text": "#ffffff", "dim": "#f2ecdf", "accent": "#ffe08a", "highlight": "#ffe08a", "good": "#9be38a", "warning": "#ffd23f", "danger": "#ff8a7a"}, "fonts": {"title": "sans"}, "panel": {"material": "colour", "colour": "#000000f0", "radius": 0, "border": 2}},
+    {"target": "core:screen.year", "scale": 1.1, "calendar": {"layout": "rows", "day": {"past": "#3a3a3a", "today": "#b34700", "coming": "#ffffff"}, "festival": {"colour": "#ffe08a", "open": "#ffffff", "chosen": "#ffffff"}}}
+  ],
   "components": [
     {"target": "core:hud.health", "type": "bar", "anchor": "bottom_left", "offset": [64, -264], "size": [240, 28], "style": {"icon": "health", "label": "percent", "label_size": 20, "alert": true}, "panel": {"material": "colour", "colour": "#000000e8", "padding": 5}, "transition": {"duration": 0}},
     {"target": "core:hud.stamina", "type": "segments", "anchor": "bottom_left", "offset": [64, -222], "size": [240, 28], "style": {"icon": "stamina", "label": "percent", "label_size": 20, "alert": true, "segments": 5}, "panel": {"material": "colour", "colour": "#000000e8", "padding": 5}, "transition": {"duration": 0}},

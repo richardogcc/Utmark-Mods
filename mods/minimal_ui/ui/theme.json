@@ -18,6 +18,10 @@
     "font.title": "sans",
     "hud.opacity": 0.92
   },
+  "screens": [
+    {"target": "core:screen", "colours": {"ground": "#12171a", "line": "#4d585c", "text": "#eef0ee", "dim": "#b3bbb9", "accent": "#a9b9be", "highlight": "#ffffff", "good": "#a9cf9c", "warning": "#e2c27c", "danger": "#e39a8f"}, "fonts": {"title": "sans"}, "panel": {"material": "colour", "colour": "#12171ae6", "radius": 0, "border": 0}},
+    {"target": "core:screen.year", "calendar": {"layout": "timeline", "guide": false, "transition": {"duration": 0.2}}}
+  ],
   "components": [
     {"target": "core:hud.health", "type": "bar", "anchor": "bottom", "offset": [-142, -15], "size": [276, 4], "style": {"alert": true}, "transition": {"duration": 0.25}},
     {"target": "core:hud.stamina", "type": "bar", "anchor": "bottom", "offset": [142, -15], "size": [276, 4], "style": {"alert": true}, "transition": {"duration": 0.25}},

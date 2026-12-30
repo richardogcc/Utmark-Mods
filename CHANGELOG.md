@@ -2,6 +2,11 @@
 
 ## 2026-12-30
 
+- *Nordic Calendar* 1.0.0: the year on a carved staff, on top of any theme. The five themes 1.1.0 dress the menus and the calendar
+  too. They need [Utmark 0.2.0-alpha.34](https://github.com/richardogcc/Utmark/releases/tag/game-v0.2.0-alpha.34) and [Launcher 1.11.0](https://github.com/richardogcc/Utmark/releases/tag/launcher-v1.11.0).
+- *Calendario nórdico* 1.0.0: el año en una vara tallada, encima de cualquier tema. Los cinco temas 1.1.0 visten también los menús y
+  el calendario. Necesitan [Utmark 0.2.0-alpha.34](https://github.com/richardogcc/Utmark/releases/tag/game-v0.2.0-alpha.34) y el [Launcher 1.11.0](https://github.com/richardogcc/Utmark/releases/tag/launcher-v1.11.0).
+
 - Interface themes: *Runic Interface*, *Minimal*, *Immersive*, *Compact* and *Clear Sight* 1.0.0. They need
   [Utmark 0.2.0-alpha.33](https://github.com/richardogcc/Utmark/releases/tag/game-v0.2.0-alpha.33) and [Launcher 1.10.0](https://github.com/richardogcc/Utmark/releases/tag/launcher-v1.10.0).
 - The wiki tells how to arrange your interface and how to make a theme.

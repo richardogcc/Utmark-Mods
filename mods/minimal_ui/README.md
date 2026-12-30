@@ -2,9 +2,11 @@
 
 An interface theme. Hair-thin lines under the hotbar: health and stamina above, food, warmth and water below. The compass and the map are smaller, everything is a little see-through.
 
+The menus are flat and quiet, in blue greys, and the calendar a single line of the year.
+
 **For:** Those who know the game and want to see the land.
 
-It needs Utmark 0.2.0-alpha.33 or later. It changes only what you see: nobody else needs it, and worlds are not touched.
+It needs Utmark 0.2.0-alpha.34 or later. It changes only what you see: nobody else needs it, and worlds are not touched.
 
 ## Using it
 

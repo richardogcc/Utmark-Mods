@@ -22,7 +22,18 @@
   "gallery": [
     "media/cover.jpg",
     "media/combat.jpg",
-    "media/critical.jpg"
+    "media/critical.jpg",
+    "media/menus.jpg"
   ],
-  "gameVersion": ">=0.2.0"
+  "gameVersion": ">=0.2.0",
+  "changes": [
+    {
+      "version": "1.1.0",
+      "date": "2026-12-30",
+      "text": {
+        "en": ["The menus and full screens are now white and yellow on black, and the calendar rows of large days. It needs Utmark 0.2.0-alpha.34."],
+        "es": ["Los menús y las pantallas completas van ahora en blanco y amarillo sobre negro, y el calendario en filas de días grandes. Necesita Utmark 0.2.0-alpha.34."]
+      }
+    }
+  ]
 }

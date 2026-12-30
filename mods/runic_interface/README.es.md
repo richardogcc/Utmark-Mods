@@ -2,9 +2,11 @@
 
 Un tema de interfaz. Tu salud en un anillo de piedra y bronce tallados, las cuatro necesidades en arco a su alrededor, la barra rápida sobre una tabla embreada y la misión en una losa. Los nombres, en letra uncial.
 
+Los menús son losas de pizarra con bronce, con los títulos en letra uncial, y el calendario, una rueda.
+
 **Para:** cualquier pantalla desde 1024 píxeles de ancho.
 
-Necesita Utmark 0.2.0-alpha.33 o posterior. Solo cambia lo que ves tú: nadie más lo necesita y los mundos no se tocan.
+Necesita Utmark 0.2.0-alpha.34 o posterior. Solo cambia lo que ves tú: nadie más lo necesita y los mundos no se tocan.
 
 ## Cómo se usa
 

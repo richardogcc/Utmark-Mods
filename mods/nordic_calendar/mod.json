@@ -1,0 +1,28 @@
+{
+  "format": 1,
+  "name": {
+    "en": "Nordic Calendar",
+    "es": "Calendario nórdico"
+  },
+  "description": {
+    "en": "The year on a carved staff, like the wooden calendars of the North: one face for the light half and one for the dark, and a sign cut for every season and festival.",
+    "es": "El año en una vara tallada, como los calendarios de madera del norte: una cara para la mitad clara y otra para la oscura, y un signo grabado para cada estación y cada fiesta."
+  },
+  "author": "Utmark",
+  "category": "interface",
+  "multiplayer": "optional",
+  "license": "CC0-1.0",
+  "tags": [
+    "interface",
+    "theme",
+    "calendar"
+  ],
+  "icon": "media/icon.png",
+  "cover": "media/cover.jpg",
+  "gallery": [
+    "media/cover.jpg",
+    "media/festival.jpg",
+    "media/runic.jpg"
+  ],
+  "gameVersion": ">=0.2.0"
+}

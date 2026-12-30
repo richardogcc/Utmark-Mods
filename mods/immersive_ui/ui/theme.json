@@ -12,6 +12,10 @@
     "color.stamina": "#d6bd78",
     "hud.opacity": 0.9
   },
+  "screens": [
+    {"target": "core:screen", "colours": {"ground": "#14110c", "line": "#6b5f48", "text": "#f1ead9", "dim": "#c3b89f", "accent": "#c4ad7a", "highlight": "#ecd9a8"}, "panel": {"border": 0}},
+    {"target": "core:screen.year", "calendar": {"hint": false, "guide": false, "transition": {"duration": 0.8}}}
+  ],
   "components": [
     {"target": "core:hud.vitals", "offset": [28, -88]},
     {"target": "core:hud.health", "type": "arc", "anchor": "center", "offset": [0, 0], "size": [230, 230], "style": {"thickness": 4, "start": 236, "sweep": 68}, "show": {"when": ["low", "changed", "combat"], "below": 0.35, "for": 4, "fade": 0.8}, "transition": {"duration": 0.4}, "opacity": 0.85},
