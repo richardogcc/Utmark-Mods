@@ -3216,10 +3216,10 @@
  },
  "gestures.list": {
   "en": {
-   "lead": "Lists the gestures the local player can choose from: those of the game and those brought by the mods in use. The animations the engine keeps for its own work, such as butchering or pouring, are not in it."
+   "lead": "Lists the gestures the local player's gesture wheel offers: those of the game and those brought by the mods in use."
   },
   "es": {
-   "lead": "Enumera los gestos entre los que puede elegir el jugador local: los del juego y los que traen los mods en uso. Las animaciones que el motor reserva para su propio trabajo, como despiezar o verter, no aparecen."
+   "lead": "Enumera los gestos que ofrece la rueda de gestos del jugador local: los del juego y los que traen los mods en uso."
   },
   "code": [
    "local ids = utmark.gestures.list()",
@@ -3270,13 +3270,13 @@
  },
  "gestures.available": {
   "en": {
-   "lead": "Asks whether the player could make a gesture right now. The answer changes with what the player is doing: swimming, carrying or fighting close some of them.",
+   "lead": "Asks whether the player could make a gesture right now. The answer changes with what the player is doing; gestures.get gives the reason while it is closed.",
    "params": {
     "id": "Id of a gesture, as gestures.list gives it"
    }
   },
   "es": {
-   "lead": "Pregunta si el jugador podría hacer un gesto ahora mismo. La respuesta cambia con lo que esté haciendo: nadar, cargar o pelear cierran algunos.",
+   "lead": "Pregunta si el jugador podría hacer un gesto ahora mismo. La respuesta cambia con lo que esté haciendo; gestures.get da el motivo mientras esté cerrado.",
    "params": {
     "id": "Id de un gesto, tal como lo da gestures.list"
    }
@@ -3314,30 +3314,30 @@
    "params": {
     "id": "Id of a gesture, as gestures.list gives it"
    },
-   "none": "False when it could not be asked: the gesture is closed now, or you asked too soon after the last time."
+   "none": "False when it could not be asked: the gesture is closed or already being made, a screen other than the gesture wheel is open, or you asked too soon after the last time. A gesture for two without the permission gestures.cooperative stops the script."
   },
   "es": {
    "lead": "Pide un gesto exactamente como lo haría la rueda del jugador: deciden las reglas del juego y el servidor, y nunca se mueve el cuerpo de otra persona. Un gesto para dos solo se ofrece; el otro jugador sigue aceptando o no, y tu mod necesita además gestures.cooperative.",
    "params": {
     "id": "Id de un gesto, tal como lo da gestures.list"
    },
-   "none": "False cuando no se ha podido pedir: el gesto está cerrado ahora, o lo has pedido demasiado pronto tras la última vez."
+   "none": "False cuando no se ha podido pedir: el gesto está cerrado o ya se está haciendo, hay abierta una pantalla que no es la rueda de gestos, o lo has pedido demasiado pronto tras la última vez. Un gesto para dos sin el permiso gestures.cooperative detiene el script."
   },
   "code": [
    "utmark.events.on(\"ui.screen_closed\", function(e)",
-   "    if e.name == \"core:screen.map\" and utmark.gestures.available(\"core:point\") then",
-   "        utmark.gestures.play(\"core:point\")",
+   "    if e.name == \"core:screen.map\" and utmark.gestures.available(\"core:gesture.point\") then",
+   "        utmark.gestures.play(\"core:gesture.point\")",
    "    end",
    "end)"
   ]
  },
  "gestures.stop": {
   "en": {
-   "lead": "Ends the gesture the local player is making, as the player would by moving.",
+   "lead": "Ends the gesture the local player is making, as choosing it again on the wheel would.",
    "none": "False when there was nothing to end, or you asked too soon after the last time."
   },
   "es": {
-   "lead": "Termina el gesto que está haciendo el jugador local, como lo haría el jugador al moverse.",
+   "lead": "Termina el gesto que está haciendo el jugador local, como lo haría elegirlo otra vez en la rueda.",
    "none": "False cuando no había nada que terminar, o lo has pedido demasiado pronto tras la última vez."
   },
   "code": [
@@ -3462,24 +3462,24 @@
   "en": {
    "lead": "Makes a wheel of your mod while the script runs, or replaces one you made before. Write it as one wheel of ui/wheels.json; a key cannot be given, so open it with radial.open or let the player add it to a wheel of theirs.",
    "params": {
-    "wheel": "One wheel written as in ui/wheels.json: id, name and pages with their sectors"
+    "wheel": "One wheel written as in ui/wheels.json. Its id starts with the id of your mod, as \"my_mod:greetings\""
    },
-   "none": "A wheel that is badly written, or a fifth one, stops the script with an error that says what is wrong."
+   "none": "False when the wheel is badly written (the log says where) or it would be a fifth one. An id that is not your mod's, a key or an add stop the script."
   },
   "es": {
    "lead": "Crea una rueda de tu mod mientras el script funciona, o sustituye una que hiciste antes. Escríbela como una rueda de ui/wheels.json; no se le puede dar tecla, así que ábrela con radial.open o deja que el jugador la añada a una rueda suya.",
    "params": {
-    "wheel": "Una rueda escrita como en ui/wheels.json: id, name y pages con sus sectores"
+    "wheel": "Una rueda escrita como en ui/wheels.json. Su id empieza por el id de tu mod, como \"my_mod:greetings\""
    },
-   "none": "Una rueda mal escrita, o una quinta, detiene el script con un error que dice qué falla."
+   "none": "False cuando la rueda está mal escrita (el registro dice dónde) o sería la quinta. Un id que no es de tu mod, una tecla o un add detienen el script."
   },
   "code": [
    "utmark.radial.register({",
-   "    id = \"greetings\",",
+   "    id = \"my_mod:greetings\",",
    "    name = \"Greetings\",",
    "    pages = { { sectors = {",
-   "        { action = \"core:wave\" },",
-   "        { action = \"core:bow\" },",
+   "        { action = \"core:gesture.wave\" },",
+   "        { action = \"core:gesture.nod\" },",
    "    } } },",
    "})",
    "utmark.radial.open(\"my_mod:greetings\")"
@@ -3513,17 +3513,17 @@
    "lead": "Adds one more sector to the last page of a wheel your script made, without writing the whole wheel again.",
    "params": {
     "id": "Id of a wheel this script made",
-    "action": "Id of an action or of a gesture, as a sector of ui/wheels.json names it"
+    "action": "Id of an action, as a sector of ui/wheels.json names it: \"core:gesture.wave\", \"core:key.map\""
    },
-   "none": "False when the wheel is not yours or has no room left."
+   "none": "False when the wheel is not yours, the action is not an id, or the page is full."
   },
   "es": {
    "lead": "Añade un sector más a la última página de una rueda creada por tu script, sin volver a escribir la rueda entera.",
    "params": {
     "id": "Id de una rueda creada por este script",
-    "action": "Id de una acción o de un gesto, tal como lo nombra un sector de ui/wheels.json"
+    "action": "Id de una acción, tal como la nombra un sector de ui/wheels.json: \"core:gesture.wave\", \"core:key.map\""
    },
-   "none": "False cuando la rueda no es tuya o ya no le queda sitio."
+   "none": "False cuando la rueda no es tuya, la acción no es un id o la página está llena."
   },
   "code": [
    "utmark.radial.register({ id = \"my_mod:greetings\", name = \"Greetings\", pages = { { sectors = { { action = \"core:gesture.wave\" } } } } })",
@@ -3535,7 +3535,7 @@
    "lead": "Takes every sector of one action out of a wheel your script made.",
    "params": {
     "id": "Id of a wheel this script made",
-    "action": "Id of an action or of a gesture, as a sector of ui/wheels.json names it"
+    "action": "Id of an action, as a sector of ui/wheels.json names it: \"core:gesture.wave\", \"core:key.map\""
    },
    "none": "False when the wheel is not yours or had no such sector."
   },
@@ -3543,7 +3543,7 @@
    "lead": "Quita todos los sectores de una acción de una rueda creada por tu script.",
    "params": {
     "id": "Id de una rueda creada por este script",
-    "action": "Id de una acción o de un gesto, tal como lo nombra un sector de ui/wheels.json"
+    "action": "Id de una acción, tal como la nombra un sector de ui/wheels.json: \"core:gesture.wave\", \"core:key.map\""
    },
    "none": "False cuando la rueda no es tuya o no tenía ese sector."
   },
