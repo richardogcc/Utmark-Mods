@@ -1,0 +1,74 @@
+// Public uses of gathered items in Utmark. A garden input need not grow the plant it came from.
+import { type Entry, entries, find } from '../data.ts';
+import { amounts, usedBy } from '../relations.ts';
+import { secret } from './secrets.ts';
+
+export const uses = {
+  food: { en: 'Food in Utmark', es: 'Alimento en Utmark' },
+  harmful: { en: 'Harmful if eaten in Utmark', es: 'Perjudicial al comerlo en Utmark' },
+  dish: { en: 'Used in cooking', es: 'Para cocinar' },
+  garden: { en: 'For the garden', es: 'Para el huerto' },
+  dressing: { en: 'For dressings', es: 'Para vendajes' },
+} as const;
+type Use = keyof typeof uses;
+
+function usesOf(item: Entry) {
+  const links = new Map<Use, Entry[]>();
+  if (secret(item)) return links;
+  const food = usedBy(item, 'core:food', 'item').find(({ from }) => !secret(from))?.from;
+  if (food) {
+    const effect = find('core:effect', food.rec.effect);
+    if (Number(food.rec.health) < 0 || effect?.rec.harmful) {
+      links.set('harmful', effect && !secret(effect) ? [effect] : []);
+    } else if (!food.rec.effect || (effect && !secret(effect))) links.set('food', []);
+  }
+  for (const kind of ['core:dish', 'core:producer', 'core:recipe']) {
+    for (const { from } of usedBy(item, kind, 'inputs')) {
+      if (secret(from)) continue;
+      const key = kind === 'core:dish' ? 'dish' : from.rec.piece === 'core:garden_plot' ? 'garden' :
+        amounts(from.rec.outputs)[0]?.item === 'core:dressing' ? 'dressing' : undefined;
+      if (!key) continue;
+      const list = links.get(key) ?? [];
+      if (!list.includes(from)) list.push(from);
+      links.set(key, list);
+    }
+  }
+  return links;
+}
+
+function possibleExtras(plant: Entry, base: Entry[]) {
+  const extra = new Set<Entry>();
+  for (const field of ['gather_bonus', 'gather_second']) {
+    if (!(Number(plant.rec[field + '_milli']) > 0)) continue;
+    const item = find('core:item', plant.rec[field]);
+    if (item && !secret(item) && !base.includes(item)) extra.add(item);
+  }
+  return [...extra];
+}
+
+export function harvestUses(plant: Entry, base: Entry[]) {
+  if (!base.length || secret(plant)) return [];
+  return [...base, ...possibleExtras(plant, base)].map((item) => ({
+    item, bonus: !base.includes(item), links: usesOf(item),
+  })).filter(({ links }) => links.size > 0);
+}
+
+// Keep both directions in the diet order used by the game. A feed item is not a wild plant.
+const diets = new Map<Entry, Set<Entry>>();
+for (const stock of entries('core:livestock')) {
+  if (secret(stock) || !Array.isArray(stock.rec.browse)) continue;
+  for (const id of stock.rec.browse) {
+    const plant = find('core:flora', id);
+    if (!plant || secret(plant)) continue;
+    for (const role of ['species', 'young']) {
+      const animal = find('core:fauna', stock.rec[role]);
+      if (!animal || secret(animal)) continue;
+      for (const [from, to] of [[plant, animal], [animal, plant]] as const) {
+        if (!diets.has(from)) diets.set(from, new Set());
+        diets.get(from)!.add(to);
+      }
+    }
+  }
+}
+
+export const browseLinks = (e: Entry) => [...(diets.get(e) ?? [])];

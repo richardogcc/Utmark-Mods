@@ -1,6 +1,7 @@
 // The published game's seasons and unpicked plants. No saved state, terrain or hidden drops.
 import { type Entry, type Json, type Lang, entries, find, read } from '../data.ts';
 import { pick } from '../ui.ts';
+import { harvestUses } from './harvest.ts';
 import { secret } from './secrets.ts';
 import { sayPlain, title } from './words.ts';
 
@@ -21,15 +22,19 @@ export function plantGoods(plant: Entry) {
   });
 }
 
+export const byHand = (e: Entry) => e.rec.kind !== 'tree' && !e.rec.strike_work;
+export function plantUses(e: Entry) {
+  return e.kind === 'core:flora' && byHand(e) ? harvestUses(e, plantGoods(e).map(({ item }) => item)) : [];
+}
+
 export function plantYear(e: Entry) {
   const r = e.rec;
   const look = find('core:plant_look', r.look)?.rec;
   const goods = plantGoods(e);
-  const byHand = r.kind !== 'tree' && !r.strike_work;
   return year.map((season) => {
     const id = season.rec.id;
     const present = !Array.isArray(r.stands_in) || !r.stands_in.length || includes(r.stands_in, id);
-    const crop = !present || !byHand ? [] : goods.flatMap(({ item, count }) => {
+    const crop = !present || !byHand(e) ? [] : goods.flatMap(({ item, count }) => {
       const units = count * (cropTimes(e, item.rec.id, id) ?? 1);
       return units > 0 ? [{ item, units }] : [];
     });
@@ -67,7 +72,8 @@ export function plantCalendar(lang: Lang, e: Entry) {
 /** One token per season and activity. A combined filter must match the same season. */
 export function activityTags(e: Entry): string {
   return plantYear(e).flatMap(({ season, present, crop, bloom, ripe }) =>
-    [present && 'present', crop.length > 0 && 'gather', bloom && 'bloom', ripe && 'ripe']
+    [present && 'present', crop.length > 0 && 'gather', bloom && 'bloom', ripe && 'ripe',
+      ...new Set(harvestUses(e, crop.map(({ item }) => item)).flatMap(({ links }) => [...links.keys()]))]
       .filter(Boolean).map((activity) => season.slug + '/' + activity),
   ).join(' ');
 }
@@ -75,6 +81,7 @@ export function activityTags(e: Entry): string {
 interface Clues { regions: string[]; traits: string[] }
 const clues = read<{ habitats: Record<string, Clues> }>('generated/player.json').habitats;
 const flora = entries('core:flora').filter((e) => !secret(e));
+export const categories = [...new Set(flora.map(({ rec }) => String(rec.kind)))].sort();
 export const regions = entries('core:region').filter((e) => !secret(e));
 const inRegion = (plant: Entry, region: Entry) => clues[plant.rec.id]?.regions.includes(String(region.rec.biome));
 export function regionFinds(region: Entry) {
@@ -98,6 +105,6 @@ export function habitat(e: Entry) {
 
 export function siteTags(e: Entry) {
   const hints = clues[e.rec.id];
-  if (!hints || secret(e)) return;
-  return [...hints.regions, ...hints.traits].join(' ');
+  if (e.kind !== 'core:flora' || secret(e)) return;
+  return ['kind/' + e.rec.kind, ...(hints?.regions ?? []), ...(hints?.traits ?? [])].join(' ');
 }

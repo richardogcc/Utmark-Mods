@@ -2,9 +2,10 @@
 // A shelf of the guide: every thing of a sort, by its name and with its picture.
 import Ref from '../../../../components/Ref.astro';
 import Base from '../../../../layouts/Base.astro';
-import { type Lang, LANGS } from '../../../../lib/data.ts';
+import { type Lang, LANGS, valueText } from '../../../../lib/data.ts';
 import { catalogueName, shelfText } from '../../../../lib/nav.ts';
-import { activityTags, habitatKeys, habitatName, siteTags, suggestedRegions, year } from '../../../../lib/players/botany.ts';
+import { uses } from '../../../../lib/players/harvest.ts';
+import { activityTags, categories, habitatKeys, habitatName, siteTags, suggestedRegions, year } from '../../../../lib/players/botany.ts';
 import { groups } from '../../../../lib/players/groups.ts';
 import { SHELF_IDS, type ShelfId } from '../../../../lib/players/names.ts';
 import { secret } from '../../../../lib/players/secrets.ts';
@@ -48,6 +49,14 @@ const toc = all.length > 1 ? all.map((g, i) => ({ id: `g${i}`, text: g.text })) 
               <option value="gather">{pick(lang, 'Gather by hand', 'Recoger a mano')}</option>
               <option value="bloom">{pick(lang, 'In bloom', 'En flor')}</option>
               <option value="ripe">{pick(lang, 'Ripe fruit to pick', 'Fruto para recoger')}</option>
+              {Object.entries(uses).map(([key, names]) => <option value={key}>{names[lang]}</option>)}
+            </select>
+          </label>
+          <label>
+            <span>{pick(lang, 'Category', 'Categoría')}</span>
+            <select class="field" name="category" data-site>
+              <option value="">{pick(lang, 'Any category', 'Cualquier categoría')}</option>
+              {categories.map((kind) => <option value={'kind/' + kind}>{valueText[kind]?.[lang]}</option>)}
             </select>
           </label>
           <label>

@@ -7,6 +7,7 @@ import { amounts } from '../relations.ts';
 import { pick } from '../ui.ts';
 import { num } from '../units.ts';
 import { blows, breaks, swings } from './blows.ts';
+import { byHand } from './botany.ts';
 import { ways } from './kin.ts';
 import { type Row, isIron, ledger, sheets } from './ledger.ts';
 import { guideUrl } from './links.ts';
@@ -47,7 +48,7 @@ const FIELDS: Record<string, string[]> = { mine: ['mine'], dig: ['dig'], cut: ['
 function toolFor(item: string): string | undefined {
   const plants = entries('core:flora').filter((f) => (f.rec.yields as string[]).includes(item));
   const by = (t: Entry | undefined): string | undefined => t && String(t.rec.item);
-  const free = plants.some((f) => f.rec.kind !== 'tree' && !n(f.rec, 'strike_work'));
+  const free = plants.some(byHand);
   if (item === 'core:log') return by(least('chop'));
   if (free) return undefined;
   if (plants.some((f) => f.rec.kind === 'tree')) return by(least('chop'));

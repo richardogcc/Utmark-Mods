@@ -1,7 +1,8 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { LANGS, entries, find } from '../src/lib/data.ts';
-import { activityTags, habitat, habitatKeys, habitatName, regionFinds, siteTags, suggestedRegions, plantCalendar, plantGoods, plantYear } from '../src/lib/players/botany.ts';
+import { LANGS, entries, find, valueText } from '../src/lib/data.ts';
+import { browseLinks } from '../src/lib/players/harvest.ts';
+import { activityTags, categories, habitat, habitatKeys, habitatName, regionFinds, siteTags, suggestedRegions, plantCalendar, plantGoods, plantUses, plantYear } from '../src/lib/players/botany.ts';
 import { seasons } from '../src/lib/players/kin.ts';
 
 const plant = (id: string) => find('core:flora', 'core:' + id)!;
@@ -57,4 +58,49 @@ test('regions link both ways and colony hosts accept species and kinds', () => {
   for (const lang of LANGS) {
     for (const key of habitatKeys) assert.doesNotMatch(habitatName(lang, key), /botany|undefined|^$/);
   }
+});
+
+test('food and harmful effects follow the item and the available season in Utmark', () => {
+  const cap = plant('fly_agaric');
+  assert.match(activityTags(cap), /haust\/harmful/);
+  assert.doesNotMatch(activityTags(cap), /\/food|vetr\/harmful/);
+  assert.equal(plantUses(cap)[0]?.links.get('harmful')?.[0]?.rec.id, 'core:queasy');
+  assert.match(activityTags(plant('chanterelle')), /sumar\/food/);
+  const heather = activityTags(plant('heather'));
+  assert.match(heather, /haust\/food/);
+  assert.match(heather, /vetr\/dressing/);
+  assert.doesNotMatch(heather, /vetr\/food/);
+  assert.deepEqual(plantUses(plant('pine')), []);
+});
+
+test('garden inputs remain chance finds and do not inflate the crop', () => {
+  const berry = plant('wild_strawberry');
+  assert.match(activityTags(berry), /sumar\/garden/);
+  assert.doesNotMatch(activityTags(berry), /haust\/garden|var\/garden|vetr\/garden/);
+  const runner = plantUses(berry).find((row) => row.bonus);
+  assert.equal(runner?.item.rec.id, 'core:strawberry_runner');
+  assert.equal(runner?.links.get('garden')?.[0]?.rec.piece, 'core:garden_plot');
+  assert.deepEqual(plantYear(berry)[1]?.crop.map((r) => r.item.rec.id), ['core:wild_strawberries']);
+  const grass = plantUses(plant('grass_tussock'));
+  assert.ok(grass.some((r) => r.bonus && r.item.rec.id === 'core:barley' && r.links.has('garden')));
+  assert.equal(plantUses(plant('chanterelle')).length, 1);
+});
+
+test('flora categories are localised even without a habitat clue', () => {
+  for (const key of categories) {
+    for (const lang of LANGS) assert.ok(valueText[key]?.[lang]);
+  }
+  assert.ok(siteTags(plant('pine'))?.split(' ').includes('kind/tree'));
+  assert.ok(siteTags(plant('boulder'))?.split(' ').includes('kind/rock'));
+});
+
+test('both ages link back to the plants they can browse, independently of feed items', () => {
+  const berry = plant('lingonberry');
+  const birds = browseLinks(berry);
+  assert.deepEqual(birds.map((e) => e.rec.id), ['core:hen', 'core:chick']);
+  for (const bird of birds) {
+    assert.deepEqual(browseLinks(bird), [plant('wild_strawberry'), berry]);
+  }
+  assert.deepEqual(browseLinks(plant('bilberry')), []);
+  assert.deepEqual(browseLinks(find('core:item', 'core:barley')!), []);
 });

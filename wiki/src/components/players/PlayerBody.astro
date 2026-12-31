@@ -3,7 +3,8 @@
 import { type Entry, type Lang, find } from '../../lib/data.ts';
 import { chapterName } from '../../lib/nav.ts';
 import { making, parts, titleOf } from '../../lib/players/body.ts';
-import { habitat, habitatName, regionFinds, plantGoods } from '../../lib/players/botany.ts';
+import { browseLinks, uses } from '../../lib/players/harvest.ts';
+import { habitat, habitatName, regionFinds, plantGoods, plantUses } from '../../lib/players/botany.ts';
 import { better, beasts, hones, makersOf, mending, seasons, ways, whence } from '../../lib/players/kin.ts';
 import { ledger, livestockOf, sheets } from '../../lib/players/ledger.ts';
 import { notes } from '../../lib/players/notes.ts';
@@ -39,6 +40,7 @@ const madeOf = (id: string) => ({ of: goods(makerOf(id)?.rec.inputs), at: find('
 const materials = [...new Set(how.from.flatMap((m) => amounts(m.rec.inputs).concat(amounts(m.rec.cost)).map((a) => a.item)))].flatMap((id) => { const i = find('core:item', id); return i ? [{ i, from: whence(id), ...madeOf(id) }] : []; });
 const later = (e.rec.season_yields as { count: number; item: string; season: string }[] | undefined) ?? [];
 const site = habitat(e);
+const harvest = plantUses(e);
 const plants = regionFinds(e);
 const live = beasts(e);
 const swaps = e.kind === 'core:profession' ? goods(e.rec.goods) : [];
@@ -105,10 +107,25 @@ const bait = kept ? (kept.rec.feed as string[]).flatMap((id) => find('core:item'
               ? plantGoods(e).map(({ item }) => <li><Ref lang={lang} e={item} /></li>)
               : goods(e.rec.yields).map((a) => <li><Ref lang={lang} e={a.i} count={a.count} /></li>)}
           </ul>
+          {harvest.length > 0 && <>
+            <h3>{p('Using the harvest in Utmark', 'Usos de la cosecha en Utmark')}</h3>
+            <dl class="ledger">{harvest.map(({ item, bonus, links }) => <div>
+              <dt><Ref lang={lang} e={item} plain />{bonus && <small> · {p('chance find', 'ocasional')}</small>}</dt>
+              <dd>{[...links].map(([key, records]) => <div>
+                {uses[key][lang]}
+                {records.map((record) => <> · <Ref lang={lang} e={record} plain /></>)}
+              </div>)}</dd>
+            </div>)}</dl>
+          </>}
           {later.map((y) => { const i = find('core:item', y.item); const s = find('core:season', y.season); return i && s && <p class="soft"><Ref lang={lang} e={s} plain />: <Ref lang={lang} e={i} count={y.count} plain /> {p('more', 'más')}.</p>; })}
           {e.rec.butcher_tag === 'knife' && <p class="soft">{p('It takes a knife in the bag to butcher it.', 'Para despiezarlo hace falta llevar un cuchillo en la bolsa.')}</p>}
         </>
       )}
+      {id === 'browse' && <>
+        <p>{p('At dawn, hungry livestock without stored feed can pick nearby ripe fruit. A fence can keep them away.',
+          'Al amanecer, los animales de cría con hambre y sin comida en el almacén pueden comer frutos maduros cercanos. Una cerca puede proteger la cosecha.')}</p>
+        <ul class="refs">{browseLinks(e).map((other) => <li><Ref lang={lang} e={other} small /></li>)}</ul>
+      </>}
       {id === 'keep' && kept && (
         <>
           <Rows lang={lang} rows={ledger(lang, kept)} />

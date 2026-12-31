@@ -3,12 +3,13 @@ import { type Entry, type Fields, type Lang, valueText } from '../data.ts';
 import { amounts } from '../relations.ts';
 import { pick } from '../ui.ts';
 import { against, blows, breaks, swings } from './blows.ts';
+import { browseLinks } from './harvest.ts';
 import { habitat, regionFinds } from './botany.ts';
 import { MAKERS, better, makersOf, mending, seasons, ways } from './kin.ts';
 import { livestockOf } from './ledger.ts';
 import { notes } from './notes.ts';
 
-export type PartId = 'make' | 'get' | 'habitat' | 'use' | 'blows' | 'yields' | 'keep' | 'seasons' | 'for' | 'mend' | 'better' | 'state' | 'tips' | 'more';
+export type PartId = 'make' | 'get' | 'habitat' | 'use' | 'blows' | 'yields' | 'browse' | 'keep' | 'seasons' | 'for' | 'mend' | 'better' | 'state' | 'tips' | 'more';
 const TITLE: Record<PartId, readonly [string, string]> = {
   make: ['How to make it', 'Cómo se hace'],
   get: ['Where to get it', 'Dónde se consigue'],
@@ -16,6 +17,7 @@ const TITLE: Record<PartId, readonly [string, string]> = {
   use: ['How to use it', 'Cómo se usa'],
   blows: ['What its blows do', 'Lo que hacen sus golpes'],
   yields: ['What it gives', 'Lo que da'],
+  browse: ['Livestock that feed here', 'Animales de cría que comen aquí'],
   keep: ['Keeping it', 'Cómo se cría'],
   seasons: ['Through the year', 'A lo largo del año'],
   for: ['What it is good for', 'Para qué sirve'],
@@ -45,6 +47,7 @@ export function parts(e: Entry): PartId[] {
     state: !!n.why,
     blows: e.kind === 'core:fauna' ? against(e).length > 0 : item && (blows(e).length > 0 || !!swings(e) || breaks(e).length > 0),
     yields: e.kind === 'core:flora' ? Array.isArray(e.rec.yields) && e.rec.yields.length > 0 : amounts(e.rec.yields).length > 0,
+    browse: browseLinks(e).length > 0,
     keep: !!livestockOf(e),
     seasons: seasons('en', e).length > 0,
     for: ways(e, 'use').length + ways(e, 'other').length > 0,
@@ -56,6 +59,7 @@ export function parts(e: Entry): PartId[] {
   return (Object.keys(TITLE) as PartId[]).filter((k) => has[k]);
 }
 export function titleOf(l: Lang, e: Entry, id: PartId): string {
+  if (id === 'browse' && e.kind === 'core:fauna') return pick(l, 'Wild plants it eats', 'Plantas silvestres que come');
   if (id === 'habitat' && e.kind === 'core:region') return pick(l, 'Things to look for', 'Qué buscar');
   if (id === 'blows' && e.kind === 'core:fauna') return pick(l, 'How to bring it down', 'Con qué abatirlo');
   if (id === 'make' && e.kind === 'core:piece') return pick(l, 'What it takes to build', 'Qué hace falta para construirlo');
