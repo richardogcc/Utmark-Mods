@@ -8,6 +8,7 @@ Write in `lua.json` the oldest API that has all you use. A pack runs on the game
 
 | Lua API | First public game | What it added |
 |---|---|---|
+| 1.0.0-rc.9 | 0.2.0-alpha.49 | Natural regrowth notifications for a server mod’s own species |
 | 1.0.0-rc.8 | 0.2.0-alpha.48 | Plant definitions, habitats, seasons, herbarium discoveries and gathering on request |
 | 1.0.0-rc.7 | 0.2.0-alpha.40 | The interface, the gestures and the radial wheels of the player's own machine: what they are, what changes in them, and asking for a gesture or a wheel as the player does |
 | 1.0.0-rc.6 | 0.2.0-alpha.31 | The content of the session: every kind, record and field, with filters, pages and what names what; and the numbers of the game a script may adjust while it is played |

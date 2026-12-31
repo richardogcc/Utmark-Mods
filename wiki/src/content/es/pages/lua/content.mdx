@@ -123,3 +123,13 @@ end)
 Compara <F n="flora.habitat" /> y <F n="flora.seasons" /> para distinguir las condiciones de crecimiento de las de floración. El servidor necesita quests para consultar <F n="flora.discovered" />. La ficha de una especie es pública aunque el jugador aún no la haya descubierto.
 
 Para interactuar declara scope server y los permisos commands y foraging. Durante la orden plants del jugador usa <F n="flora.nearby" />. Con la orden harvest y el nombre local que ha escrito, <F n="flora.harvest" /> solicita recoger una planta del propio paquete. Comprueba el evento core:flora.gathered antes de dar la cosecha por hecha. El [ejemplo del SDK](https://github.com/richardogcc/Utmark-Mods/blob/main/sdk/lua/Advanced.es.md) incluye el manifiesto y el script.
+
+## Regeneración natural
+
+Con la Alpha 49 y la API 1.0.0-rc.9, añade este código al script de servidor del ejemplo field_notes. Solo el paquete que define la especie recibe el aviso. Modificar una planta de otro mod no da acceso a sus avisos. Un script puede perder un aviso si agota su presupuesto. Comprueba el estado de la planta cuando el jugador pida recogerla.
+
+```lua
+utmark.events.filter("flora.regrown", "species", "field_notes:sky_bell", function(e)
+    utmark.log.info(e.species)
+end)
+```

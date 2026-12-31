@@ -1,5 +1,5 @@
 {
- "api": "1.0.0-rc.8",
+ "api": "1.0.0-rc.9",
  "versions": [
   {
    "api": "0.1.0",
@@ -72,6 +72,12 @@
    "game": "0.2.0-alpha.48",
    "en": "Plant definitions, habitats, seasons, herbarium discoveries and gathering on request",
    "es": "Especies, hábitats, estaciones, descubrimientos del herbario y recolección a petición del jugador"
+  },
+  {
+   "api": "1.0.0-rc.9",
+   "game": "0.2.0-alpha.49",
+   "en": "Natural regrowth notifications for a server mod’s own species",
+   "es": "Avisos de regeneración natural de las especies del propio mod en el servidor"
   }
  ],
  "platforms": [

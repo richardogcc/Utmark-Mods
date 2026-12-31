@@ -1,4 +1,4 @@
-# Utmark Lua SDK · 1.0.0-rc.8
+# Utmark Lua SDK · 1.0.0-rc.9
 
 Everything needed to make a mod for Utmark: no engine source, no compiler. The tool, `utmark-mod`, comes with the game.
 

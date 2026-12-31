@@ -47,6 +47,10 @@
   {
    "api": "1.0.0-rc.8",
    "game": "0.2.0-alpha.48"
+  },
+  {
+   "api": "1.0.0-rc.9",
+   "game": "0.2.0-alpha.49"
   }
  ],
  "events": [
@@ -188,6 +192,10 @@
   },
   {
    "name": "flora.modify_regrowth",
+   "side": "server"
+  },
+  {
+   "name": "flora.regrown",
    "side": "server"
   },
   {
@@ -10386,7 +10394,7 @@
    "veil": ""
   }
  ],
- "lua_api": "1.0.0-rc.8",
+ "lua_api": "1.0.0-rc.9",
  "pack_api": 1,
  "points": [
   {

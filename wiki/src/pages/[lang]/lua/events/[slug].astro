@@ -59,6 +59,7 @@ const toc = [
   <p class="kind">{groups[e.group]?.[lang]}</p>
   <h1 class="call">{name}</h1>
   <p class="lead">{e[lang]}</p>
+  {e.since && <p class="soft">{pick(lang, 'Available from API', 'Disponible desde la API')} <code>{e.since}</code></p>}
   <button class="quiet" type="button" data-copy={name}><Icon name="copy" size={15} /><span data-label>{t(lang, 'copy')}</span></button>
   <dl class="ledger">
     <div><dt>{t(lang, 'side')}</dt><dd>{sideText[side]?.[lang]}</dd></div>

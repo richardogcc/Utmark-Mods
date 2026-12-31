@@ -39,7 +39,7 @@ export interface Rules {
   /** For each kind, its records: id, name, picture. */
   ids: Record<string, [id: string, name: string, picture: string | 0][]>;
   functions: Record<string, [permission: string, side: string, since: string]>;
-  events: Record<string, string>;
+  events: Record<string, [side: string, since: string]>;
   permissions: { id: string; text: string }[];
   categories: { id: string; text: string }[];
   /** The schemas of ui/theme.json and ui/wheels.json, as the game writes them. */

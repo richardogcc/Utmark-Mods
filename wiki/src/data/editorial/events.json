@@ -2539,6 +2539,21 @@
    }
   ]
  },
+ "flora.regrown": {
+  "group": "gathering",
+  "often": "sometimes",
+  "since": "1.0.0-rc.9",
+  "en": "One of your pack’s plants has grown back naturally. Only its own server script hears this. The notice gives no position or player identity. A nearby player can delay regrowth and changing the ground can prevent it. Administrative restores are silent.",
+  "es": "Una planta de tu paquete ha vuelto a crecer de forma natural. Solo lo recibe el script de servidor de su propio paquete. No se revelan la posición ni la identidad del jugador. La presencia de alguien cerca puede retrasar el rebrote y los cambios de terreno pueden impedirlo. Las restauraciones administrativas no emiten el aviso.",
+  "fields": [
+   {
+    "name": "species",
+    "type": "id",
+    "en": "The species that grew back",
+    "es": "La especie que ha vuelto a crecer"
+   }
+  ]
+ },
  "flora.modify_regrowth": {
   "group": "gathering",
   "often": "sometimes",

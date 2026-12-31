@@ -1,6 +1,6 @@
 // What the tools of the browser are told about the game: the fields of every kind, the known ids and the functions.
 import { type Rules } from './check/types.ts';
-import { type Both, type Lang, engine, entries, fieldDoc, kindOf, kinds, lua, meta, name, picture, read } from './data.ts';
+import { type Both, type Lang, engine, entries, eventText, fieldDoc, kindOf, kinds, lua, meta, name, picture, read } from './data.ts';
 import { ui } from './interface.ts';
 import { fileOf, kindUrl } from './routes.ts';
 
@@ -21,7 +21,7 @@ export const rules = (l: Lang): Rules => ({
   })),
   ids: Object.fromEntries(kinds.map((k) => [k.id, entries(k.id).map((e) => [e.rec.id, name(l, e), picture(e) ?? 0])])),
   functions: Object.fromEntries(lua.functions.map((f) => [f.name, [f.permission, f.side, f.since]])),
-  events: Object.fromEntries(engine.events.map((e) => [e.name, e.side])),
+  events: Object.fromEntries(engine.events.map((e) => [e.name, [e.side, eventText[e.name]?.since ?? ""]])),
   permissions: lua.permissions.map((p) => ({ id: p.id, text: p[l] })),
   categories: Object.entries(categories).map(([id, t]) => ({ id, text: t[l] })),
   ui: { theme: ui.schemas.theme, wheels: ui.schemas.wheels },

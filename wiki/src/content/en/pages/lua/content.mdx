@@ -123,3 +123,13 @@ end)
 Compare <F n="flora.habitat" /> and <F n="flora.seasons" /> to distinguish growing conditions from flowering seasons. The server needs quests for <F n="flora.discovered" />. The species definition is public even before a player discovers it.
 
 To interact, declare server scope and the permissions commands and foraging. Use <F n="flora.nearby" /> during the player's plants command. With the harvest command and the local name the player typed, <F n="flora.harvest" /> requests one crop from your pack. Wait for core:flora.gathered to confirm the harvest. See the [SDK example](https://github.com/richardogcc/Utmark-Mods/blob/main/sdk/lua/Advanced.en.md) for the manifest and script.
+
+## Natural regrowth
+
+With Alpha 49 and API 1.0.0-rc.9, add this to the server script of the field_notes example. Only the species owner receives the event. You can patch a plant from another mod without gaining access to its notices. A handler can miss a notice if its budget runs out. Check the crop again when the player asks to gather it.
+
+```lua
+utmark.events.filter("flora.regrown", "species", "field_notes:sky_bell", function(e)
+    utmark.log.info(e.species)
+end)
+```

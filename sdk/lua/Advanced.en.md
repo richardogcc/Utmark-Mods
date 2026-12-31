@@ -43,6 +43,14 @@ On a plant kept after picking (`keeps_plant`), ripe fruit hides the flower. When
 a fruiting look for cut flowers, set `"fruit": "none"` and `"fruits": 0` in the look.
 `flora validate` flags fruit masking all flowering seasons before picking.
 
+The tool adds `preferred_biomes` and `habitat_traits` to `flora habitats --json`.
+These are suggestions from the herbarium. Read the underlying placement fields with
+`utmark.flora.habitat(id)`. A missing biome weight in a nonempty table is neutral.
+
+The `colony_budget` in `flora inspect --json` shows peak candidates at default and
+maximum density before habitat checks. Every species shares the cell's 96 slots.
+Only plants from the initial scatter can satisfy `colony_near`.
+
 ### Reading the field guide
 
 With Lua 1.0.0-rc.8, either side can read the same public definitions available through
@@ -112,6 +120,21 @@ Use the player's exact local id after the colon in the script. True queues a req
 The server checks the player's rights, reach, crop and inventory after the callback
 succeeds. Observe core:flora.gathered to confirm collection. Both calls consume
 spatial and action budgets. They cannot run from a timer or for a different player.
+
+### Natural regrowth
+
+In the field_notes example, set the server manifest API to `1.0.0-rc.9` and add
+this handler. A successful scheduled return of your own plant or crop supplies its
+species id. No coordinates or player identity are included. A nearby player can
+delay the return. Editing the soil can cancel it. Admin restores do not trigger it.
+The normal callback budget applies, so use this for feedback and check the actual
+plant again before gathering.
+
+```lua
+utmark.events.filter("flora.regrown", "species", "field_notes:sky_bell", function(e)
+    utmark.log.info(e.species)
+end)
+```
 
 ## Game rules
 

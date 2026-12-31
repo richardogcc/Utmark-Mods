@@ -93,6 +93,14 @@ test('lua.json and scripts', () => {
   has(lua(good, 'local u = utmark\nu.players.fly()'), 'scripts/main.lua', 2, /utmark\.players\.fly does not exist/);
   has(lua(good, 'utmark.weather.set("rain")'), 'scripts/main.lua', 1, /permission|does not exist/);
   has(lua(good, 'utmark.events.on("core:nothing", function() end)'), 'scripts/main.lua', 1, /no event «core:nothing»/);
+  for (const verb of ['on', 'once', 'filter']) {
+    const extra = verb === 'filter' ? '"species", "my_mod:bell", ' : '';
+    const handler = 'utmark.events.' + verb + '("flora.regrown", ' + extra + 'function(e) end)';
+    has(lua(good.replace('rc.5', 'rc.8'), handler), 'scripts/main.lua', 1, /flora.regrown needs API 1.0.0-rc.9/);
+    const current = good.replace('rc.5', 'rc.9');
+    assert.ok(!problems(lua(current, handler)).some((p) => p.includes('flora.regrown')));
+    has(lua(current.replace('server', 'client'), handler), 'scripts/main.lua', 1, /no event «flora.regrown»/);
+  }
   has(lua(good.replace('"permissions":[]', '"permissions":["map"]'), 'local a'), 'lua.json', 1, /no permission «map»/);
   has(lua(good.replace('main.lua', 'other.lua'), 'local a'), 'scripts/main.lua', undefined, /not in the "entries"/);
   has(lua(good.replace('server', 'client'), 'local a'), 'lua.json', 1, /affects "simulation"/);

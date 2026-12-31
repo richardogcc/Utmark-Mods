@@ -185,9 +185,11 @@ function readScript(d: Desk, file: string, text: string, script: Script): void {
     if (permission && !script.permissions.includes(permission)) tell('look', line, `${call} permission`, `utmark.${call} needs the permission "${permission}" in lua.json`, `utmark.${call} necesita el permiso "${permission}" en lua.json`);
     if ((side === 'S' && !server) || (side === 'C' && !client)) tell('look', line, `${call} side`, `utmark.${call} answers only on the ${side === 'S' ? 'server' : 'client'}; lua.json says ${script.scope}`, `utmark.${call} solo responde en el ${side === 'S' ? 'servidor' : 'cliente'}; lua.json dice ${script.scope}`);
     const event = at(i + 6);
-    if (call === 'events.on' && at(i + 5) === '(' && /^["'].+["']$/.test(event)) {
+    if (['events.on', 'events.once', 'events.filter'].includes(call) && at(i + 5) === '(' && /^["'].+["']$/.test(event)) {
       const name = event.slice(1, -1);
-      const where = rules.events[name];
+      const [where, first] = Object.hasOwn(rules.events, name) ? rules.events[name]! : ['', ''];
+      if (first && rules.apis.indexOf(first) > rules.apis.indexOf(script.api))
+        tell('look', line, name + ' since', name + ' needs API ' + first + ' or later', name + ' necesita la API ' + first + ' o posterior');
       const heard = script.heard.includes(name) || (where && (where === 'both' || (where === 'server' ? server : client)));
       if (!heard) tell('look', line, name, `no event «${name}» reaches this script (scope ${script.scope})`, `ningún evento «${name}» llega a este script (scope ${script.scope})`);
     }

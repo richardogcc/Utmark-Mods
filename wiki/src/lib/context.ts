@@ -54,7 +54,7 @@ const E: Record<string, string[]> = {
   producer: ['core:producer.put_in', 'core:producer.taken'],
   piece: ['core:build.placed', 'core:build.removed', 'core:build.repaired', 'core:build.hinge_changed', 'core:build.fueled'],
   build_category: ['core:build.placed'],
-  flora: ['core:flora.gathered', 'core:flora.struck', 'gather.before_bonus', 'gather.reward', 'core:pile.taken'],
+  flora: ['core:flora.gathered', 'flora.regrown', 'core:flora.struck', 'gather.before_bonus', 'gather.reward', 'core:pile.taken'],
   fauna: ['core:fauna.spawned', 'core:fauna.bit', 'core:fauna.butchered', 'core:combat.struck'],
   livestock: ['core:livestock.tended'],
   fish: ['core:fish.bite', 'core:fish.caught', 'core:fish.lost', 'core:fish.speared'],

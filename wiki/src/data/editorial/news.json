@@ -1,6 +1,11 @@
 [
   {
     "date": "2026-12-31", "to": "lua/content",
+    "en": { "title": "When a plant grows back", "text": "Alpha 49 adds flora.regrown to Lua 1.0.0-rc.9. A server script can follow natural regrowth of its own species. The plant guide now links habitats, regions and host species." },
+    "es": { "title": "Cuando una planta vuelve a crecer", "text": "La Alpha 49 añade flora.regrown a Lua 1.0.0-rc.9. Un script de servidor puede seguir la regeneración natural de sus propias especies. La guía de plantas enlaza hábitats, regiones y especies anfitrionas." }
+  },
+  {
+    "date": "2026-12-31", "to": "lua/content",
     "en": { "title": "Field guide and foraging", "text": "Alpha 48 adds seven flora functions in Lua 1.0.0-rc.8. Inspect species, habitats and seasons, check journal discoveries and gather a nearby crop when the player asks." },
     "es": { "title": "Guía de campo y recolección", "text": "La Alpha 48 incluye siete funciones de flora en Lua 1.0.0-rc.8. Consulta especies, hábitats, estaciones y descubrimientos del diario y recoge una planta cercana a petición del jugador." }
   },

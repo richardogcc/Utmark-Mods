@@ -1,5 +1,5 @@
 ---@meta
----Utmark Lua 1.0.0-rc.8 · editor only
+---Utmark Lua 1.0.0-rc.9 · editor only
 ---@alias UtScalar string|integer|boolean
 ---@alias UtScope integer|'world'|'global'|'profile'
 ---@alias UtEventName
@@ -35,6 +35,7 @@
 ---| 'fishing.modify_reward'
 ---| 'effect.before_apply'
 ---| 'flora.modify_regrowth'
+---| 'flora.regrown'
 ---| 'core:player.spawned'
 ---| 'core:player.left'
 ---| 'core:player.died'

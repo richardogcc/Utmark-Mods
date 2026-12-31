@@ -44,6 +44,15 @@ En una planta que permanece tras la cosecha (`keeps_plant`), el fruto maduro tap
 Si heredas un aspecto con frutos para recoger flores, usa `"fruit": "none"` y `"fruits": 0`
 en el aspecto. `flora validate` avisa si el fruto tapa todas las floraciones antes de recogerlo.
 
+La herramienta añade `preferred_biomes` y `habitat_traits` a `flora habitats --json`.
+Son pistas del herbario. Consulta las reglas de distribución con `utmark.flora.habitat(id)`.
+En una tabla con pesos explícitos, cada bioma omitido tiene peso neutro.
+
+En `flora inspect --json`, `colony_budget` indica el máximo de candidatos con densidad
+normal y máxima antes de comprobar el hábitat. Todas las especies comparten las
+96 plazas de la celda. Solo las plantas y objetos de la distribución inicial
+pueden cumplir `colony_near`.
+
 ### Consultar la guía de campo
 
 Con Lua 1.0.0-rc.8, tanto el cliente como el servidor pueden leer las definiciones
@@ -117,6 +126,21 @@ local exacto que escribió el jugador. True pone la solicitud en cola. Cuando el
 con éxito, el servidor comprueba permisos, alcance, cosecha e inventario. El evento
 core:flora.gathered confirma la recogida. Ambas llamadas consumen presupuesto de consultas
 espaciales y de acciones. No se pueden usar desde un temporizador ni para otro jugador.
+
+### Regeneración natural
+
+En el ejemplo field_notes, pon `1.0.0-rc.9` como API del manifiesto del servidor y
+añade este manejador. Cuando vuelve a crecer una planta o un fruto de tu mod,
+recibes el identificador de especie, sin coordenadas ni datos del jugador.
+Un jugador cercano puede retrasar la regeneración. Excavar puede impedirla.
+La restauración administrativa no envía avisos. Se aplica el límite habitual de
+ejecución. Usa el aviso como orientación y vuelve a comprobar la planta antes de recogerla.
+
+```lua
+utmark.events.filter("flora.regrown", "species", "field_notes:sky_bell", function(e)
+    utmark.log.info(e.species)
+end)
+```
 
 ## Reglas del juego
 
