@@ -5,6 +5,7 @@ import Base, { type TocEntry } from '../../layouts/Base.astro';
 import { type Entry, type Lang, entries, find, kindOf, picture } from '../../lib/data.ts';
 import { catalogueName } from '../../lib/nav.ts';
 import { making, tocOf } from '../../lib/players/body.ts';
+import { fieldPicture } from '../../lib/players/botany.ts';
 import { guideUrl } from '../../lib/players/links.ts';
 import { SHELVES, playerName, shelfOf } from '../../lib/players/names.ts';
 import { secret, unsaid } from '../../lib/players/secrets.ts';
@@ -12,6 +13,7 @@ import { title } from '../../lib/players/words.ts';
 import { entryUrl, page } from '../../lib/routes.ts';
 import { summary } from '../../lib/summary.ts';
 import { pick } from '../../lib/ui.ts';
+import Shot from '../Shot.astro';
 import PlayerBody from './PlayerBody.astro';
 interface Props {
   lang: Lang;
@@ -27,6 +29,7 @@ const mine = title(lang, e);
 const shown = hint ? unsaid(lang) : mine;
 const about = summary(lang, e);
 const src = picture(e) ?? picture(find('core:item', making(e).out) ?? e);
+const field = fieldPicture(lang, e);
 const wide = !!src?.includes('/field/');
 const text = hint ? p('The guide keeps it to itself until you want to know.', 'La guía se lo guarda hasta que quieras saberlo.') : about;
 const toc: TocEntry[] = hint ? [] : tocOf(lang, e);
@@ -62,7 +65,10 @@ const after = at >= 0 ? link(row[at + 1]) : undefined;
         </div>
       </details>
     ) : (
-      <PlayerBody lang={lang} e={e} />
+      <>
+        {field && <Shot lang={lang} {...field} first />}
+        <PlayerBody lang={lang} e={e} />
+      </>
     )
   }
   <p class="aside"><a href={entryUrl(lang, e)}>{p('See information for creators', 'Ver información para creadores')}</a></p>

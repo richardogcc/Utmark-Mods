@@ -1,0 +1,17 @@
+{
+  "core:fly_agaric": {
+    "day": 9,
+    "en": "Five red caps with pale spots among the grasses on a shaded forest floor.",
+    "es": "Cinco sombreros rojos con motas claras entre la hierba, a la sombra del bosque."
+  },
+  "core:flax": {
+    "day": 9,
+    "en": "Pale blue flowers with five petals on thin branching stems.",
+    "es": "Flores azul claro de cinco pétalos sobre tallos finos y ramificados."
+  },
+  "core:thrift": {
+    "day": 9,
+    "en": "A cluster of round pink flower heads rises above the blades of grass.",
+    "es": "Un grupo de cabezuelas rosadas y redondas sobresale entre las briznas de hierba."
+  }
+}

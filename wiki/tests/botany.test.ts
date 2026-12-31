@@ -1,8 +1,8 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { LANGS, entries, find, valueText } from '../src/lib/data.ts';
+import { LANGS, capture, entries, find, valueText } from '../src/lib/data.ts';
 import { browseLinks } from '../src/lib/players/harvest.ts';
-import { activityTags, categories, habitat, habitatKeys, habitatName, regionFinds, siteTags, suggestedRegions, plantCalendar, plantGoods, plantUses, plantYear } from '../src/lib/players/botany.ts';
+import { activityTags, categories, fieldPicture, plantPictures, habitat, habitatKeys, habitatName, regionFinds, siteTags, suggestedRegions, plantCalendar, plantGoods, plantUses, plantYear } from '../src/lib/players/botany.ts';
 import { seasons } from '../src/lib/players/kin.ts';
 
 const plant = (id: string) => find('core:flora', 'core:' + id)!;
@@ -103,4 +103,19 @@ test('both ages link back to the plants they can browse, independently of feed i
   }
   assert.deepEqual(browseLinks(plant('bilberry')), []);
   assert.deepEqual(browseLinks(find('core:item', 'core:barley')!), []);
+});
+
+test('field photographs have public species, two sizes and captions in both languages', () => {
+  for (const id of Object.keys(plantPictures)) {
+    const e = find('core:flora', id)!;
+    for (const lang of LANGS) {
+      const field = fieldPicture(lang, e)!;
+      assert.ok(field.alt.length > 30);
+      const image = capture(field.name);
+      assert.equal(image.width, 1920);
+      assert.equal(image.height, 476);
+    }
+  }
+  assert.equal(fieldPicture('es', plant('flax'))?.caption, 'Verano en Utmark · Día 9');
+  assert.equal(fieldPicture('en', find('core:item', 'core:fly_agaric')!), undefined);
 });

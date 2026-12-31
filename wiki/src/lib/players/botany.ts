@@ -1,5 +1,5 @@
 // The published game's seasons and unpicked plants. No saved state, terrain or hidden drops.
-import { type Entry, type Json, type Lang, entries, find, read } from '../data.ts';
+import { type Both, type Entry, type Json, type Lang, entries, find, read } from '../data.ts';
 import { pick } from '../ui.ts';
 import { harvestUses } from './harvest.ts';
 import { secret } from './secrets.ts';
@@ -107,4 +107,15 @@ export function siteTags(e: Entry) {
   const hints = clues[e.rec.id];
   if (e.kind !== 'core:flora' || secret(e)) return;
   return ['kind/' + e.rec.kind, ...(hints?.regions ?? []), ...(hints?.traits ?? [])].join(' ');
+}
+
+export const plantPictures = read<Record<string, Both & { day: number }>>('editorial/plant-pictures.json');
+export function fieldPicture(lang: Lang, e: Entry) {
+  if (e.kind !== 'core:flora' || secret(e)) return;
+  const shot = plantPictures[e.rec.id];
+  if (!shot) return;
+  const season = year.findLast((s) => Number(s.rec.first_day) <= shot.day);
+  if (!season) return;
+  const caption = title(lang, season) + pick(lang, ' in Utmark · Day ', ' en Utmark · Día ') + shot.day;
+  return { name: 'plants-' + e.slug, alt: title(lang, e) + '. ' + shot[lang], caption };
 }
