@@ -2,7 +2,7 @@
 // The tools of an area, group by group: the name, what it answers and a question already asked.
 import type { Lang } from '../lib/data.ts';
 import { page } from '../lib/routes.ts';
-export type Row = [path: string, name: string, text: string, ask?: string, example?: string];
+export type Row = [path: string, name: string, text: string, ask?: string, example?: string, start?: string];
 interface Props {
   lang: Lang;
   groups: [string, Row[]][];
@@ -15,9 +15,9 @@ const { lang, groups } = Astro.props;
     <section>
       <h2>{name}</h2>
       <dl>
-        {rows.map(([path, what, about, ask, example]) => (
+        {rows.map(([path, what, about, ask, example, start]) => (
           <div>
-            <dt><a href={page(lang, path)}>{what}</a></dt>
+            <dt><a href={page(lang, path) + (start ?? '')}>{what}</a></dt>
             <dd>
               {about}
               {ask && <a class="try" href={page(lang, path) + ask}>{example}</a>}

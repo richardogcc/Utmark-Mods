@@ -1,4 +1,5 @@
 // data/*.json and i18n/*.json: every record against the fields of its kind, and the texts that they name.
+import { checkFlora, floraRefs } from './flora.ts';
 import type { Read } from './json.ts';
 import type { Pack } from './manifests.ts';
 import { type Target, checkPatches, checkTargets } from './patches.ts';
@@ -11,7 +12,7 @@ export interface Named {
   file: string;
   line: number | undefined;
 }
-type No = (field: string, en: string, es: string) => void;
+export type No = (field: string, en: string, es: string) => void;
 
 /** One value against its field. The same answer serves an editor beside a box. */
 export function checkField(f: FieldRule, v: Json, no: No): void {
@@ -75,6 +76,7 @@ export function checkRecord(kind: KindRule, rec: Fields, no: No, item: (id: stri
     });
   }
   together(kind.id, rec, no);
+  if (kind.id === 'core:flora') checkFlora(kind, rec, no);
   if (kind.id === 'core:item') {
     if (isId(rec.spoils_to) && !item(rec.spoils_to)) no('spoils_to', `there is no item «${rec.spoils_to}»`, `no hay ningún objeto «${rec.spoils_to}»`);
     if (Array.isArray(rec.salvage_returns) && rec.salvage_returns.some((x) => isTable(x) && x.item === rec.id)) no('salvage_returns', 'it must give other items, not itself', 'debe dar otros objetos, no él mismo');
@@ -139,6 +141,7 @@ export function checkData(d: Desk, file: string, read: Read, pack: Pack | undefi
 
 /** What a record names must exist: in the game, in this mod or in one that cannot be known here. */
 export function checkRefs(d: Desk, kind: KindRule, rec: Fields, no: No, has: (kind: string, id: string) => boolean): void {
+  if (kind.id === 'core:flora') floraRefs(rec, no, has);
   for (const f of kind.fields) {
     const v = rec[f.name];
     if (f.type !== 'id' || !f.ref || !isId(v)) continue;

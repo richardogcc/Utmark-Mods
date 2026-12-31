@@ -4,6 +4,7 @@ import { Desk, type FieldRule, type Fields, type Json, type KindRule, type Rules
 import { pretty } from '../../lib/pretty.ts';
 import { type Control, control, takes } from './fields.ts';
 import { address, el, lang, load, must, picker, say } from './kit.ts';
+import { habitat } from './habitat.ts';
 import { binder } from './sheet.ts';
 
 interface Known {
@@ -24,6 +25,7 @@ function start(rules: Rules): void {
   const boxes = must('[data-fields]');
   const from = must('[data-from]');
   const replace = field('replace');
+  const panel = must('[data-habitat]');
   const state = must('[data-state]');
   const book = binder();
   out.replaceChildren(book.at);
@@ -125,6 +127,7 @@ function start(rules: Rules): void {
     const made_ = new Map([[file, pretty({ [kind.id]: [rec] })]]);
     for (const l of ['en', 'es'] as const) if (Object.keys(texts[l]).length) made_.set(`i18n/${l}.json`, pretty(texts[l]));
     book.show(made_.set('pack.json', pretty(pack)));
+    habitat(panel, kind, rec, !wrong.size, rules);
     state.replaceChildren(
       ...(wrong.size
         ? [el('p', 'small sans', say('Still to be put right: ', 'Queda por arreglar: '), el('b', '', [...wrong.keys()].join(', ')), '.')]

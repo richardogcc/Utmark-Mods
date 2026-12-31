@@ -4,7 +4,10 @@ import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 import { test } from 'node:test';
 import { check } from '../src/lib/check/index.ts';
-import type { Files } from '../src/lib/check/types.ts';
+import { entries } from '../src/lib/data.ts';
+import { colonyBudget } from '../src/lib/check/flora.ts';
+import { checkRecord, checkRefs } from '../src/lib/check/records.ts';
+import { Desk, type Files, type Fields } from '../src/lib/check/types.ts';
 import { rules } from '../src/lib/rules.ts';
 
 const en = rules('en');
@@ -109,4 +112,52 @@ test('the same problems in both languages', () => {
   const f = swap('data/items.json', '40', '"40"');
   assert.equal(check(f, en, 'en').problems.length, check(f, es, 'es').problems.length);
   assert.notDeepEqual(check(f, en, 'en').problems, check(f, es, 'es').problems);
+});
+
+test('all documented flora pass the editor checks, including references and season multipliers', () => {
+  const kind = en.kinds.find((k) => k.id === 'core:flora')!;
+  const has = (k: string, id: string) => !!en.ids[k]?.some(([x]) => x === id);
+  const plants = entries(kind.id);
+  assert.ok(plants.length > 0);
+  for (const { rec } of plants) {
+    const no = (field: string, why: string) => assert.fail(rec.id + ' ' + field + ' ' + why);
+    checkRecord(kind, rec, no, (id) => has('core:item', id));
+    checkRefs(new Desk(en, 'en'), kind, rec, no, has);
+  }
+});
+
+const plant = (fields: Fields) => base().set('data/flora.json', JSON.stringify({
+  'core:flora': [{
+    id: 'my_mod:plant', name: 'my_mod:item.thing.name', kind: 'ground', layer: 'small',
+    density_milli: 100, height_mm: 120, radius_mm: 40, materials: ['grass'], ...fields,
+  }],
+}, null, 2));
+
+test('habitats honour omitted defaults, incomplete variants and colony hosts', () => {
+  assert.deepEqual(problems(plant({ exposure_max_milli: -200, colony_near: ['tree', 'core:birch'], colony_on_host: true })), problems(base()));
+  assert.deepEqual(problems(plant({ derive: 'core:thrift', colony_size_min: 5 })), problems(base()));
+  const files = plant({ layer: 'large', colony_size_min: 2, colony_on_host: true, colony_per_cell_milli: 100, canopy_min_milli: 800, canopy_max_milli: 500 });
+  for (const key of ['colony_size_min', 'colony_near', 'colony_per_cell_milli', 'canopy_min_milli'])
+    assert.ok(problems(files).some((s) => s.includes(key)));
+  assert.match(problems(plant({ colony_near: ['ground'] })).join(), /unknown core:flora/);
+  assert.match(problems(plant({ biomes: { wetland_valley: 2.5 }, materials: ['any'] })).join(), /ground material/);
+  assert.match(problems(plant({ biomes: { ocean: 3001 } })).join(), /0 to 3000/);
+  assert.match(problems(plant({ scale_min_milli: 1001 })).join(), /scale_max_milli/);
+});
+
+test('the file checker locates seasonal crop mistakes in both languages', () => {
+  const files = plant({ keeps_plant: true, bonus_rain_milli: 0, season_times: { 'core:log': { 'core:unknown': 5 } } });
+  const errors = problems(files).join();
+  for (const key of ['regrow_days', 'gather_bonus', 'missing from yields', 'unknown core:season', '0 to 4']) assert.ok(errors.includes(key), errors);
+  const line = files.get('data/flora.json')!.split('\n').findIndex((s) => s.includes('core:unknown')) + 1;
+  assert.ok(check(files, es, 'es').problems.some((p) => p.line === line && p.text.includes('entero de 0 a 4')));
+  assert.deepEqual(problems(plant({ yields: ['core:log'], season_times: { 'core:log': { 'core:season.vetr': 0 } } })), problems(base()));
+});
+
+test('colony peaks count a fractional attempt only after scaling whole thousandths', () => {
+  assert.deepEqual(colonyBudget(920, 8), { default_peak: 8, dense_peak: 16, shared_slots: 96 });
+  assert.equal(colonyBudget(0, 24).dense_peak, 0);
+  assert.equal(colonyBudget(6061, 24).dense_peak, 240);
+  assert.equal(colonyBudget(6062, 24).dense_peak, 264);
+  assert.equal(colonyBudget(8000, 24).dense_peak, 336);
 });

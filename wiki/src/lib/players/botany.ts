@@ -1,5 +1,6 @@
 // The published game's seasons and unpicked plants. No saved state, terrain or hidden drops.
 import { type Both, type Entry, type Json, type Lang, entries, find, read } from '../data.ts';
+import { handPicked, multiplier, seasonalCrop, yieldCounts } from '../plant-crop.ts';
 import { pick } from '../ui.ts';
 import { colours, fieldColour } from './field-colour.ts';
 import { harvestUses } from './harvest.ts';
@@ -9,21 +10,17 @@ import { sayPlain, title } from './words.ts';
 export const year = entries('core:season').toSorted((a, b) => Number(a.rec.first_day) - Number(b.rec.first_day));
 const includes = (ids: Json | undefined, id: string): boolean => Array.isArray(ids) && ids.includes(id);
 export function cropTimes(plant: Entry, item: string, season: string): number | undefined {
-  const times = plant.rec.season_times as Record<string, Record<string, number>> | undefined;
-  return times?.[item]?.[season];
+  return multiplier(plant.rec, item, season);
 }
 
-/** Repeated ids in flora are units. Other kinds use the separate item/count format. */
 export function plantGoods(plant: Entry) {
-  const counts = new Map<string, number>();
-  for (const id of plant.rec.yields as string[]) counts.set(id, (counts.get(id) ?? 0) + 1);
-  return [...counts].flatMap(([id, count]) => {
+  return [...yieldCounts(plant.rec)].flatMap(([id, count]) => {
     const item = find('core:item', id);
     return item ? [{ item, count }] : [];
   });
 }
 
-export const byHand = (e: Entry) => e.rec.kind !== 'tree' && !e.rec.strike_work;
+export const byHand = (e: Entry) => handPicked(e.rec);
 export function plantUses(e: Entry) {
   return e.kind === 'core:flora' && byHand(e) ? harvestUses(e, plantGoods(e).map(({ item }) => item)) : [];
 }
@@ -31,13 +28,13 @@ export function plantUses(e: Entry) {
 export function plantYear(e: Entry) {
   const r = e.rec;
   const look = find('core:plant_look', r.look)?.rec;
-  const goods = plantGoods(e);
+  const goods = yieldCounts(r);
   return year.map((season) => {
     const id = season.rec.id;
-    const present = !Array.isArray(r.stands_in) || !r.stands_in.length || includes(r.stands_in, id);
-    const crop = !present || !byHand(e) ? [] : goods.flatMap(({ item, count }) => {
-      const units = count * (cropTimes(e, item.rec.id, id) ?? 1);
-      return units > 0 ? [{ item, units }] : [];
+    const { present, crop: raw } = seasonalCrop(r, id, goods);
+    const crop = raw.flatMap(({ id, units }) => {
+      const item = find('core:item', id);
+      return item ? [{ item, units }] : [];
     });
     // The full plant shows a ripe crop before flowers, then unripe fruit.
     const fruit = present && !!look && look.fruit !== 'none';
