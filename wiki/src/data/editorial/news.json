@@ -1,5 +1,10 @@
 [
   {
+    "date": "2026-12-31", "to": "reference/plants",
+    "en": { "title": "Mushrooms, ground cover and wild flower patches", "text": "From Utmark 0.2.0-alpha.42 a pack can grow a plant in groups by setting colony_per_cell_milli on core:flora. Use colony_near to choose neighbouring species. A fungus with colony_on_host disappears when its host is removed. See core:birch_bracket for an example." },
+    "es": { "title": "Setas, vegetación baja y grupos de flores silvestres", "text": "Desde Utmark 0.2.0-alpha.42 puedes agrupar las plantas de un paquete con colony_per_cell_milli en core:flora. Elige las especies vecinas con colony_near. Un hongo con colony_on_host desaparece al retirar la planta que lo sostiene. Encontrarás un ejemplo en core:birch_bracket." }
+  },
+  {
     "date": "2026-12-30", "to": "reference/plant-looks",
     "en": { "title": "Plants drawn from data: berries and wild flowers", "text": "From Utmark 0.2.0-alpha.41 a pack can say how a plant looks with a core:plant_look record: habit, leaves, flowers, fruit and what it shows in each season, with no model or texture. A plant with keeps_plant stays standing when its fruit is picked. The game's own eleven berry plants and thirty flowers are made this way." },
     "es": { "title": "Plantas dibujadas por datos: bayas y flores silvestres", "text": "Desde Utmark 0.2.0-alpha.41 un paquete puede decir cómo es una planta con un registro core:plant_look: porte, hojas, flores, fruto y lo que muestra en cada estación, sin modelo ni textura. Una planta con keeps_plant sigue en pie cuando se recoge su fruto. Las once plantas de bayas y las treinta flores del juego están hechas así." }
