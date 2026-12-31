@@ -51,6 +51,64 @@ The `colony_budget` in `flora inspect --json` shows peak candidates at default a
 maximum density before habitat checks. Every species shares the cell's 96 slots.
 Only plants from the initial scatter can satisfy `colony_near`.
 
+### An authored flower
+
+Available from Alpha 50. Start in an empty directory with the matching SDK.
+
+```sh
+utmark-mod create wild_bells --template model-flower --game "$GAME"
+utmark-mod flora validate wild_bells --game "$GAME"
+utmark-mod flora preview wild_bells:sky_bell core:season.sumar --mod wild_bells --game "$GAME" --out summer.glb --json
+utmark-mod flora preview wild_bells:sky_bell core:season.var --mod wild_bells --game "$GAME" --out spring.glb --json
+utmark-mod package wild_bells wild_bells.utmod
+```
+
+Look for `"authored":true`. The three bands show 184, 146 and 86 triangles
+in summer and 94, 74 and 56 in spring. Replace `models/plant_sky_bell.glb`
+and its `_mid.glb` and `_far.glb` companions in the source folder.
+The fourth file, `plant_sky_bell_v1.glb`, gives some plants two blooms on
+closer stems. Preview it with
+`utmark-mod flora preview wild_bells:sky_bell core:season.sumar 1 --mod wild_bells --game "$GAME" --out young.glb`.
+Validation counts every shape and every level before seasonal hiding.
+The starter uses 57,216 bytes of mesh data and one 16,384-byte base image.
+These figures exclude atlas packing, mips, instance lists and draw buffers.
+Index 0 is the main shape. Compact alternatives use `_v1`, `_v2`, `_v3` in order
+without gaps. Each keeps one mesh of at most 96 triangles across all bands.
+With both distance companions there is room for one alternative. Share the
+painted image and material roles across shapes. Remove the alternative file
+if you only want the main shape. This changes presentation only.
+The stem of the filename must match the local part of the look ID
+`wild_bells:plant_sky_bell`. Use the prefix `plant_`, lowercase ASCII
+letters, digits and underscores. Keep the small ground plant or shrub and
+its procedural look in your own namespace.
+
+Use one static mesh and node, metres, +Y up, the base centred at the origin,
+height 0.005–5 m and up to four primitives. The game scales uniformly to
+`height_mm`. Keep the resulting radius within `radius_mm`. Count both sides
+of double-sided materials towards the 192 triangle and 576 vertex limits.
+Either supply one compact mesh for all bands or provide both companions.
+The latter must preserve the set of material roles and stay within 20% of the
+near radius after scaling. Triangle counts cannot grow and the middle and far
+limits are 160 and 96 respectively. All three files count against the usual
+four-file media allowance. Use opaque linear vertex colours and base factors.
+For painted parts, embed one opaque sRGB PNG in each GLB. Use the same pixels
+and painted roles at every distance. Choose a square power of two from 4 to
+256 pixels. Keep UV0 within [0,1] and clamp both axes. The texture multiplies
+the seasonal pigment. Normal, ORM and cutout maps are unsupported. The sample
+paints only the bells, so the spring preview has no visible painted petals.
+Name materials by the part they represent.
+
+- `utmark_stem` remains visible. `utmark_leaf` follows the leaf calendar.
+- `utmark_flower` and `utmark_fruit` follow bloom and crop state.
+- `utmark_stalk` appears when the plant bears flowers or fruit.
+
+The preview is a dressed three-band export. Keep the original single mesh.
+Local approval of the exact client or shared package with the `models`
+permission enables the mesh on island load. Without it the same plant uses
+the procedural look. Test both cases and recheck approval after each edit.
+A plant-only model does not use a hand-tool slot. `utmark.models.has` checks
+hand tools. Use the preview's `authored` flag to check your plant offline.
+
 ### Reading the field guide
 
 With Lua 1.0.0-rc.8, either side can read the same public definitions available through

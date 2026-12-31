@@ -53,6 +53,69 @@ normal y máxima antes de comprobar el hábitat. Todas las especies comparten la
 96 plazas de la celda. Solo las plantas y objetos de la distribución inicial
 pueden cumplir `colony_near`.
 
+### Una flor con modelo propio
+
+Disponible desde la Alpha 50. Empieza en una carpeta vacía con el SDK correspondiente.
+
+```sh
+utmark-mod create wild_bells --template model-flower --game "$GAME"
+utmark-mod flora validate wild_bells --game "$GAME"
+utmark-mod flora preview wild_bells:sky_bell core:season.sumar --mod wild_bells --game "$GAME" --out summer.glb --json
+utmark-mod flora preview wild_bells:sky_bell core:season.var --mod wild_bells --game "$GAME" --out spring.glb --json
+utmark-mod package wild_bells wild_bells.utmod
+```
+
+Busca `"authored":true`. Los tres niveles muestran 184, 146 y 86 triángulos
+en verano y 94, 74 y 56 en primavera. Sustituye `models/plant_sky_bell.glb`
+y los archivos con sufijos `_mid.glb` y `_far.glb` en la carpeta de origen.
+El cuarto archivo, `plant_sky_bell_v1.glb`, da a algunas plantas dos flores
+con los tallos más juntos. Para verla, usa
+`utmark-mod flora preview wild_bells:sky_bell core:season.sumar 1 --mod wild_bells --game "$GAME" --out young.glb`.
+La validación cuenta las formas y los niveles antes de ocultar partes por
+estación. El ejemplo usa 57.216 bytes de geometría y una imagen base de
+16.384 bytes. Quedan fuera el empaquetado del atlas, los niveles de textura,
+las listas de instancias y los búferes de dibujo.
+El índice 0 corresponde a la forma principal. Las variantes compactas usan
+`_v1`, `_v2` y `_v3`, en orden y sin saltos. Cada una conserva una malla de
+hasta 96 triángulos a cualquier distancia. Con los dos niveles adicionales
+cabe una variante. Mantén la misma imagen y los mismos tipos de material.
+Si solo quieres la forma principal, retira la variante. Solo cambia el aspecto.
+El nombre sin extensión debe coincidir con la parte local del aspecto
+`wild_bells:plant_sky_bell`. Usa el prefijo `plant_`, letras ASCII minúsculas,
+dígitos y guiones bajos. La especie de suelo o arbusto de la capa pequeña
+y su aspecto procedural deben pertenecer a tu espacio de nombres.
+
+Usa una malla estática y un nodo, en metros, con +Y hacia arriba, la base
+centrada en el origen, altura de 0,005 a 5 m y hasta cuatro primitivas.
+El juego escala la planta de forma uniforme hasta `height_mm`. El radio
+resultante debe caber en `radius_mm`. Las dos caras de un material de doble
+cara cuentan para el máximo de 192 triángulos y 576 vértices. Puedes usar una
+malla para los tres niveles o incluir las dos mallas adicionales. Conserva los
+mismos tipos de material y un radio que difiera como máximo un 20 % del cercano
+tras ajustar la altura. Los triángulos no pueden aumentar con la distancia.
+Los máximos intermedio y lejano son 160 y 96. Cada archivo ocupa una de las
+cuatro plazas de recursos habituales. Usa colores opacos de vértice y de base en
+espacio lineal. Para las partes pintadas, incrusta un PNG sRGB opaco en cada GLB.
+Mantén los mismos píxeles y partes pintadas en todos los niveles. Usa un cuadrado
+de 4 a 256 píxeles de lado en potencias de dos. Limita UV0 a [0,1] y usa el modo
+de ajuste al borde en ambos ejes. La textura multiplica el pigmento estacional.
+Los mapas de normales, ORM y recorte quedan fuera de este formato. El ejemplo
+pinta solo las campanillas, por lo que en primavera no se ven los pétalos.
+Nombra los materiales según la parte de la planta.
+
+- `utmark_stem` permanece visible. `utmark_leaf` sigue el calendario de las hojas.
+- `utmark_flower` y `utmark_fruit` siguen la floración y la cosecha.
+- `utmark_stalk` aparece cuando hay flores o frutos.
+
+La vista previa exporta los tres niveles con el aspecto de la estación.
+Conserva la malla original. Para ver el modelo al cargar la isla, aprueba
+localmente el paquete exacto de cliente o compartido con permiso `models`.
+Sin autorización verás el aspecto procedural de la misma planta. Prueba
+ambos casos y revisa la autorización después de cada cambio.
+Un modelo exclusivo de planta no ocupa una plaza de herramienta.
+`utmark.models.has` consulta las herramientas. Para comprobar la planta
+sin iniciar el juego, mira el campo `authored` de la vista previa.
+
 ### Consultar la guía de campo
 
 Con Lua 1.0.0-rc.8, tanto el cliente como el servidor pueden leer las definiciones

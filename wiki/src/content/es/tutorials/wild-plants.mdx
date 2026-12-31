@@ -2,7 +2,7 @@
 title: "Crea una flor de verano y regístrala en el herbario"
 short: "Plantas silvestres"
 text: "Acorta la floración de una campanilla, agrupa setas bajo los árboles y cultiva espadañas en orillas húmedas."
-needs: ["Utmark Alpha 49 con utmark-mod y un mundo de prueba nuevo"]
+needs: ["Utmark Alpha 50 con utmark-mod y un mundo de prueba nuevo"]
 order: 4.2
 level: 2
 minutes: 35
@@ -84,3 +84,21 @@ La última orden busca cerca de una celda de la semilla 1, antes de las modifica
 En verano, el día 9, recoge una campanilla y estúdiala en el diario. Comprueba el color lila, la cosecha de verano y una flor azul en el morral. El día 15, en otro mundo de prueba, quedan las hojas sin cosecha. El ejemplo funciona sin permisos de Lua. En cooperativo todos necesitan el mismo paquete. Consérvalo con la partida de prueba.
 
 Continúa con [gachas de grosellas y setas](/es/tutorials/forest-pot/).
+
+## Pinta una segunda variante con model-flower
+
+Con la Alpha 50 puedes probar la plantilla `model-flower` en una carpeta vacía. Sustituye GAME por la ruta del directorio de contenido. Conserva el primer mod para comparar.
+
+```sh
+utmark-mod create wild_bells --template model-flower --game "GAME"
+utmark-mod flora validate wild_bells --game "GAME"
+utmark-mod flora preview wild_bells:sky_bell core:season.sumar 0 --mod wild_bells --game "GAME" --out summer.glb
+utmark-mod flora preview wild_bells:sky_bell core:season.sumar 1 --mod wild_bells --game "GAME" --out young.glb
+utmark-mod flora preview wild_bells:sky_bell core:season.var 1 --mod wild_bells --game "GAME" --out spring.glb
+```
+
+Abre los tres GLB juntos. En verano, la variante 0 tiene tres campanillas violetas y la 1 tiene dos. En primavera, la segunda conserva las hojas y pierde las flores. Compara los 60 triángulos visibles de cada nivel de detalle de la variante 1 en verano con los 40 de primavera.
+
+Para pintar los pétalos, edita el PNG opaco integrado en los archivos originales de `wild_bells/models`. Conserva los mismos píxeles en las cuatro mallas, incluidas `_mid`, `_far` y `_v1`. Vuelve a validar antes de empaquetar. El original ocupa 57.216 bytes de mallas y 16.384 bytes de color base antes de los mipmaps. Mide el coste en el juego por separado.
+
+Usa otro mundo de prueba y revisa el paquete antes de autorizar los modelos. Comprueba que reconoces la planta después de recoger las flores y que el aspecto procedural funciona sin autorización. Consulta [los límites y materiales de los modelos](https://github.com/richardogcc/Utmark-Mods/blob/main/sdk/lua/Advanced.es.md).

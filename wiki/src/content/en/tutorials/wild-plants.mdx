@@ -2,7 +2,7 @@
 title: "Grow a summer flower and record it in the herbarium"
 short: "Wild plants"
 text: "Give a bellflower a shorter flowering season, place mushrooms near trees and grow bulrushes on wet banks."
-needs: ["Utmark Alpha 49 with utmark-mod and a new test world"]
+needs: ["Utmark Alpha 50 with utmark-mod and a new test world"]
 order: 4.2
 level: 2
 minutes: 35
@@ -84,3 +84,21 @@ The last command samples seed 1 near a cell, before any player edits. It returns
 On summer day 9, pick a bell and study it in the journal. Check the lilac field mark, summer harvest and one blue flower in your bag. On day 15 in a fresh test world, the same plant has leaves without a harvest. This example needs no Lua permissions. Everyone joining needs the same package. Keep it with your test save.
 
 Continue with [currants and mushroom porridge](/en/tutorials/forest-pot/).
+
+## Paint a second shape with model-flower
+
+With Alpha 50, try the `model-flower` starter in a fresh directory. Replace GAME with the path to the content folder. Keep the first mod for comparison.
+
+```sh
+utmark-mod create wild_bells --template model-flower --game "GAME"
+utmark-mod flora validate wild_bells --game "GAME"
+utmark-mod flora preview wild_bells:sky_bell core:season.sumar 0 --mod wild_bells --game "GAME" --out summer.glb
+utmark-mod flora preview wild_bells:sky_bell core:season.sumar 1 --mod wild_bells --game "GAME" --out young.glb
+utmark-mod flora preview wild_bells:sky_bell core:season.var 1 --mod wild_bells --game "GAME" --out spring.glb
+```
+
+Open the three GLBs side by side. In summer, shape 0 has three violet bells and shape 1 has two. In spring, the second shape keeps its leaves and loses its bells. Compare the 60 visible triangles of each summer band of shape 1 with the 40 in spring.
+
+To paint the petals, edit the embedded opaque PNG in the source files under `wild_bells/models`. Keep the same pixels on all four meshes, including `_mid`, `_far` and `_v1`. Revalidate before packaging. The original costs 57,216 bytes of mesh data and 16,384 bytes of base colour before mipmaps. Those numbers describe the asset. Measure the running game separately.
+
+Use a separate test world and review the package before allowing models. Check that the plant is still recognisable after harvesting and that the procedural look works without approval. See [model limits and material roles](https://github.com/richardogcc/Utmark-Mods/blob/main/sdk/lua/Advanced.en.md#an-authored-flower).
