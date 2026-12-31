@@ -1,0 +1,86 @@
+---
+title: "Crea una flor de verano y regístrala en el herbario"
+short: "Plantas silvestres"
+text: "Acorta la floración de una campanilla, agrupa setas bajo los árboles y cultiva espadañas en orillas húmedas."
+needs: ["Utmark Alpha 49 con utmark-mod y un mundo de prueba nuevo"]
+order: 4.2
+level: 2
+minutes: 35
+---
+
+## Empieza con cinco plantas
+
+Abre [Mod nuevo](/es/tools/template/), usa el identificador `coastal_herbs`, desmarca el objeto y selecciona las cinco plantas silvestres. Descarga y descomprime el ZIP. También puedes empezar desde una carpeta vacía con la herramienta del juego.
+
+```sh
+utmark-mod create coastal_herbs --with flora,flower,berry-bush,fungus,aquatic-plant
+utmark-mod flora validate coastal_herbs
+```
+
+Trabaja desde la carpeta que contiene `coastal_herbs`. Si el SDK no encuentra el juego, añade `--game "RUTA"` a las órdenes de creación y de flora. Sustituye RUTA por la carpeta de contenido del juego. Conserva la milenrama rosada sin cambios para comparar. Cada planta aporta tres registros.
+
+| Registro | Qué debes mantener vinculado |
+|---|---|
+| `core:flora` | El identificador de la especie, su hábitat, lo que produce y el identificador de su aspecto |
+| `core:plant_look` | La apariencia con ese identificador, compartida por los ejemplares de la especie |
+| `core:achievement` | Una ficha oculta en `journal_plants`. Su condición reconoce a quien recogió la especie |
+
+## Dale color lila a la campanilla
+
+Abre `coastal_herbs/data/sky_bell.json`. Cambia estos campos dentro de los registros existentes y conserva los demás. Los identificadores de este ejemplo pertenecen a tu paquete salvo los que empiezan por `core:`.
+
+1. En el aspecto, pon `"#af91dc"` en `flower_colour` y `["core:season.sumar"]` en `flower_in`.
+2. Mantén `stands_in` en la especie. Seguirá habiendo hojas en primavera y otoño. Sustituye `season_times` por el objeto de abajo. Una estación omitida da la cosecha habitual. El cero impide recoger ese recurso durante esa estación.
+3. En `i18n/en.json` cambia `coastal_herbs:sky_bell.description` a «Lilac bells in summer.». En `i18n/es.json` escribe «Campanillas lilas en verano.». Conserva `coastal_herbs:sky_bell` en `match.species` dentro de la condición del diario.
+
+```json
+{
+  "core:blue_flowers": {
+    "core:season.var": 0,
+    "core:season.haust": 0,
+    "core:season.vetr": 0
+  }
+}
+```
+
+El recurso sigue siendo flores azules. Puedes moler sus pétalos. El diario distingue qué especie has recogido aunque varias produzcan el mismo recurso. El servidor decide si la recolección tiene éxito.
+
+## Compara las dos estaciones
+
+Elige nombres de salida que estén libres. Cada GLB muestra una variante en tres niveles de detalle. Es una vista estática en metros. Comprueba el viento, la densidad y el contacto con el suelo dentro del juego.
+
+```sh
+utmark-mod flora preview coastal_herbs:sky_bell core:season.sumar --mod coastal_herbs --out bell-sumar.glb
+utmark-mod flora preview coastal_herbs:sky_bell core:season.haust --mod coastal_herbs --out bell-haust.glb
+```
+
+En la Alpha 49 el ejemplar de verano tiene 3424 triángulos visibles de cerca y 236 en el nivel más lejano. En otoño, sin flores, quedan 2128 y 176. Usa esas cifras para comprobar el ejemplo. El tiempo de fotograma también depende de cuántas plantas ves y de qué parte de la pantalla cubren.
+
+## Agrupa las setas bajo los árboles
+
+En `data/pale_funnel.json`, edita la especie. Asigna a `biomes` el valor `{"boreal_forest": 1500, "coastal_plains": 500}`. Los demás biomas conservan el peso normal. Cambia `colony_per_cell_milli` de 560 a 700. Mantén `density_milli` a cero para que estas setas solo crezcan en colonias.
+
+```sh
+utmark-mod flora inspect coastal_herbs:pale_funnel --mod coastal_herbs
+```
+
+La colonia sigue necesitando un abedul o un abeto a menos de 3,2 m. Revisa `colony_near`, `colony_near_mm`, `canopy_min_milli` y `damp_min_milli` antes de aumentar de nuevo la densidad. Los nuevos máximos son 5 candidatos con densidad normal y 10 con la máxima. Cada celda de 16 × 16 m reparte 96 plazas de colonia entre todas las especies. La cifra real depende del lugar.
+
+## Reduce los grupos de espadañas
+
+En la especie de `data/copper_rush.json`, baja `colony_size_max` de 7 a 5 para formar grupos más pequeños. Deja `shore_wetness_min` en 3. Esta espadaña arraiga en tierra húmeda y da fibra. Una planta flotante decorativa no admite cosecha. Comprueba una orilla húmeda y una ladera seca en un mundo nuevo.
+
+## Busca la flor en el juego
+
+```sh
+utmark-mod flora validate coastal_herbs
+utmark-mod package coastal_herbs coastal_herbs.utmod
+utmark-mod inspect coastal_herbs.utmod
+utmark-mod flora sample coastal_herbs:sky_bell 1 -42 -107 --mod coastal_herbs.utmod --json
+```
+
+La última orden busca cerca de una celda de la semilla 1, antes de las modificaciones del jugador. Devuelve milímetros. Con este paquete y Core, la Alpha 49 encontró un ejemplar en X −682,495 m, Z −1722,977 m. Si no encuentra ninguno, el resultado solo cubre la zona de búsqueda. Instala el paquete y actívalo al crear un mundo de prueba con los ajustes predeterminados. Usa mundos separados para cada versión del paquete.
+
+En verano, el día 9, recoge una campanilla y estúdiala en el diario. Comprueba el color lila, la cosecha de verano y una flor azul en el morral. El día 15, en otro mundo de prueba, quedan las hojas sin cosecha. El ejemplo funciona sin permisos de Lua. En cooperativo todos necesitan el mismo paquete. Consérvalo con la partida de prueba.
+
+Continúa con [gachas de grosellas y setas](/es/tutorials/forest-pot/).

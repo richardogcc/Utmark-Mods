@@ -1,0 +1,53 @@
+---
+title: "Cocina con tus propias grosellas y setas"
+short: "Gachas de grosellas"
+text: "Define la cosecha de un arbusto, añade una receta de olla y descubre por qué el identificador de una planta no sirve como ingrediente."
+needs: ["Plantas silvestres", "Una copia nueva de la carpeta coastal_herbs"]
+order: 4.3
+level: 2
+minutes: 20
+---
+
+## Sigue el recorrido del fruto
+
+Usa las cinco plantas de [Plantas silvestres](/es/tutorials/wild-plants/). Trabaja en otra carpeta para conservar intactos el paquete original y tus partidas. En `data/ruby_currant.json`, cambia `regrow_days` a 9. Deja activado `keeps_plant`. El arbusto permanece tras recoger las bayas y los días de invierno no cuentan para recuperar la cosecha.
+
+En `yields`, tres apariciones de `core:red_currants` dan tres unidades. Los ceros de `season_times` limitan la cosecha al verano. Recoge los frutos maduros de dos arbustos para reunir seis grosellas. El embudo pálido aporta `core:mushroom`. Recoge hasta tener dos setas, porque la bonificación no está garantizada.
+
+## Añade una receta de olla
+
+Crea `coastal_herbs/data/pot.json` con este contenido. Los ingredientes se identifican por el objeto. El arbusto tiene un identificador de flora y no puede ir a la olla. Al reutilizar los objetos existentes también sirven grosellas y setas de otras procedencias.
+
+```json
+{
+  "core:dish": [{
+    "id": "coastal_herbs:pot",
+    "name": "coastal_herbs:pot.name",
+    "utensil": "pot",
+    "inputs": [
+      { "item": "core:red_currants", "count": 6 },
+      { "item": "core:mushroom", "count": 2 }
+    ],
+    "outputs": [{ "item": "core:berry_porridge", "count": 2 }],
+    "water": 2,
+    "seconds": 150,
+    "burn_s": 120
+  }]
+}
+```
+
+Añade la clave `coastal_herbs:pot.name` a cada objeto de traducciones existente. Escribe «Currant porridge» en `i18n/en.json` y «Gachas de grosellas» en `i18n/es.json`. Conserva los nombres y descripciones de las plantas.
+
+## Comprueba el paquete
+
+```sh
+utmark-mod flora validate coastal_herbs
+utmark-mod package coastal_herbs porridge.utmod
+utmark-mod inspect porridge.utmod
+```
+
+Con las cinco plantas y este plato deben aparecer 16 registros. Instala el paquete en un mundo de prueba nuevo. En la olla comprueba las seis grosellas, las dos setas y las dos unidades de agua. La receta fija 150 segundos de cocción y 120 segundos de margen antes de quemarse. Recoge las dos raciones y comprueba que se apilan con las gachas de bayas habituales. Para diseñar una comida con efectos propios, continúa con [Comida](/es/tutorials/food/).
+
+## Comparte la misma receta
+
+Para publicar, elige un identificador propio desde el principio, especifica una licencia y comprueba las versiones necesarias. Cambiar el nombre del archivo conserva el identificador original del mod. Guarda los paquetes antiguos para los mundos que los necesitan. En una prueba cooperativa todos deben usar la misma versión del paquete. Sigue [Comprobar y empaquetar](/es/tutorials/check-and-pack/) antes de distribuirlo.

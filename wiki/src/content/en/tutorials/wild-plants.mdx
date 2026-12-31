@@ -1,0 +1,86 @@
+---
+title: "Grow a summer flower and record it in the herbarium"
+short: "Wild plants"
+text: "Give a bellflower a shorter flowering season, place mushrooms near trees and grow bulrushes on wet banks."
+needs: ["Utmark Alpha 49 with utmark-mod and a new test world"]
+order: 4.2
+level: 2
+minutes: 35
+---
+
+## Start with five plants
+
+Open [New mod](/en/tools/template/), set the ID to `coastal_herbs`, clear the item and select all five wild plants. Download and unpack the ZIP. Alternatively, start from an empty directory with the tool supplied with the game.
+
+```sh
+utmark-mod create coastal_herbs --with flora,flower,berry-bush,fungus,aquatic-plant
+utmark-mod flora validate coastal_herbs
+```
+
+Work from the directory containing `coastal_herbs`. If the SDK cannot locate the game, add `--game "PATH"` to the creation and flora commands, replacing PATH with the game's content directory. Keep the unedited rose yarrow for comparison. Each plant brings three records.
+
+| Record | What to keep connected |
+|---|---|
+| `core:flora` | The species ID, its habitat, what it yields and the ID of its look |
+| `core:plant_look` | An appearance with that look ID, shared by every plant of this species |
+| `core:achievement` | A hidden entry in `journal_plants`. Its condition credits the player who gathered this species |
+
+## Make the bells lilac
+
+Open `coastal_herbs/data/sky_bell.json`. Change the following fields inside the existing records. Keep the other fields. All IDs in this example belong to your pack except those beginning with `core:`.
+
+1. In the look, set `flower_colour` to `"#af91dc"` and `flower_in` to `["core:season.sumar"]`.
+2. Leave `stands_in` in the species alone. The leaves will still be there in spring and autumn. Replace `season_times` with the object below. An omitted season gives the normal yield. Zero disables that item for the season.
+3. In `i18n/en.json` set `coastal_herbs:sky_bell.description` to “Lilac bells in summer.” In `i18n/es.json` use “Campanillas lilas en verano.” Keep the journal condition's `match.species` set to `coastal_herbs:sky_bell`.
+
+```json
+{
+  "core:blue_flowers": {
+    "core:season.var": 0,
+    "core:season.haust": 0,
+    "core:season.vetr": 0
+  }
+}
+```
+
+The item stays blue flowers. You can still grind the petals. The journal tracks the species even if several species give that item. The server decides whether gathering succeeds.
+
+## Compare the two seasons
+
+Choose unused output names. Each GLB shows one variant at three levels of detail. It is a static preview in metres. Check wind, density and contact with the soil in the game.
+
+```sh
+utmark-mod flora preview coastal_herbs:sky_bell core:season.sumar --mod coastal_herbs --out bell-sumar.glb
+utmark-mod flora preview coastal_herbs:sky_bell core:season.haust --mod coastal_herbs --out bell-haust.glb
+```
+
+In Alpha 49, the summer specimen has 3,424 visible triangles up close and 236 at its coarsest level. Without the bells in autumn those counts drop to 2,128 and 176. Use these numbers to check the example. Your frame time also depends on how many plants are visible and how much of the screen they cover.
+
+## Grow mushrooms under trees
+
+In `data/pale_funnel.json` edit the species. Give `biomes` the value `{"boreal_forest": 1500, "coastal_plains": 500}`. Other biomes retain normal weight. Change `colony_per_cell_milli` from 560 to 700. Leave `density_milli` at zero so these mushrooms grow only in colonies.
+
+```sh
+utmark-mod flora inspect coastal_herbs:pale_funnel --mod coastal_herbs
+```
+
+The colony still needs birch or spruce within 3.2 m. Check `colony_near`, `colony_near_mm`, `canopy_min_milli` and `damp_min_milli` before increasing density again. The new peaks are 5 candidates at default density and 10 at maximum density. A 16 × 16 m cell shares 96 colony slots among species. Actual numbers depend on the site.
+
+## Narrow the strip of reeds
+
+In the species in `data/copper_rush.json`, lower `colony_size_max` from 7 to 5 to make smaller groups. Keep `shore_wetness_min` at 3. This bulrush roots in wet ground and gives fibre. A floating decorative pad cannot supply a harvest. Check a wet bank and a dry slope in a fresh world.
+
+## Find the flower in game
+
+```sh
+utmark-mod flora validate coastal_herbs
+utmark-mod package coastal_herbs coastal_herbs.utmod
+utmark-mod inspect coastal_herbs.utmod
+utmark-mod flora sample coastal_herbs:sky_bell 1 -42 -107 --mod coastal_herbs.utmod --json
+```
+
+The last command samples seed 1 near a cell, before any player edits. It returns millimetres. Alpha 49 with this pack and Core found a candidate at X −682.495 m, Z −1722.977 m. A miss covers only the search area. Install the package and enable it when creating a test world with default settings. Use a separate world for each edited package.
+
+On summer day 9, pick a bell and study it in the journal. Check the lilac field mark, summer harvest and one blue flower in your bag. On day 15 in a fresh test world, the same plant has leaves without a harvest. This example needs no Lua permissions. Everyone joining needs the same package. Keep it with your test save.
+
+Continue with [currants and mushroom porridge](/en/tutorials/forest-pot/).

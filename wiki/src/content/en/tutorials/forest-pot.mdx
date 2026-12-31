@@ -1,0 +1,53 @@
+---
+title: "Cook with your own currants and mushrooms"
+short: "Currant porridge"
+text: "Set a berry harvest, add a pot recipe and find out why a plant ID cannot go into a dish."
+needs: ["Wild plants", "A fresh copy of the coastal_herbs folder"]
+order: 4.3
+level: 2
+minutes: 20
+---
+
+## Follow the fruit
+
+Use the five plants from [Wild plants](/en/tutorials/wild-plants/). Work in a new directory so your original archive and saves stay intact. In `data/ruby_currant.json`, change `regrow_days` to 9. Keep `keeps_plant` enabled. The bush remains after picking, and winter days do not advance its crop timer.
+
+In `yields`, three copies of `core:red_currants` give three units. The zeros in `season_times` leave a summer crop only. Pick two ripe bushes for six currants. The pale funnel supplies `core:mushroom`. Gather until you have two mushrooms, since a bonus is uncertain.
+
+## Add a pot recipe
+
+Create `coastal_herbs/data/pot.json` with the following content. The ingredients are item IDs. The bush itself is a flora ID and cannot go into the pot. Using the existing items means currants and mushrooms from other sources also work.
+
+```json
+{
+  "core:dish": [{
+    "id": "coastal_herbs:pot",
+    "name": "coastal_herbs:pot.name",
+    "utensil": "pot",
+    "inputs": [
+      { "item": "core:red_currants", "count": 6 },
+      { "item": "core:mushroom", "count": 2 }
+    ],
+    "outputs": [{ "item": "core:berry_porridge", "count": 2 }],
+    "water": 2,
+    "seconds": 150,
+    "burn_s": 120
+  }]
+}
+```
+
+Add the key `coastal_herbs:pot.name` to each existing translation object. Use “Currant porridge” in `i18n/en.json` and “Gachas de grosellas” in `i18n/es.json`. Keep the plant names and descriptions.
+
+## Check the pack
+
+```sh
+utmark-mod flora validate coastal_herbs
+utmark-mod package coastal_herbs porridge.utmod
+utmark-mod inspect porridge.utmod
+```
+
+Expect 16 records with all five plants and this dish. Install that package in a fresh test world. At the pot, check the six currants, two mushrooms and two water units. The recipe sets 150 seconds for cooking and 120 seconds before burning. Take both servings and check that they stack with ordinary berry porridge. To design a new food with its own effects, continue with [Food](/en/tutorials/food/).
+
+## Share the same recipe
+
+For a public version, give the mod its own ID from the start, specify a licence and check the version requirements. A renamed archive keeps the original mod ID. Keep old packages for worlds that use them. Have everyone in a cooperative test use the same build of the mod. Follow [Check and pack](/en/tutorials/check-and-pack/) before distribution.
