@@ -623,6 +623,22 @@
    "make": "Mide los dos niveles de detalle a lo largo de cada animación de nado. Usa milímetros desde el centro del cuerpo y redondea hacia fuera. Una especie puede reutilizar el mismo cuerpo en varias etapas de su vida."
   }
  },
+ "core:marine_habitat": {
+  "slug": "marine-habitats",
+  "group": "nature",
+  "en": {
+   "one": "Marine habitat",
+   "many": "Marine habitats",
+   "intro": "A habitat controls where families stay and where they visit. The sea must still provide a deep route and room for every swimmer.",
+   "make": "Set resident_every to 3 for one permanent home in three candidate sites, or 0 to rely on visitors. For other sites the game blends the two visit chances using regional climate. The bonus applies when a seasonal fish school reaches the site. Chances use parts per thousand."
+  },
+  "es": {
+   "one": "Hábitat marino",
+   "many": "Hábitats marinos",
+   "intro": "El hábitat determina dónde se asientan las familias y qué zonas visitan. El mar debe ofrecer un paso profundo y espacio suficiente para cada individuo.",
+   "make": "Usa 3 en resident_every para que una de cada tres zonas candidatas tenga residentes, o 0 para admitir solo visitantes. En las demás zonas, el clima regional determina la probabilidad entre los dos extremos. La bonificación se aplica si un banco de peces de la estación alcanza la zona. Las probabilidades se expresan en milésimas."
+  }
+ },
  "core:marine_species": {
   "slug": "marine-species",
   "group": "nature",

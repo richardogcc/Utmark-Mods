@@ -744,7 +744,14 @@
   "above_mm": "Altura máxima por encima del centro durante el ciclo de nado, en mm.",
   "below_mm": "Distancia máxima por debajo del centro durante el ciclo de nado, en mm."
  },
+ "marine_habitat": {
+  "resident_every": "Frecuencia de residencia. Con 3 hay residentes en una de cada tres zonas candidatas y con 0 solo hay visitas.",
+  "cold_visit_milli": "Probabilidad de visita por mil en el extremo frío del clima regional.",
+  "mild_visit_milli": "Probabilidad de visita por mil en el extremo templado del clima regional.",
+  "school_bonus_milli": "Incremento por mil si hay un banco de peces en la estación actual. El total se limita a 1000."
+ },
  "marine_species": {
+  "habitat": "Perfil regional opcional de residencia y visitas.",
   "name": "Clave del nombre traducido.",
   "adult_body": "Perfil adulto obligatorio. También lo usan las madres.",
   "male_body": "Perfil del macho adulto. Si se omite usa el cuerpo adulto.",
