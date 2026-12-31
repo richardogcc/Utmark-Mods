@@ -98,7 +98,7 @@ export const PARTS: Record<string, readonly [says: string, make: () => string]> 
   mechanics: ['each system of the game and what a mod can do with it', () => written('Mechanics of Utmark', 'Each system of the game and what a mod can do with it.', onShelf('en', 'mechanics'))],
   tutorials: ['from an empty folder to a published mod', () => written('Tutorials of Utmark', 'From an empty folder to a published mod.', onShelf('en', 'tutorials'))],
   player: ['the guide for whoever plays: first days, living, trades, the world, controls and troubles. It tells the surprises of the game', () => written('Player guide of Utmark', 'How the game is played. The parts marked as spoilers are better not told to whoever has not asked.', chapters())],
-  mods: ['the two official mods, taken apart', () => written('Mods explained', 'The official mods, taken apart.', onShelf('en', 'mods'))],
+  mods: ['official mods, taken apart', () => written('Mods explained', 'The official mods, taken apart.', onShelf('en', 'mods'))],
 };
 export const part = (id: string): string => (PARTS[id] ?? raise(id))[1]();
 export const whole = (): string => [index(), ...Object.keys(PARTS).map(part)].join('\n\n---\n\n');

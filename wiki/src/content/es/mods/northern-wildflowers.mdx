@@ -1,0 +1,35 @@
+---
+title: "Flores silvestres del norte"
+short: "Flores silvestres del norte"
+text: "Sigue el recorrido de una flor rosa desde la pradera hasta el herbario y prepara un ramo con sus pétalos. Descubre cómo se combinan las diez plantas en un mod de datos."
+alt: "Agujas de rosa entre espigas claras en una ladera herbosa"
+order: 4
+mod: northern_wildflowers
+picture: mod-northern-wildflowers-cover
+---
+
+Instala [Flores silvestres del norte](https://github.com/richardogcc/Utmark-Mods/releases/tag/northern_wildflowers-v1.0.0) desde Mods en el Launcher. Elige la Alpha 47 o posterior para ver el herbario. En cooperativo todos necesitan el mismo paquete que el anfitrión. Si guardas el mundo con el mod, lo necesitarás al volver.
+
+## Prepara un ramo
+
+En verano, busca una campanilla del ocaso en una pradera abierta y dos ruedas de sol en las laderas. Recoge junco de bronce en una orilla húmeda para conseguir fibra. Abre el morral y elige **Atar un ramo azul y dorado**. Si escasean las ruedas de sol, busca una aguja de rosa en un claro húmedo. Las dos dan flores de prado.
+
+<Picture name="mod-northern-wildflowers-sunwheel" alt="Flores doradas de centro oscuro junto a un helecho" caption="Las ruedas de sol asoman sobre la hierba. La primera recolección abre la ficha." />
+
+## Cómo se recoge una flor
+
+Abre los [archivos de especies](https://github.com/richardogcc/Utmark-Mods/tree/main/mods/northern_wildflowers/data). Cada uno reúne el aspecto, la especie y la ficha del diario. La aguja de rosa parte de la forma del epilobio.
+
+<File of="mods/northern_wildflowers" path="data/rose_spire.json" lines="1-18" mark="5,13,15,16" />
+
+El tamaño corresponde a la espiga entera. En una planta que permanece tras la cosecha, el fruto maduro tiene prioridad sobre la flor. Si conservas el fruto algodonoso del epilobio verás mechones blancos cuando toque recoger flores. Quita el fruto y pon su cantidad a cero.
+
+<File of="mods/northern_wildflowers" path="data/rose_spire.json" lines="19-47" mark="24,31,37,38" />
+
+Las [reglas de flora](/es/reference/plants/) indican dónde crece la especie. Al recogerla quedan los tallos. Un multiplicador de cero excluye las flores de prado de la cosecha en esa estación. El verano conserva la producción habitual. Para un arbusto que sí da fruto, compara el grosellero de lluvia.
+
+## Registra el hallazgo
+
+<File of="mods/northern_wildflowers" path="data/rose_spire.json" lines="48-65" mark="54,58,59,61" />
+
+Filtra el evento de recolección por especie y concede la ficha a quien la recogió. Si solo miras el objeto, confundirás todas las flores que dan los mismos pétalos. La receta aprovecha precisamente eso para que puedas combinar pétalos de distintas especies.

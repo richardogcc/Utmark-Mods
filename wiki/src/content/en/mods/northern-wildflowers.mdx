@@ -1,0 +1,35 @@
+---
+title: "Northern Wildflowers"
+short: "Northern Wildflowers"
+text: "Follow a pink flower from a meadow to the herbarium and use its petals in a bouquet. See how the ten plants work together in a data mod."
+alt: "Pink rose spires on a grassy slope among pale seed heads"
+order: 4
+mod: northern_wildflowers
+picture: mod-northern-wildflowers-cover
+---
+
+Install [Northern Wildflowers](https://github.com/richardogcc/Utmark-Mods/releases/tag/northern_wildflowers-v1.0.0) from Mods in the Launcher. Choose Alpha 47 or later for the herbarium. Everyone joining needs the same package as the host. A world saved with it will need it again.
+
+## Make a bouquet
+
+In summer, look for a dusk bell in open grassland and two sunwheels on the slopes. Pick bronze rush on a wet bank for fibre. Open your bag and choose **Tie a blue and gold bouquet**. If the sunwheels are scarce, try a rose spire in a damp clearing. Both yield meadow flowers.
+
+<Picture name="mod-northern-wildflowers-sunwheel" alt="Golden rays and dark centres on a sunwheel beside a fern" caption="Sunwheel heads stand just above the grass. The first harvest unlocks the entry." />
+
+## How a cut flower works
+
+Open the [species files](https://github.com/richardogcc/Utmark-Mods/tree/main/mods/northern_wildflowers/data). Each brings together a look, a species and a journal entry. The rose spire starts with the shape of fireweed.
+
+<File of="mods/northern_wildflowers" path="data/rose_spire.json" lines="1-18" mark="5,13,15,16" />
+
+The size describes the spike as a whole. A ripe fruit takes precedence over flowers on a standing crop. Leaving the cotton fruit on the inherited look would show white tufts while the flowers are ready to pick. Clear the fruit and its count together.
+
+<File of="mods/northern_wildflowers" path="data/rose_spire.json" lines="19-47" mark="24,31,37,38" />
+
+The [plant rules](/en/reference/plants/) give the species a place to grow. The harvest leaves the stems standing. A zero multiplier removes meadow flowers from that season's harvest. Summer keeps the usual yield. For a shrub that should bear fruit, compare the rain currant.
+
+## Remember the find
+
+<File of="mods/northern_wildflowers" path="data/rose_spire.json" lines="48-65" mark="54,58,59,61" />
+
+Match the species in the gather event and credit the player who picked it. Matching only the item would confuse all the flowers that give the same petals. The recipe does the opposite, so a player can mix petals from several species.

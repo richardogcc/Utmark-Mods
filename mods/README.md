@@ -12,7 +12,7 @@ Each folder is a whole mod, as its author edits it. · Cada carpeta es un mod co
 | [Compact](compact_ui/README.md) · [Compacta](compact_ui/README.es.md) | 1.1.0 | 0.2.0-alpha.34 | [Download · Descargar](https://github.com/richardogcc/Utmark-Mods/releases/tag/compact_ui-v1.1.0) |
 | [Clear Sight](clear_ui/README.md) · [Vista clara](clear_ui/README.es.md) | 1.1.0 | 0.2.0-alpha.34 | [Download · Descargar](https://github.com/richardogcc/Utmark-Mods/releases/tag/clear_ui-v1.1.0) |
 | [Nordic Calendar](nordic_calendar/README.md) · [Calendario nórdico](nordic_calendar/README.es.md) | 1.0.0 | 0.2.0-alpha.34 | [Download · Descargar](https://github.com/richardogcc/Utmark-Mods/releases/tag/nordic_calendar-v1.0.0) |
-| [Northern Wildflowers](northern_wildflowers/README.md) · [Flores silvestres del norte](northern_wildflowers/README.es.md) | 1.0.0 | 0.2.0-alpha.45 (herbarium · herbario 0.2.0-alpha.47) | [Source · Archivos](northern_wildflowers/) |
+| [Northern Wildflowers](northern_wildflowers/README.md) · [Flores silvestres del norte](northern_wildflowers/README.es.md) | 1.0.0 | 0.2.0-alpha.45 (herbarium · herbario 0.2.0-alpha.47) | [Download · Descargar](https://github.com/richardogcc/Utmark-Mods/releases/tag/northern_wildflowers-v1.0.0) |
 
 To try a change · Para probar un cambio:
 
