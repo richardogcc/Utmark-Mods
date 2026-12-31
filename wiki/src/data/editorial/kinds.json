@@ -629,13 +629,13 @@
   "en": {
    "one": "Marine habitat",
    "many": "Marine habitats",
-   "intro": "A habitat controls where families stay and where they visit. The sea must still provide a deep route and room for every swimmer. In the next Alpha, school_prey selects a fish ID, school_min_fish sets the minimum count (2–32) and school_families_milli selects a stable share of families (0–1000) for feeding passes by orcas and minkes.",
+   "intro": "A habitat controls where families stay and where they visit. The sea must still provide a deep route and room for every swimmer. In the next Alpha, school_prey selects a fish ID, school_min_fish sets the minimum count (2–32) and school_families_milli selects a stable share of families (0–1000) for feeding passes by orcas, minkes and seals. Seals apply the diet at their turning pool and keep the same target depth throughout a trip.",
    "make": "Set resident_every to 3 for one permanent home in three candidate sites, or 0 to rely on visitors. For other sites the game blends the two visit chances using regional climate. The bonus applies when a seasonal fish school reaches the site. Chances use parts per thousand."
   },
   "es": {
    "one": "Hábitat marino",
    "many": "Hábitats marinos",
-   "intro": "El hábitat determina dónde se asientan las familias y qué zonas visitan. El mar debe ofrecer un paso profundo y espacio suficiente para cada individuo. En la próxima Alpha, school_prey elige el identificador de la presa, school_min_fish fija el tamaño mínimo del banco (2–32) y school_families_milli selecciona una proporción estable de familias (0–1000 por mil) para las pasadas de alimentación de orcas y rorcuales aliblancos.",
+   "intro": "El hábitat determina dónde se asientan las familias y qué zonas visitan. El mar debe ofrecer un paso profundo y espacio suficiente para cada individuo. En la próxima Alpha, school_prey elige el identificador de la presa, school_min_fish fija el tamaño mínimo del banco (2–32) y school_families_milli selecciona una proporción estable de familias (0–1000 por mil) para la alimentación de orcas, rorcuales aliblancos y focas. Las focas aplican la dieta en su zona de giro y mantienen la profundidad objetivo durante toda la salida.",
    "make": "Usa 3 en resident_every para que una de cada tres zonas candidatas tenga residentes, o 0 para admitir solo visitantes. En las demás zonas, el clima regional determina la probabilidad entre los dos extremos. La bonificación se aplica si un banco de peces de la estación alcanza la zona. Las probabilidades se expresan en milésimas."
   }
  },
