@@ -37,6 +37,21 @@ Cada uno tiene una **condición** que cuenta un evento del juego. `requires` pon
 - **Añadir** sagas enteras sin una línea de Lua: pasos con condiciones sobre cualquier evento del juego, sus textos y recompensas.
 - **Añadir** promesas, con dos finales cada una, y encargos.
 
+### Herbario
+
+Asocia una ficha oculta del grupo `journal_plants` a una sola especie de `core:flora`. Elige el evento que corresponde a su recolección. Este ejemplo usa la campanilla del juego.
+
+```json
+{
+  "type": "count",
+  "event": "core:flora.gathered",
+  "player": "issuer",
+  "match": {"species": "core:harebell"}
+}
+```
+
+Usa esta condición dentro de `core:achievement` y sustituye la especie por la de tu paquete. Para árboles usa `core:flora.chopped`. Añade el nombre científico en ambos idiomas con la clave formada por el identificador de especie y `.latin`. Los colores proceden de `core:plant_look`. El servidor confirma la recolección. Las observaciones y el estudio son preferencias locales y no dan recompensas.
+
 ## Eventos y permisos
 
 <E n="core:achievement.changed" /> llega con cada avance, <E n="core:achievement.unlocked" /> cuando se completa y <E n="core:achievement.rewarded" /> cuando llegan los bienes. Consultar pide <P n="quests" />.

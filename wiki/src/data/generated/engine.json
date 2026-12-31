@@ -13103,6 +13103,23 @@
     "condition": {
      "event": "core:flora.gathered",
      "match": {
+      "species": "core:cornflower"
+     },
+     "player": "issuer",
+     "type": "count"
+    },
+    "description": "core:journal.cornflower.description",
+    "fresh": false,
+    "group": "journal_plants",
+    "hidden": true,
+    "icon": "core:blue_flowers",
+    "id": "core:journal.cornflower",
+    "title": "core:flora.cornflower.name"
+   },
+   {
+    "condition": {
+     "event": "core:flora.gathered",
+     "match": {
       "species": "core:crowberry"
      },
      "player": "issuer",
@@ -13257,6 +13274,23 @@
     "condition": {
      "event": "core:flora.gathered",
      "match": {
+      "species": "core:flax"
+     },
+     "player": "issuer",
+     "type": "count"
+    },
+    "description": "core:journal.flax.description",
+    "fresh": false,
+    "group": "journal_plants",
+    "hidden": true,
+    "icon": "core:fibre",
+    "id": "core:journal.flax",
+    "title": "core:flora.flax.name"
+   },
+   {
+    "condition": {
+     "event": "core:flora.gathered",
+     "match": {
       "species": "core:fly_agaric"
      },
      "player": "issuer",
@@ -13269,6 +13303,23 @@
     "icon": "core:fly_agaric",
     "id": "core:journal.fly_agaric",
     "title": "core:flora.fly_agaric.name"
+   },
+   {
+    "condition": {
+     "event": "core:flora.gathered",
+     "match": {
+      "species": "core:forget_me_not"
+     },
+     "player": "issuer",
+     "type": "count"
+    },
+    "description": "core:journal.forget_me_not.description",
+    "fresh": false,
+    "group": "journal_plants",
+    "hidden": true,
+    "icon": "core:blue_flowers",
+    "id": "core:journal.forget_me_not",
+    "title": "core:flora.forget_me_not.name"
    },
    {
     "condition": {
@@ -13320,6 +13371,23 @@
     "icon": "core:great_wolf_pelt",
     "id": "core:journal.great_wolf",
     "title": "core:journal.great_wolf.title"
+   },
+   {
+    "condition": {
+     "event": "core:flora.gathered",
+     "match": {
+      "species": "core:harebell"
+     },
+     "player": "issuer",
+     "type": "count"
+    },
+    "description": "core:journal.harebell.description",
+    "fresh": false,
+    "group": "journal_plants",
+    "hidden": true,
+    "icon": "core:blue_flowers",
+    "id": "core:journal.harebell",
+    "title": "core:flora.harebell.name"
    },
    {
     "condition": {
@@ -13424,6 +13492,23 @@
    },
    {
     "condition": {
+     "event": "core:flora.gathered",
+     "match": {
+      "species": "core:meadowsweet"
+     },
+     "player": "issuer",
+     "type": "count"
+    },
+    "description": "core:journal.meadowsweet.description",
+    "fresh": false,
+    "group": "journal_plants",
+    "hidden": true,
+    "icon": "core:meadow_flowers",
+    "id": "core:journal.meadowsweet",
+    "title": "core:flora.meadowsweet.name"
+   },
+   {
+    "condition": {
      "event": "core:fauna.butchered",
      "match": {
       "species": "core:mountain_hare"
@@ -13437,6 +13522,40 @@
     "icon": "core:fur",
     "id": "core:journal.mountain_hare",
     "title": "core:journal.mountain_hare.title"
+   },
+   {
+    "condition": {
+     "event": "core:flora.gathered",
+     "match": {
+      "species": "core:nettle"
+     },
+     "player": "issuer",
+     "type": "count"
+    },
+    "description": "core:journal.nettle.description",
+    "fresh": false,
+    "group": "journal_plants",
+    "hidden": true,
+    "icon": "core:fibre",
+    "id": "core:journal.nettle",
+    "title": "core:flora.nettle.name"
+   },
+   {
+    "condition": {
+     "event": "core:flora.gathered",
+     "match": {
+      "species": "core:oxeye_daisy"
+     },
+     "player": "issuer",
+     "type": "count"
+    },
+    "description": "core:journal.oxeye_daisy.description",
+    "fresh": false,
+    "group": "journal_plants",
+    "hidden": true,
+    "icon": "core:meadow_flowers",
+    "id": "core:journal.oxeye_daisy",
+    "title": "core:flora.oxeye_daisy.name"
    },
    {
     "condition": {
@@ -13519,6 +13638,23 @@
     "icon": "core:raven_feather",
     "id": "core:journal.raven",
     "title": "core:journal.raven.title"
+   },
+   {
+    "condition": {
+     "event": "core:flora.gathered",
+     "match": {
+      "species": "core:red_clover"
+     },
+     "player": "issuer",
+     "type": "count"
+    },
+    "description": "core:journal.red_clover.description",
+    "fresh": false,
+    "group": "journal_plants",
+    "hidden": true,
+    "icon": "core:meadow_flowers",
+    "id": "core:journal.red_clover",
+    "title": "core:flora.red_clover.name"
    },
    {
     "condition": {
@@ -13763,6 +13899,23 @@
    },
    {
     "condition": {
+     "event": "core:flora.gathered",
+     "match": {
+      "species": "core:thrift"
+     },
+     "player": "issuer",
+     "type": "count"
+    },
+    "description": "core:journal.thrift.description",
+    "fresh": false,
+    "group": "journal_plants",
+    "hidden": true,
+    "icon": "core:meadow_flowers",
+    "id": "core:journal.thrift",
+    "title": "core:flora.thrift.name"
+   },
+   {
+    "condition": {
      "event": "core:favour.changed",
      "match": {
       "power": "freyr",
@@ -13828,6 +13981,23 @@
     "icon": "core:raw_meat",
     "id": "core:journal.trial_thor",
     "title": "core:journal.trial_thor.title"
+   },
+   {
+    "condition": {
+     "event": "core:flora.gathered",
+     "match": {
+      "species": "core:white_clover"
+     },
+     "player": "issuer",
+     "type": "count"
+    },
+    "description": "core:journal.white_clover.description",
+    "fresh": false,
+    "group": "journal_plants",
+    "hidden": true,
+    "icon": "core:meadow_flowers",
+    "id": "core:journal.white_clover",
+    "title": "core:flora.white_clover.name"
    },
    {
     "condition": {
@@ -13897,6 +14067,23 @@
    },
    {
     "condition": {
+     "event": "core:flora.gathered",
+     "match": {
+      "species": "core:wood_cranesbill"
+     },
+     "player": "issuer",
+     "type": "count"
+    },
+    "description": "core:journal.wood_cranesbill.description",
+    "fresh": false,
+    "group": "journal_plants",
+    "hidden": true,
+    "icon": "core:blue_flowers",
+    "id": "core:journal.wood_cranesbill",
+    "title": "core:flora.wood_cranesbill.name"
+   },
+   {
+    "condition": {
      "event": "core:fauna.butchered",
      "match": {
       "species": "core:wool_sheep"
@@ -13928,6 +14115,23 @@
     "icon": "core:iron_bloom",
     "id": "core:journal.wrath",
     "title": "core:journal.wrath.title"
+   },
+   {
+    "condition": {
+     "event": "core:flora.gathered",
+     "match": {
+      "species": "core:yarrow"
+     },
+     "player": "issuer",
+     "type": "count"
+    },
+    "description": "core:journal.yarrow.description",
+    "fresh": false,
+    "group": "journal_plants",
+    "hidden": true,
+    "icon": "core:yarrow_heads",
+    "id": "core:journal.yarrow",
+    "title": "core:flora.yarrow.name"
    },
    {
     "condition": {
@@ -45842,6 +46046,7 @@
    "core:journal.cloudberry.title": "Cloudberry",
    "core:journal.cod.description": "A heavy sea fish of deeper, colder water. It keeps to the bottom and takes a baited hook slowly.",
    "core:journal.cod.title": "Cod",
+   "core:journal.cornflower.description": "Deep blue petals with a dark heart.",
    "core:journal.crowberry.description": "A needle-leaved mat on heath and fell, where little else grows. Black berries from autumn through the winter.",
    "core:journal.crowberry.title": "Crowberry",
    "core:journal.draugr.description": "A dead man who will not lie still. Arrows and spear points do little to it; a club does more, and iron most. Leave it be and its wounds close. Its touch can leave a rot in the blood, and badly hurt it swells and rages.",
@@ -45859,13 +46064,16 @@
    "core:journal.favour_thor.title": "Thor",
    "core:journal.fern.description": "It marks damp, shaded ground under trees. Brown-capped mushrooms come up among its fronds.",
    "core:journal.fern.title": "Fern",
+   "core:journal.flax.description": "Fine stems with pale blue flowers. A sickle brings in more fibre.",
    "core:journal.fly_agaric.description": "Harmful in Utmark. Eating it makes your character queasy. Game lore only.",
+   "core:journal.forget_me_not.description": "Tiny blue flowers with a speck of gold in each.",
    "core:journal.grass_tussock.description": "Coarse grass in thick clumps. Its long blades twist into fibre, and fibre into cordage: the first thing worth gathering.",
    "core:journal.grass_tussock.title": "Tussock grass",
    "core:journal.great_boar.description": "The old poems give Freyja a boar to ride to war. One as large lies up in the wet valleys, by day and by night. He roots the ground before he rushes, and he rushes straight: run into a tree, he stands dazed and every blow bites deeper. The more he is hurt the sooner he comes on. Every few nights he eats of the nearest yard's stores, until somebody makes an end of him; a month later another takes the wallow.",
    "core:journal.great_boar.title": "The battle boar",
    "core:journal.great_wolf.description": "One great wolf lies up in the deep forest, by day and by night, among old bones. He crouches before he springs: step aside. Wounded, he howls for others. Leave him and he goes to ground, and mends a little. At night he sends a pack after whoever is in his forest. When he dies the packs stop, until another takes the lair a month later.",
    "core:journal.great_wolf.title": "The Ironwood wolf",
+   "core:journal.harebell.description": "Blue bells nod on slender stems.",
    "core:journal.haugbui.description": "The old dead who stays by his hoard, bigger and slower than a draugr and harder to put down. Points barely mark him; iron bites deepest. His wounds close as well.",
    "core:journal.haugbui.title": "Barrow Keeper",
    "core:journal.heather.description": "Low and tough on poor, open ground. Bilberries grow in among it late in summer, and bees work its flowers.",
@@ -45878,8 +46086,11 @@
    "core:journal.juniper.title": "Juniper",
    "core:journal.lingonberry.description": "Green all winter, close to the ground. The berries redden in autumn and keep long after the frost.",
    "core:journal.lingonberry.title": "Lingonberry",
+   "core:journal.meadowsweet.description": "Large sprays of cream flowers above divided leaves.",
    "core:journal.mountain_hare.description": "Small, quick and easily missed in the heather. It sits tight until you are almost on it, then runs in a wide curve. A snare does the work better than a spear.",
    "core:journal.mountain_hare.title": "Mountain hare",
+   "core:journal.nettle.description": "Look for jagged leaves below birch and spruce.",
+   "core:journal.oxeye_daisy.description": "White rays round a golden disc on a long stem.",
    "core:journal.perch.description": "A striped lake fish with a spined back. Small, plentiful and easy to catch near reeds.",
    "core:journal.perch.title": "Perch",
    "core:journal.pike.description": "The hunter of still water. Long, toothed and patient; it takes other fish, so bait it with one.",
@@ -45890,6 +46101,7 @@
    "core:journal.raspberry.title": "Raspberry",
    "core:journal.raven.description": "Black, wary and clever. It walks the shore and the open ground in ones and twos, and is in the air before you are close. Little meat on it; its flight feathers are the prize.",
    "core:journal.raven.title": "Common raven",
+   "core:journal.red_clover.description": "Pink heads stand above leaves in threes.",
    "core:journal.red_currant.description": "A bush of damp woods and stream sides, hung with clear red bunches in summer.",
    "core:journal.red_currant.title": "Red currant",
    "core:journal.red_deer.description": "The largest game of the open hills. It grazes in small herds at dawn and dusk and bolts at the first scent of you. Hide, meat and antler.",
@@ -45920,6 +46132,7 @@
    "core:journal.salmon.title": "Salmon",
    "core:journal.spruce.description": "The dark tree of the wet, shaded slopes. Dense to the ground, slow to dry, heavy to carry.",
    "core:journal.spruce.title": "Spruce",
+   "core:journal.thrift.description": "Round pink tufts rise from a cushion of narrow leaves.",
    "core:journal.trial_freyr.description": "You brought in the barley, and Freyr saw it.",
    "core:journal.trial_freyr.title": "Freyr's deed",
    "core:journal.trial_njord.description": "You drew a cod from the deep, and Njörðr saw it.",
@@ -45928,6 +46141,7 @@
    "core:journal.trial_odin.title": "Odin's deed",
    "core:journal.trial_thor.description": "One of the walking dead lies still, and Thor saw it.",
    "core:journal.trial_thor.title": "Thor's deed",
+   "core:journal.white_clover.description": "Cream heads lie low among creeping stems.",
    "core:journal.wild_boar.description": "It roots in the damp woods and does not run from you: a sow with young, or a cornered boar, will charge. Keep a shield up or a spear between you.",
    "core:journal.wild_boar.title": "Wild boar",
    "core:journal.wild_rose.description": "Pink flowers in summer on thorny stems. The red hips stay on the bare bush into the winter.",
@@ -45936,10 +46150,12 @@
    "core:journal.wild_strawberry.title": "Wild strawberry",
    "core:journal.wolf.description": "It hunts at night and in the cold months, alone or in twos. It circles before it comes in, and a pack goes for the side your shield leaves open. Its pelt makes one of the warmest cloaks there are.",
    "core:journal.wolf.title": "Wolf",
+   "core:journal.wood_cranesbill.description": "Five violet petals above deeply lobed leaves.",
    "core:journal.wool_sheep.description": "Sheep gone wild on the grass. Crouch, come close with hay, grain or roots, and feed one from the hand three times: it stays with you, for wool and milk. Iron shears take the fleece of a wild one too, and it grows back. Killing one is the poorer bargain.",
    "core:journal.wool_sheep.title": "Feral sheep",
    "core:journal.wrath.description": "A keeper cut down at his mound angers every barrow in the land, and so does a red moon. Angered, the dead send draugr by night against camps with a lit fire, called by no one. The iron bloom in the keeper’s hoard is the answer: smelt it to a bar at the forge, draw the bar into four grave-nails, then either drive the four in at a barrow’s standing stone to calm the dead at once and make that mound sleep for twelve days, or set them with eight stones into a ward-stone that no raid will pass. The weapon the dead was laid with is his: whoever takes it from the chest angers them more, and whoever lays one back in its place undoes it. Breaking a raid and the winter offerings calm them too, and every quiet dawn a little more.",
    "core:journal.wrath.title": "The Wrath of the Dead",
+   "core:journal.yarrow.description": "Flat pale clusters above feathery leaves.",
    "core:notice.time_jumped": "Time passes.",
    "core:piece.archery_butt.description": "Straw rope coiled into a roundel, five rings painted on both sides. Arrows go in whole and come out whole. The middle is worth ten, each ring outwards two fewer.",
    "core:piece.archery_butt.name": "Archery butt",
@@ -47453,6 +47669,7 @@
    "core:journal.cloudberry.title": "Mora de los pantanos",
    "core:journal.cod.description": "Un pez de mar pesado, de aguas más hondas y frías. Se mantiene en el fondo y toma despacio el anzuelo cebado.",
    "core:journal.cod.title": "Bacalao",
+   "core:journal.cornflower.description": "Pétalos de azul intenso con el corazón oscuro.",
    "core:journal.crowberry.description": "Una estera de hojas como agujas en brezal y montaña, donde poco más crece. Bayas negras del otoño al invierno.",
    "core:journal.crowberry.title": "Camarina negra",
    "core:journal.draugr.description": "Un muerto que no se queda quieto. Las flechas y las puntas de lanza le hacen poco; una maza le hace más, y el hierro más que nada. Si lo dejas en paz, sus heridas se cierran. Su toque puede dejar una podredumbre en la sangre y, malherido, se hincha y enfurece.",
@@ -47470,13 +47687,16 @@
    "core:journal.favour_thor.title": "Thor",
    "core:journal.fern.description": "Señala el suelo húmedo y sombrío bajo los árboles. Entre sus frondes salen setas de sombrero pardo.",
    "core:journal.fern.title": "Helecho",
+   "core:journal.flax.description": "Tallos finos de flores azul claro. Con la hoz se obtiene más fibra.",
    "core:journal.fly_agaric.description": "Perjudicial en Utmark. Provoca náuseas al personaje. Es una mecánica de ficción.",
+   "core:journal.forget_me_not.description": "Florecillas azules con un punto dorado en el centro.",
    "core:journal.grass_tussock.description": "Hierba basta en matas espesas. Sus hojas largas se retuercen en fibra, y la fibra en cordel: lo primero que merece la pena recoger.",
    "core:journal.grass_tussock.title": "Hierba en macolla",
    "core:journal.great_boar.description": "Los poemas antiguos dan a Freyja un jabalí para ir a la guerra. Uno igual de grande vive en los valles húmedos, de día y de noche. Hoza la tierra antes de embestir, y embiste recto: si se estrella contra un árbol queda aturdido y cada golpe le hace más daño. Cuanto más herido está, antes vuelve a la carga. Cada pocas noches se come las reservas del asentamiento más cercano, hasta que alguien acaba con él; un mes después otro ocupa el bañadero.",
    "core:journal.great_boar.title": "El jabalí de batalla",
    "core:journal.great_wolf.description": "Un gran lobo vive en lo hondo del bosque, de día y de noche, entre huesos viejos. Se agacha antes de saltar: apártate. Herido, aúlla para llamar a otros. Si lo dejas, se esconde y se cura un poco. De noche envía una manada contra quien esté en su bosque. Cuando muere cesan las manadas, hasta que otro ocupa la guarida un mes después.",
    "core:journal.great_wolf.title": "El Lobo de Hierro",
+   "core:journal.harebell.description": "Campanas azules que se inclinan sobre tallos finos.",
    "core:journal.haugbui.description": "El muerto antiguo que se queda junto a su tesoro, más grande y más lento que un draugr y más difícil de tumbar. Las puntas apenas lo marcan; el hierro es lo que más le muerde. Sus heridas también se cierran.",
    "core:journal.haugbui.title": "Guardián del túmulo",
    "core:journal.heather.description": "Bajo y duro en terreno pobre y abierto. Entre él crecen arándanos a finales de verano, y las abejas trabajan sus flores.",
@@ -47489,8 +47709,11 @@
    "core:journal.juniper.title": "Enebro",
    "core:journal.lingonberry.description": "Verde todo el invierno, pegado al suelo. Las bayas enrojecen en otoño y aguantan mucho después de la helada.",
    "core:journal.lingonberry.title": "Arándano rojo",
+   "core:journal.meadowsweet.description": "Grandes ramilletes de flores color crema sobre hojas divididas.",
    "core:journal.mountain_hare.description": "Pequeña, rápida y difícil de ver entre el brezo. Aguanta quieta hasta que casi la pisas y luego corre en una curva amplia. Un lazo hace mejor trabajo que una lanza.",
    "core:journal.mountain_hare.title": "Liebre de montaña",
+   "core:journal.nettle.description": "Busca las hojas dentadas al pie de abedules y abetos.",
+   "core:journal.oxeye_daisy.description": "Pétalos blancos alrededor de un disco dorado, sobre un tallo largo.",
    "core:journal.perch.description": "Un pez de lago rayado y de lomo espinoso. Pequeño, abundante y fácil de pescar junto a los juncos.",
    "core:journal.perch.title": "Perca",
    "core:journal.pike.description": "El cazador de las aguas quietas. Largo, dentado y paciente; come otros peces, así que cébalo con uno.",
@@ -47501,6 +47724,7 @@
    "core:journal.raspberry.title": "Frambueso",
    "core:journal.raven.description": "Negro, receloso y listo. Anda por la orilla y el terreno abierto, solo o en pareja, y ya está en el aire antes de que te acerques. Poca carne; lo que vale son sus plumas de vuelo.",
    "core:journal.raven.title": "Cuervo común",
+   "core:journal.red_clover.description": "Cabezuelas rosadas sobre hojas de tres folíolos.",
    "core:journal.red_currant.description": "Arbusto de bosques húmedos y orillas de arroyo, cargado de racimos rojos y claros en verano.",
    "core:journal.red_currant.title": "Grosellero rojo",
    "core:journal.red_deer.description": "La mayor pieza de caza de las lomas abiertas. Pasta en pequeños grupos al alba y al ocaso y huye al primer rastro de tu olor. Da piel, carne y asta.",
@@ -47531,6 +47755,7 @@
    "core:journal.salmon.title": "Salmón",
    "core:journal.spruce.description": "El árbol oscuro de las laderas húmedas y sombrías. Cerrado hasta el suelo, lento en secar, pesado de llevar.",
    "core:journal.spruce.title": "Abeto",
+   "core:journal.thrift.description": "Pompones rosas sobre un cojín de hojas estrechas.",
    "core:journal.trial_freyr.description": "Recogiste la cebada, y Freyr lo vio.",
    "core:journal.trial_freyr.title": "La hazaña de Freyr",
    "core:journal.trial_njord.description": "Sacaste un bacalao de lo hondo, y Njörðr lo vio.",
@@ -47539,6 +47764,7 @@
    "core:journal.trial_odin.title": "La hazaña de Odín",
    "core:journal.trial_thor.description": "Uno de los muertos que andan yace quieto, y Thor lo vio.",
    "core:journal.trial_thor.title": "La hazaña de Thor",
+   "core:journal.white_clover.description": "Cabezuelas de color crema entre tallos rastreros.",
    "core:journal.wild_boar.description": "Hoza en los bosques húmedos y no huye de ti: una hembra con crías, o un macho acorralado, embiste. Mantén el escudo alzado o una lanza por medio.",
    "core:journal.wild_boar.title": "Jabalí",
    "core:journal.wild_rose.description": "Flores rosas en verano sobre tallos con espinas. Los escaramujos rojos siguen en el arbusto desnudo hasta el invierno.",
@@ -47547,10 +47773,12 @@
    "core:journal.wild_strawberry.title": "Fresa silvestre",
    "core:journal.wolf.description": "Caza de noche y en los meses fríos, solo o en pareja. Da vueltas antes de entrar, y la manada busca el lado que tu escudo deja abierto. Su piel hace una de las capas más abrigadas que existen.",
    "core:journal.wolf.title": "Lobo",
+   "core:journal.wood_cranesbill.description": "Cinco pétalos violetas sobre hojas de lóbulos profundos.",
    "core:journal.wool_sheep.description": "Ovejas vueltas al monte. Agáchate, acércate con heno, grano o raíces y dale de comer de la mano tres veces: se queda contigo y da lana y leche. Con tijeras de hierro también se esquila a una salvaje, y el vellón vuelve a crecer. Matarla es el peor trato.",
    "core:journal.wool_sheep.title": "Oveja asilvestrada",
    "core:journal.wrath.description": "Un guardián abatido junto a su túmulo enfurece a todos los túmulos de la tierra, y también una luna roja. Enfurecidos, los muertos envían draugr de noche contra los campamentos con fuego encendido, sin que nadie los llame. La esponja de hierro del tesoro del guardián es la respuesta: fúndela en una barra en la fragua, estira la barra en cuatro clavos de tumba y luego hinca los cuatro en la piedra de un túmulo para aplacar a los muertos al momento y dormir ese túmulo doce días, o móntalos con ocho piedras en una piedra de guarda que ninguna incursión cruzará. El arma con la que enterraron al muerto es suya: quien se la lleva del cofre los enfurece más, y quien deja una en su sitio lo deshace. Romper una incursión y las ofrendas de invierno también los calman, y cada amanecer tranquilo un poco más.",
    "core:journal.wrath.title": "La ira de los muertos",
+   "core:journal.yarrow.description": "Grupos planos de flores claras sobre hojas plumosas.",
    "core:notice.time_jumped": "Pasa el tiempo.",
    "core:piece.archery_butt.description": "Cuerda de paja enrollada en un disco, con cinco anillos pintados por ambos lados. Las flechas entran y salen enteras. El centro vale diez y cada anillo hacia fuera, dos menos.",
    "core:piece.archery_butt.name": "Blanco de tiro",

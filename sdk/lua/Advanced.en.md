@@ -58,6 +58,11 @@ temporary marker once the player moves over explored land. In co-op use `/mod ri
   after a reload. For a journal entry add a hidden core:achievement in a group journal_YOURPACK whose condition counts
   core:story.told with match {"story": "yourpack:name"}, and name the group with the key
   yourpack:achievement.group.journal_YOURPACK. For an omen or blessing that lasts use a core:effect and status.apply.
+- For a herbarium record use a hidden core:achievement in journal_plants. Count core:flora.gathered
+  (core:flora.chopped for a tree) with player issuer and a single species match, for example
+  `{"species":"yourpack:marigold"}`. Add yourpack:marigold.latin in both languages for a scientific name.
+  The UI uses your plant look, seasons and recipe inputs. Local sightings and study grant no progress
+  to quests. Only the server records gathering.
 - A quest is a core:achievement with group saga. Set title, description, icon, condition and reward.
   Count events by name, match fields and set the player field to issuer for gathering or * for a
   communal objective. Use after, after_any, fresh and closes for branches. The journal stores progress

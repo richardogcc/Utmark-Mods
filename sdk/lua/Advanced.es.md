@@ -62,6 +62,11 @@ explorado aparece una marca temporal. En cooperativo prueba `/mod river_guild:st
   No bloquea nada y no se repite al recargar. Para una entrada de diario añade un core:achievement oculto en un grupo
   journal_TUPACK cuya condición cuente core:story.told con match {"story": "tupack:nombre"}, y nombra el grupo con la
   clave tupack:achievement.group.journal_TUPACK. Para un presagio o bendición que dure usa core:effect y status.apply.
+- Para el herbario usa un core:achievement oculto de journal_plants. Cuenta core:flora.gathered
+  (core:flora.chopped para un árbol) con issuer en player y una sola especie en match, por ejemplo
+  `{"species":"tupack:calendula"}`. Añade tupack:calendula.latin en ambos idiomas para el nombre científico.
+  El diario usa el aspecto de la planta, las estaciones y los ingredientes de las recetas. Las observaciones
+  y el estudio son locales. Solo el servidor confirma la recolección para las misiones.
 - Define misiones como core:achievement del grupo saga, con title, description, icon, condition y reward.
   Cuenta eventos por nombre y filtra sus campos. Para recolectar usa issuer en player y para un objetivo
   colectivo usa *. Combina after, after_any, fresh y closes. El diario conserva progreso y pagos pendientes.

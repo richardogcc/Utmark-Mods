@@ -37,6 +37,21 @@ Each one has a **condition** that counts an event of the game. `requires` puts o
 - **Add** whole sagas without a line of Lua: steps with conditions on any event of the game, their texts and rewards.
 - **Add** promises, with two endings each, and errands.
 
+### Herbarium
+
+Bind a hidden `journal_plants` entry to one `core:flora` species. Choose the event that matches its harvest. This example uses the game's harebell.
+
+```json
+{
+  "type": "count",
+  "event": "core:flora.gathered",
+  "player": "issuer",
+  "match": {"species": "core:harebell"}
+}
+```
+
+Put this condition inside `core:achievement` and substitute your own species ID. For trees use `core:flora.chopped`. Supply a scientific name in both languages under the species ID followed by `.latin`. Colours come from `core:plant_look`. The server confirms harvests. Sightings and study are local preferences and grant no rewards.
+
 ## Events and permissions
 
 <E n="core:achievement.changed" /> comes with each advance, <E n="core:achievement.unlocked" /> when it is done and <E n="core:achievement.rewarded" /> when the goods arrive. Reading asks for <P n="quests" />.
