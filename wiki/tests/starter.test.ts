@@ -43,3 +43,32 @@ test('JSON is written as it was given', () => {
   assert.deepEqual(JSON.parse(pretty(v)), v);
   assert.equal(pretty({ a: [1, 2] }), '{\n  "a": [1, 2]\n}\n');
 });
+
+test('wild plants keep separate appearances, harvest conditions and texts under the chosen id', () => {
+  const plants = ['sky_bell', 'copper_rush', 'rose_yarrow', 'pale_funnel', 'ruby_currant'];
+  const files = starter({ ...base, parts: ['script'], scope: 'client', plants });
+  assert.equal(JSON.parse(files.get('lua.json')!).scope, 'shared');
+  assert.equal(JSON.parse(files.get('mod.json')!).multiplayer, 'required');
+  assert.deepEqual(check(files, rules('en'), 'en').problems, []);
+  for (const key of plants) {
+    const rows = JSON.parse(files.get('data/' + key + '.json')!);
+    const id = 'my_mod:' + key;
+    assert.equal(rows['core:flora'][0].id, id);
+    assert.equal(rows['core:flora'][0].look, id);
+    assert.equal(rows['core:plant_look'][0].id, id);
+    const journal = rows['core:achievement'][0];
+    assert.equal(journal.condition.match.species, id);
+    for (const l of ['en', 'es']) {
+      const t = JSON.parse(files.get('i18n/' + l + '.json')!);
+      assert.ok(t[journal.title] && t[journal.description]);
+    }
+  }
+  assert.match(files.get('README.md')!, /utmark-mod test my_mod/);
+  const one = starter({ ...base, parts: [], plants: ['sky_bell'], spanish: false });
+  assert.ok(one.has('data/sky_bell.json'));
+  assert.doesNotMatch(one.get('README.md')!, /utmark-mod test/);
+  assert.match(one.get('README.md')!, /utmark-mod flora validate my_mod/);
+  assert.ok(!one.has('data/ruby_currant.json') && !one.has('i18n/es.json'));
+  assert.equal(Object.keys(JSON.parse(one.get('i18n/en.json')!)).length, 2);
+  assert.deepEqual(check(one, rules('en'), 'en').problems.filter((p) => p.level === 'no'), []);
+});

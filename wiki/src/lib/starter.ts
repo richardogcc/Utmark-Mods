@@ -1,7 +1,9 @@
 // The folder of a new mod: the same first files that `utmark-mod create` writes, with what the author has filled in.
+import examples from '../data/generated/plant-starters.json' with { type: 'json' };
 import type { Fields, Files, Json } from './check/types.ts';
 import { pretty } from './pretty.ts';
 
+export const plants = examples.plants;
 export const PARTS = ['item', 'recipe', 'piece', 'crop', 'script'] as const;
 export type Part = (typeof PARTS)[number];
 export interface Start {
@@ -16,6 +18,7 @@ export interface Start {
   /** Whether it has texts in Spanish too. English is the base of every mod. */
   spanish: boolean;
   parts: Part[];
+  plants?: string[];
   scope: 'shared' | 'server' | 'client';
   api: string;
   permissions: string[];
@@ -146,7 +149,8 @@ export const licenses = (): string[] => Object.keys(LICENSES);
 /** What the pack affects: a script of the client alone changes only what is seen. */
 const affects = (s: Start): string[] => (s.parts.length === 1 && s.parts[0] === 'script' && s.scope === 'client' ? ['presentation'] : ['simulation', 'presentation']);
 /** A script of the client alone cannot live with things that change the world. */
-export const scopeOf = (s: Pick<Start, 'parts' | 'scope'>): Start['scope'] => (s.scope === 'client' && s.parts.some((p) => p !== 'script') ? 'shared' : s.scope);
+export const worldContent = (s: Pick<Start, 'parts' | 'plants'>) => !!s.plants?.length || s.parts.some((p) => p !== 'script');
+export const scopeOf = (s: Pick<Start, 'parts' | 'plants' | 'scope'>): Start['scope'] => (s.scope === 'client' && worldContent(s) ? 'shared' : s.scope);
 
 export function starter(given: Start, year = new Date().getFullYear()): Files {
   const s: Start = { ...given, scope: scopeOf(given) };
@@ -184,6 +188,17 @@ export function starter(given: Start, year = new Date().getFullYear()): Files {
       texts.push(...t);
     }
   }
+  for (const plant of plants) {
+    if (!s.plants?.includes(plant.file)) continue;
+    // Replace complete namespaces in values, including the journal's event match.
+    // User input must never be interpolated into raw JSON or a file name.
+    const rows = JSON.parse(JSON.stringify(plant.data), (_, v: Json) =>
+      typeof v === 'string' && v.startsWith(examples.prefix) ? s.id + ':' + v.slice(examples.prefix.length) : v);
+    put('data/' + plant.file + '.json', rows);
+    for (const key of ['name', 'description'] as const) {
+      texts.push([plant.file + '.' + key, plant[key].en, plant[key].es]);
+    }
+  }
   if (texts.length) {
     put('i18n/en.json', Object.fromEntries(texts.map(([k, en]) => [`${s.id}:${k}`, en])));
     if (s.spanish) put('i18n/es.json', Object.fromEntries(texts.map(([k, , es]) => [`${s.id}:${k}`, es])));
@@ -194,7 +209,12 @@ export function starter(given: Start, year = new Date().getFullYear()): Files {
   return files;
 }
 function readme(s: Start): string {
-  const lines = [`# ${s.name.en || s.id}`, s.summary.en, `A mod for Utmark${s.author ? ` by ${s.author}` : ''}.`, '## Try it', `Check it and play with it from the folder that contains \`${s.id}\`:`, `\`\`\`sh\nutmark-mod validate ${s.id}\nutmark-mod test ${s.id}\nutmark-mod package ${s.id}\n\`\`\``, '## Licence', s.license || 'Not decided yet.'];
+  const commands = ['utmark-mod validate ' + s.id];
+  if (s.plants?.length) commands.push('utmark-mod flora validate ' + s.id);
+  if (s.parts.includes('script')) commands.push('utmark-mod test ' + s.id);
+  commands.push('utmark-mod package ' + s.id);
+  const lines = [`# ${s.name.en || s.id}`, s.summary.en, `A mod for Utmark${s.author ? ` by ${s.author}` : ''}.`, '## Try it',
+    `Run these commands from the folder that contains \`${s.id}\`.`, ['```sh', ...commands, '```'].join('\n'), '## Licence', s.license || 'Not decided yet.'];
   if (s.spanish) lines.push('---', `# ${s.name.es || s.name.en || s.id}`, s.summary.es || s.summary.en, `Un mod para Utmark${s.author ? ` de ${s.author}` : ''}. Se prueba con las órdenes de arriba, desde la carpeta que contiene \`${s.id}\`.`);
   return `${lines.filter(Boolean).join('\n\n')}\n`;
 }

@@ -1,0 +1,514 @@
+{
+ "prefix": "garden_sample:",
+ "plants": [
+  {
+   "file": "copper_rush",
+   "data": {
+    "core:achievement": [
+     {
+      "condition": {
+       "event": "core:flora.gathered",
+       "match": {
+        "species": "garden_sample:copper_rush"
+       },
+       "player": "issuer",
+       "type": "count"
+      },
+      "description": "garden_sample:copper_rush.description",
+      "group": "journal_plants",
+      "hidden": true,
+      "icon": "core:fibre",
+      "id": "garden_sample:journal.copper_rush",
+      "title": "garden_sample:copper_rush.name"
+     }
+    ],
+    "core:flora": [
+     {
+      "alt_max_cm": 17000,
+      "colony_per_cell_milli": 850,
+      "colony_size_max": 7,
+      "colony_size_min": 3,
+      "colony_spread_mm": 1200,
+      "density_milli": 0,
+      "height_mm": 1280,
+      "id": "garden_sample:copper_rush",
+      "kind": "ground",
+      "layer": "small",
+      "look": "garden_sample:copper_rush",
+      "materials": [
+       "grass",
+       "dirt",
+       "sand",
+       "gravel"
+      ],
+      "name": "garden_sample:copper_rush.name",
+      "overlay": 3,
+      "radius_mm": 310,
+      "regrow_days": 6,
+      "scale_max_milli": 1280,
+      "scale_min_milli": 720,
+      "shore_wetness_min": 3,
+      "slope_max_milli": 470,
+      "snow_margin_m": 15,
+      "wave": 795,
+      "yields": [
+       "core:fibre"
+      ]
+     }
+    ],
+    "core:plant_look": [
+     {
+      "autumn_colour": "#947738",
+      "bend": 0.12,
+      "fruit": "spadix",
+      "fruit_colour": "#a15632",
+      "fruit_colour_2": "#78452c",
+      "fruit_in": [
+       "core:season.sumar",
+       "core:season.haust"
+      ],
+      "fruit_size_mm": 34,
+      "fruits": 3,
+      "habit": "tuft",
+      "id": "garden_sample:copper_rush",
+      "leaf": "blade",
+      "leaf_colour": "#446737",
+      "leaf_colour_2": "#82963f",
+      "leaf_droop": 0.14,
+      "leaf_size_mm": 1140,
+      "leaf_width": 0.023,
+      "leaves": 19,
+      "patch": 2,
+      "spread": 0.58,
+      "stem_colour": "#647636",
+      "stem_mm": 13,
+      "stems": 4,
+      "winter": "brown"
+     }
+    ]
+   },
+   "name": {
+    "en": "Copper bulrush",
+    "es": "Espadaña cobriza"
+   },
+   "description": {
+    "en": "Copper spikes among long leaves on wet banks.",
+    "es": "Espigas cobrizas entre hojas largas en orillas húmedas."
+   }
+  },
+  {
+   "file": "pale_funnel",
+   "data": {
+    "core:achievement": [
+     {
+      "condition": {
+       "event": "core:flora.gathered",
+       "match": {
+        "species": "garden_sample:pale_funnel"
+       },
+       "player": "issuer",
+       "type": "count"
+      },
+      "description": "garden_sample:pale_funnel.description",
+      "group": "journal_plants",
+      "hidden": true,
+      "icon": "core:mushroom",
+      "id": "garden_sample:journal.pale_funnel",
+      "title": "garden_sample:pale_funnel.name"
+     }
+    ],
+    "core:flora": [
+     {
+      "alt_max_cm": 20000,
+      "bonus_rain_milli": 250,
+      "canopy_min_milli": 240,
+      "colony_near": [
+       "core:birch",
+       "core:spruce"
+      ],
+      "colony_near_mm": 3200,
+      "colony_per_cell_milli": 560,
+      "colony_size_max": 5,
+      "colony_size_min": 2,
+      "colony_spread_mm": 980,
+      "damp_min_milli": 350,
+      "density_milli": 0,
+      "exposure_max_milli": 600,
+      "gather_bonus": "core:mushroom",
+      "gather_bonus_milli": 500,
+      "hand_priority": 2,
+      "height_mm": 94,
+      "id": "garden_sample:pale_funnel",
+      "kind": "ground",
+      "layer": "small",
+      "look": "garden_sample:pale_funnel",
+      "materials": [
+       "grass",
+       "dirt"
+      ],
+      "name": "garden_sample:pale_funnel.name",
+      "overlay": 3,
+      "radius_mm": 126,
+      "regrow_days": 5,
+      "scale_max_milli": 1280,
+      "scale_min_milli": 720,
+      "slope_max_milli": 650,
+      "snow_margin_m": 15,
+      "stands_in": [
+       "core:season.sumar",
+       "core:season.haust"
+      ],
+      "warmth_min_milli": 150,
+      "wave": 794,
+      "yields": [
+       "core:mushroom"
+      ]
+     }
+    ],
+    "core:plant_look": [
+     {
+      "bend": 0.25,
+      "cap": "funnel",
+      "flower_colour": "#fff3cd",
+      "habit": "cap",
+      "id": "garden_sample:pale_funnel",
+      "leaf": "none",
+      "leaf_colour": "#f0ca7d",
+      "leaf_colour_2": "#f7bf52",
+      "leaves": 0,
+      "spread": 1.1,
+      "stem_colour": "#f7bf52",
+      "stem_mm": 18,
+      "stems": 2
+     }
+    ]
+   },
+   "name": {
+    "en": "Pale funnel",
+    "es": "Embudo pálido"
+   },
+   "description": {
+    "en": "Pale ochre folds beneath the trees.",
+    "es": "Pliegues de color ocre claro bajo los árboles."
+   }
+  },
+  {
+   "file": "rose_yarrow",
+   "data": {
+    "core:achievement": [
+     {
+      "condition": {
+       "event": "core:flora.gathered",
+       "match": {
+        "species": "garden_sample:rose_yarrow"
+       },
+       "player": "issuer",
+       "type": "count"
+      },
+      "description": "garden_sample:rose_yarrow.description",
+      "group": "journal_plants",
+      "hidden": true,
+      "icon": "core:yarrow_heads",
+      "id": "garden_sample:journal.rose_yarrow",
+      "title": "garden_sample:rose_yarrow.name"
+     }
+    ],
+    "core:flora": [
+     {
+      "alt_max_cm": 14000,
+      "alt_min_cm": 100,
+      "canopy_max_milli": 390,
+      "cluster_cut_milli": 520,
+      "cluster_m": 32,
+      "colony_per_cell_milli": 440,
+      "colony_size_max": 7,
+      "colony_size_min": 3,
+      "colony_spread_mm": 2400,
+      "density_milli": 90,
+      "height_mm": 520,
+      "id": "garden_sample:rose_yarrow",
+      "keeps_plant": true,
+      "kind": "ground",
+      "layer": "small",
+      "look": "garden_sample:rose_yarrow",
+      "materials": [
+       "grass",
+       "dirt",
+       "gravel"
+      ],
+      "name": "garden_sample:rose_yarrow.name",
+      "overlay": 3,
+      "radius_mm": 220,
+      "regrow_days": 5,
+      "scale_max_milli": 1250,
+      "scale_min_milli": 800,
+      "season_times": {
+       "core:yarrow_heads": {
+        "core:season.var": 0,
+        "core:season.vetr": 0
+       }
+      },
+      "slope_max_milli": 900,
+      "snow_margin_m": 30,
+      "stands_in": [
+       "core:season.var",
+       "core:season.sumar",
+       "core:season.haust"
+      ],
+      "wave": 791,
+      "yields": [
+       "core:yarrow_heads"
+      ]
+     }
+    ],
+    "core:plant_look": [
+     {
+      "bears_at": "top",
+      "flower": "umbel",
+      "flower_centre": "#d8ceaa",
+      "flower_colour": "#df9caa",
+      "flower_in": [
+       "core:season.sumar",
+       "core:season.haust"
+      ],
+      "flower_size_mm": 70,
+      "flowers": 4,
+      "habit": "herb",
+      "id": "garden_sample:rose_yarrow",
+      "leaf": "frond",
+      "leaf_colour": "#4f7a3a",
+      "leaf_colour_2": "#6a9448",
+      "leaf_size_mm": 90,
+      "leaf_width": 0.25,
+      "leaves": 16,
+      "patch": 2,
+      "petals": 26,
+      "spread": 0.4,
+      "stem_mm": 2.5,
+      "stems": 4,
+      "winter": "brown"
+     }
+    ]
+   },
+   "name": {
+    "en": "Rose yarrow",
+    "es": "Milenrama rosada"
+   },
+   "description": {
+    "en": "Flat clusters of pink flowers above finely divided leaves.",
+    "es": "Flores rosadas en grupos planos sobre hojas muy divididas."
+   }
+  },
+  {
+   "file": "ruby_currant",
+   "data": {
+    "core:achievement": [
+     {
+      "condition": {
+       "event": "core:flora.gathered",
+       "match": {
+        "species": "garden_sample:ruby_currant"
+       },
+       "player": "issuer",
+       "type": "count"
+      },
+      "description": "garden_sample:ruby_currant.description",
+      "group": "journal_plants",
+      "hidden": true,
+      "icon": "core:red_currants",
+      "id": "garden_sample:journal.ruby_currant",
+      "title": "garden_sample:ruby_currant.name"
+     }
+    ],
+    "core:flora": [
+     {
+      "alt_max_cm": 10000,
+      "alt_min_cm": 100,
+      "cluster_cut_milli": 600,
+      "cluster_m": 64,
+      "density_milli": 22,
+      "height_mm": 1100,
+      "id": "garden_sample:ruby_currant",
+      "keeps_plant": true,
+      "kind": "shrub",
+      "layer": "small",
+      "look": "garden_sample:ruby_currant",
+      "materials": [
+       "grass",
+       "dirt"
+      ],
+      "moisture_min_milli": 150,
+      "name": "garden_sample:ruby_currant.name",
+      "overlay": 3,
+      "radius_mm": 550,
+      "regrow_days": 7,
+      "scale_max_milli": 1200,
+      "scale_min_milli": 800,
+      "season_times": {
+       "core:red_currants": {
+        "core:season.haust": 0,
+        "core:season.var": 0,
+        "core:season.vetr": 0
+       }
+      },
+      "slope_max_milli": 500,
+      "snow_margin_m": 30,
+      "wave": 793,
+      "yields": [
+       "core:red_currants",
+       "core:red_currants",
+       "core:red_currants"
+      ]
+     }
+    ],
+    "core:plant_look": [
+     {
+      "autumn_colour": "#c9a23a",
+      "bears_at": "along",
+      "bend": 0.3,
+      "flower": "raceme",
+      "flower_centre": "#a8b060",
+      "flower_colour": "#c9d18c",
+      "flower_size_mm": 55,
+      "flowers": 9,
+      "fruit": "cluster",
+      "fruit_colour": "#931835",
+      "fruit_colour_2": "#ea4a3c",
+      "fruit_size_mm": 10,
+      "fruits": 22,
+      "habit": "bush",
+      "id": "garden_sample:ruby_currant",
+      "leaf": "lobed",
+      "leaf_colour": "#4c8030",
+      "leaf_colour_2": "#72a544",
+      "leaf_droop": 0.2,
+      "leaf_size_mm": 85,
+      "leaf_width": 0.5,
+      "leaves": 200,
+      "petals": 8,
+      "spread": 0.5,
+      "stem_colour": "#6b5540",
+      "stem_mm": 11,
+      "stems": 6,
+      "unripe_colour": "#a9bd6a",
+      "variants": 3
+     }
+    ]
+   },
+   "name": {
+    "en": "Ruby currant",
+    "es": "Grosellero rubí"
+   },
+   "description": {
+    "en": "Deep red fruit ripens in hanging clusters in summer.",
+    "es": "Sus racimos de color rojo oscuro maduran en verano."
+   }
+  },
+  {
+   "file": "sky_bell",
+   "data": {
+    "core:achievement": [
+     {
+      "condition": {
+       "event": "core:flora.gathered",
+       "match": {
+        "species": "garden_sample:sky_bell"
+       },
+       "player": "issuer",
+       "type": "count"
+      },
+      "description": "garden_sample:sky_bell.description",
+      "group": "journal_plants",
+      "hidden": true,
+      "icon": "core:blue_flowers",
+      "id": "garden_sample:journal.sky_bell",
+      "title": "garden_sample:sky_bell.name"
+     }
+    ],
+    "core:flora": [
+     {
+      "alt_max_cm": 26000,
+      "alt_min_cm": 100,
+      "canopy_max_milli": 390,
+      "cluster_cut_milli": 520,
+      "cluster_m": 32,
+      "colony_per_cell_milli": 440,
+      "colony_size_max": 7,
+      "colony_size_min": 3,
+      "colony_spread_mm": 2400,
+      "density_milli": 80,
+      "height_mm": 330,
+      "id": "garden_sample:sky_bell",
+      "keeps_plant": true,
+      "kind": "ground",
+      "layer": "small",
+      "look": "garden_sample:sky_bell",
+      "materials": [
+       "grass",
+       "dirt",
+       "gravel",
+       "stone"
+      ],
+      "name": "garden_sample:sky_bell.name",
+      "overlay": 3,
+      "radius_mm": 260,
+      "regrow_days": 5,
+      "scale_max_milli": 1250,
+      "scale_min_milli": 800,
+      "season_times": {
+       "core:blue_flowers": {
+        "core:season.var": 0,
+        "core:season.vetr": 0
+       }
+      },
+      "slope_max_milli": 1000,
+      "snow_margin_m": 10,
+      "stands_in": [
+       "core:season.var",
+       "core:season.sumar",
+       "core:season.haust"
+      ],
+      "wave": 792,
+      "yields": [
+       "core:blue_flowers"
+      ]
+     }
+    ],
+    "core:plant_look": [
+     {
+      "bend": 0.5,
+      "flower": "bell",
+      "flower_centre": "#c9d6f6",
+      "flower_colour": "#86b7e9",
+      "flower_in": [
+       "core:season.sumar",
+       "core:season.haust"
+      ],
+      "flower_size_mm": 26,
+      "flowers": 9,
+      "habit": "herb",
+      "id": "garden_sample:sky_bell",
+      "leaf": "blade",
+      "leaf_colour": "#557f38",
+      "leaf_colour_2": "#6e9a44",
+      "leaf_size_mm": 78,
+      "leaf_width": 0.1,
+      "leaves": 12,
+      "patch": 4,
+      "spread": 1,
+      "stem_mm": 1.2,
+      "winter": "brown"
+     }
+    ]
+   },
+   "name": {
+    "en": "Sky bell",
+    "es": "Campanilla celeste"
+   },
+   "description": {
+    "en": "Pale blue bells nod on slender stems.",
+    "es": "Campanas de azul claro que cuelgan de tallos finos."
+   }
+  }
+ ]
+}

@@ -2,7 +2,7 @@
 import { needsCommand, permissionsFor } from '../../lib/check/script.ts';
 import { check } from '../../lib/check/index.ts';
 import { type Rules, isPackId, isRange, isVersion } from '../../lib/check/types.ts';
-import { PARTS, type Start, scopeOf, starter } from '../../lib/starter.ts';
+import { PARTS, type Start, plants, scopeOf, starter, worldContent } from '../../lib/starter.ts';
 import { zip } from '../../lib/zip.ts';
 import { button, el, lang, load, must, save, say } from './kit.ts';
 import { problemList } from './report.ts';
@@ -73,6 +73,7 @@ function start(rules: Rules): void {
       gameVersion: value('game'),
       spanish: field('spanish').checked,
       parts,
+      plants: plants.filter((plant) => field('plant-' + plant.file).checked).map((plant) => plant.file),
       scope: value('scope') as Start['scope'],
       api: value('api'),
       permissions: asked(),
@@ -99,10 +100,11 @@ function start(rules: Rules): void {
   }
   function show(): void {
     const s = read();
+    must('[data-folder]').textContent = isPackId(s.id) ? s.id : say('my_mod', 'mi_mod');
     const script = s.parts.includes('script');
     must('[data-script]').hidden = !script;
     for (const x of form.querySelectorAll<HTMLElement>('[data-es]')) x.hidden = !s.spanish;
-    const world = s.parts.some((p) => p !== 'script');
+    const world = worldContent(s);
     const only = must<HTMLOptionElement>('option[value=client]', field('scope'));
     only.disabled = world;
     must('[data-why]').hidden = !world;

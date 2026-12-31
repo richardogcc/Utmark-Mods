@@ -3,7 +3,7 @@ import Tool from '../../../components/Tool.astro';
 import { type Lang, LANGS } from '../../../lib/data.ts';
 import { page } from '../../../lib/routes.ts';
 import { rules } from '../../../lib/rules.ts';
-import { licenses } from '../../../lib/starter.ts';
+import { licenses, plants } from '../../../lib/starter.ts';
 import { pick } from '../../../lib/ui.ts';
 export const getStaticPaths = () => LANGS.map((lang) => ({ params: { lang }, props: { lang } }));
 interface Props {
@@ -66,6 +66,17 @@ const parts: [string, string, string][] = [
             <input type="checkbox" name={`part-${id}`} checked={i === 0} /> <span>{name}. <span class="faint">{text}</span></span>
           </label>
         ))}
+      </fieldset>
+      <fieldset>
+        <legend>{p('Wild plants', 'Plantas silvestres')}</legend>
+        <p class="hint">{p('Each plant comes with its own habitat, appearance and herbarium entry. Use Alpha 47 or later for the herbarium.', 'Cada planta incluye su hábitat, aspecto y una ficha de herbario. Para el herbario necesitas Alpha 47 o posterior.')}</p>
+        {plants.map((plant) => (
+          <label class="tick">
+            <input type="checkbox" name={'plant-' + plant.file} />
+            <span>{plant.name[lang]}. <span class="faint">{plant.description[lang]}</span></span>
+          </label>
+        ))}
+        <p class="hint">{p('Check the extracted folder with', 'Comprueba la carpeta descomprimida con')} <code>utmark-mod flora validate <span data-folder>{p('my_mod', 'mi_mod')}</span></code>.</p>
       </fieldset>
       <fieldset data-script hidden>
         <legend>{p('The script', 'El script')}</legend>
