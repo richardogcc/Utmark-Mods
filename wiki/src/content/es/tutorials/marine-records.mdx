@@ -1,0 +1,44 @@
+---
+title: "Define una especie marina y su hábitat"
+short: "Fauna marina"
+text: "Relaciona el tamaño de un animal con el fondo disponible y comprueba cuándo puede visitar una región."
+needs: ["Utmark Alpha 51 con utmark-mod"]
+order: 4.4
+level: 2
+minutes: 15
+example: shelf_visitors
+---
+
+## Una visitante de aguas frías
+
+La especie ficticia de este ejemplo se llama «aleta gris». Descarga el ejemplo y trabaja en una copia de la carpeta `shelf_visitors`. Vas a comprobar si el juego puede leer sus datos. En la Alpha 51, registrar una especie externa por sí solo no genera animales en el mar ni les asigna un modelo.
+
+La [especie](/es/reference/marine-species/) enlaza con su [perfil de nado](/es/reference/marine-bodies/) mediante `adult_body` y con el [hábitat](/es/reference/marine-habitats/) mediante `habitat`. Las distancias se expresan en milímetros y las velocidades en milímetros por segundo. El grupo admite de dos a cuatro individuos.
+
+<File of="shelf_visitors" path="data/shelf.json" />
+
+Con `resident_every` a cero, el hábitat solo admite visitas. En la región más fría, la probabilidad base es de 100 entre 1000. En la más templada baja a 50 entre 1000. La presencia de un banco de peces de temporada suma 600 al umbral de la misma tirada. En la región fría pasa del 10 % al 70 %. El fondo sigue teniendo que ser adecuado.
+
+## Cómo compartir los datos
+
+Estos registros afectan a la simulación. Tanto el servidor como los jugadores necesitan el mismo paquete. El rango de `gameVersion` cubre la versión del juego. El SDK deduce la Alpha mínima a partir de los registros del paquete.
+
+<File of="shelf_visitors" path="pack.json" />
+
+<File of="shelf_visitors" path="mod.json" />
+
+<File of="shelf_visitors" path="i18n/es.json" />
+
+<File of="shelf_visitors" path="i18n/en.json" />
+
+## Comprueba el espacio de nado
+
+Desde el directorio que contiene la carpeta del ejemplo, ejecuta las tres órdenes. Este mod solo contiene datos y por eso no necesita una prueba de Lua.
+
+```sh
+utmark-mod validate shelf_visitors
+utmark-mod package shelf_visitors shelf_visitors.utmod
+utmark-mod inspect shelf_visitors.utmod
+```
+
+Busca `0.2.0-alpha.51` en la salida de `inspect`. Ahora cambia solo `min_depth_mm` de 6000 a 1000 en la copia y vuelve a ejecutar `validate`. El cuerpo necesita 610 mm por encima del eje y 490 por debajo. La herramienta rechaza la especie con `adult_body does not fit at min_depth_mm`. Recupera los 6000 mm y comprueba que la validación vuelve a pasar.

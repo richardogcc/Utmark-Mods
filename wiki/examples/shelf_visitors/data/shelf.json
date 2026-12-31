@@ -1,0 +1,33 @@
+{
+  "core:marine_body": [
+    {
+      "id": "shelf_visitors:adult",
+      "length_mm": 3100,
+      "half_span_mm": 720,
+      "above_mm": 610,
+      "below_mm": 490
+    }
+  ],
+  "core:marine_habitat": [
+    {
+      "id": "shelf_visitors:shelf",
+      "resident_every": 0,
+      "cold_visit_milli": 100,
+      "mild_visit_milli": 50,
+      "school_bonus_milli": 600
+    }
+  ],
+  "core:marine_species": [
+    {
+      "id": "shelf_visitors:grey_fin",
+      "name": "shelf_visitors:grey_fin.name",
+      "adult_body": "shelf_visitors:adult",
+      "habitat": "shelf_visitors:shelf",
+      "min_depth_mm": 6000,
+      "cruise_mms": 1800,
+      "max_mms": 6000,
+      "group_min": 2,
+      "group_max": 4
+    }
+  ]
+}

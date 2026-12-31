@@ -1,0 +1,16 @@
+{
+  "format": 1,
+  "name": {
+    "en": "Visitors to the shelf",
+    "es": "Visitantes de la plataforma continental"
+  },
+  "summary": {
+    "en": "A swimming envelope, a seasonal habitat and a species for testing the marine registry.",
+    "es": "Un perfil de nado, un hábitat estacional y una especie para probar el registro de fauna marina."
+  },
+  "author": "Utmark",
+  "category": "other",
+  "gameVersion": ">=0.2.0",
+  "multiplayer": "required",
+  "license": "CC0-1.0"
+}

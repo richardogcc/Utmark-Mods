@@ -119,6 +119,26 @@
   "en": "Trout",
   "es": "Truchas"
  },
+ "core:orca.calf": {
+  "en": "Orca calf",
+  "es": "Cría de orca"
+ },
+ "core:orca.juvenile": {
+  "en": "Juvenile orca",
+  "es": "Orca juvenil"
+ },
+ "core:orca.female": {
+  "en": "Adult female orca",
+  "es": "Hembra adulta de orca"
+ },
+ "core:orca.male": {
+  "en": "Adult male orca",
+  "es": "Macho adulto de orca"
+ },
+ "core:orca.offshore": {
+  "en": "Offshore orca habitat",
+  "es": "Hábitat de las orcas en mar abierto"
+ },
  "core:errand.wall": {
   "en": "Stone for a wall",
   "es": "Piedra para un muro"

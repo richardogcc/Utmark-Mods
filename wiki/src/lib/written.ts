@@ -16,7 +16,7 @@ export const slugOf = (id: string): string => id.slice(3);
 
 export const LEVELS: readonly (readonly [string, string])[] = [
   ['Beginner', 'Principiante'],
-  ['Items and recipes', 'Objetos y recetas'],
+  ['Content from data', 'Contenido con datos'],
   ['Mechanics with Lua', 'Mecánicas con Lua'],
   ['Presentation', 'Presentación'],
   ['Complete mods', 'Mods completos'],

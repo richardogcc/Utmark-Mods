@@ -1,0 +1,44 @@
+---
+title: "Define a marine species and its habitat"
+short: "Marine wildlife"
+text: "Connect an animal’s size to the available depth and check when it could visit a region."
+needs: ["Utmark Alpha 51 with utmark-mod"]
+order: 4.4
+level: 2
+minutes: 15
+example: shelf_visitors
+---
+
+## A visitor to cold waters
+
+The grey fin is a fictional species. Download the example and work on a copy of the `shelf_visitors` folder. You will check whether the game can read its records. In Alpha 51, registering an external species alone does not spawn animals in the sea or assign them a model.
+
+The [species](/en/reference/marine-species/) refers to its [swimming body](/en/reference/marine-bodies/) through `adult_body` and its [habitat](/en/reference/marine-habitats/) through `habitat`. Distances are in millimetres and speeds in millimetres per second. The group allows two to four individuals.
+
+<File of="shelf_visitors" path="data/shelf.json" />
+
+With `resident_every` set to zero, the habitat only allows visitors. The base chance is 100 in 1000 in the coldest region and 50 in 1000 in the mildest. A seasonal fish school adds 600 to the threshold for the same roll. In the cold region that raises the chance from 10% to 70%. The water must still be deep enough.
+
+## Sharing the records
+
+These records affect the simulation. The server and all players need the same package. The `gameVersion` range covers the game version. The SDK infers the earliest compatible Alpha from the records in the pack.
+
+<File of="shelf_visitors" path="pack.json" />
+
+<File of="shelf_visitors" path="mod.json" />
+
+<File of="shelf_visitors" path="i18n/es.json" />
+
+<File of="shelf_visitors" path="i18n/en.json" />
+
+## Check the swimming space
+
+Run these commands from the parent of the example folder. The mod only contains data, so it needs no Lua test.
+
+```sh
+utmark-mod validate shelf_visitors
+utmark-mod package shelf_visitors shelf_visitors.utmod
+utmark-mod inspect shelf_visitors.utmod
+```
+
+Look for `0.2.0-alpha.51` in the output of `inspect`. Now change only `min_depth_mm` from 6000 to 1000 in your copy and run `validate` again. The body needs 610 mm above its axis and 490 below. The tool rejects the species with `adult_body does not fit at min_depth_mm`. Restore the original 6000 mm and check that validation passes again.

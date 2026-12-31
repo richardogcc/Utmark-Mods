@@ -7559,6 +7559,222 @@
    "veil": ""
   },
   {
+   "class": "simulation",
+   "closed": false,
+   "doc": "A swimming body's full motion envelope around its mid-length reference point.",
+   "fields": [
+    {
+     "doc": "nose to tail at full extension",
+     "max": 64000,
+     "min": 100,
+     "name": "length_mm",
+     "patch": "free",
+     "required": true,
+     "type": "integer"
+    },
+    {
+     "doc": "maximum reach to either side including fins",
+     "max": 32000,
+     "min": 10,
+     "name": "half_span_mm",
+     "patch": "free",
+     "required": true,
+     "type": "integer"
+    },
+    {
+     "doc": "highest point above the origin during a stroke",
+     "max": 32000,
+     "min": 10,
+     "name": "above_mm",
+     "patch": "free",
+     "required": true,
+     "type": "integer"
+    },
+    {
+     "doc": "deepest point below the origin during a stroke",
+     "max": 32000,
+     "min": 10,
+     "name": "below_mm",
+     "patch": "free",
+     "required": true,
+     "type": "integer"
+    }
+   ],
+   "id": "core:marine_body",
+   "levels": {
+    "define": true,
+    "dynamic": false,
+    "list": true,
+    "patch": true,
+    "read": true,
+    "replace": true
+   },
+   "veil": ""
+  },
+  {
+   "class": "simulation",
+   "closed": false,
+   "doc": "Regional residency and seasonal visits, subject to marine access and whole-body clearance.",
+   "fields": [
+    {
+     "doc": "one in this many candidate sites has residents, zero disables them",
+     "max": 100,
+     "min": 0,
+     "name": "resident_every",
+     "patch": "free",
+     "required": true,
+     "type": "integer"
+    },
+    {
+     "doc": "visitor chance per thousand in the coldest region",
+     "max": 1000,
+     "min": 0,
+     "name": "cold_visit_milli",
+     "patch": "free",
+     "required": true,
+     "type": "integer"
+    },
+    {
+     "doc": "visitor chance per thousand in the mildest region",
+     "max": 1000,
+     "min": 0,
+     "name": "mild_visit_milli",
+     "patch": "free",
+     "required": true,
+     "type": "integer"
+    },
+    {
+     "doc": "added visitor chance near a seasonal fish school, total capped at 1000",
+     "max": 1000,
+     "min": 0,
+     "name": "school_bonus_milli",
+     "patch": "free",
+     "required": true,
+     "type": "integer"
+    }
+   ],
+   "id": "core:marine_habitat",
+   "levels": {
+    "define": true,
+    "dynamic": false,
+    "list": true,
+    "patch": true,
+    "read": true,
+    "replace": true
+   },
+   "veil": ""
+  },
+  {
+   "class": "simulation",
+   "closed": false,
+   "doc": "Marine wildlife outside fishing and combat. Lengths in mm and speeds in mm/s.",
+   "fields": [
+    {
+     "doc": "display name",
+     "name": "name",
+     "patch": "free",
+     "required": true,
+     "type": "i18n key"
+    },
+    {
+     "doc": "optional regional occupancy profile",
+     "name": "habitat",
+     "names": "core:marine_habitat",
+     "patch": "free",
+     "ref": "core:marine_habitat",
+     "type": "id"
+    },
+    {
+     "doc": "adult envelope, including the mother",
+     "name": "adult_body",
+     "names": "core:marine_body",
+     "patch": "free",
+     "ref": "core:marine_body",
+     "required": true,
+     "type": "id"
+    },
+    {
+     "doc": "optional adult male envelope, otherwise adult_body",
+     "name": "male_body",
+     "names": "core:marine_body",
+     "patch": "free",
+     "ref": "core:marine_body",
+     "type": "id"
+    },
+    {
+     "doc": "optional independent juvenile envelope",
+     "name": "juvenile_body",
+     "names": "core:marine_body",
+     "patch": "free",
+     "ref": "core:marine_body",
+     "type": "id"
+    },
+    {
+     "doc": "optional dependent calf envelope",
+     "name": "calf_body",
+     "names": "core:marine_body",
+     "patch": "free",
+     "ref": "core:marine_body",
+     "type": "id"
+    },
+    {
+     "doc": "minimum depth for regional access",
+     "max": 256000,
+     "min": 100,
+     "name": "min_depth_mm",
+     "patch": "free",
+     "required": true,
+     "type": "integer"
+    },
+    {
+     "doc": "normal travel speed",
+     "max": 30000,
+     "min": 30,
+     "name": "cruise_mms",
+     "patch": "free",
+     "required": true,
+     "type": "integer"
+    },
+    {
+     "doc": "speed limit for this species",
+     "max": 30000,
+     "min": 30,
+     "name": "max_mms",
+     "patch": "free",
+     "required": true,
+     "type": "integer"
+    },
+    {
+     "doc": "smallest travelling group",
+     "max": 32,
+     "min": 1,
+     "name": "group_min",
+     "patch": "free",
+     "required": true,
+     "type": "integer"
+    },
+    {
+     "doc": "largest travelling group",
+     "max": 32,
+     "min": 1,
+     "name": "group_max",
+     "patch": "free",
+     "required": true,
+     "type": "integer"
+    }
+   ],
+   "id": "core:marine_species",
+   "levels": {
+    "define": true,
+    "dynamic": false,
+    "list": true,
+    "patch": true,
+    "read": true,
+    "replace": true
+   },
+   "veil": ""
+  },
+  {
    "class": "presentation",
    "closed": false,
    "doc": "A short on-screen notice shown when an event is raised.",
@@ -31878,6 +32094,61 @@
     "young": "core:wolf_pup"
    }
   ],
+  "core:marine_body": [
+   {
+    "above_mm": 630,
+    "below_mm": 500,
+    "half_span_mm": 690,
+    "id": "core:orca.calf",
+    "length_mm": 2400
+   },
+   {
+    "above_mm": 1620,
+    "below_mm": 1220,
+    "half_span_mm": 1640,
+    "id": "core:orca.female",
+    "length_mm": 6100
+   },
+   {
+    "above_mm": 1080,
+    "below_mm": 840,
+    "half_span_mm": 1100,
+    "id": "core:orca.juvenile",
+    "length_mm": 4200
+   },
+   {
+    "above_mm": 2520,
+    "below_mm": 1510,
+    "half_span_mm": 2110,
+    "id": "core:orca.male",
+    "length_mm": 7600
+   }
+  ],
+  "core:marine_habitat": [
+   {
+    "cold_visit_milli": 160,
+    "id": "core:orca.offshore",
+    "mild_visit_milli": 20,
+    "resident_every": 3,
+    "school_bonus_milli": 1000
+   }
+  ],
+  "core:marine_species": [
+   {
+    "adult_body": "core:orca.female",
+    "calf_body": "core:orca.calf",
+    "cruise_mms": 2500,
+    "group_max": 8,
+    "group_min": 3,
+    "habitat": "core:orca.offshore",
+    "id": "core:orca",
+    "juvenile_body": "core:orca.juvenile",
+    "male_body": "core:orca.male",
+    "max_mms": 9000,
+    "min_depth_mm": 12000,
+    "name": "core:marine.orca.name"
+   }
+  ],
   "core:notice_kind": [
    {
     "duration_ms": 4000,
@@ -46224,6 +46495,7 @@
    "core:journal.wrath.description": "A keeper cut down at his mound angers every barrow in the land, and so does a red moon. Angered, the dead send draugr by night against camps with a lit fire, called by no one. The iron bloom in the keeper’s hoard is the answer: smelt it to a bar at the forge, draw the bar into four grave-nails, then either drive the four in at a barrow’s standing stone to calm the dead at once and make that mound sleep for twelve days, or set them with eight stones into a ward-stone that no raid will pass. The weapon the dead was laid with is his: whoever takes it from the chest angers them more, and whoever lays one back in its place undoes it. Breaking a raid and the winter offerings calm them too, and every quiet dawn a little more.",
    "core:journal.wrath.title": "The Wrath of the Dead",
    "core:journal.yarrow.description": "Flat pale clusters above feathery leaves.",
+   "core:marine.orca.name": "Orca",
    "core:notice.time_jumped": "Time passes.",
    "core:piece.archery_butt.description": "Straw rope coiled into a roundel, five rings painted on both sides. Arrows go in whole and come out whole. The middle is worth ten, each ring outwards two fewer.",
    "core:piece.archery_butt.name": "Archery butt",
@@ -47847,6 +48119,7 @@
    "core:journal.wrath.description": "Un guardián abatido junto a su túmulo enfurece a todos los túmulos de la tierra, y también una luna roja. Enfurecidos, los muertos envían draugr de noche contra los campamentos con fuego encendido, sin que nadie los llame. La esponja de hierro del tesoro del guardián es la respuesta: fúndela en una barra en la fragua, estira la barra en cuatro clavos de tumba y luego hinca los cuatro en la piedra de un túmulo para aplacar a los muertos al momento y dormir ese túmulo doce días, o móntalos con ocho piedras en una piedra de guarda que ninguna incursión cruzará. El arma con la que enterraron al muerto es suya: quien se la lleva del cofre los enfurece más, y quien deja una en su sitio lo deshace. Romper una incursión y las ofrendas de invierno también los calman, y cada amanecer tranquilo un poco más.",
    "core:journal.wrath.title": "La ira de los muertos",
    "core:journal.yarrow.description": "Grupos planos de flores claras sobre hojas plumosas.",
+   "core:marine.orca.name": "Orca",
    "core:notice.time_jumped": "Pasa el tiempo.",
    "core:piece.archery_butt.description": "Cuerda de paja enrollada en un disco, con cinco anillos pintados por ambos lados. Las flechas entran y salen enteras. El centro vale diez y cada anillo hacia fuera, dos menos.",
    "core:piece.archery_butt.name": "Blanco de tiro",

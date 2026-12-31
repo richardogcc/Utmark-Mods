@@ -30,6 +30,11 @@ const OUT: Record<string, Both> = {
   season_pct: { en: 'Its pace changes in', es: 'Su ritmo cambia en' },
   reward: { en: 'It is paid with', es: 'Se paga con' },
   wanted: { en: 'It asks for', es: 'Pide' },
+  adult_body: { en: 'Adult', es: 'Adulto' },
+  male_body: { en: 'Male', es: 'Macho' },
+  juvenile_body: { en: 'Juvenile', es: 'Juvenil' },
+  calf_body: { en: 'Calf', es: 'Cría' },
+  habitat: { en: 'Habitat', es: 'Hábitat' },
   arrow: { en: 'It shoots', es: 'Dispara' },
 };
 const STATION: [Both, Both] = [

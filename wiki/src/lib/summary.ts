@@ -52,6 +52,17 @@ function made(l: Lang, e: Entry): string {
         : `A year of ${n(r.year_days)} days, with the sun of a latitude of ${num(l, n(r.latitude_deg))}° and the solstice on day ${n(r.solstice_day)}`;
     case 'core:season':
       return es ? `Una de las estaciones del año. Empieza el día ${n(r.first_day)}` : `One of the seasons of the year. It begins on day ${n(r.first_day)}`;
+    case 'core:marine_body': {
+      const length = num(l, n(r.length_mm) / 1000);
+      const span = num(l, n(r.half_span_mm) * 2 / 1000);
+      return es ? `Perfil de nado de ${length} m de longitud y ${span} m de envergadura`
+        : `Swimming profile ${length} m long with a span of ${span} m`;
+    }
+    case 'core:marine_species': {
+      const depth = num(l, n(r.min_depth_mm) / 1000);
+      return es ? `Viaja en grupos de ${n(r.group_min)} a ${n(r.group_max)} en aguas de al menos ${depth} m de profundidad`
+        : `Travels in groups of ${n(r.group_min)} to ${n(r.group_max)} in water at least ${depth} m deep`;
+    }
     case 'core:fauna':
       return es
         ? `${word(l, r.behaviour) === 'huye' ? 'Un animal que huye' : 'Una criatura que ataca'}, con ${human(l, e.kind, 'health', r.health) ?? ''} de salud. Corre a ${human(l, e.kind, 'run_mms', r.run_mms) ?? ''}`
