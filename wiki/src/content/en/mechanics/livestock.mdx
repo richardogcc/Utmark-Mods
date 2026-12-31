@@ -25,6 +25,17 @@ An animal is kept when it has eaten enough from somebody's hand. From then on it
 
 The `_days` count only days on which the animal was **fed**. `crowd` stops births when there are many of its kind around.
 
+## Wild fruit at dawn
+
+On a `core:livestock` record, `browse` accepts up to eight flora IDs in preference order. This patch makes lingonberries the first choice.
+
+```json
+{"patches":[{"target_kind":"core:livestock","target_id":"core:livestock.hen",
+"operations":[{"op":"set","field":"browse","value":["core:lingonberry","core:wild_strawberry"]}]}]}
+```
+
+Choose `ground` species with `keeps_plant` enabled and positive `density_milli`. An empty list turns browsing off. After regular feeding, up to four hungry animals per dawn look within 1.2 metres and half a metre of height. The server saves the bare plant until regrowth. The player gets no items or gathering credit.
+
 ## What a mod can do
 
 - **Read** the species with <F n="animals.species" /> and the animals within 24 m with <F n="entities.nearby" />; `tended` tells the kept ones from the wild ones.

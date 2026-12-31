@@ -38,6 +38,7 @@ const rules: readonly (readonly [kind: string, path: string, phrase: Phrase])[] 
   ['dish', 'inputs', p('use', 'Ingredient of dishes', 'Ingrediente de platos')],
   ['producer', 'inputs', p('use', 'Raw material of', 'Materia prima de')],
   ['piece', 'cost', p('use', 'Build with it', 'Para construir')],
+  ['livestock', 'browse', p('use', 'Wild fruit eaten by', 'Frutos silvestres que come')],
   ['livestock', 'feed', p('use', 'Feeds', 'Alimenta a')],
   ['bow', 'arrow', p('use', 'Arrow of', 'Flecha de')],
   ['bow', 'other_arrows', p('use', 'Arrow of', 'Flecha de')],

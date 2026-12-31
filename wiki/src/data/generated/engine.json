@@ -7332,6 +7332,14 @@
      "type": "string list"
     },
     {
+     "doc": "wild ground crops in preference order, when no feed is left at dawn",
+     "max": 8,
+     "name": "browse",
+     "names": "core:flora",
+     "patch": "free",
+     "type": "string list"
+    },
+    {
      "default": 3,
      "doc": "feeds from the hand before a wild one is kept",
      "max": 20,
@@ -8315,6 +8323,17 @@
      "patch": "free",
      "ref": "core:festival",
      "type": "id"
+    },
+    {
+     "doc": "store filled when settlements grow this garden recipe, none excludes it from rotation",
+     "name": "yard_crop",
+     "one_of": [
+      "none",
+      "food",
+      "cloth"
+     ],
+     "patch": "free",
+     "type": "string"
     },
     {
      "default": 0,
@@ -18908,6 +18927,33 @@
     "yard": "coast"
    },
    {
+    "id": "core:errand.strawberries",
+    "need": "food",
+    "not_in": [
+     "core:season.var",
+     "core:season.haust",
+     "core:season.vetr"
+    ],
+    "reward": [
+     {
+      "count": 4,
+      "item": "core:smoked_fish"
+     },
+     {
+      "count": 2,
+      "item": "core:salt"
+     }
+    ],
+    "text": "core:errand.strawberries.text",
+    "wanted": [
+     {
+      "count": 8,
+      "item": "core:wild_strawberries"
+     }
+    ],
+    "yard": "coast"
+   },
+   {
     "id": "core:errand.trout",
     "need": "food",
     "not_in": [],
@@ -18952,6 +18998,32 @@
      }
     ],
     "yard": "any"
+   },
+   {
+    "id": "core:errand.yarrow",
+    "need": "cloth",
+    "not_in": [
+     "core:season.var",
+     "core:season.vetr"
+    ],
+    "reward": [
+     {
+      "count": 3,
+      "item": "core:dressing"
+     },
+     {
+      "count": 1,
+      "item": "core:honey"
+     }
+    ],
+    "text": "core:errand.yarrow.text",
+    "wanted": [
+     {
+      "count": 5,
+      "item": "core:yarrow_heads"
+     }
+    ],
+    "yard": "inland"
    }
   ],
   "core:fauna": [
@@ -23891,8 +23963,8 @@
     "density_milli": 30,
     "exposure_max_milli": 1000,
     "exposure_min_milli": -1000,
-    "gather_bonus": "",
-    "gather_bonus_milli": 0,
+    "gather_bonus": "core:flax_seed",
+    "gather_bonus_milli": 350,
     "gather_second": "",
     "gather_second_milli": 0,
     "height_mm": 620,
@@ -27757,8 +27829,8 @@
     "density_milli": 90,
     "exposure_max_milli": 1000,
     "exposure_min_milli": -1000,
-    "gather_bonus": "",
-    "gather_bonus_milli": 0,
+    "gather_bonus": "core:strawberry_runner",
+    "gather_bonus_milli": 250,
     "gather_second": "",
     "gather_second_milli": 0,
     "height_mm": 130,
@@ -29689,6 +29761,20 @@
     "weight_g": 90
    },
    {
+    "category": "misc",
+    "description": "core:item.flax_seed.description",
+    "durability": 0,
+    "fresh_hours": 0,
+    "id": "core:flax_seed",
+    "name": "core:item.flax_seed.name",
+    "stack_max": 32,
+    "tags": [
+     "seed",
+     "plant"
+    ],
+    "weight_g": 5
+   },
+   {
     "category": "material",
     "description": "core:item.fleece.description",
     "durability": 0,
@@ -31103,6 +31189,20 @@
     "weight_g": 95
    },
    {
+    "category": "misc",
+    "description": "core:item.strawberry_runner.description",
+    "durability": 0,
+    "fresh_hours": 0,
+    "id": "core:strawberry_runner",
+    "name": "core:item.strawberry_runner.name",
+    "stack_max": 16,
+    "tags": [
+     "plant",
+     "runner"
+    ],
+    "weight_g": 18
+   },
+   {
     "category": "material",
     "description": "core:item.tallow.description",
     "durability": 0,
@@ -31265,7 +31365,8 @@
     "tags": [
      "food",
      "plant",
-     "berry"
+     "berry",
+     "pollinator_crop"
     ],
     "weight_g": 40
    },
@@ -31429,6 +31530,10 @@
   "core:livestock": [
    {
     "breed_days": 5,
+    "browse": [
+     "core:wild_strawberry",
+     "core:lingonberry"
+    ],
     "crowd": 10,
     "feed": [
      "core:barley"
@@ -38447,7 +38552,8 @@
      "core:season.var": 80,
      "core:season.vetr": 0
     },
-    "water": 0
+    "water": 0,
+    "yard_crop": "food"
    },
    {
     "capacity": 1,
@@ -38672,7 +38778,8 @@
      "core:season.var": 80,
      "core:season.vetr": 0
     },
-    "water": 0
+    "water": 0,
+    "yard_crop": "food"
    },
    {
     "capacity": 1,
@@ -39192,6 +39299,38 @@
      "core:season.vetr": 130
     },
     "water": 0
+   },
+   {
+    "capacity": 1,
+    "id": "core:producer.flax",
+    "inputs": [
+     {
+      "count": 1,
+      "item": "core:flax_seed"
+     }
+    ],
+    "minutes": 2520,
+    "name": "core:producer.flax.name",
+    "order": 31,
+    "outputs": [
+     {
+      "count": 7,
+      "item": "core:fibre"
+     },
+     {
+      "count": 1,
+      "item": "core:flax_seed"
+     }
+    ],
+    "piece": "core:garden_plot",
+    "season_pct": {
+     "core:season.haust": 50,
+     "core:season.sumar": 130,
+     "core:season.var": 95,
+     "core:season.vetr": 0
+    },
+    "water": 0,
+    "yard_crop": "cloth"
    },
    {
     "capacity": 1,
@@ -39724,7 +39863,8 @@
      "core:season.var": 80,
      "core:season.vetr": 0
     },
-    "water": 0
+    "water": 0,
+    "yard_crop": "food"
    },
    {
     "capacity": 1,
@@ -39928,6 +40068,38 @@
     "piece": "core:dairy_vat",
     "season_pct": {},
     "water": 0
+   },
+   {
+    "capacity": 1,
+    "id": "core:producer.strawberry",
+    "inputs": [
+     {
+      "count": 1,
+      "item": "core:strawberry_runner"
+     }
+    ],
+    "minutes": 2880,
+    "name": "core:producer.strawberry.name",
+    "order": 32,
+    "outputs": [
+     {
+      "count": 5,
+      "item": "core:wild_strawberries"
+     },
+     {
+      "count": 1,
+      "item": "core:strawberry_runner"
+     }
+    ],
+    "piece": "core:garden_plot",
+    "season_pct": {
+     "core:season.haust": 35,
+     "core:season.sumar": 125,
+     "core:season.var": 75,
+     "core:season.vetr": 0
+    },
+    "water": 0,
+    "yard_crop": "food"
    },
    {
     "capacity": 1,
@@ -40151,7 +40323,8 @@
      "core:season.var": 80,
      "core:season.vetr": 0
     },
-    "water": 0
+    "water": 0,
+    "yard_crop": "food"
    },
    {
     "capacity": 1,
@@ -43221,7 +43394,8 @@
     "prized": [
      "core:log",
      "core:charcoal",
-     "core:barley"
+     "core:barley",
+     "core:wild_strawberries"
     ],
     "squall": "shower",
     "squall_milli": 150,
@@ -43326,7 +43500,8 @@
     "prized": [
      "core:honey",
      "core:fur",
-     "core:resin"
+     "core:resin",
+     "core:yarrow_heads"
     ],
     "squall": "shower",
     "squall_milli": 40,
@@ -43371,7 +43546,8 @@
     "prized": [
      "core:barley_flour",
      "core:fur",
-     "core:mead"
+     "core:mead",
+     "core:dried_berries"
     ],
     "squall": "blizzard",
     "squall_milli": 150,
@@ -43473,7 +43649,8 @@
     "prized": [
      "core:stone",
      "core:charcoal",
-     "core:wool_cloth"
+     "core:wool_cloth",
+     "core:blue_dye"
     ],
     "squall": "none",
     "squall_milli": 0,
@@ -43720,6 +43897,18 @@
    },
    {
     "cargo": 0,
+    "count": 2,
+    "id": "core:ware.blue_dye",
+    "item": "core:blue_dye",
+    "load": 0,
+    "load_price": 0,
+    "made": "none",
+    "need": "cloth",
+    "price": 0,
+    "silver": 1
+   },
+   {
+    "cargo": 0,
     "count": 8,
     "id": "core:ware.carrot",
     "item": "core:carrot",
@@ -43775,6 +43964,18 @@
     "load_price": 0,
     "made": "none",
     "need": "cloth",
+    "price": 0,
+    "silver": 1
+   },
+   {
+    "cargo": 0,
+    "count": 5,
+    "id": "core:ware.dried_berries",
+    "item": "core:dried_berries",
+    "load": 0,
+    "load_price": 0,
+    "made": "inland",
+    "need": "food",
     "price": 0,
     "silver": 1
    },
@@ -44103,6 +44304,18 @@
     "silver": 1
    },
    {
+    "cargo": 0,
+    "count": 10,
+    "id": "core:ware.wild_strawberries",
+    "item": "core:wild_strawberries",
+    "load": 0,
+    "load_price": 0,
+    "made": "inland",
+    "need": "food",
+    "price": 0,
+    "silver": 1
+   },
+   {
     "cargo": 1,
     "count": 2,
     "id": "core:ware.wool_cloth",
@@ -44112,6 +44325,18 @@
     "made": "inland",
     "need": "cloth",
     "price": 5,
+    "silver": 1
+   },
+   {
+    "cargo": 0,
+    "count": 6,
+    "id": "core:ware.yarrow",
+    "item": "core:yarrow_heads",
+    "load": 0,
+    "load_price": 0,
+    "made": "inland",
+    "need": "cloth",
+    "price": 0,
     "silver": 1
    }
   ],
@@ -44865,7 +45090,7 @@
    "core:effect.midsummer_cheer.name": "Midsummer cheer",
    "core:effect.monolith_stealth.description": "The carved stone hides you: animals neither see nor hear you. Striking one breaks the blessing.",
    "core:effect.monolith_stealth.name": "Stone-blessed",
-   "core:effect.queasy.description": "Unboiled water or raw meat: the belly turns and breath comes short for a while.",
+   "core:effect.queasy.description": "Unboiled water, raw meat or fly agaric can turn your stomach. You have less stamina and recover it more slowly.",
    "core:effect.queasy.name": "Queasy",
    "core:effect.rested.description": "You slept the night under a roof. Breath comes back sooner and wounds mend slowly. A fire, a seat, a chest, a workbench, a torch and a table near the bed each make it last longer.",
    "core:effect.rested.name": "Rested",
@@ -44903,8 +45128,10 @@
    "core:errand.pots.text": "The pot is thin these days. Have you found mushrooms in the woods?",
    "core:errand.rivets.text": "The ship lies open for want of rivets. Two bars of iron and she would float.",
    "core:errand.smoke.text": "The catch is good, but the smokehouse is cold. Bring us charcoal.",
+   "core:errand.strawberries.text": "The crew will be home by dusk. Bring wild strawberries for the children to share with them.",
    "core:errand.trout.text": "My mother asks for trout, as when she was a girl. I cannot leave the yard.",
    "core:errand.wall.text": "The sheep have pushed the wall down again. Bring us stones and it will stand by night.",
+   "core:errand.yarrow.text": "We have linen for dressings. Can you gather yarrow heads before the frost?",
    "core:fauna.chick.name": "Chick",
    "core:fauna.draugr.name": "Draugr",
    "core:fauna.great_boar.name": "The battle boar",
@@ -45367,6 +45594,8 @@
    "core:item.fishing_rod.name": "Fishing rod",
    "core:item.flatbread.description": "Thin barley cakes baked by the embers, scorched in spots. Keeps well on a journey.",
    "core:item.flatbread.name": "Flatbread",
+   "core:item.flax_seed.description": "Gather from flowering wild flax. Sow in a garden plot for fibre and fresh seed.",
+   "core:item.flax_seed.name": "Flax seed",
    "core:item.fleece.description": "Raw wool from a short-tailed sheep.",
    "core:item.fleece.name": "Fleece",
    "core:item.flint.description": "Strikes sparks from steel and takes a keen edge. Found now and then among loose stones, and inside rocks broken with a maul.",
@@ -45551,6 +45780,8 @@
    "core:item.stone_maul.name": "Stone maul",
    "core:item.strawberry_jam.description": "Wild strawberries simmered in honey. Keeps for three weeks.",
    "core:item.strawberry_jam.name": "Wild strawberry jam",
+   "core:item.strawberry_runner.description": "A rooted shoot from a wild strawberry plant. Set it in a garden plot. A nearby hive can improve the harvest.",
+   "core:item.strawberry_runner.name": "Strawberry runner",
    "core:item.tallow.description": "White fat rendered out of meat. It burns in a soapstone lamp.",
    "core:item.tallow.name": "Tallow",
    "core:item.tar.description": "Black pine tar. A coat of it keeps a hull from half of what the sea and the rocks would do to it, and a dip makes good torches.",
@@ -45904,6 +46135,7 @@
    "core:producer.dried_berries.name": "Dried berries",
    "core:producer.dried_fish.name": "Stockfish",
    "core:producer.dried_meat.name": "Dried meat",
+   "core:producer.flax.name": "Flax",
    "core:producer.grave_nail.name": "Grave-nails",
    "core:producer.hare.name": "Hare",
    "core:producer.home_land.name": "Leave porridge for the land-spirits",
@@ -45925,6 +46157,7 @@
    "core:producer.relic_thor.name": "Give Thor back his hammer",
    "core:producer.sigrblot_offering.name": "Sigrblót offering",
    "core:producer.skyr.name": "Skyr",
+   "core:producer.strawberry.name": "Strawberries",
    "core:producer.tar.name": "Tar burn",
    "core:producer.thing_offering.name": "Midsummer offering",
    "core:producer.trap.name": "Fish trap",
@@ -46468,7 +46701,7 @@
    "core:effect.midsummer_cheer.name": "Alegría de Miðsumar",
    "core:effect.monolith_stealth.description": "La piedra tallada te oculta: los animales no te ven ni te oyen. Golpear a uno rompe la bendición.",
    "core:effect.monolith_stealth.name": "Bendición de la piedra",
-   "core:effect.queasy.description": "Agua sin hervir o carne cruda: el estómago se revuelve y falta el aliento durante un rato.",
+   "core:effect.queasy.description": "El agua sin hervir, la carne cruda o la amanita roja pueden revolverte el estómago. Tienes menos aguante y lo recuperas más despacio.",
    "core:effect.queasy.name": "Revuelto",
    "core:effect.rested.description": "Has dormido la noche bajo techo. El aliento vuelve antes y las heridas sanan poco a poco. Un fuego, un asiento, un arcón, un banco de trabajo, una antorcha y una mesa cerca de la cama lo alargan cada uno.",
    "core:effect.rested.name": "Descansado",
@@ -46506,8 +46739,10 @@
    "core:errand.pots.text": "El caldo anda aguado estos días. ¿Has encontrado setas en el bosque?",
    "core:errand.rivets.text": "El barco está abierto por falta de remaches. Con dos barras de hierro volvería a flotar.",
    "core:errand.smoke.text": "La pesca es buena, pero el ahumadero está frío. Tráenos carbón.",
+   "core:errand.strawberries.text": "La tripulación vuelve al anochecer. Trae fresas silvestres para que los niños las compartan con los marineros.",
    "core:errand.trout.text": "Mi madre pide trucha, como cuando era niña. Yo no puedo dejar el corral.",
    "core:errand.wall.text": "Las ovejas han vuelto a tirar el muro. Tráenos piedras y esta noche estará en pie.",
+   "core:errand.yarrow.text": "Tenemos lino para las vendas. ¿Puedes recoger flores de milenrama antes de las heladas?",
    "core:fauna.chick.name": "Pollito",
    "core:fauna.draugr.name": "Draugr",
    "core:fauna.great_boar.name": "El jabalí de batalla",
@@ -46970,6 +47205,8 @@
    "core:item.fishing_rod.name": "Caña de pescar",
    "core:item.flatbread.description": "Tortas finas de cebada cocidas junto a las brasas, tostadas a manchas. Aguantan bien en un viaje.",
    "core:item.flatbread.name": "Pan plano",
+   "core:item.flax_seed.description": "Puedes encontrarlas al recoger lino silvestre en flor. Siémbralas en el huerto para obtener fibra y nuevas semillas.",
+   "core:item.flax_seed.name": "Semillas de lino",
    "core:item.fleece.description": "Lana cruda de oveja de cola corta.",
    "core:item.fleece.name": "Vellón",
    "core:item.flint.description": "Saca chispas contra el acero y da un buen filo. Aparece a veces entre las piedras sueltas y dentro de las rocas que se rompen con un mazo.",
@@ -47154,6 +47391,8 @@
    "core:item.stone_maul.name": "Mazo de piedra",
    "core:item.strawberry_jam.description": "Fresas silvestres cocidas con miel. Aguanta tres semanas.",
    "core:item.strawberry_jam.name": "Mermelada de fresas silvestres",
+   "core:item.strawberry_runner.description": "Un brote con raíces de una fresa silvestre. Trasplántalo al huerto. Una colmena cercana puede mejorar la cosecha.",
+   "core:item.strawberry_runner.name": "Estolón de fresa",
    "core:item.tallow.description": "Grasa blanca derretida de la carne. Arde en una lámpara de esteatita.",
    "core:item.tallow.name": "Sebo",
    "core:item.tar.description": "Alquitrán negro de pino. Una mano le ahorra al casco la mitad del daño del mar y las rocas, y con un poco se hacen buenas antorchas.",
@@ -47507,6 +47746,7 @@
    "core:producer.dried_berries.name": "Bayas secas",
    "core:producer.dried_fish.name": "Pescado seco",
    "core:producer.dried_meat.name": "Carne seca",
+   "core:producer.flax.name": "Lino",
    "core:producer.grave_nail.name": "Clavos de tumba",
    "core:producer.hare.name": "Liebre",
    "core:producer.home_land.name": "Dejar gachas a los espíritus de la tierra",
@@ -47528,6 +47768,7 @@
    "core:producer.relic_thor.name": "Devolver a Thor su martillo",
    "core:producer.sigrblot_offering.name": "Ofrenda de Sigrblót",
    "core:producer.skyr.name": "Skyr",
+   "core:producer.strawberry.name": "Fresas",
    "core:producer.tar.name": "Hornada de alquitrán",
    "core:producer.thing_offering.name": "Ofrenda de Miðsumar",
    "core:producer.trap.name": "Nasa de mimbre",

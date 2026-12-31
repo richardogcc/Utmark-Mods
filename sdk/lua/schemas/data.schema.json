@@ -2624,6 +2624,14 @@
                   "maxItems": 8,
                   "description": "items it eats"
                },
+               "browse": {
+                  "type": "array",
+                  "items": {
+                     "type": "string"
+                  },
+                  "maxItems": 8,
+                  "description": "wild ground crops in preference order, when no feed is left at dawn"
+               },
                "tame_feeds": {
                   "type": "integer",
                   "minimum": 1,
@@ -3341,6 +3349,15 @@
                   "type": "string",
                   "pattern": "^[a-z0-9_]+:[a-z0-9_.]+$",
                   "description": "only accepts offerings while this festival is open. The id of a core:festival"
+               },
+               "yard_crop": {
+                  "type": "string",
+                  "enum": [
+                     "none",
+                     "food",
+                     "cloth"
+                  ],
+                  "description": "store filled when settlements grow this garden recipe, none excludes it from rotation"
                },
                "order": {
                   "type": "integer",

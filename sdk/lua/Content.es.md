@@ -184,3 +184,45 @@ dice cuántas definiciones de cada tipo aporta uno.
     utmark-mod content referenced_by core:item core:raw_meat
     utmark-mod content find core:item --query '{"where":{"tags":{"has":"meat"}},"fields":["weight_g"],"sort":"weight_g"}'
     utmark-mod content coverage
+
+## Siembra y polinización
+
+Para obtener semillas en verano, indica el objeto en
+`core:flora.gather_bonus` y pon `gather_bonus_milli` en 350 para que
+el 35 % de las plantas dé semillas. Activa `keeps_plant` y usa
+`season_times` para anular la cosecha principal fuera del verano.
+Sin cosecha, la planta que sigue en pie tampoco da el objeto adicional.
+Crea una receta de huerto que consuma una semilla. En `outputs` pon
+primero el alimento y después una semilla de repuesto. Por ejemplo,
+la receta de fresas consume un `core:strawberry_runner` y devuelve
+cinco `core:wild_strawberries` y un estolón.
+
+Añade `pollinator_crop` a las etiquetas del primer producto para obtener
+una unidad más al cosechar a 12 metros o menos de una colmena en
+horizontal. El cultivo debe estar maduro y el ritmo de crecimiento
+del día debe ser positivo. Tener varias colmenas da la misma bonificación
+que tener una. Los productos secundarios conservan su cantidad.
+
+## Animales domésticos y frutos silvestres
+
+La lista opcional `browse` de `core:livestock` admite hasta ocho
+identificadores de flora por orden de preferencia. Por ejemplo, en
+`core:livestock.hen` puedes poner
+`["core:wild_strawberry", "core:lingonberry"]`. Elige plantas de tipo
+`ground` con `density_milli` positiva y `keeps_plant` activo. Una lista
+vacía desactiva la búsqueda. Cada amanecer, hasta cuatro animales que
+siguen hambrientos tras la alimentación habitual se turnan para buscar
+frutos maduros a 1,2 m o menos. La planta tarda en volver a dar fruto.
+Nadie recibe objetos ni progreso de recolección. Todos los jugadores
+necesitan el mismo paquete.
+
+## Huertos de los asentamientos
+
+En una receta de huerto de `core:producer`, asigna a `yard_crop` el valor
+`food` o `cloth` para incluirla en la rotación de los asentamientos.
+Por ejemplo, el lino abastece la reserva de tejidos. Usa `none` para
+excluir una receta derivada. Elige un bancal con ingredientes de siembra
+que no requiera agua, festividades ni tiradas de azar. La rotación sigue
+el identificador de receta, el bancal y el día. Se omiten los cultivos
+que dejarían de crecer antes de la cosecha. Sembrar cuesta una unidad
+de alimento.

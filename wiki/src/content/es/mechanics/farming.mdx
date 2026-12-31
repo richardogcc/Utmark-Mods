@@ -31,6 +31,12 @@ minutos de juego = minutes / 36 × 100 / season_pct
 
 `season_pct` es el ritmo de cada estación en tanto por ciento, y una estación que no se nombra vale 100. Un cultivo que pasa de una estación a otra cambia de ritmo por el camino.
 
+## Rotación en los asentamientos
+
+En una receta de bancal de `core:producer`, usa `yard_crop` con el valor `food` para la despensa o `cloth` para la reserva de tejidos. Las recetas necesitan ingredientes de siembra y deben funcionar sin agua, festividades ni tiradas de azar. Al derivar una receta puedes excluirla de la rotación con `none`.
+
+El servidor selecciona según el identificador de receta, el bancal y el día. Descarta los cultivos que se pararían antes de madurar. Sembrar cuesta una unidad de alimento. Si el primer producto lleva la etiqueta `pollinator_crop`, una colmena a 12 metros o menos añade una unidad a la cosecha durante la época de crecimiento.
+
 ## Qué puede hacer un mod
 
 - **Consultar** cualquier producción con <F n="farming.definition" /> y el estado de un bancal real con <F n="entities.nearby" />, donde `ready` y `rate_pct` dicen cómo va.

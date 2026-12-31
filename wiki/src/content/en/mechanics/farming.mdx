@@ -31,6 +31,12 @@ minutes at the table = minutes / 36 × 100 / season_pct
 
 `season_pct` is the pace of each season in per cent, and a season that is not named is worth 100. A crop that crosses two seasons changes pace on the way.
 
+## Settlement crop rotation
+
+On a `core:producer` garden recipe, set `yard_crop` to `food` for the larder or `cloth` for the cloth store. Recipes need sowing inputs and must work without water, festival or chance requirements. Set a derived recipe to `none` to exclude it from the rotation.
+
+The server selects by recipe ID, bed and day. It skips crops that would pause before ripening. Sowing costs one food unit. If the first output has the `pollinator_crop` tag, a hive within 12 metres adds one unit at harvest during the growing season.
+
 ## What a mod can do
 
 - **Read** any producer with <F n="farming.definition" /> and the state of a real bed with <F n="entities.nearby" />, where `ready` and `rate_pct` say how it goes.

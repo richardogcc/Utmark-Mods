@@ -2870,6 +2870,10 @@
    "en": "[{key:interact}] Open {name}",
    "es": "[{key:interact}] Abrir {name}"
   },
+  "play.hive_bonus": {
+   "en": "Pollination from a nearby hive (+1)",
+   "es": "Polinización de una colmena cercana (+1)"
+  },
   "play.horn.call": {
    "en": "Somebody blows a horn: the compass shows where",
    "es": "Alguien toca un cuerno: la brújula muestra dónde"

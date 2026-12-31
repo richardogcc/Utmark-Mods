@@ -55,6 +55,14 @@
   "en": "An axe",
   "es": "Un hacha"
  },
+ "core:errand.strawberries": {
+  "en": "Wild strawberries for the returning crew",
+  "es": "Fresas silvestres para la tripulación"
+ },
+ "core:errand.yarrow": {
+  "en": "Yarrow for dressings",
+  "es": "Milenrama para vendas"
+ },
  "core:errand.berries": {
   "en": "Berries",
   "es": "Bayas"

@@ -178,3 +178,39 @@ only counts.
     utmark-mod content referenced_by core:item core:raw_meat
     utmark-mod content find core:item --query '{"where":{"tags":{"has":"meat"}},"fields":["weight_g"],"sort":"weight_g"}'
     utmark-mod content coverage
+
+## Planting stock and pollination
+
+For a summer-only source, set `core:flora.gather_bonus` to your seed
+item and `gather_bonus_milli` to 350 for a 35% chance per plant site.
+Set `keeps_plant` and use `season_times` to suppress the primary yield
+outside summer. A bearing plant with no primary crop gives no bonus.
+Use a garden producer with one seed as input, edible produce first
+in `outputs` and one replacement seed second. For example, the core
+strawberry recipe takes one `core:strawberry_runner` and gives five
+`core:wild_strawberries` and a runner.
+
+Include `pollinator_crop` in the primary item's tags for one extra unit
+when collected within 12 horizontal metres of a hive. The crop must
+be ready and its growth rate today must be positive. Multiple hives
+give the same bonus as one. Secondary outputs stay unchanged.
+
+## Kept animals and wild fruit
+
+The optional `browse` list on `core:livestock` takes up to eight flora
+IDs in order of preference. For instance, set it to
+`["core:wild_strawberry", "core:lingonberry"]` on `core:livestock.hen`.
+Choose ground plants with positive `density_milli` and `keeps_plant`.
+An empty list disables browsing. At dawn up to four hungry animals take
+turns looking within 1.2 m after normal feeding. A ripe plant loses
+its crop until regrowth. Nobody receives items or gathering credit.
+This changes gameplay and all participants need the same pack.
+
+## Settlement gardens
+
+Set `yard_crop` on a `core:producer` garden recipe to `food` or `cloth`
+to include it in settlement planting. For example, core flax supplies
+cloth. Use `none` to exclude a derived recipe. Choose a garden piece
+with sowing inputs and no water, festival or chance requirement.
+Settlements rotate by recipe ID, bed and day. They skip crops that
+would stop growing before the harvest. Sowing costs one food unit.

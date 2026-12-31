@@ -25,6 +25,17 @@ Un animal pasa a ser de la casa cuando ha comido bastante de la mano de alguien.
 
 Los campos `_days` cuentan solo los días en que el animal **comió**. `crowd` frena los nacimientos cuando hay muchos de su clase alrededor.
 
+## Frutos silvestres al amanecer
+
+En un registro de `core:livestock`, `browse` admite hasta ocho identificadores de flora en orden de preferencia. Por ejemplo, este parche da prioridad al arándano rojo.
+
+```json
+{"patches":[{"target_kind":"core:livestock","target_id":"core:livestock.hen",
+"operations":[{"op":"set","field":"browse","value":["core:lingonberry","core:wild_strawberry"]}]}]}
+```
+
+Elige especies de tipo `ground` con `keeps_plant` activo y `density_milli` positiva. La lista vacía desactiva la búsqueda. Tras la alimentación normal, hasta cuatro animales hambrientos por amanecer buscan a 1,2 metros o menos y con un desnivel máximo de medio metro. El servidor guarda la planta sin fruto hasta que vuelva a producir. El jugador no recibe objetos ni progreso de recolección.
+
 ## Qué puede hacer un mod
 
 - **Consultar** la especie con <F n="animals.species" /> y los animales a menos de 24 m con <F n="entities.nearby" />; `tended` distingue los criados de los salvajes.

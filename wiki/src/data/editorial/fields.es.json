@@ -269,6 +269,7 @@
   "spoils_to": "el objeto en que se convierte cuando pasan fresh_hours"
  },
  "livestock": {
+  "browse": "Hasta ocho especies de flora por orden de preferencia. Al amanecer los animales hambrientos buscan frutos maduros cerca.",
   "species": "el animal adulto",
   "young": "su cría (si falta, no se reproduce)",
   "feed": "lo que come",
@@ -434,6 +435,7 @@
   "comfort": "qué aporta a la comodidad de una casa cerca de una cama"
  },
  "producer": {
+  "yard_crop": "Reserva que abastece el cultivo en el asentamiento. Usa food para alimento, cloth para tejidos y none para excluirlo de la rotación.",
   "name": "el nombre de lo que hace",
   "piece": "la pieza de construcción que lo hace",
   "inputs": "[{item, count}] que se ponen en cada tanda. Si falta, funciona sola",
