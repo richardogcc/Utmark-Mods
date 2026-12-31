@@ -52,6 +52,47 @@ end
 local names = c.references("core:food", "core:food.raw_meat")   -- the item and the effect
 ```
 
+## Ground colonies
+
+```lua
+local c = utmark.content
+local plant = c.get("core:flora", "core:chanterelle")
+if plant then
+  local look = c.get("core:plant_look", plant.look)
+  local hosts = c.references("core:flora", plant.id, { kind = "core:flora" })
+end
+```
+
+A pack can set `density_milli` to 0 and `colony_per_cell_milli` to 500 for one attempt every two 16 m
+cells on average at normal density. Choose `colony_size_min` and `colony_size_max` from 1 to 24 and
+`colony_spread_mm` from 50 to 3500. `colony_near` accepts flora ids or a category such as `tree`.
+Only ids appear as links. Use `colony_on_host` for growth that disappears with the host. The server
+checks gathering, season and regrowth. The lookup describes a species, not live locations.
+
+## Banks and floating plants
+
+For a bank colony, use `shore_wetness_min` (0–15). This is contact with inland water.
+Compare `core:common_reed` (`flower = "panicle"`) and `core:cattail` (`fruit = "spadix"`).
+
+For floating leaves, declare a `core:plant_look` with `habit = "floating"` and give its
+namespaced id to the species in `look`. Start with `core:water_lily`. Use a small ground
+species, zero `density_milli`, zero `colony_per_cell_milli` and no harvest, strike or regrowth.
+The client places up to six patches per 16 m cell on shallow still lakes. Allow gravel among
+the materials. Altitude applies to the water surface. The entire patch must fit on water of
+the same level. Keep `radius_mm × scale_max_milli / 1000` below 3000 mm to fit the bed sampler.
+Ice, moving water or an edit can hide a patch. Its local leaves have no saved or pickable id.
+
+```lua
+local c = utmark.content
+local lily = c.get("core:flora", "core:water_lily")
+if lily then
+  local shape = c.get("core:plant_look", lily.look)
+  if shape and shape.habit == "floating" then
+    local seasons = shape.flower_in
+  end
+end
+```
+
 ## Lists come in pages
 
 Nothing gives a whole kind at once. A page is `{ rows, total, next }`; pass `next` as `cursor` for the following one. A page

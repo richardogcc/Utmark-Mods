@@ -693,7 +693,7 @@
   "partner_clip": "con together: la animación de quien acepta, en el mismo archivo e igual de larga (sin ella: la misma)"
  },
  "plant_look": {
-  "habit": "Porte de la planta. mat forma una mata baja, bush un arbusto, cane una vara arqueada, herb tallos erguidos, rosette una roseta, creeper estolones y tuft una macolla. Usa cap para hongos, litter para restos del suelo y cushion para cojines de musgo o líquenes.",
+  "habit": "Porte de la planta. mat forma una mata baja, bush un arbusto, cane una vara arqueada, herb tallos erguidos, rosette una roseta, creeper estolones y tuft una macolla. Usa cap para hongos, litter para restos del suelo y cushion para cojines de musgo o líquenes. Usa floating para las hojas de nenúfar en lagos tranquilos.",
   "variants": "cuántas formas distintas se construyen",
   "stems": "tallos, cañas o varas de una planta crecida",
   "patch": "cuántas plantas crecen juntas donde sale la especie: una mancha, como vienen las matas bajas y las flores de pradera",
@@ -710,7 +710,7 @@
   "leaf_colour_2": "un segundo tono, mezclado hoja a hoja (sin él: el mismo)",
   "autumn_colour": "las hojas en `autumn_in` (sin él: no cambia en otoño)",
   "autumn_in": "estaciones del color de otoño",
-  "flower": "open: pétalos alrededor de un centro; bell: una campana que cuelga; tube: un tubo estrecho con la boca abierta; spike: florecillas pegadas al tallo; raceme: florecillas con rabillo a lo largo del tallo; umbel: un ramo plano sobre radios; hanging: una flor abierta que cuelga; head: un disco con muchos radios estrechos",
+  "flower": "open: pétalos alrededor de un centro; bell: una campana que cuelga; tube: un tubo estrecho con la boca abierta; spike: florecillas pegadas al tallo; raceme: florecillas con rabillo a lo largo del tallo; umbel: un ramo plano sobre radios; hanging: una flor abierta que cuelga; head: un disco con muchos radios estrechos. Con panicle, el carrizo forma un penacho de ramas finas.",
   "flowers": "flores o ramos de flores vistos de cerca",
   "petals": "pétalos o radios de una flor; florecillas de una espiga, un racimo o una umbela",
   "flower_cup": "0, los pétalos quedan planos; 1, se cierran en una bola",
@@ -718,7 +718,7 @@
   "flower_colour": "#rrggbb",
   "flower_centre": "#rrggbb",
   "flower_in": "estaciones en las que florece",
-  "fruit": "berry: bayas redondas sueltas; cluster: racimos; aggregate: una baya de muchas cuentas; hip: un fruto ovalado con corona; pod: una cápsula seca; cotton: un penacho blanco; seedhead: una bola de semillas con vilano",
+  "fruit": "berry: bayas redondas sueltas; cluster: racimos; aggregate: una baya de muchas cuentas; hip: un fruto ovalado con corona; pod: una cápsula seca; cotton: un penacho blanco; seedhead: una bola de semillas con vilano. Usa spadix para la espiga cilíndrica de la espadaña.",
   "fruits": "frutos o racimos vistos de cerca",
   "fruit_size_mm": "ancho de un fruto",
   "fruit_colour": "#rrggbb",

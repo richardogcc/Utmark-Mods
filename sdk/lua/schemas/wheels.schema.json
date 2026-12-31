@@ -1,0 +1,256 @@
+{
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+      "schema",
+      "wheels"
+   ],
+   "properties": {
+      "schema": {
+         "const": 1
+      },
+      "wheels": {
+         "type": "array",
+         "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+               "id": {
+                  "type": "string"
+               },
+               "name": {},
+               "icon": {
+                  "examples": [
+                     "none",
+                     "health",
+                     "stamina",
+                     "hunger",
+                     "thirst",
+                     "warmth",
+                     "cold",
+                     "sun",
+                     "moon",
+                     "time",
+                     "stealth",
+                     "combat",
+                     "building",
+                     "fishing",
+                     "strength",
+                     "runes",
+                     "wave",
+                     "point",
+                     "nod",
+                     "shake",
+                     "sit",
+                     "stretch",
+                     "dance",
+                     "lyre",
+                     "orders",
+                     "map",
+                     "journal",
+                     "skills",
+                     "progress",
+                     "gathering",
+                     "cooking",
+                     "crafting",
+                     "woodcutting",
+                     "mining",
+                     "hunting",
+                     "archery",
+                     "running",
+                     "balance",
+                     "tracks",
+                     "star",
+                     "diamond",
+                     "fish",
+                     "leaf",
+                     "news",
+                     "close",
+                     "search",
+                     "eye",
+                     "achievements"
+                  ]
+               },
+               "key": {},
+               "open": {
+                  "enum": [
+                     "press",
+                     "hold"
+                  ]
+               },
+               "confirm": {},
+               "style": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                     "inner": {},
+                     "outer": {},
+                     "gap": {},
+                     "turn": {},
+                     "dead": {},
+                     "per_ring": {},
+                     "rings": {},
+                     "labels": {},
+                     "numbers": {}
+                  }
+               },
+               "pages": {
+                  "type": "array",
+                  "items": {
+                     "type": "object",
+                     "additionalProperties": false,
+                     "properties": {
+                        "name": {},
+                        "sectors": {
+                           "type": "array",
+                           "items": {
+                              "type": "object",
+                              "additionalProperties": false,
+                              "properties": {
+                                 "action": {},
+                                 "wheel": {},
+                                 "from": {},
+                                 "name": {},
+                                 "icon": {
+                                    "examples": [
+                                       "none",
+                                       "health",
+                                       "stamina",
+                                       "hunger",
+                                       "thirst",
+                                       "warmth",
+                                       "cold",
+                                       "sun",
+                                       "moon",
+                                       "time",
+                                       "stealth",
+                                       "combat",
+                                       "building",
+                                       "fishing",
+                                       "strength",
+                                       "runes",
+                                       "wave",
+                                       "point",
+                                       "nod",
+                                       "shake",
+                                       "sit",
+                                       "stretch",
+                                       "dance",
+                                       "lyre",
+                                       "orders",
+                                       "map",
+                                       "journal",
+                                       "skills",
+                                       "progress",
+                                       "gathering",
+                                       "cooking",
+                                       "crafting",
+                                       "woodcutting",
+                                       "mining",
+                                       "hunting",
+                                       "archery",
+                                       "running",
+                                       "balance",
+                                       "tracks",
+                                       "star",
+                                       "diamond",
+                                       "fish",
+                                       "leaf",
+                                       "news",
+                                       "close",
+                                       "search",
+                                       "eye",
+                                       "achievements"
+                                    ]
+                                 }
+                              }
+                           }
+                        }
+                     }
+                  }
+               },
+               "add": {
+                  "type": "array",
+                  "items": {
+                     "type": "object",
+                     "additionalProperties": false,
+                     "properties": {
+                        "name": {},
+                        "sectors": {
+                           "type": "array",
+                           "items": {
+                              "type": "object",
+                              "additionalProperties": false,
+                              "properties": {
+                                 "action": {},
+                                 "wheel": {},
+                                 "from": {},
+                                 "name": {},
+                                 "icon": {
+                                    "examples": [
+                                       "none",
+                                       "health",
+                                       "stamina",
+                                       "hunger",
+                                       "thirst",
+                                       "warmth",
+                                       "cold",
+                                       "sun",
+                                       "moon",
+                                       "time",
+                                       "stealth",
+                                       "combat",
+                                       "building",
+                                       "fishing",
+                                       "strength",
+                                       "runes",
+                                       "wave",
+                                       "point",
+                                       "nod",
+                                       "shake",
+                                       "sit",
+                                       "stretch",
+                                       "dance",
+                                       "lyre",
+                                       "orders",
+                                       "map",
+                                       "journal",
+                                       "skills",
+                                       "progress",
+                                       "gathering",
+                                       "cooking",
+                                       "crafting",
+                                       "woodcutting",
+                                       "mining",
+                                       "hunting",
+                                       "archery",
+                                       "running",
+                                       "balance",
+                                       "tracks",
+                                       "star",
+                                       "diamond",
+                                       "fish",
+                                       "leaf",
+                                       "news",
+                                       "close",
+                                       "search",
+                                       "eye",
+                                       "achievements"
+                                    ]
+                                 }
+                              }
+                           }
+                        }
+                     }
+                  }
+               }
+            },
+            "required": [
+               "id"
+            ]
+         }
+      }
+   },
+   "$schema": "https://json-schema.org/draft/2020-12/schema",
+   "title": "ui/wheels.json in a mod of Utmark"
+}

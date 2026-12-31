@@ -1922,6 +1922,10 @@
                   "maximum": 1000,
                   "description": "days until a gathered one is back; 0 = never"
                },
+               "keeps_plant": {
+                  "type": "boolean",
+                  "description": "picking takes what it bears and leaves the plant, bare until it regrows; needs regrow_days"
+               },
                "stands_in": {
                   "type": "array",
                   "items": {
@@ -1933,8 +1937,103 @@
                "overlay": {
                   "type": "integer",
                   "minimum": 0,
-                  "maximum": 2,
-                  "description": "1: legacy overlay roll; 2: separate roll for still-vacant small slots"
+                  "maximum": 3,
+                  "description": "1: legacy overlay roll; 2: separate roll for still-vacant small slots; 3: a roll of its own for slots nothing else took, where new species go"
+               },
+               "wave": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 100000,
+                  "description": "overlay 3: lower rolls first; a species added later takes a higher number"
+               },
+               "canopy_min_milli": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 1000,
+                  "description": "a colony: least cover of tree crowns over it, in a thousand"
+               },
+               "canopy_max_milli": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 1000,
+                  "description": "a colony: most cover of tree crowns over it; 0 = open ground only"
+               },
+               "exposure_min_milli": {
+                  "type": "integer",
+                  "minimum": -1000,
+                  "maximum": 1000,
+                  "description": "-1000 sheltered hollow .. 1000 wind-scoured crest"
+               },
+               "exposure_max_milli": {
+                  "type": "integer",
+                  "minimum": -1000,
+                  "maximum": 1000
+               },
+               "warmth_min_milli": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 1000,
+                  "description": "the climate: 0 frigid .. 1000 mild"
+               },
+               "warmth_max_milli": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 1000
+               },
+               "damp_min_milli": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 1000,
+                  "description": "the climate: 0 dry .. 1000 wet"
+               },
+               "damp_max_milli": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 1000
+               },
+               "biomes": {
+                  "description": "{biome: weight in a thousand, 0 .. 3000}; one not named counts 1000; empty = the engine's table"
+               },
+               "colony_per_cell_milli": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 8000,
+                  "description": "colonies tried per 16 m cell, in a thousand; 0 = it grows in none"
+               },
+               "colony_size_min": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 24,
+                  "description": "plants in a colony, at least"
+               },
+               "colony_size_max": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 24
+               },
+               "colony_spread_mm": {
+                  "type": "integer",
+                  "minimum": 50,
+                  "maximum": 3500,
+                  "description": "how far from its heart a colony reaches"
+               },
+               "colony_near": {
+                  "type": "array",
+                  "items": {
+                     "type": "string"
+                  },
+                  "maxItems": 8,
+                  "description": "what a colony stands by: core:flora ids, or the kinds tree, shrub, rock, driftwood"
+               },
+               "colony_near_mm": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 8000,
+                  "description": "how near to it"
+               },
+               "colony_on_host": {
+                  "type": "boolean",
+                  "description": "it grows on what it stands by and goes when that goes; needs colony_near"
                },
                "look": {
                   "type": "string",
@@ -2865,6 +2964,322 @@
                "size_y_mm",
                "size_z_mm",
                "cost"
+            ]
+         }
+      },
+      "core:plant_look": {
+         "type": "array",
+         "description": "How a plant is drawn: its habit, leaves, flowers and fruit. A core:flora species names it in `look`.",
+         "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+               "id": {
+                  "type": "string",
+                  "pattern": "^[a-z0-9_]+:[a-z0-9_.]+$"
+               },
+               "habit": {
+                  "type": "string",
+                  "enum": [
+                     "mat",
+                     "bush",
+                     "cane",
+                     "herb",
+                     "rosette",
+                     "creeper",
+                     "tuft",
+                     "cap",
+                     "litter",
+                     "cushion",
+                     "floating"
+                  ],
+                  "description": "mat: a low cushion; bush: woody stems that fork; cane: long arching stems; herb: upright stalks from the ground; rosette: leaves on the ground and a bare stalk; creeper: runners along the ground; tuft: narrow blades; cap: a mushroom; litter: loose pieces lying on the ground; cushion: domes of moss or lichen, with leaves and flowers standing on them; floating: notched leaves on still shallow lakes (small ground species without scatter or colonies)"
+               },
+               "cap": {
+                  "type": "string",
+                  "enum": [
+                     "dome",
+                     "flat",
+                     "funnel",
+                     "shelf"
+                  ],
+                  "description": "the cap of a `cap` habit, in the leaf colour and paler below (`leaf_colour_2`): dome, flat, funnel: a trumpet that widens from the stalk; shelf: a bracket without a stalk"
+               },
+               "cap_spots": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 24,
+                  "description": "warts on a cap, in the flower colour"
+               },
+               "piece": {
+                  "type": "string",
+                  "enum": [
+                     "cone",
+                     "twig",
+                     "leaf",
+                     "shell",
+                     "pebble",
+                     "wrack"
+                  ],
+                  "description": "what a `litter` habit is made of, `stems` of them: cone and twig in the stem colour; leaf, shell, pebble and wrack (stranded seaweed) in the leaf colours"
+               },
+               "piece_size_mm": {
+                  "type": "number",
+                  "minimum": 5,
+                  "maximum": 600,
+                  "description": "length of one piece"
+               },
+               "variants": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 3,
+                  "description": "how many shapes of it are built"
+               },
+               "stems": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 24,
+                  "description": "stems, canes or stalks of a grown plant"
+               },
+               "patch": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 12,
+                  "description": "how many plants stand together where the species grows: a patch, as low shrubs and meadow flowers come"
+               },
+               "stem_mm": {
+                  "type": "number",
+                  "minimum": 1,
+                  "maximum": 80,
+                  "description": "thickness of a stem at its foot"
+               },
+               "spread": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1.5,
+                  "description": "how far the stems lean out (0 upright, 1 as wide as tall)"
+               },
+               "bend": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1,
+                  "description": "how crooked the stems are"
+               },
+               "stem_colour": {
+                  "type": "string",
+                  "maxLength": 7,
+                  "description": "#rrggbb"
+               },
+               "leaf": {
+                  "type": "string",
+                  "enum": [
+                     "none",
+                     "ovate",
+                     "lance",
+                     "round",
+                     "lobed",
+                     "trifoliate",
+                     "pinnate",
+                     "frond",
+                     "needle",
+                     "blade"
+                  ],
+                  "description": "ovate, lance, round, lobed: one leaf of that outline; trifoliate: three leaflets; pinnate, frond: leaflets along a stalk; needle: a narrow evergreen leaf; blade: a grass blade"
+               },
+               "leaves": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 240,
+                  "description": "leaves near the eye; fewer and larger far away"
+               },
+               "leaf_size_mm": {
+                  "type": "number",
+                  "minimum": 4,
+                  "maximum": 1200,
+                  "description": "length of a leaf or spray"
+               },
+               "leaf_width": {
+                  "type": "number",
+                  "minimum": 0.02,
+                  "maximum": 1.5,
+                  "description": "its width as a share of its length"
+               },
+               "leaf_droop": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1,
+                  "description": "how much the leaves hang"
+               },
+               "leaf_colour": {
+                  "type": "string",
+                  "maxLength": 7,
+                  "description": "#rrggbb"
+               },
+               "leaf_colour_2": {
+                  "type": "string",
+                  "maxLength": 7,
+                  "description": "a second tone, mixed leaf by leaf (none: the same)"
+               },
+               "autumn_colour": {
+                  "type": "string",
+                  "maxLength": 7,
+                  "description": "the leaves in `autumn_in` (none: no autumn colour)"
+               },
+               "autumn_in": {
+                  "type": "array",
+                  "items": {
+                     "type": "string"
+                  },
+                  "maxItems": 8,
+                  "description": "seasons of the autumn colour"
+               },
+               "flower": {
+                  "type": "string",
+                  "enum": [
+                     "none",
+                     "open",
+                     "bell",
+                     "tube",
+                     "spike",
+                     "raceme",
+                     "umbel",
+                     "hanging",
+                     "head",
+                     "panicle"
+                  ],
+                  "description": "open: petals round a centre; bell: a nodding bell; tube: a narrow throat with a flared mouth; spike: florets close along the stalk; raceme: florets on short stalks along it; umbel: a flat cluster on rays; hanging: an open flower that nods; head: a disc with many narrow rays; panicle: a plume of tapering branches"
+               },
+               "flowers": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 60,
+                  "description": "flowers or flower clusters near the eye"
+               },
+               "petals": {
+                  "type": "integer",
+                  "minimum": 3,
+                  "maximum": 48,
+                  "description": "petals or rays of one flower; florets of one spike, raceme, panicle or umbel"
+               },
+               "flower_cup": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1,
+                  "description": "0 petals lie flat, 1 they close into a ball"
+               },
+               "flower_size_mm": {
+                  "type": "number",
+                  "minimum": 2,
+                  "maximum": 600,
+                  "description": "width of one flower, or of one cluster"
+               },
+               "flower_colour": {
+                  "type": "string",
+                  "maxLength": 7,
+                  "description": "#rrggbb"
+               },
+               "flower_centre": {
+                  "type": "string",
+                  "maxLength": 7,
+                  "description": "#rrggbb"
+               },
+               "flower_in": {
+                  "type": "array",
+                  "items": {
+                     "type": "string"
+                  },
+                  "maxItems": 8,
+                  "description": "seasons it flowers in"
+               },
+               "fruit": {
+                  "type": "string",
+                  "enum": [
+                     "none",
+                     "berry",
+                     "cluster",
+                     "aggregate",
+                     "hip",
+                     "pod",
+                     "cotton",
+                     "seedhead",
+                     "spadix"
+                  ],
+                  "description": "berry: single round berries; cluster: bunches; aggregate: a berry of many beads; hip: an oval fruit with a crown; pod: a dry capsule; cotton: a white tuft; seedhead: a ball of plumed seeds; spadix: a dense upright fruiting spike"
+               },
+               "fruits": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 60,
+                  "description": "fruits or bunches near the eye"
+               },
+               "fruit_size_mm": {
+                  "type": "number",
+                  "minimum": 2,
+                  "maximum": 80,
+                  "description": "width of one fruit"
+               },
+               "fruit_colour": {
+                  "type": "string",
+                  "maxLength": 7,
+                  "description": "#rrggbb"
+               },
+               "fruit_colour_2": {
+                  "type": "string",
+                  "maxLength": 7,
+                  "description": "a second tone on some of them (none: the same)"
+               },
+               "unripe_colour": {
+                  "type": "string",
+                  "maxLength": 7,
+                  "description": "the fruit in `unripe_in`"
+               },
+               "unripe_in": {
+                  "type": "array",
+                  "items": {
+                     "type": "string"
+                  },
+                  "maxItems": 8,
+                  "description": "seasons it shows green fruit in"
+               },
+               "fruit_in": {
+                  "type": "array",
+                  "items": {
+                     "type": "string"
+                  },
+                  "maxItems": 8,
+                  "description": "seasons of the ripe fruit, for a species that does not keep its plant"
+               },
+               "bears_at": {
+                  "type": "string",
+                  "enum": [
+                     "tips",
+                     "along",
+                     "top",
+                     "low"
+                  ],
+                  "description": "where flowers and fruit sit on the plant"
+               },
+               "winter": {
+                  "type": "string",
+                  "enum": [
+                     "evergreen",
+                     "bare",
+                     "brown"
+                  ],
+                  "description": "evergreen: as in summer; bare: only stems; brown: dry leaves stay (a species that is gone in winter says so in its `stands_in`)"
+               },
+               "winter_in": {
+                  "type": "array",
+                  "items": {
+                     "type": "string"
+                  },
+                  "maxItems": 8,
+                  "description": "seasons of the winter state"
+               }
+            },
+            "required": [
+               "id",
+               "habit"
             ]
          }
       },

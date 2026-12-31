@@ -1,0 +1,313 @@
+{
+   "type": "object",
+   "additionalProperties": false,
+   "properties": {
+      "schema": {
+         "const": 1
+      },
+      "id": {
+         "type": "string",
+         "description": "It begins with the mod's own id: \"my_mod:theme\"."
+      },
+      "name": {},
+      "extends": {},
+      "scope": {
+         "enum": [
+            "full",
+            "partial"
+         ]
+      },
+      "tokens": {
+         "type": "object",
+         "additionalProperties": false,
+         "properties": {
+            "color.text": {
+               "description": "Titles and the main text of the HUD."
+            },
+            "color.text.dim": {
+               "description": "Second lines and small labels."
+            },
+            "color.accent": {
+               "description": "The edge of cards, labels and the pickup lines."
+            },
+            "color.highlight": {
+               "description": "Runes, counts and the pins of the compass."
+            },
+            "color.good": {
+               "description": "The edge of a card with good news."
+            },
+            "color.warning": {
+               "description": "The edge of a card that warns."
+            },
+            "color.danger": {
+               "description": "The edge of a card that tells of danger."
+            },
+            "color.panel": {
+               "description": "The ground of cards and labels; the game paints charcoal there."
+            },
+            "color.health": {
+               "description": "Health, when a theme draws it as a gauge."
+            },
+            "color.stamina": {
+               "description": "Stamina as a gauge."
+            },
+            "color.hunger": {
+               "description": "Hunger as a gauge."
+            },
+            "color.temperature": {
+               "description": "Warmth as a gauge."
+            },
+            "color.thirst": {
+               "description": "Thirst as a gauge."
+            },
+            "color.gauge.track": {
+               "description": "The empty part of a gauge."
+            },
+            "color.gauge.warning": {
+               "description": "A gauge under a quarter."
+            },
+            "color.gauge.critical": {
+               "description": "A gauge under a tenth."
+            },
+            "hud.scale": {
+               "description": "The size of every part of the HUD at once."
+            },
+            "hud.opacity": {
+               "description": "How solid the HUD is."
+            },
+            "font.text": {
+               "description": "The letters of lines and labels."
+            },
+            "font.title": {
+               "description": "The letters of names and titles."
+            }
+         }
+      },
+      "components": {
+         "type": "array",
+         "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+               "target": {
+                  "type": "string",
+                  "description": "A part of the game, or an id of the mod's own for a new gauge.",
+                  "examples": [
+                     "core:hud.vitals",
+                     "core:hud.health",
+                     "core:hud.stamina",
+                     "core:hud.hunger",
+                     "core:hud.temperature",
+                     "core:hud.thirst",
+                     "core:hud.hotbar",
+                     "core:hud.effects",
+                     "core:hud.compass",
+                     "core:hud.minimap",
+                     "core:hud.notifications",
+                     "core:hud.pickups",
+                     "core:hud.quest_tracker",
+                     "core:hud.chat",
+                     "core:hud.now_playing"
+                  ]
+               },
+               "visible": {},
+               "anchor": {
+                  "enum": [
+                     "top_left",
+                     "top",
+                     "top_right",
+                     "left",
+                     "center",
+                     "right",
+                     "bottom_left",
+                     "bottom",
+                     "bottom_right"
+                  ]
+               },
+               "offset": {},
+               "size": {},
+               "scale": {},
+               "opacity": {},
+               "type": {
+                  "enum": [
+                     "bar",
+                     "vertical_bar",
+                     "ring",
+                     "arc",
+                     "segments",
+                     "rune",
+                     "text"
+                  ]
+               },
+               "binding": {
+                  "enum": [
+                     "player.health.current",
+                     "player.health.maximum",
+                     "player.health.normalized",
+                     "player.stamina.current",
+                     "player.stamina.maximum",
+                     "player.stamina.normalized",
+                     "player.hunger.current",
+                     "player.hunger.maximum",
+                     "player.hunger.normalized",
+                     "player.thirst.current",
+                     "player.thirst.maximum",
+                     "player.thirst.normalized",
+                     "player.temperature.current",
+                     "player.temperature.maximum",
+                     "player.temperature.normalized",
+                     "player.wetness.normalized",
+                     "player.breath.normalized",
+                     "player.stealth.normalized",
+                     "player.hotbar.selected",
+                     "player.heading.degrees",
+                     "world.time.hour",
+                     "world.time.day_fraction",
+                     "world.calendar.day",
+                     "world.calendar.year_days",
+                     "world.calendar.year_fraction",
+                     "world.moon.illuminated",
+                     "world.sun.elevation",
+                     "player.state.combat",
+                     "player.state.building"
+                  ]
+               },
+               "orientation": {
+                  "enum": [
+                     "horizontal",
+                     "vertical"
+                  ]
+               },
+               "style": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                     "foreground": {},
+                     "background": {},
+                     "warning": {},
+                     "critical": {},
+                     "thickness": {},
+                     "segments": {},
+                     "start": {},
+                     "sweep": {},
+                     "label": {},
+                     "rune": {},
+                     "icon": {},
+                     "label_size": {},
+                     "alert": {}
+                  }
+               },
+               "transition": {},
+               "show": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                     "when": {},
+                     "below": {},
+                     "for": {},
+                     "fade": {}
+                  }
+               },
+               "layer": {},
+               "panel": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                     "material": {},
+                     "colour": {},
+                     "padding": {}
+                  }
+               }
+            },
+            "required": [
+               "target"
+            ]
+         }
+      },
+      "screens": {
+         "type": "array",
+         "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+               "target": {
+                  "enum": [
+                     "core:screen",
+                     "core:screen.menu",
+                     "core:screen.pause",
+                     "core:screen.settings",
+                     "core:screen.games",
+                     "core:screen.loading",
+                     "core:screen.death",
+                     "core:screen.inventory",
+                     "core:screen.build",
+                     "core:screen.progression",
+                     "core:screen.journal",
+                     "core:screen.market",
+                     "core:screen.map",
+                     "core:screen.help",
+                     "core:screen.year",
+                     "core:screen.gestures",
+                     "core:screen.tafl",
+                     "core:screen.chat",
+                     "core:screen.players",
+                     "core:screen.prompts"
+                  ]
+               },
+               "colours": {},
+               "fonts": {},
+               "panel": {},
+               "anchor": {
+                  "enum": [
+                     "top_left",
+                     "top",
+                     "top_right",
+                     "left",
+                     "center",
+                     "right",
+                     "bottom_left",
+                     "bottom",
+                     "bottom_right"
+                  ]
+               },
+               "offset": {},
+               "scale": {},
+               "calendar": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                     "layout": {
+                        "enum": [
+                           "wheel",
+                           "rows",
+                           "seasons",
+                           "timeline",
+                           "compact",
+                           "staff"
+                        ]
+                     },
+                     "material": {},
+                     "seasons": {},
+                     "signs": {},
+                     "day": {},
+                     "festival": {},
+                     "guide": {},
+                     "norse": {},
+                     "hint": {},
+                     "transition": {}
+                  }
+               }
+            },
+            "required": [
+               "target"
+            ]
+         }
+      }
+   },
+   "required": [
+      "schema",
+      "id"
+   ],
+   "$schema": "https://json-schema.org/draft/2020-12/schema",
+   "title": "ui/theme.json in a mod of Utmark"
+}

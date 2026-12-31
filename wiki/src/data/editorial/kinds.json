@@ -598,13 +598,13 @@
    "one": "Plant look",
    "many": "Plant looks",
    "intro": "How a plant is drawn, said with numbers and names: its habit, stems, leaves, flowers and fruit, its colours and what it shows in each season. The game builds the plant from it; no model or texture is needed. It is only seen: it changes nothing the world decides.",
-   "make": "Declare a look, name it in the `look` of a plant of your pack and walk up to it in each season. Flowers, green fruit, ripe fruit, autumn leaves and the winter state come from the seasons you list."
+   "make": "Declare a look, name it in the `look` of a plant of your pack and walk up to it in each season. Flowers, green fruit, ripe fruit, autumn leaves and the winter state come from the seasons you list. For a lily start from `core:water_lily`. Use the `floating` habit with a `ground` species on the `small` layer. Set both `density_milli` and `colony_per_cell_milli` to zero and omit harvest rewards. The client chooses sites in shallow, still water. See `core:common_reed` for a plume and `core:cattail` for a spike."
   },
   "es": {
    "one": "Aspecto de planta",
    "many": "Aspectos de planta",
    "intro": "Cómo se dibuja una planta, dicho con números y nombres: su porte, tallos, hojas, flores y fruto, sus colores y lo que muestra en cada estación. El juego construye la planta a partir de él; no hace falta modelo ni textura. Solo se ve: no cambia nada de lo que decide el mundo.",
-   "make": "Declara un aspecto, nómbralo en el `look` de una planta de tu paquete y acércate a ella en cada estación. Las flores, el fruto verde, el maduro, las hojas de otoño y el estado de invierno salen de las estaciones que indiques."
+   "make": "Declara un aspecto, nómbralo en el `look` de una planta de tu paquete y acércate a ella en cada estación. Las flores, el fruto verde, el maduro, las hojas de otoño y el estado de invierno salen de las estaciones que indiques. Para un nenúfar, parte de `core:water_lily`. Usa `habit` con valor `floating` y una especie `ground` de capa `small`. Deja a cero `density_milli` y `colony_per_cell_milli` y omite las recompensas de recolección. El cliente elige los sitios en aguas someras y tranquilas. Mira también `core:common_reed` para la flor en panícula y `core:cattail` para la espiga."
   }
  }
 }

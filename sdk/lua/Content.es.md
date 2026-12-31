@@ -53,6 +53,49 @@ end
 local nombra = c.references("core:food", "core:food.raw_meat")   -- el objeto y el efecto
 ```
 
+## Colonias vegetales
+
+```lua
+local c = utmark.content
+local plant = c.get("core:flora", "core:chanterelle")
+if plant then
+  local look = c.get("core:plant_look", plant.look)
+  local hosts = c.references("core:flora", plant.id, { kind = "core:flora" })
+end
+```
+
+Con `density_milli` a 0 y `colony_per_cell_milli` a 500 se intenta crear una colonia por cada dos
+celdas de 16 m de media con densidad normal. Elige `colony_size_min` y `colony_size_max` entre 1 y 24 y
+`colony_spread_mm` entre 50 y 3500. `colony_near` admite identificadores de flora o categorías como `tree`.
+Solo los identificadores aparecen como enlaces. Usa `colony_on_host` para que la colonia desaparezca con
+su anfitrión. El servidor comprueba la recolección, la estación y el rebrote. La consulta describe la
+especie y no expone las ubicaciones de las plantas.
+
+## Riberas y plantas flotantes
+
+Para una colonia de ribera, usa `shore_wetness_min` (0–15). Mide el contacto con aguas
+interiores. Compara `core:common_reed` (`flower = "panicle"`) y `core:cattail` (`fruit = "spadix"`).
+
+Para las hojas flotantes, declara un `core:plant_look` con `habit = "floating"` y usa su
+identificador completo en el campo `look` de la especie. Toma como ejemplo `core:water_lily`.
+Usa `kind = "ground"`, `layer = "small"`, `density_milli` y `colony_per_cell_milli` a cero,
+sin recolección, extracción ni rebrote. El cliente coloca hasta seis grupos por celda de
+16 m en lagos tranquilos y poco profundos. Admite grava entre los materiales. La altitud
+se aplica a la superficie del agua. El grupo entero debe caber sobre agua al mismo nivel.
+Mantén `radius_mm × scale_max_milli / 1000` por debajo de 3000 mm. El hielo, las
+corrientes o una edición pueden ocultar las hojas. No se guardan ni se pueden recoger.
+
+```lua
+local c = utmark.content
+local lily = c.get("core:flora", "core:water_lily")
+if lily then
+  local shape = c.get("core:plant_look", lily.look)
+  if shape and shape.habit == "floating" then
+    local seasons = shape.flower_in
+  end
+end
+```
+
 ## Las listas vienen por páginas
 
 Nada entrega un tipo entero de una vez. Una página es `{ rows, total, next }`; pasa `next` como `cursor` para la siguiente.

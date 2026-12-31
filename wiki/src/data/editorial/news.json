@@ -1,5 +1,10 @@
 [
   {
+    "date": "2026-12-31", "to": "reference/plant-looks",
+    "en": { "title": "Lilies, reeds and cattails", "text": "From Utmark 0.2.0-alpha.43 a plant look can use the floating habit on still lakes. See core:water_lily for a decorative plant with zero scatter and no harvest. Use panicle for reed flowers and spadix for cattail spikes." },
+    "es": { "title": "Nenúfares, carrizos y espadañas", "text": "Desde Utmark 0.2.0-alpha.43, el porte floating coloca hojas en lagos tranquilos. En core:water_lily encontrarás una planta decorativa sin dispersión ni cosecha. Usa panicle para las flores del carrizo y spadix para la espiga de la espadaña." }
+  },
+  {
     "date": "2026-12-31", "to": "reference/plants",
     "en": { "title": "Mushrooms, ground cover and wild flower patches", "text": "From Utmark 0.2.0-alpha.42 a pack can grow a plant in groups by setting colony_per_cell_milli on core:flora. Use colony_near to choose neighbouring species. A fungus with colony_on_host disappears when its host is removed. See core:birch_bracket for an example." },
     "es": { "title": "Setas, vegetación baja y grupos de flores silvestres", "text": "Desde Utmark 0.2.0-alpha.42 puedes agrupar las plantas de un paquete con colony_per_cell_milli en core:flora. Elige las especies vecinas con colony_near. Un hongo con colony_on_host desaparece al retirar la planta que lo sostiene. Encontrarás un ejemplo en core:birch_bracket." }
