@@ -1,5 +1,10 @@
 [
   {
+    "date": "2026-12-31", "to": "reference/plants",
+    "en": { "title": "Harvest after rain", "text": "From Utmark 0.2.0-alpha.44 a core:flora record can use bonus_rain_milli to require recent rain for an extra item. See core:bolete for the threshold, the fixed chance per plant and the regular yield." },
+    "es": { "title": "Recolección tras la lluvia", "text": "Desde Utmark 0.2.0-alpha.44, el campo bonus_rain_milli de core:flora permite exigir lluvia reciente para obtener un objeto extra. Consulta el umbral, la probabilidad por ejemplar y la cosecha normal en core:bolete." }
+  },
+  {
     "date": "2026-12-31", "to": "reference/plant-looks",
     "en": { "title": "Lilies, reeds and cattails", "text": "From Utmark 0.2.0-alpha.43 a plant look can use the floating habit on still lakes. See core:water_lily for a decorative plant with zero scatter and no harvest. Use panicle for reed flowers and spadix for cattail spikes." },
     "es": { "title": "Nenúfares, carrizos y espadañas", "text": "Desde Utmark 0.2.0-alpha.43, el porte floating coloca hojas en lagos tranquilos. En core:water_lily encontrarás una planta decorativa sin dispersión ni cosecha. Usa panicle para las flores del carrizo y spadix para la espiga de la espadaña." }

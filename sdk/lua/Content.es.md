@@ -96,6 +96,19 @@ if lily then
 end
 ```
 
+## Recolección después de la lluvia
+
+Desde la Alpha 44 puedes añadir `bonus_rain_milli` (1–1000) a una definición
+o un parche de `core:flora`. Indica la cosecha `yields`, el objeto adicional
+`gather_bonus` y una probabilidad positiva en `gather_bonus_milli`.
+Por ejemplo, `core:bolete` usa 500 para la probabilidad fija por ejemplar
+y 250 para el umbral de lluvia. Para obtener el objeto extra hace falta
+que la planta dé su cosecha normal y que la lluvia líquida local alcance
+una media de 250 milésimas durante las dos últimas horas de juego.
+La nieve queda excluida. El servidor toma muestras cada media hora,
+empezando 15 minutos atrás. Omite el campo para que la bonificación
+siga siendo independiente de la lluvia.
+
 ## Las listas vienen por páginas
 
 Nada entrega un tipo entero de una vez. Una página es `{ rows, total, next }`; pasa `next` como `cursor` para la siguiente.

@@ -93,6 +93,17 @@ if lily then
 end
 ```
 
+## Harvest after rain
+
+From Alpha 44 a `core:flora` definition or patch can set `bonus_rain_milli`
+to 1–1000. Supply `yields`, a `gather_bonus` item and a positive
+`gather_bonus_milli`. For example, `core:bolete` uses 500 for the fixed
+chance and 250 for the rain threshold. A qualifying plant gives the extra
+item only when it has a regular harvest and the local mean liquid rain
+over the preceding two game hours reaches 250 thousandths. Snow does
+not count. The server samples every half hour, starting 15 minutes back.
+Omit the field to leave the existing bonus independent of rain.
+
 ## Lists come in pages
 
 Nothing gives a whole kind at once. A page is `{ rows, total, next }`; pass `next` as `cursor` for the following one. A page

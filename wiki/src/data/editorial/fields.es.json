@@ -187,6 +187,7 @@
   "strike_bonus": "un objeto que puede añadir al romperse",
   "strike_bonus_milli": "probabilidad en cada tirada (hay dos) de ese objeto añadido",
   "gather_bonus": "un objeto que puede añadir al recolectarla",
+  "bonus_rain_milli": "Media mínima de lluvia líquida local en las dos últimas horas de juego, en milésimas, para obtener gather_bonus. Requiere yields y una probabilidad positiva en gather_bonus_milli.",
   "gather_bonus_milli": "probabilidad de ese añadido, fija para cada ejemplar",
   "gather_second": "un segundo objeto que puede añadir al recolectarla",
   "gather_second_milli": "probabilidad del segundo objeto, fija para cada ejemplar",

@@ -1886,6 +1886,12 @@
                   "maximum": 1000,
                   "description": "chance, fixed per prop, of the gather bonus"
                },
+               "bonus_rain_milli": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 1000,
+                  "description": "minimum mean liquid rain per thousand over the last two hours for gather_bonus"
+               },
                "gather_second": {
                   "type": "string",
                   "maxLength": 128,
