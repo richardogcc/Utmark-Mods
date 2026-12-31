@@ -1,0 +1,52 @@
+{
+  "core:plant_look": [
+    {
+      "id": "northern_wildflowers:birch_cup",
+      "derive": "core:chanterelle",
+      "cap": "funnel",
+      "leaf_colour": "#cfa456",
+      "leaf_colour_2": "#e8ca85",
+      "stem_colour": "#e6d3ac",
+      "patch": 2
+    }
+  ],
+  "core:flora": [
+    {
+      "id": "northern_wildflowers:birch_cup",
+      "derive": "core:chanterelle",
+      "name": "northern_wildflowers:birch_cup.name",
+      "look": "northern_wildflowers:birch_cup",
+      "overlay": 3,
+      "wave": 818,
+      "height_mm": 115,
+      "radius_mm": 133,
+      "colony_near": [
+        "core:birch"
+      ],
+      "colony_near_mm": 3800,
+      "canopy_min_milli": 170,
+      "colony_per_cell_milli": 460,
+      "colony_size_min": 2,
+      "colony_size_max": 4,
+      "hand_priority": 2
+    }
+  ],
+  "core:achievement": [
+    {
+      "id": "northern_wildflowers:journal.birch_cup",
+      "title": "northern_wildflowers:birch_cup.name",
+      "description": "northern_wildflowers:birch_cup.description",
+      "icon": "core:mushroom",
+      "group": "journal_plants",
+      "hidden": true,
+      "condition": {
+        "type": "count",
+        "event": "core:flora.gathered",
+        "player": "issuer",
+        "match": {
+          "species": "northern_wildflowers:birch_cup"
+        }
+      }
+    }
+  ]
+}

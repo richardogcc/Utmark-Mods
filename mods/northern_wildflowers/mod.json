@@ -1,0 +1,58 @@
+{
+  "format": 1,
+  "name": {
+    "en": "Northern Wildflowers",
+    "es": "Flores silvestres del norte"
+  },
+  "summary": {
+    "en": "Follow the flowers from salt-washed turf to the birch woods.",
+    "es": "Sigue las flores desde la costa hasta los abedulares."
+  },
+  "description": {
+    "en": "Gather five wildflowers, fruit, mushrooms and rushes. Their field notes live in the herbarium. Tie a blue and gold posy by hand.",
+    "es": "Recoge cinco flores silvestres, frutos, hongos y juncos. Consulta sus fichas en el herbario y ata a mano un ramo azul y dorado."
+  },
+  "features": {
+    "en": [
+      "Ten seasonal species",
+      "A hand-tied bouquet"
+    ],
+    "es": [
+      "Diez especies estacionales",
+      "Un ramo atado a mano"
+    ]
+  },
+  "author": "Utmark",
+  "category": "biomes",
+  "tags": [
+    "flowers",
+    "berries",
+    "herbarium",
+    "foraging"
+  ],
+  "gameVersion": ">=0.2.0",
+  "multiplayer": "required",
+  "permissions": [],
+  "license": "CC0-1.0",
+  "links": {},
+  "changes": [
+    {
+      "version": "1.0.0",
+      "text": {
+        "en": [
+          "Ten plants and ten journal entries."
+        ],
+        "es": [
+          "Diez plantas y diez entradas del diario."
+        ]
+      }
+    }
+  ],
+  "icon": "media/icon.png",
+  "cover": "media/cover.jpg",
+  "gallery": [
+    "media/valley.jpg",
+    "media/sunwheel.jpg",
+    "media/bells.jpg"
+  ]
+}

@@ -1,0 +1,61 @@
+{
+  "core:plant_look": [
+    {
+      "id": "northern_wildflowers:bronze_rush",
+      "derive": "core:cattail",
+      "stems": 5,
+      "fruit_colour": "#96562e",
+      "fruit_colour_2": "#bc7645",
+      "leaf_colour": "#406b56",
+      "leaf_colour_2": "#729366",
+      "fruit_size_mm": 66,
+      "fruit": "spadix"
+    }
+  ],
+  "core:flora": [
+    {
+      "id": "northern_wildflowers:bronze_rush",
+      "derive": "core:cattail",
+      "name": "northern_wildflowers:bronze_rush.name",
+      "look": "northern_wildflowers:bronze_rush",
+      "overlay": 3,
+      "wave": 820,
+      "height_mm": 1120,
+      "radius_mm": 245,
+      "shore_wetness_min": 4,
+      "colony_per_cell_milli": 760,
+      "colony_size_min": 2,
+      "colony_size_max": 5,
+      "colony_spread_mm": 1200,
+      "yields": [
+        "core:fibre"
+      ],
+      "keeps_plant": true,
+      "regrow_days": 5,
+      "season_times": {
+        "core:fibre": {
+          "core:season.var": 0,
+          "core:season.vetr": 0
+        }
+      }
+    }
+  ],
+  "core:achievement": [
+    {
+      "id": "northern_wildflowers:journal.bronze_rush",
+      "title": "northern_wildflowers:bronze_rush.name",
+      "description": "northern_wildflowers:bronze_rush.description",
+      "icon": "core:fibre",
+      "group": "journal_plants",
+      "hidden": true,
+      "condition": {
+        "type": "count",
+        "event": "core:flora.gathered",
+        "player": "issuer",
+        "match": {
+          "species": "northern_wildflowers:bronze_rush"
+        }
+      }
+    }
+  ]
+}

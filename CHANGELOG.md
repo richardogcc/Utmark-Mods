@@ -1,5 +1,12 @@
 # Changes · Cambios
 
+## 2026-12-31
+
+- [Northern Wildflowers](mods/northern_wildflowers/README.md) 1.0.0 adds ten plants, ten herbarium entries
+  and a hand-tied bouquet. Play on Alpha 47 or later for the herbarium.
+- [Flores silvestres del norte](mods/northern_wildflowers/README.es.md) 1.0.0 añade diez plantas, diez fichas
+  de herbario y un ramo atado a mano. Juega en la Alpha 47 o posterior para ver el herbario.
+
 ## 2026-12-30
 
 - *Nordic Calendar* 1.0.0: the year on a carved staff, on top of any theme. The five themes 1.1.0 dress the menus and the calendar

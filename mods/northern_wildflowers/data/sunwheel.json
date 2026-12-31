@@ -1,0 +1,51 @@
+{
+  "core:plant_look": [
+    {
+      "id": "northern_wildflowers:sunwheel",
+      "derive": "core:oxeye_daisy",
+      "stems": 3,
+      "patch": 2,
+      "petals": 13,
+      "flowers": 3,
+      "flower_colour": "#efb443",
+      "flower_centre": "#63391e",
+      "flower_size_mm": 57,
+      "leaf": "lance",
+      "leaf_width": 0.23
+    }
+  ],
+  "core:flora": [
+    {
+      "id": "northern_wildflowers:sunwheel",
+      "derive": "core:oxeye_daisy",
+      "name": "northern_wildflowers:sunwheel.name",
+      "look": "northern_wildflowers:sunwheel",
+      "overlay": 3,
+      "wave": 804,
+      "height_mm": 595,
+      "radius_mm": 250,
+      "warmth_min_milli": 360,
+      "canopy_max_milli": 230,
+      "colony_per_cell_milli": 285,
+      "density_milli": 40
+    }
+  ],
+  "core:achievement": [
+    {
+      "id": "northern_wildflowers:journal.sunwheel",
+      "title": "northern_wildflowers:sunwheel.name",
+      "description": "northern_wildflowers:sunwheel.description",
+      "icon": "core:meadow_flowers",
+      "group": "journal_plants",
+      "hidden": true,
+      "condition": {
+        "type": "count",
+        "event": "core:flora.gathered",
+        "player": "issuer",
+        "match": {
+          "species": "northern_wildflowers:sunwheel"
+        }
+      }
+    }
+  ]
+}

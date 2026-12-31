@@ -1,0 +1,52 @@
+{
+  "core:plant_look": [
+    {
+      "id": "northern_wildflowers:rain_currant",
+      "derive": "core:red_currant",
+      "stems": 5,
+      "fruit_colour": "#b93343",
+      "fruit_colour_2": "#e55a41",
+      "fruit_size_mm": 13,
+      "fruits": 17,
+      "leaf_colour": "#426535",
+      "leaf_colour_2": "#608a46"
+    }
+  ],
+  "core:flora": [
+    {
+      "id": "northern_wildflowers:rain_currant",
+      "derive": "core:red_currant",
+      "name": "northern_wildflowers:rain_currant.name",
+      "look": "northern_wildflowers:rain_currant",
+      "overlay": 3,
+      "wave": 812,
+      "height_mm": 930,
+      "radius_mm": 480,
+      "density_milli": 14,
+      "moisture_min_milli": 230,
+      "damp_min_milli": 280,
+      "colony_per_cell_milli": 75,
+      "colony_size_min": 1,
+      "colony_size_max": 2,
+      "colony_spread_mm": 2400
+    }
+  ],
+  "core:achievement": [
+    {
+      "id": "northern_wildflowers:journal.rain_currant",
+      "title": "northern_wildflowers:rain_currant.name",
+      "description": "northern_wildflowers:rain_currant.description",
+      "icon": "core:red_currants",
+      "group": "journal_plants",
+      "hidden": true,
+      "condition": {
+        "type": "count",
+        "event": "core:flora.gathered",
+        "player": "issuer",
+        "match": {
+          "species": "northern_wildflowers:rain_currant"
+        }
+      }
+    }
+  ]
+}

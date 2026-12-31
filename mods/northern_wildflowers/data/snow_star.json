@@ -1,0 +1,63 @@
+{
+  "core:plant_look": [
+    {
+      "id": "northern_wildflowers:snow_star",
+      "derive": "core:purple_saxifrage",
+      "patch": 2,
+      "flowers": 12,
+      "petals": 6,
+      "flower_colour": "#eceadf",
+      "flower_centre": "#9da73f",
+      "leaf_colour": "#385c40",
+      "leaf_colour_2": "#446b54",
+      "flower_size_mm": 23
+    }
+  ],
+  "core:flora": [
+    {
+      "id": "northern_wildflowers:snow_star",
+      "derive": "core:purple_saxifrage",
+      "name": "northern_wildflowers:snow_star.name",
+      "look": "northern_wildflowers:snow_star",
+      "overlay": 3,
+      "wave": 810,
+      "height_mm": 82,
+      "radius_mm": 200,
+      "alt_min_cm": 11500,
+      "warmth_max_milli": 620,
+      "density_milli": 32,
+      "colony_per_cell_milli": 415,
+      "colony_size_min": 2,
+      "colony_size_max": 5,
+      "yields": [
+        "core:meadow_flowers"
+      ],
+      "keeps_plant": true,
+      "regrow_days": 5,
+      "season_times": {
+        "core:meadow_flowers": {
+          "core:season.haust": 0,
+          "core:season.vetr": 0
+        }
+      }
+    }
+  ],
+  "core:achievement": [
+    {
+      "id": "northern_wildflowers:journal.snow_star",
+      "title": "northern_wildflowers:snow_star.name",
+      "description": "northern_wildflowers:snow_star.description",
+      "icon": "core:meadow_flowers",
+      "group": "journal_plants",
+      "hidden": true,
+      "condition": {
+        "type": "count",
+        "event": "core:flora.gathered",
+        "player": "issuer",
+        "match": {
+          "species": "northern_wildflowers:snow_star"
+        }
+      }
+    }
+  ]
+}

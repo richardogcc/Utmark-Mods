@@ -1,0 +1,51 @@
+{
+  "core:plant_look": [
+    {
+      "id": "northern_wildflowers:ink_briar",
+      "derive": "core:bramble",
+      "stems": 4,
+      "fruit_colour": "#312342",
+      "fruit_colour_2": "#5f3956",
+      "fruit_size_mm": 19,
+      "fruits": 12,
+      "flower_colour": "#f1d8d6",
+      "leaf_colour": "#37583b"
+    }
+  ],
+  "core:flora": [
+    {
+      "id": "northern_wildflowers:ink_briar",
+      "derive": "core:bramble",
+      "name": "northern_wildflowers:ink_briar.name",
+      "look": "northern_wildflowers:ink_briar",
+      "overlay": 3,
+      "wave": 814,
+      "height_mm": 715,
+      "radius_mm": 525,
+      "density_milli": 13,
+      "canopy_max_milli": 520,
+      "colony_per_cell_milli": 70,
+      "colony_size_min": 1,
+      "colony_size_max": 2,
+      "colony_spread_mm": 3100
+    }
+  ],
+  "core:achievement": [
+    {
+      "id": "northern_wildflowers:journal.ink_briar",
+      "title": "northern_wildflowers:ink_briar.name",
+      "description": "northern_wildflowers:ink_briar.description",
+      "icon": "core:blackberries",
+      "group": "journal_plants",
+      "hidden": true,
+      "condition": {
+        "type": "count",
+        "event": "core:flora.gathered",
+        "player": "issuer",
+        "match": {
+          "species": "northern_wildflowers:ink_briar"
+        }
+      }
+    }
+  ]
+}

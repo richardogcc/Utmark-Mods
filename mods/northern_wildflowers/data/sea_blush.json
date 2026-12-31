@@ -1,0 +1,50 @@
+{
+  "core:plant_look": [
+    {
+      "id": "northern_wildflowers:sea_blush",
+      "derive": "core:thrift",
+      "stems": 5,
+      "patch": 2,
+      "flowers": 5,
+      "flower_colour": "#e49b9c",
+      "flower_centre": "#fff3d4",
+      "flower_size_mm": 34,
+      "leaf_colour": "#638477",
+      "leaf_colour_2": "#809672"
+    }
+  ],
+  "core:flora": [
+    {
+      "id": "northern_wildflowers:sea_blush",
+      "derive": "core:thrift",
+      "name": "northern_wildflowers:sea_blush.name",
+      "look": "northern_wildflowers:sea_blush",
+      "overlay": 3,
+      "wave": 806,
+      "height_mm": 240,
+      "radius_mm": 170,
+      "alt_max_cm": 680,
+      "density_milli": 52,
+      "colony_per_cell_milli": 480,
+      "colony_spread_mm": 1150
+    }
+  ],
+  "core:achievement": [
+    {
+      "id": "northern_wildflowers:journal.sea_blush",
+      "title": "northern_wildflowers:sea_blush.name",
+      "description": "northern_wildflowers:sea_blush.description",
+      "icon": "core:meadow_flowers",
+      "group": "journal_plants",
+      "hidden": true,
+      "condition": {
+        "type": "count",
+        "event": "core:flora.gathered",
+        "player": "issuer",
+        "match": {
+          "species": "northern_wildflowers:sea_blush"
+        }
+      }
+    }
+  ]
+}

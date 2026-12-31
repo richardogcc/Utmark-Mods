@@ -1,0 +1,53 @@
+{
+  "core:plant_look": [
+    {
+      "id": "northern_wildflowers:dusk_bell",
+      "derive": "core:harebell",
+      "stems": 4,
+      "patch": 3,
+      "bend": 0.76,
+      "flower_colour": "#586bc1",
+      "flower_centre": "#dfe6fe",
+      "flowers": 6,
+      "flower_size_mm": 37,
+      "leaf_colour": "#487041",
+      "leaf_colour_2": "#758a56"
+    }
+  ],
+  "core:flora": [
+    {
+      "id": "northern_wildflowers:dusk_bell",
+      "derive": "core:harebell",
+      "name": "northern_wildflowers:dusk_bell.name",
+      "look": "northern_wildflowers:dusk_bell",
+      "overlay": 3,
+      "wave": 802,
+      "height_mm": 380,
+      "radius_mm": 240,
+      "alt_max_cm": 23000,
+      "canopy_max_milli": 290,
+      "density_milli": 38,
+      "colony_per_cell_milli": 355,
+      "colony_size_min": 3,
+      "colony_size_max": 6
+    }
+  ],
+  "core:achievement": [
+    {
+      "id": "northern_wildflowers:journal.dusk_bell",
+      "title": "northern_wildflowers:dusk_bell.name",
+      "description": "northern_wildflowers:dusk_bell.description",
+      "icon": "core:blue_flowers",
+      "group": "journal_plants",
+      "hidden": true,
+      "condition": {
+        "type": "count",
+        "event": "core:flora.gathered",
+        "player": "issuer",
+        "match": {
+          "species": "northern_wildflowers:dusk_bell"
+        }
+      }
+    }
+  ]
+}

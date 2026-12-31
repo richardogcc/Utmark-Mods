@@ -1,0 +1,66 @@
+{
+  "core:plant_look": [
+    {
+      "id": "northern_wildflowers:rose_spire",
+      "derive": "core:fireweed",
+      "patch": 2,
+      "stems": 3,
+      "flowers": 3,
+      "flower_colour": "#c85385",
+      "flower_centre": "#ffd2be",
+      "leaf_colour": "#517342",
+      "leaf_size_mm": 112,
+      "flower_size_mm": 270,
+      "fruit_in": [],
+      "fruit": "none",
+      "fruits": 0
+    }
+  ],
+  "core:flora": [
+    {
+      "id": "northern_wildflowers:rose_spire",
+      "derive": "core:fireweed",
+      "name": "northern_wildflowers:rose_spire.name",
+      "look": "northern_wildflowers:rose_spire",
+      "overlay": 3,
+      "wave": 808,
+      "height_mm": 1020,
+      "radius_mm": 260,
+      "canopy_max_milli": 560,
+      "damp_min_milli": 300,
+      "density_milli": 19,
+      "colony_per_cell_milli": 210,
+      "colony_size_max": 5,
+      "yields": [
+        "core:meadow_flowers"
+      ],
+      "keeps_plant": true,
+      "regrow_days": 5,
+      "season_times": {
+        "core:meadow_flowers": {
+          "core:season.var": 0,
+          "core:season.haust": 0,
+          "core:season.vetr": 0
+        }
+      }
+    }
+  ],
+  "core:achievement": [
+    {
+      "id": "northern_wildflowers:journal.rose_spire",
+      "title": "northern_wildflowers:rose_spire.name",
+      "description": "northern_wildflowers:rose_spire.description",
+      "icon": "core:meadow_flowers",
+      "group": "journal_plants",
+      "hidden": true,
+      "condition": {
+        "type": "count",
+        "event": "core:flora.gathered",
+        "player": "issuer",
+        "match": {
+          "species": "northern_wildflowers:rose_spire"
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,50 @@
+{
+  "core:plant_look": [
+    {
+      "id": "northern_wildflowers:bog_ember",
+      "derive": "core:cloudberry",
+      "patch": 4,
+      "fruit_colour": "#e46928",
+      "fruit_colour_2": "#ffb345",
+      "fruit_size_mm": 24,
+      "leaf_colour": "#618149",
+      "leaf_colour_2": "#88a14a"
+    }
+  ],
+  "core:flora": [
+    {
+      "id": "northern_wildflowers:bog_ember",
+      "derive": "core:cloudberry",
+      "name": "northern_wildflowers:bog_ember.name",
+      "look": "northern_wildflowers:bog_ember",
+      "overlay": 3,
+      "wave": 816,
+      "height_mm": 210,
+      "radius_mm": 230,
+      "moisture_min_milli": 380,
+      "density_milli": 41,
+      "colony_per_cell_milli": 165,
+      "colony_size_min": 2,
+      "colony_size_max": 4,
+      "colony_spread_mm": 1750
+    }
+  ],
+  "core:achievement": [
+    {
+      "id": "northern_wildflowers:journal.bog_ember",
+      "title": "northern_wildflowers:bog_ember.name",
+      "description": "northern_wildflowers:bog_ember.description",
+      "icon": "core:cloudberries",
+      "group": "journal_plants",
+      "hidden": true,
+      "condition": {
+        "type": "count",
+        "event": "core:flora.gathered",
+        "player": "issuer",
+        "match": {
+          "species": "northern_wildflowers:bog_ember"
+        }
+      }
+    }
+  ]
+}

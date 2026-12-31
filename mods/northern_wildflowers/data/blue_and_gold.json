@@ -1,0 +1,30 @@
+{
+  "core:recipe": [
+    {
+      "id": "northern_wildflowers:blue_and_gold",
+      "name": "northern_wildflowers:recipe.blue_and_gold.name",
+      "inputs": [
+        {
+          "item": "core:blue_flowers",
+          "count": 1
+        },
+        {
+          "item": "core:meadow_flowers",
+          "count": 2
+        },
+        {
+          "item": "core:fibre",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "core:wild_bouquet",
+          "count": 1
+        }
+      ],
+      "station": "none",
+      "ticks": 45
+    }
+  ]
+}
