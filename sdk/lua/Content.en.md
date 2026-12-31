@@ -104,6 +104,26 @@ over the preceding two game hours reaches 250 thousandths. Snow does
 not count. The server samples every half hour, starting 15 minutes back.
 Omit the field to leave the existing bonus independent of rain.
 
+## Hired foragers
+
+From Alpha 45, a `core:flora` definition or patch can set `hand_priority`
+to an integer from 0 to 4. Set 0 to reserve a species for player harvest.
+Omit it for normal priority (1). Larger values win among plants that fit
+the same storage preference. A dedicated chest has priority over general
+storage. The entire yield must fit a single chest category. The server
+still enforces seasons, gathering zones, available stock and inventory room.
+
+For example, to leave boletes for players, add this entry to `patches`
+in a pack that depends on core.
+
+```json
+{
+  "target_kind": "core:flora",
+  "target_id": "core:bolete",
+  "operations": [{"op": "set", "field": "hand_priority", "value": 0}]
+}
+```
+
 ## Lists come in pages
 
 Nothing gives a whole kind at once. A page is `{ rows, total, next }`; pass `next` as `cursor` for the following one. A page

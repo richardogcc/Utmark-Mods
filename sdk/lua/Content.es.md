@@ -109,6 +109,27 @@ La nieve queda excluida. El servidor toma muestras cada media hora,
 empezando 15 minutos atrás. Omite el campo para que la bonificación
 siga siendo independiente de la lluvia.
 
+## Recolección por trabajadores
+
+Desde la Alpha 45, una definición o un parche de `core:flora` puede fijar
+`hand_priority` a un entero entre 0 y 4. Usa 0 para reservar una especie
+a los jugadores. Si omites el campo, su prioridad es 1. Los valores más
+altos tienen preferencia entre plantas con el mismo destino. Los cofres
+especializados tienen prioridad sobre los generales. Un mismo tipo de
+cofre debe admitir toda la cosecha. El servidor comprueba la estación,
+la zona de recolección, las existencias y el espacio disponible.
+
+Para reservar los boletos a los jugadores, añade esta entrada a `patches`
+en un paquete que dependa de core.
+
+```json
+{
+  "target_kind": "core:flora",
+  "target_id": "core:bolete",
+  "operations": [{"op": "set", "field": "hand_priority", "value": 0}]
+}
+```
+
 ## Las listas vienen por páginas
 
 Nada entrega un tipo entero de una vez. Una página es `{ rows, total, next }`; pasa `next` como `cursor` para la siguiente.

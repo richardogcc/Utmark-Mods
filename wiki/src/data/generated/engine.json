@@ -6357,6 +6357,14 @@
      "type": "integer"
     },
     {
+     "doc": "hired foraging within a storage category, 0 excludes this species, 1 if omitted, 4 first",
+     "max": 4,
+     "min": 0,
+     "name": "hand_priority",
+     "patch": "free",
+     "type": "integer"
+    },
+    {
      "doc": "minimum mean liquid rain per thousand over the last two hours for gather_bonus",
      "max": 1000,
      "min": 1,
@@ -14595,6 +14603,33 @@
    {
     "boil": false,
     "burn_s": 120,
+    "id": "core:dish.cloudberry_porridge",
+    "inputs": [
+     {
+      "count": 4,
+      "item": "core:cloudberries"
+     },
+     {
+      "count": 2,
+      "item": "core:mushroom"
+     }
+    ],
+    "name": "core:dish.cloudberry_porridge.name",
+    "outputs": [
+     {
+      "count": 2,
+      "item": "core:berry_porridge"
+     }
+    ],
+    "sea": false,
+    "seconds": 150,
+    "seconds_per_sip": 0,
+    "utensil": "pot",
+    "water": 2
+   },
+   {
+    "boil": false,
+    "burn_s": 120,
     "id": "core:dish.cooked_meat",
     "inputs": [
      {
@@ -14928,6 +14963,33 @@
    },
    {
     "boil": false,
+    "burn_s": 120,
+    "id": "core:dish.lingonberry_porridge",
+    "inputs": [
+     {
+      "count": 4,
+      "item": "core:lingonberries"
+     },
+     {
+      "count": 2,
+      "item": "core:mushroom"
+     }
+    ],
+    "name": "core:dish.lingonberry_porridge.name",
+    "outputs": [
+     {
+      "count": 2,
+      "item": "core:berry_porridge"
+     }
+    ],
+    "sea": false,
+    "seconds": 150,
+    "seconds_per_sip": 0,
+    "utensil": "pot",
+    "water": 2
+   },
+   {
+    "boil": false,
     "burn_s": 150,
     "id": "core:dish.meat_root_stew",
     "inputs": [
@@ -15005,6 +15067,33 @@
    },
    {
     "boil": false,
+    "burn_s": 120,
+    "id": "core:dish.raspberry_porridge",
+    "inputs": [
+     {
+      "count": 4,
+      "item": "core:raspberries"
+     },
+     {
+      "count": 2,
+      "item": "core:mushroom"
+     }
+    ],
+    "name": "core:dish.raspberry_porridge.name",
+    "outputs": [
+     {
+      "count": 2,
+      "item": "core:berry_porridge"
+     }
+    ],
+    "sea": false,
+    "seconds": 150,
+    "seconds_per_sip": 0,
+    "utensil": "pot",
+    "water": 2
+   },
+   {
+    "boil": false,
     "burn_s": 90,
     "id": "core:dish.roasted_mushrooms",
     "inputs": [
@@ -15052,6 +15141,64 @@
     "seconds_per_sip": 0,
     "utensil": "spit",
     "water": 0
+   },
+   {
+    "boil": false,
+    "burn_s": 120,
+    "id": "core:dish.rosehip_tea",
+    "inputs": [
+     {
+      "count": 3,
+      "item": "core:rose_hips"
+     },
+     {
+      "count": 1,
+      "item": "core:honey"
+     }
+    ],
+    "name": "core:item.rosehip_tea.name",
+    "outputs": [
+     {
+      "count": 2,
+      "item": "core:rosehip_tea"
+     }
+    ],
+    "sea": false,
+    "seconds": 90,
+    "seconds_per_sip": 0,
+    "utensil": "pot",
+    "water": 4
+   },
+   {
+    "boil": false,
+    "burn_s": 120,
+    "id": "core:dish.rowan_preserve",
+    "inputs": [
+     {
+      "count": 3,
+      "item": "core:rowan_berries"
+     },
+     {
+      "count": 2,
+      "item": "core:lingonberries"
+     },
+     {
+      "count": 1,
+      "item": "core:honey"
+     }
+    ],
+    "name": "core:item.rowan_preserve.name",
+    "outputs": [
+     {
+      "count": 2,
+      "item": "core:rowan_preserve"
+     }
+    ],
+    "sea": false,
+    "seconds": 160,
+    "seconds_per_sip": 0,
+    "utensil": "pot",
+    "water": 1
    },
    {
     "boil": false,
@@ -15235,6 +15382,33 @@
    },
    {
     "boil": false,
+    "burn_s": 120,
+    "id": "core:dish.strawberry_jam",
+    "inputs": [
+     {
+      "count": 4,
+      "item": "core:wild_strawberries"
+     },
+     {
+      "count": 1,
+      "item": "core:honey"
+     }
+    ],
+    "name": "core:item.strawberry_jam.name",
+    "outputs": [
+     {
+      "count": 2,
+      "item": "core:strawberry_jam"
+     }
+    ],
+    "sea": false,
+    "seconds": 150,
+    "seconds_per_sip": 0,
+    "utensil": "pot",
+    "water": 1
+   },
+   {
+    "boil": false,
     "burn_s": 150,
     "id": "core:dish.vegetable_stew",
     "inputs": [
@@ -15260,6 +15434,37 @@
     ],
     "sea": false,
     "seconds": 162,
+    "seconds_per_sip": 0,
+    "utensil": "pot",
+    "water": 3
+   },
+   {
+    "boil": false,
+    "burn_s": 120,
+    "id": "core:dish.woodland_barley",
+    "inputs": [
+     {
+      "count": 3,
+      "item": "core:mushroom"
+     },
+     {
+      "count": 2,
+      "item": "core:barley"
+     },
+     {
+      "count": 1,
+      "item": "core:juniper_berries"
+     }
+    ],
+    "name": "core:item.woodland_barley.name",
+    "outputs": [
+     {
+      "count": 2,
+      "item": "core:woodland_barley"
+     }
+    ],
+    "sea": false,
+    "seconds": 150,
     "seconds_per_sip": 0,
     "utensil": "pot",
     "water": 3
@@ -21895,6 +22100,7 @@
     "gather_bonus_milli": 500,
     "gather_second": "",
     "gather_second_milli": 0,
+    "hand_priority": 2,
     "height_mm": 130,
     "id": "core:bolete",
     "keeps_plant": false,
@@ -22335,6 +22541,7 @@
     "gather_bonus_milli": 500,
     "gather_second": "",
     "gather_second_milli": 0,
+    "hand_priority": 2,
     "height_mm": 94,
     "id": "core:chanterelle",
     "keeps_plant": false,
@@ -22550,7 +22757,7 @@
     "gather_second_milli": 0,
     "height_mm": 620,
     "id": "core:cornflower",
-    "keeps_plant": false,
+    "keeps_plant": true,
     "kind": "ground",
     "layer": "small",
     "look": "core:cornflower",
@@ -22567,10 +22774,16 @@
     "reap_count": 0,
     "reap_item": "",
     "reap_tag": "",
-    "regrow_days": 0,
+    "regrow_days": 5,
     "scale_max_milli": 1250,
     "scale_min_milli": 800,
-    "season_times": {},
+    "season_times": {
+     "core:blue_flowers": {
+      "core:season.haust": 0,
+      "core:season.var": 0,
+      "core:season.vetr": 0
+     }
+    },
     "shore_wetness_min": 0,
     "slope_max_milli": 350,
     "slope_min_milli": 0,
@@ -22589,7 +22802,9 @@
     "warmth_max_milli": 1000,
     "warmth_min_milli": 0,
     "wave": 250,
-    "yields": []
+    "yields": [
+     "core:blue_flowers"
+    ]
    },
    {
     "alt_max_cm": 30000,
@@ -23394,6 +23609,7 @@
     "gather_bonus_milli": 0,
     "gather_second": "",
     "gather_second_milli": 0,
+    "hand_priority": 0,
     "height_mm": 87,
     "id": "core:ember_cap",
     "keeps_plant": false,
@@ -23681,7 +23897,7 @@
     "gather_second_milli": 0,
     "height_mm": 620,
     "id": "core:flax",
-    "keeps_plant": false,
+    "keeps_plant": true,
     "kind": "ground",
     "layer": "small",
     "look": "core:flax",
@@ -23695,13 +23911,19 @@
     "overlay": 3,
     "path_clearance_mm": 0,
     "radius_mm": 260,
-    "reap_count": 0,
-    "reap_item": "",
-    "reap_tag": "",
-    "regrow_days": 0,
+    "reap_count": 2,
+    "reap_item": "core:fibre",
+    "reap_tag": "sickle",
+    "regrow_days": 5,
     "scale_max_milli": 1250,
     "scale_min_milli": 800,
-    "season_times": {},
+    "season_times": {
+     "core:fibre": {
+      "core:season.haust": 0,
+      "core:season.var": 0,
+      "core:season.vetr": 0
+     }
+    },
     "shore_wetness_min": 0,
     "slope_max_milli": 350,
     "slope_min_milli": 0,
@@ -23720,7 +23942,9 @@
     "warmth_max_milli": 1000,
     "warmth_min_milli": 0,
     "wave": 360,
-    "yields": []
+    "yields": [
+     "core:fibre"
+    ]
    },
    {
     "alt_max_cm": 20000,
@@ -23752,6 +23976,7 @@
     "gather_bonus_milli": 0,
     "gather_second": "",
     "gather_second_milli": 0,
+    "hand_priority": 0,
     "height_mm": 156,
     "id": "core:fly_agaric",
     "keeps_plant": false,
@@ -23825,7 +24050,7 @@
     "gather_second_milli": 0,
     "height_mm": 260,
     "id": "core:forget_me_not",
-    "keeps_plant": false,
+    "keeps_plant": true,
     "kind": "ground",
     "layer": "small",
     "look": "core:forget_me_not",
@@ -23842,10 +24067,15 @@
     "reap_count": 0,
     "reap_item": "",
     "reap_tag": "",
-    "regrow_days": 0,
+    "regrow_days": 5,
     "scale_max_milli": 1250,
     "scale_min_milli": 800,
-    "season_times": {},
+    "season_times": {
+     "core:blue_flowers": {
+      "core:season.haust": 0,
+      "core:season.vetr": 0
+     }
+    },
     "shore_wetness_min": 0,
     "slope_max_milli": 700,
     "slope_min_milli": 0,
@@ -23864,7 +24094,9 @@
     "warmth_max_milli": 1000,
     "warmth_min_milli": 0,
     "wave": 320,
-    "yields": []
+    "yields": [
+     "core:blue_flowers"
+    ]
    },
    {
     "alt_max_cm": 9000,
@@ -24035,7 +24267,7 @@
     "gather_second_milli": 0,
     "height_mm": 330,
     "id": "core:harebell",
-    "keeps_plant": false,
+    "keeps_plant": true,
     "kind": "ground",
     "layer": "small",
     "look": "core:harebell",
@@ -24054,10 +24286,15 @@
     "reap_count": 0,
     "reap_item": "",
     "reap_tag": "",
-    "regrow_days": 0,
+    "regrow_days": 5,
     "scale_max_milli": 1250,
     "scale_min_milli": 800,
-    "season_times": {},
+    "season_times": {
+     "core:blue_flowers": {
+      "core:season.var": 0,
+      "core:season.vetr": 0
+     }
+    },
     "shore_wetness_min": 0,
     "slope_max_milli": 1000,
     "slope_min_milli": 0,
@@ -24076,7 +24313,9 @@
     "warmth_max_milli": 1000,
     "warmth_min_milli": 0,
     "wave": 240,
-    "yields": []
+    "yields": [
+     "core:blue_flowers"
+    ]
    },
    {
     "alt_max_cm": 26000,
@@ -24690,7 +24929,7 @@
     "gather_second_milli": 0,
     "height_mm": 1050,
     "id": "core:meadowsweet",
-    "keeps_plant": false,
+    "keeps_plant": true,
     "kind": "ground",
     "layer": "small",
     "look": "core:meadowsweet",
@@ -24707,10 +24946,16 @@
     "reap_count": 0,
     "reap_item": "",
     "reap_tag": "",
-    "regrow_days": 0,
+    "regrow_days": 5,
     "scale_max_milli": 1250,
     "scale_min_milli": 800,
-    "season_times": {},
+    "season_times": {
+     "core:meadow_flowers": {
+      "core:season.haust": 0,
+      "core:season.var": 0,
+      "core:season.vetr": 0
+     }
+    },
     "shore_wetness_min": 0,
     "slope_max_milli": 350,
     "slope_min_milli": 0,
@@ -24729,7 +24974,9 @@
     "warmth_max_milli": 1000,
     "warmth_min_milli": 0,
     "wave": 450,
-    "yields": []
+    "yields": [
+     "core:meadow_flowers"
+    ]
    },
    {
     "alt_max_cm": 58000,
@@ -25101,7 +25348,7 @@
     "gather_second_milli": 0,
     "height_mm": 520,
     "id": "core:oxeye_daisy",
-    "keeps_plant": false,
+    "keeps_plant": true,
     "kind": "ground",
     "layer": "small",
     "look": "core:oxeye_daisy",
@@ -25118,10 +25365,16 @@
     "reap_count": 0,
     "reap_item": "",
     "reap_tag": "",
-    "regrow_days": 0,
+    "regrow_days": 5,
     "scale_max_milli": 1250,
     "scale_min_milli": 800,
-    "season_times": {},
+    "season_times": {
+     "core:meadow_flowers": {
+      "core:season.haust": 0,
+      "core:season.var": 0,
+      "core:season.vetr": 0
+     }
+    },
     "shore_wetness_min": 0,
     "slope_max_milli": 700,
     "slope_min_milli": 0,
@@ -25140,7 +25393,9 @@
     "warmth_max_milli": 1000,
     "warmth_min_milli": 0,
     "wave": 200,
-    "yields": []
+    "yields": [
+     "core:meadow_flowers"
+    ]
    },
    {
     "alt_max_cm": 18000,
@@ -25592,7 +25847,7 @@
     "gather_second_milli": 0,
     "height_mm": 300,
     "id": "core:red_clover",
-    "keeps_plant": false,
+    "keeps_plant": true,
     "kind": "ground",
     "layer": "small",
     "look": "core:red_clover",
@@ -25609,10 +25864,16 @@
     "reap_count": 0,
     "reap_item": "",
     "reap_tag": "",
-    "regrow_days": 0,
+    "regrow_days": 5,
     "scale_max_milli": 1250,
     "scale_min_milli": 800,
-    "season_times": {},
+    "season_times": {
+     "core:meadow_flowers": {
+      "core:season.haust": 0,
+      "core:season.var": 0,
+      "core:season.vetr": 0
+     }
+    },
     "shore_wetness_min": 0,
     "slope_max_milli": 700,
     "slope_min_milli": 0,
@@ -25631,7 +25892,9 @@
     "warmth_max_milli": 1000,
     "warmth_min_milli": 0,
     "wave": 280,
-    "yields": []
+    "yields": [
+     "core:meadow_flowers"
+    ]
    },
    {
     "alt_max_cm": 10000,
@@ -26920,7 +27183,7 @@
     "gather_second_milli": 0,
     "height_mm": 200,
     "id": "core:thrift",
-    "keeps_plant": false,
+    "keeps_plant": true,
     "kind": "ground",
     "layer": "small",
     "look": "core:thrift",
@@ -26940,10 +27203,15 @@
     "reap_count": 0,
     "reap_item": "",
     "reap_tag": "",
-    "regrow_days": 0,
+    "regrow_days": 5,
     "scale_max_milli": 1250,
     "scale_min_milli": 800,
-    "season_times": {},
+    "season_times": {
+     "core:meadow_flowers": {
+      "core:season.haust": 0,
+      "core:season.vetr": 0
+     }
+    },
     "shore_wetness_min": 0,
     "slope_max_milli": 2500,
     "slope_min_milli": 0,
@@ -26958,7 +27226,9 @@
     "warmth_max_milli": 1000,
     "warmth_min_milli": 0,
     "wave": 440,
-    "yields": []
+    "yields": [
+     "core:meadow_flowers"
+    ]
    },
    {
     "alt_max_cm": 20000,
@@ -27339,7 +27609,7 @@
     "gather_second_milli": 0,
     "height_mm": 110,
     "id": "core:white_clover",
-    "keeps_plant": false,
+    "keeps_plant": true,
     "kind": "ground",
     "layer": "small",
     "look": "core:white_clover",
@@ -27356,10 +27626,16 @@
     "reap_count": 0,
     "reap_item": "",
     "reap_tag": "",
-    "regrow_days": 0,
+    "regrow_days": 5,
     "scale_max_milli": 1250,
     "scale_min_milli": 800,
-    "season_times": {},
+    "season_times": {
+     "core:meadow_flowers": {
+      "core:season.haust": 0,
+      "core:season.var": 0,
+      "core:season.vetr": 0
+     }
+    },
     "shore_wetness_min": 0,
     "slope_max_milli": 700,
     "slope_min_milli": 0,
@@ -27378,7 +27654,9 @@
     "warmth_max_milli": 1000,
     "warmth_min_milli": 0,
     "wave": 290,
-    "yields": []
+    "yields": [
+     "core:meadow_flowers"
+    ]
    },
    {
     "alt_max_cm": 9000,
@@ -27704,7 +27982,7 @@
     "gather_second_milli": 0,
     "height_mm": 560,
     "id": "core:wood_cranesbill",
-    "keeps_plant": false,
+    "keeps_plant": true,
     "kind": "ground",
     "layer": "small",
     "look": "core:wood_cranesbill",
@@ -27721,10 +27999,16 @@
     "reap_count": 0,
     "reap_item": "",
     "reap_tag": "",
-    "regrow_days": 0,
+    "regrow_days": 5,
     "scale_max_milli": 1250,
     "scale_min_milli": 800,
-    "season_times": {},
+    "season_times": {
+     "core:blue_flowers": {
+      "core:season.haust": 0,
+      "core:season.var": 0,
+      "core:season.vetr": 0
+     }
+    },
     "shore_wetness_min": 0,
     "slope_max_milli": 700,
     "slope_min_milli": 0,
@@ -27743,7 +28027,9 @@
     "warmth_max_milli": 1000,
     "warmth_min_milli": 0,
     "wave": 220,
-    "yields": []
+    "yields": [
+     "core:blue_flowers"
+    ]
    },
    {
     "alt_max_cm": 390,
@@ -27840,7 +28126,7 @@
     "gather_second_milli": 0,
     "height_mm": 520,
     "id": "core:yarrow",
-    "keeps_plant": false,
+    "keeps_plant": true,
     "kind": "ground",
     "layer": "small",
     "look": "core:yarrow",
@@ -27858,10 +28144,15 @@
     "reap_count": 0,
     "reap_item": "",
     "reap_tag": "",
-    "regrow_days": 0,
+    "regrow_days": 5,
     "scale_max_milli": 1250,
     "scale_min_milli": 800,
-    "season_times": {},
+    "season_times": {
+     "core:yarrow_heads": {
+      "core:season.var": 0,
+      "core:season.vetr": 0
+     }
+    },
     "shore_wetness_min": 0,
     "slope_max_milli": 900,
     "slope_min_milli": 0,
@@ -27880,7 +28171,9 @@
     "warmth_max_milli": 1000,
     "warmth_min_milli": 0,
     "wave": 310,
-    "yields": []
+    "yields": [
+     "core:yarrow_heads"
+    ]
    },
    {
     "alt_max_cm": 6000,
@@ -28088,6 +28381,13 @@
     "id": "core:food.disir_cup",
     "item": "core:disir_cup",
     "satiety": 5000
+   },
+   {
+    "health": 0,
+    "hydration": 0,
+    "id": "core:food.dried_berries",
+    "item": "core:dried_berries",
+    "satiety": 8000
    },
    {
     "health": 2000,
@@ -28322,11 +28622,27 @@
     "satiety": 4000
    },
    {
+    "effect": "core:warm_belly",
+    "health": 3000,
+    "hydration": 24000,
+    "id": "core:food.rosehip_tea",
+    "item": "core:rosehip_tea",
+    "satiety": 4000
+   },
+   {
     "health": 0,
     "hydration": 0,
     "id": "core:food.rowan_berries",
     "item": "core:rowan_berries",
     "satiety": 3000
+   },
+   {
+    "effect": "core:warm_belly",
+    "health": 0,
+    "hydration": 1500,
+    "id": "core:food.rowan_preserve",
+    "item": "core:rowan_preserve",
+    "satiety": 17000
    },
    {
     "health": 0,
@@ -28388,6 +28704,14 @@
     "satiety": 32000
    },
    {
+    "effect": "core:warm_belly",
+    "health": 0,
+    "hydration": 1000,
+    "id": "core:food.strawberry_jam",
+    "item": "core:strawberry_jam",
+    "satiety": 16000
+   },
+   {
     "health": 0,
     "hydration": 0,
     "id": "core:food.turnip",
@@ -28408,6 +28732,14 @@
     "id": "core:food.wild_strawberries",
     "item": "core:wild_strawberries",
     "satiety": 5000
+   },
+   {
+    "effect": "core:warm_belly",
+    "health": 4000,
+    "hydration": 10000,
+    "id": "core:food.woodland_barley",
+    "item": "core:woodland_barley",
+    "satiety": 34000
    }
   ],
   "core:gait": [
@@ -28787,6 +29119,34 @@
     "weight_g": 200
    },
    {
+    "category": "material",
+    "description": "core:item.blue_dye.description",
+    "durability": 0,
+    "fresh_hours": 0,
+    "id": "core:blue_dye",
+    "name": "core:item.blue_dye.name",
+    "stack_max": 32,
+    "tags": [
+     "plant",
+     "pigment"
+    ],
+    "weight_g": 24
+   },
+   {
+    "category": "material",
+    "description": "core:item.blue_flowers.description",
+    "durability": 0,
+    "fresh_hours": 0,
+    "id": "core:blue_flowers",
+    "name": "core:item.blue_flowers.name",
+    "stack_max": 32,
+    "tags": [
+     "plant",
+     "flower"
+    ],
+    "weight_g": 12
+   },
+   {
     "category": "misc",
     "description": "core:item.boar_helm.description",
     "durability": 140,
@@ -29093,6 +29453,22 @@
    },
    {
     "category": "food",
+    "description": "core:item.dried_berries.description",
+    "durability": 0,
+    "fresh_hours": 720,
+    "id": "core:dried_berries",
+    "name": "core:item.dried_berries.name",
+    "spoils_to": "core:spoiled_food",
+    "stack_max": 32,
+    "tags": [
+     "food",
+     "plant",
+     "dried"
+    ],
+    "weight_g": 22
+   },
+   {
+    "category": "food",
     "description": "core:item.dried_fish.description",
     "durability": 0,
     "fresh_hours": 720,
@@ -29359,6 +29735,20 @@
      "knife"
     ],
     "weight_g": 150
+   },
+   {
+    "category": "material",
+    "description": "core:item.flower_crown.description",
+    "durability": 0,
+    "fresh_hours": 0,
+    "id": "core:flower_crown",
+    "name": "core:item.flower_crown.name",
+    "stack_max": 8,
+    "tags": [
+     "plant",
+     "table_decoration"
+    ],
+    "weight_g": 104
    },
    {
     "category": "food",
@@ -29947,6 +30337,20 @@
     "weight_g": 400
    },
    {
+    "category": "material",
+    "description": "core:item.meadow_flowers.description",
+    "durability": 0,
+    "fresh_hours": 0,
+    "id": "core:meadow_flowers",
+    "name": "core:item.meadow_flowers.name",
+    "stack_max": 32,
+    "tags": [
+     "plant",
+     "flower"
+    ],
+    "weight_g": 12
+   },
+   {
     "category": "food",
     "description": "core:item.meat_root_stew.description",
     "durability": 0,
@@ -30312,6 +30716,21 @@
     "weight_g": 40
    },
    {
+    "category": "food",
+    "description": "core:item.rosehip_tea.description",
+    "durability": 0,
+    "fresh_hours": 24,
+    "id": "core:rosehip_tea",
+    "name": "core:item.rosehip_tea.name",
+    "spoils_to": "core:spoiled_food",
+    "stack_max": 8,
+    "tags": [
+     "food",
+     "cooked"
+    ],
+    "weight_g": 240
+   },
+   {
     "category": "tool",
     "description": "core:item.round_shield.description",
     "durability": 320,
@@ -30342,6 +30761,21 @@
      "berry"
     ],
     "weight_g": 40
+   },
+   {
+    "category": "food",
+    "description": "core:item.rowan_preserve.description",
+    "durability": 0,
+    "fresh_hours": 720,
+    "id": "core:rowan_preserve",
+    "name": "core:item.rowan_preserve.name",
+    "spoils_to": "core:spoiled_food",
+    "stack_max": 8,
+    "tags": [
+     "food",
+     "cooked"
+    ],
+    "weight_g": 110
    },
    {
     "category": "misc",
@@ -30654,6 +31088,21 @@
     "weight_g": 2200
    },
    {
+    "category": "food",
+    "description": "core:item.strawberry_jam.description",
+    "durability": 0,
+    "fresh_hours": 504,
+    "id": "core:strawberry_jam",
+    "name": "core:item.strawberry_jam.name",
+    "spoils_to": "core:spoiled_food",
+    "stack_max": 8,
+    "tags": [
+     "food",
+     "cooked"
+    ],
+    "weight_g": 95
+   },
+   {
     "category": "material",
     "description": "core:item.tallow.description",
     "durability": 0,
@@ -30791,6 +31240,20 @@
     "weight_g": 400
    },
    {
+    "category": "material",
+    "description": "core:item.wild_bouquet.description",
+    "durability": 0,
+    "fresh_hours": 0,
+    "id": "core:wild_bouquet",
+    "name": "core:item.wild_bouquet.name",
+    "stack_max": 8,
+    "tags": [
+     "plant",
+     "table_decoration"
+    ],
+    "weight_g": 78
+   },
+   {
     "category": "food",
     "description": "core:item.wild_strawberries.description",
     "durability": 0,
@@ -30865,6 +31328,21 @@
     "weight_g": 1200
    },
    {
+    "category": "food",
+    "description": "core:item.woodland_barley.description",
+    "durability": 0,
+    "fresh_hours": 48,
+    "id": "core:woodland_barley",
+    "name": "core:item.woodland_barley.name",
+    "spoils_to": "core:spoiled_food",
+    "stack_max": 8,
+    "tags": [
+     "food",
+     "cooked"
+    ],
+    "weight_g": 270
+   },
+   {
     "category": "misc",
     "description": "core:item.wool_cloak.description",
     "durability": 0,
@@ -30932,6 +31410,20 @@
      "station"
     ],
     "weight_g": 14000
+   },
+   {
+    "category": "material",
+    "description": "core:item.yarrow_heads.description",
+    "durability": 0,
+    "fresh_hours": 0,
+    "id": "core:yarrow_heads",
+    "name": "core:item.yarrow_heads.name",
+    "stack_max": 32,
+    "tags": [
+     "plant",
+     "flower"
+    ],
+    "weight_g": 12
    }
   ],
   "core:livestock": [
@@ -38352,6 +38844,33 @@
    },
    {
     "capacity": 4,
+    "id": "core:producer.dried_berries",
+    "inputs": [
+     {
+      "count": 4,
+      "item": "core:berries"
+     }
+    ],
+    "minutes": 1440,
+    "name": "core:producer.dried_berries.name",
+    "order": 11,
+    "outputs": [
+     {
+      "count": 2,
+      "item": "core:dried_berries"
+     }
+    ],
+    "piece": "core:drying_rack",
+    "season_pct": {
+     "core:season.haust": 70,
+     "core:season.sumar": 90,
+     "core:season.var": 110,
+     "core:season.vetr": 130
+    },
+    "water": 0
+   },
+   {
+    "capacity": 4,
     "id": "core:producer.dried_brown_trout",
     "inputs": [
      {
@@ -38406,6 +38925,60 @@
    },
    {
     "capacity": 4,
+    "id": "core:producer.dried_crowberries",
+    "inputs": [
+     {
+      "count": 4,
+      "item": "core:crowberries"
+     }
+    ],
+    "minutes": 1440,
+    "name": "core:producer.dried_berries.name",
+    "order": 12,
+    "outputs": [
+     {
+      "count": 2,
+      "item": "core:dried_berries"
+     }
+    ],
+    "piece": "core:drying_rack",
+    "season_pct": {
+     "core:season.haust": 70,
+     "core:season.sumar": 90,
+     "core:season.var": 110,
+     "core:season.vetr": 130
+    },
+    "water": 0
+   },
+   {
+    "capacity": 4,
+    "id": "core:producer.dried_currants",
+    "inputs": [
+     {
+      "count": 4,
+      "item": "core:red_currants"
+     }
+    ],
+    "minutes": 1440,
+    "name": "core:producer.dried_berries.name",
+    "order": 14,
+    "outputs": [
+     {
+      "count": 2,
+      "item": "core:dried_berries"
+     }
+    ],
+    "piece": "core:drying_rack",
+    "season_pct": {
+     "core:season.haust": 70,
+     "core:season.sumar": 90,
+     "core:season.var": 110,
+     "core:season.vetr": 130
+    },
+    "water": 0
+   },
+   {
+    "capacity": 4,
     "id": "core:producer.dried_fish_cut",
     "inputs": [
      {
@@ -38447,6 +39020,33 @@
      {
       "count": 1,
       "item": "core:dried_fish"
+     }
+    ],
+    "piece": "core:drying_rack",
+    "season_pct": {
+     "core:season.haust": 70,
+     "core:season.sumar": 90,
+     "core:season.var": 110,
+     "core:season.vetr": 130
+    },
+    "water": 0
+   },
+   {
+    "capacity": 4,
+    "id": "core:producer.dried_lingonberries",
+    "inputs": [
+     {
+      "count": 4,
+      "item": "core:lingonberries"
+     }
+    ],
+    "minutes": 1440,
+    "name": "core:producer.dried_berries.name",
+    "order": 13,
+    "outputs": [
+     {
+      "count": 2,
+      "item": "core:dried_berries"
      }
     ],
     "piece": "core:drying_rack",
@@ -38995,6 +39595,93 @@
     "minutes": 1440,
     "name": "core:producer.mead_berry.name",
     "order": 2,
+    "outputs": [
+     {
+      "count": 4,
+      "item": "core:mead_berry"
+     }
+    ],
+    "piece": "core:mead_barrel",
+    "season_pct": {
+     "core:season.sumar": 120,
+     "core:season.vetr": 60
+    },
+    "water": 4
+   },
+   {
+    "capacity": 2,
+    "id": "core:producer.mead_blackberry",
+    "inputs": [
+     {
+      "count": 4,
+      "item": "core:blackberries"
+     },
+     {
+      "count": 2,
+      "item": "core:honey"
+     }
+    ],
+    "minutes": 1440,
+    "name": "core:producer.mead_blackberry.name",
+    "order": 5,
+    "outputs": [
+     {
+      "count": 4,
+      "item": "core:mead_berry"
+     }
+    ],
+    "piece": "core:mead_barrel",
+    "season_pct": {
+     "core:season.sumar": 120,
+     "core:season.vetr": 60
+    },
+    "water": 4
+   },
+   {
+    "capacity": 2,
+    "id": "core:producer.mead_blackcurrant",
+    "inputs": [
+     {
+      "count": 4,
+      "item": "core:black_currants"
+     },
+     {
+      "count": 2,
+      "item": "core:honey"
+     }
+    ],
+    "minutes": 1440,
+    "name": "core:producer.mead_blackcurrant.name",
+    "order": 4,
+    "outputs": [
+     {
+      "count": 4,
+      "item": "core:mead_berry"
+     }
+    ],
+    "piece": "core:mead_barrel",
+    "season_pct": {
+     "core:season.sumar": 120,
+     "core:season.vetr": 60
+    },
+    "water": 4
+   },
+   {
+    "capacity": 2,
+    "id": "core:producer.mead_crowberry",
+    "inputs": [
+     {
+      "count": 4,
+      "item": "core:crowberries"
+     },
+     {
+      "count": 2,
+      "item": "core:honey"
+     }
+    ],
+    "minutes": 1440,
+    "name": "core:producer.mead_crowberry.name",
+    "order": 6,
     "outputs": [
      {
       "count": 4,
@@ -40851,6 +41538,29 @@
     "ticks": 240
    },
    {
+    "id": "core:blue_dye",
+    "inputs": [
+     {
+      "count": 2,
+      "item": "core:blue_flowers"
+     },
+     {
+      "count": 1,
+      "item": "core:resin"
+     }
+    ],
+    "name": "core:recipe.blue_dye.name",
+    "outputs": [
+     {
+      "count": 1,
+      "item": "core:blue_dye"
+     }
+    ],
+    "stand_in": "",
+    "station": "none",
+    "ticks": 60
+   },
+   {
     "id": "core:boar_helm",
     "inputs": [
      {
@@ -41039,6 +41749,33 @@
     "ticks": 120
    },
    {
+    "id": "core:dressing_yarrow",
+    "inputs": [
+     {
+      "count": 2,
+      "item": "core:yarrow_heads"
+     },
+     {
+      "count": 3,
+      "item": "core:fibre"
+     },
+     {
+      "count": 1,
+      "item": "core:resin"
+     }
+    ],
+    "name": "core:recipe.dressing_yarrow.name",
+    "outputs": [
+     {
+      "count": 1,
+      "item": "core:dressing"
+     }
+    ],
+    "stand_in": "",
+    "station": "none",
+    "ticks": 120
+   },
+   {
     "id": "core:faering_packed",
     "inputs": [
      {
@@ -41186,6 +41923,33 @@
      {
       "count": 1,
       "item": "core:flint_knife"
+     }
+    ],
+    "stand_in": "",
+    "station": "none",
+    "ticks": 90
+   },
+   {
+    "id": "core:flower_crown",
+    "inputs": [
+     {
+      "count": 4,
+      "item": "core:meadow_flowers"
+     },
+     {
+      "count": 1,
+      "item": "core:blue_dye"
+     },
+     {
+      "count": 1,
+      "item": "core:cordage"
+     }
+    ],
+    "name": "core:recipe.flower_crown.name",
+    "outputs": [
+     {
+      "count": 1,
+      "item": "core:flower_crown"
      }
     ],
     "stand_in": "",
@@ -42153,6 +42917,29 @@
     "stand_in": "",
     "station": "none",
     "ticks": 150
+   },
+   {
+    "id": "core:wild_bouquet",
+    "inputs": [
+     {
+      "count": 3,
+      "item": "core:meadow_flowers"
+     },
+     {
+      "count": 1,
+      "item": "core:fibre"
+     }
+    ],
+    "name": "core:recipe.wild_bouquet.name",
+    "outputs": [
+     {
+      "count": 1,
+      "item": "core:wild_bouquet"
+     }
+    ],
+    "stand_in": "",
+    "station": "none",
+    "ticks": 45
    },
    {
     "id": "core:winter_boots",
@@ -44014,6 +44801,7 @@
    "core:dish.berry_porridge.name": "Cook berry porridge",
    "core:dish.boiled_eggs.name": "Boil eggs",
    "core:dish.boiled_water.name": "Boil the flask's water",
+   "core:dish.cloudberry_porridge.name": "Cloudberry porridge",
    "core:dish.cooked_meat.name": "Roast meat",
    "core:dish.fish_stew_cut.name": "Big fish stew",
    "core:dish.fish_stew_herring.name": "Herring stew",
@@ -44028,9 +44816,11 @@
    "core:dish.grilled_pike.name": "Grilled pike",
    "core:dish.grilled_saithe.name": "Grilled saithe",
    "core:dish.grilled_salmon.name": "Grilled salmon",
+   "core:dish.lingonberry_porridge.name": "Lingonberry porridge",
    "core:dish.meat_root_stew.name": "Stew meat and roots",
    "core:dish.meat_stew.name": "Stew meat",
    "core:dish.mushroom_broth.name": "Boil mushroom broth",
+   "core:dish.raspberry_porridge.name": "Raspberry porridge",
    "core:dish.roasted_mushrooms.name": "Roast mushrooms",
    "core:dish.roasted_vegetables.name": "Roast vegetables",
    "core:dish.salt.name": "Boil sea water for salt",
@@ -44503,6 +45293,10 @@
    "core:item.blackberries.name": "Blackberries",
    "core:item.blot_share.description": "What the god leaves: the offering is shared, and this part is yours to eat.",
    "core:item.blot_share.name": "Share of the offering",
+   "core:item.blue_dye.description": "A blue paste of crushed petals and resin. It dyes the cord of a flower crown.",
+   "core:item.blue_dye.name": "Blue pigment",
+   "core:item.blue_flowers.description": "Deep blue and violet petals. Gather them in bloom for dye.",
+   "core:item.blue_flowers.name": "Blue flowers",
    "core:item.boar_helm.description": "An iron helmet with the battle boar's tusks riveted at the cheeks. Warriors wore the boar so that he would watch over their necks.",
    "core:item.boar_helm.name": "Boar helm",
    "core:item.bog_iron.description": "Rust-brown ore nodules from wet ground. Smelt them with charcoal in a bloomery.",
@@ -44543,6 +45337,8 @@
    "core:item.disir_cup.name": "Cup of the dísir",
    "core:item.dressing.description": "A strip bound over honey or resin, which keep a wound clean. Half a minute of peace gives back about a quarter of your health; a blow tears it off. It also ends barrow rot.",
    "core:item.dressing.name": "Wound dressing",
+   "core:item.dried_berries.description": "Small, wrinkled and light to carry. They keep for thirty days.",
+   "core:item.dried_berries.name": "Dried berries",
    "core:item.dried_fish.description": "Fish split and hung until it is hard as wood. Weighs little, fills well and needs no fire.",
    "core:item.dried_fish.name": "Stockfish",
    "core:item.dried_meat.description": "Dark strips of wind-dried meat, tough and savoury. Good for a long journey.",
@@ -44577,6 +45373,8 @@
    "core:item.flint.name": "Flint",
    "core:item.flint_knife.description": "A knapped flint blade bound to a stick. From a crouch it strikes deep into an animal that has not noticed you.",
    "core:item.flint_knife.name": "Flint knife",
+   "core:item.flower_crown.description": "A wreath with blue ties and fresh blossoms. Drop it towards a table to decorate it.",
+   "core:item.flower_crown.name": "Flower crown",
    "core:item.fur.description": "A soft pelt, warm to the touch.",
    "core:item.fur.name": "Fur",
    "core:item.grave_nail.description": "A long square nail with a hammered head. Driven into a mound, it keeps the dead below.",
@@ -44651,6 +45449,8 @@
    "core:item.mead.name": "Mead",
    "core:item.mead_berry.description": "Mead brewed with a handful of berries, red as a winter dusk and a little sharper. It feeds and mends a touch more than the plain kind, and sways the world just the same.",
    "core:item.mead_berry.name": "Berry mead",
+   "core:item.meadow_flowers.description": "Soft stems and pale blossoms for weaving or tying in bunches.",
+   "core:item.meadow_flowers.name": "Meadow flowers",
    "core:item.meat_root_stew.description": "Meat and turnips stewed slowly in the pot. The best meal of the land: it keeps you going for a long time.",
    "core:item.meat_root_stew.name": "Meat and root stew",
    "core:item.meat_stew.description": "Meat and mushrooms stewed long in the pot. A meal to work a whole day on.",
@@ -44701,10 +45501,14 @@
    "core:item.roasted_vegetables.name": "Roasted vegetables",
    "core:item.rose_hips.description": "Red hips of the wild rose. Hard and sour raw; they keep all winter.",
    "core:item.rose_hips.name": "Rose hips",
+   "core:item.rosehip_tea.description": "A fragrant cup of rose hips and honey. Best on the day it was brewed.",
+   "core:item.rosehip_tea.name": "Rose hip tea",
    "core:item.round_shield.description": "Raise this board-and-iron shield to deflect an animal in front of you.",
    "core:item.round_shield.name": "Round shield",
    "core:item.rowan_berries.description": "Bitter orange berries. Few eat them raw twice.",
    "core:item.rowan_berries.name": "Rowan berries",
+   "core:item.rowan_preserve.description": "Lingonberries and honey soften the bite of rowan. Keeps for thirty days.",
+   "core:item.rowan_preserve.name": "Rowan preserve",
    "core:item.rune_set.description": "A pouch of marked stones. Use it with a handful of bilberries to cast: the stones tell which way, and how far, deer and boar dwell. Then they rest a while. The carved stones teach other casts.",
    "core:item.rune_set.name": "Rune set",
    "core:item.saithe.description": "A dark sea fish that runs along the coast at dawn and dusk.",
@@ -44745,6 +45549,8 @@
    "core:item.stone_axe.name": "Stone axe",
    "core:item.stone_maul.description": "A heavy cobble lashed to a short haft. It breaks rock, slowly.",
    "core:item.stone_maul.name": "Stone maul",
+   "core:item.strawberry_jam.description": "Wild strawberries simmered in honey. Keeps for three weeks.",
+   "core:item.strawberry_jam.name": "Wild strawberry jam",
    "core:item.tallow.description": "White fat rendered out of meat. It burns in a soapstone lamp.",
    "core:item.tallow.name": "Tallow",
    "core:item.tar.description": "Black pine tar. A coat of it keeps a hull from half of what the sea and the rocks would do to it, and a dip makes good torches.",
@@ -44763,6 +45569,8 @@
    "core:item.warming_stone.name": "Warming stone",
    "core:item.whetstone.description": "A fine-grained stone worn hollow by blades. Carried in the bag, it hones a dulled knife, axe, spear or sword anywhere: half the wear goes. A broken edge still needs the workbench or the forge.",
    "core:item.whetstone.name": "Whetstone",
+   "core:item.wild_bouquet.description": "Meadow flowers tied with a strand of fibre. Drop it towards a table to lay it out.",
+   "core:item.wild_bouquet.name": "Wildflower bouquet",
    "core:item.wild_strawberries.description": "Tiny and sweeter than anything grown. They do not keep.",
    "core:item.wild_strawberries.name": "Wild strawberries",
    "core:item.winter_boots.description": "Hide with the hair left on, stuffed with dry fibre and bound to the calf. Snow, sand and mud slow you much less; in water they are no help, and soaked they warm little.",
@@ -44773,6 +45581,8 @@
    "core:item.wooden_flask.name": "Wooden flask",
    "core:item.wooden_spear.description": "A long shaft with a fire-hardened point. Thrust it from a safe reach, or throw it and fetch it back. Crouch and keep still, and what charges you runs onto the point.",
    "core:item.wooden_spear.name": "Wooden spear",
+   "core:item.woodland_barley.description": "Barley and mushrooms simmered with a hint of juniper. A filling meal for two.",
+   "core:item.woodland_barley.name": "Woodland barley",
    "core:item.wool_cloak.description": "A heavy, much-mended cloak of greasy wool.",
    "core:item.wool_cloak.name": "Wool cloak",
    "core:item.wool_cloth.description": "Woven wool, ready to cut and sew.",
@@ -44781,6 +45591,8 @@
    "core:item.wool_hood.name": "Wool hood",
    "core:item.workbench_kit.description": "Logs and lashings for a rough workbench.",
    "core:item.workbench_kit.name": "Workbench kit",
+   "core:item.yarrow_heads.description": "Small pale clusters from the meadow. Pick in summer and autumn.",
+   "core:item.yarrow_heads.name": "Yarrow heads",
    "core:journal.arctic_char.description": "A fish of the coldest high lakes, red-bellied in autumn. Where you catch one the water rarely warms.",
    "core:journal.arctic_char.title": "Arctic char",
    "core:journal.bilberry.description": "A low bush of the pine wood. It flowers pink in spring and is blue with berries by midsummer; the leaves turn red before they fall.",
@@ -44933,7 +45745,7 @@
    "core:piece.dairy_vat.name": "Dairy vat",
    "core:piece.down_bed.description": "A bed with a quilt and a pillow filled with eiderdown. Whoever sleeps in it, or near it, wakes rested for longer.",
    "core:piece.down_bed.name": "Down bed",
-   "core:piece.drying_rack.description": "Poles lashed into a rack. Hang fish or raw meat on it and let the wind dry them.",
+   "core:piece.drying_rack.description": "Hang fish or meat from the poles, or spread bilberries, crowberries, lingonberries or red currants on the trays.",
    "core:piece.drying_rack.name": "Drying rack",
    "core:piece.fallen_roof.name": "Fallen roof stones",
    "core:piece.fieldstone_well.description": "A compact fieldstone well with a wooden crossbeam and pail. Draws untreated water from the local reserve.",
@@ -45089,6 +45901,7 @@
    "core:producer.charcoal.name": "Charcoal batch",
    "core:producer.cheese.name": "Cheese",
    "core:producer.disablot_offering.name": "Offering to the dísir",
+   "core:producer.dried_berries.name": "Dried berries",
    "core:producer.dried_fish.name": "Stockfish",
    "core:producer.dried_meat.name": "Dried meat",
    "core:producer.grave_nail.name": "Grave-nails",
@@ -45100,6 +45913,9 @@
    "core:producer.jol_offering.name": "Jól offering",
    "core:producer.mead.name": "Mead",
    "core:producer.mead_berry.name": "Berry mead",
+   "core:producer.mead_blackberry.name": "Blackberry mead",
+   "core:producer.mead_blackcurrant.name": "Black currant mead",
+   "core:producer.mead_crowberry.name": "Crowberry mead",
    "core:producer.onion.name": "Onions",
    "core:producer.onion_fed.name": "Onions in fed soil",
    "core:producer.onion_mucked.name": "Onions in manured soil",
@@ -45245,6 +46061,7 @@
    "core:promise.woodcutter_beams.title": "The old people's house",
    "core:recipe.arrow.name": "Arrows",
    "core:recipe.bearded_axe.name": "Forge a bearded axe",
+   "core:recipe.blue_dye.name": "Grind blue petals with resin",
    "core:recipe.boar_helm.name": "Rivet the boar helm",
    "core:recipe.bone_skates.name": "Grind a pair of bone skates",
    "core:recipe.campfire_kit.name": "Campfire kit",
@@ -45253,11 +46070,13 @@
    "core:recipe.cordage.name": "Twist cordage",
    "core:recipe.dressing.name": "Cut dressings and smear them with honey",
    "core:recipe.dressing_bast.name": "Twist a dressing of bast and resin",
+   "core:recipe.dressing_yarrow.name": "Bind a yarrow dressing",
    "core:recipe.fibre_cloak.name": "Weave a fibre cloak",
    "core:recipe.fire_arrow.name": "Fire arrows",
    "core:recipe.fire_striker.name": "Forge a fire striker",
    "core:recipe.fishing_rod.name": "Fishing rod",
    "core:recipe.flint_knife.name": "Flint knife",
+   "core:recipe.flower_crown.name": "Weave a flower crown",
    "core:recipe.grubs.name": "Grubs from spoiled food",
    "core:recipe.hide_shield.name": "Lace a hide shield",
    "core:recipe.horn.name": "Make a horn",
@@ -45295,6 +46114,7 @@
    "core:recipe.travel_tent_kit.name": "Travel tent",
    "core:recipe.warming_stone.name": "Shape and heat a warming stone",
    "core:recipe.whetstone.name": "Shape a whetstone",
+   "core:recipe.wild_bouquet.name": "Tie a wildflower bouquet",
    "core:recipe.winter_boots.name": "Sew winter boots",
    "core:recipe.wolf_cloak.name": "Sew a wolf-pelt cloak",
    "core:recipe.wooden_flask.name": "Carve a wooden flask",
@@ -45584,6 +46404,7 @@
    "core:dish.berry_porridge.name": "Cocer gachas de bayas",
    "core:dish.boiled_eggs.name": "Cocer huevos",
    "core:dish.boiled_water.name": "Hervir el agua de la cantimplora",
+   "core:dish.cloudberry_porridge.name": "Gachas de mora de los pantanos",
    "core:dish.cooked_meat.name": "Asar carne",
    "core:dish.fish_stew_cut.name": "Guiso de pez grande",
    "core:dish.fish_stew_herring.name": "Guiso de arenque",
@@ -45598,9 +46419,11 @@
    "core:dish.grilled_pike.name": "Lucio asado",
    "core:dish.grilled_saithe.name": "Carbonero asado",
    "core:dish.grilled_salmon.name": "Salmón asado",
+   "core:dish.lingonberry_porridge.name": "Gachas de arándanos rojos",
    "core:dish.meat_root_stew.name": "Guisar carne y raíces",
    "core:dish.meat_stew.name": "Guisar carne",
    "core:dish.mushroom_broth.name": "Hervir caldo de setas",
+   "core:dish.raspberry_porridge.name": "Gachas de frambuesa",
    "core:dish.roasted_mushrooms.name": "Asar setas",
    "core:dish.roasted_vegetables.name": "Asar verduras",
    "core:dish.salt.name": "Hervir agua de mar para sacar sal",
@@ -46073,6 +46896,10 @@
    "core:item.blackberries.name": "Zarzamoras",
    "core:item.blot_share.description": "Lo que deja el dios: la ofrenda se comparte, y esta parte es para ti.",
    "core:item.blot_share.name": "Parte de la ofrenda",
+   "core:item.blue_dye.description": "Pasta azul de pétalos machacados con resina. Sirve para teñir el cordón de una corona de flores.",
+   "core:item.blue_dye.name": "Pigmento azul",
+   "core:item.blue_flowers.description": "Pétalos azules y violetas. Recógelos en flor para hacer tinte.",
+   "core:item.blue_flowers.name": "Flores azules",
    "core:item.boar_helm.description": "Un casco de hierro con los colmillos del jabalí de batalla remachados en las mejillas. Los guerreros llevaban el jabalí para que les guardara el cuello.",
    "core:item.boar_helm.name": "Yelmo del jabalí",
    "core:item.bog_iron.description": "Nódulos de mena de color pardo óxido. Fúndelos con carbón en un horno de reducción.",
@@ -46113,6 +46940,8 @@
    "core:item.disir_cup.name": "Copa de las dísir",
    "core:item.dressing.description": "Una tira atada sobre miel o resina, que mantienen limpia la herida. Medio minuto de calma te devuelve cerca de un cuarto de la salud; un golpe la arranca. También corta la podredumbre del túmulo.",
    "core:item.dressing.name": "Venda",
+   "core:item.dried_berries.description": "Pequeñas, arrugadas y ligeras. Se conservan treinta días.",
+   "core:item.dried_berries.name": "Bayas secas",
    "core:item.dried_fish.description": "Pescado abierto y colgado hasta quedar duro como la madera. Pesa poco, llena mucho y no necesita fuego.",
    "core:item.dried_fish.name": "Pescado seco",
    "core:item.dried_meat.description": "Tiras oscuras de carne secada al viento, correosas y sabrosas. Buena para un viaje largo.",
@@ -46147,6 +46976,8 @@
    "core:item.flint.name": "Pedernal",
    "core:item.flint_knife.description": "Una hoja de pedernal tallada y atada a un palo. Agachado, hiere hondo a un animal que no te ha visto.",
    "core:item.flint_knife.name": "Cuchillo de pedernal",
+   "core:item.flower_crown.description": "Una guirnalda con lazos azules y flores frescas. Suéltala frente a una mesa para adornarla.",
+   "core:item.flower_crown.name": "Corona de flores",
    "core:item.fur.description": "Una piel suave, cálida al tacto.",
    "core:item.fur.name": "Pelaje",
    "core:item.grave_nail.description": "Un clavo largo y cuadrado, de cabeza martillada. Hincado en un túmulo, retiene a los muertos abajo.",
@@ -46221,6 +47052,8 @@
    "core:item.mead.name": "Hidromiel",
    "core:item.mead_berry.description": "Hidromiel fermentada con un puñado de bayas, roja como un atardecer de invierno y algo más ácida. Alimenta y cura un poco más que la corriente, y mece el mundo igual.",
    "core:item.mead_berry.name": "Hidromiel de bayas",
+   "core:item.meadow_flowers.description": "Tallos tiernos y flores claras para trenzar o atar en ramos.",
+   "core:item.meadow_flowers.name": "Flores de prado",
    "core:item.meat_root_stew.description": "Carne y nabos guisados despacio en la olla. La mejor comida de la tierra: aguanta mucho tiempo.",
    "core:item.meat_root_stew.name": "Guiso de carne y raíces",
    "core:item.meat_stew.description": "Carne y setas guisadas mucho rato en la olla. Una comida para trabajar todo el día.",
@@ -46271,10 +47104,14 @@
    "core:item.roasted_vegetables.name": "Verduras asadas",
    "core:item.rose_hips.description": "Frutos rojos del rosal silvestre. Duros y ácidos en crudo; aguantan todo el invierno.",
    "core:item.rose_hips.name": "Escaramujos",
+   "core:item.rosehip_tea.description": "Escaramujos y miel en una infusión aromática. Tómala en el día.",
+   "core:item.rosehip_tea.name": "Infusión de escaramujo",
    "core:item.round_shield.description": "Levanta este escudo de tablas y hierro para amortiguar el ataque de un animal de frente.",
    "core:item.round_shield.name": "Escudo redondo",
    "core:item.rowan_berries.description": "Bayas naranjas y amargas. Pocos las comen crudas dos veces.",
    "core:item.rowan_berries.name": "Bayas de serbal",
+   "core:item.rowan_preserve.description": "Los arándanos rojos y la miel suavizan el amargor del serbal. Aguanta treinta días.",
+   "core:item.rowan_preserve.name": "Conserva de serbal",
    "core:item.rune_set.description": "Una bolsa de piedras marcadas. Úsalo con un puñado de arándanos para tirarlas: las piedras dicen hacia dónde, y a qué distancia, viven ciervos y jabalíes. Después descansan un rato. Las piedras talladas enseñan otras tiradas.",
    "core:item.rune_set.name": "Juego de runas",
    "core:item.saithe.description": "Un pez de mar oscuro que recorre la costa al alba y al ocaso.",
@@ -46315,6 +47152,8 @@
    "core:item.stone_axe.name": "Hacha de piedra",
    "core:item.stone_maul.description": "Un canto pesado atado a un mango corto. Parte la roca, despacio.",
    "core:item.stone_maul.name": "Mazo de piedra",
+   "core:item.strawberry_jam.description": "Fresas silvestres cocidas con miel. Aguanta tres semanas.",
+   "core:item.strawberry_jam.name": "Mermelada de fresas silvestres",
    "core:item.tallow.description": "Grasa blanca derretida de la carne. Arde en una lámpara de esteatita.",
    "core:item.tallow.name": "Sebo",
    "core:item.tar.description": "Alquitrán negro de pino. Una mano le ahorra al casco la mitad del daño del mar y las rocas, y con un poco se hacen buenas antorchas.",
@@ -46333,6 +47172,8 @@
    "core:item.warming_stone.name": "Piedra de calor",
    "core:item.whetstone.description": "Una piedra de grano fino, ahuecada por los filos. En la bolsa, afila en cualquier parte un cuchillo, hacha, lanza o espada gastados: recupera la mitad del desgaste. Un filo roto sigue necesitando el banco o la fragua.",
    "core:item.whetstone.name": "Piedra de afilar",
+   "core:item.wild_bouquet.description": "Flores de prado atadas con una hebra. Suelta el ramo frente a una mesa para adornarla.",
+   "core:item.wild_bouquet.name": "Ramo de flores silvestres",
    "core:item.wild_strawberries.description": "Diminutas y más dulces que nada cultivado. No aguantan.",
    "core:item.wild_strawberries.name": "Fresas silvestres",
    "core:item.winter_boots.description": "Piel con el pelo puesto, rellena de fibra seca y atada a la pantorrilla. La nieve, la arena y el barro te frenan mucho menos; en el agua no ayudan, y empapadas abrigan poco.",
@@ -46343,6 +47184,8 @@
    "core:item.wooden_flask.name": "Cantimplora de madera",
    "core:item.wooden_spear.description": "Un astil largo con la punta endurecida al fuego. Se clava desde lejos, o se lanza y luego se recoge. Si te agachas y te quedas quieto, quien te embista se clavará en la punta.",
    "core:item.wooden_spear.name": "Lanza de madera",
+   "core:item.woodland_barley.description": "Cebada y setas a fuego lento con un toque de enebro. Cada olla da para dos.",
+   "core:item.woodland_barley.name": "Cebada del bosque",
    "core:item.wool_cloak.description": "Una capa pesada de lana grasienta, muy remendada.",
    "core:item.wool_cloak.name": "Capa de lana",
    "core:item.wool_cloth.description": "Lana tejida, lista para cortar y coser.",
@@ -46351,6 +47194,8 @@
    "core:item.wool_hood.name": "Capucha de lana",
    "core:item.workbench_kit.description": "Troncos y ataduras para un banco de trabajo tosco.",
    "core:item.workbench_kit.name": "Kit de banco de trabajo",
+   "core:item.yarrow_heads.description": "Pequeños ramilletes claros del prado. Se recogen en verano y otoño.",
+   "core:item.yarrow_heads.name": "Flores de milenrama",
    "core:journal.arctic_char.description": "Un pez de los lagos altos más fríos, de vientre rojo en otoño. Donde pescas uno, el agua rara vez se templa.",
    "core:journal.arctic_char.title": "Salvelino",
    "core:journal.bilberry.description": "Mata baja del pinar. Florece rosa en primavera y a mediados de verano está azul de bayas; las hojas enrojecen antes de caer.",
@@ -46503,7 +47348,7 @@
    "core:piece.dairy_vat.name": "Tina de leche",
    "core:piece.down_bed.description": "Una cama con colcha y almohada rellenas de plumón de eider. Quien duerme en ella, o cerca, despierta descansado durante más tiempo.",
    "core:piece.down_bed.name": "Cama de plumón",
-   "core:piece.drying_rack.description": "Varas atadas en un armazón. Cuelga pescado o carne cruda y deja que el viento los seque.",
+   "core:piece.drying_rack.description": "Cuelga pescado o carne de las varas o extiende arándanos, camarinas, arándanos rojos o grosellas rojas en las bandejas.",
    "core:piece.drying_rack.name": "Secadero",
    "core:piece.fallen_roof.name": "Piedras caídas del techo",
    "core:piece.fieldstone_well.description": "Un pozo pequeño de piedra seca con travesaño y cubo de madera. Extrae agua sin tratar de la reserva subterránea.",
@@ -46659,6 +47504,7 @@
    "core:producer.charcoal.name": "Tanda de carbón",
    "core:producer.cheese.name": "Queso",
    "core:producer.disablot_offering.name": "Ofrenda a las dísir",
+   "core:producer.dried_berries.name": "Bayas secas",
    "core:producer.dried_fish.name": "Pescado seco",
    "core:producer.dried_meat.name": "Carne seca",
    "core:producer.grave_nail.name": "Clavos de tumba",
@@ -46670,6 +47516,9 @@
    "core:producer.jol_offering.name": "Ofrenda de Jól",
    "core:producer.mead.name": "Hidromiel",
    "core:producer.mead_berry.name": "Hidromiel de bayas",
+   "core:producer.mead_blackberry.name": "Hidromiel de mora",
+   "core:producer.mead_blackcurrant.name": "Hidromiel de grosella negra",
+   "core:producer.mead_crowberry.name": "Hidromiel de camarina",
    "core:producer.onion.name": "Cebollas",
    "core:producer.onion_fed.name": "Cebollas en tierra abonada",
    "core:producer.onion_mucked.name": "Cebollas en tierra estercolada",
@@ -46815,6 +47664,7 @@
    "core:promise.woodcutter_beams.title": "La casa de los antiguos",
    "core:recipe.arrow.name": "Flechas",
    "core:recipe.bearded_axe.name": "Forjar un hacha barbada",
+   "core:recipe.blue_dye.name": "Moler pétalos azules con resina",
    "core:recipe.boar_helm.name": "Remachar el yelmo del jabalí",
    "core:recipe.bone_skates.name": "Alisar unos patines de hueso",
    "core:recipe.campfire_kit.name": "Kit de hoguera",
@@ -46823,11 +47673,13 @@
    "core:recipe.cordage.name": "Retorcer cordel",
    "core:recipe.dressing.name": "Cortar vendas y untarlas de miel",
    "core:recipe.dressing_bast.name": "Trenzar una venda de fibra y resina",
+   "core:recipe.dressing_yarrow.name": "Trenzar una venda de milenrama",
    "core:recipe.fibre_cloak.name": "Tejer una capa de fibra",
    "core:recipe.fire_arrow.name": "Flechas de fuego",
    "core:recipe.fire_striker.name": "Forjar un eslabón de fuego",
    "core:recipe.fishing_rod.name": "Caña de pescar",
    "core:recipe.flint_knife.name": "Cuchillo de pedernal",
+   "core:recipe.flower_crown.name": "Trenzar una corona de flores",
    "core:recipe.grubs.name": "Larvas de comida estropeada",
    "core:recipe.hide_shield.name": "Armar un escudo de cuero",
    "core:recipe.horn.name": "Hacer un cuerno",
@@ -46865,6 +47717,7 @@
    "core:recipe.travel_tent_kit.name": "Tienda de viaje",
    "core:recipe.warming_stone.name": "Tallar y calentar una piedra de calor",
    "core:recipe.whetstone.name": "Tallar una piedra de afilar",
+   "core:recipe.wild_bouquet.name": "Atar un ramo silvestre",
    "core:recipe.winter_boots.name": "Coser unas botas de invierno",
    "core:recipe.wolf_cloak.name": "Coser una capa de piel de lobo",
    "core:recipe.wooden_flask.name": "Tallar una cantimplora de madera",

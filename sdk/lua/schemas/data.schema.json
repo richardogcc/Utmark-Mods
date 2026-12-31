@@ -1886,6 +1886,12 @@
                   "maximum": 1000,
                   "description": "chance, fixed per prop, of the gather bonus"
                },
+               "hand_priority": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 4,
+                  "description": "hired foraging within a storage category, 0 excludes this species, 1 if omitted, 4 first"
+               },
                "bonus_rain_milli": {
                   "type": "integer",
                   "minimum": 1,

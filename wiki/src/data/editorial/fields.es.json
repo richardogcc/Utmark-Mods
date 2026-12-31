@@ -187,6 +187,7 @@
   "strike_bonus": "un objeto que puede añadir al romperse",
   "strike_bonus_milli": "probabilidad en cada tirada (hay dos) de ese objeto añadido",
   "gather_bonus": "un objeto que puede añadir al recolectarla",
+  "hand_priority": "Prioridad de recolección de los jornaleros por tipo de arcón. De 1 a 4, con 4 como preferencia máxima. Si se omite vale 1. Usa 0 para excluir la especie.",
   "bonus_rain_milli": "Media mínima de lluvia líquida local en las dos últimas horas de juego, en milésimas, para obtener gather_bonus. Requiere yields y una probabilidad positiva en gather_bonus_milli.",
   "gather_bonus_milli": "probabilidad de ese añadido, fija para cada ejemplar",
   "gather_second": "un segundo objeto que puede añadir al recolectarla",

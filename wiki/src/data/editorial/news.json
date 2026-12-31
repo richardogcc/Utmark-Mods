@@ -1,6 +1,11 @@
 [
   {
     "date": "2026-12-31", "to": "reference/plants",
+    "en": { "title": "Hired foragers", "text": "From Utmark 0.2.0-alpha.45 set hand_priority on core:flora definitions or patches. Use 0 to reserve a species for players, or 1 to 4 to rank it within its storage category. The default is 1." },
+    "es": { "title": "Recolección por jornaleros", "text": "Desde Utmark 0.2.0-alpha.45 puedes fijar hand_priority en definiciones o parches de core:flora. Usa 0 para reservar una especie al jugador o de 1 a 4 para darle prioridad dentro de su categoría de almacenamiento. Por defecto vale 1." }
+  },
+  {
+    "date": "2026-12-31", "to": "reference/plants",
     "en": { "title": "Harvest after rain", "text": "From Utmark 0.2.0-alpha.44 a core:flora record can use bonus_rain_milli to require recent rain for an extra item. See core:bolete for the threshold, the fixed chance per plant and the regular yield." },
     "es": { "title": "Recolección tras la lluvia", "text": "Desde Utmark 0.2.0-alpha.44, el campo bonus_rain_milli de core:flora permite exigir lluvia reciente para obtener un objeto extra. Consulta el umbral, la probabilidad por ejemplar y la cosecha normal en core:bolete." }
   },
