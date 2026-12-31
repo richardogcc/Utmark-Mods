@@ -105,3 +105,21 @@ utmark-mod content coverage
 ```
 
 [How far the API reaches](/en/lua/coverage/) counts it kind by kind.
+
+## Field guide and foraging
+
+From Alpha 48 with API 1.0.0-rc.8, use <F n="flora.list" /> for up to 64 ids per page and <F n="flora.get" /> for one species. The next field gives the cursor for the following page and disappears at the end. Guide queries share the content lookup budget.
+
+```lua
+local guide = utmark.flora.list({limit=8})
+utmark.events.on("world.start", function()
+    if guide.next then
+        local more = utmark.flora.list({limit=8, cursor=guide.next})
+        if more.rows[1] then utmark.log.info(more.rows[1].id) end
+    end
+end)
+```
+
+Compare <F n="flora.habitat" /> and <F n="flora.seasons" /> to distinguish growing conditions from flowering seasons. The server needs quests for <F n="flora.discovered" />. The species definition is public even before a player discovers it.
+
+To interact, declare server scope and the permissions commands and foraging. Use <F n="flora.nearby" /> during the player's plants command. With the harvest command and the local name the player typed, <F n="flora.harvest" /> requests one crop from your pack. Wait for core:flora.gathered to confirm the harvest. See the [SDK example](https://github.com/richardogcc/Utmark-Mods/blob/main/sdk/lua/Advanced.en.md) for the manifest and script.

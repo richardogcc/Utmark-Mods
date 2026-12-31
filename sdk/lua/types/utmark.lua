@@ -1,5 +1,5 @@
 ---@meta
----Utmark Lua 1.0.0-rc.7 · editor only
+---Utmark Lua 1.0.0-rc.8 · editor only
 ---@alias UtScalar string|integer|boolean
 ---@alias UtScope integer|'world'|'global'|'profile'
 ---@alias UtEventName
@@ -115,6 +115,7 @@
 ---@class UtEvent
 ---@field player? integer
 ---@field issuer? integer
+---@field species? string
 ---@field item? string
 ---@field count? integer
 ---@field fish? string
@@ -632,8 +633,8 @@ function utmark.economy.market(player) end
 ---@return table|nil
 function utmark.economy.ware(id) end
 
----Seed terrain at integer metres without streaming.
----Terreno de la semilla en metros enteros sin cargar regiones.
+---Seed terrain at integer metres without streaming. Includes climate moisture and warmth (0 to 1) and surface material soil.
+---Terreno de la semilla en metros enteros sin cargar regiones. Incluye humedad y calidez climáticas (moisture y warmth de 0 a 1) y material superficial (soil).
 ---S · terrain · 0.2.0
 ---@param x integer
 ---@param z integer
@@ -1096,6 +1097,59 @@ function utmark.ui.story(player, name) end
 ---B · base · 1.0.0-rc.5
 ---@return table
 function utmark.mods.budget() end
+utmark.flora = {}
+
+---Public species ids by page. Uses the same limit and cursor as content.list and shares its lookup budget.
+---Identificadores públicos de especies por páginas. Comparte límite, cursor y presupuesto de consultas con content.list.
+---B · base · 1.0.0-rc.8
+---@param page? table
+---@return table
+function utmark.flora.list(page) end
+
+---Public core:flora record, including its look and yields. Nil if unknown. No locations or harvested state.
+---Registro público core:flora con su aspecto y sus recursos. Devuelve nil si se desconoce. No incluye ubicaciones ni estado de recolección.
+---B · base · 1.0.0-rc.8
+---@param id string
+---@return table|nil
+function utmark.flora.get(id) end
+
+---Placement rules including materials, climate, canopy and colony requirements. Nil if unknown.
+---Reglas de distribución con materiales, clima, cobertura de copas y requisitos de las colonias. Devuelve nil si se desconoce.
+---B · base · 1.0.0-rc.8
+---@param id string
+---@return table|nil
+function utmark.flora.habitat(id) end
+
+---Seasonal rules including stands_in, yields, season_times and regrow_days. The optional appearance table describes visual seasons. Nil if unknown.
+---Reglas estacionales con stands_in, yields, season_times y regrow_days. La tabla opcional appearance describe el aspecto por estación. Devuelve nil si se desconoce.
+---B · base · 1.0.0-rc.8
+---@param id string
+---@return table|nil
+function utmark.flora.seasons(id) end
+
+---Only during the player's plants command. Up to eight of this pack's standing crops within 1 or 2 metres, nearest first. Rows give species, distance_mm, stage and harvestable. No coordinates. Empty outside the request.
+---Solo durante la orden plants del jugador. Hasta ocho plantas del paquete a 1 o 2 metros, las más cercanas primero. Filas con species, distance_mm, stage y harvestable. Sin coordenadas. Lista vacía fuera de la petición.
+---S · foraging · 1.0.0-rc.8
+---@param player integer
+---@param radius integer
+---@return table
+function utmark.flora.nearby(player, radius) end
+
+---Only during harvest LOCAL_ID by this player. Propose gathering the nearest ready plant of that exact pack species within 2 m. Supply the full species id. True means queued. The server checks gathering after a successful callback.
+---Solo durante harvest ID_LOCAL de este jugador. Propone recoger la planta madura más cercana de esa especie del paquete a 2 m. Usa el identificador completo. True indica una propuesta. El servidor comprueba la recolección al terminar la llamada sin errores.
+---S · foraging · 1.0.0-rc.8
+---@param player integer
+---@param id string
+---@return boolean
+function utmark.flora.harvest(player, id) end
+
+---Whether this player has unlocked the species in the herbarium. False for an unknown plant, nil for an absent player. Requires quests.
+---Indica si el jugador ha desbloqueado la especie en el herbario. Devuelve false para una planta desconocida y nil si falta el jugador. Requiere quests.
+---S · quests · 1.0.0-rc.8
+---@param player integer
+---@param id string
+---@return boolean|nil
+function utmark.flora.discovered(player, id) end
 utmark.content = {}
 
 ---The ids of every kind of content of the session, in order.

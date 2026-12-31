@@ -1,5 +1,5 @@
 {
-  "api": "1.0.0-rc.7",
+  "api": "1.0.0-rc.8",
   "versions": [
     {"api": "0.1.0", "game": "0.2.0-alpha.3", "en": "Events, timers, settings, private storage, notices, gifts, states and trade", "es": "Eventos, temporizadores, ajustes, datos propios, avisos, regalos, estados y comercio"},
     {"api": "0.2.0", "game": "0.2.0-alpha.3", "en": "Random draws, filters, players, recipes, farms, settlements, nearby animals and channels between mods", "es": "Azar, filtros, jugadores, recetas, cultivos, poblados, animales cercanos y canales entre mods"},
@@ -11,7 +11,8 @@
     {"api": "1.0.0-rc.4", "game": "0.2.0-alpha.26", "en": "Hired workers and their rules", "es": "Trabajadores contratados y sus normas"},
     {"api": "1.0.0-rc.5", "game": "0.2.0-alpha.27", "en": "Apparitions with their own figure, sound and story, the air round a place, and the mod's budget", "es": "Apariciones con figura, sonido y relato propios, el aire de un lugar y el presupuesto del mod"},
     {"api": "1.0.0-rc.6", "game": "0.2.0-alpha.31", "en": "The content of the session: every kind, record and field, with filters, pages and what names what; and the numbers of the game a script may adjust while it is played", "es": "El contenido de la sesión: todos los tipos, definiciones y propiedades, con filtros, páginas y qué nombra a qué; y los números del juego que un script puede ajustar mientras se juega"},
-    {"api": "1.0.0-rc.7", "game": "0.2.0-alpha.40", "en": "The interface, the gestures and the radial wheels of the player's own machine: what they are, what changes in them, and asking for a gesture or a wheel as the player does", "es": "La interfaz, los gestos y las ruedas radiales del equipo del propio jugador: cómo son, qué cambia en ellos y pedir un gesto o una rueda como lo hace el jugador"}
+    {"api": "1.0.0-rc.7", "game": "0.2.0-alpha.40", "en": "The interface, the gestures and the radial wheels of the player's own machine: what they are, what changes in them, and asking for a gesture or a wheel as the player does", "es": "La interfaz, los gestos y las ruedas radiales del equipo del propio jugador: cómo son, qué cambia en ellos y pedir un gesto o una rueda como lo hace el jugador"},
+    {"api": "1.0.0-rc.8", "game": "0.2.0-alpha.48", "en": "Plant definitions, habitats, seasons, herbarium discoveries and gathering on request", "es": "Especies, hábitats, estaciones, descubrimientos del herbario y recolección a petición del jugador"}
   ],
   "platforms": [
     {"en": ["macOS (Apple silicon)", "yes", "yes", "run while it is developed"], "es": ["macOS (Apple Silicon)", "sí", "sí", "se ejecuta durante el desarrollo"]},
@@ -124,6 +125,7 @@
     "---@class UtEvent",
     "---@field player? integer",
     "---@field issuer? integer",
+    "---@field species? string",
     "---@field item? string",
     "---@field count? integer",
     "---@field fish? string",
@@ -845,8 +847,8 @@
       "terrain",
       "0.2.0",
       false,
-      "Seed terrain at integer metres without streaming.",
-      "Terreno de la semilla en metros enteros sin cargar regiones."
+      "Seed terrain at integer metres without streaming. Includes climate moisture and warmth (0 to 1) and surface material soil.",
+      "Terreno de la semilla en metros enteros sin cargar regiones. Incluye humedad y calidez climáticas (moisture y warmth de 0 a 1) y material superficial (soil)."
     ],
     [
       "weather.at",
@@ -1485,6 +1487,83 @@
       false,
       "What your script may spend in a tick beside the scripts of this session: instructions, calls, queries (reads of the world around a place), events, actions, writes (to saved data), timers and memory in bytes, with calls_left, queries_left and events_left. It shrinks when many scripts share a session.",
       "Lo que tu script puede gastar en un tick junto a los demás de la sesión: instructions, calls, queries (lecturas del mundo en torno a un lugar), events, actions, writes (en datos guardados), timers y memory en bytes, con calls_left, queries_left y events_left. Se reduce cuando muchos scripts comparten la sesión."
+    ],
+    [
+      "flora.list",
+      "page?:table",
+      "table",
+      "B",
+      "",
+      "1.0.0-rc.8",
+      false,
+      "Public species ids by page. Uses the same limit and cursor as content.list and shares its lookup budget.",
+      "Identificadores públicos de especies por páginas. Comparte límite, cursor y presupuesto de consultas con content.list."
+    ],
+    [
+      "flora.get",
+      "id:string",
+      "table|nil",
+      "B",
+      "",
+      "1.0.0-rc.8",
+      false,
+      "Public core:flora record, including its look and yields. Nil if unknown. No locations or harvested state.",
+      "Registro público core:flora con su aspecto y sus recursos. Devuelve nil si se desconoce. No incluye ubicaciones ni estado de recolección."
+    ],
+    [
+      "flora.habitat",
+      "id:string",
+      "table|nil",
+      "B",
+      "",
+      "1.0.0-rc.8",
+      false,
+      "Placement rules including materials, climate, canopy and colony requirements. Nil if unknown.",
+      "Reglas de distribución con materiales, clima, cobertura de copas y requisitos de las colonias. Devuelve nil si se desconoce."
+    ],
+    [
+      "flora.seasons",
+      "id:string",
+      "table|nil",
+      "B",
+      "",
+      "1.0.0-rc.8",
+      false,
+      "Seasonal rules including stands_in, yields, season_times and regrow_days. The optional appearance table describes visual seasons. Nil if unknown.",
+      "Reglas estacionales con stands_in, yields, season_times y regrow_days. La tabla opcional appearance describe el aspecto por estación. Devuelve nil si se desconoce."
+    ],
+    [
+      "flora.nearby",
+      "player:integer,radius:integer",
+      "table",
+      "S",
+      "foraging",
+      "1.0.0-rc.8",
+      false,
+      "Only during the player's plants command. Up to eight of this pack's standing crops within 1 or 2 metres, nearest first. Rows give species, distance_mm, stage and harvestable. No coordinates. Empty outside the request.",
+      "Solo durante la orden plants del jugador. Hasta ocho plantas del paquete a 1 o 2 metros, las más cercanas primero. Filas con species, distance_mm, stage y harvestable. Sin coordenadas. Lista vacía fuera de la petición."
+    ],
+    [
+      "flora.harvest",
+      "player:integer,id:string",
+      "boolean",
+      "S",
+      "foraging",
+      "1.0.0-rc.8",
+      false,
+      "Only during harvest LOCAL_ID by this player. Propose gathering the nearest ready plant of that exact pack species within 2 m. Supply the full species id. True means queued. The server checks gathering after a successful callback.",
+      "Solo durante harvest ID_LOCAL de este jugador. Propone recoger la planta madura más cercana de esa especie del paquete a 2 m. Usa el identificador completo. True indica una propuesta. El servidor comprueba la recolección al terminar la llamada sin errores."
+    ],
+    [
+      "flora.discovered",
+      "player:integer,id:string",
+      "boolean|nil",
+      "S",
+      "quests",
+      "1.0.0-rc.8",
+      false,
+      "Whether this player has unlocked the species in the herbarium. False for an unknown plant, nil for an absent player. Requires quests.",
+      "Indica si el jugador ha desbloqueado la especie en el herbario. Devuelve false para una planta desconocida y nil si falta el jugador. Requiere quests."
     ],
     [
       "content.types",

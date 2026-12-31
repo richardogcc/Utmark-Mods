@@ -19,6 +19,105 @@ del gremio puede aparecer de 6 a 19. El motor elige quién lo ocupa. El panel pe
 ruta. El servidor comprueba la respuesta y guarda la ruta del personaje. Al caminar sobre terreno
 explorado aparece una marca temporal. En cooperativo prueba `/mod river_guild:standing`.
 
+## Herramientas botánicas
+
+Asigna a GAME la ruta al directorio de contenido del juego. Elige flora, flower, berry-bush,
+fungus o aquatic-plant. Cada plantilla genera registros editables, traducciones y una ficha
+del diario. Revisa la cosecha, el hábitat, el orden de aparición, la versión y la licencia.
+Estos paquetes cambian el contenido del mundo.
+
+```sh
+utmark-mod create field_notes --template flower --game "$GAME"
+utmark-mod flora validate field_notes --game "$GAME"
+utmark-mod flora inspect field_notes:sky_bell --mod field_notes --game "$GAME"
+utmark-mod flora habitats field_notes:sky_bell --mod field_notes --game "$GAME"
+utmark-mod flora preview field_notes:sky_bell core:season.sumar --mod field_notes --game "$GAME" --out bell.glb
+utmark-mod flora sample field_notes:sky_bell 1 -42 -107 --mod field_notes --game "$GAME" --json
+```
+
+Compara los tres niveles de detalle en un archivo GLB nuevo. Revisa la primera variante
+en varias estaciones antes de probarla en una partida temporal. La búsqueda usa la semilla
+y una celda de 16 m en una isla sin editar. Explora hasta cuatro celdas alrededor y devuelve
+milímetros. No indica si la planta está visible en ese momento o si ya se ha recogido.
+
+En una planta que permanece tras la cosecha (`keeps_plant`), el fruto maduro tapa la flor.
+Si heredas un aspecto con frutos para recoger flores, usa `"fruit": "none"` y `"fruits": 0`
+en el aspecto. `flora validate` avisa si el fruto tapa todas las floraciones antes de recogerlo.
+
+### Consultar la guía de campo
+
+Con Lua 1.0.0-rc.8, tanto el cliente como el servidor pueden leer las definiciones
+públicas de `utmark.content` incluso durante el registro. Si el script las consulta,
+pruébalo con `utmark-mod test CARPETA --game "$GAME"`. Cada llamada consume una
+consulta del presupuesto compartido. `flora.list({limit=32})` devuelve una página de
+identificadores en rows. Pasa next como cursor hasta que desaparezca.
+
+```lua
+local f = utmark.flora
+local id = "core:oxeye_daisy"
+local plant = f.get(id)
+local habitat = f.habitat(id)
+local calendar = f.seasons(id)
+if plant and habitat and calendar then
+    utmark.events.on("world.start", function()
+        utmark.log.info(plant.id .. " " .. habitat.layer)
+    end)
+end
+```
+
+Si stands_in está vacío, la planta está presente todo el año. El multiplicador de
+una estación omitida vale uno. Puede faltar la tabla appearance. Cuando la planta
+permanece tras la cosecha, consulta yields y season_times para conocer las épocas
+de fruto maduro. Su presencia también depende de la última recolección.
+Solo el servidor con el permiso quests puede consultar `f.discovered(player,id)`.
+Basta con desbloquear la ficha, aunque no se haya pulsado Estudiar. Durante la
+partida puedes escuchar core:flora.gathered (issuer, species) y core:achievement.unlocked
+(player, achievement). La prueba sin partida no da acceso a jugadores, posiciones,
+almacenamiento ni escrituras.
+
+### Recoger a petición del jugador
+
+En la plantilla de flor anterior añade `lua.json` junto a pack.json y crea scripts/main.lua.
+Usa un mundo nuevo y autoriza el hash del script antes de jugar. El ejemplo requiere la Alpha 48.
+
+```json
+{
+  "api": "1.0.0-rc.8", "scope": "server", "revision": 1,
+  "entries": ["scripts/main.lua"], "permissions": ["commands", "foraging"],
+  "commands": {
+    "plants": {"role": "player", "type": "none", "help": "plants"},
+    "harvest": {"role": "player", "type": "text", "help": "sky_bell"}
+  }
+}
+```
+
+`scripts/main.lua`
+
+```lua
+local u = utmark
+u.events.on("commands.run", function(e)
+    if e.name == "plants" then
+        local rows = u.flora.nearby(e.player, 2)
+        u.commands.reply(rows[1] and rows[1].stage or "-")
+    elseif e.name == "harvest" then
+        if not u.flora.harvest(e.player, "field_notes:" .. e.value) then
+            u.commands.reply("-")
+        end
+    end
+end)
+```
+
+Pulsa / en una partida individual con mods o en cooperativo. Escribe `/mod` para ver la ayuda
+y prueba `/mod field_notes:plants` junto a una campanilla celeste. La consulta devuelve
+hasta ocho plantas del propio paquete a 1 o 2 metros, empezando por la más cercana.
+Cada fila contiene species, distance_mm, stage (ready, picked o resting) y harvestable.
+Un guion indica que no hay coincidencias. `/mod field_notes:harvest sky_bell` solicita la
+campanilla disponible más cercana a 2 m como máximo. Tras los dos puntos usa el identificador
+local exacto que escribió el jugador. True pone la solicitud en cola. Cuando el script termina
+con éxito, el servidor comprueba permisos, alcance, cosecha e inventario. El evento
+core:flora.gathered confirma la recogida. Ambas llamadas consumen presupuesto de consultas
+espaciales y de acciones. No se pueden usar desde un temporizador ni para otro jugador.
+
 ## Reglas del juego
 
 - Registra datos estáticos en data/*.json antes de crear el mundo. Consulta tipos, campos y límites

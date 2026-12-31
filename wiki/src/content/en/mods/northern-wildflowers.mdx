@@ -33,3 +33,13 @@ The [plant rules](/en/reference/plants/) give the species a place to grow. The h
 <File of="mods/northern_wildflowers" path="data/rose_spire.json" lines="48-65" mark="54,58,59,61" />
 
 Match the species in the gather event and credit the player who picked it. Matching only the item would confuse all the flowers that give the same petals. The recipe does the opposite, so a player can mix petals from several species.
+
+## Try another species
+
+With Alpha 48 you can make a flower of your own in a fresh folder. Replace GAME with the path to the game's content folder. Compare the levels of detail in the GLB and check scale and wind in a test world. This mod works entirely through data.
+
+```sh
+utmark-mod create field_notes --template flower --game "GAME"
+utmark-mod flora validate field_notes --game "GAME"
+utmark-mod flora preview field_notes:sky_bell core:season.sumar --mod field_notes --game "GAME" --out bell.glb
+```

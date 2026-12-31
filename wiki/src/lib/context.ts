@@ -16,7 +16,7 @@ const F: Record<string, string[]> = {
   producer: ['farming.definition', 'entities.nearby'],
   piece: ['buildings.definition', 'entities.nearby', 'entities.get', 'entities.place', 'entities.remove', 'entities.hinge'],
   build_category: ['buildings.definition'],
-  flora: ['random.chance', 'inventory.give'],
+  flora: ['flora.list', 'flora.get', 'flora.habitat', 'flora.seasons', 'flora.discovered', 'flora.nearby', 'flora.harvest'],
   fauna: ['animals.species', 'entities.nearby', 'entities.get'],
   livestock: ['animals.species', 'entities.nearby'],
   fish: ['fishing.species', 'fishing.record', 'fishing.window', 'fishing.bonus'],

@@ -19,6 +19,100 @@ not guarantee a particular yard or stable named NPC. The shared UI presents a tr
 The authoritative handler validates its range and stores the player's route. The map shows a
 temporary marker once the player moves over explored land. In co-op use `/mod river_guild:standing`.
 
+## Botanical tools
+
+Set GAME to your game content directory. Choose flora, flower, berry-bush, fungus or
+aquatic-plant. Each template writes editable records, translations and a journal entry.
+Review yields, habitat, wave, game version and licence. These packs change world content.
+
+```sh
+utmark-mod create field_notes --template flower --game "$GAME"
+utmark-mod flora validate field_notes --game "$GAME"
+utmark-mod flora inspect field_notes:sky_bell --mod field_notes --game "$GAME"
+utmark-mod flora habitats field_notes:sky_bell --mod field_notes --game "$GAME"
+utmark-mod flora preview field_notes:sky_bell core:season.sumar --mod field_notes --game "$GAME" --out bell.glb
+utmark-mod flora sample field_notes:sky_bell 1 -42 -107 --mod field_notes --game "$GAME" --json
+```
+
+Compare the three levels of detail in a new GLB file. Check the first variant in different
+seasons before trying it in a temporary game. The sample uses the seed and a 16 m cell
+on an unedited island, searches up to four cells out and reports millimetres.
+It cannot tell whether a plant is currently visible or has been picked.
+
+On a plant kept after picking (`keeps_plant`), ripe fruit hides the flower. When adapting
+a fruiting look for cut flowers, set `"fruit": "none"` and `"fruits": 0` in the look.
+`flora validate` flags fruit masking all flowering seasons before picking.
+
+### Reading the field guide
+
+With Lua 1.0.0-rc.8, either side can read the same public definitions available through
+`utmark.content`, including at registration. Use `utmark-mod test FOLDER --game "$GAME"`
+when your script reads them. Each call uses one of the shared content lookups.
+`flora.list({limit=32})` returns rows of ids. Pass next as cursor until next is absent.
+
+```lua
+local f = utmark.flora
+local id = "core:oxeye_daisy"
+local plant = f.get(id)
+local habitat = f.habitat(id)
+local calendar = f.seasons(id)
+if plant and habitat and calendar then
+    utmark.events.on("world.start", function()
+        utmark.log.info(plant.id .. " " .. habitat.layer)
+    end)
+end
+```
+
+An empty stands_in covers all seasons. An unlisted season multiplier defaults to one.
+The appearance table can be absent. For a plant that keeps its crop-bearing stems,
+check yields and season_times for ripe fruit. The displayed crop also depends on picking.
+Only the server with quests can ask `f.discovered(player,id)`. An unlocked entry counts
+even if the player has never pressed Study. Listen for core:flora.gathered (issuer, species)
+and core:achievement.unlocked (player, achievement) in play. Offline testing gives no
+player, coordinates, storage or write access.
+
+### Gathering on request
+
+In the flower template above, add `lua.json` beside pack.json and create scripts/main.lua.
+Use a fresh world and approve the script hash before playing. This example needs Alpha 48.
+
+```json
+{
+  "api": "1.0.0-rc.8", "scope": "server", "revision": 1,
+  "entries": ["scripts/main.lua"], "permissions": ["commands", "foraging"],
+  "commands": {
+    "plants": {"role": "player", "type": "none", "help": "plants"},
+    "harvest": {"role": "player", "type": "text", "help": "sky_bell"}
+  }
+}
+```
+
+`scripts/main.lua`
+
+```lua
+local u = utmark
+u.events.on("commands.run", function(e)
+    if e.name == "plants" then
+        local rows = u.flora.nearby(e.player, 2)
+        u.commands.reply(rows[1] and rows[1].stage or "-")
+    elseif e.name == "harvest" then
+        if not u.flora.harvest(e.player, "field_notes:" .. e.value) then
+            u.commands.reply("-")
+        end
+    end
+end)
+```
+
+Press / in a modded solo world or co-op. Enter `/mod` for help, then
+`/mod field_notes:plants` at a sky bell. This reads up to eight of the pack's own
+crops within 1 or 2 metres, nearest first. Rows contain species, distance_mm,
+stage (ready, picked or resting) and harvestable. A dash means no match.
+`/mod field_notes:harvest sky_bell` requests the nearest ready bell within 2 m.
+Use the player's exact local id after the colon in the script. True queues a request.
+The server checks the player's rights, reach, crop and inventory after the callback
+succeeds. Observe core:flora.gathered to confirm collection. Both calls consume
+spatial and action budgets. They cannot run from a timer or for a different player.
+
 ## Game rules
 
 - Register static data under data/*.json before world creation. Use `utmark-mod fields KIND` for

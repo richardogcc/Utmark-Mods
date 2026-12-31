@@ -1,4 +1,4 @@
-# Referencia de Utmark Lua 1.0.0-rc.7
+# Referencia de Utmark Lua 1.0.0-rc.8
 
 Red indica dónde se ejecuta en cooperativo. B indica ambos lados, C el cliente y S el anfitrión o servidor dedicado. En cooperativo decide el servidor. Un argumento, lado o permiso inválido detiene esa instancia. Los identificadores numéricos de jugadores duran una sesión.
 
@@ -66,7 +66,7 @@ Red indica dónde se ejecuta en cooperativo. B indica ambos lados, C el cliente 
 | `utmark.settlements.nearby(player:integer)` | `table\|nil` | — | ✓ | ✓ | S | npcs | 0.2.0 | — | Poblado más cercano a 12 m. |
 | `utmark.economy.market(player:integer)` | `table\|nil` | — | ✓ | ✓ | S | economy | 0.2.0 | — | Mercancía local, precio base, existencias y fondos. |
 | `utmark.economy.ware(id:string)` | `table\|nil` | — | ✓ | ✓ | S | — | 0.2.0 | — | Unidad comercial, coste base y demanda. |
-| `utmark.world.at(x:integer,z:integer)` | `table` | — | ✓ | ✓ | S | terrain | 0.2.0 | — | Terreno de la semilla en metros enteros sin cargar regiones. |
+| `utmark.world.at(x:integer,z:integer)` | `table` | — | ✓ | ✓ | S | terrain | 0.2.0 | — | Terreno de la semilla en metros enteros sin cargar regiones. Incluye humedad y calidez climáticas (moisture y warmth de 0 a 1) y material superficial (soil). |
 | `utmark.weather.at(x:integer,z:integer)` | `table` | — | ✓ | ✓ | S | weather | 0.2.0 | — | Clima local en metros enteros. |
 | `utmark.weather.player(player:integer)` | `table\|nil` | — | ✓ | ✓ | S | weather | 0.2.0 | — | Clima en la posición del jugador. |
 | `utmark.time.calendar()` | `table` | — | ✓ | ✓ | S | — | 0.2.0 | — | Milisegundos del mundo, día, minuto, año y ritmo. |
@@ -125,6 +125,13 @@ Red indica dónde se ejecuta en cooperativo. B indica ambos lados, C el cliente 
 | `utmark.world.air(x:integer,z:integer)` | `table` | — | ✓ | ✓ | S | weather | 1.0.0-rc.5 | — | El aire en metros enteros tal como lo mide la simulación: fog (extinción por metro), fog_top (altura), visibility_m (20…20000, hasta dónde se distingue una figura), light (0 noche…1000 día), night (booleano). |
 | `utmark.ui.story(player:integer,name:string)` | `boolean` | — | ✓ | ✓ | S | ui | 1.0.0-rc.5 | — | Cuenta a un jugador un registro core:story de tu paquete, por su nombre con o sin el del paquete delante, como tarjeta del HUD, en su idioma. False si el jugador no está o se le contó una historia hace muy poco (3 s por jugador, 10 s de tu paquete al mismo jugador). |
 | `utmark.mods.budget()` | `table` | ✓ | ✓ | ✓ | B | — | 1.0.0-rc.5 | — | Lo que tu script puede gastar en un tick junto a los demás de la sesión: instructions, calls, queries (lecturas del mundo en torno a un lugar), events, actions, writes (en datos guardados), timers y memory en bytes, con calls_left, queries_left y events_left. Se reduce cuando muchos scripts comparten la sesión. |
+| `utmark.flora.list(page?:table)` | `table` | ✓ | ✓ | ✓ | B | — | 1.0.0-rc.8 | — | Identificadores públicos de especies por páginas. Comparte límite, cursor y presupuesto de consultas con content.list. |
+| `utmark.flora.get(id:string)` | `table\|nil` | ✓ | ✓ | ✓ | B | — | 1.0.0-rc.8 | — | Registro público core:flora con su aspecto y sus recursos. Devuelve nil si se desconoce. No incluye ubicaciones ni estado de recolección. |
+| `utmark.flora.habitat(id:string)` | `table\|nil` | ✓ | ✓ | ✓ | B | — | 1.0.0-rc.8 | — | Reglas de distribución con materiales, clima, cobertura de copas y requisitos de las colonias. Devuelve nil si se desconoce. |
+| `utmark.flora.seasons(id:string)` | `table\|nil` | ✓ | ✓ | ✓ | B | — | 1.0.0-rc.8 | — | Reglas estacionales con stands_in, yields, season_times y regrow_days. La tabla opcional appearance describe el aspecto por estación. Devuelve nil si se desconoce. |
+| `utmark.flora.nearby(player:integer,radius:integer)` | `table` | — | ✓ | ✓ | S | foraging | 1.0.0-rc.8 | — | Solo durante la orden plants del jugador. Hasta ocho plantas del paquete a 1 o 2 metros, las más cercanas primero. Filas con species, distance_mm, stage y harvestable. Sin coordenadas. Lista vacía fuera de la petición. |
+| `utmark.flora.harvest(player:integer,id:string)` | `boolean` | — | ✓ | ✓ | S | foraging | 1.0.0-rc.8 | — | Solo durante harvest ID_LOCAL de este jugador. Propone recoger la planta madura más cercana de esa especie del paquete a 2 m. Usa el identificador completo. True indica una propuesta. El servidor comprueba la recolección al terminar la llamada sin errores. |
+| `utmark.flora.discovered(player:integer,id:string)` | `boolean\|nil` | — | ✓ | ✓ | S | quests | 1.0.0-rc.8 | — | Indica si el jugador ha desbloqueado la especie en el herbario. Devuelve false para una planta desconocida y nil si falta el jugador. Requiere quests. |
 | `utmark.content.types()` | `string[]` | ✓ | ✓ | ✓ | B | — | 1.0.0-rc.6 | — | Los ids de todos los tipos de contenido de la sesión, en orden. |
 | `utmark.content.kind(kind:string)` | `table\|nil` | ✓ | ✓ | ✓ | B | — | 1.0.0-rc.6 | — | Un tipo: id, class, count de definiciones, número de campos, closed y levels (read, list, define, replace, patch, dynamic). Nil si no existe. |
 | `utmark.content.schema(kind:string)` | `table` | ✓ | ✓ | ✓ | B | — | 1.0.0-rc.6 | — | Los campos de un tipo: name, type, required, min, max, one_of, default, names (el tipo al que se refiere un campo), names_by y side. |

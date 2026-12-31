@@ -17,7 +17,7 @@ const ONLY: Record<string, string[]> = {
   'fish.before_bite': ['fishing.window', 'fishing.bonus'],
   'recipes.timing': ['recipes.duration'],
   'core:settlement.traded': ['economy.exchange', 'inventory.swap', ...BODY],
-  'commands.run': ['commands.reply', 'entities.place', 'entities.remove', 'entities.hinge'],
+  'commands.run': ['commands.reply', 'flora.nearby', 'flora.harvest', 'entities.place', 'entities.remove', 'entities.hinge'],
   'ui.choice': ['dialogue.submit'],
   'gather.reward': [...BODY, 'combat.damage'],
   'core:craft.completed': [...BODY, 'combat.damage'],

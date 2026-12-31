@@ -14,6 +14,9 @@ const FIELDS = ['api', 'scope', 'revision', 'entries', 'permissions', 'settings'
 const SETTING = ['default', 'kind', 'min', 'max', 'choices', 'requires', 'group', 'description'];
 const TYPES = ['integer', 'boolean', 'text'];
 
+// These actions require a player command on the server.
+export const needsCommand = (permission: string): boolean => permission === 'construction' || permission === 'foraging';
+
 /** What this API and scope can ask for. */
 export function permissionsFor(d: Desk['rules'], api: string, scope: string): string[] {
   const age = d.apis.indexOf(api);
@@ -22,7 +25,7 @@ export function permissionsFor(d: Desk['rules'], api: string, scope: string): st
       .filter(([p, side, since]) => p && d.apis.indexOf(since) <= age && ((scope !== 'client' && side !== 'C') || (scope !== 'server' && side !== 'S')))
       .map(([p]) => p),
   );
-  return [...has].sort();
+  return [...has].filter((p) => !needsCommand(p) || scope === 'server').sort();
 }
 
 export function checkLua(d: Desk, read: Read, text: string, pack: Pack | undefined): Script | undefined {
@@ -52,8 +55,9 @@ export function checkLua(d: Desk, read: Read, text: string, pack: Pack | undefin
   for (const p of permissions)
     if (!can.includes(p) && apis.includes(api)) no('permissions', `API ${api} with scope ${scope} has no permission «${p}». It can ask for ${can.join(', ')}`, `la API ${api} con scope ${scope} no tiene el permiso «${p}». Puede pedir ${can.join(', ')}`);
   if (new Set(permissions).size !== permissions.length) no('permissions', 'one is there twice', 'hay uno repetido');
-  if (permissions.includes('construction') && (scope !== 'server' || !permissions.includes('commands')))
-    no('permissions', '"construction" goes only with scope "server" and the permission "commands"', '"construction" solo va con scope "server" y el permiso "commands"');
+  if (!permissions.includes('commands'))
+    for (const p of permissions.filter(needsCommand))
+      no('permissions', `"${p}" requires server scope and the commands permission`, `"${p}" requiere scope "server" y el permiso commands`);
   settings(v.settings, no);
   for (const key of ['commands', 'channels', 'listen'] as const) {
     const group = v[key];

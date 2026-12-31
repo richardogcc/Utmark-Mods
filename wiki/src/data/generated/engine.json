@@ -43,6 +43,10 @@
   {
    "api": "1.0.0-rc.7",
    "game": "0.2.0-alpha.40"
+  },
+  {
+   "api": "1.0.0-rc.8",
+   "game": "0.2.0-alpha.48"
   }
  ],
  "events": [
@@ -3260,6 +3264,62 @@
    "side": "B",
    "signature": "",
    "since": "1.0.0-rc.5"
+  },
+  {
+   "name": "flora.list",
+   "permission": "",
+   "result": "table",
+   "side": "B",
+   "signature": "page?:table",
+   "since": "1.0.0-rc.8"
+  },
+  {
+   "name": "flora.get",
+   "permission": "",
+   "result": "table|nil",
+   "side": "B",
+   "signature": "id:string",
+   "since": "1.0.0-rc.8"
+  },
+  {
+   "name": "flora.habitat",
+   "permission": "",
+   "result": "table|nil",
+   "side": "B",
+   "signature": "id:string",
+   "since": "1.0.0-rc.8"
+  },
+  {
+   "name": "flora.seasons",
+   "permission": "",
+   "result": "table|nil",
+   "side": "B",
+   "signature": "id:string",
+   "since": "1.0.0-rc.8"
+  },
+  {
+   "name": "flora.nearby",
+   "permission": "foraging",
+   "result": "table",
+   "side": "S",
+   "signature": "player:integer,radius:integer",
+   "since": "1.0.0-rc.8"
+  },
+  {
+   "name": "flora.harvest",
+   "permission": "foraging",
+   "result": "boolean",
+   "side": "S",
+   "signature": "player:integer,id:string",
+   "since": "1.0.0-rc.8"
+  },
+  {
+   "name": "flora.discovered",
+   "permission": "quests",
+   "result": "boolean|nil",
+   "side": "S",
+   "signature": "player:integer,id:string",
+   "since": "1.0.0-rc.8"
   },
   {
    "name": "content.types",
@@ -10326,7 +10386,7 @@
    "veil": ""
   }
  ],
- "lua_api": "1.0.0-rc.7",
+ "lua_api": "1.0.0-rc.8",
  "pack_api": 1,
  "points": [
   {

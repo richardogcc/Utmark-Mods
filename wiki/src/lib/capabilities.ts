@@ -34,6 +34,7 @@ export const DEFINITION: Record<string, string> = {
   'core:recipe': 'recipes.definition',
   'core:achievement': 'quests.definition',
   'core:piece': 'buildings.definition',
+  'core:flora': 'flora.get',
   'core:fauna': 'animals.species',
   'core:fish': 'fishing.species',
   'core:producer': 'farming.definition',
@@ -185,6 +186,14 @@ export function capabilities(kind: string, e?: Entry): Capability[] {
       add('model', T('Give it a model of your own', 'Ponerle un modelo propio'), 'no',
         'A piece takes one of the looks of the game. Choose the closest in the look field.',
         'Una pieza toma uno de los aspectos del juego. Elige el más parecido en el campo look.');
+      break;
+    case 'core:flora':
+      add('habitat', T('Check growing conditions', 'Consultar las condiciones de crecimiento'), 'read',
+        'Both sides can read the habitat and seasonal rules of a species.',
+        'Ambos lados pueden leer el hábitat y las reglas estacionales de cada especie.', 'flora.habitat', 'flora.seasons');
+      add('collect', T('Gather on request', 'Recoger a petición del jugador'), 'limits',
+        'Only your own crops within two metres, through the player’s command.',
+        'Solo plantas de tu paquete a dos metros como máximo y por orden del jugador.', 'flora.nearby', 'flora.harvest');
       break;
     case 'core:fauna':
       add('near', T('Find the ones near a player', 'Encontrar los que hay cerca de un jugador'), 'permission',

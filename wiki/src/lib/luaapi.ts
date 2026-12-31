@@ -53,7 +53,7 @@ export function params(lang: Lang, f: LuaFunction): Param[] {
 
 const ACTIONS = new Set(
   ('log.info inventory.give inventory.remove inventory.swap inventory.wear inventory.mend status.apply status.remove economy.exchange players.heal ' +
-    'combat.damage survival.exert mods.publish entities.place entities.remove entities.hinge').split(' '),
+    'combat.damage survival.exert mods.publish entities.place entities.remove entities.hinge flora.harvest').split(' '),
 );
 const WRITES = new Set(['storage.set', 'storage.remove', 'storage.patch']);
 const QUERIES = new Set(
@@ -64,6 +64,7 @@ const SAYS = new Set(
   ('ui.notify players.notify ui.story ui.panel ui.table ui.indicator ui.clear dialogue.show dialogue.offer dialogue.submit map.mark map.remove audio.play audio.stop ' +
     'commands.reply apparitions.spawn apparitions.spawn_near apparitions.fade apparitions.dismiss events.cancel recipes.duration fishing.window fishing.bonus time.cancel modify.scale modify.add modify.cancel').split(' '),
 );
+const GUIDE = new Set(['flora.list', 'flora.get', 'flora.habitat', 'flora.seasons']);
 const LOADING = /^(events|time)\.|^mods\.(api|supports|setting|context|budget)$/;
 
 export type Way = 'read' | 'act' | 'keep' | 'listen';
@@ -88,6 +89,9 @@ export function cost(lang: Lang, f: LuaFunction): string {
   const and = (en: string, sp: string): string => `${one} ${es ? `y ${sp}` : `and ${en}`}.`;
   if (WRITES.has(f.name)) return and(`one of the ${s.writes} writes`, `una de las ${s.writes} escrituras`);
   if (TIMERS.has(f.name)) return and(`one of the ${s.timers} timers that a script may keep`, `uno de los ${s.timers} temporizadores que puede tener un script`);
+  if (GUIDE.has(f.name)) return and(`one of ${s.lookups} content lookups`, `una de las ${s.lookups} consultas de contenido`);
+  if (f.name === 'flora.nearby' || f.name === 'flora.harvest')
+    return and('one spatial query and one server action', 'una consulta espacial y una acción del servidor');
   if (QUERIES.has(f.name))
     return `${and(`one of the ${s.queries} queries about places`, `una de las ${s.queries} consultas sobre lugares`)} ${
       es ? 'Entre todos los mods hay 400 consultas por tick: guarda el resultado en vez de repetirlo.' : 'All mods share 400 queries in a tick: keep the answer instead of asking again.'
@@ -135,7 +139,7 @@ export function moment(lang: Lang, f: LuaFunction): string {
     const who = f.args.startsWith('player') ? (es ? ', y para el jugador del evento' : ', and for the player of the event') : '';
     return es ? `Solo dentro de ${list}${who}.` : `Only inside ${list}${who}.`;
   }
-  if (LOADING.test(f.name) && f.name !== 'events.cancel') return es ? 'En cualquier momento, también mientras se carga el archivo.' : 'At any time, also while the file loads.';
+  if (GUIDE.has(f.name) || (LOADING.test(f.name) && f.name !== 'events.cancel')) return es ? 'En cualquier momento, también mientras se carga el archivo.' : 'At any time, also while the file loads.';
   if (f.name === 'log.info') return es ? 'Dentro de un evento o un temporizador, incluso en world.save.' : 'Inside an event or a timer, even in world.save.';
   if (f.name.startsWith('storage.'))
     return es ? 'Dentro de un evento, desde world.start. También en storage.migrate.' : 'Inside an event, from world.start on. Also in storage.migrate.';
@@ -199,6 +203,7 @@ export const spaces: Record<string, Both> = {
   fishing: { en: 'Fish and bites', es: 'Peces y picadas' },
   world: { en: 'Land, air and days', es: 'Tierra, aire y días' },
   weather: { en: 'Weather', es: 'Tiempo atmosférico' },
+  flora: { en: 'Field guide and foraging', es: 'Guía de campo y recolección' },
   entities: { en: 'Pieces and animals nearby', es: 'Piezas y animales cercanos' },
   npcs: { en: 'People and hired hands', es: 'Gente y jornaleros' },
   settlements: { en: 'Settlements', es: 'Poblados' },

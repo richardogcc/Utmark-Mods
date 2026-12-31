@@ -105,3 +105,21 @@ utmark-mod content coverage
 ```
 
 [Hasta dónde llega la API](/es/lua/coverage/) lo cuenta tipo a tipo.
+
+## Guía de campo y recolección
+
+Desde la Alpha 48, con la API 1.0.0-rc.8, usa <F n="flora.list" /> para obtener hasta 64 identificadores por página y <F n="flora.get" /> para leer una especie. El campo next da el cursor de la página siguiente y desaparece al final. Las consultas de la guía comparten el presupuesto de contenido.
+
+```lua
+local guide = utmark.flora.list({limit=8})
+utmark.events.on("world.start", function()
+    if guide.next then
+        local more = utmark.flora.list({limit=8, cursor=guide.next})
+        if more.rows[1] then utmark.log.info(more.rows[1].id) end
+    end
+end)
+```
+
+Compara <F n="flora.habitat" /> y <F n="flora.seasons" /> para distinguir las condiciones de crecimiento de las de floración. El servidor necesita quests para consultar <F n="flora.discovered" />. La ficha de una especie es pública aunque el jugador aún no la haya descubierto.
+
+Para interactuar declara scope server y los permisos commands y foraging. Durante la orden plants del jugador usa <F n="flora.nearby" />. Con la orden harvest y el nombre local que ha escrito, <F n="flora.harvest" /> solicita recoger una planta del propio paquete. Comprueba el evento core:flora.gathered antes de dar la cosecha por hecha. El [ejemplo del SDK](https://github.com/richardogcc/Utmark-Mods/blob/main/sdk/lua/Advanced.es.md) incluye el manifiesto y el script.

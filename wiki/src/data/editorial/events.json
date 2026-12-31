@@ -596,8 +596,8 @@
  "core:flora.gathered": {
   "group": "gathering",
   "often": "often",
-  "en": "A player gathered a plant, a tree or a loose stone. It is gone from the world and its yield went to the bag.",
-  "es": "Un jugador ha recolectado una planta, un árbol o una piedra suelta. Desaparece del mundo y su rendimiento va a la bolsa.",
+  "en": "A player gathered a wild resource. The yield went into the bag. Plants that keep their stems can bear another crop after regrowth.",
+  "es": "Un jugador ha recogido un recurso silvestre. El producto pasa a la bolsa. Las plantas que conservan sus tallos pueden dar otra cosecha al regenerarse.",
   "fields": [
    {
     "name": "issuer",

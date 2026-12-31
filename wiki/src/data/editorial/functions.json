@@ -3554,5 +3554,163 @@
    "    end",
    "end)"
   ]
+ },
+ "flora.list": {
+  "en": {
+   "lead": "Read a page of public species ids. Pass next as cursor on the next call. Stop when next is absent. This shares the content lookup budget.",
+   "params": {
+    "page": "Optional table with limit from 1 to 64 and cursor set to next from the previous page"
+   }
+  },
+  "es": {
+   "lead": "Consulta una página de identificadores públicos de especies. Pasa next como cursor en la siguiente llamada hasta que deje de aparecer. Comparte el presupuesto de consultas de contenido.",
+   "params": {
+    "page": "Tabla opcional con limit de 1 a 64 y cursor igual a next de la página anterior"
+   }
+  },
+  "code": [
+   "utmark.events.on(\"world.start\", function()",
+   "    local page = utmark.flora.list({limit=8})",
+   "    utmark.log.info(\"Species \" .. page.total)",
+   "end)"
+  ]
+ },
+ "flora.get": {
+  "en": {
+   "lead": "Look up a species definition by full id. Check the look and yields fields before basing a new plant on it. The definition has no location.",
+   "none": "Nil for an unknown species.",
+   "params": {
+    "id": "Full species id including the pack prefix"
+   }
+  },
+  "es": {
+   "lead": "Busca la definición por el identificador completo. Revisa look y yields antes de crear otra planta a partir de ella. La ficha carece de coordenadas.",
+   "none": "Nil si la especie es desconocida.",
+   "params": {
+    "id": "Identificador completo de la especie, incluido el prefijo del paquete"
+   }
+  },
+  "code": [
+   "local plant = utmark.flora.get(\"core:harebell\")",
+   "utmark.events.on(\"world.start\", function()",
+   "    if plant then utmark.log.info(plant.id) end",
+   "end)"
+  ]
+ },
+ "flora.habitat": {
+  "en": {
+   "lead": "Read placement rules including soil, altitude, canopy and colony size. A suitable habitat alone cannot guarantee a specimen.",
+   "none": "Nil for an unknown species.",
+   "params": {
+    "id": "Full species id including the pack prefix"
+   }
+  },
+  "es": {
+   "lead": "Consulta las reglas de suelo, altitud, cobertura y tamaño de colonia. Un hábitat adecuado por sí solo no garantiza que encuentres un ejemplar.",
+   "none": "Nil si la especie es desconocida.",
+   "params": {
+    "id": "Identificador completo de la especie, incluido el prefijo del paquete"
+   }
+  },
+  "code": [
+   "local habitat = utmark.flora.habitat(\"core:harebell\")",
+   "utmark.events.on(\"world.start\", function()",
+   "    if habitat then utmark.log.info(habitat.layer) end",
+   "end)"
+  ]
+ },
+ "flora.seasons": {
+  "en": {
+   "lead": "Check stands_in, yields, season_times and regrow_days. Empty stands_in covers the whole year. The optional appearance table describes visual changes.",
+   "none": "Nil for an unknown species.",
+   "params": {
+    "id": "Full species id including the pack prefix"
+   }
+  },
+  "es": {
+   "lead": "Consulta stands_in, yields, season_times y regrow_days. Si stands_in está vacío, cubre todo el año. La tabla opcional appearance describe los cambios de aspecto.",
+   "none": "Nil si la especie es desconocida.",
+   "params": {
+    "id": "Identificador completo de la especie, incluido el prefijo del paquete"
+   }
+  },
+  "code": [
+   "local seasons = utmark.flora.seasons(\"core:harebell\")",
+   "utmark.events.on(\"world.start\", function()",
+   "    if seasons and seasons.appearance then utmark.log.info(seasons.appearance.id) end",
+   "end)"
+  ]
+ },
+ "flora.discovered": {
+  "en": {
+   "lead": "Check whether this player unlocked a species in the herbarium. A local sighting or favourite does not unlock it on the server.",
+   "none": "False for an unknown species. Nil for an absent player.",
+   "params": {
+    "id": "Full species id including the pack prefix"
+   }
+  },
+  "es": {
+   "lead": "Comprueba si el jugador ha desbloqueado la especie en el herbario. Una observación o un favorito local no la desbloquea en el servidor.",
+   "none": "False para una especie desconocida. Nil si el jugador está ausente.",
+   "params": {
+    "id": "Identificador completo de la especie, incluido el prefijo del paquete"
+   }
+  },
+  "code": [
+   "utmark.events.on(\"core:achievement.unlocked\", function(e)",
+   "    if utmark.flora.discovered(e.player, \"core:oxeye_daisy\") then",
+   "        utmark.log.info(\"core:oxeye_daisy\")",
+   "    end",
+   "end)"
+  ]
+ },
+ "flora.nearby": {
+  "en": {
+   "lead": "During the plants command, inspect up to eight of your own crops, nearest first. Use commands and foraging in server scope. Only the player who asked may be checked.",
+   "none": "An empty list outside the request or with no matching plants.",
+   "params": {
+    "radius": "1 or 2 metres from the player’s feet"
+   }
+  },
+  "es": {
+   "lead": "Durante la orden plants, consulta hasta ocho plantas de tu paquete, empezando por la más cercana. Usa commands y foraging con scope server. Solo puedes consultar al jugador que lo pide.",
+   "none": "Una lista vacía fuera de la petición o si no hay plantas que cumplan las condiciones.",
+   "params": {
+    "radius": "1 o 2 metros desde los pies del jugador"
+   }
+  },
+  "code": [
+   "utmark.events.on(\"commands.run\", function(e)",
+   "    if e.name == \"plants\" then",
+   "        local plants = utmark.flora.nearby(e.player, 2)",
+   "        utmark.commands.reply(plants[1] and plants[1].stage or \"-\")",
+   "    end",
+   "end)"
+  ]
+ },
+ "flora.harvest": {
+  "en": {
+   "lead": "Declare harvest as a text command and request commands and foraging on the server. Pass the exact species the player named with your pack prefix. True queues a single request within two metres. Confirm it through core:flora.gathered. The request expires after the callback. A successful harvest and its inventory changes are saved.",
+   "none": "False when the request is invalid or the crop is unavailable.",
+   "params": {
+    "id": "Full species id including the pack prefix"
+   }
+  },
+  "es": {
+   "lead": "Declara harvest como orden de texto y solicita commands y foraging en el servidor. Usa la especie exacta que pidió el jugador con el prefijo del paquete. True pone en cola una recogida a dos metros como máximo. Confírmala mediante core:flora.gathered. La solicitud caduca al terminar la función. La partida guarda la cosecha aceptada y los cambios en la bolsa.",
+   "none": "False si la petición no es válida o la cosecha no está disponible.",
+   "params": {
+    "id": "Identificador completo de la especie, incluido el prefijo del paquete"
+   }
+  },
+  "code": [
+   "utmark.events.on(\"commands.run\", function(e)",
+   "    if e.name == \"harvest\" then",
+   "        if not utmark.flora.harvest(e.player, \"field_notes:\" .. e.value) then",
+   "            utmark.commands.reply(\"-\")",
+   "        end",
+   "    end",
+   "end)"
+  ]
  }
 }

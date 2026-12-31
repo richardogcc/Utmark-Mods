@@ -869,6 +869,71 @@
     "type": "number",
     "en": "Height where the snow begins, in metres",
     "es": "Altura a la que empieza la nieve, en metros"
+   },
+   {
+    "name": "moisture",
+    "optional": false,
+    "type": "number",
+    "en": "Ground moisture from the seed",
+    "es": "Humedad del suelo según la semilla"
+   },
+   {
+    "name": "warmth",
+    "optional": false,
+    "type": "number",
+    "en": "Climate warmth, independent of current weather",
+    "es": "Calidez del clima, independiente del tiempo actual"
+   },
+   {
+    "name": "soil",
+    "optional": false,
+    "type": "string",
+    "en": "Top material of the generated column",
+    "es": "Material superficial de la columna generada"
+   }
+  ]
+ },
+ {
+  "id": "wild-crop",
+  "from": [
+   "flora.nearby"
+  ],
+  "en": {
+   "name": "Nearby crop",
+   "text": "One row per matching plant, up to eight."
+  },
+  "es": {
+   "name": "Planta cercana",
+   "text": "Una fila por cada planta que cumpla las condiciones, hasta ocho."
+  },
+  "fields": [
+   {
+    "name": "species",
+    "optional": false,
+    "type": "string",
+    "en": "Full species id",
+    "es": "Identificador completo de especie"
+   },
+   {
+    "name": "distance_mm",
+    "optional": false,
+    "type": "integer",
+    "en": "Distance in millimetres",
+    "es": "Distancia en milímetros"
+   },
+   {
+    "name": "stage",
+    "optional": false,
+    "type": "string",
+    "en": "ready, picked or resting",
+    "es": "ready (disponible), picked (recogida) o resting (en reposo)"
+   },
+   {
+    "name": "harvestable",
+    "optional": false,
+    "type": "boolean",
+    "en": "Crop ready. Inventory checks still apply.",
+    "es": "Cosecha disponible. También hace falta sitio en la bolsa."
    }
   ]
  },

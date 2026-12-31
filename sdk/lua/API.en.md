@@ -1,4 +1,4 @@
-# Utmark Lua API 1.0.0-rc.7
+# Utmark Lua API 1.0.0-rc.8
 
 MP shows where a call runs in multiplayer. B means both, C client and S listen host or dedicated server. The server decides in multiplayer. Invalid arguments, scope or permissions stop that instance. Numeric player IDs last one session.
 
@@ -66,7 +66,7 @@ MP shows where a call runs in multiplayer. B means both, C client and S listen h
 | `utmark.settlements.nearby(player:integer)` | `table\|nil` | — | ✓ | ✓ | S | npcs | 0.2.0 | — | Nearest yard within 12 m. |
 | `utmark.economy.market(player:integer)` | `table\|nil` | — | ✓ | ✓ | S | economy | 0.2.0 | — | Local staple, base price, stock and purse. |
 | `utmark.economy.ware(id:string)` | `table\|nil` | — | ✓ | ✓ | S | — | 0.2.0 | — | Trade unit, base cost and demand category. |
-| `utmark.world.at(x:integer,z:integer)` | `table` | — | ✓ | ✓ | S | terrain | 0.2.0 | — | Seed terrain at integer metres without streaming. |
+| `utmark.world.at(x:integer,z:integer)` | `table` | — | ✓ | ✓ | S | terrain | 0.2.0 | — | Seed terrain at integer metres without streaming. Includes climate moisture and warmth (0 to 1) and surface material soil. |
 | `utmark.weather.at(x:integer,z:integer)` | `table` | — | ✓ | ✓ | S | weather | 0.2.0 | — | Local weather at integer metres. |
 | `utmark.weather.player(player:integer)` | `table\|nil` | — | ✓ | ✓ | S | weather | 0.2.0 | — | Current weather at player position. |
 | `utmark.time.calendar()` | `table` | — | ✓ | ✓ | S | — | 0.2.0 | — | World milliseconds, day, minute, year and pace. |
@@ -125,6 +125,13 @@ MP shows where a call runs in multiplayer. B means both, C client and S listen h
 | `utmark.world.air(x:integer,z:integer)` | `table` | — | ✓ | ✓ | S | weather | 1.0.0-rc.5 | — | The air at whole metres as the simulation measures it: fog (extinction per metre), fog_top (height), visibility_m (20…20000, how far a figure is made out), light (0 night…1000 day), night (boolean). |
 | `utmark.ui.story(player:integer,name:string)` | `boolean` | — | ✓ | ✓ | S | ui | 1.0.0-rc.5 | — | Tell one player a core:story record of your pack, by its name with or without the pack's before it, as a HUD card, in the player's language. False when the player is away or was told a story too recently (3 s for a player, 10 s for your pack to the same player). |
 | `utmark.mods.budget()` | `table` | ✓ | ✓ | ✓ | B | — | 1.0.0-rc.5 | — | What your script may spend in a tick beside the scripts of this session: instructions, calls, queries (reads of the world around a place), events, actions, writes (to saved data), timers and memory in bytes, with calls_left, queries_left and events_left. It shrinks when many scripts share a session. |
+| `utmark.flora.list(page?:table)` | `table` | ✓ | ✓ | ✓ | B | — | 1.0.0-rc.8 | — | Public species ids by page. Uses the same limit and cursor as content.list and shares its lookup budget. |
+| `utmark.flora.get(id:string)` | `table\|nil` | ✓ | ✓ | ✓ | B | — | 1.0.0-rc.8 | — | Public core:flora record, including its look and yields. Nil if unknown. No locations or harvested state. |
+| `utmark.flora.habitat(id:string)` | `table\|nil` | ✓ | ✓ | ✓ | B | — | 1.0.0-rc.8 | — | Placement rules including materials, climate, canopy and colony requirements. Nil if unknown. |
+| `utmark.flora.seasons(id:string)` | `table\|nil` | ✓ | ✓ | ✓ | B | — | 1.0.0-rc.8 | — | Seasonal rules including stands_in, yields, season_times and regrow_days. The optional appearance table describes visual seasons. Nil if unknown. |
+| `utmark.flora.nearby(player:integer,radius:integer)` | `table` | — | ✓ | ✓ | S | foraging | 1.0.0-rc.8 | — | Only during the player's plants command. Up to eight of this pack's standing crops within 1 or 2 metres, nearest first. Rows give species, distance_mm, stage and harvestable. No coordinates. Empty outside the request. |
+| `utmark.flora.harvest(player:integer,id:string)` | `boolean` | — | ✓ | ✓ | S | foraging | 1.0.0-rc.8 | — | Only during harvest LOCAL_ID by this player. Propose gathering the nearest ready plant of that exact pack species within 2 m. Supply the full species id. True means queued. The server checks gathering after a successful callback. |
+| `utmark.flora.discovered(player:integer,id:string)` | `boolean\|nil` | — | ✓ | ✓ | S | quests | 1.0.0-rc.8 | — | Whether this player has unlocked the species in the herbarium. False for an unknown plant, nil for an absent player. Requires quests. |
 | `utmark.content.types()` | `string[]` | ✓ | ✓ | ✓ | B | — | 1.0.0-rc.6 | — | The ids of every kind of content of the session, in order. |
 | `utmark.content.kind(kind:string)` | `table\|nil` | ✓ | ✓ | ✓ | B | — | 1.0.0-rc.6 | — | One kind: id, class, count of records, number of fields, closed, and levels (read, list, define, replace, patch, dynamic). Nil when there is no such kind. |
 | `utmark.content.schema(kind:string)` | `table` | ✓ | ✓ | ✓ | B | — | 1.0.0-rc.6 | — | The fields of a kind: name, type, required, min, max, one_of, default, names (the kind a field refers to), names_by and side. |

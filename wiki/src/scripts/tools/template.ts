@@ -1,5 +1,5 @@
 // The form of a new mod: every answer is written at once into the files at its side.
-import { permissionsFor } from '../../lib/check/script.ts';
+import { needsCommand, permissionsFor } from '../../lib/check/script.ts';
 import { check } from '../../lib/check/index.ts';
 import { type Rules, isPackId, isRange, isVersion } from '../../lib/check/types.ts';
 import { PARTS, type Start, scopeOf, starter } from '../../lib/starter.ts';
@@ -88,7 +88,6 @@ function start(rules: Rules): void {
     scope = now;
     permits.replaceChildren(
       ...permissionsFor(rules, s.api, s.scope)
-        .filter((p) => p !== 'construction' || s.scope === 'server')
         .map((p) => {
           const box = el('input');
           box.type = 'checkbox';
@@ -109,7 +108,8 @@ function start(rules: Rules): void {
     must('[data-why]').hidden = !world;
     if (world && value('scope') === 'client') field('scope').value = 'shared';
     offer(s);
-    if (s.permissions.includes('construction') && !s.permissions.includes('commands')) {
+    s.permissions = asked();
+    if (s.permissions.some(needsCommand) && !s.permissions.includes('commands')) {
       must<HTMLInputElement>('input[value=commands]', permits).checked = true;
       s.permissions.push('commands');
     }

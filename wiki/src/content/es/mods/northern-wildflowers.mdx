@@ -33,3 +33,13 @@ Las [reglas de flora](/es/reference/plants/) indican dónde crece la especie. Al
 <File of="mods/northern_wildflowers" path="data/rose_spire.json" lines="48-65" mark="54,58,59,61" />
 
 Filtra el evento de recolección por especie y concede la ficha a quien la recogió. Si solo miras el objeto, confundirás todas las flores que dan los mismos pétalos. La receta aprovecha precisamente eso para que puedas combinar pétalos de distintas especies.
+
+## Probar otra especie
+
+Con la Alpha 48 puedes preparar una flor propia en una carpeta nueva. Sustituye GAME por la ruta de la carpeta content del juego. Compara los niveles de detalle del GLB y revisa la escala y el viento dentro de un mundo de prueba. Este mod funciona solo con datos.
+
+```sh
+utmark-mod create field_notes --template flower --game "GAME"
+utmark-mod flora validate field_notes --game "GAME"
+utmark-mod flora preview field_notes:sky_bell core:season.sumar --mod field_notes --game "GAME" --out bell.glb
+```

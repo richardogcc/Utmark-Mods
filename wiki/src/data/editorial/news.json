@@ -1,5 +1,10 @@
 [
   {
+    "date": "2026-12-31", "to": "lua/content",
+    "en": { "title": "Field guide and foraging", "text": "Alpha 48 adds seven flora functions in Lua 1.0.0-rc.8. Inspect species, habitats and seasons, check journal discoveries and gather a nearby crop when the player asks." },
+    "es": { "title": "Guía de campo y recolección", "text": "La Alpha 48 incluye siete funciones de flora en Lua 1.0.0-rc.8. Consulta especies, hábitats, estaciones y descubrimientos del diario y recoge una planta cercana a petición del jugador." }
+  },
+  {
     "date": "2026-12-31", "to": "reference/plants",
     "en": { "title": "Hired foragers", "text": "From Utmark 0.2.0-alpha.45 set hand_priority on core:flora definitions or patches. Use 0 to reserve a species for players, or 1 to 4 to rank it within its storage category. The default is 1." },
     "es": { "title": "Recolección por jornaleros", "text": "Desde Utmark 0.2.0-alpha.45 puedes fijar hand_priority en definiciones o parches de core:flora. Usa 0 para reservar una especie al jugador o de 1 a 4 para darle prioridad dentro de su categoría de almacenamiento. Por defecto vale 1." }
