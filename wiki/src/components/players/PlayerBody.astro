@@ -3,6 +3,7 @@
 import { type Entry, type Lang, find } from '../../lib/data.ts';
 import { chapterName } from '../../lib/nav.ts';
 import { making, parts, titleOf } from '../../lib/players/body.ts';
+import { plantGoods } from '../../lib/players/botany.ts';
 import { better, beasts, hones, makersOf, mending, seasons, ways, whence } from '../../lib/players/kin.ts';
 import { ledger, livestockOf, sheets } from '../../lib/players/ledger.ts';
 import { notes } from '../../lib/players/notes.ts';
@@ -86,7 +87,11 @@ const bait = kept ? (kept.rec.feed as string[]).flatMap((id) => find('core:item'
       {id === 'blows' && <Blows lang={lang} e={e} />}
       {id === 'yields' && (
         <>
-          <ul class="refs">{goods(e.rec.yields).map((a) => <li><Ref lang={lang} e={a.i} count={a.count} /></li>)}</ul>
+          <ul class="refs">
+            {e.kind === 'core:flora'
+              ? plantGoods(e).map(({ item }) => <li><Ref lang={lang} e={item} /></li>)
+              : goods(e.rec.yields).map((a) => <li><Ref lang={lang} e={a.i} count={a.count} /></li>)}
+          </ul>
           {later.map((y) => { const i = find('core:item', y.item); const s = find('core:season', y.season); return i && s && <p class="soft"><Ref lang={lang} e={s} plain />: <Ref lang={lang} e={i} count={y.count} plain /> {p('more', 'más')}.</p>; })}
           {e.rec.butcher_tag === 'knife' && <p class="soft">{p('It takes a knife in the bag to butcher it.', 'Para despiezarlo hace falta llevar un cuchillo en la bolsa.')}</p>}
         </>
@@ -97,7 +102,9 @@ const bait = kept ? (kept.rec.feed as string[]).flatMap((id) => find('core:item'
           <p>{p('It eats: ', 'Come: ')}{bait.map((x, i) => <>{i > 0 && ', '}<Ref lang={lang} e={x} plain /></>)}.</p>
         </>
       )}
-      {id === 'seasons' && <dl class="ledger">{seasons(lang, e).map((s) => <div><dt><Ref lang={lang} e={s.season} plain /></dt><dd>{s.text}</dd></div>)}</dl>}
+      {id === 'seasons' && <>
+        {e.kind === 'core:flora' && <p class="soft">{p('Base yields in Utmark before picking. Weather and bonuses can affect the harvest.', 'Cosecha base en Utmark antes de recogerla. El tiempo y las bonificaciones pueden cambiar la cantidad.')}</p>}
+        <dl class="ledger">{seasons(lang, e).map((s) => <div><dt><Ref lang={lang} e={s.season} plain /></dt><dd>{s.text}</dd></div>)}</dl></>}
       {id === 'for' && <Ways lang={lang} list={[...ways(e, 'use'), ...ways(e, 'other')]} />}
       {id === 'mend' && mend && (
         <>

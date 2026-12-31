@@ -226,3 +226,13 @@ html:not(.js) .sift {
 }
 .cause.meant::before { background: var(--moss); }
 .cause.known::before { background: var(--ember); }
+
+.sift label:has(select) {
+  flex: 1 1 12rem;
+  min-width: 0;
+}
+.sift select {
+  display: block;
+  width: 100%;
+  margin-top: var(--s1);
+}

@@ -4,6 +4,7 @@ import Ref from '../../../../components/Ref.astro';
 import Base from '../../../../layouts/Base.astro';
 import { type Lang, LANGS } from '../../../../lib/data.ts';
 import { catalogueName, shelfText } from '../../../../lib/nav.ts';
+import { activityTags, year } from '../../../../lib/players/botany.ts';
 import { groups } from '../../../../lib/players/groups.ts';
 import { SHELF_IDS, type ShelfId } from '../../../../lib/players/names.ts';
 import { secret } from '../../../../lib/players/secrets.ts';
@@ -17,6 +18,7 @@ interface Props {
   shelf: ShelfId;
 }
 const { lang, shelf } = Astro.props;
+const plants = shelf === 'plants';
 const all = groups(lang, shelf);
 const many = all.reduce((n, g) => n + g.list.length, 0);
 /** A short shelf says something of each thing; a long one shows more of them at a glance. */
@@ -31,6 +33,24 @@ const toc = all.length > 1 ? all.map((g, i) => ({ id: `g${i}`, text: g.text })) 
     {!told && (
       <form class="sift" role="search">
         <label><span class="hidden-text">{t(lang, 'filter')}</span><input class="field" type="search" placeholder={pick(lang, 'Find it by its name', 'Búscalo por su nombre')} autocomplete="off" /></label>
+        {plants && <>
+          <label>
+            <span>{pick(lang, 'Season', 'Estación')}</span>
+            <select class="field" name="season">
+              <option value="">{pick(lang, 'Any season', 'Cualquier estación')}</option>
+              {year.map((s) => <option value={s.slug}>{title(lang, s)}</option>)}
+            </select>
+          </label>
+          <label>
+            <span>{pick(lang, 'What to look for', 'Qué buscar')}</span>
+            <select class="field" name="activity">
+              <option value="present">{pick(lang, 'Everything present', 'Todo lo que aparece')}</option>
+              <option value="gather">{pick(lang, 'Gather by hand', 'Recoger a mano')}</option>
+              <option value="bloom">{pick(lang, 'In bloom', 'En flor')}</option>
+              <option value="ripe">{pick(lang, 'Ripe fruit to pick', 'Fruto para recoger')}</option>
+            </select>
+          </label>
+        </>}
         <p aria-live="polite"><b class="num" data-count>{many}</b> {pick(lang, 'in all', 'en total')}</p>
       </form>
     )}
@@ -39,7 +59,7 @@ const toc = all.length > 1 ? all.map((g, i) => ({ id: `g${i}`, text: g.text })) 
         {g.text && <h2 id={`g${i}`}>{g.text}</h2>}
         <ul class:list={['things', { told }]}>
           {g.list.map((e) => (
-            <li data-find={secret(e) ? '' : title(lang, e)}>
+            <li data-activity={plants && !secret(e) ? activityTags(e) : undefined} data-find={secret(e) ? '' : title(lang, e)}>
               <Ref lang={lang} e={e} />
               {told && !secret(e) && <p>{summary(lang, e)}</p>}
             </li>

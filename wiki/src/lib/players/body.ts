@@ -41,7 +41,7 @@ export function parts(e: Entry): PartId[] {
     use: n.uses.length > 0,
     state: !!n.why,
     blows: e.kind === 'core:fauna' ? against(e).length > 0 : item && (blows(e).length > 0 || !!swings(e) || breaks(e).length > 0),
-    yields: amounts(e.rec.yields).length > 0,
+    yields: e.kind === 'core:flora' ? Array.isArray(e.rec.yields) && e.rec.yields.length > 0 : amounts(e.rec.yields).length > 0,
     keep: !!livestockOf(e),
     seasons: seasons('en', e).length > 0,
     for: ways(e, 'use').length + ways(e, 'other').length > 0,

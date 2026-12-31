@@ -5,6 +5,7 @@ import { type Entry, type Fields, type Lang, entries, find } from '../data.ts';
 import { type Mention, mentions } from '../phrases.ts';
 import { type Amount, amounts } from '../relations.ts';
 import { pick } from '../ui.ts';
+import { plantCalendar, year } from './botany.ts';
 import { isIron } from './ledger.ts';
 import { secret } from './secrets.ts';
 
@@ -76,11 +77,12 @@ export function better(e: Entry): Entry[] {
 }
 /** How a year of four seasons treats a fish, a plant or a workshop, in words. */
 export function seasons(l: Lang, e: Entry): { season: Entry; text: string }[] {
+  if (e.kind === 'core:flora') return plantCalendar(l, e);
   const by = e.rec.season_pct as Record<string, number> | undefined;
   if (!by || !Object.keys(by).length) return [];
   const words = (v: number): string =>
     v === 0 ? pick(l, 'nothing', 'nada') : v < 50 ? pick(l, 'hardly at all', 'casi nada') : v < 90 ? pick(l, 'less than usual', 'menos que de costumbre') : v <= 110 ? pick(l, 'as usual', 'como de costumbre') : v < 180 ? pick(l, 'more than usual', 'más que de costumbre') : pick(l, 'much more than usual', 'mucho más que de costumbre');
-  return entries('core:season').toSorted((a, b) => n(a.rec, 'first_day') - n(b.rec, 'first_day')).map((season) => ({ season, text: words(by[season.rec.id] ?? 100) }));
+  return year.map((season) => ({ season, text: words(by[season.rec.id] ?? 100) }));
 }
 /** What a region has more and less of. */
 export const beasts = (region: Entry): { beast: Entry; times: number }[] =>

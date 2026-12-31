@@ -2,6 +2,7 @@
 import Tool from '../../../../components/Tool.astro';
 import Ref from '../../../../components/Ref.astro';
 import { type Both, type Entry, entries, find, type Lang, LANGS, read } from '../../../../lib/data.ts';
+import { cropTimes, year as row } from '../../../../lib/players/botany.ts';
 import { seasons } from '../../../../lib/players/kin.ts';
 import { ledger } from '../../../../lib/players/ledger.ts';
 import { sayPlain, title } from '../../../../lib/players/words.ts';
@@ -19,7 +20,6 @@ if (!year) throw new Error('the game has no calendar');
 const DAYS = n(year, 'year_days');
 const rise = year.rec.sunrise_min as number[];
 const set = year.rec.sunset_min as number[];
-const row = entries('core:season').toSorted((a, b) => n(a, 'first_day') - n(b, 'first_day'));
 const last = (i: number): number => (row[i + 1] ? n(row[i + 1] as Entry, 'first_day') - 1 : DAYS);
 const advice = read<Record<string, { do: Both[] }>>('editorial/player-seasons.json');
 const clock = (m: number): string => `${Math.floor(m / 60)}:${String(Math.round(m % 60)).padStart(2, '0')}`;
@@ -58,9 +58,9 @@ const fish = entries('core:fish').map((of) => ({ of, as: of }));
 /** What the land gives that it does not give in other seasons. */
 const wild = (season: Entry): { plant: Entry; item: Entry; times: number }[] =>
   entries('core:flora').flatMap((plant) =>
-    Object.entries((plant.rec.season_times ?? {}) as Record<string, Record<string, number>>).flatMap(([id, by]) => {
+    Object.keys(plant.rec.season_times ?? {}).flatMap((id) => {
       const item = find('core:item', id);
-      const times = by[season.rec.id];
+      const times = cropTimes(plant, id, season.rec.id);
       return item && times !== undefined ? [{ plant, item, times }] : [];
     }),
   );
