@@ -737,5 +737,23 @@
   "cap_spots": "Número de motas del color de la flor en el sombrero.",
   "piece": "Cada pieza de litter puede ser una piña (cone), ramita (twig), hoja (leaf), concha (shell), guijarro (pebble) o alga varada (wrack).",
   "piece_size_mm": "Longitud de cada pieza en milímetros."
+ },
+ "marine_body": {
+  "length_mm": "Longitud desde el hocico hasta el extremo de la cola en máxima extensión, en mm.",
+  "half_span_mm": "Alcance lateral máximo desde el eje hasta cualquiera de las aletas, en mm.",
+  "above_mm": "Altura máxima por encima del centro durante el ciclo de nado, en mm.",
+  "below_mm": "Distancia máxima por debajo del centro durante el ciclo de nado, en mm."
+ },
+ "marine_species": {
+  "name": "Clave del nombre traducido.",
+  "adult_body": "Perfil adulto obligatorio. También lo usan las madres.",
+  "male_body": "Perfil del macho adulto. Si se omite usa el cuerpo adulto.",
+  "juvenile_body": "Perfil opcional del juvenil que ya nada por su cuenta.",
+  "calf_body": "Perfil opcional de la cría que depende de su madre.",
+  "min_depth_mm": "Profundidad mínima del paso al mar en mm. Debe caber cada cuerpo con las aletas extendidas.",
+  "cruise_mms": "Velocidad habitual de desplazamiento en mm/s.",
+  "max_mms": "Velocidad máxima en mm/s, igual o superior a la de crucero.",
+  "group_min": "Número mínimo de animales del grupo, entre 1 y 32.",
+  "group_max": "Máximo de animales, desde el mínimo indicado hasta 32."
  }
 }

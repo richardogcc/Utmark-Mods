@@ -606,5 +606,37 @@
    "intro": "Cómo se dibuja una planta, dicho con números y nombres: su porte, tallos, hojas, flores y fruto, sus colores y lo que muestra en cada estación. El juego construye la planta a partir de él; no hace falta modelo ni textura. Solo se ve: no cambia nada de lo que decide el mundo.",
    "make": "Declara un aspecto, nómbralo en el `look` de una planta de tu paquete y acércate a ella en cada estación. Las flores, el fruto verde, el maduro, las hojas de otoño y el estado de invierno salen de las estaciones que indiques. Para un nenúfar, parte de `core:water_lily`. Usa `habit` con valor `floating` y una especie `ground` de capa `small`. Deja a cero `density_milli` y `colony_per_cell_milli` y omite las recompensas de recolección. El cliente elige los sitios en aguas someras y tranquilas. Mira también `core:common_reed` para la flor en panícula y `core:cattail` para la espiga."
   }
+ },
+ "core:marine_body": {
+  "slug": "marine-bodies",
+  "group": "nature",
+  "en": {
+   "one": "Swimming body",
+   "many": "Swimming bodies",
+   "intro": "The space a marine animal needs during a complete stroke. Navigation uses the reach of fins and flukes as well as body length.",
+   "make": "Measure both levels of detail throughout each swimming clip. Use millimetres from the middle of the body and round outwards. A species can reuse the same body in several roles."
+  },
+  "es": {
+   "one": "Perfil de nado",
+   "many": "Perfiles de nado",
+   "intro": "El espacio que ocupa un animal marino durante un ciclo de nado completo. Para calcular el paso libre cuentan tanto la longitud del cuerpo como el alcance de las aletas y la cola.",
+   "make": "Mide los dos niveles de detalle a lo largo de cada animación de nado. Usa milímetros desde el centro del cuerpo y redondea hacia fuera. Una especie puede reutilizar el mismo cuerpo en varias etapas de su vida."
+  }
+ },
+ "core:marine_species": {
+  "slug": "marine-species",
+  "group": "nature",
+  "en": {
+   "one": "Marine species",
+   "many": "Marine species",
+   "intro": "The bodies, group size, swimming speeds and minimum water depth of neutral marine wildlife. These animals stay outside fishing and combat.",
+   "make": "Give the species an adult body. An independent juvenile and a calf that swims beside its mother use separate optional profiles. Declaring a species alone does not populate the sea or load a model."
+  },
+  "es": {
+   "one": "Especie marina",
+   "many": "Especies marinas",
+   "intro": "Los cuerpos, el tamaño del grupo, las velocidades de nado y la profundidad mínima de la fauna marina neutral. Estos animales quedan al margen de la pesca y el combate.",
+   "make": "Asigna un cuerpo adulto a la especie. El juvenil independiente y la cría que nada junto a su madre tienen perfiles opcionales distintos. Declarar la especie por sí solo no puebla el mar ni carga un modelo."
+  }
  }
 }
