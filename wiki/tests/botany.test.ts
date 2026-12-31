@@ -119,3 +119,30 @@ test('field photographs have public species, two sizes and captions in both lang
   assert.equal(fieldPicture('es', plant('flax'))?.caption, 'Verano en Utmark · Día 9');
   assert.equal(fieldPicture('en', find('core:item', 'core:fly_agaric')!), undefined);
 });
+
+test('the colour belongs to the organ on show, never the default colour of a missing part', () => {
+  const palette = (name: string) => plantYear(plant(name)).map((row) => row.colour);
+  assert.deepEqual(palette('lingonberry'), ['pale', 'green', 'red', 'red']);
+  assert.deepEqual(palette('wild_strawberry'), ['pale', 'red', undefined, undefined]);
+  assert.deepEqual(palette('fly_agaric'), [undefined, 'red', 'red', undefined]);
+  assert.equal(palette('flax')[1], 'blue');
+  assert.equal(palette('thrift')[1], 'pink');
+  assert.equal(palette('chanterelle')[1], 'orange');
+  assert.equal(palette('bilberry')[2], 'blue');
+  assert.match(activityTags(plant('lingonberry')), /haust\/colour-red/);
+  assert.doesNotMatch(activityTags(plant('lingonberry')), /sumar\/colour-red/);
+  for (const e of entries('core:flora')) {
+    for (const row of plantYear(e)) {
+      if (!row.present) assert.equal(row.colour, undefined);
+      if (row.ripe || row.green || row.bloom || row.detail) assert.ok(row.colour, e.rec.id);
+    }
+  }
+});
+
+test('day 21 fruit matches the harvest from the winter field route', () => {
+  const winter = entries('core:flora').flatMap((e) => {
+    const row = plantYear(e).find((s) => s.season.slug === 'vetr');
+    return row?.ripe ? [[e.slug, row.crop.map((c) => c.units)]] : [];
+  });
+  assert.deepEqual(winter, [['crowberry', [2]], ['lingonberry', [2]], ['wild-rose', [3]]]);
+});

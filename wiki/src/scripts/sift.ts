@@ -4,6 +4,7 @@ for (const box of document.querySelectorAll<HTMLElement>('[data-sift]')) {
   const input = box.querySelector('input');
   const season = box.querySelector<HTMLSelectElement>('select[name=season]');
   const activity = box.querySelector<HTMLSelectElement>('select[name=activity]');
+  const colour = box.querySelector<HTMLSelectElement>('select[name=colour]');
   const sites = [...box.querySelectorAll<HTMLSelectElement>('select[data-site]')];
   const count = box.querySelector('[data-count]');
   const none = box.querySelector<HTMLElement>('.none');
@@ -11,12 +12,18 @@ for (const box of document.querySelectorAll<HTMLElement>('[data-sift]')) {
   function filter() {
     const suffix = '/' + (activity?.value ?? 'present');
     const when = season?.value;
+    const tint = colour?.value;
     const filters = sites.map((s) => s.value).filter(Boolean);
     const words = plain(input?.value ?? '').split(/\s+/).filter(Boolean);
     let shown = 0;
     for (const r of rows) {
-      const match = !activity || (!when && suffix === '/present') ||
-        r.tags?.some((tag) => when ? tag === when + suffix : tag.endsWith(suffix));
+      // Without a date, a spring flower must never match the colour of the autumn fruit.
+      const match = !activity || (!when && !tint && suffix === '/present') ||
+        r.tags?.some((tag) => {
+          if (!tag.endsWith(suffix)) return false;
+          const date = tag.slice(0, -suffix.length);
+          return (!when || date === when) && (!tint || r.tags?.includes(date + '/colour-' + tint));
+        });
       r.li.hidden = !match || !filters.every((key) => r.sites?.includes(key)) || !words.every((w) => r.find.includes(w));
       if (!r.li.hidden) shown++;
     }
@@ -27,6 +34,7 @@ for (const box of document.querySelectorAll<HTMLElement>('[data-sift]')) {
   input?.addEventListener('input', filter);
   season?.addEventListener('change', filter);
   for (const site of sites) site.addEventListener('change', filter);
+  colour?.addEventListener('change', filter);
   activity?.addEventListener('change', filter);
   box.querySelector('form')?.addEventListener('submit', (e) => e.preventDefault());
 }

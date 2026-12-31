@@ -1,6 +1,7 @@
 // The published game's seasons and unpicked plants. No saved state, terrain or hidden drops.
 import { type Both, type Entry, type Json, type Lang, entries, find, read } from '../data.ts';
 import { pick } from '../ui.ts';
+import { colours, fieldColour } from './field-colour.ts';
 import { harvestUses } from './harvest.ts';
 import { secret } from './secrets.ts';
 import { sayPlain, title } from './words.ts';
@@ -45,7 +46,9 @@ export function plantYear(e: Entry) {
     const green = fruit && !adorned && !bloom && includes(look?.unripe_in, id);
     const ripe = adorned && crop.length > 0;
     const detail = adorned && !ripe ? String(look?.fruit) : '';
-    return { season, present, crop, ripe, bloom, green, detail };
+    const colour = fieldColour(!present ? undefined : look?.habit === 'cap' ? look.leaf_colour :
+      bloom ? look?.flower_colour : adorned ? look?.fruit_colour : green ? look?.unripe_colour : undefined);
+    return { season, present, crop, ripe, bloom, green, detail, colour };
   });
 }
 
@@ -53,11 +56,11 @@ export function plantCalendar(lang: Lang, e: Entry) {
   const rows = plantYear(e);
   // A fixed resource already has its own yield list.
   if (!rows.some((r) => !r.present || r.ripe || r.green || r.bloom || r.detail) && !Object.keys(e.rec.season_times ?? {}).length) return [];
-  return rows.map(({ season, present, crop, ripe, bloom, green, detail }) => {
+  return rows.map(({ season, present, crop, ripe, bloom, green, detail, colour }) => {
     const stage = !present ? pick(lang, 'Out of season', 'Fuera de temporada')
       : ripe ? pick(lang, 'Ripe fruit', 'Fruto maduro')
       : bloom ? pick(lang, 'In bloom', 'En flor')
-      : green ? pick(lang, 'Unripe fruit', 'Fruto verde')
+      : green ? pick(lang, 'Unripe fruit', 'Fruto inmaduro')
       : detail === 'berry' ? pick(lang, 'Decorative berries', 'Bayas decorativas')
       : detail === 'pod' ? pick(lang, 'Seed pods', 'Cápsulas con semillas')
       : detail === 'cotton' ? pick(lang, 'Tufts of down', 'Penachos de pelusa')
@@ -65,14 +68,14 @@ export function plantCalendar(lang: Lang, e: Entry) {
       : pick(lang, 'Present', 'Presente');
     const items = crop.map(({ item, units }) => units + ' × ' + title(lang, item));
     if (present && !items.length) items.push(pick(lang, 'Nothing to gather', 'Sin cosecha'));
-    return { season, text: [stage, ...items].join(' · ') };
+    return { season, text: [stage, colour && colours[colour][lang], ...items].filter(Boolean).join(' · ') };
   });
 }
 
 /** One token per season and activity. A combined filter must match the same season. */
 export function activityTags(e: Entry): string {
-  return plantYear(e).flatMap(({ season, present, crop, bloom, ripe }) =>
-    [present && 'present', crop.length > 0 && 'gather', bloom && 'bloom', ripe && 'ripe',
+  return plantYear(e).flatMap(({ season, present, crop, bloom, ripe, colour }) =>
+    [present && 'present', crop.length > 0 && 'gather', bloom && 'bloom', ripe && 'ripe', colour && 'colour-' + colour,
       ...new Set(harvestUses(e, crop.map(({ item }) => item)).flatMap(({ links }) => [...links.keys()]))]
       .filter(Boolean).map((activity) => season.slug + '/' + activity),
   ).join(' ');

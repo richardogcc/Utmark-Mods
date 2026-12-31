@@ -4,6 +4,7 @@ import Ref from '../../../../components/Ref.astro';
 import Base from '../../../../layouts/Base.astro';
 import { type Lang, LANGS, valueText } from '../../../../lib/data.ts';
 import { catalogueName, shelfText } from '../../../../lib/nav.ts';
+import { colours } from '../../../../lib/players/field-colour.ts';
 import { uses } from '../../../../lib/players/harvest.ts';
 import { activityTags, categories, habitatKeys, habitatName, siteTags, suggestedRegions, year } from '../../../../lib/players/botany.ts';
 import { groups } from '../../../../lib/players/groups.ts';
@@ -50,6 +51,13 @@ const toc = all.length > 1 ? all.map((g, i) => ({ id: `g${i}`, text: g.text })) 
               <option value="bloom">{pick(lang, 'In bloom', 'En flor')}</option>
               <option value="ripe">{pick(lang, 'Ripe fruit to pick', 'Fruto para recoger')}</option>
               {Object.entries(uses).map(([key, names]) => <option value={key}>{names[lang]}</option>)}
+            </select>
+          </label>
+          <label>
+            <span>{pick(lang, 'Flower, fruit or cap', 'Flor, fruto o sombrero')}</span>
+            <select class="field" name="colour">
+              <option value="">{pick(lang, 'Any colour', 'Cualquier color')}</option>
+              {Object.entries(colours).map(([key, names]) => <option value={key}>{names[lang]}</option>)}
             </select>
           </label>
           <label>
