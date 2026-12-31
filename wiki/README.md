@@ -70,16 +70,15 @@ there, open an issue: a change by hand would be lost. After an export:
 
 ## Send it
 
-By hand, by a maintainer. The host receives finished files and has no access to any repository. There are no automatic
-deployments: `vercel.json` turns them off.
+**WIKI-DEPLOY-CONSOLIDATION-001**. Publishing is on hold until the full development queue is complete.
+Keep both guides current in Git. Use `npm run verify` and `npm run preview` locally.
+No remote previews, hooks, redeploys or production uploads during the hold.
+Automatic deployments stay disabled in `vercel.json`. The host has no repository access.
 
-```
-npm install --global vercel@latest   # an old one cannot log in any more
-vercel login
-vercel link --project utmark-wiki
-npm run send                    # a preview, to be looked at
-npm run send -- --production    # the public site
-```
+At the end of the queue, reconcile the final versions, check both languages, assets and links,
+build locally and review the main pages. A maintainer can then remove the temporary guard and
+send the verified revision to production once. Check the public pages. If blocked by quota,
+record the prepared revision and error without retrying repeatedly.
 
 The free plan takes 100 MB in one go. The site is sent as one compressed archive, and the build says how much it is and stops
 if it comes near.

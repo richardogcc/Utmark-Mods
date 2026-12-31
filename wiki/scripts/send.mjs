@@ -1,9 +1,11 @@
 // Sends the finished site to its host, by hand. The host receives files, never access to a repository.
-//   npm run send                 a preview, with its own address
-//   npm run send -- --production the public address. Look at the preview first.
+// WIKI-DEPLOY-CONSOLIDATION-001. Remove this guard only after the final local checks.
 import { execFileSync } from 'node:child_process';
 import { existsSync } from 'node:fs';
 import { join } from 'node:path';
+
+console.error('WIKI-DEPLOY-CONSOLIDATION-001: uploads suspended. Use npm run preview locally.');
+process.exit(1);
 
 const cwd = join(import.meta.dirname, '..');
 const production = process.argv.includes('--production');
