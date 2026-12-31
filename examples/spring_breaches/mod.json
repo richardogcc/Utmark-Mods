@@ -1,0 +1,21 @@
+{
+  "format": 1,
+  "name": {
+    "en": "Spring breaches",
+    "es": "Saltos de primavera"
+  },
+  "summary": {
+    "en": "Humpbacks can breach in spring and surface quietly the rest of the year.",
+    "es": "Las yubartas pueden saltar en primavera y salen a respirar sin saltar el resto del año."
+  },
+  "description": {
+    "en": "From Alpha 53. In spring each family has a 75% chance of a five-minute display window followed by two quiet minutes. A jump still needs a lone adult, calm seas and a clear landing.",
+    "es": "Desde la Alpha 53. En primavera cada familia tiene un 75 % de probabilidad de disponer de cinco minutos para saltar, seguidos de dos de descanso. El salto requiere un adulto solitario, mar en calma y espacio para caer."
+  },
+  "author": "Utmark",
+  "category": "animals",
+  "gameVersion": ">=0.2.0",
+  "multiplayer": "required",
+  "permissions": [],
+  "license": "CC0-1.0"
+}

@@ -1,0 +1,7 @@
+{
+  "id": "spring_breaches",
+  "version": "0.1.0",
+  "api": 1,
+  "affects": ["simulation"],
+  "dependencies": { "core": "^0.1.0" }
+}

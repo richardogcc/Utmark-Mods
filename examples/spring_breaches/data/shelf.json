@@ -1,0 +1,13 @@
+{
+  "patches": [
+    {
+      "target_kind": "core:marine_habitat",
+      "target_id": "core:humpback.shelf",
+      "operations": [
+        { "op": "set", "field": "display_season", "value": "core:season.var" },
+        { "op": "set", "field": "display_chance_milli", "value": 750 },
+        { "op": "set", "field": "display_rest_s", "value": 120 }
+      ]
+    }
+  ]
+}
