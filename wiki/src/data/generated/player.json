@@ -366,6 +366,22 @@
   ]
  },
  "texts": {
+  "botany.damp": {
+   "en": "Damp soil",
+   "es": "Suelo húmedo"
+  },
+  "botany.open": {
+   "en": "Open ground",
+   "es": "Terreno abierto"
+  },
+  "botany.shade": {
+   "en": "Shade",
+   "es": "Sombra"
+  },
+  "botany.water": {
+   "en": "Waterside",
+   "es": "Ribera"
+  },
   "games.error.delete_failed": {
    "en": "The world could not be moved to the trash. See the log.",
    "es": "No se pudo mover el mundo a la papelera. Mira el registro."
@@ -6301,6 +6317,417 @@
   "weather.kind.storm": {
    "en": "Storm",
    "es": "Tormenta"
+  }
+ },
+ "habitats": {
+  "core:alpine_lichen": {
+   "regions": [
+    "alpine_tundra"
+   ],
+   "traits": []
+  },
+  "core:arctic_starflower": {
+   "regions": [],
+   "traits": [
+    "shade"
+   ]
+  },
+  "core:bank_moss": {
+   "regions": [],
+   "traits": [
+    "water"
+   ]
+  },
+  "core:birch": {
+   "regions": [
+    "temperate_forest",
+    "wetland_valley"
+   ],
+   "traits": []
+  },
+  "core:bolete": {
+   "regions": [],
+   "traits": [
+    "shade"
+   ]
+  },
+  "core:boulder": {
+   "regions": [
+    "alpine_tundra"
+   ],
+   "traits": []
+  },
+  "core:brown_caps": {
+   "regions": [],
+   "traits": [
+    "shade"
+   ]
+  },
+  "core:buttercup": {
+   "regions": [],
+   "traits": [
+    "open"
+   ]
+  },
+  "core:cattail": {
+   "regions": [],
+   "traits": [
+    "water"
+   ]
+  },
+  "core:chanterelle": {
+   "regions": [],
+   "traits": [
+    "shade"
+   ]
+  },
+  "core:common_reed": {
+   "regions": [],
+   "traits": [
+    "water"
+   ]
+  },
+  "core:cornflower": {
+   "regions": [],
+   "traits": [
+    "open"
+   ]
+  },
+  "core:cottongrass": {
+   "regions": [],
+   "traits": [
+    "damp"
+   ]
+  },
+  "core:cowslip": {
+   "regions": [],
+   "traits": [
+    "open"
+   ]
+  },
+  "core:dandelion": {
+   "regions": [],
+   "traits": [
+    "open"
+   ]
+  },
+  "core:dog_violet": {
+   "regions": [],
+   "traits": [
+    "open"
+   ]
+  },
+  "core:driftwood": {
+   "regions": [
+    "coastal_plains",
+    "archipelago_coast"
+   ],
+   "traits": []
+  },
+  "core:dry_grass": {
+   "regions": [],
+   "traits": [
+    "open"
+   ]
+  },
+  "core:dwarf_willow": {
+   "regions": [
+    "alpine_tundra"
+   ],
+   "traits": []
+  },
+  "core:eider_nest": {
+   "regions": [
+    "coastal_plains",
+    "archipelago_coast"
+   ],
+   "traits": []
+  },
+  "core:ember_cap": {
+   "regions": [],
+   "traits": [
+    "shade",
+    "damp"
+   ]
+  },
+  "core:fern": {
+   "regions": [
+    "temperate_forest",
+    "wetland_valley"
+   ],
+   "traits": []
+  },
+  "core:field_gentian": {
+   "regions": [],
+   "traits": [
+    "open"
+   ]
+  },
+  "core:fireweed": {
+   "regions": [],
+   "traits": [
+    "open"
+   ]
+  },
+  "core:flax": {
+   "regions": [],
+   "traits": [
+    "open"
+   ]
+  },
+  "core:fly_agaric": {
+   "regions": [],
+   "traits": [
+    "shade"
+   ]
+  },
+  "core:forget_me_not": {
+   "regions": [],
+   "traits": [
+    "open"
+   ]
+  },
+  "core:foxglove": {
+   "regions": [],
+   "traits": [
+    "open"
+   ]
+  },
+  "core:grass_tussock": {
+   "regions": [
+    "coastal_plains",
+    "archipelago_coast",
+    "wetland_valley"
+   ],
+   "traits": []
+  },
+  "core:harebell": {
+   "regions": [],
+   "traits": [
+    "open"
+   ]
+  },
+  "core:heather": {
+   "regions": [
+    "coastal_plains",
+    "archipelago_coast",
+    "alpine_tundra"
+   ],
+   "traits": []
+  },
+  "core:juniper": {
+   "regions": [
+    "coastal_plains",
+    "archipelago_coast",
+    "alpine_tundra"
+   ],
+   "traits": []
+  },
+  "core:lily_of_the_valley": {
+   "regions": [],
+   "traits": [
+    "shade"
+   ]
+  },
+  "core:lyme_grass": {
+   "regions": [
+    "coastal_plains",
+    "archipelago_coast"
+   ],
+   "traits": []
+  },
+  "core:marsh_marigold": {
+   "regions": [],
+   "traits": [
+    "damp"
+   ]
+  },
+  "core:moss_campion": {
+   "regions": [
+    "alpine_tundra"
+   ],
+   "traits": [
+    "open"
+   ]
+  },
+  "core:moss_cushion": {
+   "regions": [],
+   "traits": [
+    "shade"
+   ]
+  },
+  "core:mountain_avens": {
+   "regions": [
+    "alpine_tundra"
+   ],
+   "traits": [
+    "open"
+   ]
+  },
+  "core:oxeye_daisy": {
+   "regions": [],
+   "traits": [
+    "open"
+   ]
+  },
+  "core:pine": {
+   "regions": [
+    "boreal_forest"
+   ],
+   "traits": []
+  },
+  "core:poppy": {
+   "regions": [],
+   "traits": [
+    "open"
+   ]
+  },
+  "core:purple_saxifrage": {
+   "regions": [],
+   "traits": [
+    "open"
+   ]
+  },
+  "core:red_clover": {
+   "regions": [],
+   "traits": [
+    "open"
+   ]
+  },
+  "core:rust_seep": {
+   "regions": [],
+   "traits": [
+    "water"
+   ]
+  },
+  "core:sea_campion": {
+   "regions": [
+    "coastal_plains",
+    "archipelago_coast"
+   ],
+   "traits": []
+  },
+  "core:sea_twigs": {
+   "regions": [
+    "coastal_plains",
+    "archipelago_coast"
+   ],
+   "traits": []
+  },
+  "core:shells": {
+   "regions": [
+    "coastal_plains",
+    "archipelago_coast"
+   ],
+   "traits": []
+  },
+  "core:shore_pebbles": {
+   "regions": [
+    "coastal_plains",
+    "archipelago_coast"
+   ],
+   "traits": []
+  },
+  "core:spotted_orchid": {
+   "regions": [],
+   "traits": [
+    "open"
+   ]
+  },
+  "core:spruce": {
+   "regions": [
+    "boreal_forest"
+   ],
+   "traits": []
+  },
+  "core:stone_scatter": {
+   "regions": [
+    "alpine_tundra"
+   ],
+   "traits": []
+  },
+  "core:stump": {
+   "regions": [
+    "temperate_forest"
+   ],
+   "traits": []
+  },
+  "core:tall_grass": {
+   "regions": [],
+   "traits": [
+    "open"
+   ]
+  },
+  "core:thistle": {
+   "regions": [],
+   "traits": [
+    "open"
+   ]
+  },
+  "core:thrift": {
+   "regions": [
+    "coastal_plains",
+    "archipelago_coast"
+   ],
+   "traits": [
+    "open"
+   ]
+  },
+  "core:twinflower": {
+   "regions": [],
+   "traits": [
+    "shade"
+   ]
+  },
+  "core:white_caps": {
+   "regions": [],
+   "traits": [
+    "shade",
+    "damp"
+   ]
+  },
+  "core:white_clover": {
+   "regions": [],
+   "traits": [
+    "open"
+   ]
+  },
+  "core:windfall": {
+   "regions": [
+    "temperate_forest"
+   ],
+   "traits": []
+  },
+  "core:wood_anemone": {
+   "regions": [],
+   "traits": [
+    "shade"
+   ]
+  },
+  "core:wood_cranesbill": {
+   "regions": [],
+   "traits": [
+    "open"
+   ]
+  },
+  "core:wrack": {
+   "regions": [
+    "coastal_plains",
+    "archipelago_coast"
+   ],
+   "traits": []
+  },
+  "core:yarrow": {
+   "regions": [],
+   "traits": [
+    "open"
+   ]
+  },
+  "core:yellow_iris": {
+   "regions": [],
+   "traits": [
+    "water"
+   ]
   }
  }
 }

@@ -3,7 +3,7 @@
 import { type Entry, type Lang, find } from '../../lib/data.ts';
 import { chapterName } from '../../lib/nav.ts';
 import { making, parts, titleOf } from '../../lib/players/body.ts';
-import { plantGoods } from '../../lib/players/botany.ts';
+import { habitat, habitatName, regionFinds, plantGoods } from '../../lib/players/botany.ts';
 import { better, beasts, hones, makersOf, mending, seasons, ways, whence } from '../../lib/players/kin.ts';
 import { ledger, livestockOf, sheets } from '../../lib/players/ledger.ts';
 import { notes } from '../../lib/players/notes.ts';
@@ -38,6 +38,8 @@ const makerOf = (id: string): Entry | undefined => {
 const madeOf = (id: string) => ({ of: goods(makerOf(id)?.rec.inputs), at: find('core:piece', makerOf(id)?.rec.piece) });
 const materials = [...new Set(how.from.flatMap((m) => amounts(m.rec.inputs).concat(amounts(m.rec.cost)).map((a) => a.item)))].flatMap((id) => { const i = find('core:item', id); return i ? [{ i, from: whence(id), ...madeOf(id) }] : []; });
 const later = (e.rec.season_yields as { count: number; item: string; season: string }[] | undefined) ?? [];
+const site = habitat(e);
+const plants = regionFinds(e);
 const live = beasts(e);
 const swaps = e.kind === 'core:profession' ? goods(e.rec.goods) : [];
 const bait = kept ? (kept.rec.feed as string[]).flatMap((id) => find('core:item', id) ?? []) : [];
@@ -75,6 +77,17 @@ const bait = kept ? (kept.rec.feed as string[]).flatMap((id) => find('core:item'
           )}
         </>
       )}
+      {id === 'habitat' && <>
+        {site && site.traits.length > 0 && <p>{site.traits.map((key) => habitatName(lang, key)).join(' · ')}</p>}
+        {site && site.hosts.length > 0 && <>
+          <h3>{e.rec.colony_on_host ? p('Grows on', 'Crece sobre') : p('Look near', 'Busca cerca de')}</h3>
+          <ul class="refs">{site.hosts.map((host) => <li><Ref lang={lang} e={host} small /></li>)}</ul>
+        </>}
+        {(plants.length > 0 || !!site?.places.length) && <>
+          <p class="soft">{p('Use these as clues. The terrain and the season matter too.', 'Son pistas para explorar. El terreno y la estación también influyen.')}</p>
+          <ul class="refs">{(site?.places ?? plants).map((other) => <li><Ref lang={lang} e={other} small /></li>)}</ul>
+        </>}
+      </>}
       {id === 'get' && <Ways lang={lang} list={ways(e, 'get')} />}
       {id === 'use' && told.uses.map((u) => <p><Keyed lang={lang} s={u[lang]} /></p>)}
       {id === 'state' && (

@@ -1,7 +1,8 @@
 // The published game's seasons and unpicked plants. No saved state, terrain or hidden drops.
-import { type Entry, type Json, type Lang, entries, find } from '../data.ts';
+import { type Entry, type Json, type Lang, entries, find, read } from '../data.ts';
 import { pick } from '../ui.ts';
-import { title } from './words.ts';
+import { secret } from './secrets.ts';
+import { sayPlain, title } from './words.ts';
 
 export const year = entries('core:season').toSorted((a, b) => Number(a.rec.first_day) - Number(b.rec.first_day));
 const includes = (ids: Json | undefined, id: string): boolean => Array.isArray(ids) && ids.includes(id);
@@ -69,4 +70,34 @@ export function activityTags(e: Entry): string {
     [present && 'present', crop.length > 0 && 'gather', bloom && 'bloom', ripe && 'ripe']
       .filter(Boolean).map((activity) => season.slug + '/' + activity),
   ).join(' ');
+}
+
+interface Clues { regions: string[]; traits: string[] }
+const clues = read<{ habitats: Record<string, Clues> }>('generated/player.json').habitats;
+const flora = entries('core:flora').filter((e) => !secret(e));
+export const regions = entries('core:region').filter((e) => !secret(e));
+const inRegion = (plant: Entry, region: Entry) => clues[plant.rec.id]?.regions.includes(String(region.rec.biome));
+export function regionFinds(region: Entry) {
+  return region.kind === 'core:region' ? flora.filter((e) => inRegion(e, region)) : [];
+}
+export const suggestedRegions = regions.filter((e) => regionFinds(e).length);
+export const habitatKeys = [...new Set(flora.flatMap((e) => clues[e.rec.id]?.traits ?? []))].sort();
+export const habitatName = (l: Lang, key: string) => sayPlain(l, 'botany.' + key);
+
+export function habitat(e: Entry) {
+  if (e.kind !== 'core:flora' || secret(e)) return;
+  const traits = clues[e.rec.id]?.traits ?? [];
+  const places = regions.filter((region) => inRegion(e, region));
+  // A colony can name an individual species or an entire kind. Hosts come from the base scatter.
+  const near = Number(e.rec.colony_per_cell_milli) > 0 ? e.rec.colony_near as string[] : [];
+  const hosts = near.length ? flora.filter(({ rec }) =>
+    Number(rec.density_milli) > 0 && (near.includes(rec.id) || near.includes(String(rec.kind)))) : [];
+  if (!traits.length && !places.length && !hosts.length) return;
+  return { traits, places, hosts };
+}
+
+export function siteTags(e: Entry) {
+  const hints = clues[e.rec.id];
+  if (!hints || secret(e)) return;
+  return [...hints.regions, ...hints.traits].join(' ');
 }

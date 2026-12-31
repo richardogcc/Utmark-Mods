@@ -3,14 +3,16 @@ import { type Entry, type Fields, type Lang, valueText } from '../data.ts';
 import { amounts } from '../relations.ts';
 import { pick } from '../ui.ts';
 import { against, blows, breaks, swings } from './blows.ts';
+import { habitat, regionFinds } from './botany.ts';
 import { MAKERS, better, makersOf, mending, seasons, ways } from './kin.ts';
 import { livestockOf } from './ledger.ts';
 import { notes } from './notes.ts';
 
-export type PartId = 'make' | 'get' | 'use' | 'blows' | 'yields' | 'keep' | 'seasons' | 'for' | 'mend' | 'better' | 'state' | 'tips' | 'more';
+export type PartId = 'make' | 'get' | 'habitat' | 'use' | 'blows' | 'yields' | 'keep' | 'seasons' | 'for' | 'mend' | 'better' | 'state' | 'tips' | 'more';
 const TITLE: Record<PartId, readonly [string, string]> = {
   make: ['How to make it', 'Cómo se hace'],
   get: ['Where to get it', 'Dónde se consigue'],
+  habitat: ['Where to look', 'Dónde buscar'],
   use: ['How to use it', 'Cómo se usa'],
   blows: ['What its blows do', 'Lo que hacen sus golpes'],
   yields: ['What it gives', 'Lo que da'],
@@ -38,6 +40,7 @@ export function parts(e: Entry): PartId[] {
   const has: Record<PartId, boolean> = {
     make: making(e).from.length > 0,
     get: ways(e, 'get').length > 0,
+    habitat: !!habitat(e) || regionFinds(e).length > 0,
     use: n.uses.length > 0,
     state: !!n.why,
     blows: e.kind === 'core:fauna' ? against(e).length > 0 : item && (blows(e).length > 0 || !!swings(e) || breaks(e).length > 0),
@@ -53,6 +56,7 @@ export function parts(e: Entry): PartId[] {
   return (Object.keys(TITLE) as PartId[]).filter((k) => has[k]);
 }
 export function titleOf(l: Lang, e: Entry, id: PartId): string {
+  if (id === 'habitat' && e.kind === 'core:region') return pick(l, 'Things to look for', 'Qué buscar');
   if (id === 'blows' && e.kind === 'core:fauna') return pick(l, 'How to bring it down', 'Con qué abatirlo');
   if (id === 'make' && e.kind === 'core:piece') return pick(l, 'What it takes to build', 'Qué hace falta para construirlo');
   if (id === 'get' && e.kind === 'core:effect') return pick(l, 'What causes it', 'Qué lo provoca');

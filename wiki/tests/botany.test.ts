@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { LANGS, entries, find } from '../src/lib/data.ts';
-import { activityTags, plantCalendar, plantGoods, plantYear } from '../src/lib/players/botany.ts';
+import { activityTags, habitat, habitatKeys, habitatName, regionFinds, siteTags, suggestedRegions, plantCalendar, plantGoods, plantYear } from '../src/lib/players/botany.ts';
 import { seasons } from '../src/lib/players/kin.ts';
 
 const plant = (id: string) => find('core:flora', 'core:' + id)!;
@@ -39,5 +39,22 @@ test('the guide links every base yield and suppresses absent plants in both lang
     for (const lang of LANGS) {
       for (const r of seasons(lang, e)) assert.doesNotMatch(r.text, /core:|undefined|NaN/);
     }
+  }
+});
+
+test('regions link both ways and colony hosts accept species and kinds', () => {
+  const flower = plant('thrift');
+  assert.deepEqual(habitat(flower)?.places.map((e) => e.rec.biome), ['archipelago_coast', 'coastal_plains']);
+  assert.match(siteTags(flower)!, /open/);
+  assert.deepEqual(habitat(plant('chanterelle'))?.hosts.map((e) => e.slug), ['birch', 'spruce']);
+  assert.deepEqual(habitat(plant('log_caps'))?.hosts.map((e) => e.slug), ['driftwood', 'windfall']);
+  for (const region of suggestedRegions) {
+    for (const e of regionFinds(region)) {
+      assert.ok(habitat(e)?.places.includes(region));
+      assert.ok(siteTags(e)?.split(' ').includes(String(region.rec.biome)));
+    }
+  }
+  for (const lang of LANGS) {
+    for (const key of habitatKeys) assert.doesNotMatch(habitatName(lang, key), /botany|undefined|^$/);
   }
 });

@@ -4,7 +4,7 @@ import Ref from '../../../../components/Ref.astro';
 import Base from '../../../../layouts/Base.astro';
 import { type Lang, LANGS } from '../../../../lib/data.ts';
 import { catalogueName, shelfText } from '../../../../lib/nav.ts';
-import { activityTags, year } from '../../../../lib/players/botany.ts';
+import { activityTags, habitatKeys, habitatName, siteTags, suggestedRegions, year } from '../../../../lib/players/botany.ts';
 import { groups } from '../../../../lib/players/groups.ts';
 import { SHELF_IDS, type ShelfId } from '../../../../lib/players/names.ts';
 import { secret } from '../../../../lib/players/secrets.ts';
@@ -50,6 +50,20 @@ const toc = all.length > 1 ? all.map((g, i) => ({ id: `g${i}`, text: g.text })) 
               <option value="ripe">{pick(lang, 'Ripe fruit to pick', 'Fruto para recoger')}</option>
             </select>
           </label>
+          <label>
+            <span>{pick(lang, 'Suggested region', 'Región sugerida')}</span>
+            <select class="field" name="region" data-site>
+              <option value="">{pick(lang, 'Any region', 'Cualquier región')}</option>
+              {suggestedRegions.map((r) => <option value={String(r.rec.biome)}>{title(lang, r)}</option>)}
+            </select>
+          </label>
+          <label>
+            <span>{pick(lang, 'Habitat', 'Hábitat')}</span>
+            <select class="field" name="habitat" data-site>
+              <option value="">{pick(lang, 'Any habitat', 'Cualquier hábitat')}</option>
+              {habitatKeys.map((key) => <option value={key}>{habitatName(lang, key)}</option>)}
+            </select>
+          </label>
         </>}
         <p aria-live="polite"><b class="num" data-count>{many}</b> {pick(lang, 'in all', 'en total')}</p>
       </form>
@@ -59,7 +73,7 @@ const toc = all.length > 1 ? all.map((g, i) => ({ id: `g${i}`, text: g.text })) 
         {g.text && <h2 id={`g${i}`}>{g.text}</h2>}
         <ul class:list={['things', { told }]}>
           {g.list.map((e) => (
-            <li data-activity={plants && !secret(e) ? activityTags(e) : undefined} data-find={secret(e) ? '' : title(lang, e)}>
+            <li data-sites={plants ? siteTags(e) : undefined} data-activity={plants && !secret(e) ? activityTags(e) : undefined} data-find={secret(e) ? '' : title(lang, e)}>
               <Ref lang={lang} e={e} />
               {told && !secret(e) && <p>{summary(lang, e)}</p>}
             </li>
