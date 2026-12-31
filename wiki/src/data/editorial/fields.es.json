@@ -748,6 +748,13 @@
   "resident_every": "Frecuencia de residencia. Con 3 hay residentes en una de cada tres zonas candidatas y con 0 solo hay visitas.",
   "cold_visit_milli": "Probabilidad de visita por mil en el extremo frío del clima regional.",
   "mild_visit_milli": "Probabilidad de visita por mil en el extremo templado del clima regional.",
+  "school_prey": "Especie de pez perseguida durante los pases de alimentación. Si se omite sirve cualquier banco.",
+  "school_min_fish": "Mínimo de peces del banco, de 2 a 32.",
+  "school_families_milli": "Familias por mil que siguen estas presas. La selección se mantiene entre visitas.",
+  "display_season": "Estación opcional en la que pueden iniciarse saltos y otros gestos sociales.",
+  "display_window_s": "Tiempo disponible por ciclo para iniciar un gesto, de 10 a 3600 segundos de simulación.",
+  "display_chance_milli": "Probabilidad por mil de que se abra la ventana de actividad de una familia.",
+  "display_rest_s": "Descanso tras cada ventana, de 0 a 86400 segundos de simulación.",
   "school_bonus_milli": "Incremento por mil si hay un banco de peces en la estación actual. El total se limita a 1000."
  },
  "marine_species": {
@@ -756,6 +763,8 @@
   "adult_body": "Perfil adulto obligatorio. También lo usan las madres.",
   "male_body": "Perfil del macho adulto. Si se omite usa el cuerpo adulto.",
   "juvenile_body": "Perfil opcional del juvenil que ya nada por su cuenta.",
+  "solitary_body": "Perfil distintivo para un único adulto solitario. Debe ocupar el mismo espacio que el perfil adulto.",
+  "solitary_worlds_milli": "Mundos por mil que pueden tener un candidato. Cero lo desactiva.",
   "calf_body": "Perfil opcional de la cría que depende de su madre.",
   "min_depth_mm": "Profundidad mínima del paso al mar en mm. Debe caber cada cuerpo con las aletas extendidas.",
   "cruise_mms": "Velocidad habitual de desplazamiento en mm/s.",

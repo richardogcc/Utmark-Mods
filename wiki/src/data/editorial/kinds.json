@@ -646,13 +646,13 @@
    "one": "Marine species",
    "many": "Marine species",
    "intro": "The bodies, group size, swimming speeds and minimum water depth of neutral marine wildlife. These animals stay outside fishing and combat.",
-   "make": "Give the species an adult body. An independent juvenile and a calf that swims beside its mother use separate optional profiles. Declaring a species alone does not populate the sea or load a model."
+   "make": "Give the species an adult body. An independent juvenile and a calf that swims beside its mother use separate optional profiles. From Alpha 53 a solitary_body must match all four adult dimensions. Set solitary_worlds_milli between 0 and 1000. At most one offshore home per species can qualify, and even there the adult must travel alone. Declaring a species alone does not populate the sea or load a model."
   },
   "es": {
    "one": "Especie marina",
    "many": "Especies marinas",
    "intro": "Los cuerpos, el tamaño del grupo, las velocidades de nado y la profundidad mínima de la fauna marina neutral. Estos animales quedan al margen de la pesca y el combate.",
-   "make": "Asigna un cuerpo adulto a la especie. El juvenil independiente y la cría que nada junto a su madre tienen perfiles opcionales distintos. Declarar la especie por sí solo no puebla el mar ni carga un modelo."
+   "make": "Asigna un cuerpo adulto a la especie. El juvenil independiente y la cría que nada junto a su madre tienen perfiles opcionales distintos. Desde la Alpha 53, solitary_body debe coincidir en las cuatro medidas del adulto. Usa un valor de 0 a 1000 en solitary_worlds_milli. Solo puede optar una zona de alta mar por especie y el adulto debe viajar solo. Declarar la especie por sí solo no puebla el mar ni carga un modelo."
   }
  }
 }
