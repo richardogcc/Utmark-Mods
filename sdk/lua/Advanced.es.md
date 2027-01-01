@@ -419,6 +419,13 @@ en varias estaciones antes de probarla en una partida temporal. La búsqueda usa
 y una celda de 16 m en una isla sin editar. Explora hasta cuatro celdas alrededor y devuelve
 milímetros. No indica si la planta está visible en ese momento o si ya se ha recogido.
 
+Usa `utmark-mod flora survey 1 93 81 --game "$GAME" --json` para examinar las plantas
+vecinas en una sola consulta. Añade `--mod field_notes` para comparar la misma celda
+con tu paquete. Cada entrada de `plants` indica la especie, la posición en milímetros,
+la variante y el origen. El sotobosque de un árbol puede sobrepasar el borde de su
+celda. Los árboles jóvenes marcados como `sapling` son decorativos. Estas herramientas
+funcionan sin conexión. Lua no tiene acceso a esta consulta.
+
 En una planta que permanece tras la cosecha (`keeps_plant`), el fruto maduro tapa la flor.
 Si heredas un aspecto con frutos para recoger flores, usa `"fruit": "none"` y `"fruits": 0`
 en el aspecto. `flora validate` avisa si el fruto tapa todas las floraciones antes de recogerlo.

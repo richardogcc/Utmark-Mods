@@ -70,7 +70,7 @@ utmark-mod flora inspect coastal_herbs:pale_funnel --mod coastal_herbs
 
 La colonia sigue necesitando un abedul o un abeto a menos de 3,2 m. Revisa `colony_near`, `colony_near_mm`, `canopy_min_milli` y `damp_min_milli` antes de aumentar de nuevo la densidad. Los nuevos máximos son 5 candidatos con densidad normal y 10 con la máxima. Cada celda de 16 × 16 m reparte 96 plazas de colonia entre todas las especies. La cifra real depende del lugar.
 
-En la versión de desarrollo posterior a la Alpha 55, el herbario usa `colony_near` al estudiar la especie. Un identificador como `core:birch` permite abrir la ficha del abedul si el jugador ya lo ha descubierto. `tree`, `shrub`, `rock` y `driftwood` se muestran como pistas generales. No hace falta programar el enlace en Lua.
+En la Alpha 56, el herbario usa `colony_near` al estudiar la especie. Un identificador como `core:birch` permite abrir la ficha del abedul si el jugador ya lo ha descubierto. `tree`, `shrub`, `rock` y `driftwood` se muestran como pistas generales. No hace falta programar el enlace en Lua.
 
 ## Reduce los grupos de espadañas
 
@@ -89,7 +89,7 @@ La última orden busca cerca de una celda de la semilla 1, antes de las modifica
 
 En verano, el día 9, recoge una campanilla y estúdiala en el diario. Comprueba el color lila, la cosecha de verano y una flor azul en el morral. El día 15, en otro mundo de prueba, quedan las hojas sin cosecha. El ejemplo funciona sin permisos de Lua. En cooperativo todos necesitan el mismo paquete. Consérvalo con la partida de prueba.
 
-Con el SDK de desarrollo posterior a la Alpha 55, ejecuta `utmark-mod flora survey 1 -43 -108 --mod coastal_herbs.utmod --json` para examinar la celda del ejemplar. Compara el resultado con el mismo comando sin `--mod coastal_herbs.utmod`. En `plants`, comprueba qué especies forman colonias y cuáles crecen al pie de los árboles. Una planta de una celda vecina puede extenderse hasta esta.
+Con el SDK de la Alpha 56, ejecuta `utmark-mod flora survey 1 -43 -108 --mod coastal_herbs.utmod --json` para examinar la celda del ejemplar. Compara el resultado con el mismo comando sin `--mod coastal_herbs.utmod`. En `plants`, comprueba qué especies forman colonias y cuáles crecen al pie de los árboles. Una planta de una celda vecina puede extenderse hasta esta.
 
 Guarda las dos salidas en archivos distintos con `> pack.json` y `> core.json`. En el [editor de registros](/es/tools/record/), abre **Comparar parcelas del juego** y selecciona ambos archivos a la vez. Elige `coastal_herbs:sky_bell` para ver la flor nueva junto a la parcela original. Los dos mapas usan la misma escala.
 

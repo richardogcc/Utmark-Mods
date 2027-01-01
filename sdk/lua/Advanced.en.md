@@ -397,6 +397,12 @@ seasons before trying it in a temporary game. The sample uses the seed and a 16 
 on an unedited island, searches up to four cells out and reports millimetres.
 It cannot tell whether a plant is currently visible or has been picked.
 
+Use `utmark-mod flora survey 1 93 81 --game "$GAME" --json` to inspect nearby plants
+together. Add `--mod field_notes` to compare the same cell with your pack. Check each
+entry in `plants` for its species, position in millimetres, variant and source.
+A tree's understory can cross the edge of its cell. A sapling is decorative.
+These commands are offline tools. Lua has no access to the survey.
+
 On a plant kept after picking (`keeps_plant`), ripe fruit hides the flower. When adapting
 a fruiting look for cut flowers, set `"fruit": "none"` and `"fruits": 0` in the look.
 `flora validate` flags fruit masking all flowering seasons before picking.

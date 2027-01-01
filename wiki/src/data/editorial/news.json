@@ -1,5 +1,10 @@
 [
   {
+    "date": "2027-01-01", "to": "tutorials/wild-plants",
+    "en": { "title": "Field notes", "text": "In Alpha 56, see where a flower grows before and after adding a mod. Export two field surveys and compare them side by side in the record editor." },
+    "es": { "title": "Cuaderno de campo", "text": "En la Alpha 56 puedes ver dónde crece una flor antes y después de añadir un mod. Exporta las dos parcelas y compáralas en el editor de registros." }
+  },
+  {
     "date": "2027-01-01", "to": "mechanics/woodcutting",
     "en": { "title": "After the last log", "text": "In Alpha 55, choose what grows back after felling. Try making a birch return from seed instead of sprouting on the stump. Launcher 1.17.1 recognises the new options." },
     "es": { "title": "Tras cortar el último leño", "text": "En la Alpha 55 puedes elegir cómo vuelve cada especie tras la tala. Prueba a hacer que nazca un plantón de abedul junto al tocón. El Launcher 1.17.1 reconoce las nuevas opciones." }
