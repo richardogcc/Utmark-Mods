@@ -1,0 +1,26 @@
+{
+  "format": 1,
+  "name": {
+    "en": "Northern Seas",
+    "es": "Mares del norte"
+  },
+  "summary": {
+    "en": "Watch for a flash of gold beyond the headland.",
+    "es": "Busca un destello dorado al doblar el cabo."
+  },
+  "description": {
+    "en": "Pods of Atlantic white-sided dolphins travel the cold shelf. Look along the flank to identify them and keep your own notes.",
+    "es": "Grupos de delfines de flancos blancos recorren aguas frías sobre la plataforma continental. Fíjate en el costado para identificarlos y anotarlos en tu diario."
+  },
+  "author": "Utmark",
+  "category": "animals",
+  "tags": [
+    "marine_fauna",
+    "cetaceans",
+    "ecosystems"
+  ],
+  "gameVersion": ">=0.2.0",
+  "multiplayer": "required",
+  "permissions": [],
+  "license": "CC0-1.0"
+}

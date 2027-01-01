@@ -1,0 +1,33 @@
+{
+  "core:marine_body": [
+    {
+      "id": "northern_seas:dolphin.adult",
+      "derive": "core:dolphin.adult",
+      "model": "models/marine_flank.glb"
+    }
+  ],
+  "core:marine_habitat": [
+    {
+      "id": "northern_seas:cold_bank",
+      "derive": "core:dolphin.shelf",
+      "cold_visit_milli": 720,
+      "mild_visit_milli": 260,
+      "school_bonus_milli": 270,
+      "shelf_migration_milli": 620
+    }
+  ],
+  "core:marine_species": [
+    {
+      "id": "northern_seas:white_sided",
+      "derive": "core:dolphin",
+      "name": "northern_seas:marine.white_sided.name",
+      "habitat": "northern_seas:cold_bank",
+      "adult_body": "northern_seas:dolphin.adult",
+      "patrol_like": "core:dolphin",
+      "patrol_slot": 1,
+      "group_min": 5,
+      "group_max": 7,
+      "min_depth_mm": 18000
+    }
+  ]
+}

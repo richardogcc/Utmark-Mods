@@ -1,0 +1,11 @@
+{
+  "api": "1.0.0-rc.9",
+  "scope": "shared",
+  "revision": 1,
+  "entries": [
+    "scripts/main.lua"
+  ],
+  "permissions": [
+    "models"
+  ]
+}

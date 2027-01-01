@@ -1,0 +1,1 @@
+-- Local consent covers the swimming model. The host owns the patrol.

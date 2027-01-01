@@ -1,0 +1,20 @@
+# Mares del norte
+
+[English](README.md) · [Créditos y licencia](docs/CREDITS.md)
+
+Versión en desarrollo para la Alfa 54 y posteriores. Pruébala en un mundo
+nuevo. El anfitrión y todos los jugadores necesitan el mismo paquete.
+Consérvalo junto a ese mundo y haz una copia de seguridad antes de cambiar
+los mods instalados.
+
+Busca una raya blanca que se vuelve dorada detrás de la aleta dorsal.
+Aquí los delfines de flancos blancos viajan en grupos de cinco a siete.
+Prefieren aguas frías de al menos 18 m de profundidad. Un banco de peces
+puede atraerlos y algunos grupos viajan al sur en invierno. Centra la vista
+en la aleta cuando asomen o acércate bajo el agua para abrir una ficha en
+Fauna marina.
+
+El permiso local de modelos permite cargar el nuevo cuerpo. Sin él,
+los mismos animales siguen nadando con el aspecto del delfín de hocico
+blanco del juego. La estampa del diario usa esa figura en ambos casos.
+El grupo ocupa la plaza 1. Actívalo por separado del ejemplo Sondeos.

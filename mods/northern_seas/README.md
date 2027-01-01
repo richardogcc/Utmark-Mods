@@ -1,0 +1,18 @@
+# Northern Seas
+
+[Español](README.es.md) · [Credits and licence](docs/CREDITS.md)
+
+Development copy for Alpha 54 or later. Try this shared pack in a new
+world with the same package on the host and all clients. Keep the original
+pack with that world and back up your saves before changing installed mods.
+
+Look for a white streak giving way to gold behind the dorsal fin.
+Atlantic white-sided dolphins travel in groups of five to seven here.
+They favour cold banks with at least 18 m of water. A nearby school can
+draw them in. Some groups travel south in winter. Centre a surfacing fin
+or watch one closely underwater to start a page in Marine life.
+
+The local models permission lets the game load the new body. With it
+off, the same animals keep swimming with the game's white-beaked
+dolphin model. The printed field illustration uses that profile either way.
+The patrol takes slot 1. Enable it separately from the Soundings tutorial.
