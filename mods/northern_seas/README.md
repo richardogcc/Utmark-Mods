@@ -12,7 +12,11 @@ They favour cold banks with at least 18 m of water. A nearby school can
 draw them in. Some groups travel south in winter. Centre a surfacing fin
 or watch one closely underwater to start a page in Marine life.
 
-The local models permission lets the game load the new body. With it
+Look along the shore for silvery grey seals with charcoal markings and
+dark harbour seals with pale rings. The new coats appear on about six
+adults in ten. Pups keep their birth coat.
+
+The local models permission lets the game load the new bodies. With it
 off, the same animals keep swimming with the game's white-beaked
 dolphin model. The printed field illustration uses that profile either way.
 The patrol takes slot 1. Enable it separately from the Soundings tutorial.

@@ -1,1 +1,1 @@
--- Local consent covers the swimming model. The host owns the patrol.
+-- Local consent covers the dolphin model and seal coats. The host owns the patrol.

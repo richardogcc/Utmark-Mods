@@ -14,7 +14,11 @@ puede atraerlos y algunos grupos viajan al sur en invierno. Centra la vista
 en la aleta cuando asomen o acércate bajo el agua para abrir una ficha en
 Fauna marina.
 
-El permiso local de modelos permite cargar el nuevo cuerpo. Sin él,
+Busca en la orilla focas grises de pelaje plateado con motas oscuras y
+focas comunes con anillos claros sobre el lomo oscuro. Alrededor de seis
+de cada diez adultos lucen estos pelajes. Las crías conservan el suyo.
+
+El permiso local de modelos permite cargar los nuevos modelos. Sin él,
 los mismos animales siguen nadando con el aspecto del delfín de hocico
 blanco del juego. La estampa del diario usa esa figura en ambos casos.
 El grupo ocupa la plaza 1. Actívalo por separado del ejemplo Sondeos.

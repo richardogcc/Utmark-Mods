@@ -131,6 +131,20 @@ Review the permissions and the new archive hash. Without local approval
 you see the Core dolphin. Everyone needs the pack to share the population.
 Try it in a temporary world.
 
+## Spotted seals in the next update
+
+Give some animals a second coat without changing their population.
+Derive `soundings:grey_seal.adult` from `core:grey_seal.adult` and set
+`model` to `models/marine_grey.glb` and `coat_milli` to 600. Leave
+the species unchanged. About six in ten adults with the Core body
+will use the coat locally after approval. Each individual keeps its
+pattern across distances. Only one coat per Core body may be active.
+Use a cetacean, a grey seal adult or pup, or an adult harbour seal.
+An explicit patrol model takes precedence.
+
+Check the two meshes, `grey_seal_adult` and `grey_seal_adult_lod1`, with
+`utmark-mod marine validate-model core:grey_seal.adult soundings/models/marine_grey.glb`.
+
 ## Spring breaches in Alpha 53
 
 To change an animal you can already see, try [Spring breaches](https://github.com/richardogcc/Utmark-Mods/tree/main/examples/spring_breaches). Copy the whole folder, including both manifests. This pack changes the habitat used by the game's humpbacks.

@@ -133,6 +133,20 @@ Revisa los permisos y el hash del nuevo archivo. Sin aprobación local se ve
 el delfín de Core. Todos los jugadores necesitan el paquete para compartir
 la población. Pruébalo en un mundo temporal.
 
+## Focas moteadas en la próxima actualización
+
+Para cambiar el pelaje de algunos animales sin alterar la población,
+deriva `soundings:grey_seal.adult` de `core:grey_seal.adult`. Asigna
+`models/marine_grey.glb` a `model` y 600 a `coat_milli`. Deja la especie
+intacta. Con permiso local, unos seis de cada diez adultos con ese
+cuerpo de Core lucirán el nuevo pelaje. Cada ejemplar conserva sus
+manchas al alejarse. Solo se admite un pelaje alternativo por cuerpo
+de Core. Puedes usar cetáceos, focas grises adultas o crías y focas
+comunes adultas. El modelo propio de un grupo tiene prioridad.
+
+Comprueba las dos mallas, `grey_seal_adult` y `grey_seal_adult_lod1`, con
+`utmark-mod marine validate-model core:grey_seal.adult soundings/models/marine_grey.glb`.
+
 ## Saltos de primavera en la Alpha 53
 
 Para cambiar el comportamiento de un animal que ya puedes ver en el juego, prueba [Saltos de primavera](https://github.com/richardogcc/Utmark-Mods/tree/main/examples/spring_breaches). Copia la carpeta completa con los dos manifiestos. Este paquete cambia el hábitat que usan las yubartas del juego.

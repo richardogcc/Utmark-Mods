@@ -1,8 +1,8 @@
 # Northern Seas
 
 Original Utmark data, illustrations in skin pigment, mesh, rig and clips for
-this pack are provided under [CC0 1.0](../LICENSE.txt). The dolphin was
-lofted in Blender 5.2.3. Its two distances share the painted flank pattern
+this pack are provided under [CC0 1.0](../LICENSE.txt). The dolphin and both adult seals were
+lofted in Blender 5.2.3. Each animal's two distances share its pigment pattern
 and normal map. Both maps are generated, with no imported photographs or
 third-party models. Journal plates, sounds and fallback bodies come from
 the game and keep their own licences.

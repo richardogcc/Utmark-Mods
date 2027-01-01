@@ -4,6 +4,18 @@
       "id": "northern_seas:dolphin.adult",
       "derive": "core:dolphin.adult",
       "model": "models/marine_flank.glb"
+    },
+    {
+      "id": "northern_seas:grey_seal.adult",
+      "derive": "core:grey_seal.adult",
+      "model": "models/marine_grey.glb",
+      "coat_milli": 600
+    },
+    {
+      "id": "northern_seas:harbour_seal.adult",
+      "derive": "core:harbour_seal.adult",
+      "model": "models/marine_harbour.glb",
+      "coat_milli": 600
     }
   ],
   "core:marine_habitat": [
