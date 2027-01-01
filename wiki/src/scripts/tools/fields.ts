@@ -126,6 +126,7 @@ export function control(rules: Rules, kind: KindRule, f: FieldRule, start: Field
   if (f.default !== undefined) i.placeholder = told(f.default);
   return {
     at: i,
+    fault: () => numeric && i.validity.badInput ? say('Complete the number.', 'Completa el número.') : undefined,
     value: () => {
       const t = i.value.trim();
       if (!t) return undefined;

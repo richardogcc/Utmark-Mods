@@ -1,4 +1,6 @@
 // The editor of records: a form made from the fields of the kind, and the files that come out of it.
+import { type BotanicalFile, editPlant } from '../../lib/check/plant-file.ts';
+import { plantFiles } from './plant-file.ts';
 import { checkRecord, checkRefs } from '../../lib/check/records.ts';
 import { Desk, type FieldRule, type Fields, type Json, type KindRule, type Rules, isPackId, seasonList, spaceOf } from '../../lib/check/types.ts';
 import { pretty } from '../../lib/pretty.ts';
@@ -38,6 +40,32 @@ function start(rules: Rules): void {
   let base: Known | undefined;
   let made: { f: FieldRule; c: Control; text?: [en: HTMLInputElement, es: HTMLInputElement]; hint: HTMLElement }[] = [];
 
+  let local: { doc: BotanicalFile; row: BotanicalFile['rows'][number]; update?: (rec: Fields) => void } | undefined;
+  let draft: { kind: KindRule; fields: Node[]; made: typeof made } | undefined;
+  const header = must<HTMLFieldSetElement>('fieldset', form);
+  const localRows = plantFiles(rules, (doc, i = 0) => {
+    header.hidden = !!doc;
+    if (doc) {
+      if (!draft) {
+        draft = { kind, fields: [...boxes.childNodes], made };
+        header.disabled = true;
+      }
+      const row = doc.rows[i]!;
+      local = { doc, row };
+      kind = row.kind;
+      pool.hidden = true;
+      form_();
+    } else if (draft) {
+      local = undefined;
+      header.disabled = false;
+      ({ kind, made } = draft);
+      boxes.replaceChildren(...draft.fields);
+      draft = undefined;
+      pool.hidden = !kind.id.startsWith('core:marine_');
+      show();
+    }
+  });
+
   /** The texts of a record that is copied: only its name and its description are known here. */
   const textOf = (f: FieldRule, l: 'en' | 'es'): string => (f.name === 'name' || f.name === 'title' ? base?.name[l] : /^(description|desc|text)$/.test(f.name) ? base?.description?.[l] : '') ?? '';
   function draw(f: FieldRule): HTMLElement {
@@ -45,7 +73,7 @@ function start(rules: Rules): void {
     hint.id = `w-${f.name}`;
     hint.hidden = true;
     const about = el('p', 'hint', f.doc, takes(kind, f, rules) ? el('span', '', `${f.doc ? ' · ' : ''}${takes(kind, f, rules)}`) : false);
-    if (f.type === 'i18n key') {
+    if (!local && f.type === 'i18n key') {
       const [en, es] = (['en', 'es'] as const).map((l) => {
         const i = el('input', 'field');
         i.lang = l;
@@ -57,7 +85,7 @@ function start(rules: Rules): void {
       made.push({ f, c: { at: en, value: () => undefined }, text: [en, es], hint });
       return el('div', 'one', el('code', '', f.name), el('div', 'pairs', en, es), about, hint);
     }
-    const c = control(rules, kind, f, base?.data ?? {}, show);
+    const c = control(rules, kind, f, local?.row.data ?? base?.data ?? {}, show);
     made.push({ f, c, hint });
     const label = el('label', f.type === 'bool' ? 'tick' : '', ...(f.type === 'bool' ? [c.at, el('code', '', f.name)] : [el('code', '', f.name)]));
     if (c.at.id) label.htmlFor = c.at.id;
@@ -67,7 +95,7 @@ function start(rules: Rules): void {
   function form_(): void {
     made = [];
     const has = (f: FieldRule): boolean => {
-      const v = base?.data[f.name];
+      const v = (local?.row.data ?? base?.data)?.[f.name];
       return f.required === true || (v !== undefined && v !== '' && JSON.stringify(v) !== JSON.stringify(f.default) && !(Array.isArray(v) && !v.length && !seasonList(f)));
     };
     const first = kind.fields.filter(has).map(draw);
@@ -79,7 +107,7 @@ function start(rules: Rules): void {
   function record(): { rec: Fields; texts: Record<'en' | 'es', Record<string, string>> } {
     const own = `${mod.value}:${slug.value}`;
     const over = replace.checked && base;
-    const rec: Fields = { id: over ? over.id : own };
+    const rec: Fields = { id: local?.row.id ?? (over ? over.id : own) };
     const texts = { en: {} as Record<string, string>, es: {} as Record<string, string> };
     for (const { f, c, text } of made) {
       if (!text) {
@@ -110,7 +138,8 @@ function start(rules: Rules): void {
       const name = at.split('/')[0] ?? at;
       if (!wrong.has(name)) wrong.set(name, say(en, es));
     };
-    const has = (k: string, id: string): boolean => spaceOf(id) === mod.value || !!rules.ids[k]?.some(([x]) => x === id);
+    const namespace = local ? spaceOf(local.row.id) : mod.value;
+    const has = (k: string, id: string): boolean => spaceOf(id) === namespace || !!rules.ids[k]?.some(([x]) => x === id);
     checkRecord(kind, rec, no, (id) => has('core:item', id));
     checkRefs(new Desk(rules, lang), kind, rec, no, has);
     for (const { f, c, text, hint } of made) {
@@ -124,6 +153,20 @@ function start(rules: Rules): void {
       at.setAttribute('aria-invalid', String(!!t));
       at.setAttribute('aria-describedby', hint.id);
     }
+    if (local) {
+      local.update ??= editPlant(local.row.data, rec);
+      localRows.disabled = book.at.hidden = wrong.size > 0;
+      if (!wrong.size) {
+        local.update(rec);
+        book.show(new Map([[local.doc.file, pretty(local.doc.data)]]));
+      }
+      habitat(panel, kind, rec, !wrong.size, rules);
+      state.textContent = wrong.size ? say('Correct these fields to continue. ', 'Corrige estos campos para continuar. ') + [...wrong.keys()].join(', ')
+        : say('Save the entire data file. Keep your manifest and translations. Validate the pack with utmark-mod.',
+          'Guarda el archivo de datos completo. Conserva el manifiesto y las traducciones. Valida el paquete con utmark-mod.');
+      return;
+    }
+    book.at.hidden = false;
     for (const [i, right] of [[mod, isPackId(mod.value) && mod.value !== 'core'], [slug, slug.disabled || /^[a-z0-9_.-]+$/.test(slug.value)]] as const) {
       i.classList.toggle('bad', !right);
       if (!right) wrong.set(i === mod ? 'mod' : 'id', say('lower case letters, digits and underscores', 'minúsculas, cifras y guiones bajos'));
@@ -155,7 +198,7 @@ function start(rules: Rules): void {
       if (!files.has(kind.file)) files.set(kind.file, load(`/reference/${kind.file}.json`, state));
       const asked = kind;
       const found = (await files.get(kind.file))?.records.find((r) => r.id === x);
-      if (asked !== kind) return;
+      if (local || asked !== kind) return;
       base = found;
       form_();
     };

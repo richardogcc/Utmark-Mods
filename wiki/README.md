@@ -103,6 +103,10 @@ patch noise, other species, soil and terrain may reduce the real count.
 Use `utmark-mod flora sample` and inspect the actual world to check placement.
 Run `node --no-warnings --test tests/colony-plot.test.ts` for the plot rules.
 
+## Local plant files
+
+Use the record editor to open a UTF-8 data JSON of up to 64 KiB from a mod. The shared reader accepts comments and rejects repeated keys. Only complete records of the mod are editable. Identifiers remain fixed. Export writes the full data file, including other recognised record groups such as journal achievements, without regenerating the manifest or translations. Formatting and comments are lost. Those other groups and cross-file dependencies require the pack checker and native `utmark-mod validate`. The browser never uploads the file. Close the file to recover the previous draft.
+
 ## Seasonal plant palette
 
 The plant guide and record editor share `seasonalLook`. The editor can show the base colours of an unpicked decorative plant, without the species or a game world. A species with a standing crop can override ripe fruit timing in the guide. The web checker validates colours, part counts and calendar references. A derived record still needs the SDK to resolve its inherited fields. An omitted calendar takes its default and an explicit `[]` clears the list. Keep custom season ids when toggling the four core seasons. Run `node --test tests/plant-look.test.ts` for these rules.

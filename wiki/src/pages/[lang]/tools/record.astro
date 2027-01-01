@@ -23,6 +23,17 @@ const p = (en: string, es: string): string => pick(lang, en, es);
   instead={{ href: page(lang, 'reference'), text: p('Every kind has its table of fields and an example in the encyclopedia.', 'Cada tipo tiene su tabla de campos y un ejemplo en la enciclopedia.') }}
 >
   <Swimmers lang={lang} />
+  <details class="form" data-plant-file>
+    <summary>{p('Open a local plant file', 'Abrir un archivo local de plantas')}</summary>
+    <p class="hint">{p('Choose a data JSON file up to 64 KiB with complete flora or plant look records from your mod. It stays in this tab. The editor keeps the ids and text keys. Save a copy before closing. Comments and formatting are lost.',
+      'Elige un JSON de datos de hasta 64 KiB con especies o apariencias completas de tu mod. Se queda en esta pestaña. El editor conserva los identificadores y las claves de texto. Guarda una copia antes de cerrar. Se pierden los comentarios y el formato.')}</p>
+    <label>JSON <input type="file" accept=".json,application/json" class="field" /></label>
+    <p role="status" class="hint"></p>
+    <div data-local-rows hidden>
+      <label>{p('Record to edit', 'Registro que quieres editar')}<select class="field"></select></label>
+      <button class="button" type="button">{p('Close file and return to draft', 'Cerrar archivo y volver al borrador')}</button>
+    </div>
+  </details>
   <div class="bench">
     <form class="form">
       <fieldset>
