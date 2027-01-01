@@ -1,34 +1,13 @@
 import type { Fields } from '../../lib/check/types.ts';
 import { familyMember, shelfPass, visitBands } from '../../lib/check/marine.ts';
-import { el, num, say } from './kit.ts';
+import { el, num, previewOnly, previewRange, say } from './kit.ts';
 
 // This fieldset lives in the record form. Keep preview inputs out of the editor and its exported JSON.
 export function marinePreview(panel: HTMLElement, kind: string, r: Fields): void {
   const result = el('p', 'small');
   result.setAttribute('aria-live', 'polite');
   const controls = el('div', 'site-bands');
-  const range = (label: string, low: number, high: number, start: number, unit: string, parent = controls) => {
-    const x = el('input');
-    x.type = 'range';
-    x.min = String(low);
-    x.max = String(high);
-    x.valueAsNumber = start;
-    x.disabled = low === high;
-    const value = el('b');
-    const sync = () => {
-      value.textContent = num(x.valueAsNumber) + unit;
-      x.setAttribute('aria-valuetext', value.textContent);
-    };
-    sync();
-    x.addEventListener('input', sync);
-    parent.append(el('label', '', label, value, x));
-    return () => x.valueAsNumber;
-  };
-  function previewOnly(group: HTMLElement, update: () => void): void {
-    group.addEventListener('input', e => { e.stopPropagation(); update(); });
-    group.addEventListener('change', e => e.stopPropagation());
-    update();
-  }
+  const range = previewRange(controls);
   function present(title: string, explain: string, read: () => string): void {
     panel.append(el('legend', '', title), controls, result, el('p', 'hint', explain));
     previewOnly(controls, () => { result.textContent = read(); });
@@ -128,7 +107,7 @@ export function marinePreview(panel: HTMLElement, kind: string, r: Fields): void
     const slots = Array.from({ length: Number(r.group_max) }, (_, i) => {
       const title = el('strong'), body = el('code');
       const card = el('div', '', title, body);
-      const roll = i ? range(say(`Roll ${i + 1}`, `Tirada ${i + 1}`), 0, 99, rolls[(i - 1) % rolls.length], '', card) : () => 0;
+      const roll = i ? range(say(`Roll ${i + 1}`, `Tirada ${i + 1}`), 0, 99, rolls[(i - 1) % rolls.length]!, '', card) : () => 0;
       family.append(card);
       return { title, body, card, roll };
     });

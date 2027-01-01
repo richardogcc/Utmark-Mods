@@ -84,7 +84,11 @@ export function floraRefs(rec: Fields, no: No, has: (kind: string, id: string) =
 
 // Same two settings as the public flora inspector. Round to integer thousandths
 // before counting the last possible attempt. All species share the same slots.
+export function colonyRate(rate: number, dense: boolean) {
+  return Math.floor(rate * (dense ? 1650 : 1000) / 1000);
+}
+export const colonySlots = 96;
 export function colonyBudget(rate: number, size: number) {
-  const peak = (scale: number) => Math.ceil(Math.floor(rate * scale / 1000) / 1000) * size;
-  return { default_peak: peak(1000), dense_peak: peak(1650), shared_slots: 96 };
+  const peak = (dense: boolean) => Math.ceil(colonyRate(rate, dense) / 1000) * size;
+  return { default_peak: peak(false), dense_peak: peak(true), shared_slots: colonySlots };
 }

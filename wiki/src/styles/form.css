@@ -305,6 +305,19 @@ textarea.field {
 [data-habitat] > p {
   margin-block: var(--s3) var(--s2);
 }
+.colony-plot {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+  align-items: center;
+  gap: var(--s3);
+  margin-block-start: var(--s3);
+}
+.colony-plot canvas {
+  width: 100%;
+  max-width: 24rem;
+  justify-self: center;
+  border: 1px solid var(--rule-gold);
+}
 .site-seasons {
   display: grid;
   grid-template-columns: max-content minmax(0, 1fr);

@@ -1,6 +1,7 @@
 import { colonyBudget, floraNumbers } from '../../lib/check/flora.ts';
 import type { Fields, KindRule, Rules } from '../../lib/check/types.ts';
 import { handPicked, seasonalCrop, yieldCounts } from '../../lib/plant-crop.ts';
+import { plot } from './colony-plot.ts';
 import { marinePreview } from './marine.ts';
 import { el, num, say } from './kit.ts';
 
@@ -53,6 +54,7 @@ export function habitat(panel: HTMLElement, kind: KindRule, rec: Fields, valid: 
       el('span', '', say('Maximum density ', 'Densidad máxima '), el('b', '', num(dense)))),
     el('p', 'hint', say('All species share ' + slots + ' colony slots. Terrain and hosts can reduce the actual count. Check in game.', 'Todas las especies comparten ' + slots + ' plazas de colonia. El terreno y los anfitriones pueden reducir la cifra real. Compruébala en el juego.')),
   );
+  plot(panel, kind, rec);
   if (dense > slots) panel.append(el('p', 'hint wrong', normal > slots
     ? say('This species alone can exceed the limit at default density.', 'Esta especie por sí sola puede superar el límite con densidad normal.')
     : say('This species alone can exceed the limit at maximum density.', 'Esta especie por sí sola puede superar el límite con densidad máxima.')));

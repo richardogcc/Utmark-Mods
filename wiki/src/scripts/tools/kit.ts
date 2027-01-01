@@ -164,3 +164,27 @@ export function picker(input: HTMLInputElement, options: Option[], pick: (o: Opt
     fill: (list) => void (all = known(list)),
   };
 }
+
+// Trial settings never reach the record form or exported JSON.
+export const previewRange = (controls: HTMLElement) => (label: string, low: number, high: number, start: number, unit: string, parent = controls) => {
+  const x = el('input');
+  x.type = 'range';
+  x.min = String(low);
+  x.max = String(high);
+  x.valueAsNumber = start;
+  x.disabled = low === high;
+  const value = el('b');
+  const sync = () => {
+    value.textContent = num(x.valueAsNumber) + unit;
+    x.setAttribute('aria-valuetext', value.textContent);
+  };
+  sync();
+  x.addEventListener('input', sync);
+  parent.append(el('label', '', label, value, x));
+  return () => x.valueAsNumber;
+};
+export function previewOnly(group: HTMLElement, update: () => void): void {
+  group.addEventListener('input', e => { e.stopPropagation(); update(); });
+  group.addEventListener('change', e => e.stopPropagation());
+  update();
+}

@@ -58,6 +58,8 @@ En la Alpha 49 el ejemplar de verano tiene 3424 triángulos visibles de cerca y 
 
 ## Agrupa las setas bajo los árboles
 
+Prueba el [rebozuelo en el editor de registros](/es/tools/record/?kind=core:flora&from=core:chanterelle). Amplía una celda con varios candidatos. Desactiva los anfitriones, vuelve a activarlos y baja la cobertura de copas a cero. Ambos cambios dejan la parcela vacía. Estos controles solo afectan al dibujo. El juego decide dónde crecen las setas en cada mundo.
+
 En `data/pale_funnel.json`, edita la especie. Asigna a `biomes` el valor `{"boreal_forest": 1500, "coastal_plains": 500}`. Los demás biomas conservan el peso normal. Cambia `colony_per_cell_milli` de 560 a 700. Mantén `density_milli` a cero para que estas setas solo crezcan en colonias.
 
 ```sh

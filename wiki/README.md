@@ -88,6 +88,21 @@ if it comes near.
 The examples are [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/). The names, texts and pictures of the game belong
 to Utmark. In full: [PROVENANCE.md](PROVENANCE.md).
 
+## Botanical plots
+
+In the record editor start from `core:chanterelle`. Below the colony budget,
+change tree cover or remove the hosts. Enlarge a 16 m cell to inspect the group.
+Plot controls stay in the browser and never enter the exported record.
+
+The 64 m example uses repeatable sample positions on suitable ground. It
+shares the inspector's scaled rate and 96-place ceiling per cell. It uses
+a 150-thousandth fade beyond the canopy band and clips the outer plants
+to their home cell. Each cell has at most one illustrative host. Its rim
+is schematic, including for driftwood. Slots are assumed free. Collision,
+patch noise, other species, soil and terrain may reduce the real count.
+Use `utmark-mod flora sample` and inspect the actual world to check placement.
+Run `node --no-warnings --test tests/colony-plot.test.ts` for the plot rules.
+
 ## Animated marine reference
 
 Choose a marine record in the editor and expand **3D swimming and skeletons**.
