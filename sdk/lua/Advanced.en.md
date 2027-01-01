@@ -53,6 +53,12 @@ Set `model` to `models/marine_pair.glb` and use the new ID as
 `adult_body` on `soundings:pair`. Request `models` with shared scope.
 Without local approval of the pack digest, the Core body remains visible.
 
+To vary the dorsal silhouette in one cetacean file, add
+`dolphin_adult_swept` and `dolphin_adult_swept_lod1` on the same
+skeleton. Keep a working vent and a lighter distant mesh for each
+form. The validator reports `forms` and the highest triangle count
+at each distance. Member identity selects a stable pair.
+
 A named dolphin or orca model on an additional patrol can set
 `"contact_sound": "sounds/bank_01.wav"` in its body record. Request
 `audio` alongside `models`. Use a mono 16-bit PCM WAV at 8–48 kHz,

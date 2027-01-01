@@ -55,6 +55,12 @@ Asigna `models/marine_pair.glb` a `model` y pon el nuevo identificador en
 `adult_body` de `soundings:pair`. Solicita `models` con ámbito `shared`.
 Sin aprobación local del hash del paquete se mantiene el modelo de Core.
 
+Para variar la silueta dorsal en un solo archivo de cetáceo, añade
+`dolphin_adult_swept` y `dolphin_adult_swept_lod1` al mismo esqueleto.
+Conserva el espiráculo y una malla lejana más ligera en cada variante.
+El validador indica el número de variantes en `forms` y el máximo de
+triángulos en cada nivel. Cada individuo conserva su pareja de mallas.
+
 El cuerpo de un delfín o una orca con modelo propio en un grupo
 adicional admite `"contact_sound": "sounds/bank_01.wav"`. Solicita
 `audio` junto a `models`. Usa un WAV PCM mono de 16 bits a 8–48 kHz,
