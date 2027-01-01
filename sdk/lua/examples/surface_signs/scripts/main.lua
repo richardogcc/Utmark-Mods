@@ -17,3 +17,5 @@ end
 caption("marine.surfaced", "Surfacing", "Sale a respirar")
 caption("marine.dived", "Diving", "Se sumerge")
 caption("marine.breached", "Breach", "Salto fuera del agua")
+caption("marine.approached_boat", "Coming alongside", "Se acerca al barco")
+caption("marine.left_boat", "Moving away", "Se aleja del barco")

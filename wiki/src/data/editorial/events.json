@@ -2636,6 +2636,38 @@
    }
   ]
  },
+ "marine.approached_boat": {
+  "group": "animals",
+  "often": "sometimes",
+  "since": "1.0.0-rc.10",
+  "permission": "marine.observe",
+  "en": "From your seat, you saw the same animal close the gap by at least 35 cm and come within 15 m of the hull centre. Either of you can move.",
+  "es": "Desde tu asiento has visto cómo la distancia al mismo animal se acortaba al menos 35 cm hasta quedar a 15 m o menos del centro del casco. Puede moverse el barco o el animal.",
+  "fields": [
+   {
+    "name": "body",
+    "type": "id",
+    "en": "Visible rig profile, such as core:dolphin.adult",
+    "es": "Perfil del modelo visible, como core:dolphin.adult"
+   }
+  ]
+ },
+ "marine.left_boat": {
+  "group": "animals",
+  "often": "sometimes",
+  "since": "1.0.0-rc.10",
+  "permission": "marine.observe",
+  "en": "An animal you saw within 15 m of your boat reached 18 m while still in view. Losing sight or looking at a different animal ends the observation silently.",
+  "es": "Un animal que viste a 15 m o menos del barco ha llegado a 18 m sin salir de tu campo de visión. Si lo pierdes de vista o miras a otro, termina la observación sin aviso.",
+  "fields": [
+   {
+    "name": "body",
+    "type": "id",
+    "en": "Visible rig profile, such as core:dolphin.adult",
+    "es": "Perfil del modelo visible, como core:dolphin.adult"
+   }
+  ]
+ },
  "marine.discovered": {
   "group": "animals",
   "often": "sometimes",

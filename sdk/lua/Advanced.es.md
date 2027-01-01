@@ -188,11 +188,18 @@ Vuelve a aplicarla al iniciar el mundo, también después de cargar.
 
 ### Señales en la superficie
 
-Los scripts de cliente con `marine.observe` pueden escuchar otros tres
+Los scripts de cliente con `marine.observe` pueden escuchar otros cinco
 eventos. `marine.surfaced` indica una respiración visible, `marine.dived`
 que el espiráculo se ha vuelto a sumergir mientras aún se ve parte del
 animal y `marine.breached` que el centro del cuerpo ha salido del agua
-a gran velocidad. Solo reciben `body`, el perfil del modelo visible.
+a gran velocidad. Desde un asiento, `marine.approached_boat` requiere
+que el mismo animal se acerque al menos 35 cm y quede a 15 m o menos
+del centro del casco. Si pasa de 15 m o menos a 18 m sin perderlo
+de vista, llega `marine.left_boat`, incluso si ya estaba cerca cuando
+lo viste por primera vez. Se mide en horizontal y puede moverse
+tanto el barco como el animal. Si el diario pierde una observación o
+cambia de animal, se corta el seguimiento sin aviso de alejamiento.
+Solo reciben `body`, el perfil del modelo visible.
 El diario tiene sus propios identificadores. Una población personalizada
 puede compartir modelo con otra especie.
 

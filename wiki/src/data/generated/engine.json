@@ -2291,6 +2291,14 @@
    "side": "client"
   },
   {
+   "name": "marine.approached_boat",
+   "side": "client"
+  },
+  {
+   "name": "marine.left_boat",
+   "side": "client"
+  },
+  {
    "name": "ui.screen_opened",
    "side": "client"
   },

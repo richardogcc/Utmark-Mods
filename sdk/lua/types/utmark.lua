@@ -109,6 +109,8 @@
 ---| 'marine.surfaced'
 ---| 'marine.dived'
 ---| 'marine.breached'
+---| 'marine.approached_boat'
+---| 'marine.left_boat'
 ---| 'ui.screen_opened'
 ---| 'ui.screen_closed'
 ---| 'radial.opened'

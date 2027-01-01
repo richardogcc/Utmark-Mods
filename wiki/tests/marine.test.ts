@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { LANGS, entries, find, name, picture } from '../src/lib/data.ts';
+import { kindEvents } from '../src/lib/context.ts';
+import { LANGS, eventText, entries, find, name, picture } from '../src/lib/data.ts';
 import { summary } from '../src/lib/summary.ts';
 import { seaPlates } from '../src/lib/players/side-by-side.ts';
 import { urlFrom } from '../src/lib/players/links.ts';
@@ -28,6 +29,16 @@ test('the editor catches contradictory groups and incomplete patrol and solitary
   errors.length = 0;
   checkSpecies({ group_min: 1, group_max: 1, patrol_slot: 1, solitary_breach_milli: 0, solitary_max_rain_milli: 0 }, note);
   assert.deepEqual(errors, ['patrol_like']);
+});
+
+test('crew events only carry the displayed body', () => {
+  for (const id of ['marine.approached_boat', 'marine.left_boat']) {
+    assert.ok(kindEvents('core:marine_body').includes(id));
+    const event = eventText[id];
+    assert.ok(event);
+    assert.equal(event.permission, 'marine.observe');
+    assert.deepEqual(event.fields.map(f => f.name), ['body']);
+  }
 });
 
 test('only the server selects a patrol display and each attempt costs an action', () => {
