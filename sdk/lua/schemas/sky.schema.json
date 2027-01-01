@@ -15,6 +15,134 @@
       "extends": {
          "type": "string"
       },
+      "constellations": {
+         "type": "array",
+         "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+               "id": {
+                  "type": "string"
+               },
+               "name": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                     "en",
+                     "es"
+                  ],
+                  "properties": {
+                     "en": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 80
+                     },
+                     "es": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 80
+                     }
+                  }
+               },
+               "description": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                     "en",
+                     "es"
+                  ],
+                  "properties": {
+                     "en": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 512
+                     },
+                     "es": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 512
+                     }
+                  }
+               },
+               "journal": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                     "en",
+                     "es"
+                  ],
+                  "properties": {
+                     "en": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 512
+                     },
+                     "es": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 512
+                     }
+                  }
+               },
+               "seasons": {
+                  "type": "array",
+                  "items": {
+                     "type": "string"
+                  },
+                  "maxItems": 12,
+                  "uniqueItems": true
+               },
+               "stars": {
+                  "type": "array",
+                  "items": {
+                     "type": "array",
+                     "prefixItems": [
+                        {
+                           "type": "number",
+                           "minimum": 0,
+                           "maximum": 360
+                        },
+                        {
+                           "type": "number",
+                           "minimum": -90,
+                           "maximum": 90
+                        },
+                        {
+                           "type": "number",
+                           "minimum": 0.1,
+                           "maximum": 4
+                        }
+                     ],
+                     "minItems": 3,
+                     "maxItems": 3
+                  },
+                  "minItems": 2,
+                  "maxItems": 24
+               },
+               "lines": {
+                  "type": "array",
+                  "items": {
+                     "type": "array",
+                     "items": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 23
+                     },
+                     "minItems": 2,
+                     "maxItems": 2,
+                     "uniqueItems": true
+                  },
+                  "maxItems": 32
+               }
+            },
+            "required": [
+               "id",
+               "name",
+               "stars"
+            ]
+         },
+         "maxItems": 16
+      },
       "stars": {
          "type": "object",
          "additionalProperties": false,

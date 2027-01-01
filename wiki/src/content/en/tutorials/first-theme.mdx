@@ -135,3 +135,57 @@ turn. The centre row follows the band. Transparent areas retain the original
 colours. Keep intensity above zero.
 
 In the editor from Alpha 62 onwards, a personal override takes priority over a named sky profile. Each property then follows the profile override, the body's own theme, the base theme and finally the original sky. To try your theme without personal overrides, choose **Original**, create a profile and select the base theme. **Cancel** keeps your previous settings. Local preferences live outside your mod. A shared profile of up to 16 KiB carries only a name, theme references and profile overrides.
+
+### Draw a spring constellation
+
+The development reader also accepts a list of constellations. Try this
+as the complete `night/ui/sky.json`. Select **Full Moon** above the sea.
+At night the stars appear in play. In the studio, switch **Constellations**
+to **Names**, **Lines** or **Notes**. Notes follow the figure nearest the
+centre. The guide resets on closing the editor.
+
+```json
+{
+  "schema": 1,
+  "id": "night:sky",
+  "constellations": [
+    {
+      "id": "night:oar",
+      "name": {
+        "en": "The Oar",
+        "es": "El remo"
+      },
+      "journal": {
+        "en": "Follow the two stars below the arc towards the horizon.",
+        "es": "Sigue las dos estrellas bajo el arco hacia el horizonte."
+      },
+      "seasons": [
+        "core:season.var"
+      ],
+      "stars": [
+        [214.079,-2.754,1.3],
+        [207.41,-0.823,1.6],
+        [202.392,-0.265,2.1],
+        [198.431,-3.398,1.7],
+        [193.759,-8.554,1.3],
+        [204.334,-6.992,1.25],
+        [205.752,-11.792,1.7]
+      ],
+      "lines": [
+        [0,1],
+        [1,2],
+        [2,3],
+        [3,4],
+        [2,5],
+        [5,6]
+      ]
+    }
+  ]
+}
+```
+
+Each star gives right ascension in degrees, declination in degrees and
+relative brightness. Lines join zero-based star indices. Leave out
+`seasons` for year-round visibility. An empty list of figures clears the
+base theme's figures. See the SDK schema for limits. The whole theme can
+name up to 128 stars.

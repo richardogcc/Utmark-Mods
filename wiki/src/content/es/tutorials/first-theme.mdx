@@ -136,3 +136,58 @@ y derecho para cerrar la vuelta. La fila central sigue la banda. Las zonas
 transparentes conservan el color original. Mantén la intensidad por encima de cero.
 
 En el editor de la Alpha 62 y posteriores, cada ajuste personal tiene prioridad sobre el perfil de cielo. A continuación se consulta el ajuste del perfil, el tema del cuerpo celeste, el tema base y el cielo original, en ese orden. Para probar un tema sin ajustes personales, pulsa **Original**, crea un perfil y elige el tema base. **Cancelar** conserva la configuración anterior. Las preferencias locales se guardan fuera del mod. Un perfil compartido de hasta 16 KiB solo lleva nombres, referencias a temas y ajustes del perfil.
+
+### Dibuja una constelación de primavera
+
+El lector de desarrollo también admite una lista de constelaciones.
+Prueba este archivo completo en `night/ui/sky.json`. Elige **Luna llena**
+sobre el mar. Las estrellas aparecen de noche en el juego. En el editor,
+cambia **Constelaciones** a **Nombres**, **Líneas** o **Notas**. La nota
+corresponde a la figura más próxima al centro. La guía se desactiva al
+cerrar el editor.
+
+```json
+{
+  "schema": 1,
+  "id": "night:sky",
+  "constellations": [
+    {
+      "id": "night:oar",
+      "name": {
+        "en": "The Oar",
+        "es": "El remo"
+      },
+      "journal": {
+        "en": "Follow the two stars below the arc towards the horizon.",
+        "es": "Sigue las dos estrellas bajo el arco hacia el horizonte."
+      },
+      "seasons": [
+        "core:season.var"
+      ],
+      "stars": [
+        [214.079,-2.754,1.3],
+        [207.41,-0.823,1.6],
+        [202.392,-0.265,2.1],
+        [198.431,-3.398,1.7],
+        [193.759,-8.554,1.3],
+        [204.334,-6.992,1.25],
+        [205.752,-11.792,1.7]
+      ],
+      "lines": [
+        [0,1],
+        [1,2],
+        [2,3],
+        [3,4],
+        [2,5],
+        [5,6]
+      ]
+    }
+  ]
+}
+```
+
+Cada estrella indica ascensión recta en grados, declinación en grados y
+brillo relativo. Las líneas unen índices que empiezan en cero. Omite
+`seasons` para verla todo el año. Una lista vacía de figuras quita las del
+tema de base. Consulta los límites en el esquema del SDK. El conjunto
+admite hasta 128 estrellas.
