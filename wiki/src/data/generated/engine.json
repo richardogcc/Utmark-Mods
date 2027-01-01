@@ -3976,6 +3976,14 @@
      "type": "bool"
     },
     {
+     "doc": "anchor on still sea at least this deep across clear_m (requires needs_dry false)",
+     "max": 100,
+     "min": 1,
+     "name": "ocean_depth_m",
+     "patch": "free",
+     "type": "integer"
+    },
+    {
      "default": 700,
      "doc": "the steepest ground it stands on, thousandths of rise over run",
      "max": 4000,

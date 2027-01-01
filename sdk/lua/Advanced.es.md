@@ -167,7 +167,8 @@ end)
 
 En el servidor con `terrain` y la API `1.0.0-rc.10`, llama a `utmark.ocean.at(player)`
 desde un evento. Consume una consulta espacial. La columna bajo el jugador
-puede ser mar, lago o río, incluso a bordo. En seco o si el jugador está
+puede ser mar, lago o río. Con `w.marine and w.aboard` se distingue a un
+tripulante en el mar de un nadador. En seco o si el jugador está
 ausente devuelve nil. Suma el desplazamiento con signo de la ola al nivel
 en calma para obtener la altura actual. La corriente se mide en metros por
 segundo con valores positivos hacia el este y el sur. Una sola columna
@@ -380,10 +381,17 @@ end)
   con id, clave del nombre, job o nil, waits, jobs_left, owed, done, goods y share; no da lugar ni objetivo.
   npcs.hire_rules() cuenta las reglas del anfitrión: per_player, works_away, resting y world_limit. Un script
   no puede contratar, mandar, mover ni despedir a un jornalero, llevar al personaje del jugador ni cambiar esas reglas.
+- En el mar (Alpha 54), añade `"needs_dry":false,"ocean_depth_m":12,"clear_m":8`
+  a una figura. El anfitrión exige 12 m de profundidad marina en el centro,
+  las esquinas y los puntos medios de un cuadrado de 8 m a cada lado del
+  centro. Con distancia cero se comprueba solo el centro. La profundidad
+  admite enteros de 1 a 100. Se aplica `lift_mm` desde el nivel en calma y
+  se ignora la pendiente del fondo. Sin el campo de profundidad, las figuras
+  en zonas sumergidas siguen apoyadas en el fondo.
 - Apariciones (1.0.0-rc.5, permiso apparitions, servidor). Declara un registro core:apparition en data/*.json
   (`utmark-mod fields core:apparition`): su modelo, cuánto permanece, sus fundidos, hacia dónde mira, dónde
   puede estar y su espera en horas del mundo. apparitions.spawn_near(player, name, min_m, max_m) pide al
-  anfitrión un sitio (tus registros se nombran con o sin el nombre de tu paquete delante) que el mundo permita, fuera del agua, sin edificios y a la vista; devuelve un id opaco, o
+  anfitrión un sitio (tus registros se nombran con o sin el nombre de tu paquete delante) que el mundo permita, en seco por defecto, sin edificios y a la vista; devuelve un id opaco, o
   nil y un evento apparition.rejected con reason unknown, player, cooldown, limit, no_place o busy. El estado es
   del anfitrión: apparition.spawned, visible, approached, fading y expired avisan al pack dueño. fade y dismiss
   la terminan antes; cooldown(name) da los segundos que faltan. Dos a la vez por pack, seis por mundo. De una

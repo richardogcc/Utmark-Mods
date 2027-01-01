@@ -1101,8 +1101,8 @@ function utmark.ui.story(player, name) end
 function utmark.mods.budget() end
 utmark.ocean = {}
 
----Water at a player's horizontal position. Returns body, marine, depth_m (still), bed_m, still_m, surface_m, signed wave_m and flow_x, flow_z in m/s. Nil on dry land or for an absent player.
----Agua en la posición horizontal del jugador. Devuelve body, marine, depth_m (en calma), bed_m, still_m, surface_m, wave_m con signo y flow_x, flow_z en m/s. Nil en seco o si el jugador no está.
+---Water at a player's horizontal position. Returns body, marine, aboard (on a boat), depth_m (still), bed_m, still_m, surface_m, signed wave_m and flow_x, flow_z in m/s. Nil on dry land or for an absent player.
+---Agua en la posición horizontal del jugador. Devuelve body, marine, aboard (en una embarcación), depth_m (en calma), bed_m, still_m, surface_m, wave_m con signo y flow_x, flow_z en m/s. Nil en seco o si el jugador no está.
 ---S · terrain · 1.0.0-rc.10
 ---@param player integer
 ---@return table|nil

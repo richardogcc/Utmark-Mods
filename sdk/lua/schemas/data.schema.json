@@ -151,6 +151,12 @@
                   "type": "boolean",
                   "description": "never over water"
                },
+               "ocean_depth_m": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 100,
+                  "description": "anchor on still sea at least this deep across clear_m (requires needs_dry false)"
+               },
                "max_slope_milli": {
                   "type": "integer",
                   "minimum": 50,

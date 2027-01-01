@@ -161,7 +161,8 @@ end)
 
 On the server with `terrain` and API `1.0.0-rc.10`, call `utmark.ocean.at(player)`
 inside a callback. It spends one spatial query. The column under the player
-can be sea, lake or river, even on a boat. Dry ground and missing players
+can be sea, lake or river. Check `w.marine and w.aboard` to distinguish a
+crew member at sea from a swimmer. Dry ground and missing players
 return nil. Add the signed wave displacement to the still surface for the
 current height. Flow is positive east and south in metres per second.
 A single column cannot certify a route for a hull.
@@ -361,10 +362,16 @@ end)
   id, name key, job or nil, waits, jobs_left, owed, done, goods and share; it gives no place or target.
   npcs.hire_rules() tells the host's rules: per_player, works_away, resting and world_limit. A script cannot
   hire, order, move or dismiss a hand, steer the player's character or change those rules.
+- At sea (Alpha 54), add `"needs_dry":false,"ocean_depth_m":12,"clear_m":8`
+  to a figure. The host checks for 12 m of sea at the centre, corners and
+  side midpoints of a square extending 8 m each way. A zero clearance
+  tests just the centre. Set an integer depth from 1 to 100. The host
+  applies `lift_mm` from still water and ignores seabed slope. Without the
+  depth field, a wet site still places the figure on the bed.
 - Apparitions (1.0.0-rc.5, permission apparitions, server). Declare a core:apparition record in data/*.json
   (`utmark-mod fields core:apparition`): its model, how long it stays, its fades, how it faces, where it may
   stand and its wait in world hours. apparitions.spawn_near(player, name, min_m, max_m) asks the host for a
-  place (your own records may be named with or without your pack's name before them) the world allows, out of the water, off buildings and in sight; it returns an opaque id, or nil and an
+  place (your own records may be named with or without your pack's name before them) the world allows, dry by default, off buildings and in sight; it returns an opaque id, or nil and an
   apparition.rejected event with reason unknown, player, cooldown, limit, no_place or busy. The host owns the
   state: apparition.spawned, visible, approached, fading and expired tell the pack that owns it. fade and
   dismiss end it early; cooldown(name) tells the seconds left. Two at once a pack, six a world. Nothing of a
