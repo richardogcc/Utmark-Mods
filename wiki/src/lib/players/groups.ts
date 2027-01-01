@@ -3,6 +3,7 @@ import { facets } from '../context.ts';
 import { type Entry, type Lang, entries, find, name, valueText } from '../data.ts';
 import { pick } from '../ui.ts';
 import { SHELVES, type ShelfId } from './names.ts';
+import { fieldKind } from './plant-kind.ts';
 import { secret } from './secrets.ts';
 import { title } from './words.ts';
 
@@ -51,6 +52,7 @@ function groupOf(l: Lang, e: Entry): [order: number, text: string] {
     case 'core:effect':
       return e.rec.harmful ? [1, p('They do you harm', 'Te perjudican')] : [0, p('They help you or tell you something', 'Te ayudan o te avisan de algo')];
     case 'core:flora':
+      if (['floating', 'waterside', 'submerged'].includes(fieldKind(e))) return [3, p('In and beside the water', 'En el agua y en la ribera')];
       return e.rec.kind === 'tree' || e.rec.kind === 'driftwood' ? [0, p('Trees and wood', 'Árboles y madera')] : e.rec.kind === 'rock' ? [2, p('Stones and ore', 'Piedras y mineral')] : [1, p('Bushes, plants and what lies on the ground', 'Arbustos, plantas y lo que hay en el suelo')];
     case 'core:fauna':
       return entries('core:livestock').some((x) => x.rec.species === e.rec.id) ? [2, p('They can be kept', 'Se pueden criar')] : e.rec.behaviour === 'prey' && !e.rec.charge_mm ? [0, p('They run away', 'Huyen')] : [1, p('They attack', 'Atacan')];

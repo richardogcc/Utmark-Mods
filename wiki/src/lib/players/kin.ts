@@ -6,6 +6,7 @@ import { type Mention, mentions } from '../phrases.ts';
 import { type Amount, amounts } from '../relations.ts';
 import { pick } from '../ui.ts';
 import { plantCalendar, year } from './botany.ts';
+import { bedScenery } from './plant-kind.ts';
 import { isIron } from './ledger.ts';
 import { secret } from './secrets.ts';
 
@@ -17,7 +18,12 @@ export const makersOf = (id: string): Entry[] => MAKERS.flatMap((k) => entries(k
 /** Links that say something to a player. What only ties two files together is left to the reference. */
 const FILES = new Set(['As a tool', 'As a weapon', 'As a bow', 'As food', 'As clothing', 'As a vessel', 'As a fishing rod', 'As bait', 'Craft it', 'Cook it', 'Produce it', 'Closed by', 'Leads to', 'Comes before', 'Pieces in it', 'Counts for achievements', 'As a reward']);
 export function ways(e: Entry, way: 'get' | 'use' | 'other'): Mention[] {
-  return mentions(e).filter((m) => m.way === way && !FILES.has(m.en));
+  const groups = mentions(e).filter((m) => m.way === way && !FILES.has(m.en));
+  if (way !== 'get') return groups;
+  return groups.flatMap((m) => {
+    const links = m.links.filter(({ from }) => !bedScenery(from));
+    return links.length ? [{ ...m, links }] : [];
+  });
 }
 /** In a few words, where a material comes from: the first two ways, and what in the world gives it. */
 export function whence(id: string): Mention[] {

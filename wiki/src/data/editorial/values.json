@@ -135,6 +135,26 @@
   "en": "tree",
   "es": "árbol"
  },
+ "floating": {
+  "en": "floating plant",
+  "es": "planta flotante"
+ },
+ "waterside": {
+  "en": "waterside plant",
+  "es": "planta de ribera"
+ },
+ "submerged": {
+  "en": "underwater scenery",
+  "es": "elemento del fondo acuático"
+ },
+ "litter": {
+  "en": "natural debris",
+  "es": "restos naturales"
+ },
+ "fungus": {
+  "en": "fungus",
+  "es": "hongo"
+ },
  "ground": {
   "en": "ground plant",
   "es": "planta de suelo"

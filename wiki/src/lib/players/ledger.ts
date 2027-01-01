@@ -5,6 +5,7 @@ import { type Entry, type Lang, entries, valueText, withId } from '../data.ts';
 import { drawn, facts } from '../facts.ts';
 import { pick } from '../ui.ts';
 import { DAY_REAL_S, TICKS, human, num, seconds } from '../units.ts';
+import { fieldKind } from './plant-kind.ts';
 import { title } from './words.ts';
 
 export interface Row {
@@ -149,6 +150,10 @@ export function ledger(l: Lang, e: Entry): Row[] {
     if (field === 'strike_tools' && !e.rec.strike_work) continue;
     const say = LABEL[`${k}.${field}`];
     const label = say ? say[l === 'es' ? 1 : 0] : f.label;
+    if (k === 'flora' && field === 'kind') {
+      out.push({ field, label, text: word(l, fieldKind(e)) });
+      continue;
+    }
     if (typeof f.value === 'number' || typeof f.value === 'boolean') {
       const text = typeof f.value === 'boolean' ? pick(l, 'Yes', 'Sí') : value(l, k, field, f.value, e);
       if (text) out.push({ field, label, text, ...(typeof f.value === 'number' && { n: f.value }) });

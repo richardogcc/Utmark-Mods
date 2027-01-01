@@ -6,6 +6,7 @@ import { usedBy } from '../relations.ts';
 import { pick } from '../ui.ts';
 import { colours, fieldColour } from './field-colour.ts';
 import { browseDiet, browseLinks, harvestUses } from './harvest.ts';
+import { bedScenery, fieldKind } from './plant-kind.ts';
 import { secret } from './secrets.ts';
 import { sayPlain, title } from './words.ts';
 
@@ -15,13 +16,14 @@ export function cropTimes(plant: Entry, item: string, season: string): number | 
 }
 
 export function plantGoods(plant: Entry) {
+  if (bedScenery(plant)) return [];
   return [...yieldCounts(plant.rec)].flatMap(([id, count]) => {
     const item = find('core:item', id);
     return item ? [{ item, count }] : [];
   });
 }
 
-export const byHand = (e: Entry) => handPicked(e.rec);
+export const byHand = (e: Entry) => !bedScenery(e) && handPicked(e.rec);
 /** Hired hands rank the crop after matching a chest. Zero reserves it for players. */
 export function foragePriority(e: Entry) {
   if (e.kind !== 'core:flora' || !byHand(e) || secret(e) || !Array.isArray(e.rec.yields) || !e.rec.yields.length) return;
@@ -35,7 +37,7 @@ export function plantUses(e: Entry) {
 export function plantYear(e: Entry) {
   const r = e.rec;
   const look = find('core:plant_look', r.look)?.rec;
-  const goods = yieldCounts(r);
+  const goods = bedScenery(e) ? new Map<string, number>() : yieldCounts(r);
   return year.map((season) => {
     const id = season.rec.id;
     const { present, crop: raw } = seasonalCrop(r, id, goods);
@@ -116,7 +118,7 @@ export function activityTags(e: Entry): string {
 interface Clues { regions: string[]; traits: string[] }
 const clues = read<{ habitats: Record<string, Clues> }>('generated/player.json').habitats;
 const flora = entries('core:flora').filter((e) => !secret(e));
-export const categories = [...new Set(flora.map(({ rec }) => String(rec.kind)))].sort();
+export const categories = [...new Set(flora.map(fieldKind))].sort();
 export const regions = entries('core:region').filter((e) => !secret(e));
 const inRegion = (plant: Entry, region: Entry) => clues[plant.rec.id]?.regions.includes(String(region.rec.biome));
 export function regionFinds(region: Entry) {
@@ -141,7 +143,7 @@ export function habitat(e: Entry) {
 export function siteTags(e: Entry) {
   const hints = clues[e.rec.id];
   if (e.kind !== 'core:flora' || secret(e)) return;
-  return ['kind/' + e.rec.kind, ...(hints?.regions ?? []), ...(hints?.traits ?? [])].join(' ');
+  return ['kind/' + fieldKind(e), ...(hints?.regions ?? []), ...(hints?.traits ?? [])].join(' ');
 }
 
 export const plantPictures = read<Record<string, Both & { day: number }>>('editorial/plant-pictures.json');

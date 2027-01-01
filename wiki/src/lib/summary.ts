@@ -1,5 +1,6 @@
 // One sentence that says what a record is. The game's own words come first; the rest is told from its data.
 import { type Entry, type Fields, type Json, type Lang, description, entries, find, isTable, kindOf, name, valueText } from './data.ts';
+import { bedScenery, fieldKind } from './players/plant-kind.ts';
 import { amounts } from './relations.ts';
 import { human, num, seconds, worldMinutes } from './units.ts';
 
@@ -74,8 +75,8 @@ function made(l: Lang, e: Entry): string {
         ? `${word(l, r.behaviour) === 'huye' ? 'Un animal que huye' : 'Una criatura que ataca'}, con ${human(l, e.kind, 'health', r.health) ?? ''} de salud. Corre a ${human(l, e.kind, 'run_mms', r.run_mms) ?? ''}`
         : `${r.behaviour === 'prey' ? 'An animal that flees' : 'A creature that attacks'}, with ${human(l, e.kind, 'health', r.health) ?? ''} of health. It runs at ${human(l, e.kind, 'run_mms', r.run_mms) ?? ''}`;
     case 'core:flora': {
-      const yields = [...new Set((Array.isArray(r.yields) ? r.yields : []).map((x) => named('core:item', x)))];
-      const what = sentence(word(l, r.kind)).replace('.', '');
+      const yields = [...new Set((!bedScenery(e) && Array.isArray(r.yields) ? r.yields : []).map((x) => named('core:item', x)))];
+      const what = sentence(word(l, fieldKind(e))).replace('.', '');
       const tall = human(l, e.kind, 'height_mm', r.height_mm) ?? '';
       return es
         ? `${what} de ${tall} de alto${yields.length ? `. Da ${list(l, yields)}` : ''}`

@@ -3,7 +3,11 @@ import test from 'node:test';
 import { LANGS, capture, entries, find, valueText } from '../src/lib/data.ts';
 import { browseLinks } from '../src/lib/players/harvest.ts';
 import { activityTags, browseSeasons, categories, plantErrands, foragePriority, fieldPicture, plantPictures, habitat, habitatKeys, habitatName, regionFinds, siteTags, suggestedRegions, plantCalendar, plantGoods, plantUses, plantYear } from '../src/lib/players/botany.ts';
-import { seasons } from '../src/lib/players/kin.ts';
+import { seasons, ways } from '../src/lib/players/kin.ts';
+import { yieldCounts } from '../src/lib/plant-crop.ts';
+import { ledger } from '../src/lib/players/ledger.ts';
+import { parts } from '../src/lib/players/body.ts';
+import { summary } from '../src/lib/summary.ts';
 
 const plant = (id: string) => find('core:flora', 'core:' + id)!;
 
@@ -30,9 +34,16 @@ test('fruit follows the actual crop and repeated ids count as units before autum
   assert.doesNotMatch(activityTags(plant('pine')), /gather/);
 });
 
-test('the guide links every base yield and suppresses absent plants in both languages', () => {
+// The raw data still declares yields for these seven visual-only bed specimens.
+const bedWithYields = ['bed_stone', 'bladder_wrack', 'eelgrass', 'kelp', 'pondweed', 'red_weed', 'sea_fingers'];
+
+test('the reference keeps every base yield and the guide links only attainable ones', () => {
   for (const e of entries('core:flora')) {
-    assert.equal(plantGoods(e).reduce((n, r) => n + r.count, 0), (e.rec.yields as string[]).length);
+    const raw = e.rec.yields as string[];
+    assert.equal([...yieldCounts(e.rec).values()].reduce((a, b) => a + b, 0), raw.length);
+    for (const id of raw) assert.ok(find('core:item', id));
+    const expected = bedWithYields.includes(e.rec.id.slice(5)) ? 0 : raw.length;
+    assert.equal(plantGoods(e).reduce((n, r) => n + r.count, 0), expected, e.rec.id);
     for (const r of plantYear(e)) {
       if (!r.present) assert.ok(!r.crop.length && !r.bloom && !r.ripe && !r.green && !r.detail);
       if (r.ripe) assert.ok(!r.bloom && r.crop.length);
@@ -228,4 +239,37 @@ test('day 21 fruit matches the harvest from the winter field route', () => {
     return row?.ripe ? [[e.slug, row.crop.map((c) => c.units)]] : [];
   });
   assert.deepEqual(winter, [['crowberry', [2]], ['lingonberry', [2]], ['wild-rose', [3]]]);
+});
+
+test('plant pages, summaries and filters agree on aquatic habitats and fungi', () => {
+  for (const [id, kind] of [['water_lily', 'floating'], ['cattail', 'waterside'], ['bank_moss', 'waterside'],
+    ['kelp', 'submerged'], ['rust_seep', 'rock'], ['bolete', 'fungus'], ['wrack', 'litter']] as const) {
+    const e = plant(id);
+    assert.ok(siteTags(e)?.split(' ').includes('kind/' + kind), id);
+    for (const l of LANGS) assert.equal(ledger(l, e).find((row) => row.field === 'kind')?.text, valueText[kind]?.[l]);
+  }
+  assert.match(summary('es', plant('water_lily')), /flotante/);
+  assert.match(summary('en', plant('water_lily')), /floating/i);
+});
+
+test('bed scenery offers no crop, errands, fibre or stone routes to players', () => {
+  for (const id of bedWithYields) {
+    const e = plant(id);
+    const bank = { ...e, rec: { ...e.rec, colony_per_cell_milli: 200 } };
+    assert.ok(plantGoods(bank).length, 'a real colony near the shore remains collectible');
+    assert.ok((e.rec.yields as string[]).length, 'the creator reference keeps its raw fields');
+    assert.deepEqual(plantGoods(e), []);
+    assert.deepEqual(plantUses(e), []);
+    assert.deepEqual(plantErrands(e), []);
+    assert.equal(foragePriority(e), undefined);
+    assert.doesNotMatch(activityTags(e), /gather|forage/);
+    assert.ok(!parts(e).includes('yields'));
+    assert.doesNotMatch(summary('en', e), /It gives/);
+    const item = find('core:item', (e.rec.yields as string[])[0])!;
+    assert.ok(!ways(item, 'get').some((m) => m.links.some((x) => x.from === e)));
+  }
+  for (const id of ['nettle', 'deadfall', 'mossy_stone', 'stone_scatter']) {
+    assert.ok(plantGoods(plant(id)).length, id);
+  }
+  assert.ok(ways(find('core:item', 'core:fibre')!, 'get').some((m) => m.links.some((x) => x.from === plant('nettle'))));
 });
