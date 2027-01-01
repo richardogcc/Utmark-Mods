@@ -1,5 +1,6 @@
 ---
 import '../../../styles/model-study.css';
+import PlantSurvey from '../../../components/PlantSurvey.astro';
 import PlantPreview from '../../../components/PlantPreview.astro';
 import Swimmers from '../../../components/Swimmers.astro';
 import Tool from '../../../components/Tool.astro';
@@ -26,6 +27,7 @@ const p = (en: string, es: string): string => pick(lang, en, es);
 >
   <Swimmers lang={lang} />
   <PlantPreview lang={lang} />
+  <PlantSurvey lang={lang} />
   <details class="form" data-record-file>
     <summary>{p('Open a local plant or marine file', 'Abrir un archivo local de plantas o fauna marina')}</summary>
     <p class="hint">{p('Choose a data JSON file up to 64 KiB with plants, plant looks, marine bodies, habitats or species from your mod. You can derive from core. It stays in this tab. The editor keeps the ids and text keys. Save a copy before closing. Comments and formatting are lost.',

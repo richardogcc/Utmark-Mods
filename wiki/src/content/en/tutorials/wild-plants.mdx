@@ -87,6 +87,10 @@ utmark-mod flora sample coastal_herbs:sky_bell 1 -42 -107 --mod coastal_herbs.ut
 
 The last command samples seed 1 near a cell, before any player edits. It returns millimetres. Alpha 49 with this pack and Core found a candidate at X −682.495 m, Z −1722.977 m. A miss covers only the search area. Install the package and enable it when creating a test world with default settings. Use a separate world for each edited package.
 
+With the development SDK after Alpha 55, run `utmark-mod flora survey 1 -43 -108 --mod coastal_herbs.utmod --json` to inspect the candidate’s cell. Compare the same command without `--mod coastal_herbs.utmod`. In `plants`, check which species grew in colonies and which came from the surrounding trees. A neighbouring cell can own a plant that extends into this one.
+
+Redirect the two outputs to different files with `> pack.json` and `> core.json`. In the [record editor](/en/tools/record/), open **Compare field surveys** and select both files together. Choose `coastal_herbs:sky_bell` to see the new flower alongside the original plot. The two maps use the same scale.
+
 On summer day 9, pick a bell and study it in the journal. Check the lilac field mark, summer harvest and one blue flower in your bag. On day 15 in a fresh test world, the same plant has leaves without a harvest. This example needs no Lua permissions. Everyone joining needs the same package. Keep it with your test save.
 
 Continue with [currants and mushroom porridge](/en/tutorials/forest-pot/).

@@ -1,0 +1,30 @@
+---
+import type { Lang } from '../lib/data.ts';
+import { pick } from '../lib/ui.ts';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const p = (en: string, es: string) => pick(lang, en, es);
+---
+<details data-survey class="model-study">
+  <summary>{p('Compare field surveys', 'Comparar parcelas del juego')}</summary>
+  <p class="hint">{p('Use the development SDK after Alpha 55. Run this command again with your mod and a new filename to compare.', 'Usa el SDK de desarrollo posterior a la Alpha 55. Repite el comando con tu mod y otro nombre de archivo para comparar.')}</p>
+  <pre><code>utmark-mod flora survey 1 93 81 --json &gt; grove.json</code></pre>
+  <p class="hint">{p('Choose one or two local files for the same seed and cell, up to 1 MiB each. These are unedited planting positions before seasonal changes. Files stay in this tab.',
+    'Selecciona uno o dos archivos locales de la misma semilla y celda, de hasta 1 MiB cada uno. Son posiciones del terreno original antes de los cambios estacionales. Los archivos se quedan en esta pestaña.')}</p>
+  <label>JSON <input type="file" accept=".json,application/json" multiple /></label>
+  <p role="status" class="hint"></p>
+  <div data-result hidden>
+    <label>{p('Species', 'Especie')} <select class="field"></select></label>
+    <p class="hint">{p('The square spans 16 m. Circles mark scattered plants, triangles the understory and gold diamonds the colonies. Positive Z points down.',
+      'El cuadrado mide 16 m de lado. Los círculos indican plantas dispersas, los triángulos el sotobosque y los rombos dorados las colonias. El eje Z crece hacia abajo.')}</p>
+    <div class="colony-plot" data-plots aria-live="polite"></div>
+  </div>
+</details>
+<script>
+  import '../scripts/tools/plant-survey.ts';
+</script>
+<style>
+  pre { white-space: pre-wrap; overflow-wrap: anywhere; }
+  [data-plots] :global(figure) { margin: 0; min-width: 0; overflow-wrap: anywhere; }
+  [data-plots] :global(canvas) { display: block; margin-inline: auto; }
+</style>
