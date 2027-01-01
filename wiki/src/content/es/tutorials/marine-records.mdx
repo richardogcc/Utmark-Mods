@@ -328,6 +328,12 @@ Usa el prefijo `strike_` para los golpes al cazar, `alongside_` para el nado en 
 
 Puede pasar un intervalo entero sin que ocurra el encuentro. Hace falta un banco adecuado o un barco con un rumbo compatible. Volver al mismo sitio no reinicia el reloj. Si la orca ya ha empezado a mover la cola, terminará el golpe. La seguridad de los nadadores tiene prioridad. Los golpes de cola sociales tienen ajustes propios y pueden seguir produciéndose. Toda la tripulación necesita el mismo paquete.
 
+Para probar un recorrido en paralelo, observa la borda desde un asiento
+de pasajero y compara la escena con una segunda vista desde la costa.
+El cliente interpola el casco entre las muestras del servidor. Deja en el
+servidor las decisiones sobre el encuentro. Un fotograma con espuma no
+basta para saber cuándo cambió de rumbo el animal.
+
 ## Una leyenda marina con testigos a bordo
 
 Para el próximo SDK (Lua `1.0.0-rc.10`), parte del código CC0 de `mods/kraken` en Utmark-Mods. Copia la carpeta con el nombre `squid`. Este calamar solo saldrá a la superficie donde haya al menos 18 m de profundidad.
