@@ -9504,6 +9504,38 @@
      "type": "any"
     },
     {
+     "doc": "outer extent of the open yard centre in mm, 8000 if absent, with an irregular extra band",
+     "max": 14000,
+     "min": 8000,
+     "name": "yard_centre_mm",
+     "patch": "free",
+     "type": "integer"
+    },
+    {
+     "doc": "minimum tree setback from occupied footprints in mm, never reduces the building's own distance",
+     "max": 15000,
+     "min": 0,
+     "name": "yard_lived_mm",
+     "patch": "free",
+     "type": "integer"
+    },
+    {
+     "doc": "extra clearance on each side and at each end of a settlement lane in mm",
+     "max": 3000,
+     "min": 0,
+     "name": "yard_way_extra_mm",
+     "patch": "free",
+     "type": "integer"
+    },
+    {
+     "doc": "extent of selective thinning towards the forest in thousandths, 1000 if absent, 0 leaves only hard clearances",
+     "max": 1000,
+     "min": 0,
+     "name": "yard_fringe_milli",
+     "patch": "free",
+     "type": "integer"
+    },
+    {
      "doc": "items its yards always pay well for",
      "max": 8,
      "name": "prized",
@@ -9564,7 +9596,7 @@
     "define": false,
     "dynamic": false,
     "list": true,
-    "patch": false,
+    "patch": true,
     "read": true,
     "replace": true
    },

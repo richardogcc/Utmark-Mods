@@ -33,6 +33,29 @@ Regions are a closed set. Many other kinds name them with `biome` or with weight
 - **Place** your plants, animals, fish and grounds in the regions that suit them.
 - **Change** what a region is like by replacing its record whole, in `overrides`.
 
+## Trees around settlements
+
+In development after Alpha 54. A simulation pack can patch four fields on an existing region. The region at the centre governs the whole yard. In this example the houses have more room, but trees return to their natural density sooner beyond the houses.
+
+```json
+{
+  "patches": [{
+    "target_kind": "core:region",
+    "target_id": "core:region.boreal_forest",
+    "operations": [
+      {"op": "set", "field": "yard_centre_mm", "value": 12500},
+      {"op": "set", "field": "yard_lived_mm", "value": 13000},
+      {"op": "set", "field": "yard_way_extra_mm", "value": 1250},
+      {"op": "set", "field": "yard_fringe_milli", "value": 500}
+    ]
+  }]
+}
+```
+
+The centre extends from 8000 to at most 14000 mm with an irregular edge. The minimum trunk setback (0–15000 mm) starts at the edge of occupied buildings and workplaces. It cannot reduce an existing clearance. Lanes gain 0–3000 mm on each side and at each end. The last field scales the thinning distance from 0 to 1000 thousandths. At 500 the transition covers half its usual distance. At zero the mandatory clearances still apply.
+
+Test in a new world with the same packs on every machine. Opening a world or completing a building can remove trees permanently. This patch leaves the biome, climate and loot alone.
+
 ## Events and permissions
 
 <E n="core:region.entered" /> says the region and the player, and comes on each crossing. Asking about a point needs <P n="terrain" />.

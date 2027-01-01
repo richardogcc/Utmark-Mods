@@ -33,6 +33,29 @@ Las regiones son un conjunto cerrado. Muchas otras clases las nombran con `biome
 - **Situar** tus plantas, animales, peces y suelos en las regiones que les convengan.
 - **Cambiar** cómo es una región sustituyendo su registro entero, en `overrides`.
 
+## Árboles alrededor de las aldeas
+
+En desarrollo tras la Alpha 54. Un paquete de simulación puede modificar cuatro campos de una región existente mediante un parche. La región del centro rige toda la aldea. En este ejemplo las casas tienen más espacio y, al alejarse de ellas, el bosque recupera antes su densidad natural.
+
+```json
+{
+  "patches": [{
+    "target_kind": "core:region",
+    "target_id": "core:region.boreal_forest",
+    "operations": [
+      {"op": "set", "field": "yard_centre_mm", "value": 12500},
+      {"op": "set", "field": "yard_lived_mm", "value": 13000},
+      {"op": "set", "field": "yard_way_extra_mm", "value": 1250},
+      {"op": "set", "field": "yard_fringe_milli", "value": 500}
+    ]
+  }]
+}
+```
+
+El centro se puede ampliar de 8000 a 14000 mm como máximo, con un borde irregular. La separación mínima de los troncos (0–15000 mm) se mide desde el perímetro de las viviendas y lugares de trabajo. Nunca reduce una distancia obligatoria. Los caminos ganan de 0 a 3000 mm a cada lado y en los extremos. El último campo regula el alcance del aclareo en milésimas, de 0 a 1000. Con 500 la transición ocupa la mitad de la distancia habitual. Con cero se mantienen las distancias obligatorias.
+
+Prueba en un mundo nuevo con los mismos paquetes en todos los equipos. Al abrir la partida o terminar una obra se pueden retirar árboles de forma permanente. Este parche mantiene intactos el bioma, el clima y los recursos de la región.
+
 ## Eventos y permisos
 
 <E n="core:region.entered" /> dice la región y el jugador, y llega en cada cruce. Preguntar por un punto necesita <P n="terrain" />.
