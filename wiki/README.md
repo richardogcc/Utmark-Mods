@@ -103,6 +103,10 @@ patch noise, other species, soil and terrain may reduce the real count.
 Use `utmark-mod flora sample` and inspect the actual world to check placement.
 Run `node --no-warnings --test tests/colony-plot.test.ts` for the plot rules.
 
+## Plant comparison in 3D
+
+Use **Compare plant models in 3D** in the record editor with up to three local GLBs from `utmark-mod flora preview` (8 MiB each). The loader reads the SDK's static Y-up LOD layout with linear vertex colours and an optional embedded square PNG. It does not resolve external resources. Choose a shared LOD to compare visible triangles and height in centimetres. The split view shares an orthographic scale and ground origin, while a single selection uses the full width. Lighting is approximate. Generate fresh previews to see changes. Model approval, collision, wind and performance still need game checks. No assets are shipped by this viewer. Run `node --test tests/plant-preview.test.ts tests/swimmers.test.ts` to check the file reader and marine reference.
+
 ## Local plant files
 
 Use the record editor to open a UTF-8 data JSON of up to 64 KiB from a mod. The shared reader accepts comments and rejects repeated keys. Only complete records of the mod are editable. Identifiers remain fixed. Export writes the full data file, including other recognised record groups such as journal achievements, without regenerating the manifest or translations. Formatting and comments are lost. Those other groups and cross-file dependencies require the pack checker and native `utmark-mod validate`. The browser never uploads the file. Close the file to recover the previous draft.

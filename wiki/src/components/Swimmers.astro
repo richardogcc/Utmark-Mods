@@ -13,7 +13,7 @@ const choices = [
   ['crescents', 'White humpback', 'Yubarta blanca'],
 ] as const;
 ---
-<details data-swimmers hidden>
+<details data-swimmers class="model-study" hidden>
   <summary>{p('3D swimming and skeletons', 'Natación y esqueletos en 3D')}</summary>
   <p class="hint">{p('Web preview of the reduced models from Northern Seas and The White Whale (CC0). Lighting and movement are approximate. These controls leave your record unchanged.', 'Vista web de los modelos simplificados de Northern Seas y The White Whale (CC0). La luz y el movimiento son aproximados. Estos controles dejan intacto el registro.')}</p>
   <div class="pool">
@@ -40,13 +40,3 @@ const choices = [
     </div>
   </div>
 </details>
-<style>
-  details { margin-bottom: var(--s5); font: 400 1rem/1.4 var(--sans); }
-  summary { cursor: pointer; color: var(--ink-title); }
-  .pool { display: grid; grid-template-columns: minmax(0, 1fr) minmax(13rem, 27%); gap: var(--s4); align-items: center; }
-  canvas { width: 100%; height: auto; border-radius: .4rem; }
-  select { display: block; width: 100%; margin-top: var(--s1); }
-  label { display: block; margin-bottom: var(--s2); }
-  input[type='range'] { width: 100%; accent-color: var(--gold); }
-  @media (max-width: 46rem) { .pool { grid-template-columns: 1fr; } }
-</style>

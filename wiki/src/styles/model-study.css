@@ -1,0 +1,15 @@
+.model-study {
+  margin-bottom: var(--s5);
+  font: 400 1rem/1.4 var(--sans);
+  .picked { color: var(--gold); }
+  summary { cursor: pointer; color: var(--ink-title); }
+  .pool { display: grid; grid-template-columns: minmax(0, 1fr) minmax(13rem, 27%); gap: var(--s4); align-items: center; }
+  canvas { width: 100%; height: auto; border-radius: .4rem; }
+  .pool > div { min-width: 0; }
+  select { display: block; width: 100%; margin-top: var(--s1); }
+  label { display: block; margin-bottom: var(--s2); }
+  input[type='range'] { width: 100%; accent-color: var(--gold); }
+  @media (max-width: 46rem) { .pool { grid-template-columns: 1fr; } }
+  input[type=file] { max-width: 100%; }
+  ol { overflow-wrap: anywhere; padding-inline-start: var(--s4); }
+}

@@ -1,3 +1,4 @@
+import { useProgram } from './webgl.ts';
 import type { Swimmer } from '../../lib/swimmer.ts';
 
 // Blender Z up, Y towards the nose. Positions are signed fractions of the long axis.
@@ -44,20 +45,7 @@ void main() {
 }`;
 
 export function aquarium(gl: WebGL2RenderingContext) {
-  const program = gl.createProgram()!;
-  for (const [type, source] of [[gl.VERTEX_SHADER, vertex], [gl.FRAGMENT_SHADER, fragment]] as const) {
-    const shader = gl.createShader(type)!;
-    gl.shaderSource(shader, source);
-    gl.compileShader(shader);
-    gl.attachShader(program, shader);
-    gl.deleteShader(shader);
-  }
-  gl.linkProgram(program);
-  if (!gl.getProgramParameter(program, gl.LINK_STATUS)) {
-    gl.deleteProgram(program);
-    throw Error('WebGL shader');
-  }
-  gl.useProgram(program);
+  const program = useProgram(gl, vertex, fragment);
   const view = gl.getUniformLocation(program, 'view');
   const phase = gl.getUniformLocation(program, 'phase');
   const rig = gl.getUniformLocation(program, 'rig');

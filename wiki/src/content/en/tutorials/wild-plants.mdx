@@ -101,7 +101,7 @@ utmark-mod flora preview wild_bells:sky_bell core:season.sumar 1 --mod wild_bell
 utmark-mod flora preview wild_bells:sky_bell core:season.var 1 --mod wild_bells --game "GAME" --out spring.glb
 ```
 
-Open the three GLBs side by side. In summer, shape 0 has three violet bells and shape 1 has two. In spring, the second shape keeps its leaves and loses its bells. Compare the 60 visible triangles of each summer band of shape 1 with the 40 in spring.
+Choose **Compare plant models in 3D** in the [record editor](/en/tools/record/?kind=core:plant_look). Select the three GLBs together. Use **Model** to inspect one variant or compare all three at a common scale. Switch **Detail** between LOD0 and LOD2 to check the silhouette. In summer, shape 0 has three violet bells and shape 1 has two. In spring, the second shape keeps its leaves and loses its bells. Compare the 60 visible triangles of each summer band of shape 1 with the 40 in spring.
 
 To paint the petals, edit the embedded opaque PNG in the source files under `wild_bells/models`. Keep the same pixels on all four meshes, including `_mid`, `_far` and `_v1`. Revalidate before packaging. The original costs 57,216 bytes of mesh data and 16,384 bytes of base colour before mipmaps. Those numbers describe the asset. Measure the running game separately.
 

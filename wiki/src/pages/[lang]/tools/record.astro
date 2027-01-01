@@ -1,4 +1,6 @@
 ---
+import '../../../styles/model-study.css';
+import PlantPreview from '../../../components/PlantPreview.astro';
 import Swimmers from '../../../components/Swimmers.astro';
 import Tool from '../../../components/Tool.astro';
 import { type Lang, LANGS, entries, kindOf, name } from '../../../lib/data.ts';
@@ -23,6 +25,7 @@ const p = (en: string, es: string): string => pick(lang, en, es);
   instead={{ href: page(lang, 'reference'), text: p('Every kind has its table of fields and an example in the encyclopedia.', 'Cada tipo tiene su tabla de campos y un ejemplo en la enciclopedia.') }}
 >
   <Swimmers lang={lang} />
+  <PlantPreview lang={lang} />
   <details class="form" data-plant-file>
     <summary>{p('Open a local plant file', 'Abrir un archivo local de plantas')}</summary>
     <p class="hint">{p('Choose a data JSON file up to 64 KiB with complete flora or plant look records from your mod. It stays in this tab. The editor keeps the ids and text keys. Save a copy before closing. Comments and formatting are lost.',

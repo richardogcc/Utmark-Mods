@@ -1,0 +1,30 @@
+---
+import type { Lang } from '../lib/data.ts';
+import { pick } from '../lib/ui.ts';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const p = (en: string, es: string) => pick(lang, en, es);
+---
+<details data-plant-preview class="model-study">
+  <summary>{p('Compare plant models in 3D', 'Comparar plantas en 3D')}</summary>
+  <p class="hint">{p('Open one to three local GLBs from', 'Abre de uno a tres GLB locales de')} <code>utmark-mod flora preview</code>
+    {p('(8 MiB each). Compare seasons or variants at the same scale. The models stay in this tab. The light is approximate. Generate fresh files after editing.',
+       '(8 MiB cada uno). Compara estaciones o variantes a la misma escala. Los modelos se quedan en esta pestaña. La luz es aproximada. Vuelve a generar los archivos después de editar.')}</p>
+  <label>GLB <input type="file" accept=".glb" multiple /></label>
+  <p role="status" class="hint"></p>
+  <div data-scene hidden>
+    <div class="pool">
+      <canvas width="1080" height="576" aria-label={p('Plant previews in file order', 'Plantas en el orden de los archivos')}></canvas>
+      <div>
+        <label>{p('Model', 'Modelo')} <select class="field" data-model></select></label>
+        <label>{p('Detail', 'Detalle')} <select class="field"></select></label>
+        <label>{p('Turn', 'Giro')} <input data-yaw type="range" min="-180" max="180" value="15" /></label>
+        <label>{p('Tilt', 'Inclinación')} <input data-pitch type="range" min="-60" max="85" value="14" /></label>
+        <ol></ol>
+      </div>
+    </div>
+  </div>
+</details>
+<script>
+  import '../scripts/tools/plant-viewer.ts';
+</script>
