@@ -2771,6 +2771,11 @@
                   "maxLength": 64,
                   "description": "same-pack models/marine_<name>.glb for a cetacean patrol or coat"
                },
+               "contact_sound": {
+                  "type": "string",
+                  "maxLength": 64,
+                  "description": "same-pack mono WAV for the opening call of a named dolphin or orca"
+               },
                "coat_milli": {
                   "type": "integer",
                   "minimum": 1,

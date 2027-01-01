@@ -53,6 +53,13 @@ Set `model` to `models/marine_pair.glb` and use the new ID as
 `adult_body` on `soundings:pair`. Request `models` with shared scope.
 Without local approval of the pack digest, the Core body remains visible.
 
+A named dolphin or orca model on an additional patrol can set
+`"contact_sound": "sounds/bank_01.wav"` in its body record. Request
+`audio` alongside `models`. Use a mono 16-bit PCM WAV at 8–48 kHz,
+one second or less. The clip counts against the pack limit. It replaces
+the opening contact call for that body. The game controls pitch, volume,
+distance and timing. A neighbour answers in its usual voice.
+
 Give some animals a second coat without changing their population.
 Derive `soundings:grey_seal.adult` from `core:grey_seal.adult` and set
 `model` to `models/marine_grey.glb` and `coat_milli` to 600. Leave

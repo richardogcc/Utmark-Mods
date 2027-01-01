@@ -7664,6 +7664,14 @@
      "type": "string"
     },
     {
+     "doc": "same-pack mono WAV for the opening call of a named dolphin or orca",
+     "max": 64,
+     "name": "contact_sound",
+     "patch": "free",
+     "presentation": true,
+     "type": "string"
+    },
+    {
      "doc": "per thousand members of the matching Core body wearing this local model",
      "max": 1000,
      "min": 1,

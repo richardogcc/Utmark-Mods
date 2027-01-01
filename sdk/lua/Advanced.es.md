@@ -55,6 +55,14 @@ Asigna `models/marine_pair.glb` a `model` y pon el nuevo identificador en
 `adult_body` de `soundings:pair`. Solicita `models` con ámbito `shared`.
 Sin aprobación local del hash del paquete se mantiene el modelo de Core.
 
+El cuerpo de un delfín o una orca con modelo propio en un grupo
+adicional admite `"contact_sound": "sounds/bank_01.wav"`. Solicita
+`audio` junto a `models`. Usa un WAV PCM mono de 16 bits a 8–48 kHz,
+de un segundo como máximo. Cuenta para el límite de archivos del paquete.
+Sustituye la primera llamada de ese cuerpo. El juego controla el tono,
+el volumen, la distancia y el momento. Otro ejemplar responde con su voz
+habitual.
+
 Para cambiar el pelaje de algunos animales sin alterar la población,
 deriva `soundings:grey_seal.adult` de `core:grey_seal.adult`. Asigna
 `models/marine_grey.glb` a `model` y 600 a `coat_milli`. Deja la especie
