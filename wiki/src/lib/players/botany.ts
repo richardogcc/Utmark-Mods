@@ -5,7 +5,7 @@ import { seasonalLook } from '../plant-look.ts';
 import { usedBy } from '../relations.ts';
 import { pick } from '../ui.ts';
 import { colours, fieldColour } from './field-colour.ts';
-import { browseDiet, harvestUses } from './harvest.ts';
+import { browseDiet, browseLinks, harvestUses } from './harvest.ts';
 import { secret } from './secrets.ts';
 import { sayPlain, title } from './words.ts';
 
@@ -55,11 +55,11 @@ export function plantYear(e: Entry) {
 }
 
 // A grazer uses pasture before it considers the farm's stores or a wild crop.
-export function browseSeasons(e: Entry, other: Entry) {
+export function browseSeasons(e: Entry, other: Entry, rows?: ReturnType<typeof plantYear>) {
   const diet = browseDiet(e, other);
   if (!diet) return [];
   const plant = e.kind === 'core:flora' ? e : other;
-  return plantYear(plant).flatMap(({ season, crop }) =>
+  return (rows ?? plantYear(plant)).flatMap(({ season, crop }) =>
     crop.length && (!diet.rec.grazes || season.rec.id === 'core:season.vetr') ? [season] : []);
 }
 
@@ -103,10 +103,11 @@ export function activityTags(e: Entry): string {
   const hired = (foragePriority(e) ?? 0) > 0;
   const rows = plantYear(e);
   const errands = plantErrands(e, rows);
+  const browse = browseLinks(e).flatMap((animal) => browseSeasons(e, animal, rows));
   return rows.flatMap(({ season, present, crop, bloom, ripe, colour }) =>
     [present && 'present', crop.length > 0 && 'gather', hired && crop.length > 0 && 'forage',
       errands.some(({ seasons }) => seasons.includes(season)) && 'errand',
-      bloom && 'bloom', ripe && 'ripe', colour && 'colour-' + colour,
+      browse.includes(season) && 'browse', bloom && 'bloom', ripe && 'ripe', colour && 'colour-' + colour,
       ...new Set(harvestUses(e, crop.map(({ item }) => item)).flatMap(({ links }) => [...links.keys()]))]
       .filter(Boolean).map((activity) => season.slug + '/' + activity),
   ).join(' ');

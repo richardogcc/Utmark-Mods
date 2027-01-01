@@ -231,6 +231,9 @@ html:not(.js) .sift {
   flex: 1 1 12rem;
   min-width: 0;
 }
+.sift label:has(select[name="activity"]) {
+  flex-basis: 19rem;
+}
 .sift select {
   display: block;
   width: 100%;

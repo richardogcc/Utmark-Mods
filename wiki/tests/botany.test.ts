@@ -130,6 +130,16 @@ test('both ages link back to the plants they can browse, independently of feed i
   assert.deepEqual(browseLinks(find('core:item', 'core:barley')!), []);
 });
 
+test('livestock browse follows ripe crops and winter pasture rules', () => {
+  for (const [season, expected] of [
+    ['var', []], ['sumar', ['wild-strawberry']], ['haust', ['lingonberry']],
+    ['vetr', ['crowberry', 'lingonberry']],
+  ] as const) {
+    const matches = entries('core:flora').filter((e) => activityTags(e).split(' ').includes(season + '/browse'));
+    assert.deepEqual(matches.map((e) => e.slug).sort(), expected);
+  }
+});
+
 test('hired hands need a crop in season and a positive priority', () => {
   for (const id of ['fly_agaric', 'ember_cap']) {
     assert.equal(foragePriority(plant(id)), 0);
