@@ -1,8 +1,8 @@
 {
    "schema": 3,
-   "serial": 21,
-   "made": "2026-12-31",
-   "expires": "2027-03-31",
+   "serial": 24,
+   "made": "2027-01-01",
+   "expires": "2027-04-01",
    "mods": [
       {
          "id": "clear_ui",
@@ -697,6 +697,110 @@
          ]
       },
       {
+         "id": "jormungandr",
+         "official": true,
+         "featured": false,
+         "source": "mods/jormungandr",
+         "contributors": [],
+         "about": {
+            "en": {
+               "path": "mods/jormungandr/README.md",
+               "sha256": "fc22cbc51053d0a48d6bee0841e9542919bcbb912f911e2b795c0b9085c4e429",
+               "size": 1980
+            },
+            "es": {
+               "path": "mods/jormungandr/README.es.md",
+               "sha256": "971d4fb7d0378cfd94faf06089d633529803f8592fddb30c4769161a3ecd360b",
+               "size": 2188
+            }
+         },
+         "icon": {
+            "path": "mods/jormungandr/media/icon.png",
+            "sha256": "303e6b464b66d346c6536adbdd9a84eadb1e71e0662230b532733b7fed232bb7",
+            "size": 19379
+         },
+         "cover": {
+            "path": "mods/jormungandr/media/cover.jpg",
+            "sha256": "7b1f72942ec5f1764563c114e1ba7ae8298fb419a5289fa84ee58e8f2e7af1ec",
+            "size": 26836
+         },
+         "gallery": [
+            {
+               "path": "mods/jormungandr/media/journal.jpg",
+               "sha256": "e6690ae6d07f3e3a0f614a702c7c18de854d00c009574f4f51d495416af1d464",
+               "size": 106579
+            }
+         ],
+         "releases": [
+            {
+               "version": "1.0.0",
+               "date": "2027-01-01",
+               "channel": "stable",
+               "withdrawn": "",
+               "withdrawn_es": "",
+               "revoked": false,
+               "file": "jormungandr.utmod",
+               "size": 638382,
+               "sha256": "0424ba591ce829f0b9cc2ac72d1b1a4353b270bd5d0d246a1b2cb0f1f160dea5",
+               "content": "f43f2c7fcc4d4b5bc73f0dd06fe78c616f08542235c3ebc5c00b85d6bd813baa",
+               "unpacked": 1114681,
+               "script": {
+                  "scope": "server",
+                  "api": "1.0.0-rc.10",
+                  "first_game": "0.2.0-alpha.54",
+                  "permissions": [
+                     "apparitions",
+                     "players",
+                     "terrain",
+                     "ui",
+                     "weather"
+                  ],
+                  "memory": 4800461,
+                  "triangles": 16344
+               },
+               "pack": {"id":"jormungandr","version":"1.0.0","api":1,"affects":["simulation","presentation"],"dependencies":{"core":"^0.1.0"},"after":[],"before":[],"conflicts":[],"overrides":[]},
+               "mod": {
+   "format": 1,
+   "name": {
+      "en": "Jörmungandr",
+      "es": "Jörmungandr"
+   },
+   "summary": {},
+   "description": {
+      "en": "On a foggy night at sea, a ridge of scales runs under the keel. A second ridge breaks the surface far beyond the first.",
+      "es": "Una noche de niebla en alta mar, un lomo escamoso pasa bajo la quilla. Mucho más lejos asoma otro tramo."
+   },
+   "features": {},
+   "author": "Utmark",
+   "category": "creatures",
+   "tags": [
+      "apparition",
+      "legends",
+      "marine_fauna"
+   ],
+   "gameVersion": ">=0.2.0",
+   "multiplayer": "required",
+   "optional": {},
+   "permissions": [],
+   "license": "CC0-1.0",
+   "links": {},
+   "icon": "media/icon.png",
+   "cover": "media/cover.jpg",
+   "gallery": [
+      "media/journal.jpg"
+   ],
+   "changes": []
+}
+,
+               "reach": "gameplay",
+               "holds": [
+                  "records",
+                  "script"
+               ]
+            }
+         ]
+      },
+      {
          "id": "minimal_ui",
          "official": true,
          "featured": false,
@@ -996,6 +1100,116 @@
                   "theme",
                   "calendar",
                   "icons"
+               ]
+            }
+         ]
+      },
+      {
+         "id": "northern_seas",
+         "official": true,
+         "featured": false,
+         "source": "mods/northern_seas",
+         "contributors": [],
+         "about": {
+            "en": {
+               "path": "mods/northern_seas/README.md",
+               "sha256": "23485a9ccaf8ddb645f32f78fc771c83ce542b9ef7c98cbfbb0e0fc63958a397",
+               "size": 2463
+            },
+            "es": {
+               "path": "mods/northern_seas/README.es.md",
+               "sha256": "834ef0080c4e9a170e82e44a4c4c33b1555036435f0d008172a8f94e38784e4a",
+               "size": 2726
+            }
+         },
+         "icon": {
+            "path": "mods/northern_seas/media/icon.png",
+            "sha256": "84d975b3b7f339813e57fc605f213717ebc7494539f77b3761cacca6d3f4d4c9",
+            "size": 19110
+         },
+         "cover": {
+            "path": "mods/northern_seas/media/cover.jpg",
+            "sha256": "57ac725e33057830c1eeed059d3fb2f9ab187aa1b8e5b53aeb2bdf0560607ada",
+            "size": 22156
+         },
+         "gallery": [
+            {
+               "path": "mods/northern_seas/media/seals.jpg",
+               "sha256": "23cc0521979ec3d5059a29fb08ba1b2d5cfad46068236185dde4af7ba6618343",
+               "size": 78212
+            },
+            {
+               "path": "mods/northern_seas/media/herring.jpg",
+               "sha256": "0cab5ee8a8886c4d868addeb5c60e54959ca8f1718b82ca2ce95b1708dbadea5",
+               "size": 13956
+            }
+         ],
+         "releases": [
+            {
+               "version": "1.0.0",
+               "date": "2027-01-01",
+               "channel": "stable",
+               "withdrawn": "",
+               "withdrawn_es": "",
+               "revoked": false,
+               "file": "northern_seas.utmod",
+               "size": 3613951,
+               "sha256": "d4cd1d4bd737bdd31f4a0ded6be13291d83ea01f0c54608649f6d2dc9d28ca99",
+               "content": "ec5fb9fb999a57d344d133ec15974bc6ee734ae33e2f01dc36bdc01cfb0b5cb7",
+               "unpacked": 5148450,
+               "script": {
+                  "scope": "shared",
+                  "api": "1.0.0-rc.10",
+                  "first_game": "0.2.0-alpha.54",
+                  "permissions": [
+                     "audio",
+                     "models"
+                  ],
+                  "memory": 23731162,
+                  "triangles": 28996
+               },
+               "pack": {"id":"northern_seas","version":"1.0.0","api":1,"affects":["simulation","presentation"],"dependencies":{"core":"^0.1.0"},"after":[],"before":[],"conflicts":[],"overrides":[]},
+               "mod": {
+   "format": 1,
+   "name": {
+      "en": "Northern Seas",
+      "es": "Mares del norte"
+   },
+   "summary": {
+      "en": "Watch for a flash of gold beyond the headland.",
+      "es": "Busca un destello dorado al doblar el cabo."
+   },
+   "description": {
+      "en": "Pods of Atlantic white-sided dolphins travel the cold shelf. Look along the flank to identify them and keep your own notes.",
+      "es": "Grupos de delfines de flancos blancos recorren aguas frías sobre la plataforma continental. Fíjate en el costado para identificarlos y anotarlos en tu diario."
+   },
+   "features": {},
+   "author": "Utmark",
+   "category": "animals",
+   "tags": [
+      "marine_fauna",
+      "cetaceans",
+      "ecosystems"
+   ],
+   "gameVersion": ">=0.2.0",
+   "multiplayer": "required",
+   "optional": {},
+   "permissions": [],
+   "license": "CC0-1.0",
+   "links": {},
+   "icon": "media/icon.png",
+   "cover": "media/cover.jpg",
+   "gallery": [
+      "media/seals.jpg",
+      "media/herring.jpg"
+   ],
+   "changes": []
+}
+,
+               "reach": "gameplay",
+               "holds": [
+                  "records",
+                  "script"
                ]
             }
          ]
@@ -2009,6 +2223,109 @@
                   "icons",
                   "gestures",
                   "animations"
+               ]
+            }
+         ]
+      },
+      {
+         "id": "white_whale",
+         "official": true,
+         "featured": false,
+         "source": "mods/white_whale",
+         "contributors": [],
+         "about": {
+            "en": {
+               "path": "mods/white_whale/README.md",
+               "sha256": "41835d7bf07c6bb7963335447ed1c28b71b126faca81d8e225d04af96c58c29c",
+               "size": 2317
+            },
+            "es": {
+               "path": "mods/white_whale/README.es.md",
+               "sha256": "2cb2d6554c3989200c4eef52b4972eeebde658665b3499e86625281c4aa17c66",
+               "size": 1700
+            }
+         },
+         "icon": {
+            "path": "mods/white_whale/media/icon.png",
+            "sha256": "978c8679d4bd51aec5382e69d8df78c2b3d06fb5dc8535ea89d0e6dfcf34dad2",
+            "size": 18786
+         },
+         "cover": {
+            "path": "mods/white_whale/media/cover.jpg",
+            "sha256": "9e38ca0ed2408ede0db223c3167150dd4ac9d8a1a08a95ba583ad189c836fc45",
+            "size": 65161
+         },
+         "gallery": [
+            {
+               "path": "mods/white_whale/media/fisher.jpg",
+               "sha256": "0bc9c0a3d0dee340ccce9aacbd1d35bb8526fb8980e7dc0b469bd2f61ac19f12",
+               "size": 96554
+            }
+         ],
+         "releases": [
+            {
+               "version": "1.0.0",
+               "date": "2027-01-01",
+               "channel": "stable",
+               "withdrawn": "",
+               "withdrawn_es": "",
+               "revoked": false,
+               "file": "white_whale.utmod",
+               "size": 1020897,
+               "sha256": "19e852d83910031274f34cb9d5abad198da3959c6e9a9f9ec6c4959d8d113ec5",
+               "content": "d55f2d92a4c671429fb2864db16e274acdfcca8a30873e1fc383a27a5662de74",
+               "unpacked": 1373132,
+               "script": {
+                  "scope": "shared",
+                  "api": "1.0.0-rc.9",
+                  "first_game": "0.2.0-alpha.49",
+                  "permissions": [
+                     "models"
+                  ],
+                  "memory": 6072824,
+                  "triangles": 11114
+               },
+               "pack": {"id":"white_whale","version":"1.0.0","api":1,"affects":["simulation","presentation"],"dependencies":{"core":"^0.1.0"},"after":[],"before":[],"conflicts":[],"overrides":[]},
+               "mod": {
+   "format": 1,
+   "name": {
+      "en": "The White Whale",
+      "es": "La ballena blanca"
+   },
+   "summary": {
+      "en": "Who cut two moons into the old oar?",
+      "es": "¿Quién talló dos lunas en el viejo remo?"
+   },
+   "description": {
+      "en": "Follow a fisher’s tale to the summer shelf. Look for an ivory back with two dark crescents and keep a record of your encounters.",
+      "es": "Sigue el relato de un pescador hasta los bajíos de verano. Busca un lomo marfil con dos medias lunas oscuras y anota los encuentros en tu diario."
+   },
+   "features": {},
+   "author": "Utmark",
+   "category": "animals",
+   "tags": [
+      "marine_fauna",
+      "cetaceans",
+      "legends"
+   ],
+   "gameVersion": ">=0.2.0",
+   "multiplayer": "required",
+   "optional": {},
+   "permissions": [],
+   "license": "CC0-1.0",
+   "links": {},
+   "icon": "media/icon.png",
+   "cover": "media/cover.jpg",
+   "gallery": [
+      "media/fisher.jpg"
+   ],
+   "changes": []
+}
+,
+               "reach": "gameplay",
+               "holds": [
+                  "records",
+                  "script"
                ]
             }
          ]
