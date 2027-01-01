@@ -2,6 +2,7 @@
 import { type Both, type Entry, type Lang, entries, find, read } from '../data.ts';
 import { handPicked, multiplier, seasonalCrop, yieldCounts } from '../plant-crop.ts';
 import { seasonalLook } from '../plant-look.ts';
+import { usedBy } from '../relations.ts';
 import { pick } from '../ui.ts';
 import { colours, fieldColour } from './field-colour.ts';
 import { browseDiet, harvestUses } from './harvest.ts';
@@ -82,11 +83,29 @@ export function plantCalendar(lang: Lang, e: Entry) {
   });
 }
 
+// Match only the requested item, never a reward or a chance find. Stock and
+// daily rotation can narrow these choices in a particular settlement.
+export function plantErrands(e: Entry, rows?: ReturnType<typeof plantYear>) {
+  if (e.kind !== 'core:flora' || !byHand(e) || secret(e)) return [];
+  const calendar = rows ?? plantYear(e);
+  return plantGoods(e).flatMap(({ item }) => secret(item) ? [] :
+    usedBy(item, 'core:errand', 'wanted').flatMap(({ from: order, count }) => {
+      if (!count || secret(order)) return [];
+      const skip = order.rec.not_in;
+      const seasons = calendar.flatMap(({ season, crop }) =>
+        (!Array.isArray(skip) || !skip.includes(season.rec.id)) && crop.some((c) => c.item === item) ? [season] : []);
+      return seasons.length ? [{ item, count, order, seasons }] : [];
+    }));
+}
+
 /** One token per season and activity. A combined filter must match the same season. */
 export function activityTags(e: Entry): string {
   const hired = (foragePriority(e) ?? 0) > 0;
-  return plantYear(e).flatMap(({ season, present, crop, bloom, ripe, colour }) =>
+  const rows = plantYear(e);
+  const errands = plantErrands(e, rows);
+  return rows.flatMap(({ season, present, crop, bloom, ripe, colour }) =>
     [present && 'present', crop.length > 0 && 'gather', hired && crop.length > 0 && 'forage',
+      errands.some(({ seasons }) => seasons.includes(season)) && 'errand',
       bloom && 'bloom', ripe && 'ripe', colour && 'colour-' + colour,
       ...new Set(harvestUses(e, crop.map(({ item }) => item)).flatMap(({ links }) => [...links.keys()]))]
       .filter(Boolean).map((activity) => season.slug + '/' + activity),

@@ -47,6 +47,7 @@ const toc = all.length > 1 ? all.map((g, i) => ({ id: `g${i}`, text: g.text })) 
             <span>{pick(lang, 'What to look for', 'Qué buscar')}</span>
             <select class="field" name="activity">
               <option value="present">{pick(lang, 'Everything present', 'Todo lo que aparece')}</option>
+              <option value="errand">{pick(lang, 'Gather for a settlement request', 'Recoger para un encargo de la aldea')}</option>
               <option value="forage">{pick(lang, 'Hired hands can gather', 'Pueden recoger los trabajadores')}</option>
               <option value="gather">{pick(lang, 'Gather by hand', 'Recoger a mano')}</option>
               <option value="bloom">{pick(lang, 'In bloom', 'En flor')}</option>

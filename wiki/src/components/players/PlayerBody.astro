@@ -5,7 +5,7 @@ import { chapterName } from '../../lib/nav.ts';
 import { making, parts, titleOf } from '../../lib/players/body.ts';
 import { browseLinks, uses } from '../../lib/players/harvest.ts';
 import { title } from '../../lib/players/words.ts';
-import { browseSeasons, foragePriority, habitat, habitatName, regionFinds, plantGoods, plantUses } from '../../lib/players/botany.ts';
+import { browseSeasons, foragePriority, habitat, habitatName, regionFinds, plantErrands, plantGoods, plantUses } from '../../lib/players/botany.ts';
 import { better, beasts, hones, makersOf, mending, seasons, ways, whence } from '../../lib/players/kin.ts';
 import { ledger, livestockOf, sheets } from '../../lib/players/ledger.ts';
 import { notes } from '../../lib/players/notes.ts';
@@ -42,6 +42,7 @@ const materials = [...new Set(how.from.flatMap((m) => amounts(m.rec.inputs).conc
 const later = (e.rec.season_yields as { count: number; item: string; season: string }[] | undefined) ?? [];
 const site = habitat(e);
 const harvest = plantUses(e);
+const requests = plantErrands(e);
 const forage = foragePriority(e);
 const plants = regionFinds(e);
 const live = beasts(e);
@@ -130,6 +131,21 @@ const bait = kept ? (kept.rec.feed as string[]).flatMap((id) => find('core:item'
             <a href={page(lang, 'players/settlements')}>{p('Check the settlement market', 'Consulta el mercado del asentamiento')}</a>{p(' for current demand and silver. Stored goods can sell outside the harvest season.',
               ' para ver la demanda y la plata disponible. Puedes vender las reservas fuera de la temporada de recolección.')}
           </p>}
+          {requests.length > 0 && <>
+            <h3 id="yard-requests">{p('Gather for a settlement', 'Recoger para la aldea')}</h3>
+            <p class="soft">{p('These seasons overlap with the harvest. Check the trading post for today’s request.',
+              'Estas temporadas coinciden con la cosecha. Consulta el encargo de hoy en el puesto de trueque.')}</p>
+            <dl class="ledger">{requests.map(({ item, count, order, seasons: when }) => <div>
+              <dt><Ref lang={lang} e={item} count={count} plain /></dt>
+              <dd>
+                {order.rec.yard === 'coast' ? p('Coastal villages', 'Aldeas costeras') :
+                  order.rec.yard === 'inland' ? p('Inland villages', 'Aldeas del interior') : p('Any village', 'Cualquier aldea')}
+                {' · '}{when.map((s) => title(lang, s)).join(' · ')}
+                <div>{p('In return', 'A cambio')}{goods(order.rec.reward).map((a) =>
+                  <> · <Ref lang={lang} e={a.i} count={a.count} plain /></>)}</div>
+              </dd>
+            </div>)}</dl>
+          </>}
           {later.map((y) => { const i = find('core:item', y.item); const s = find('core:season', y.season); return i && s && <p class="soft"><Ref lang={lang} e={s} plain />: <Ref lang={lang} e={i} count={y.count} plain /> {p('more', 'más')}.</p>; })}
           {e.rec.butcher_tag === 'knife' && <p class="soft">{p('It takes a knife in the bag to butcher it.', 'Para despiezarlo hace falta llevar un cuchillo en la bolsa.')}</p>}
         </>

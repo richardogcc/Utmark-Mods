@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import { LANGS, capture, entries, find, valueText } from '../src/lib/data.ts';
 import { browseLinks } from '../src/lib/players/harvest.ts';
-import { activityTags, browseSeasons, categories, foragePriority, fieldPicture, plantPictures, habitat, habitatKeys, habitatName, regionFinds, siteTags, suggestedRegions, plantCalendar, plantGoods, plantUses, plantYear } from '../src/lib/players/botany.ts';
+import { activityTags, browseSeasons, categories, plantErrands, foragePriority, fieldPicture, plantPictures, habitat, habitatKeys, habitatName, regionFinds, siteTags, suggestedRegions, plantCalendar, plantGoods, plantUses, plantYear } from '../src/lib/players/botany.ts';
 import { seasons } from '../src/lib/players/kin.ts';
 
 const plant = (id: string) => find('core:flora', 'core:' + id)!;
@@ -137,6 +137,31 @@ test('silver follows the ware for the harvested item, with a separate regional p
   assert.deepEqual(links.get('sell')?.map((e) => e.rec.id), ['core:region.archipelago_coast']);
   assert.doesNotMatch(activityTags(plant('fly_agaric')), /\/sell/);
   assert.equal(plantUses(berry).find(({ bonus }) => bonus)?.links.has('sell'), false);
+});
+
+test('a fresh crop can meet a yard request only during their shared seasons', () => {
+  const berry = plant('wild_strawberry');
+  const orders = plantErrands(berry);
+  assert.equal(orders.length, 1);
+  assert.ok(orders[0]);
+  assert.equal(orders[0].order.rec.yard, 'coast');
+  assert.equal(orders[0].count, 8);
+  assert.equal(orders[0].item.rec.id, 'core:wild_strawberries');
+  assert.deepEqual(orders[0].seasons.map((s) => s.slug), ['sumar']);
+  assert.deepEqual(plantErrands(plant('yarrow')).map(({ order, count, seasons }) =>
+    [order.rec.yard, count, ...seasons.map((s) => s.slug)]), [['inland', 5, 'sumar', 'haust']]);
+  assert.deepEqual(plantErrands(plant('bolete')).map(({ order, count }) => [order.rec.yard, count]), [['any', 6]]);
+  assert.deepEqual(plantErrands(plant('fly_agaric')), []);
+  assert.deepEqual(plantErrands(find('core:item', 'core:mushroom')!), []);
+  assert.doesNotMatch(activityTags(plant('pine')), /\/errand/);
+  assert.match(activityTags(berry), /sumar\/errand/);
+  assert.doesNotMatch(activityTags(berry), /haust\/errand/);
+  assert.match(activityTags(plant('stone_scatter')), /vetr\/errand/);
+  assert.doesNotMatch(activityTags(plant('bolete')), /vetr\/errand/);
+  // A mod can extend the harvest without changing the summer request.
+  const extended = { ...berry, rec: { ...berry.rec, season_times: {} } };
+  assert.match(activityTags(extended), /haust\/sell/);
+  assert.doesNotMatch(activityTags(extended), /haust\/errand/);
 });
 
 test('field photographs have public species, two sizes and captions in both languages', () => {
