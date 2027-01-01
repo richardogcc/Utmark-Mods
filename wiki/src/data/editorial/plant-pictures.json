@@ -473,5 +473,25 @@
     "day": 3,
     "en": "Small bunches of yellow spring flowers in the short grass.",
     "es": "Pequeños ramilletes de flores amarillas entre la hierba baja de primavera."
+  },
+  "core:thistle": {
+    "day": 9,
+    "en": "Tufts of purple flowers rise above toothed leaves on the meadow slope.",
+    "es": "Penachos de flores moradas sobre hojas dentadas en la ladera del prado."
+  },
+  "core:shells": {
+    "day": 9,
+    "en": "Pink and cream shells with narrow ribs spread like fans across the sand.",
+    "es": "Conchas rosas y crema con finas estrías en abanico sobre la arena."
+  },
+  "core:eider_nest": {
+    "day": 9,
+    "en": "Shallow nests with olive-coloured eggs between clumps of summer grass.",
+    "es": "Nidos poco profundos con huevos de color oliva entre la hierba de verano."
+  },
+  "core:soapstone_ledge": {
+    "day": 9,
+    "en": "Grey-green soapstone with a rounded edge beside violet flowers.",
+    "es": "Esteatita de color gris verdoso y bordes redondeados junto a flores violetas."
   }
 }
