@@ -55,7 +55,7 @@ utmark-mod inspect shelf_visitors.utmod
 
 Busca `0.2.0-alpha.51` en la salida de `inspect`. Ahora cambia solo `min_depth_mm` de 6000 a 1000 en la copia y vuelve a ejecutar `validate`. El cuerpo necesita 610 mm por encima del eje y 490 por debajo. La herramienta rechaza la especie con `adult_body does not fit at min_depth_mm`. Recupera los 6000 mm y comprueba que la validación vuelve a pasar.
 
-## Diagnóstico de población en la próxima actualización
+## Diagnóstico de población en la Alpha 54
 
 Con el archivo que acabas de crear, ejecuta estas órdenes desde su carpeta.
 
@@ -70,7 +70,7 @@ La última orden debe fallar en este ejemplo. La aleta gris tiene un cuerpo y un
 
 ## Cómo revisar un animal marino
 
-Con el próximo SDK puedes revisar un adulto o un cuerpo concreto.
+Con el SDK de la Alpha 54 puedes revisar un adulto o un cuerpo concreto.
 Elige un archivo de salida nuevo para cada vista.
 
 ```sh
@@ -95,7 +95,7 @@ y la iluminación.
 
 ## Plantillas marinas
 
-El próximo SDK ofrece tres plantillas marinas con cinco nombres. Elige un
+El SDK de la Alpha 54 ofrece tres plantillas marinas con cinco nombres. Elige un
 nombre por plantilla. `marine-group` y `cetacean` comparten la ruta 1.
 Revisa los posibles conflictos con otros mods, incluido Northern Seas.
 `marine-species` y `sea-creature` comparten la ruta 2. En `data/deep.json`,
@@ -122,7 +122,7 @@ Sustituye `content` por la carpeta de contenido del juego. Usa las carpetas
 de origen con `test` y `--beside`. Antes de compartir los paquetes, indica
 la licencia y pruébalos juntos en un mundo nuevo de prueba.
 
-## Añade una pareja de delfines con el próximo SDK
+## Añade una pareja de delfines con el SDK de la Alpha 54
 
 ```sh
 utmark-mod create soundings --template cetacean
@@ -148,7 +148,7 @@ La plantilla utiliza `soundings:marine.pair.name` en el campo `name` de `soundin
 
 La ficha usa la estampa de la especie base. Si conservas su nombre o falta la primera nota en inglés, se registra la especie base. Elige identificadores de especie sencillos, como `pair`. El diario da prioridad al identificador completo de una ficha cuando coincide con el de otra especie.
 
-## Comprueba un modelo de cetáceo con el próximo SDK
+## Comprueba un modelo de cetáceo con el SDK de la Alpha 54
 
 ```sh
 utmark-mod marine validate-model core:dolphin.adult models/dolphin.glb --json
@@ -220,7 +220,7 @@ Sustituye la primera llamada de ese cuerpo. El juego controla el tono,
 el volumen, la distancia y el momento. Otro ejemplar responde con su voz
 habitual.
 
-## Focas moteadas en la próxima actualización
+## Focas moteadas en la Alpha 54
 
 Para cambiar el pelaje de algunos animales sin alterar la población,
 deriva `soundings:grey_seal.adult` de `core:grey_seal.adult`. Asigna
@@ -270,7 +270,7 @@ En primavera cada familia tiene un 75 % de probabilidad de disponer de cinco min
 
 Desde la carpeta superior, repite los tres comandos anteriores sustituyendo `shelf_visitors` por `spring_breaches`, incluido el nombre del archivo. Comprueba que `inspect` indica `0.2.0-alpha.53`. En cooperativo, usa el mismo archivo en el servidor y en todos los clientes.
 
-## Travesías de invierno en la próxima actualización
+## Travesías de invierno en la Alpha 54
 
 Prueba la [plataforma de los delfines](/es/tools/record/?kind=core:marine_habitat&from=core:dolphin.shelf). Con la tirada de ruta en 349 y el factor invernal al 50 %, el centro del grupo queda a 250 m al sur. Al subir a 350 se pierde la ruta. El frío local afecta a las visitas y el ciclo anual mueve a los grupos admitidos. Si omites `shelf_migration_milli`, la yubarta intenta cruzar y el delfín se queda. El valor cero desactiva ambas travesías.
 
@@ -294,7 +294,7 @@ Con el valor 0, los delfines visitantes se quedan en su circuito local en invier
 
 También puedes usar `core:humpback.shelf` para las yubartas (valor predeterminado 1000). Los residentes se quedan en su zona. Los demás grupos carecen de ruta invernal. Valida, empaqueta e inspecciona la copia como antes. Incluso el valor 0 requiere `0.2.0-alpha.54`. En cooperativo, todos deben usar los mismos paquetes. Elige un identificador nuevo antes de distribuir tu propia variante.
 
-## Caza y navegación en la próxima actualización
+## Caza y navegación en la Alpha 54
 
 En un hábitat de delfines, asigna `core:fish.herring` a `school_prey`
 y 16 a `school_min_fish`. El primer delfín se acerca por un lado y los
@@ -338,7 +338,7 @@ basta para saber cuándo cambió de rumbo el animal.
 
 ## Una leyenda marina con testigos a bordo
 
-Para el próximo SDK (Lua `1.0.0-rc.10`), parte del código CC0 de `mods/kraken` en Utmark-Mods. Copia la carpeta con el nombre `squid`. Este calamar solo saldrá a la superficie donde haya al menos 18 m de profundidad.
+Para el SDK de la Alpha 54 (Lua `1.0.0-rc.10`), parte del código CC0 de `mods/kraken` en Utmark-Mods. Copia la carpeta con el nombre `squid`. Este calamar solo saldrá a la superficie donde haya al menos 18 m de profundidad.
 
 1. En `pack.json`, cambia el identificador a `squid` y la versión a `0.1.1`. Sustituye `kraken` en minúsculas por `squid` en `data/passage.json`, `scripts/main.lua` y las dos traducciones. Incluye el grupo del diario, el filtro del relato y la secuencia aleatoria. Dale nombre, descripción y autor propios en `mod.json`. Conserva `required` en `multiplayer`.
 2. En la aparición, pon `ocean_depth_m` a 18. Mantén `needs_dry` en falso. Con `clear_m` a 16, el servidor comprueba el centro, las esquinas y los puntos medios de los lados de un cuadrado de 32 m. Conserva el modelo animado y el audio para la primera prueba. Si creas tu propio modelo, coloca el origen a nivel del agua, conserva la animación `passage` y usa el prefijo `wash_` en un máximo de seis huesos que rocen la superficie.
@@ -361,6 +361,6 @@ En un mundo desechable activa **Viaje de prueba** y navega mar adentro. Deja a u
 
 ### Conserva la silueta en el horizonte
 
-Con el próximo SDK, prueba dos nodos de malla llamados `utmark_lod0` y `utmark_lod1`. Cada uno necesita una única primitiva sobre el mismo esqueleto. Conserva las puntas y la curva de cada brazo en ambos. Empieza por quitar las ventosas pequeñas en la malla lejana. Alinea origen, escala y material. Las dos mallas cuentan para los límites del modelo.
+Con el SDK de la Alpha 54, prueba dos nodos de malla llamados `utmark_lod0` y `utmark_lod1`. Cada uno necesita una única primitiva sobre el mismo esqueleto. Conserva las puntas y la curva de cada brazo en ambos. Empieza por quitar las ventosas pequeñas en la malla lejana. Alinea origen, escala y material. Las dos mallas cuentan para los límites del modelo.
 
 Acércate a la figura en barco y vuelve a alejarte. Para calcular la distancia del cambio, suma a 64 metros una cuarta parte de la diagonal de la caja en reposo y multiplica el resultado por la escala. Comprueba también la sombra. Si se dibujan las dos versiones a la vez, revisa los nombres de los nodos, el número de primitivas y la vinculación al esqueleto.

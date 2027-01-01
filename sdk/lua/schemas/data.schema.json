@@ -1846,6 +1846,12 @@
                   "maximum": 1000,
                   "description": "how many of them a settlement keeps among its houses, in a thousand"
                },
+               "village_outskirts_keep_milli": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 1000,
+                  "description": "tree retention per thousand halfway from houses to forest, after safety clearances; omit for the original linear transition"
+               },
                "yields": {
                   "type": "array",
                   "items": {
@@ -2960,6 +2966,10 @@
                   "type": "string",
                   "pattern": "^[a-z0-9_]+:[a-z0-9_.]+$",
                   "description": "reuse an open-water Core species' patrol and bodies, requires patrol_slot. The id of a core:marine_species"
+               },
+               "patrol_on_request": {
+                  "type": "boolean",
+                  "description": "only admit new homes in an area requested by the owning server script"
                },
                "patrol_slot": {
                   "type": "integer",

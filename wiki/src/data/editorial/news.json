@@ -1,6 +1,11 @@
 [
   {
     "date": "2027-01-01", "to": "tutorials/marine-records",
+    "en": { "title": "Following a pod", "text": "Alpha 54 adds marine observations and patrol requests to Lua 1.0.0-rc.10. Try a temporary family in the Control Center before testing a new habitat at sea." },
+    "es": { "title": "Tras una manada", "text": "La Alpha 54 incorpora avistamientos marinos y solicitudes de patrulla a Lua 1.0.0-rc.10. Prueba una familia temporal en el Control Center antes de salir al mar a comprobar un hábitat." }
+  },
+  {
+    "date": "2027-01-01", "to": "tutorials/marine-records",
     "en": { "title": "When humpbacks breach", "text": "In Alpha 53 you can change the season, timing and chance of a display. Try the Spring breaches example and check the minimum version of your pack." },
     "es": { "title": "Cuándo saltan las yubartas", "text": "En la Alpha 53 puedes cambiar la estación, la duración y la probabilidad de los saltos. Prueba el ejemplo Saltos de primavera y comprueba la versión mínima de tu paquete." }
   },

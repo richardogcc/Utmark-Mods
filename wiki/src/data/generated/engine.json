@@ -6510,6 +6510,14 @@
      "type": "integer"
     },
     {
+     "doc": "tree retention per thousand halfway from houses to forest, after safety clearances; omit for the original linear transition",
+     "max": 1000,
+     "min": 0,
+     "name": "village_outskirts_keep_milli",
+     "patch": "free",
+     "type": "integer"
+    },
+    {
      "default": [],
      "doc": "item ids a future gathering step gives",
      "max": 8,

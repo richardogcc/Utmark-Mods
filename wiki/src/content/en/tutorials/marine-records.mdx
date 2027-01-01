@@ -55,7 +55,7 @@ utmark-mod inspect shelf_visitors.utmod
 
 Look for `0.2.0-alpha.51` in the output of `inspect`. Now change only `min_depth_mm` from 6000 to 1000 in your copy and run `validate` again. The body needs 610 mm above its axis and 490 below. The tool rejects the species with `adult_body does not fit at min_depth_mm`. Restore the original 6000 mm and check that validation passes again.
 
-## Population checks in the next update
+## Population checks in Alpha 54
 
 From the folder containing the archive you made above, run these commands.
 
@@ -70,7 +70,7 @@ The last command should fail for this example. The grey fin has a body and a hab
 
 ## Checking a swimmer
 
-Inspect an adult or a specific body with the next SDK. Pick a fresh
+Inspect an adult or a specific body with the Alpha 54 SDK. Pick a fresh
 output name for each view.
 
 ```sh
@@ -93,7 +93,7 @@ in the game before sharing the mod.
 
 ## Marine starters
 
-The next SDK offers three marine starters under five names. Pick one
+The Alpha 54 SDK offers three marine starters under five names. Pick one
 name per starter. `marine-group` and `cetacean` share slot 1. Check other
 packs for conflicts, including Northern Seas. `marine-species` and
 `sea-creature` share slot 2. In `data/deep.json` the new species borrows
@@ -118,7 +118,7 @@ Replace `content` with your game content directory. Pass source folders
 to `test` and `--beside`. Before sharing, set a licence and check the
 packages together in a fresh test world.
 
-## Add a pair of dolphins with the next SDK
+## Add a pair of dolphins with the Alpha 54 SDK
 
 ```sh
 utmark-mod create soundings --template cetacean
@@ -143,7 +143,7 @@ The starter sets `name` on `soundings:pair` to `soundings:marine.pair.name`. Edi
 
 The page uses the parent species illustration. Keeping the parent name or omitting the first English note records the parent species. Choose simple local species IDs like `pair`. Full entry IDs take precedence when a different species has the same ID.
 
-## Check a cetacean model with the next SDK
+## Check a cetacean model with the Alpha 54 SDK
 
 ```sh
 utmark-mod marine validate-model core:dolphin.adult models/dolphin.glb --json
@@ -213,7 +213,7 @@ one second or less. The clip counts against the pack limit. It replaces
 the opening contact call for that body. The game controls pitch, volume,
 distance and timing. A neighbour answers in its usual voice.
 
-## Spotted seals in the next update
+## Spotted seals in Alpha 54
 
 Give some animals a second coat without changing their population.
 Derive `soundings:grey_seal.adult` from `core:grey_seal.adult` and set
@@ -261,7 +261,7 @@ In spring, each family has a 75% chance of getting a five-minute display window 
 
 From the parent folder, run the three commands above with `spring_breaches` in place of `shelf_visitors`, including the archive name. Check that `inspect` reports `0.2.0-alpha.53`. For a co-op outing use the same archive on the server and every client.
 
-## Winter crossings in the next update
+## Winter crossings in Alpha 54
 
 Try the [dolphin shelf](/en/tools/record/?kind=core:marine_habitat&from=core:dolphin.shelf). Set the route roll to 349 and the winter factor to 50%. The centre of the group is 250 m south. Raising the roll to 350 rules out that route. Local warmth affects visits while the annual cycle moves admitted groups. If you omit `shelf_migration_milli`, the humpback attempts the crossing and the dolphin stays. Zero disables both crossings.
 
@@ -285,7 +285,7 @@ This keeps visiting dolphins on their local circuit in winter. Try 1000 to let e
 
 You can also target `core:humpback.shelf` (default 1000). Residents stay put. Other patrols have no winter route. Validate, package and inspect the copy as above. Even setting zero requires `0.2.0-alpha.54`. Use matching packs for co-op. Choose a new pack ID before distributing your own variation.
 
-## Hunting and rowing in the next update
+## Hunting and rowing in Alpha 54
 
 A dolphin habitat can set `school_prey` to `core:fish.herring`
 and `school_min_fish` to 16. The leader approaches one edge and the
@@ -328,7 +328,7 @@ frame of spray cannot tell you when the animal changed course.
 
 ## Give a sea legend a crew of witnesses
 
-For the next SDK (Lua `1.0.0-rc.10`), start with the CC0 source in `mods/kraken` from Utmark-Mods. Copy that folder to `squid`. This squid will only surface in 18 m of water or more.
+For the Alpha 54 SDK (Lua `1.0.0-rc.10`), start with the CC0 source in `mods/kraken` from Utmark-Mods. Copy that folder to `squid`. This squid will only surface in 18 m of water or more.
 
 1. In `pack.json`, change the ID to `squid` and the version to `0.1.1`. Replace lowercase `kraken` with `squid` throughout `data/passage.json`, `scripts/main.lua` and both translation files. This includes the journal group, story filter and random stream. Give your copy its own name, description and author in `mod.json`. Keep `multiplayer` set to `required`.
 2. In the apparition, set `ocean_depth_m` to 18. Keep `needs_dry` false. With `clear_m` at 16, the host checks the centre, corners and edge midpoints of a 32 m square. Keep the existing animated model and audio for the first run. For your own model, put its origin at water level, keep the `passage` clip and name up to six joints touching the surface with the prefix `wash_`.
@@ -351,6 +351,6 @@ In a disposable world, enable **Test voyage** and take the boat offshore. Leave 
 
 ### Keep the same outline on the horizon
 
-With the upcoming SDK, try two mesh nodes called `utmark_lod0` and `utmark_lod1`. Give each a single primitive on the same skeleton. Keep the arm tips and the bend of each arm in both. Remove small suckers from the distant mesh first. Keep the origin, scale and material aligned. The loader counts both against the model limits.
+With the Alpha 54 SDK, try two mesh nodes called `utmark_lod0` and `utmark_lod1`. Give each a single primitive on the same skeleton. Keep the arm tips and the bend of each arm in both. Remove small suckers from the distant mesh first. Keep the origin, scale and material aligned. The loader counts both against the model limits.
 
 Sail towards the figure and back away. To find the switch distance, add a quarter of the rest bounding box diagonal to 64 metres and multiply the sum by the model scale. Check the shadow as well as the outline. If both versions draw together, check the exact node names, primitive counts and skin binding.
