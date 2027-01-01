@@ -32,6 +32,29 @@ to check affected species, including changes to shared bodies and habitats.
 No world is opened. Verify appearance, water clearance and behaviour in
 a separate test world. These SDK commands grant no Lua permissions.
 
+### Checking a swimmer
+
+Inspect an adult or a specific body with the next SDK. Pick a fresh
+output name for each view.
+
+```sh
+utmark-mod marine preview core:orca --game content --out cow.html
+utmark-mod marine preview core:orca.calf --game content --out calf.html
+```
+
+Open the file locally in a WebGL 2 browser. Drag or use the arrow keys
+to turn. Pause and scrub the stroke, then switch LOD without moving the
+camera. Check the flank in studio light, albedo and normal views. Vary
+depth in water mode. Enable the person and færing to check scale. Uncheck
+them to zoom in further. The rig ID identifies the underlying Core body.
+For a custom skin, use the body or species ID from the owning pack and
+supply `--mod` with that folder or archive. No script runs from the mod.
+
+Keep the HTML local. It contains a copy of the geometry, poses and maps.
+Textures use levels up to 1024 pixels per side. The waterline and lighting
+are illustrative. Check turns, clearance, actual LOD switches and lighting
+in the game before sharing the mod.
+
 ### Marine starters
 
 The next SDK offers three marine starters under five names. Pick one

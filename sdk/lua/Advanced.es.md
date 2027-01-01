@@ -33,6 +33,31 @@ afectadas, incluidos los cambios en cuerpos y hábitats compartidos.
 Estas órdenes funcionan sin abrir un mundo y no conceden permisos Lua.
 Comprueba el aspecto, la profundidad y el comportamiento en un mundo de prueba.
 
+### Cómo revisar un animal marino
+
+Con el próximo SDK puedes revisar un adulto o un cuerpo concreto.
+Elige un archivo de salida nuevo para cada vista.
+
+```sh
+utmark-mod marine preview core:orca --game content --out cow.html
+utmark-mod marine preview core:orca.calf --game content --out calf.html
+```
+
+Abre el archivo local en un navegador con WebGL 2. Arrastra o usa las
+flechas para girar. Pausa la animación, recorre el ciclo de nado y cambia
+de LOD sin mover la cámara. Revisa los flancos con luz de estudio, albedo
+y normales. Varía la profundidad en el modo agua. Activa la persona y la
+embarcación para comprobar la escala. Desactívalas para acercarte más.
+El identificador indica el cuerpo base de Core. Para ver una piel propia,
+pasa el identificador de cuerpo o especie del mod y su carpeta o archivo
+con `--mod`. El visor no ejecuta scripts del mod.
+
+Conserva el HTML en local. Contiene una copia de la geometría, las poses
+y los mapas. Las texturas llegan hasta 1024 píxeles por lado. El nivel
+del agua y la iluminación son orientativos. Antes de compartir el mod,
+comprueba en el juego los giros, el espacio libre, los cambios de LOD
+y la iluminación.
+
 ### Plantillas marinas
 
 El próximo SDK ofrece tres plantillas marinas con cinco nombres. Elige un

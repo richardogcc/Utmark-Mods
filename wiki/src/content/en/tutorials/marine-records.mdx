@@ -66,6 +66,29 @@ utmark-mod marine validate shelf_visitors.utmod
 
 The last command should fail for this example. The grey fin has a body and a habitat, but no population rule selects it. Look for `route` and `problem` in the previous answer. Compare it with `utmark-mod marine inspect core:orca` and `utmark-mod marine inspect core:grey_seal`. The orca patrol allows up to eight animals and the seal landing allows up to three. A group that fits still needs a suitable site in the world.
 
+## Checking a swimmer
+
+Inspect an adult or a specific body with the next SDK. Pick a fresh
+output name for each view.
+
+```sh
+utmark-mod marine preview core:orca --game content --out cow.html
+utmark-mod marine preview core:orca.calf --game content --out calf.html
+```
+
+Open the file locally in a WebGL 2 browser. Drag or use the arrow keys
+to turn. Pause and scrub the stroke, then switch LOD without moving the
+camera. Check the flank in studio light, albedo and normal views. Vary
+depth in water mode. Enable the person and færing to check scale. Uncheck
+them to zoom in further. The rig ID identifies the underlying Core body.
+For a custom skin, use the body or species ID from the owning pack and
+supply `--mod` with that folder or archive. No script runs from the mod.
+
+Keep the HTML local. It contains a copy of the geometry, poses and maps.
+Textures use levels up to 1024 pixels per side. The waterline and lighting
+are illustrative. Check turns, clearance, actual LOD switches and lighting
+in the game before sharing the mod.
+
 ## Marine starters
 
 The next SDK offers three marine starters under five names. Pick one

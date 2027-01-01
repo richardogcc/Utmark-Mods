@@ -66,6 +66,31 @@ utmark-mod marine validate shelf_visitors.utmod
 
 La última orden debe fallar en este ejemplo. La aleta gris tiene un cuerpo y un hábitat, pero ninguna regla de población la selecciona. Busca `route` y `problem` en la respuesta anterior. Compara el resultado con `utmark-mod marine inspect core:orca` y con `utmark-mod marine inspect core:grey_seal`. El grupo de orcas admite hasta ocho animales y el de focas hasta tres. Que un grupo quepa en su ruta no garantiza un avistamiento.
 
+## Cómo revisar un animal marino
+
+Con el próximo SDK puedes revisar un adulto o un cuerpo concreto.
+Elige un archivo de salida nuevo para cada vista.
+
+```sh
+utmark-mod marine preview core:orca --game content --out cow.html
+utmark-mod marine preview core:orca.calf --game content --out calf.html
+```
+
+Abre el archivo local en un navegador con WebGL 2. Arrastra o usa las
+flechas para girar. Pausa la animación, recorre el ciclo de nado y cambia
+de LOD sin mover la cámara. Revisa los flancos con luz de estudio, albedo
+y normales. Varía la profundidad en el modo agua. Activa la persona y la
+embarcación para comprobar la escala. Desactívalas para acercarte más.
+El identificador indica el cuerpo base de Core. Para ver una piel propia,
+pasa el identificador de cuerpo o especie del mod y su carpeta o archivo
+con `--mod`. El visor no ejecuta scripts del mod.
+
+Conserva el HTML en local. Contiene una copia de la geometría, las poses
+y los mapas. Las texturas llegan hasta 1024 píxeles por lado. El nivel
+del agua y la iluminación son orientativos. Antes de compartir el mod,
+comprueba en el juego los giros, el espacio libre, los cambios de LOD
+y la iluminación.
+
 ## Plantillas marinas
 
 El próximo SDK ofrece tres plantillas marinas con cinco nombres. Elige un
