@@ -79,3 +79,28 @@ The game with your colours. **Ctrl + Shift + U** shows the game's own look, and 
 - **Writing the name in the file.** `"name": "Birch bark"` is read as a key that does not exist. Put the words in `i18n`.
 - **Pale text on a pale HUD.** The HUD lies over snow, sea and night. Try the theme on all three.
 - **Changing everything at once.** Change six tokens, look, and go on.
+
+## A separate theme for the sky
+
+From game Alpha 61 you can customise the Sun and Moon independently of the HUD. Start a new presentation mod. Edit `night/ui/sky.json` before validating and packaging it. Use the `moon` template for a Moon-only example.
+
+```sh
+utmark-mod create night --template sky-theme
+utmark-mod validate night
+utmark-mod schema schemas
+utmark-mod package night night.utmod
+```
+
+```json
+{
+  "schema": 1,
+  "id": "night:celestial",
+  "sun": {"size_multiplier": 3},
+  "moon": {"size_multiplier": 10},
+  "red_moon": {"size_multiplier": 15}
+}
+```
+
+The editor schema is `schemas/sky.schema.json`. Use a unique ID in your own namespace. Size ranges from 0.25 to 10 for the Sun and 0.25 to 20 for either Moon. Each body also accepts `horizon_multiplier` (1–1.5), `brightness` (0.1–2) and `halo_multiplier` (0–2). The red event uses its own target size. Final radii stop at 12° for the Sun and 20° for the Moon.
+
+Install your package and enable it in a Launcher profile. The last enabled sky theme wins. Select one explicitly with `--sky-theme night:celestial`. An optional top-level `extends` names a base theme in the enabled profile. Only supplied fields replace inherited ones. Keep the file within 32 KiB and the chain within eight themes. Missing bases and cycles fall back to the original sky.

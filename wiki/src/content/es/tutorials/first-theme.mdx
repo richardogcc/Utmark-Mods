@@ -79,3 +79,28 @@ El juego con tus colores. **Ctrl + Mayús + U** muestra el aspecto del juego, y 
 - **Escribir el nombre en el archivo.** `"name": "Corteza de abedul"` se lee como una clave que no existe. Pon las palabras en `i18n`.
 - **Texto claro sobre un HUD claro.** El HUD va encima de nieve, mar y noche. Prueba el tema en los tres.
 - **Cambiarlo todo a la vez.** Cambia seis tokens, mira y sigue.
+
+## Un tema independiente para el cielo
+
+Desde la Alpha 61 puedes personalizar el Sol y la Luna independientemente del HUD. Crea un mod de presentación y edita `night/ui/sky.json` antes de validarlo y empaquetarlo. La plantilla `moon` sirve para empezar solo con la Luna.
+
+```sh
+utmark-mod create night --template sky-theme
+utmark-mod validate night
+utmark-mod schema schemas
+utmark-mod package night night.utmod
+```
+
+```json
+{
+  "schema": 1,
+  "id": "night:celestial",
+  "sun": {"size_multiplier": 3},
+  "moon": {"size_multiplier": 10},
+  "red_moon": {"size_multiplier": 15}
+}
+```
+
+El esquema para el editor es `schemas/sky.schema.json`. Usa un identificador único con el prefijo de tu mod. El tamaño admite de 0,25 a 10 para el Sol y de 0,25 a 20 para cada Luna. Cada cuerpo admite también `horizon_multiplier` (1–1,5), `brightness` (0,1–2) y `halo_multiplier` (0–2). La Luna roja tiene su propio tamaño objetivo. El radio final se limita a 12° para el Sol y 20° para la Luna.
+
+Instala el paquete y actívalo en un perfil del Launcher. Se usa el último tema celeste activo. Puedes elegir uno concreto con `--sky-theme night:celestial`. El campo opcional `extends` en la raíz indica el tema base del perfil activo. Solo se sustituyen los campos indicados. El límite es de 32 KiB por archivo y ocho temas en la cadena. Si falta la base o hay un ciclo, se recupera el cielo original.
