@@ -1,0 +1,16 @@
+{
+  "format": 1,
+  "name": {"en": "Mythic Skies", "es": "Cielos míticos"},
+  "description": {
+    "en": "Watch a giant moon rise above the fjord. The sun appears three times larger and the moon ten times larger. The world keeps its ordinary light and time.",
+    "es": "Observa cómo asoma una luna enorme sobre el fiordo. El Sol se ve tres veces más grande y la Luna diez. El mundo conserva su luz y su horario habituales."
+  },
+  "author": "Utmark",
+  "category": "visuals",
+  "multiplayer": "optional",
+  "license": "CC0-1.0",
+  "tags": ["sky", "moon", "sun", "fantasy"],
+  "cover": "media/cover.jpg",
+  "gallery": ["media/cover.jpg", "media/moon.jpg", "media/quarter.jpg", "media/sun.jpg"],
+  "gameVersion": ">=0.2.0"
+}

@@ -17,6 +17,7 @@ Each folder is a whole mod, as its author edits it. · Cada carpeta es un mod co
 | [The White Whale](white_whale/README.md) · [La ballena blanca](white_whale/README.es.md) | 1.0.0 | 0.2.0-alpha.54 | [Download · Descargar](https://github.com/richardogcc/Utmark-Mods/releases/tag/white_whale-v1.0.0) |
 | [Jörmungandr](jormungandr/README.md) · [Jörmungandr](jormungandr/README.es.md) | 1.0.0 | 0.2.0-alpha.54 | [Download · Descargar](https://github.com/richardogcc/Utmark-Mods/releases/tag/jormungandr-v1.0.0) |
 | [The Kraken](kraken/README.md) · [El Kraken](kraken/README.es.md) | 1.0.0 | 0.2.0-alpha.54 | [Download · Descargar](https://github.com/richardogcc/Utmark-Mods/releases/tag/kraken-v1.0.0) |
+| [Mythic Skies](mythic_skies/README.md) · [Cielos míticos](mythic_skies/README.es.md) | 1.0.0 | 0.2.0-alpha.61 | [Download · Descargar](https://github.com/richardogcc/Utmark-Mods/releases/tag/mythic_skies-v1.0.0) |
 
 To try a change · Para probar un cambio:
 

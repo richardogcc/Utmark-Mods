@@ -1,0 +1,7 @@
+{
+  "schema": 1,
+  "id": "mythic_skies:celestial",
+  "sun": {"size_multiplier": 3, "horizon_multiplier": 1.4, "halo_multiplier": 1.2},
+  "moon": {"size_multiplier": 10, "horizon_multiplier": 1.4, "halo_multiplier": 1.35},
+  "red_moon": {"size_multiplier": 15, "horizon_multiplier": 1.4, "halo_multiplier": 1.5}
+}
