@@ -2992,6 +2992,38 @@
                   "maximum": 1000,
                   "description": "worlds per thousand eligible for this solitary variant"
                },
+               "solitary_breach_milli": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 1000,
+                  "description": "per thousand eligible first ascents of the distinctive humpback"
+               },
+               "solitary_breach_season": {
+                  "type": "string",
+                  "pattern": "^[a-z0-9_]+:[a-z0-9_.]+$",
+                  "description": "optional season for distinctive breaches. The id of a core:season"
+               },
+               "solitary_max_rain_milli": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 1000,
+                  "description": "maximum precipitation per thousand for distinctive breaches"
+               },
+               "solitary_note": {
+                  "type": "string",
+                  "pattern": "^[a-z0-9_]+:[a-z0-9_.]+$",
+                  "description": "first observation in the solitary individual's field journal. A key of i18n/en.json"
+               },
+               "solitary_return": {
+                  "type": "string",
+                  "pattern": "^[a-z0-9_]+:[a-z0-9_.]+$",
+                  "description": "journal after a later day with this individual. A key of i18n/en.json"
+               },
+               "solitary_rumour": {
+                  "type": "string",
+                  "pattern": "^[a-z0-9_]+:[a-z0-9_.]+$",
+                  "description": "fisher reply after reporting this individual. A key of i18n/en.json"
+               },
                "min_depth_mm": {
                   "type": "integer",
                   "minimum": 100,

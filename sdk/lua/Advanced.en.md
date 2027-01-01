@@ -103,6 +103,30 @@ if dolphin then
 end
 ```
 
+### A solitary whale
+
+From Alpha 54 a shared pack can patch `core:marine_species` on
+`core:humpback` without adding another population. Keep `solitary_body`,
+`solitary_worlds_milli` and the single-adult group option. Each row
+below is a separate `set` operation on the same record.
+
+| Field | Example | Effect |
+|---|---|---|
+| `solitary_breach_milli` | 500 | Attempts per thousand first ascents of the marked adult, 0 to 1000 |
+| `solitary_breach_season` | `core:season.sumar` | Restrict attempts to one season |
+| `solitary_max_rain_milli` | 100 | Allow precipitation up to 0.1 at the home, including snow |
+| `solitary_note` | `legend:oar.note` | First journal note |
+| `solitary_return` | `legend:oar.return` | Additional text after seeing her on a later day |
+| `solitary_rumour` | `legend:oar.rumour` | Fisher reply to the coastal watch report |
+
+Both conditions require a breach rate. Without it the original one-in-16
+draw applies. Traffic, the social window, speed and swell can still
+prevent a launch. Supply the three optional translation keys in your
+own namespace in both languages. These keys leave the discovery ID intact.
+For a local coat derive `legend:humpback.white` from `core:humpback.white`
+with `coat_milli` 1000 and a validated model. Keep the two crescents so
+players who decline the model can identify the same whale.
+
 ### First marine sighting
 
 In a client script using API `1.0.0-rc.10`, request `marine.observe` to

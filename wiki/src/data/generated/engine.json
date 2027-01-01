@@ -7965,6 +7965,51 @@
      "type": "integer"
     },
     {
+     "doc": "per thousand eligible first ascents of the distinctive humpback",
+     "max": 1000,
+     "min": 0,
+     "name": "solitary_breach_milli",
+     "patch": "free",
+     "type": "integer"
+    },
+    {
+     "doc": "optional season for distinctive breaches",
+     "name": "solitary_breach_season",
+     "names": "core:season",
+     "patch": "free",
+     "ref": "core:season",
+     "type": "id"
+    },
+    {
+     "doc": "maximum precipitation per thousand for distinctive breaches",
+     "max": 1000,
+     "min": 0,
+     "name": "solitary_max_rain_milli",
+     "patch": "free",
+     "type": "integer"
+    },
+    {
+     "doc": "first observation in the solitary individual's field journal",
+     "name": "solitary_note",
+     "patch": "free",
+     "presentation": true,
+     "type": "i18n key"
+    },
+    {
+     "doc": "journal after a later day with this individual",
+     "name": "solitary_return",
+     "patch": "free",
+     "presentation": true,
+     "type": "i18n key"
+    },
+    {
+     "doc": "fisher reply after reporting this individual",
+     "name": "solitary_rumour",
+     "patch": "free",
+     "presentation": true,
+     "type": "i18n key"
+    },
+    {
      "doc": "minimum depth for regional access",
      "max": 256000,
      "min": 100,

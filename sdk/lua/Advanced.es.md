@@ -107,6 +107,32 @@ if dolphin then
 end
 ```
 
+### Una ballena solitaria
+
+Desde la Alpha 54 puedes modificar el registro `core:humpback` de
+`core:marine_species` con un paquete compartido sin crear otra población.
+Conserva `solitary_body`, `solitary_worlds_milli` y la posibilidad de un
+grupo de un adulto. Aplica una operación `set` por fila al mismo registro.
+
+| Campo | Ejemplo | Efecto |
+|---|---|---|
+| `solitary_breach_milli` | 500 | Intentos por cada mil primeros ascensos del adulto marcado, de 0 a 1000 |
+| `solitary_breach_season` | `core:season.sumar` | Limita los intentos a una estación |
+| `solitary_max_rain_milli` | 100 | Permite precipitación de hasta 0,1 en la zona de origen, incluida la nieve |
+| `solitary_note` | `legend:oar.note` | Primera anotación del diario |
+| `solitary_return` | `legend:oar.return` | Texto adicional tras volver a verla otro día |
+| `solitary_rumour` | `legend:oar.rumour` | Respuesta del pescador al informar de la vigilancia costera |
+
+Ambas condiciones requieren una probabilidad de salto. Sin ella se
+conserva la original de uno entre dieciséis. El tráfico, el horario de
+actividad, la velocidad y el oleaje pueden impedir el salto. Define las
+tres claves de texto opcionales en el espacio de nombres del mod y en
+ambos idiomas. Se conserva el identificador de descubrimiento. Para
+cambiar su aspecto local deriva `legend:humpback.white` de
+`core:humpback.white` con `coat_milli` 1000 y un modelo validado.
+Conserva las dos medias lunas para poder reconocer al mismo animal
+aunque se rechace el permiso de modelos.
+
 ### Primer avistamiento marino
 
 En un script de cliente con la API `1.0.0-rc.10`, pide `marine.observe`
