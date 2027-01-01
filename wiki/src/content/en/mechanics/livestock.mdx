@@ -15,7 +15,7 @@ An animal is kept when it has eaten enough from somebody's hand. From then on it
 
 <Flow label="From wild to kept" steps="Offer::crouched, with its food in the hand|Tame::after a few feeds it stays|Feed::by hand, grass or a chest nearby|Give::eggs, wool, milk|Breed::with a mate and enough days fed" />
 
-- Sheep graze by themselves outside winter. In winter they live on what is stored.
+- Sheep graze by themselves outside winter. In winter they eat stored feed first. In development for Alpha 55, unfed sheep and lambs share the four dawn searches with poultry. See `core:crowberry` in the `browse` field of `core:livestock.sheep`.
 - Wool asks for a tool, and milk for a vessel: the record names their **tag**, not the item, so your own shears also serve.
 - An animal left without food gives nothing and in the end goes wild again.
 

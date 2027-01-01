@@ -4,7 +4,8 @@ import { type Entry, type Lang, find } from '../../lib/data.ts';
 import { chapterName } from '../../lib/nav.ts';
 import { making, parts, titleOf } from '../../lib/players/body.ts';
 import { browseLinks, uses } from '../../lib/players/harvest.ts';
-import { foragePriority, habitat, habitatName, regionFinds, plantGoods, plantUses } from '../../lib/players/botany.ts';
+import { title } from '../../lib/players/words.ts';
+import { browseSeasons, foragePriority, habitat, habitatName, regionFinds, plantGoods, plantUses } from '../../lib/players/botany.ts';
 import { better, beasts, hones, makersOf, mending, seasons, ways, whence } from '../../lib/players/kin.ts';
 import { ledger, livestockOf, sheets } from '../../lib/players/ledger.ts';
 import { notes } from '../../lib/players/notes.ts';
@@ -136,7 +137,10 @@ const bait = kept ? (kept.rec.feed as string[]).flatMap((id) => find('core:item'
       {id === 'browse' && <>
         <p>{p('At dawn, hungry livestock without stored feed can pick nearby ripe fruit. A fence can keep them away.',
           'Al amanecer, los animales de cría con hambre y sin comida en el almacén pueden comer frutos maduros cercanos. Una cerca puede proteger la cosecha.')}</p>
-        <ul class="refs">{browseLinks(e).map((other) => <li><Ref lang={lang} e={other} small /></li>)}</ul>
+        <dl class="ledger">{browseLinks(e).map((other) => <div>
+          <dt><Ref lang={lang} e={other} small /></dt>
+          <dd>{browseSeasons(e, other).map((season) => title(lang, season)).join(' · ') || p('No matching season', 'Sin temporada compatible')}</dd>
+        </div>)}</dl>
       </>}
       {id === 'keep' && kept && (
         <>

@@ -59,7 +59,7 @@ export function harvestUses(plant: Entry, base: Entry[]) {
 }
 
 // Keep both directions in the diet order used by the game. A feed item is not a wild plant.
-const diets = new Map<Entry, Set<Entry>>();
+const diets = new Map<Entry, Map<Entry, Entry>>();
 for (const stock of entries('core:livestock')) {
   if (secret(stock) || !Array.isArray(stock.rec.browse)) continue;
   for (const id of stock.rec.browse) {
@@ -69,11 +69,12 @@ for (const stock of entries('core:livestock')) {
       const animal = find('core:fauna', stock.rec[role]);
       if (!animal || secret(animal)) continue;
       for (const [from, to] of [[plant, animal], [animal, plant]] as const) {
-        if (!diets.has(from)) diets.set(from, new Set());
-        diets.get(from)!.add(to);
+        if (!diets.has(from)) diets.set(from, new Map());
+        diets.get(from)!.set(to, stock);
       }
     }
   }
 }
 
-export const browseLinks = (e: Entry) => [...(diets.get(e) ?? [])];
+export const browseLinks = (e: Entry) => [...(diets.get(e)?.keys() ?? [])];
+export const browseDiet = (e: Entry, other: Entry) => diets.get(e)?.get(other);

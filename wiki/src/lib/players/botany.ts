@@ -4,7 +4,7 @@ import { handPicked, multiplier, seasonalCrop, yieldCounts } from '../plant-crop
 import { seasonalLook } from '../plant-look.ts';
 import { pick } from '../ui.ts';
 import { colours, fieldColour } from './field-colour.ts';
-import { harvestUses } from './harvest.ts';
+import { browseDiet, harvestUses } from './harvest.ts';
 import { secret } from './secrets.ts';
 import { sayPlain, title } from './words.ts';
 
@@ -51,6 +51,15 @@ export function plantYear(e: Entry) {
       bloom ? look?.flower_colour : adorned ? look?.fruit_colour : green ? look?.unripe_colour : undefined);
     return { season, present, crop, ripe, bloom, green, detail, colour };
   });
+}
+
+// A grazer uses pasture before it considers the farm's stores or a wild crop.
+export function browseSeasons(e: Entry, other: Entry) {
+  const diet = browseDiet(e, other);
+  if (!diet) return [];
+  const plant = e.kind === 'core:flora' ? e : other;
+  return plantYear(plant).flatMap(({ season, crop }) =>
+    crop.length && (!diet.rec.grazes || season.rec.id === 'core:season.vetr') ? [season] : []);
 }
 
 export function plantCalendar(lang: Lang, e: Entry) {

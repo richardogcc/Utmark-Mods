@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import { LANGS, capture, entries, find, valueText } from '../src/lib/data.ts';
 import { browseLinks } from '../src/lib/players/harvest.ts';
-import { activityTags, categories, foragePriority, fieldPicture, plantPictures, habitat, habitatKeys, habitatName, regionFinds, siteTags, suggestedRegions, plantCalendar, plantGoods, plantUses, plantYear } from '../src/lib/players/botany.ts';
+import { activityTags, browseSeasons, categories, foragePriority, fieldPicture, plantPictures, habitat, habitatKeys, habitatName, regionFinds, siteTags, suggestedRegions, plantCalendar, plantGoods, plantUses, plantYear } from '../src/lib/players/botany.ts';
 import { seasons } from '../src/lib/players/kin.ts';
 
 const plant = (id: string) => find('core:flora', 'core:' + id)!;
@@ -100,6 +100,17 @@ test('both ages link back to the plants they can browse, independently of feed i
   assert.deepEqual(birds.map((e) => e.rec.id), ['core:hen', 'core:chick']);
   for (const bird of birds) {
     assert.deepEqual(browseLinks(bird), [plant('wild_strawberry'), berry]);
+    assert.deepEqual(browseSeasons(bird, berry).map((s) => s.slug), ['haust', 'vetr']);
+    assert.deepEqual(browseSeasons(plant('wild_strawberry'), bird).map((s) => s.slug), ['sumar']);
+  }
+  const heath = plant('crowberry');
+  const flock = browseLinks(heath);
+  assert.deepEqual(flock.map((e) => e.rec.id), ['core:wool_sheep', 'core:lamb']);
+  for (const animal of flock) {
+    assert.deepEqual(browseLinks(animal), [heath]);
+    assert.deepEqual(browseSeasons(heath, animal).map((s) => s.slug), ['vetr']);
+    assert.deepEqual(browseSeasons(animal, heath), browseSeasons(heath, animal));
+    assert.deepEqual(browseSeasons(animal, berry), []);
   }
   assert.deepEqual(browseLinks(plant('bilberry')), []);
   assert.deepEqual(browseLinks(find('core:item', 'core:barley')!), []);

@@ -32625,6 +32625,9 @@
    },
    {
     "breed_days": 8,
+    "browse": [
+     "core:crowberry"
+    ],
     "crowd": 8,
     "feed": [
      "core:hay",
