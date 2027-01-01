@@ -1,0 +1,1 @@
+-- The local model requires consent. The world and journal use the original individual.

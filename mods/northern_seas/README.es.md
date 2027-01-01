@@ -31,3 +31,17 @@ Otro delfín puede responder con chasquidos. Si dejas desactivados los
 permisos locales del paquete, oirás las llamadas habituales del juego.
 
 El grupo ocupa la plaza 1. Actívalo por separado del ejemplo Sondeos.
+
+## Instalación y conservación de las partidas
+
+Importa el .utmod en el Launcher, selecciónalo al crear un mundo y
+revisa los permisos locales. Puedes rechazar los recursos adicionales.
+Todos los participantes necesitan la misma versión. Para jugar sin
+este mod, crea otro mundo. Antes de desinstalarlo guarda el paquete
+junto a las copias de seguridad de los mundos que lo usan. Reinstala
+ese mismo paquete antes de volver a abrirlos.
+
+Reserva memoria para los modelos de cerca y de lejos y sus texturas.
+El servidor usa el presupuesto habitual de patrullas marinas cercanas.
+Las imágenes del catálogo son capturas del juego. El código del icono
+CC0 está en `art/sea_marks.cjs` de Utmark-Mods.

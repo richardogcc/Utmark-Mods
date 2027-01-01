@@ -1,0 +1,48 @@
+{
+  "core:marine_body": [
+    {
+      "id": "white_whale:humpback.white",
+      "derive": "core:humpback.white",
+      "model": "models/marine_crescents.glb",
+      "coat_milli": 1000
+    }
+  ],
+  "patches": [
+    {
+      "target_kind": "core:marine_species",
+      "target_id": "core:humpback",
+      "operations": [
+        {
+          "op": "set",
+          "field": "solitary_breach_milli",
+          "value": 500
+        },
+        {
+          "op": "set",
+          "field": "solitary_breach_season",
+          "value": "core:season.sumar"
+        },
+        {
+          "op": "set",
+          "field": "solitary_max_rain_milli",
+          "value": 100
+        },
+        {
+          "op": "set",
+          "field": "solitary_note",
+          "value": "white_whale:oar.note"
+        },
+        {
+          "op": "set",
+          "field": "solitary_return",
+          "value": "white_whale:oar.return"
+        },
+        {
+          "op": "set",
+          "field": "solitary_rumour",
+          "value": "white_whale:oar.rumour"
+        }
+      ]
+    }
+  ]
+}

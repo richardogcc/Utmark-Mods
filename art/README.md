@@ -13,3 +13,4 @@ Cada archivo dice su orden en la segunda o tercera línea. Los `.glb` de los mod
   vieja de fresno, hecha con ruido para estos mods, no a partir de una fotografía
 - `runic_interface/plates.py`: the stone, bronze and wood of the Runic Interface, from noise. Only Python 3 · la piedra, el
   bronce y la madera de la Interfaz rúnica, a partir de ruido. Solo Python 3
+- `sea_marks.cjs`: marine catalogue icons · insignias del catálogo de fauna marina

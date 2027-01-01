@@ -22,5 +22,8 @@
   "gameVersion": ">=0.2.0",
   "multiplayer": "required",
   "permissions": [],
+  "icon": "media/icon.png",
+  "cover": "media/cover.jpg",
+  "gallery": ["media/seals.jpg", "media/herring.jpg"],
   "license": "CC0-1.0"
 }

@@ -28,3 +28,16 @@ A neighbour can answer with clicks. The game keeps its own calls if
 you leave the pack's local permissions off.
 
 The patrol takes slot 1. Enable it separately from the Soundings tutorial.
+
+## Install and keep a world playable
+
+Import the .utmod in the Launcher, select it for a new world and review
+local permissions. You can decline the extra media. Keep the same pack
+version on every peer. To try the game without it, start a separate
+world. Before uninstalling, archive the package beside backups of all
+worlds using it. Reinstall that exact package before reopening them.
+
+Allow space for the models and their textures at both detail levels.
+The host uses the usual nearby marine patrol budget. The catalogue
+images show actual gameplay. The CC0 icon source is in
+`art/sea_marks.cjs` in Utmark-Mods.

@@ -1,0 +1,29 @@
+{
+  "format": 1,
+  "name": {
+    "en": "The White Whale",
+    "es": "La ballena blanca"
+  },
+  "summary": {
+    "en": "Who cut two moons into the old oar?",
+    "es": "¿Quién talló dos lunas en el viejo remo?"
+  },
+  "description": {
+    "en": "Follow a fisher’s tale to the summer shelf. Look for an ivory back with two dark crescents and keep a record of your encounters.",
+    "es": "Sigue el relato de un pescador hasta los bajíos de verano. Busca un lomo marfil con dos medias lunas oscuras y anota los encuentros en tu diario."
+  },
+  "author": "Utmark",
+  "category": "animals",
+  "tags": [
+    "marine_fauna",
+    "cetaceans",
+    "legends"
+  ],
+  "gameVersion": ">=0.2.0",
+  "multiplayer": "required",
+  "permissions": [],
+  "icon": "media/icon.png",
+  "cover": "media/cover.jpg",
+  "gallery": ["media/fisher.jpg"],
+  "license": "CC0-1.0"
+}
