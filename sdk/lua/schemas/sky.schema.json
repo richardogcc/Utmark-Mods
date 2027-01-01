@@ -68,6 +68,10 @@
                "type": "number",
                "minimum": 0,
                "maximum": 1
+            },
+            "texture": {
+               "type": "string",
+               "pattern": "^ui/images/[a-z0-9_-]{1,64}[.]png$"
             }
          }
       },
@@ -144,6 +148,10 @@
                "type": "number",
                "minimum": 0,
                "maximum": 2
+            },
+            "texture": {
+               "type": "string",
+               "pattern": "^ui/images/[a-z0-9_-]{1,64}[.]png$"
             }
          }
       },
@@ -220,6 +228,10 @@
                "type": "number",
                "minimum": 0,
                "maximum": 2
+            },
+            "texture": {
+               "type": "string",
+               "pattern": "^ui/images/[a-z0-9_-]{1,64}[.]png$"
             }
          }
       }
