@@ -194,7 +194,9 @@ eventos locales no sirven para contar objetivos de misiones compartidas.
 
 ## Observar un grupo
 
-El próximo SDK incluye `shore_watch`. Su script de servidor busca focas grises por turnos. Con el permiso `entities`, <F n="marine.nearby" /> comprueba hasta cuatro centros de animales a 30° a cada lado de la mirada y a un máximo de 12 m. Si buceas, mira bajo la superficie. El terreno, las construcciones y la falta de datos de colisión pueden ocultar un animal. Es una estimación que no comprueba lo que se ve en pantalla con niebla u oleaje.
+El próximo SDK incluye `shore_watch`. Su script de servidor busca focas grises y animales en migración por turnos. Con el permiso `entities`, <F n="marine.nearby" /> comprueba hasta cuatro centros de animales a 30° a cada lado de la mirada y a un máximo de 12 m. Si buceas, mira bajo la superficie. El terreno, las construcciones y la falta de datos de colisión pueden ocultar un animal. Es una estimación que no comprueba lo que se ve en pantalla con niebla u oleaje.
+
+Consulta el campo opcional `activity` en la misma fila. Solo el animal que ataca puede tener el valor `"hunt"`. Un animal en plena migración puede tener el valor `"migration"`. En el resto de casos se omite el campo. El ejemplo reserva un relato para la migración y otro para las focas. Cada observador puede recibir ambos.
 
 Si dos filas comparten `group`, esos animales van juntos. El número apunta al primer miembro en esta respuesta. No lo guardes. Consulta `behavior` en cada fila para distinguir una exhibición en superficie de una inmersión. El servidor no indica la posición, un identificador permanente ni cuántos miembros quedan ocultos. El diario sigue dependiendo del avistamiento del jugador.
 

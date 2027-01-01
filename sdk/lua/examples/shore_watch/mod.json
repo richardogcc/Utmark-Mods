@@ -1,7 +1,7 @@
 {
   "format": 1,
   "name": {"en": "Shore watch", "es": "Vigía de la costa"},
-  "description": {"en": "A first encounter with a grey seal.", "es": "Un primer encuentro con una foca gris."},
+  "description": {"en": "First encounters with grey seals and seasonal travellers.", "es": "Primeros encuentros con focas grises y animales en migración."},
   "author": "Utmark", "category": "creatures", "gameVersion": ">=0.2.0",
   "multiplayer": "required", "license": "CC0-1.0"
 }

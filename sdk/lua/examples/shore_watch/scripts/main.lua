@@ -7,11 +7,17 @@ local function check()
     if #crew == 0 then return end
     turn = turn % #crew + 1
     local id = crew[turn]
-    if u.storage.get("seen", id) then return end
+    local seals = u.storage.get("seen", id)
+    local crossing = u.storage.get("crossing", id)
+    if seals and crossing then return end
     local view = u.marine.nearby(id, 12)
     if not view then return end
     for i = 1, #view do
-        if view[i].body == "core:grey_seal.adult" then
+        if not crossing and view[i].activity == "migration" then
+            if u.ui.story(id, "crossing") then u.storage.set("crossing", true, id) end
+            return
+        end
+        if not seals and view[i].body == "core:grey_seal.adult" then
             local story = "single"
             for j = 1, #view do
                 if i ~= j and view[j].group == view[i].group then story = "family" end

@@ -1,5 +1,6 @@
 {
   "core:story": [
+    {"id": "shore_watch:crossing", "title": "shore_watch:passage", "text": "shore_watch:crossing", "rune": "ᚱ", "seconds": 7},
     {"id": "shore_watch:single", "title": "shore_watch:title", "text": "shore_watch:single", "rune": "ᛚ", "seconds": 7},
     {"id": "shore_watch:family", "title": "shore_watch:title", "text": "shore_watch:family", "rune": "ᛚ", "seconds": 7}
   ]

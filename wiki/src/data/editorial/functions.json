@@ -3598,7 +3598,7 @@
  },
  "marine.nearby": {
   "en": {
-   "lead": "Read the closest swimmers in front of one active player. Up to four body centres are tested. Each result gives body, behavior and group, the first row of that family in this answer. Group indices expire with the answer.",
+   "lead": "Read the closest swimmers in front of one active player. Up to four body centres are tested. Each result gives body, behavior and group, the first row of that family in this answer. Group indices expire with the answer. Only a striking or migrating animal also has activity (hunt or migration).",
    "params": {
     "player": "Connected observer with a reported look direction.",
     "radius": "Whole metres from the eye, from 1 to 12."
@@ -3606,7 +3606,7 @@
    "none": "Nil for an absent observer. An empty list means no confirmed sighting."
   },
   "es": {
-   "lead": "Consulta los animales marinos más próximos delante de un jugador activo. Se comprueban hasta cuatro centros. Cada resultado indica body, behavior y group, la primera fila de la familia en esta respuesta. Los índices de grupo solo valen para esta consulta.",
+   "lead": "Consulta los animales marinos más próximos delante de un jugador activo. Se comprueban hasta cuatro centros. Cada resultado indica body, behavior y group, la primera fila de la familia en esta respuesta. Los índices de grupo solo valen para esta consulta. Solo el animal que ataca o está en migración incluye activity (hunt o migration).",
    "params": {
     "player": "Observador conectado que ha comunicado la dirección de la mirada.",
     "radius": "Metros enteros desde los ojos, de 1 a 12."
@@ -3617,7 +3617,7 @@
    "utmark.events.on(\"player.day\", function(e)",
    "    local view = utmark.marine.nearby(e.player, 12)",
    "    if view and view[1] then",
-   "        utmark.log.info(view[1].body .. \" \" .. view[1].behavior)",
+   "        utmark.log.info(view[1].body .. \" \" .. (view[1].activity or view[1].behavior))",
    "    end",
    "end)"
   ]

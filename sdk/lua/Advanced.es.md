@@ -247,6 +247,13 @@ por uno. Compáralo solo dentro de la misma respuesta. Puedes leer el
 estado de cada animal sin repetir la consulta. No se exponen coordenadas,
 identificadores persistentes ni el tamaño real del grupo.
 
+Una fila visible puede incluir `activity`. Solo el animal que ataca puede
+tener el valor `"hunt"`. Cada miembro en tránsito entre los extremos de
+la ruta migratoria puede tener el valor `"migration"`. En los demás
+casos se omite el campo. Un animal puede salir a respirar mientras migra.
+Un coletazo por sí solo no indica una cacería. Ningún valor confirma
+una captura ni revela animales ocultos.
+
 [Vigía de la costa](examples/shore_watch/README.md) reparte los turnos
 entre jugadores con un temporizador de servidor. El diario local sigue
 requiriendo que el jugador haga su propio avistamiento.

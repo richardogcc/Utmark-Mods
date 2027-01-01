@@ -236,6 +236,12 @@ it only within this array. Reading one row gives its state without
 another spatial query. No coordinates, persistent handles or group
 sizes are available.
 
+A visible row can also carry `activity`. The striker alone can have
+`"hunt"`. Each passing family member can have `"migration"` between
+the surveyed shelf endpoints. Otherwise the field is absent. A surfaced
+animal can be in transit. A tail slap alone does not establish a hunt.
+Neither value proves a catch or reveals an unseen animal.
+
 See [Shore watch](examples/shore_watch/README.md) for a server timer
 that shares its turns among players. A local journal entry still needs
 the player's own sighting.
