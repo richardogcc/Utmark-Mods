@@ -166,11 +166,12 @@ export function picker(input: HTMLInputElement, options: Option[], pick: (o: Opt
 }
 
 // Trial settings never reach the record form or exported JSON.
-export const previewRange = (controls: HTMLElement) => (label: string, low: number, high: number, start: number, unit: string, parent = controls) => {
+export const previewRange = (controls: HTMLElement) => (label: string, low: number, high: number, start: number, unit: string, parent = controls, step = 1) => {
   const x = el('input');
   x.type = 'range';
   x.min = String(low);
   x.max = String(high);
+  x.step = String(step);
   x.valueAsNumber = start;
   x.disabled = low === high;
   const value = el('b');

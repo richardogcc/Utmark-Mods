@@ -6501,6 +6501,18 @@
      "type": "string"
     },
     {
+     "doc": "after harvest, keep the stump, return directly at maturity, grow a shoot on the stump or a seedling beside it",
+     "name": "tree_regrowth",
+     "one_of": [
+      "none",
+      "mature",
+      "coppice",
+      "seedling"
+     ],
+     "patch": "free",
+     "type": "string"
+    },
+    {
      "default": 500,
      "doc": "how many of them a settlement keeps among its houses, in a thousand",
      "max": 1000,

@@ -47,6 +47,26 @@ cada leño = techo(300 / chop)         leños: 1, 2 o 3 según el grueso
 - Un script no puede derribar un árbol ni hacer que crezca.
 - Los efectos sobre el cuerpo comparten un descanso: un cambio por segundo y jugador.
 
+## Regeneración tras la tala
+
+En desarrollo para la Alpha 55. En un registro `core:flora` con `kind` igual a `tree`, el campo opcional `tree_regrowth` decide qué ocurre al cortar el último leño. Se aplica a las talas nuevas.
+
+| Valor | Qué ocurre |
+| --- | --- |
+| `none` | El tocón queda sin regeneración programada. |
+| `mature` | El árbol vuelve directamente con la copa adulta. |
+| `coppice` | Brota del tocón al cabo de un año. |
+| `seedling` | A los dos años nace un plantón junto al tocón si hay suelo apto. |
+
+Si omites el campo, el abedul de Core rebrota, el pino y el abeto nacen de semilla y las demás especies vuelven ya adultas. La copa puede volver al cabo de cuatro o cinco años del calendario del mundo. Si hay alguien a menos de 180 m, se aplaza la vuelta. Una obra, los cambios en el suelo o la falta de espacio en la aldea pueden impedirla.
+
+Para probar un abedul que nace de semilla, añade este parche a los datos de un paquete de simulación que dependa de `core`. Utiliza un mundo temporal.
+
+```json
+{"patches":[{"target_kind":"core:flora","target_id":"core:birch",
+  "operations":[{"op":"set","field":"tree_regrowth","value":"seedling"}]}]}
+```
+
 ## En cooperativo y en la partida guardada
 
 El corte del tocón cambia con el tiempo de juego simulado. Si aparece un rebrote, el tocón ya muestra musgo. Adelantar el calendario por sí solo no envejece un tocón sin brotes. Los extremos de los leños conservan el corte limpio.

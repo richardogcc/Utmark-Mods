@@ -5,6 +5,7 @@ import { join } from 'node:path';
 import { test } from 'node:test';
 import { check } from '../src/lib/check/index.ts';
 import { entries } from '../src/lib/data.ts';
+import { treeStage } from '../src/lib/tree-return.ts';
 import { colonyBudget } from '../src/lib/check/flora.ts';
 import { checkRecord, checkRefs } from '../src/lib/check/records.ts';
 import { Desk, type Files, type Fields } from '../src/lib/check/types.ts';
@@ -139,6 +140,32 @@ const plant = (fields: Fields) => base().set('data/flora.json', JSON.stringify({
     density_milli: 100, height_mm: 120, radius_mm: 40, materials: ['grass'], ...fields,
   }],
 }, null, 2));
+
+test('the editor compares both site clocks and preserves explicit overrides', () => {
+  const pine = { id: 'core:pine' };
+  const birch = { id: 'core:birch' };
+  assert.equal(treeStage(pine, 1, 4), 'stump');
+  assert.equal(treeStage(pine, 2, 4), 'seedling');
+  assert.equal(treeStage(pine, 3.5, 4), 'established');
+  assert.equal(treeStage(pine, 3.5, 5), 'seedling');
+  assert.equal(treeStage(birch, 1, 4), 'shoot');
+  assert.equal(treeStage(birch, 2, 4), 'sapling');
+  assert.equal(treeStage(birch, 4, 4), 'canopy');
+  assert.equal(treeStage(birch, 4, 5), 'established');
+  assert.equal(treeStage({ ...birch, tree_regrowth: 'none' }, 5, 5), 'stump');
+  assert.equal(treeStage({ ...pine, tree_regrowth: 'mature' }, 4, 5), 'stump');
+  assert.equal(treeStage({ id: 'my_mod:pine' }, 3, 5), 'stump');
+  assert.equal(treeStage({ id: 'my_mod:pine', tree_regrowth: 'coppice' }, 1, 5), 'shoot');
+});
+
+test('tree schedules and outskirts retention exclude other kinds', () => {
+  for (const tree_regrowth of ['none', 'coppice', 'seedling', 'mature']) {
+    assert.match(problems(plant({ tree_regrowth })).join(), /only trees/);
+    assert.deepEqual(problems(plant({ kind: 'tree', layer: 'large', tree_regrowth })), problems(base()));
+  }
+  assert.match(problems(plant({ village_outskirts_keep_milli: 0 })).join(), /only trees/);
+  assert.match(problems(plant({ kind: 'tree', tree_regrowth: 'instant' })).join(), /tree_regrowth/);
+});
 
 test('habitats honour omitted defaults, incomplete variants and colony hosts', () => {
   assert.deepEqual(problems(plant({ exposure_max_milli: -200, colony_near: ['tree', 'core:birch'], colony_on_host: true })), problems(base()));

@@ -47,6 +47,26 @@ each log = ceil(300 / chop)      logs: 1, 2 or 3 by thickness
 - A script cannot fell a tree nor make one grow.
 - The bodily effects share a rest: one change each second for each player.
 
+## Regrowth after harvest
+
+In development for Alpha 55. On a `core:flora` record with `kind` set to `tree`, the optional `tree_regrowth` field controls what happens when the last log is cut. It applies to new harvests.
+
+| Value | Result |
+| --- | --- |
+| `none` | The stump has no scheduled return. |
+| `mature` | The tree returns with its full canopy in one step. |
+| `coppice` | A shoot grows on the stump after one year. |
+| `seedling` | A seedling appears beside the stump after two years if there is suitable ground. |
+
+Leave the field out for the original rules. Core birch sprouts from the stump, pine and spruce grow from seed, and other trees return at maturity. A full canopy can return after four or five world calendar years. A player within 180 m delays that return. Construction, soil edits or settlement clearances can prevent it.
+
+To try birch growing from seed, put this patch in the data of a simulation pack that depends on `core`. Use a temporary world.
+
+```json
+{"patches":[{"target_kind":"core:flora","target_id":"core:birch",
+  "operations":[{"op":"set","field":"tree_regrowth","value":"seedling"}]}]}
+```
+
 ## In company and in the save
 
 The cut surface weathers with simulated play time. When a shoot appears the stump already bears moss. Skipping calendar days alone leaves a bare cut unchanged. The ends of logs stay clean.

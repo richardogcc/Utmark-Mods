@@ -29,6 +29,11 @@ export function checkFlora(kind: KindRule, rec: Fields, no: No): void {
   for (const k of ['slope', 'moisture', 'scale', 'canopy', 'exposure', 'warmth', 'damp']) pair(k + '_min_milli', k + '_max_milli');
   if (n('canopy_start_mm') > 0 && n('canopy_start_mm') >= n('height_mm'))
     no('canopy_start_mm', 'the crown must begin below height_mm', 'la copa debe empezar por debajo de height_mm');
+  if (rec.kind && rec.kind !== 'tree') {
+    for (const key of ['tree_regrowth', 'village_outskirts_keep_milli']) {
+      if (rec[key] !== undefined) no(key, 'only trees can set ' + key, 'solo los árboles admiten ' + key);
+    }
+  }
   if (rec.layer && rec.layer !== 'small') {
     if (rec.overlay === 2) no('overlay', '2 requires layer small', 'el valor 2 requiere la capa small');
     if (n('colony_per_cell_milli') > 0) no('colony_per_cell_milli', 'colonies require layer small', 'las colonias requieren la capa small');

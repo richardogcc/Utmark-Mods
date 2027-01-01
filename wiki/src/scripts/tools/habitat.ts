@@ -1,10 +1,36 @@
 import { colonyBudget, floraNumbers } from '../../lib/check/flora.ts';
 import type { Fields, KindRule, Rules } from '../../lib/check/types.ts';
 import { handPicked, seasonalCrop, yieldCounts } from '../../lib/plant-crop.ts';
+import { treeStage } from '../../lib/tree-return.ts';
 import { plantPalette } from './plant-palette.ts';
 import { plot } from './colony-plot.ts';
 import { marinePreview } from './marine.ts';
-import { el, num, say } from './kit.ts';
+import { el, num, previewOnly, previewRange, say } from './kit.ts';
+
+function regrowth(panel: HTMLElement, rec: Fields) {
+  const stages = {
+    stump: say('Stump', 'Tocón'), canopy: say('Full canopy', 'Copa adulta'),
+    shoot: say('Shoot on stump', 'Brote en el tocón'), seedling: say('Seedling beside stump', 'Plantón junto al tocón'),
+    sapling: say('Sapling', 'Árbol joven'), established: say('Established', 'Árbol arraigado'),
+  };
+  const controls = el('div', 'site-bands');
+  const elapsed = previewRange(controls)(say('Years since harvest', 'Años desde la tala'), 0, 5,
+    Number(panel.dataset.elapsed ?? 2), '', controls, 0.5);
+  const results = el('dl', 'site-seasons');
+  results.setAttribute('aria-live', 'polite');
+  previewOnly(controls, () => {
+    const years = elapsed();
+    panel.dataset.elapsed = String(years);
+    results.replaceChildren();
+    for (const due of [4, 5] as const) {
+      results.append(el('dt', '', say(due + '-year site', 'Ciclo de ' + due + ' años')),
+        el('dd', '', stages[treeStage(rec, years, due)]));
+    }
+  });
+  panel.append(el('p', 'small', el('b', '', say('After harvest', 'Tras la tala'))), controls, results,
+    el('p', 'hint', say('Earliest stages on suitable ground. Nearby players delay the full canopy.',
+      'Primeras etapas posibles en suelo apto. Si hay jugadores cerca, se retrasa la vuelta de la copa adulta.')));
+}
 
 export function habitat(panel: HTMLElement, kind: KindRule, rec: Fields, valid: boolean, rules: Rules): void {
   panel.hidden = !valid || !['core:flora', 'core:plant_look', 'core:marine_body', 'core:marine_species', 'core:marine_habitat'].includes(kind.id);
@@ -31,6 +57,7 @@ export function habitat(panel: HTMLElement, kind: KindRule, rec: Fields, valid: 
   if (rate) band(say('Tree cover', 'Cobertura de copas'), n('canopy_min_milli') / 10, n('canopy_max_milli') / 10, '%', 100);
   const alt = num(n('alt_min_cm') / 100) + '–' + num(n('alt_max_cm') / 100) + ' m';
   panel.append(title, el('p', 'small', say('Altitude ', 'Altitud '), el('b', '', alt)), rows);
+  if (rec.kind === 'tree') regrowth(panel, rec);
   const goods = yieldCounts(rec);
   if ((goods.size && handPicked(rec)) || (Array.isArray(rec.stands_in) && rec.stands_in.length)) {
     const calendar = el('dl', 'site-seasons');
