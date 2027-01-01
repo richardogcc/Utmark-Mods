@@ -45,12 +45,14 @@ export function plantYear(e: Entry) {
       const item = find('core:item', id);
       return item ? [{ item, units }] : [];
     });
+    const heath = present && r.look === 'heather' && heatherBloom.includes(id);
     const { adorned, bloom, green } = present && look
       ? seasonalLook(look, id, r.keeps_plant ? crop.length > 0 : undefined)
-      : { adorned: false, bloom: false, green: false };
+      : { adorned: false, bloom: heath, green: false };
     const ripe = adorned && crop.length > 0;
     const detail = adorned && !ripe ? String(look?.fruit) : '';
-    const colour = fieldColour(!present ? undefined : look?.habit === 'cap' ? look.leaf_colour :
+    // The procedural spikes range from mauve to rose and lilac in the game.
+    const colour = heath ? 'pink' as const : fieldColour(!present ? undefined : look?.habit === 'cap' ? look.leaf_colour :
       bloom ? look?.flower_colour : adorned ? look?.fruit_colour : green ? look?.unripe_colour : undefined);
     return { season, present, crop, ripe, bloom, green, detail, colour };
   });
@@ -116,7 +118,8 @@ export function activityTags(e: Entry): string {
 }
 
 interface Clues { regions: string[]; traits: string[] }
-const clues = read<{ habitats: Record<string, Clues> }>('generated/player.json').habitats;
+const { habitats: clues, rules: { heather_bloom: heatherBloom } } =
+  read<{ habitats: Record<string, Clues>; rules: { heather_bloom: string[] } }>('generated/player.json');
 const flora = entries('core:flora').filter((e) => !secret(e));
 export const categories = [...new Set(flora.map(fieldKind))].sort();
 export const regions = entries('core:region').filter((e) => !secret(e));

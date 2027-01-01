@@ -363,6 +363,10 @@
    400,
    700,
    1000
+  ],
+  "heather_bloom": [
+   "core:season.sumar",
+   "core:season.haust"
   ]
  },
  "texts": {

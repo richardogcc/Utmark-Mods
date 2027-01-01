@@ -81,6 +81,9 @@ test('food and harmful effects follow the item and the available season in Utmar
   assert.match(activityTags(plant('chanterelle')), /sumar\/food/);
   const heather = activityTags(plant('heather'));
   assert.match(heather, /haust\/food/);
+  assert.match(heather, /haust\/bloom/);
+  assert.match(heather, /sumar\/bloom/);
+  assert.deepEqual(plantYear(plant('heather')).map((r) => r.bloom), [false, true, true, false]);
   assert.match(heather, /vetr\/dressing/);
   assert.doesNotMatch(heather, /vetr\/food/);
   assert.deepEqual(plantUses(plant('pine')), []);
