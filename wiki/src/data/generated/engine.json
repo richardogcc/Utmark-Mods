@@ -3330,6 +3330,14 @@
    "since": "1.0.0-rc.10"
   },
   {
+   "name": "ocean.is_navigable",
+   "permission": "terrain",
+   "result": "boolean|nil",
+   "side": "S",
+   "signature": "player:integer,species:string",
+   "since": "1.0.0-rc.10"
+  },
+  {
    "name": "marine.set_behavior",
    "permission": "marine.modify_own",
    "result": "boolean",

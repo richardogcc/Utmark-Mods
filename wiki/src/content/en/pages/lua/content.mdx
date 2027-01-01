@@ -206,6 +206,17 @@ return nil. Add the signed wave displacement to the still surface for the
 current height. Flow is positive east and south in metres per second.
 A single column cannot certify a route for a hull.
 
+With the same permission, <F n="ocean.is_navigable" />
+checks whether the adult fits at any depth under the observer for one
+metre along their heading. It checks every touched column against the
+species minimum depth, still water, the bed and boat hulls. A positive
+answer says nothing about sightings, sea access or future waves.
+
+Each call spends a spatial query. The server allows one footprint across
+all packs per tick. Treat `nil` as unknown and wait for a later event.
+It also covers an unknown species, a missing heading, flight, an inactive
+observer or an incomplete check. Only `false` means blocked.
+
 ```lua
 utmark.events.on("player.day", function(e)
     local w = utmark.ocean.at(e.player)

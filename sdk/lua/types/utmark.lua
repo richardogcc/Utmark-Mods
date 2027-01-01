@@ -1117,6 +1117,14 @@ utmark.ocean = {}
 ---@param player integer
 ---@return table|nil
 function utmark.ocean.at(player) end
+
+---Can this species' adult fit at some depth for one metre ahead under this player? Uses still sea depth and hulls. One check per host tick. Nil if busy, over budget, unknown species, or no active grounded or swimming observer with a heading. Does not prove a route to open sea.
+---¿Cabe un adulto de esta especie a alguna profundidad bajo el jugador durante un metro hacia delante? Comprueba mar en calma, profundidad y cascos. Una consulta por tick del servidor. Nil si está ocupado, excede el presupuesto, falta la especie o el observador está ausente, en vuelo o sin orientación. No garantiza una salida a mar abierto.
+---S · terrain · 1.0.0-rc.10
+---@param player integer
+---@param species string
+---@return boolean|nil
+function utmark.ocean.is_navigable(player, species) end
 utmark.marine = {}
 
 ---Select natural or quiet for this pack's orca, dolphin or humpback patrol. Orca patrols also accept spyhop, tail_slap or breach. A preference for future opportunities only. Costs one action.

@@ -38,7 +38,7 @@ S runs with the world, C on each player's machine, B on both.
 | `quests` | See players' tasks and journal. | `quests.definition` S, `quests.progress` S, `quests.journal` S, `quests.rewards` S, `quests.entry` S, `quests.links` S, `quests.discoveries` S, `flora.discovered` S | 0.2.0 |
 | `storage` | Keep its own data, with a size limit. | `storage.get` B, `storage.set` B, `storage.remove` B, `storage.patch` B, `storage.keys` B | 0.1.0 |
 | `survival` | Apply and remove effects, tire players and see what they wear. | `status.apply` S, `survival.exert` S, `status.remove` S, `survival.clothing` S | 0.1.0 |
-| `terrain` | See the shape of the ground, the water and the vegetation. | `world.at` S, `ocean.at` S | 0.2.0 |
+| `terrain` | See the shape of the ground, the water and the vegetation. | `world.at` S, `ocean.at` S, `ocean.is_navigable` S | 0.2.0 |
 | `trade` | Exchange goods and money for players. | `economy.exchange` S, `inventory.swap` S | 0.1.0 |
 | `ui` | Show notices, stories and panels on screen. | `ui.notify` B, `ui.indicator` C, `ui.panel` C, `ui.clear` C, `dialogue.show` C, `players.notify` S, `ui.table` C, `ui.story` S | 0.1.0 |
 | `ui.radial` | See your radial wheels, open and close them, and add wheels of its own. | `radial.list` C, `radial.get` C, `radial.current` C, `radial.open` C, `radial.close` C, `radial.register` C, `radial.remove` C, `radial.add_entry` C, `radial.remove_entry` C | 1.0.0-rc.7 |

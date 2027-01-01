@@ -57,7 +57,7 @@ const ACTIONS = new Set(
 );
 const WRITES = new Set(['storage.set', 'storage.remove', 'storage.patch']);
 const QUERIES = new Set(
-  'world.at world.air weather.at weather.player ocean.at marine.nearby npcs.nearby settlements.nearby economy.market entities.nearby apparitions.spawn apparitions.spawn_near'.split(' '),
+  'world.at world.air weather.at weather.player ocean.at ocean.is_navigable marine.nearby npcs.nearby settlements.nearby economy.market entities.nearby apparitions.spawn apparitions.spawn_near'.split(' '),
 );
 const TIMERS = new Set(['time.after', 'time.every']);
 const SAYS = new Set(

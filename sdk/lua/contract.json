@@ -1503,6 +1503,17 @@
       "Agua en la posición horizontal del jugador. Devuelve body, marine, aboard (en una embarcación), depth_m (en calma), bed_m, still_m, surface_m, wave_m con signo y flow_x, flow_z en m/s. Nil en seco o si el jugador no está."
     ],
     [
+      "ocean.is_navigable",
+      "player:integer,species:string",
+      "boolean|nil",
+      "S",
+      "terrain",
+      "1.0.0-rc.10",
+      false,
+      "Can this species' adult fit at some depth for one metre ahead under this player? Uses still sea depth and hulls. One check per host tick. Nil if busy, over budget, unknown species, or no active grounded or swimming observer with a heading. Does not prove a route to open sea.",
+      "¿Cabe un adulto de esta especie a alguna profundidad bajo el jugador durante un metro hacia delante? Comprueba mar en calma, profundidad y cascos. Una consulta por tick del servidor. Nil si está ocupado, excede el presupuesto, falta la especie o el observador está ausente, en vuelo o sin orientación. No garantiza una salida a mar abierto."
+    ],
+    [
       "marine.set_behavior",
       "species:string,mode:string",
       "boolean",

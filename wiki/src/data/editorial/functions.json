@@ -3573,6 +3573,28 @@
    "end)"
   ]
  },
+ "ocean.is_navigable": {
+  "en": {
+   "lead": "Check one metre of sea in the observer’s direction for an adult animal at some depth. The bed, hulls and minimum depth all matter. This does not find an animal or establish a route to the open ocean.",
+   "params": {
+    "species": "Full marine species ID, including its pack prefix."
+   },
+   "none": "False means blocked. Nil means the host could not check, including a second request in one tick across all packs."
+  },
+  "es": {
+   "lead": "Comprueba si un adulto cabe a alguna profundidad durante un metro en la dirección del observador. Se tienen en cuenta fondo, cascos y profundidad mínima. La consulta no busca animales ni garantiza salida a mar abierto.",
+   "params": {
+    "species": "Identificador completo de la especie marina con el prefijo del paquete."
+   },
+   "none": "False indica un obstáculo. Nil indica que el servidor no pudo comprobarlo, incluso si otro paquete ya lo pidió en ese tick."
+  },
+  "code": [
+   "utmark.events.on(\"player.day\", function(e)",
+   "    local fits = utmark.ocean.is_navigable(e.player, \"core:humpback\")",
+   "    if fits then utmark.log.info(\"Room for a humpback\") end",
+   "end)"
+  ]
+ },
  "marine.set_behavior": {
   "en": {
    "lead": "Set this pack’s preferred surface display for future eligible outings. An accepted preference reveals nothing about nearby animals. The world still checks habitat, traffic, waves and feeding.",

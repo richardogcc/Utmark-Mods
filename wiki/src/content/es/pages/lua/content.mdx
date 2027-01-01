@@ -210,6 +210,19 @@ en calma para obtener la altura actual. La corriente se mide en metros por
 segundo con valores positivos hacia el este y el sur. Una sola columna
 no garantiza el paso de una embarcación.
 
+Con el mismo permiso, <F n="ocean.is_navigable" />
+comprueba si cabe un adulto a alguna profundidad bajo el observador
+durante un metro en la dirección de la mirada. Comprueba en cada columna
+la profundidad mínima de la especie, el agua en calma, el fondo y los
+cascos. Un resultado positivo no garantiza avistamientos, conexión a
+mar abierto ni paso con oleaje.
+
+Cada llamada consume una consulta espacial. El servidor permite una
+comprobación por tick entre todos los paquetes. Si recibes `nil`, espera
+a otro evento. También puede indicar una especie desconocida, falta de
+orientación, vuelo, un observador inactivo o una comprobación incompleta.
+Solo `false` significa que el paso está bloqueado.
+
 ```lua
 utmark.events.on("player.day", function(e)
     local w = utmark.ocean.at(e.player)

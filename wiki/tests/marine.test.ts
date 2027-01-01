@@ -93,13 +93,15 @@ test('only the server selects a patrol display and each attempt costs an action'
   assert.match(cost('es', f), /acciones en el servidor/);
 });
 
-test('crew sightings are budgeted separately from public records', () => {
-  const f = functionNamed('marine.nearby');
-  assert.equal(f.side, 'S');
-  assert.deepEqual(kindsWithFunction(f.name), ['core:marine_body']);
-  assert.match(cost('en', f), /queries about places/);
-  assert.match(cost('es', f), /consultas sobre lugares/);
-});
+for (const [name, kind] of [['marine.nearby', 'body'], ['ocean.is_navigable', 'species']]) {
+  test(name + ' spends a spatial query on the server', () => {
+    const f = functionNamed(name);
+    assert.equal(f.side, 'S');
+    assert.deepEqual(kindsWithFunction(f.name), ['core:marine_' + kind]);
+    assert.match(cost('en', f), /queries about places/);
+    assert.match(cost('es', f), /consultas sobre lugares/);
+  });
+}
 
 test('marine definitions are public, bounded and linked to their record kinds', () => {
   for (const [method, kind] of [['species', 'species'], ['get_species', 'species'], ['body', 'body'], ['habitat', 'habitat']]) {
