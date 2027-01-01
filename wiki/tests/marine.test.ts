@@ -101,7 +101,7 @@ for (const name of ['marine.set_behavior', 'marine.start_migration', 'marine.spa
   });
 }
 
-for (const [name, kind] of [['marine.nearby', 'body'], ['ocean.is_navigable', 'species']]) {
+for (const [name, kind] of [['marine.nearby', 'body'], ['ocean.is_navigable', 'species']] as const) {
   test(name + ' spends a spatial query on the server', () => {
     const f = functionNamed(name);
     assert.equal(f.side, 'S');

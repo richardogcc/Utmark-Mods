@@ -94,6 +94,7 @@ export function depthIssue(doc: RecordFile, lang: Lang) {
     });
     if (issue) return issue;
   }
+  return undefined;
 }
 
 // Controls may elide defaults, empty lists and false. Only write changes
