@@ -58,5 +58,20 @@
     "day": 9,
     "en": "Four floating leaves over shallow gravel. Veins fan out from the notch of each pad.",
     "es": "Cuatro hojas flotan sobre un fondo de grava. Los nervios se abren en abanico desde la hendidura de cada hoja."
+  },
+  "core:foxglove": {
+    "day": 9,
+    "en": "Pink bells hanging along tall stems above the meadow, with darker buds at the top.",
+    "es": "Campanas rosas que cuelgan de tallos altos sobre la pradera, con capullos más oscuros en la punta."
+  },
+  "core:ember_cap": {
+    "day": 9,
+    "en": "Small groups of orange caps with pale curled edges on bare ground beside white flowers.",
+    "es": "Grupos de sombreros anaranjados con el borde claro y ondulado junto a unas flores blancas."
+  },
+  "core:bilberry": {
+    "day": 9,
+    "en": "Small blue fruits under the leaves of a low shrub among the grasses.",
+    "es": "Pequeños frutos azules bajo las hojas de una mata baja entre la hierba."
   }
 }
