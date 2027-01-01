@@ -87,3 +87,34 @@ if it comes near.
 
 The examples are [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/). The names, texts and pictures of the game belong
 to Utmark. In full: [PROVENANCE.md](PROVENANCE.md).
+
+## Animated marine reference
+
+Choose a marine record in the editor and expand **3D swimming and skeletons**.
+The previews in `src/swimmers` are CC0 derivatives of the mod assets
+[Northern Seas](../mods/northern_seas/docs/CREDITS.md) and
+[The White Whale](../mods/white_whale/README.md). Only these four source
+GLBs are used. The dolphin has two separate fin profiles. No Core model is
+copied. Each selection requests one file under 1 MB when opened. WebGL 2
+displays the authored LOD1 geometry and base pigment in simple lighting.
+The bone overlay connects joint origins. The normal texture, weather,
+individual variation and water interaction stay in the game.
+
+Regenerate from the root of Utmark-Mods using Blender 5.2.3 if those GLBs
+change. The site builds from the checked-in files without Blender.
+
+```sh
+blender -b -t 1 --factory-startup --python-exit-code 1 --python wiki/scripts/swimmers.py
+cd wiki
+node --test tests/swimmers.test.ts
+```
+
+The internal UTS1 samples are little endian. After the four magic bytes
+come seven uint16 values for vertex and index counts, joint and frame
+counts and durations in milliseconds for swim, glide and sprint. The
+uint16 indices precede signed UV pairs scaled by 8192. Each frame has one
+signed normalized short triplet for position and another for normal per
+vertex, then two such vertices per joint for the parent link. Coordinates
+use the largest mesh dimension as one unit. The original JPEG completes
+the file. The browser interpolates between 16 poses per cycle and wraps
+to the first sample. The viewer accepts only the files bundled at build time.

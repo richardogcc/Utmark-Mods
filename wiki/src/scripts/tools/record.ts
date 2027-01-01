@@ -5,6 +5,7 @@ import { pretty } from '../../lib/pretty.ts';
 import { type Control, control, takes } from './fields.ts';
 import { address, el, lang, load, must, picker, say } from './kit.ts';
 import { habitat } from './habitat.ts';
+import { swimmers } from './swimmers.ts';
 import { binder } from './sheet.ts';
 
 interface Known {
@@ -27,6 +28,8 @@ function start(rules: Rules): void {
   const replace = field('replace');
   const panel = must('[data-habitat]');
   const state = must('[data-state]');
+  const pool = must<HTMLDetailsElement>('[data-swimmers]');
+  swimmers(pool);
   const book = binder();
   out.replaceChildren(book.at);
   const files = new Map<string, Promise<{ records: Known[] } | undefined>>();
@@ -138,6 +141,8 @@ function start(rules: Rules): void {
   async function choose(id: string, start?: string): Promise<void> {
     kind = rules.kinds.find((k) => k.id === id) ?? (rules.kinds.find((k) => k.id === 'core:item') as KindRule);
     kindBox.value = kind.id;
+    pool.hidden = !kind.id.startsWith('core:marine_');
+    if (pool.hidden) pool.open = false;
     base = undefined;
     const list = rules.ids[kind.id] ?? [];
     from.hidden = !list.length;

@@ -1,0 +1,52 @@
+---
+import type { Lang } from '../lib/data.ts';
+import { pick } from '../lib/ui.ts';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const p = (en: string, es: string) => pick(lang, en, es);
+const files = import.meta.glob<string>('../swimmers/*.bin', { query: '?url', import: 'default', eager: true });
+const choices = [
+  ['flank', 'Dolphin', 'Delfín'],
+  ['swept', 'Dolphin · swept fin', 'Delfín · aleta curvada'],
+  ['grey', 'Grey seal', 'Foca gris'],
+  ['harbour', 'Harbour seal', 'Foca común'],
+  ['crescents', 'White humpback', 'Yubarta blanca'],
+] as const;
+---
+<details data-swimmers hidden>
+  <summary>{p('3D swimming and skeletons', 'Natación y esqueletos en 3D')}</summary>
+  <p class="hint">{p('Web preview of the reduced models from Northern Seas and The White Whale (CC0). Lighting and movement are approximate. These controls leave your record unchanged.', 'Vista web de los modelos simplificados de Northern Seas y The White Whale (CC0). La luz y el movimiento son aproximados. Estos controles dejan intacto el registro.')}</p>
+  <div class="pool">
+    <canvas width="840" height="460" aria-label={p('Animated swimmer', 'Animal en movimiento')}></canvas>
+    <div>
+      <label>{p('Model', 'Modelo')}
+        <select data-animal class="field">
+          {choices.map(([id, en, es]) => <option value={files['../swimmers/' + id + '.bin']}>{p(en, es)}</option>)}
+        </select>
+      </label>
+      <label>{p('Movement', 'Movimiento')}
+        <select data-clip class="field">
+          <option>{p('Swim', 'Nado')}</option>
+          <option>{p('Glide', 'Planeo')}</option>
+          <option>{p('Sprint', 'Aceleración')}</option>
+        </select>
+      </label>
+      <label>{p('Turn', 'Giro')} <input data-yaw type="range" min="-180" max="180" value="0" /></label>
+      <label>{p('Tilt', 'Inclinación')} <input data-pitch type="range" min="-90" max="90" value="12" /></label>
+      <label>{p('Cycle', 'Ciclo')} <input data-progress type="range" min="0" max="1000" value="0" /></label>
+      <label><input data-rig type="checkbox" /> {p('Show bones', 'Mostrar huesos')}</label>
+      <button class="button" type="button" data-play disabled>{p('Play', 'Reproducir')}</button>
+      <p class="hint" role="status"></p>
+    </div>
+  </div>
+</details>
+<style>
+  details { margin-bottom: var(--s5); font: 400 1rem/1.4 var(--sans); }
+  summary { cursor: pointer; color: var(--ink-title); }
+  .pool { display: grid; grid-template-columns: minmax(0, 1fr) minmax(13rem, 27%); gap: var(--s4); align-items: center; }
+  canvas { width: 100%; height: auto; border-radius: .4rem; }
+  select { display: block; width: 100%; margin-top: var(--s1); }
+  label { display: block; margin-bottom: var(--s2); }
+  input[type='range'] { width: 100%; accent-color: var(--gold); }
+  @media (max-width: 46rem) { .pool { grid-template-columns: 1fr; } }
+</style>
