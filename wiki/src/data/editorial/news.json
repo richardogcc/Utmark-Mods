@@ -1,5 +1,10 @@
 [
   {
+    "date": "2027-01-01", "to": "mechanics/woodcutting",
+    "en": { "title": "After the last log", "text": "In Alpha 55, choose what grows back after felling. Try making a birch return from seed instead of sprouting on the stump. Launcher 1.17.1 recognises the new options." },
+    "es": { "title": "Tras cortar el último leño", "text": "En la Alpha 55 puedes elegir cómo vuelve cada especie tras la tala. Prueba a hacer que nazca un plantón de abedul junto al tocón. El Launcher 1.17.1 reconoce las nuevas opciones." }
+  },
+  {
     "date": "2027-01-01", "to": "tutorials/marine-records",
     "en": { "title": "Following a pod", "text": "Alpha 54 adds marine observations and patrol requests to Lua 1.0.0-rc.10. Try a temporary family in the Control Center before testing a new habitat at sea." },
     "es": { "title": "Tras una manada", "text": "La Alpha 54 incorpora avistamientos marinos y solicitudes de patrulla a Lua 1.0.0-rc.10. Prueba una familia temporal en el Control Center antes de salir al mar a comprobar un hábitat." }

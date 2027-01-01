@@ -1,7 +1,7 @@
 {
  "format": 1,
- "game": "0.2.0-alpha.54",
- "launcher": "1.17.0",
+ "game": "0.2.0-alpha.55",
+ "launcher": "1.17.1",
  "lua_api": "1.0.0-rc.10",
  "pack_api": 1,
  "stage": "alpha"

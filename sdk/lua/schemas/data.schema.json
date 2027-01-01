@@ -1840,6 +1840,16 @@
                   ],
                   "description": "whether it may stand in a yard; auto = only with a clear trunk"
                },
+               "tree_regrowth": {
+                  "type": "string",
+                  "enum": [
+                     "none",
+                     "mature",
+                     "coppice",
+                     "seedling"
+                  ],
+                  "description": "after harvest, keep the stump, return directly at maturity, grow a shoot on the stump or a seedling beside it"
+               },
                "village_keep_milli": {
                   "type": "integer",
                   "minimum": 0,
@@ -4070,6 +4080,30 @@
                },
                "voices": {
                   "description": "birds, gulls, crickets, owls, ravens, wind: thousandths of what they are elsewhere; howls: far wolves, thousandths a minute"
+               },
+               "yard_centre_mm": {
+                  "type": "integer",
+                  "minimum": 8000,
+                  "maximum": 14000,
+                  "description": "outer extent of the open yard centre in mm, 8000 if absent, with an irregular extra band"
+               },
+               "yard_lived_mm": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 15000,
+                  "description": "minimum tree setback from occupied footprints in mm, never reduces the building's own distance"
+               },
+               "yard_way_extra_mm": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 3000,
+                  "description": "extra clearance on each side and at each end of a settlement lane in mm"
+               },
+               "yard_fringe_milli": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 1000,
+                  "description": "extent of selective thinning towards the forest in thousandths, 1000 if absent, 0 leaves only hard clearances"
                },
                "prized": {
                   "type": "array",
