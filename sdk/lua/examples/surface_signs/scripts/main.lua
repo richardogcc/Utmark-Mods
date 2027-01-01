@@ -1,0 +1,19 @@
+local u = utmark
+
+-- A new movement replaces the caption and its pending clear.
+local timer
+local function caption(event, en, es)
+    u.events.on(event, function(e)
+        if timer then u.time.cancel(timer) end
+        u.ui.indicator(u.localization.language() == "es" and es or en)
+        timer = u.time.after(60, function()
+            timer = nil
+            u.ui.indicator("")
+        end)
+        u.log.info(event .. " " .. e.body)
+    end)
+end
+
+caption("marine.surfaced", "Surfacing", "Sale a respirar")
+caption("marine.dived", "Diving", "Se sumerge")
+caption("marine.breached", "Breach", "Salto fuera del agua")

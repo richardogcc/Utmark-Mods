@@ -42,6 +42,7 @@
 | [server_welcome](examples/server_welcome/README.md) | Server Welcome | Saludo del servidor | 0.3.0 | server |
 | [shore_watch](examples/shore_watch/README.md) | Shore watch | Vigía de la costa | 1.0.0-rc.10 | server |
 | [sound_effects](examples/sound_effects/README.md) | Wood knock | Golpe de madera | 0.3.0 | client |
+| [surface_signs](examples/surface_signs/README.md) | Surface signs | Señales en la superficie | 1.0.0-rc.10 | client |
 | [weather_events](examples/weather_events/README.md) | Storm watch | Vigía de tormentas | 0.3.0 | server |
 | [welcome_player](examples/welcome_player/README.md) | Welcome Player | Bienvenida | 0.3.0 | client |
 | [winter_appetite](examples/winter_appetite/README.md) | Winter Appetite | Hambre de invierno | 1.0.0-rc.6 | server |

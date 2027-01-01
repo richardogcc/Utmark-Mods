@@ -2588,6 +2588,54 @@
    }
   ]
  },
+ "marine.surfaced": {
+  "group": "animals",
+  "often": "sometimes",
+  "since": "1.0.0-rc.10",
+  "permission": "marine.observe",
+  "en": "The visible animal has come up for a breath. Repeated spray from that breath gives no extra notice.",
+  "es": "El animal que observas ha salido a respirar. Varias salpicaduras de la misma respiración cuentan una sola vez.",
+  "fields": [
+   {
+    "name": "body",
+    "type": "id",
+    "en": "Visible rig profile, such as core:humpback.white",
+    "es": "Perfil del modelo visible, como core:humpback.white"
+   }
+  ]
+ },
+ "marine.dived": {
+  "group": "animals",
+  "often": "sometimes",
+  "since": "1.0.0-rc.10",
+  "permission": "marine.observe",
+  "en": "The vent dipped back below the wave while part of the animal was still visible. Losing sight alone never counts as a dive.",
+  "es": "El espiráculo se ha vuelto a sumergir mientras aún se veía parte del animal. Perderlo de vista no cuenta como inmersión.",
+  "fields": [
+   {
+    "name": "body",
+    "type": "id",
+    "en": "Visible rig profile, such as core:humpback.white",
+    "es": "Perfil del modelo visible, como core:humpback.white"
+   }
+  ]
+ },
+ "marine.breached": {
+  "group": "animals",
+  "often": "sometimes",
+  "since": "1.0.0-rc.10",
+  "permission": "marine.observe",
+  "en": "The animal rose quickly enough for the centre of its body to clear the wave. A passing crest alone cannot trigger this.",
+  "es": "El animal se ha elevado con rapidez hasta sacar el centro del cuerpo del agua. El paso de una ola por sí solo no activa este aviso.",
+  "fields": [
+   {
+    "name": "body",
+    "type": "id",
+    "en": "Visible rig profile, such as core:humpback.white",
+    "es": "Perfil del modelo visible, como core:humpback.white"
+   }
+  ]
+ },
  "marine.discovered": {
   "group": "animals",
   "often": "sometimes",

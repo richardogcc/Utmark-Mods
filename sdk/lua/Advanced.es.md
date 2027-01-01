@@ -163,6 +163,22 @@ utmark.events.on("marine.discovered", function(e)
 end)
 ```
 
+### Señales en la superficie
+
+Los scripts de cliente con `marine.observe` pueden escuchar otros tres
+eventos. `marine.surfaced` indica una respiración visible, `marine.dived`
+que el espiráculo se ha vuelto a sumergir mientras aún se ve parte del
+animal y `marine.breached` que el centro del cuerpo ha salido del agua
+a gran velocidad. Solo reciben `body`, el perfil del modelo visible.
+El diario tiene sus propios identificadores. Una población personalizada
+puede compartir modelo con otra especie.
+
+Centra la vista en la aleta o el espiráculo. Puedes perderte el movimiento
+entre observaciones, a distancia o en los menús. Los eventos son locales y
+no se repiten al cargar. Úsalos para avisos y evita contar objetivos de
+misiones compartidas con ellos. El ejemplo [Señales en la superficie](examples/surface_signs/README.md)
+sustituye el aviso anterior y cancela su temporizador en cada movimiento.
+
 ### Consulta lo que ve un tripulante
 
 En el servidor con `entities` y la API `1.0.0-rc.10`, llama a

@@ -157,6 +157,22 @@ utmark.events.on("marine.discovered", function(e)
 end)
 ```
 
+### Surface signs
+
+Client scripts with `marine.observe` can listen for three more events.
+`marine.surfaced` follows a visible breath, `marine.dived` the vent
+dipping back into the water with a landmark still visible, and
+`marine.breached` the centre rising clear of the wave at speed.
+Each sends only `body`, the displayed rig profile. The field journal
+uses its own entry IDs. A custom patrol can share a rig with another
+species.
+
+Watch the fin or blowhole near the centre of your view. These local
+cues can be missed between samples, at a distance or in menus. They
+never replay on load. Use them for captions, never for a shared quest
+counter. [Surface signs](examples/surface_signs/README.md) replaces
+its previous caption and cancels the old timer on a new movement.
+
 ### Read a crew member's view
 
 On the server with `entities` and API `1.0.0-rc.10`, call

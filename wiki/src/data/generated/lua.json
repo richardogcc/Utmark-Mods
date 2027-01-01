@@ -2246,8 +2246,8 @@
   },
   {
    "id": "marine.observe",
-   "en": "Read your local marine journal and receive a notice for each new entry.",
-   "es": "Consultar tus avistamientos marinos en el diario local y recibir un aviso por cada ficha nueva."
+   "en": "Read your local marine journal and receive notices of new entries and visible cetacean movements.",
+   "es": "Consultar tu diario marino local y recibir avisos de fichas nuevas y movimientos visibles de cetáceos."
   },
   {
    "id": "messaging",

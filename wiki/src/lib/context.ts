@@ -59,6 +59,7 @@ const E: Record<string, string[]> = {
   build_category: ['core:build.placed'],
   flora: ['core:flora.gathered', 'flora.regrown', 'core:flora.struck', 'gather.before_bonus', 'gather.reward', 'core:pile.taken'],
   marine_species: ['marine.discovered'],
+  marine_body: ['marine.surfaced', 'marine.dived', 'marine.breached'],
   fauna: ['core:fauna.spawned', 'core:fauna.bit', 'core:fauna.butchered', 'core:combat.struck'],
   livestock: ['core:livestock.tended'],
   fish: ['core:fish.bite', 'core:fish.caught', 'core:fish.lost', 'core:fish.speared'],

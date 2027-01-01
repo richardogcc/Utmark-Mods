@@ -159,6 +159,15 @@ utmark.events.on("marine.discovered", function(e)
 end)
 ```
 
+## Señales en la superficie
+
+Desde la barca, centra la vista en la aleta dorsal o el espiráculo. Con
+`marine.observe`, el ejemplo de cliente `surface_signs` avisa al ver una
+respiración (`marine.surfaced`), la inmersión del espiráculo (`marine.dived`)
+o un salto (`marine.breached`). Cada evento solo envía `body`, el perfil
+del modelo visible. Un giro o una ola pueden ocultar el movimiento. Estos
+eventos locales no sirven para contar objetivos de misiones compartidas.
+
 ## Observar un grupo
 
 El próximo SDK incluye `shore_watch`. Su script de servidor busca focas grises por turnos. Con el permiso `entities`, <F n="marine.nearby" /> comprueba hasta cuatro centros de animales a 30° a cada lado de la mirada y a un máximo de 12 m. Si buceas, mira bajo la superficie. El terreno, las construcciones y la falta de datos de colisión pueden ocultar un animal. Es una estimación que no comprueba lo que se ve en pantalla con niebla u oleaje.

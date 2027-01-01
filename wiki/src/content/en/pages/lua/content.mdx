@@ -158,6 +158,15 @@ utmark.events.on("marine.discovered", function(e)
 end)
 ```
 
+## Surface signs
+
+From a boat, keep the dorsal fin or blowhole centred. With `marine.observe`,
+the client example `surface_signs` captions a breath (`marine.surfaced`),
+the blowhole dipping under a wave (`marine.dived`) or the body jumping clear
+(`marine.breached`). Each event sends just `body`, the visible rig profile.
+A turn or a wave can hide a movement. These local events cannot count
+shared quest progress.
+
 ## Watching a group
 
 The next SDK includes `shore_watch`. Its server script takes turns looking for grey seals. With the `entities` permission, <F n="marine.nearby" /> checks up to four animal centres in a 30° half-angle, within 12 m. A diver looks below the surface. Ground, buildings and missing collision data can hide an animal. This estimate cannot see what a particular screen shows through mist or waves.

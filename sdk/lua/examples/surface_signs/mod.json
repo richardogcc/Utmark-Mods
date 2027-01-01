@@ -1,0 +1,7 @@
+{
+  "format": 1,
+  "name": {"en": "Surface signs", "es": "Señales en la superficie"},
+  "summary": {"en": "Brief captions for cetacean movements you see.", "es": "Avisos breves sobre los movimientos de los cetáceos que observas."},
+  "author": "Utmark", "category": "interface", "gameVersion": ">=0.2.0",
+  "multiplayer": "optional", "license": "CC0-1.0"
+}

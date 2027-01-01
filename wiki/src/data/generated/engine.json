@@ -2279,6 +2279,18 @@
    "side": "client"
   },
   {
+   "name": "marine.surfaced",
+   "side": "client"
+  },
+  {
+   "name": "marine.dived",
+   "side": "client"
+  },
+  {
+   "name": "marine.breached",
+   "side": "client"
+  },
+  {
    "name": "ui.screen_opened",
    "side": "client"
   },
