@@ -111,9 +111,25 @@ test('garden inputs remain chance finds and do not inflate the crop', () => {
   assert.equal(plantUses(plant('chanterelle')).length, 1);
 });
 
+test('garden inputs only count for cultivation when the wild crop itself can be grown', () => {
+  const berry = activityTags(plant('wild_strawberry'));
+  assert.match(berry, /sumar\/cultivate/);
+  assert.doesNotMatch(berry, /var\/cultivate|haust\/cultivate|vetr\/cultivate/);
+  assert.match(activityTags(plant('flax')), /sumar\/cultivate/);
+  for (const id of ['fern', 'heather', 'grass_tussock']) {
+    const tags = activityTags(plant(id));
+    assert.match(tags, /\/garden/);
+    assert.doesNotMatch(tags, /\/cultivate/);
+  }
+});
+
 test('flora categories are localised even without a habitat clue', () => {
   for (const key of categories) {
     for (const lang of LANGS) assert.ok(valueText[key]?.[lang]);
+  }
+  for (const id of ['bilberry', 'dwarf_willow']) {
+    assert.equal(plant(id).rec.kind, 'ground');
+    assert.match(siteTags(plant(id))!, /kind\/shrub/);
   }
   assert.ok(siteTags(plant('pine'))?.split(' ').includes('kind/tree'));
   assert.ok(siteTags(plant('boulder'))?.split(' ').includes('kind/rock'));

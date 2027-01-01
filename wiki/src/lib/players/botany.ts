@@ -5,7 +5,7 @@ import { seasonalLook } from '../plant-look.ts';
 import { usedBy } from '../relations.ts';
 import { pick } from '../ui.ts';
 import { colours, fieldColour } from './field-colour.ts';
-import { browseDiet, browseLinks, harvestUses } from './harvest.ts';
+import { browseDiet, browseLinks, harvestActivities, harvestUses } from './harvest.ts';
 import { bedScenery, fieldKind } from './plant-kind.ts';
 import { secret } from './secrets.ts';
 import { sayPlain, title } from './words.ts';
@@ -110,7 +110,7 @@ export function activityTags(e: Entry): string {
     [present && 'present', crop.length > 0 && 'gather', hired && crop.length > 0 && 'forage',
       errands.some(({ seasons }) => seasons.includes(season)) && 'errand',
       browse.includes(season) && 'browse', bloom && 'bloom', ripe && 'ripe', colour && 'colour-' + colour,
-      ...new Set(harvestUses(e, crop.map(({ item }) => item)).flatMap(({ links }) => [...links.keys()]))]
+      ...harvestActivities(e, crop.map(({ item }) => item))]
       .filter(Boolean).map((activity) => season.slug + '/' + activity),
   ).join(' ');
 }

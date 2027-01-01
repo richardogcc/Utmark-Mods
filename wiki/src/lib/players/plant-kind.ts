@@ -18,5 +18,7 @@ export function fieldKind(e: Entry): string {
   if (bedScenery(e)) return 'submerged';
   if (Number(r.shore_wetness_min) > 0) return 'waterside';
   if (habit === 'litter') return 'litter';
+  // Match the journal's bush shape even for low plants in the ground layer.
+  if (habit === 'bush' || habit === 'cane') return 'shrub';
   return 'ground';
 }

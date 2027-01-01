@@ -119,6 +119,7 @@ export const GUIDE = {
   ],
   world: [
     ['players/exploration', 'Exploring', 'Exploración'],
+    ['players/nature', 'Nature and biodiversity', 'Naturaleza y biodiversidad'],
     ['players/settlements', 'Settlements and trade', 'Asentamientos y comercio'],
     ['players/hired-hands', 'Hired hands', 'Jornaleros'],
     ['players/automation', 'Standing work', 'Trabajo que se repite'],

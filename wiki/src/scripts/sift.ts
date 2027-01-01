@@ -41,12 +41,24 @@ for (const box of document.querySelectorAll<HTMLElement>('[data-sift]')) {
     if (none) none.hidden = shown > 0;
   }
   input?.addEventListener('input', filter);
-  season?.addEventListener('change', filter);
-  view?.addEventListener('change', filter);
+  // Field routes link to the same shelf in both languages. Keep free text local.
+  const choices = [...sites, season, activity, colour, view].filter((s): s is HTMLSelectElement => !!s);
+  const query = new URLSearchParams(location.search);
+  for (const s of choices) {
+    const value = query.get(s.name);
+    if (value && [...s.options].some(o => o.value === value)) s.value = value;
+    s.addEventListener('change', () => {
+      const url = new URL(location.href);
+      for (const option of choices) {
+        if (option.selectedIndex > 0) url.searchParams.set(option.name, option.value);
+        else url.searchParams.delete(option.name);
+      }
+      filter();
+      history.replaceState(history.state, '', url);
+    });
+  }
   window.addEventListener('pageshow', filter);
-  for (const site of sites) site.addEventListener('change', filter);
-  colour?.addEventListener('change', filter);
-  activity?.addEventListener('change', filter);
+  if (choices.length) filter();
   box.querySelector('form')?.addEventListener('submit', (e) => e.preventDefault());
 }
 

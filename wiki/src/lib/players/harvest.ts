@@ -66,6 +66,18 @@ export function harvestUses(plant: Entry, base: Entry[]) {
   })).filter(({ links }) => links.size > 0);
 }
 
+// Match a garden's main product to a normal yield in this season. A seed
+// returned for replanting or an unrelated crop (onion seed on ferns) is not enough.
+export function harvestActivities(plant: Entry, base: Entry[]) {
+  const rows = harvestUses(plant, base);
+  const tags = new Set<string>(rows.flatMap(({ links }) => [...links.keys()]));
+  if (rows.some(({ links }) => links.get('garden')?.some(({ rec }) => {
+    const product = amounts(rec.outputs)[0]?.item;
+    return base.some(item => item.rec.id === product && !secret(item));
+  }))) tags.add('cultivate');
+  return tags;
+}
+
 // Keep both directions in the diet order used by the game. A feed item is not a wild plant.
 const diets = new Map<Entry, Map<Entry, Entry>>();
 for (const stock of entries('core:livestock')) {

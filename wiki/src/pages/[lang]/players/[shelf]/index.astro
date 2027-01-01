@@ -32,6 +32,7 @@ const toc = all.length > 1 ? all.map((g, i) => ({ id: `g${i}`, text: g.text })) 
 <Base lang={lang} path={`players/${shelf}`} title={catalogueName(lang, shelf)} text={shelfText(lang, shelf)} crumbs={[{ href: page(lang, 'players'), text: pick(lang, 'Player guide', 'Guía del jugador') }]} toc={toc}>
   <h1>{catalogueName(lang, shelf)}</h1>
   <p class="lead">{shelfText(lang, shelf)}</p>
+  {plants && <p><a href={page(lang, 'players/nature')}>{pick(lang, 'Where to look in each season', 'Dónde buscar en cada estación')}</a></p>}
   <div data-sift>
     {!told && (
       <form class="sift" role="search">
@@ -54,6 +55,7 @@ const toc = all.length > 1 ? all.map((g, i) => ({ id: `g${i}`, text: g.text })) 
               <option value="gather">{pick(lang, 'Gather by hand', 'Recoger a mano')}</option>
               <option value="bloom">{pick(lang, 'In bloom', 'En flor')}</option>
               <option value="ripe">{pick(lang, 'Ripe fruit to pick', 'Fruto para recoger')}</option>
+              <option value="cultivate">{pick(lang, 'Grow the same harvest in a garden', 'Cultivar la misma cosecha en el huerto')}</option>
               {Object.entries(uses).map(([key, names]) => <option value={key}>{names[lang]}</option>)}
             </select>
           </label>

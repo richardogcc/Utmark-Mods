@@ -22,6 +22,7 @@ export const CHAPTERS = [
   ['farming', 'farming', 'agricultura-y-ganaderia'],
   ['cooking', 'cooking', 'cocina'],
   ['exploration', 'exploration', 'exploracion'],
+  ['nature', 'nature-and-biodiversity', 'naturaleza-y-biodiversidad'],
   ['weather', 'weather-and-seasons', 'clima-y-estaciones'],
   ['combat', 'combat', 'combate'],
   ['settlements', 'settlements', 'asentamientos'],
