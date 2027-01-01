@@ -38,5 +38,25 @@
     "day": 9,
     "en": "Flat clusters of white flowers on thin stems rise through the grass in front of a fallen branch.",
     "es": "Las flores blancas se agrupan en ramilletes planos sobre tallos finos, entre la hierba y una rama caída."
+  },
+  "core:bank_moss": {
+    "day": 9,
+    "en": "Two low cushions of green moss spread over the gravel beside white flowers and fern fronds.",
+    "es": "Dos cojines de musgo verde se extienden entre los guijarros, junto a unas flores blancas y un helecho."
+  },
+  "core:cattail": {
+    "day": 9,
+    "en": "Brown cylindrical spikes stand above long upright blades on the sandy edge of the lake.",
+    "es": "Las espigas cilíndricas de color marrón sobresalen entre las hojas largas y rectas en la orilla arenosa del lago."
+  },
+  "core:common_reed": {
+    "day": 9,
+    "en": "Loose copper-coloured plumes branch above tall reeds rooted in the gravel.",
+    "es": "Los penachos cobrizos se ramifican sobre los tallos altos del carrizo que crece entre la grava."
+  },
+  "core:water_lily": {
+    "day": 9,
+    "en": "Four floating leaves over shallow gravel. Veins fan out from the notch of each pad.",
+    "es": "Cuatro hojas flotan sobre un fondo de grava. Los nervios se abren en abanico desde la hendidura de cada hoja."
   }
 }

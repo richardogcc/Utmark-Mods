@@ -70,6 +70,8 @@ utmark-mod flora inspect coastal_herbs:pale_funnel --mod coastal_herbs
 
 The colony still needs birch or spruce within 3.2 m. Check `colony_near`, `colony_near_mm`, `canopy_min_milli` and `damp_min_milli` before increasing density again. The new peaks are 5 candidates at default density and 10 at maximum density. A 16 × 16 m cell shares 96 colony slots among species. Actual numbers depend on the site.
 
+In the development build after Alpha 55, the herbarium reads `colony_near` when you study a species. An ID such as `core:birch` links to the birch entry if the player has discovered it. The selectors `tree`, `shrub`, `rock` and `driftwood` provide general clues. No Lua handler is needed.
+
 ## Narrow the strip of reeds
 
 In the species in `data/copper_rush.json`, lower `colony_size_max` from 7 to 5 to make smaller groups. Keep `shore_wetness_min` at 3. This bulrush roots in wet ground and gives fibre. A floating decorative pad cannot supply a harvest. Check a wet bank and a dry slope in a fresh world.

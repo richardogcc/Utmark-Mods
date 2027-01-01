@@ -70,6 +70,8 @@ utmark-mod flora inspect coastal_herbs:pale_funnel --mod coastal_herbs
 
 La colonia sigue necesitando un abedul o un abeto a menos de 3,2 m. Revisa `colony_near`, `colony_near_mm`, `canopy_min_milli` y `damp_min_milli` antes de aumentar de nuevo la densidad. Los nuevos máximos son 5 candidatos con densidad normal y 10 con la máxima. Cada celda de 16 × 16 m reparte 96 plazas de colonia entre todas las especies. La cifra real depende del lugar.
 
+En la versión de desarrollo posterior a la Alpha 55, el herbario usa `colony_near` al estudiar la especie. Un identificador como `core:birch` permite abrir la ficha del abedul si el jugador ya lo ha descubierto. `tree`, `shrub`, `rock` y `driftwood` se muestran como pistas generales. No hace falta programar el enlace en Lua.
+
 ## Reduce los grupos de espadañas
 
 En la especie de `data/copper_rush.json`, baja `colony_size_max` de 7 a 5 para formar grupos más pequeños. Deja `shore_wetness_min` en 3. Esta espadaña arraiga en tierra húmeda y da fibra. Una planta flotante decorativa no admite cosecha. Comprueba una orilla húmeda y una ladera seca en un mundo nuevo.
