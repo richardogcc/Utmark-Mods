@@ -18,5 +18,20 @@
     "day": 9,
     "en": "A cluster of round pink flower heads rises above the blades of grass.",
     "es": "Un grupo de cabezuelas rosadas y redondas sobresale entre las briznas de hierba."
+  },
+  "core:oxeye_daisy": {
+    "day": 9,
+    "en": "White rays surround yellow centres among ferns and tall grass in a shaded clearing.",
+    "es": "Las margaritas destacan por sus pétalos blancos y el centro amarillo entre los helechos y la hierba alta de un claro en sombra."
+  },
+  "core:bolete": {
+    "day": 15,
+    "en": "Three rounded brown caps grow close together among fern fronds and dry grass.",
+    "es": "Tres sombreros pardos y redondeados crecen juntos entre helechos y hierba seca."
+  },
+  "core:wild_rose": {
+    "day": 9,
+    "en": "Pale pink flowers with yellow centres open on long arching stems at the edge of a wood.",
+    "es": "Flores de color rosa pálido con el centro amarillo sobre tallos largos y arqueados en la linde del bosque."
   }
 }
