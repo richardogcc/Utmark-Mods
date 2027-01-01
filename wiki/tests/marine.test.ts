@@ -7,7 +7,7 @@ import { seaPlates } from '../src/lib/players/side-by-side.ts';
 import { urlFrom } from '../src/lib/players/links.ts';
 import { entryUrl, page } from '../src/lib/routes.ts';
 import { cost, functionNamed, kindsWithFunction, moment } from '../src/lib/luaapi.ts';
-import { checkSpecies, familyMember, visitBands } from '../src/lib/check/marine.ts';
+import { checkSpecies, familyMember, shelfPass, visitBands } from '../src/lib/check/marine.ts';
 import { web } from '../src/lib/web.ts';
 
 test('family rolls select the rig and keep a calf next to its mother', () => {
@@ -35,6 +35,22 @@ test('changing a female into a juvenile also removes the following calf', () => 
   assert.equal(next(60).body, 'core:orca.calf');
   assert.equal(next(26).body, 'core:orca.female');
   assert.equal(next(12).body, 'core:orca.female');
+});
+
+test('a shelf route has independent profiles, strict rolls and two resting endpoints', () => {
+  const dolphins = find('core:marine_habitat', 'core:dolphin.shelf');
+  const whales = find('core:marine_habitat', 'core:humpback.shelf');
+  assert.ok(dolphins && whales);
+  const passage = (roll: number, cold: number) => shelfPass(dolphins.rec, 'dolphin', roll, cold);
+  assert.deepEqual(passage(349, 500), { share: 350, eligible: true, south: 250, moving: true });
+  assert.equal(passage(350, 500).eligible, false);
+  assert.equal(passage(1, 0).moving, false);
+  assert.equal(passage(1, 1000).south, 500);
+  assert.equal(passage(1, 1000).moving, false);
+  assert.equal(shelfPass(whales.rec, 'humpback', 999, 1).south, 0.5);
+  assert.equal(shelfPass(whales.rec, 'dolphin', 0, 500).eligible, false);
+  assert.equal(shelfPass({ ...whales.rec, shelf_migration_milli: 0 }, 'humpback', 0, 500).eligible, false);
+  assert.equal(shelfPass({ ...dolphins.rec, resident_every: 1 }, 'dolphin', 0, 500).eligible, false);
 });
 
 test('one visitor roll uses integer climate interpolation and saturates at a thousand', () => {

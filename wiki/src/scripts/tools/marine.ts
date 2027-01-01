@@ -1,5 +1,5 @@
 import type { Fields } from '../../lib/check/types.ts';
-import { familyMember, visitBands } from '../../lib/check/marine.ts';
+import { familyMember, shelfPass, visitBands } from '../../lib/check/marine.ts';
 import { el, num, say } from './kit.ts';
 
 // This fieldset lives in the record form. Keep preview inputs out of the editor and its exported JSON.
@@ -24,12 +24,14 @@ export function marinePreview(panel: HTMLElement, kind: string, r: Fields): void
     parent.append(el('label', '', label, value, x));
     return () => x.valueAsNumber;
   };
-  function present(title: string, explain: string, read: () => string): void {
-    const update = () => { result.textContent = read(); };
-    controls.addEventListener('input', (e) => { e.stopPropagation(); update(); });
-    controls.addEventListener('change', (e) => e.stopPropagation());
-    panel.append(el('legend', '', title), controls, result, el('p', 'hint', explain));
+  function previewOnly(group: HTMLElement, update: () => void): void {
+    group.addEventListener('input', e => { e.stopPropagation(); update(); });
+    group.addEventListener('change', e => e.stopPropagation());
     update();
+  }
+  function present(title: string, explain: string, read: () => string): void {
+    panel.append(el('legend', '', title), controls, result, el('p', 'hint', explain));
+    previewOnly(controls, () => { result.textContent = read(); });
   }
   if (kind === 'core:marine_body') {
     // CharacterConfig::height (ADR 0156) and BoatSpec::length_m in boat_motion.cpp.
@@ -64,12 +66,46 @@ export function marinePreview(panel: HTMLElement, kind: string, r: Fields): void
       resident + say(' Both thresholds use the same roll. The route still needs open water and enough depth.',
         ' Ambos umbrales usan la misma tirada. La ruta aún necesita mar abierto y profundidad suficiente.'), () => {
         const { regular, withSchool } = visitBands(r, warmth() * 10);
-        const outcome = roll() < regular ? say('Visits with or without a school.', 'Visita con o sin banco de peces.')
+        const outcome = roll() < regular ? say('Passes the visitor roll without a school.', 'Supera la tirada de visita sin banco de peces.')
           : roll() < withSchool ? say('Only visits with a seasonal school.', 'Solo hay visita con un banco estacional.')
           : say('No visit.', 'Sin visita.');
         const a = num(regular / 10), b = num(withSchool / 10);
         return say(`Without fish ${a}%. With a school ${b}%. `, `Sin peces ${a} %. Con banco ${b} %. `) + outcome;
       });
+    const shelf = el('div', 'site-bands');
+    const draw = range(say('Route roll', 'Tirada de ruta'), 0, 999, 349, '', shelf);
+    const cold = range(say('Winter factor', 'Factor invernal'), 0, 100, 50, '%', shelf);
+    const route = el('div', 'sea-scale');
+    route.setAttribute('aria-live', 'polite');
+    const cases = (['dolphin', 'humpback'] as const).map(profile => {
+      const label = profile === 'dolphin' ? say('Dolphin', 'Delfín') : say('Humpback', 'Yubarta');
+      const marker = el('span');
+      const track = el('div', 'site-track', marker);
+      track.setAttribute('aria-hidden', 'true');
+      const readout = el('b');
+      route.append(el('div', '', label, readout, track));
+      return () => {
+        const { share, eligible, south, moving } = shelfPass(r, profile, draw(), cold() * 10);
+        marker.hidden = south === 0;
+        marker.style.width = south / 5 + '%';
+        const where = !eligible ? say('No crossing', 'Sin travesía')
+          : moving ? say(`${num(south)} m south`, `${num(south)} m al sur`)
+          : south ? say('South end · 500 m', 'Extremo sur · 500 m') : say('North end · 0 m', 'Extremo norte · 0 m');
+        const chance = num(share / 10);
+        readout.textContent = say(`${chance}% selected · ${where}`, `${chance} % de selección · ${where}`);
+      };
+    });
+    const updateRoute = () => cases.forEach(refresh => refresh());
+    const allResident = Number(r.resident_every) === 1;
+    const hint = allResident ? say('All sites have residents. Only visitors can cross.',
+      'Todos los lugares tienen residentes. Solo pueden migrar los visitantes.')
+      : say('Compare the same habitat on two patrols. Assume a visitor, a free destination and a clear route. Winter moves the centre up to 500 m south.',
+        'Compara el mismo hábitat en dos patrullas. Suponemos un grupo visitante, un destino libre y el paso despejado. El invierno desplaza el centro hasta 500 m al sur.');
+    panel.append(el('h3', '', say('Seasonal crossing', 'Travesía estacional')), el('p', 'hint', hint));
+    if (!allResident) {
+      panel.append(shelf, route);
+      previewOnly(shelf, updateRoute);
+    }
   } else if (kind === 'core:marine_species') {
     const count = range(say('Group size', 'Tamaño del grupo'), Number(r.group_min), Number(r.group_max), Number(r.group_min), '');
     const minimum = Number(r.min_depth_mm) / 1000;
@@ -111,10 +147,8 @@ export function marinePreview(panel: HTMLElement, kind: string, r: Fields): void
         slot.body.textContent = body;
       }
     }
-    family.addEventListener('input', (e) => { e.stopPropagation(); updateFamily(); });
-    family.addEventListener('change', (e) => e.stopPropagation());
     controls.addEventListener('input', updateFamily);
-    updateFamily();
+    previewOnly(family, updateFamily);
     panel.append(el('h3', '', say('Build a family', 'Forma una familia')),
       el('p', 'hint', say('A female leads. Change a roll to see how it affects the next animal. Only the game chooses the actual family.',
         'Una hembra guía al grupo. Cambia una tirada y observa cómo afecta al siguiente animal. El juego elige la familia real.')), family);

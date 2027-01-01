@@ -30,6 +30,16 @@ export function familyMember(r: Fields, previous: Role | undefined, roll: number
   return { role, body: String(body) };
 }
 
+// A conditional comparison of the two seasonal_shelf profiles, after
+// occupancy, destination and corridor checks (marine_home.hpp).
+export function shelfPass(r: Fields, profile: 'humpback' | 'dolphin', draw: number, cold: number) {
+  const share = Number(r.shelf_migration_milli ?? (profile === 'humpback' ? 1000 : 0));
+  const eligible = Number(r.resident_every) !== 1 && draw < share;
+  // cold is the interpolated annual factor, independent of regional warmth.
+  const south = eligible ? cold / 2 : 0;
+  return { share, eligible, south, moving: south > 0 && south < 500 };
+}
+
 // MarineHabitat::visitor uses one integer draw, including when a seasonal school is present.
 export function visitBands(r: Fields, warmth: number) {
   const mild = Math.max(0, Math.min(1000, warmth));

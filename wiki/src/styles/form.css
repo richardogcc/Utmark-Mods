@@ -260,6 +260,10 @@ textarea.field {
 .sea-scale :first-child .site-track span {
   background: var(--gold);
 }
+[data-habitat] .hint + .site-bands,
+[data-habitat] .site-bands + .sea-scale {
+  margin-block-start: var(--s3);
+}
 .sea-family > div {
   padding: var(--s3);
   border-inline-start: 2px solid var(--rule-gold);
