@@ -51,6 +51,10 @@
   {
    "api": "1.0.0-rc.9",
    "game": "0.2.0-alpha.49"
+  },
+  {
+   "api": "1.0.0-rc.10",
+   "game": "0.2.0-alpha.54"
   }
  ],
  "events": [
@@ -3272,6 +3276,38 @@
    "side": "B",
    "signature": "",
    "since": "1.0.0-rc.5"
+  },
+  {
+   "name": "marine.species",
+   "permission": "",
+   "result": "table",
+   "side": "B",
+   "signature": "page?:table",
+   "since": "1.0.0-rc.10"
+  },
+  {
+   "name": "marine.get_species",
+   "permission": "",
+   "result": "table|nil",
+   "side": "B",
+   "signature": "id:string",
+   "since": "1.0.0-rc.10"
+  },
+  {
+   "name": "marine.habitat",
+   "permission": "",
+   "result": "table|nil",
+   "side": "B",
+   "signature": "id:string",
+   "since": "1.0.0-rc.10"
+  },
+  {
+   "name": "marine.body",
+   "permission": "",
+   "result": "table|nil",
+   "side": "B",
+   "signature": "id:string",
+   "since": "1.0.0-rc.10"
   },
   {
    "name": "flora.list",
@@ -7598,6 +7634,14 @@
      "patch": "free",
      "required": true,
      "type": "integer"
+    },
+    {
+     "doc": "same-pack models/marine_<name>.glb for a cetacean patrol",
+     "max": 64,
+     "name": "model",
+     "patch": "free",
+     "presentation": true,
+     "type": "string"
     }
    ],
    "id": "core:marine_body",
@@ -7670,6 +7714,14 @@
      "type": "integer"
     },
     {
+     "doc": "per thousand eligible visiting humpback or dolphin groups using a winter shelf, defaults to 1000 for humpbacks and 0 otherwise",
+     "max": 1000,
+     "min": 0,
+     "name": "shelf_migration_milli",
+     "patch": "free",
+     "type": "integer"
+    },
+    {
      "doc": "optional season for social surface displays",
      "name": "display_season",
      "names": "core:season",
@@ -7679,7 +7731,7 @@
     },
     {
      "default": 1000,
-     "doc": "chance per thousand to open a regional display window",
+     "doc": "chance per thousand to allow social surface displays per window, default 1000",
      "max": 1000,
      "min": 0,
      "name": "display_chance_milli",
@@ -7688,7 +7740,7 @@
     },
     {
      "default": 300,
-     "doc": "window for starting natural displays in simulation seconds",
+     "doc": "simulation seconds to start social surface displays, default 300",
      "max": 3600,
      "min": 10,
      "name": "display_window_s",
@@ -7697,7 +7749,7 @@
     },
     {
      "default": 0,
-     "doc": "quiet interval after a display window in simulation seconds",
+     "doc": "quiet seconds after each window for social surface displays, default 0",
      "max": 86400,
      "min": 0,
      "name": "display_rest_s",
@@ -7711,6 +7763,70 @@
      "name": "school_bonus_milli",
      "patch": "free",
      "required": true,
+     "type": "integer"
+    },
+    {
+     "doc": "optional season for feeding strikes",
+     "name": "strike_season",
+     "names": "core:season",
+     "patch": "free",
+     "ref": "core:season",
+     "type": "id"
+    },
+    {
+     "doc": "chance per thousand to allow feeding strikes per window, default 1000",
+     "max": 1000,
+     "min": 0,
+     "name": "strike_chance_milli",
+     "patch": "free",
+     "type": "integer"
+    },
+    {
+     "doc": "simulation seconds to start feeding strikes, default 300",
+     "max": 3600,
+     "min": 10,
+     "name": "strike_window_s",
+     "patch": "free",
+     "type": "integer"
+    },
+    {
+     "doc": "quiet seconds after each window for feeding strikes, default 0",
+     "max": 86400,
+     "min": 0,
+     "name": "strike_rest_s",
+     "patch": "free",
+     "type": "integer"
+    },
+    {
+     "doc": "optional season for parallel courses with boats",
+     "name": "alongside_season",
+     "names": "core:season",
+     "patch": "free",
+     "ref": "core:season",
+     "type": "id"
+    },
+    {
+     "doc": "chance per thousand to allow parallel courses with boats per window, default 1000",
+     "max": 1000,
+     "min": 0,
+     "name": "alongside_chance_milli",
+     "patch": "free",
+     "type": "integer"
+    },
+    {
+     "doc": "simulation seconds to start parallel courses with boats, default 300",
+     "max": 3600,
+     "min": 10,
+     "name": "alongside_window_s",
+     "patch": "free",
+     "type": "integer"
+    },
+    {
+     "doc": "quiet seconds after each window for parallel courses with boats, default 0",
+     "max": 86400,
+     "min": 0,
+     "name": "alongside_rest_s",
+     "patch": "free",
      "type": "integer"
     }
    ],
@@ -7744,6 +7860,22 @@
      "patch": "free",
      "ref": "core:marine_habitat",
      "type": "id"
+    },
+    {
+     "doc": "reuse an open-water Core species' patrol and bodies, requires patrol_slot",
+     "name": "patrol_like",
+     "names": "core:marine_species",
+     "patch": "free",
+     "ref": "core:marine_species",
+     "type": "id"
+    },
+    {
+     "doc": "exclusive additional regional draw, requires patrol_like",
+     "max": 4,
+     "min": 1,
+     "name": "patrol_slot",
+     "patch": "free",
+     "type": "integer"
     },
     {
      "doc": "adult envelope, including the mother",
@@ -10688,7 +10820,7 @@
    "veil": ""
   }
  ],
- "lua_api": "1.0.0-rc.9",
+ "lua_api": "1.0.0-rc.10",
  "pack_api": 1,
  "points": [
   {
@@ -32417,7 +32549,8 @@
     "resident_every": 0,
     "school_bonus_milli": 460,
     "school_families_milli": 1000,
-    "school_min_fish": 2
+    "school_min_fish": 2,
+    "shelf_migration_milli": 350
    },
    {
     "cold_visit_milli": 0,

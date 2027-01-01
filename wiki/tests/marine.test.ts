@@ -5,7 +5,19 @@ import { summary } from '../src/lib/summary.ts';
 import { seaPlates } from '../src/lib/players/side-by-side.ts';
 import { urlFrom } from '../src/lib/players/links.ts';
 import { entryUrl, page } from '../src/lib/routes.ts';
+import { cost, functionNamed, kindsWithFunction, moment } from '../src/lib/luaapi.ts';
 import { web } from '../src/lib/web.ts';
+
+test('marine definitions are public, bounded and linked to their record kinds', () => {
+  for (const [method, kind] of [['species', 'species'], ['get_species', 'species'], ['body', 'body'], ['habitat', 'habitat']]) {
+    const f = functionNamed('marine.' + method);
+    assert.deepEqual(kindsWithFunction(f.name), ['core:marine_' + kind]);
+    assert.equal(f.side, 'B');
+    assert.match(cost('en', f), /content lookups/);
+    assert.match(cost('es', f), /consultas de contenido/);
+    assert.match(moment('es', f), /carga/);
+  }
+});
 
 test('orca profiles have distinct names and two-way labels in the reference graph', () => {
   const orca = find('core:marine_species', 'core:orca');

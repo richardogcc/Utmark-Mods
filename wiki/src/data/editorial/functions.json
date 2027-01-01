@@ -3555,6 +3555,92 @@
    "end)"
   ]
  },
+ "marine.species": {
+  "en": {
+   "lead": "List the species a pack can reference. Continue with the next cursor until it is absent. This list includes definitions even when no family is present.",
+   "params": {
+    "page": "Optional table with limit from 1 to 64 and the previous page’s next as cursor."
+   }
+  },
+  "es": {
+   "lead": "Enumera las especies que puede referenciar un paquete. Continúa con el cursor next hasta que deje de aparecer. La lista incluye fichas aunque no haya ninguna familia presente.",
+   "params": {
+    "page": "Tabla opcional con limit de 1 a 64 y el next de la página anterior como cursor."
+   }
+  },
+  "code": [
+   "utmark.events.on(\"mod.init\", function()",
+   "    local result = utmark.marine.species({limit=4})",
+   "    utmark.log.info(\"Species \" .. result.total)",
+   "end)"
+  ]
+ },
+ "marine.get_species": {
+  "en": {
+   "lead": "Follow adult_body and habitat to read the dimensions and visiting rules. These records give no animal locations.",
+   "params": {
+    "id": "Full species ID with pack prefix."
+   },
+   "none": "Nil for an unknown ID."
+  },
+  "es": {
+   "lead": "Sigue adult_body y habitat para consultar dimensiones y reglas de visita. Estas fichas omiten la ubicación de los animales.",
+   "params": {
+    "id": "Identificador de especie con prefijo de paquete."
+   },
+   "none": "Nil si se desconoce el identificador."
+  },
+  "code": [
+   "utmark.events.on(\"mod.init\", function()",
+   "    local animal = utmark.marine.get_species(\"core:dolphin\")",
+   "    if animal then utmark.log.info(animal.adult_body) end",
+   "end)"
+  ]
+ },
+ "marine.habitat": {
+  "en": {
+   "lead": "Read the conditions that allow residents and visiting groups. A visit also depends on the water and available routes.",
+   "params": {
+    "id": "Habitat ID from the species record."
+   },
+   "none": "Nil for an unknown ID."
+  },
+  "es": {
+   "lead": "Consulta las condiciones de residencia y visita. La presencia del grupo depende también del agua y de las rutas disponibles.",
+   "params": {
+    "id": "Identificador del hábitat de la ficha de especie."
+   },
+   "none": "Nil si se desconoce el identificador."
+  },
+  "code": [
+   "utmark.events.on(\"mod.init\", function()",
+   "    local area = utmark.marine.habitat(\"core:dolphin.shelf\")",
+   "    if area then utmark.log.info(\"Resident interval \" .. area.resident_every) end",
+   "end)"
+  ]
+ },
+ "marine.body": {
+  "en": {
+   "lead": "Check length, half span and the space needed above and below the origin over a stroke, all in millimetres.",
+   "params": {
+    "id": "Body ID from the species record."
+   },
+   "none": "Nil for an unknown ID."
+  },
+  "es": {
+   "lead": "Consulta la longitud, la semienvergadura y el espacio por encima y por debajo del centro durante el ciclo de nado, en milímetros.",
+   "params": {
+    "id": "Identificador del cuerpo de la ficha de especie."
+   },
+   "none": "Nil si se desconoce el identificador."
+  },
+  "code": [
+   "utmark.events.on(\"mod.init\", function()",
+   "    local body = utmark.marine.body(\"core:dolphin.adult\")",
+   "    if body then utmark.log.info(body.length_mm .. \" mm\") end",
+   "end)"
+  ]
+ },
  "flora.list": {
   "en": {
    "lead": "Read a page of public species ids. Pass next as cursor on the next call. Stop when next is absent. This shares the content lookup budget.",

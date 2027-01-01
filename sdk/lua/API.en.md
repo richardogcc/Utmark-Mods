@@ -1,4 +1,4 @@
-# Utmark Lua API 1.0.0-rc.9
+# Utmark Lua API 1.0.0-rc.10
 
 MP shows where a call runs in multiplayer. B means both, C client and S listen host or dedicated server. The server decides in multiplayer. Invalid arguments, scope or permissions stop that instance. Numeric player IDs last one session.
 
@@ -125,6 +125,10 @@ MP shows where a call runs in multiplayer. B means both, C client and S listen h
 | `utmark.world.air(x:integer,z:integer)` | `table` | — | ✓ | ✓ | S | weather | 1.0.0-rc.5 | — | The air at whole metres as the simulation measures it: fog (extinction per metre), fog_top (height), visibility_m (20…20000, how far a figure is made out), light (0 night…1000 day), night (boolean). |
 | `utmark.ui.story(player:integer,name:string)` | `boolean` | — | ✓ | ✓ | S | ui | 1.0.0-rc.5 | — | Tell one player a core:story record of your pack, by its name with or without the pack's before it, as a HUD card, in the player's language. False when the player is away or was told a story too recently (3 s for a player, 10 s for your pack to the same player). |
 | `utmark.mods.budget()` | `table` | ✓ | ✓ | ✓ | B | — | 1.0.0-rc.5 | — | What your script may spend in a tick beside the scripts of this session: instructions, calls, queries (reads of the world around a place), events, actions, writes (to saved data), timers and memory in bytes, with calls_left, queries_left and events_left. It shrinks when many scripts share a session. |
+| `utmark.marine.species(page?:table)` | `table` | ✓ | ✓ | ✓ | B | — | 1.0.0-rc.10 | — | Public marine species IDs in content.list order. Pass limit and cursor. A record does not imply a sighting. |
+| `utmark.marine.get_species(id:string)` | `table\|nil` | ✓ | ✓ | ✓ | B | — | 1.0.0-rc.10 | — | Public species definition with body and habitat references. Unknown IDs return nil. No live animal positions. |
+| `utmark.marine.habitat(id:string)` | `table\|nil` | ✓ | ✓ | ✓ | B | — | 1.0.0-rc.10 | — | Public habitat by habitat ID. Returns nil if unknown. The rules describe potential visits, never active homes. |
+| `utmark.marine.body(id:string)` | `table\|nil` | ✓ | ✓ | ✓ | B | — | 1.0.0-rc.10 | — | Public body by body ID, including its swimming envelope in millimetres. Returns nil if unknown. |
 | `utmark.flora.list(page?:table)` | `table` | ✓ | ✓ | ✓ | B | — | 1.0.0-rc.8 | — | Public species ids by page. Uses the same limit and cursor as content.list and shares its lookup budget. |
 | `utmark.flora.get(id:string)` | `table\|nil` | ✓ | ✓ | ✓ | B | — | 1.0.0-rc.8 | — | Public core:flora record, including its look and yields. Nil if unknown. No locations or harvested state. |
 | `utmark.flora.habitat(id:string)` | `table\|nil` | ✓ | ✓ | ✓ | B | — | 1.0.0-rc.8 | — | Placement rules including materials, climate, canopy and colony requirements. Nil if unknown. |

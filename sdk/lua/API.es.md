@@ -1,4 +1,4 @@
-# Referencia de Utmark Lua 1.0.0-rc.9
+# Referencia de Utmark Lua 1.0.0-rc.10
 
 Red indica dónde se ejecuta en cooperativo. B indica ambos lados, C el cliente y S el anfitrión o servidor dedicado. En cooperativo decide el servidor. Un argumento, lado o permiso inválido detiene esa instancia. Los identificadores numéricos de jugadores duran una sesión.
 
@@ -125,6 +125,10 @@ Red indica dónde se ejecuta en cooperativo. B indica ambos lados, C el cliente 
 | `utmark.world.air(x:integer,z:integer)` | `table` | — | ✓ | ✓ | S | weather | 1.0.0-rc.5 | — | El aire en metros enteros tal como lo mide la simulación: fog (extinción por metro), fog_top (altura), visibility_m (20…20000, hasta dónde se distingue una figura), light (0 noche…1000 día), night (booleano). |
 | `utmark.ui.story(player:integer,name:string)` | `boolean` | — | ✓ | ✓ | S | ui | 1.0.0-rc.5 | — | Cuenta a un jugador un registro core:story de tu paquete, por su nombre con o sin el del paquete delante, como tarjeta del HUD, en su idioma. False si el jugador no está o se le contó una historia hace muy poco (3 s por jugador, 10 s de tu paquete al mismo jugador). |
 | `utmark.mods.budget()` | `table` | ✓ | ✓ | ✓ | B | — | 1.0.0-rc.5 | — | Lo que tu script puede gastar en un tick junto a los demás de la sesión: instructions, calls, queries (lecturas del mundo en torno a un lugar), events, actions, writes (en datos guardados), timers y memory en bytes, con calls_left, queries_left y events_left. Se reduce cuando muchos scripts comparten la sesión. |
+| `utmark.marine.species(page?:table)` | `table` | ✓ | ✓ | ✓ | B | — | 1.0.0-rc.10 | — | Identificadores públicos de especies marinas en el orden de content.list. Admite limit y cursor. Un registro no garantiza un avistamiento. |
+| `utmark.marine.get_species(id:string)` | `table\|nil` | ✓ | ✓ | ✓ | B | — | 1.0.0-rc.10 | — | Definición pública de la especie con referencias a cuerpos y hábitat. Un ID desconocido devuelve nil. No indica posiciones de animales. |
+| `utmark.marine.habitat(id:string)` | `table\|nil` | ✓ | ✓ | ✓ | B | — | 1.0.0-rc.10 | — | Hábitat público por identificador de hábitat. Devuelve nil si se desconoce. Las reglas describen visitas posibles y omiten los grupos activos. |
+| `utmark.marine.body(id:string)` | `table\|nil` | ✓ | ✓ | ✓ | B | — | 1.0.0-rc.10 | — | Cuerpo público por identificador de cuerpo, incluido el espacio de nado en milímetros. Devuelve nil si se desconoce. |
 | `utmark.flora.list(page?:table)` | `table` | ✓ | ✓ | ✓ | B | — | 1.0.0-rc.8 | — | Identificadores públicos de especies por páginas. Comparte límite, cursor y presupuesto de consultas con content.list. |
 | `utmark.flora.get(id:string)` | `table\|nil` | ✓ | ✓ | ✓ | B | — | 1.0.0-rc.8 | — | Registro público core:flora con su aspecto y sus recursos. Devuelve nil si se desconoce. No incluye ubicaciones ni estado de recolección. |
 | `utmark.flora.habitat(id:string)` | `table\|nil` | ✓ | ✓ | ✓ | B | — | 1.0.0-rc.8 | — | Reglas de distribución con materiales, clima, cobertura de copas y requisitos de las colonias. Devuelve nil si se desconoce. |

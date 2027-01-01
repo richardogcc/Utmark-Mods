@@ -19,6 +19,62 @@ not guarantee a particular yard or stable named NPC. The shared UI presents a tr
 The authoritative handler validates its range and stores the player's route. The map shows a
 temporary marker once the player moves over explored land. In co-op use `/mod river_guild:standing`.
 
+## Marine populations
+
+With the development SDK, run `utmark-mod marine list --json` and
+`utmark-mod marine habitats` against the installed game. Pass
+`--game DIR` to select another installation. To read a patched group,
+use `utmark-mod marine inspect core:orca --mod my_pack.utmod --json`.
+Check the body envelopes in millimetres, the habitat and the host's
+`group_limit`. A `problem` explains why a registered species cannot
+enter a population. Run `utmark-mod marine validate my_pack.utmod`
+to check affected species, including changes to shared bodies and habitats.
+No world is opened. Verify appearance, water clearance and behaviour in
+a separate test world. These SDK commands grant no Lua permissions.
+
+Run `utmark-mod create soundings --template cetacean` to add a resident
+pair. On an additional species set `patrol_like` to a Core open-water
+profile and `patrol_slot` to a free number from 1 to 4 across all packs.
+Keep its bodies and speeds, respect the minimum depth and group limit
+and set `solitary_worlds_milli` to zero. A slot reserves a regional draw.
+It still needs a suitable habitat and clear water. Requires Alpha 54.
+
+Before packaging a GLB run
+`utmark-mod marine validate-model core:dolphin.adult models/dolphin.glb --json`.
+Use the body ID and two mesh nodes named `dolphin_adult` and
+`dolphin_adult_lod1`. Embed textures, keep the vent UVs and the body,
+head and flukes hierarchy. Export lower-case `swim`, `sprint` and
+`glide` without specular extensions. This authoring check samples both
+LODs and reports the estimated decoded bytes. No Lua permission is granted.
+
+For a custom appearance, derive `soundings:dolphin.adult` from
+`core:dolphin.adult` under `core:marine_body`. Keep the dimensions.
+Set `model` to `models/marine_pair.glb` and use the new ID as
+`adult_body` on `soundings:pair`. Request `models` with shared scope.
+Without local approval of the pack digest, the Core body remains visible.
+
+### Read the marine guide
+
+In Alpha 54 use API `1.0.0-rc.10`. Both sides can read these public
+definitions at registration. Each call spends one content lookup. Pass
+`page.next` as `cursor` while present. Missing records return nil.
+The guide contains no live coordinates.
+
+```lua
+local sea = utmark.marine
+local page = sea.species({limit=8})
+local dolphin = sea.get_species("core:dolphin")
+if dolphin then
+    local body = sea.body(dolphin.adult_body)
+    local home = dolphin.habitat and sea.habitat(dolphin.habitat)
+    if body and home then
+        utmark.events.on("mod.init", function()
+            utmark.log.info(body.length_mm .. " mm / " .. home.id)
+        end)
+    end
+end
+```
+
 ## Botanical tools
 
 Set GAME to your game content directory. Choose flora, flower, berry-bush, fungus or

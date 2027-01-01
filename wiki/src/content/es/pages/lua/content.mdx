@@ -106,6 +106,29 @@ utmark-mod content coverage
 
 [Hasta dónde llega la API](/es/lua/coverage/) lo cuenta tipo a tipo.
 
+## Guía de fauna marina
+
+Desde la Alpha 54 con la API 1.0.0-rc.10, recorre las páginas de <F n="marine.species" />.
+Busca con <F n="marine.get_species" /> los identificadores que admiten <F n="marine.body" />
+y <F n="marine.habitat" />. El cliente y el servidor pueden leer las fichas al cargar
+el script. Cada llamada consume una consulta de contenido. Las posiciones de los
+animales permanecen ocultas.
+
+```lua
+local sea = utmark.marine
+local page = sea.species({limit=8})
+local dolphin = sea.get_species("core:dolphin")
+if dolphin then
+    local body = sea.body(dolphin.adult_body)
+    local home = dolphin.habitat and sea.habitat(dolphin.habitat)
+    if body and home then
+        utmark.events.on("mod.init", function()
+            utmark.log.info(body.length_mm .. " mm / " .. home.id)
+        end)
+    end
+end
+```
+
 ## Guía de campo y recolección
 
 Desde la Alpha 48, con la API 1.0.0-rc.8, usa <F n="flora.list" /> para obtener hasta 64 identificadores por página y <F n="flora.get" /> para leer una especie. El campo next da el cursor de la página siguiente y desaparece al final. Las consultas de la guía comparten el presupuesto de contenido.

@@ -2731,6 +2731,299 @@
             ]
          }
       },
+      "core:marine_body": {
+         "type": "array",
+         "description": "A swimming body's full motion envelope around its mid-length reference point.",
+         "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+               "id": {
+                  "type": "string",
+                  "pattern": "^[a-z0-9_]+:[a-z0-9_.]+$"
+               },
+               "length_mm": {
+                  "type": "integer",
+                  "minimum": 100,
+                  "maximum": 64000,
+                  "description": "nose to tail at full extension"
+               },
+               "half_span_mm": {
+                  "type": "integer",
+                  "minimum": 10,
+                  "maximum": 32000,
+                  "description": "maximum reach to either side including fins"
+               },
+               "above_mm": {
+                  "type": "integer",
+                  "minimum": 10,
+                  "maximum": 32000,
+                  "description": "highest point above the origin during a stroke"
+               },
+               "below_mm": {
+                  "type": "integer",
+                  "minimum": 10,
+                  "maximum": 32000,
+                  "description": "deepest point below the origin during a stroke"
+               },
+               "model": {
+                  "type": "string",
+                  "maxLength": 64,
+                  "description": "same-pack models/marine_<name>.glb for a cetacean patrol"
+               }
+            },
+            "required": [
+               "id",
+               "length_mm",
+               "half_span_mm",
+               "above_mm",
+               "below_mm"
+            ]
+         }
+      },
+      "core:marine_habitat": {
+         "type": "array",
+         "description": "Regional residency and seasonal visits, subject to marine access and whole-body clearance.",
+         "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+               "id": {
+                  "type": "string",
+                  "pattern": "^[a-z0-9_]+:[a-z0-9_.]+$"
+               },
+               "resident_every": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 100,
+                  "description": "one in this many candidate sites has residents, zero disables them"
+               },
+               "cold_visit_milli": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 1000,
+                  "description": "visitor chance per thousand in the coldest region"
+               },
+               "mild_visit_milli": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 1000,
+                  "description": "visitor chance per thousand in the mildest region"
+               },
+               "school_prey": {
+                  "type": "string",
+                  "pattern": "^[a-z0-9_]+:[a-z0-9_.]+$",
+                  "description": "optional fish species pursued on feeding passes. The id of a core:fish"
+               },
+               "school_min_fish": {
+                  "type": "integer",
+                  "minimum": 2,
+                  "maximum": 32,
+                  "description": "least fish for a feeding pass, default two"
+               },
+               "school_families_milli": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 1000,
+                  "description": "families per thousand following this prey, default all"
+               },
+               "shelf_migration_milli": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 1000,
+                  "description": "per thousand eligible visiting humpback or dolphin groups using a winter shelf, defaults to 1000 for humpbacks and 0 otherwise"
+               },
+               "display_season": {
+                  "type": "string",
+                  "pattern": "^[a-z0-9_]+:[a-z0-9_.]+$",
+                  "description": "optional season for social surface displays. The id of a core:season"
+               },
+               "display_chance_milli": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 1000,
+                  "description": "chance per thousand to allow social surface displays per window, default 1000"
+               },
+               "display_window_s": {
+                  "type": "integer",
+                  "minimum": 10,
+                  "maximum": 3600,
+                  "description": "simulation seconds to start social surface displays, default 300"
+               },
+               "display_rest_s": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 86400,
+                  "description": "quiet seconds after each window for social surface displays, default 0"
+               },
+               "school_bonus_milli": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 1000,
+                  "description": "added visitor chance near a seasonal fish school, total capped at 1000"
+               },
+               "strike_season": {
+                  "type": "string",
+                  "pattern": "^[a-z0-9_]+:[a-z0-9_.]+$",
+                  "description": "optional season for feeding strikes. The id of a core:season"
+               },
+               "strike_chance_milli": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 1000,
+                  "description": "chance per thousand to allow feeding strikes per window, default 1000"
+               },
+               "strike_window_s": {
+                  "type": "integer",
+                  "minimum": 10,
+                  "maximum": 3600,
+                  "description": "simulation seconds to start feeding strikes, default 300"
+               },
+               "strike_rest_s": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 86400,
+                  "description": "quiet seconds after each window for feeding strikes, default 0"
+               },
+               "alongside_season": {
+                  "type": "string",
+                  "pattern": "^[a-z0-9_]+:[a-z0-9_.]+$",
+                  "description": "optional season for parallel courses with boats. The id of a core:season"
+               },
+               "alongside_chance_milli": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 1000,
+                  "description": "chance per thousand to allow parallel courses with boats per window, default 1000"
+               },
+               "alongside_window_s": {
+                  "type": "integer",
+                  "minimum": 10,
+                  "maximum": 3600,
+                  "description": "simulation seconds to start parallel courses with boats, default 300"
+               },
+               "alongside_rest_s": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 86400,
+                  "description": "quiet seconds after each window for parallel courses with boats, default 0"
+               }
+            },
+            "required": [
+               "id",
+               "resident_every",
+               "cold_visit_milli",
+               "mild_visit_milli",
+               "school_bonus_milli"
+            ]
+         }
+      },
+      "core:marine_species": {
+         "type": "array",
+         "description": "Marine wildlife outside fishing and combat. Lengths in mm and speeds in mm/s.",
+         "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+               "id": {
+                  "type": "string",
+                  "pattern": "^[a-z0-9_]+:[a-z0-9_.]+$"
+               },
+               "name": {
+                  "type": "string",
+                  "pattern": "^[a-z0-9_]+:[a-z0-9_.]+$",
+                  "description": "display name. A key of i18n/en.json"
+               },
+               "habitat": {
+                  "type": "string",
+                  "pattern": "^[a-z0-9_]+:[a-z0-9_.]+$",
+                  "description": "optional regional occupancy profile. The id of a core:marine_habitat"
+               },
+               "patrol_like": {
+                  "type": "string",
+                  "pattern": "^[a-z0-9_]+:[a-z0-9_.]+$",
+                  "description": "reuse an open-water Core species' patrol and bodies, requires patrol_slot. The id of a core:marine_species"
+               },
+               "patrol_slot": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 4,
+                  "description": "exclusive additional regional draw, requires patrol_like"
+               },
+               "adult_body": {
+                  "type": "string",
+                  "pattern": "^[a-z0-9_]+:[a-z0-9_.]+$",
+                  "description": "adult envelope, including the mother. The id of a core:marine_body"
+               },
+               "male_body": {
+                  "type": "string",
+                  "pattern": "^[a-z0-9_]+:[a-z0-9_.]+$",
+                  "description": "optional adult male envelope, otherwise adult_body. The id of a core:marine_body"
+               },
+               "juvenile_body": {
+                  "type": "string",
+                  "pattern": "^[a-z0-9_]+:[a-z0-9_.]+$",
+                  "description": "optional independent juvenile envelope. The id of a core:marine_body"
+               },
+               "calf_body": {
+                  "type": "string",
+                  "pattern": "^[a-z0-9_]+:[a-z0-9_.]+$",
+                  "description": "optional dependent calf envelope. The id of a core:marine_body"
+               },
+               "solitary_body": {
+                  "type": "string",
+                  "pattern": "^[a-z0-9_]+:[a-z0-9_.]+$",
+                  "description": "optional distinctive adult for a single offshore home. The id of a core:marine_body"
+               },
+               "solitary_worlds_milli": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 1000,
+                  "description": "worlds per thousand eligible for this solitary variant"
+               },
+               "min_depth_mm": {
+                  "type": "integer",
+                  "minimum": 100,
+                  "maximum": 256000,
+                  "description": "minimum depth for regional access"
+               },
+               "cruise_mms": {
+                  "type": "integer",
+                  "minimum": 30,
+                  "maximum": 30000,
+                  "description": "normal travel speed"
+               },
+               "max_mms": {
+                  "type": "integer",
+                  "minimum": 30,
+                  "maximum": 30000,
+                  "description": "speed limit for this species"
+               },
+               "group_min": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 32,
+                  "description": "smallest travelling group"
+               },
+               "group_max": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 32,
+                  "description": "largest travelling group"
+               }
+            },
+            "required": [
+               "id",
+               "name",
+               "adult_body",
+               "min_depth_mm",
+               "cruise_mms",
+               "max_mms",
+               "group_min",
+               "group_max"
+            ]
+         }
+      },
       "core:notice_kind": {
          "type": "array",
          "description": "A short on-screen notice shown when an event is raised.",

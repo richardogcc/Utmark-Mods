@@ -1,5 +1,5 @@
 {
- "api": "1.0.0-rc.9",
+ "api": "1.0.0-rc.10",
  "versions": [
   {
    "api": "0.1.0",
@@ -78,6 +78,12 @@
    "game": "0.2.0-alpha.49",
    "en": "Natural regrowth notifications for a server mod’s own species",
    "es": "Avisos de regeneración natural de las especies del propio mod en el servidor"
+  },
+  {
+   "api": "1.0.0-rc.10",
+   "game": "0.2.0-alpha.54",
+   "en": "Public marine species, body and habitat definitions",
+   "es": "Definiciones públicas de especies marinas, cuerpos y hábitats"
   }
  ],
  "platforms": [
@@ -1469,6 +1475,50 @@
    "persists": false,
    "en": "What your script may spend in a tick beside the scripts of this session: instructions, calls, queries (reads of the world around a place), events, actions, writes (to saved data), timers and memory in bytes, with calls_left, queries_left and events_left. It shrinks when many scripts share a session.",
    "es": "Lo que tu script puede gastar en un tick junto a los demás de la sesión: instructions, calls, queries (lecturas del mundo en torno a un lugar), events, actions, writes (en datos guardados), timers y memory en bytes, con calls_left, queries_left y events_left. Se reduce cuando muchos scripts comparten la sesión."
+  },
+  {
+   "name": "marine.species",
+   "args": "page?:table",
+   "result": "table",
+   "side": "B",
+   "permission": "",
+   "since": "1.0.0-rc.10",
+   "persists": false,
+   "en": "Public marine species IDs in content.list order. Pass limit and cursor. A record does not imply a sighting.",
+   "es": "Identificadores públicos de especies marinas en el orden de content.list. Admite limit y cursor. Un registro no garantiza un avistamiento."
+  },
+  {
+   "name": "marine.get_species",
+   "args": "id:string",
+   "result": "table|nil",
+   "side": "B",
+   "permission": "",
+   "since": "1.0.0-rc.10",
+   "persists": false,
+   "en": "Public species definition with body and habitat references. Unknown IDs return nil. No live animal positions.",
+   "es": "Definición pública de la especie con referencias a cuerpos y hábitat. Un ID desconocido devuelve nil. No indica posiciones de animales."
+  },
+  {
+   "name": "marine.habitat",
+   "args": "id:string",
+   "result": "table|nil",
+   "side": "B",
+   "permission": "",
+   "since": "1.0.0-rc.10",
+   "persists": false,
+   "en": "Public habitat by habitat ID. Returns nil if unknown. The rules describe potential visits, never active homes.",
+   "es": "Hábitat público por identificador de hábitat. Devuelve nil si se desconoce. Las reglas describen visitas posibles y omiten los grupos activos."
+  },
+  {
+   "name": "marine.body",
+   "args": "id:string",
+   "result": "table|nil",
+   "side": "B",
+   "permission": "",
+   "since": "1.0.0-rc.10",
+   "persists": false,
+   "en": "Public body by body ID, including its swimming envelope in millimetres. Returns nil if unknown.",
+   "es": "Cuerpo público por identificador de cuerpo, incluido el espacio de nado en milímetros. Devuelve nil si se desconoce."
   },
   {
    "name": "flora.list",

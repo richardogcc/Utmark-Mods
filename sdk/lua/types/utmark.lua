@@ -1,5 +1,5 @@
 ---@meta
----Utmark Lua 1.0.0-rc.9 · editor only
+---Utmark Lua 1.0.0-rc.10 · editor only
 ---@alias UtScalar string|integer|boolean
 ---@alias UtScope integer|'world'|'global'|'profile'
 ---@alias UtEventName
@@ -1098,6 +1098,35 @@ function utmark.ui.story(player, name) end
 ---B · base · 1.0.0-rc.5
 ---@return table
 function utmark.mods.budget() end
+utmark.marine = {}
+
+---Public marine species IDs in content.list order. Pass limit and cursor. A record does not imply a sighting.
+---Identificadores públicos de especies marinas en el orden de content.list. Admite limit y cursor. Un registro no garantiza un avistamiento.
+---B · base · 1.0.0-rc.10
+---@param page? table
+---@return table
+function utmark.marine.species(page) end
+
+---Public species definition with body and habitat references. Unknown IDs return nil. No live animal positions.
+---Definición pública de la especie con referencias a cuerpos y hábitat. Un ID desconocido devuelve nil. No indica posiciones de animales.
+---B · base · 1.0.0-rc.10
+---@param id string
+---@return table|nil
+function utmark.marine.get_species(id) end
+
+---Public habitat by habitat ID. Returns nil if unknown. The rules describe potential visits, never active homes.
+---Hábitat público por identificador de hábitat. Devuelve nil si se desconoce. Las reglas describen visitas posibles y omiten los grupos activos.
+---B · base · 1.0.0-rc.10
+---@param id string
+---@return table|nil
+function utmark.marine.habitat(id) end
+
+---Public body by body ID, including its swimming envelope in millimetres. Returns nil if unknown.
+---Cuerpo público por identificador de cuerpo, incluido el espacio de nado en milímetros. Devuelve nil si se desconoce.
+---B · base · 1.0.0-rc.10
+---@param id string
+---@return table|nil
+function utmark.marine.body(id) end
 utmark.flora = {}
 
 ---Public species ids by page. Uses the same limit and cursor as content.list and shares its lookup budget.

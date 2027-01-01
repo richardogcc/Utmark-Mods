@@ -106,6 +106,28 @@ utmark-mod content coverage
 
 [How far the API reaches](/en/lua/coverage/) counts it kind by kind.
 
+## Marine field guide
+
+From Alpha 54 with API 1.0.0-rc.10, page through <F n="marine.species" />.
+Use <F n="marine.get_species" /> to find the IDs for <F n="marine.body" />
+and <F n="marine.habitat" />. Both sides can read definitions when the
+script loads. Each call uses one content lookup. Living animals stay hidden.
+
+```lua
+local sea = utmark.marine
+local page = sea.species({limit=8})
+local dolphin = sea.get_species("core:dolphin")
+if dolphin then
+    local body = sea.body(dolphin.adult_body)
+    local home = dolphin.habitat and sea.habitat(dolphin.habitat)
+    if body and home then
+        utmark.events.on("mod.init", function()
+            utmark.log.info(body.length_mm .. " mm / " .. home.id)
+        end)
+    end
+end
+```
+
 ## Field guide and foraging
 
 From Alpha 48 with API 1.0.0-rc.8, use <F n="flora.list" /> for up to 64 ids per page and <F n="flora.get" /> for one species. The next field gives the cursor for the following page and disappears at the end. Guide queries share the content lookup budget.

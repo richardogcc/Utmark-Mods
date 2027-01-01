@@ -64,7 +64,7 @@ const SAYS = new Set(
   ('ui.notify players.notify ui.story ui.panel ui.table ui.indicator ui.clear dialogue.show dialogue.offer dialogue.submit map.mark map.remove audio.play audio.stop ' +
     'commands.reply apparitions.spawn apparitions.spawn_near apparitions.fade apparitions.dismiss events.cancel recipes.duration fishing.window fishing.bonus time.cancel modify.scale modify.add modify.cancel').split(' '),
 );
-const GUIDE = new Set(['flora.list', 'flora.get', 'flora.habitat', 'flora.seasons']);
+const GUIDE = new Set(['flora.list', 'flora.get', 'flora.habitat', 'flora.seasons', 'marine.species', 'marine.get_species', 'marine.habitat', 'marine.body']);
 const LOADING = /^(events|time)\.|^mods\.(api|supports|setting|context|budget)$/;
 
 export type Way = 'read' | 'act' | 'keep' | 'listen';
@@ -203,6 +203,7 @@ export const spaces: Record<string, Both> = {
   fishing: { en: 'Fish and bites', es: 'Peces y picadas' },
   world: { en: 'Land, air and days', es: 'Tierra, aire y días' },
   weather: { en: 'Weather', es: 'Tiempo atmosférico' },
+  marine: { en: 'Marine field guide', es: 'Guía de fauna marina' },
   flora: { en: 'Field guide and foraging', es: 'Guía de campo y recolección' },
   entities: { en: 'Pieces and animals nearby', es: 'Piezas y animales cercanos' },
   npcs: { en: 'People and hired hands', es: 'Gente y jornaleros' },

@@ -19,6 +19,65 @@ del gremio puede aparecer de 6 a 19. El motor elige quién lo ocupa. El panel pe
 ruta. El servidor comprueba la respuesta y guarda la ruta del personaje. Al caminar sobre terreno
 explorado aparece una marca temporal. En cooperativo prueba `/mod river_guild:standing`.
 
+## Poblaciones marinas
+
+Con el SDK en desarrollo, ejecuta `utmark-mod marine list --json` y
+`utmark-mod marine habitats` con el juego instalado. Usa `--game DIR`
+para elegir otra instalación. Para consultar un grupo modificado, usa
+`utmark-mod marine inspect core:orca --mod mi_pack.utmod --json`.
+Comprueba las medidas de cada cuerpo en milímetros, el hábitat y el
+límite de grupo del servidor en `group_limit`. Si una especie registrada
+no puede formar una población, `problem` explica el motivo. Ejecuta
+`utmark-mod marine validate mi_pack.utmod` para comprobar las especies
+afectadas, incluidos los cambios en cuerpos y hábitats compartidos.
+Estas órdenes funcionan sin abrir un mundo y no conceden permisos Lua.
+Comprueba el aspecto, la profundidad y el comportamiento en un mundo de prueba.
+
+Ejecuta `utmark-mod create soundings --template cetacean` para añadir una
+pareja residente. En una especie nueva, asigna a `patrol_like` un perfil
+de alta mar de Core y a `patrol_slot` un número del 1 al 4 libre entre
+todos los paquetes. Conserva los cuerpos y velocidades, respeta la profundidad
+mínima y el límite del grupo y pon `solitary_worlds_milli` a cero. La plaza
+reserva una oportunidad por sorteo regional. El grupo necesita un hábitat
+adecuado y paso libre. Requiere la Alpha 54.
+
+Antes de empaquetar el GLB, ejecuta
+`utmark-mod marine validate-model core:dolphin.adult models/dolphin.glb --json`.
+Usa el identificador de cuerpo y los nodos `dolphin_adult` y
+`dolphin_adult_lod1`. Incrusta las texturas y conserva las UV del espiráculo
+y la jerarquía de cuerpo, cabeza y cola. Exporta `swim`, `sprint` y `glide`
+en minúsculas sin extensiones especulares. Esta comprobación muestrea ambos
+niveles de detalle y estima los bytes descodificados. No concede permisos Lua.
+
+Para personalizar la pareja, deriva `soundings:dolphin.adult` de
+`core:dolphin.adult` en `core:marine_body`. Conserva las dimensiones.
+Asigna `models/marine_pair.glb` a `model` y pon el nuevo identificador en
+`adult_body` de `soundings:pair`. Solicita `models` con ámbito `shared`.
+Sin aprobación local del hash del paquete se mantiene el modelo de Core.
+
+### Consulta la guía marina
+
+En la Alpha 54 usa la API `1.0.0-rc.10`. Ambas partes pueden consultar
+estas fichas públicas al cargar el script. Cada llamada consume una
+consulta de contenido. Pasa `page.next` como `cursor` mientras exista.
+Si falta una ficha, la función devuelve nil. La guía omite las posiciones
+de los animales.
+
+```lua
+local sea = utmark.marine
+local page = sea.species({limit=8})
+local dolphin = sea.get_species("core:dolphin")
+if dolphin then
+    local body = sea.body(dolphin.adult_body)
+    local home = dolphin.habitat and sea.habitat(dolphin.habitat)
+    if body and home then
+        utmark.events.on("mod.init", function()
+            utmark.log.info(body.length_mm .. " mm / " .. home.id)
+        end)
+    end
+end
+```
+
 ## Herramientas botánicas
 
 Asigna a GAME la ruta al directorio de contenido del juego. Elige flora, flower, berry-bush,

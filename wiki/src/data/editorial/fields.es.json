@@ -739,12 +739,22 @@
   "piece_size_mm": "Longitud de cada pieza en milímetros."
  },
  "marine_body": {
+  "model": "Modelo opcional del paquete para un cetáceo de patrulla. Conserva el sufijo y las dimensiones de Core. Requiere aprobación local.",
   "length_mm": "Longitud desde el hocico hasta el extremo de la cola en máxima extensión, en mm.",
   "half_span_mm": "Alcance lateral máximo desde el eje hasta cualquiera de las aletas, en mm.",
   "above_mm": "Altura máxima por encima del centro durante el ciclo de nado, en mm.",
   "below_mm": "Distancia máxima por debajo del centro durante el ciclo de nado, en mm."
  },
  "marine_habitat": {
+  "shelf_migration_milli": "Grupos visitantes por mil que intentan cruzar a la plataforma invernal cuando existe paso seguro.",
+  "strike_season": "Estación en que pueden empezar los ataques al banco de peces.",
+  "strike_chance_milli": "Probabilidad por mil de permitir ataques durante la ventana.",
+  "strike_window_s": "Segundos disponibles para iniciar un ataque al banco, de 10 a 3600.",
+  "strike_rest_s": "Descanso tras cada ventana de ataque, de 0 a 86400 segundos.",
+  "alongside_season": "Estación en que puede empezar la navegación junto a una embarcación.",
+  "alongside_chance_milli": "Probabilidad por mil de permitir que el grupo acompañe a una embarcación.",
+  "alongside_window_s": "Segundos disponibles para iniciar el acompañamiento, de 10 a 3600.",
+  "alongside_rest_s": "Descanso tras cada ventana de acompañamiento, de 0 a 86400 segundos.",
   "resident_every": "Frecuencia de residencia. Con 3 hay residentes en una de cada tres zonas candidatas y con 0 solo hay visitas.",
   "cold_visit_milli": "Probabilidad de visita por mil en el extremo frío del clima regional.",
   "mild_visit_milli": "Probabilidad de visita por mil en el extremo templado del clima regional.",
@@ -758,6 +768,8 @@
   "school_bonus_milli": "Incremento por mil si hay un banco de peces en la estación actual. El total se limita a 1000."
  },
  "marine_species": {
+  "patrol_like": "Especie de Core que proporciona la ruta y los límites de movimiento de la nueva población.",
+  "patrol_slot": "Plaza exclusiva para el sorteo regional, de 1 a 4 entre todos los paquetes.",
   "habitat": "Perfil regional opcional de residencia y visitas.",
   "name": "Clave del nombre traducido.",
   "adult_body": "Perfil adulto obligatorio. También lo usan las madres.",
