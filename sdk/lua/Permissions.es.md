@@ -29,6 +29,7 @@ S se ejecuta con el mundo, C en el equipo de cada jugador y B en ambos.
 | `healing` | Curar a los jugadores. | `players.heal` S | 0.4.0 |
 | `inventory` | Dar, quitar, desgastar y reparar lo que llevan los jugadores, y anular hallazgos extra al recolectar. | `events.cancel` S, `inventory.give` S, `inventory.remove` S, `inventory.wear` S, `inventory.mend` S | 0.1.0 |
 | `map` | Añadir marcas a tu mapa y quitarlas. | `map.mark` C, `map.remove` C | 0.3.0 |
+| `marine.observe` | Consultar tus avistamientos marinos en el diario local y recibir un aviso por cada ficha nueva. | `marine.discovered` C | 1.0.0-rc.10 |
 | `messaging` | Intercambiar mensajes con los otros mods que nombra. | `mods.publish` S, `mods.channel` S | 0.2.0 |
 | `models` | Comprobar los modelos 3D que trae. | `models.has` C | 0.3.0 |
 | `npcs` | Ver los asentamientos, su gente y quién trabaja para quién. | `npcs.profession` S, `npcs.nearby` S, `settlements.nearby` S, `npcs.hired` S, `npcs.hire_rules` S | 0.2.0 |

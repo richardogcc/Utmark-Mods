@@ -1,0 +1,7 @@
+{
+  "api": "1.0.0-rc.10",
+  "scope": "client",
+  "revision": 1,
+  "entries": ["scripts/main.lua"],
+  "permissions": ["marine.observe", "ui"]
+}

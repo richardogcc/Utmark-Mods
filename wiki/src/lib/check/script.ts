@@ -187,9 +187,11 @@ function readScript(d: Desk, file: string, text: string, script: Script): void {
     const event = at(i + 6);
     if (['events.on', 'events.once', 'events.filter'].includes(call) && at(i + 5) === '(' && /^["'].+["']$/.test(event)) {
       const name = event.slice(1, -1);
-      const [where, first] = Object.hasOwn(rules.events, name) ? rules.events[name]! : ['', ''];
+      const [where, first, needs] = Object.hasOwn(rules.events, name) ? rules.events[name]! : ['', ''];
       if (first && rules.apis.indexOf(first) > rules.apis.indexOf(script.api))
         tell('look', line, name + ' since', name + ' needs API ' + first + ' or later', name + ' necesita la API ' + first + ' o posterior');
+      if (needs && !script.permissions.includes(needs))
+        tell('look', line, name + ' permission', name + ' needs the permission ' + needs, name + ' necesita el permiso ' + needs);
       const heard = script.heard.includes(name) || (where && (where === 'both' || (where === 'server' ? server : client)));
       if (!heard) tell('look', line, name, `no event «${name}» reaches this script (scope ${script.scope})`, `ningún evento «${name}» llega a este script (scope ${script.scope})`);
     }

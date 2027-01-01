@@ -82,8 +82,8 @@
   {
    "api": "1.0.0-rc.10",
    "game": "0.2.0-alpha.54",
-   "en": "Marine definitions and local water samples",
-   "es": "Definiciones marinas y muestras locales de agua"
+   "en": "Marine definitions, personal sightings and local water samples",
+   "es": "Definiciones marinas, avistamientos personales y muestras locales de agua"
   }
  ],
  "platforms": [
@@ -1521,6 +1521,17 @@
    "es": "Hábitat público por identificador de hábitat. Devuelve nil si se desconoce. Las reglas describen visitas posibles y omiten los grupos activos."
   },
   {
+   "name": "marine.discovered",
+   "args": "id:string",
+   "result": "boolean",
+   "side": "C",
+   "permission": "marine.observe",
+   "since": "1.0.0-rc.10",
+   "persists": false,
+   "en": "Check an entry in this local journal, e.g. core:marine.orca or core:orca. False for unknown entries. No locations or current presence.",
+   "es": "Consulta una ficha del diario local, por ejemplo core:marine.orca o core:orca. Devuelve false para fichas desconocidas. Omite las posiciones y la presencia actual."
+  },
+  {
    "name": "marine.body",
    "args": "id:string",
    "result": "table|nil",
@@ -2221,6 +2232,11 @@
    "id": "map",
    "en": "Add marks to your map and remove them.",
    "es": "Añadir marcas a tu mapa y quitarlas."
+  },
+  {
+   "id": "marine.observe",
+   "en": "Read your local marine journal and receive a notice for each new entry.",
+   "es": "Consultar tus avistamientos marinos en el diario local y recibir un aviso por cada ficha nueva."
   },
   {
    "id": "messaging",

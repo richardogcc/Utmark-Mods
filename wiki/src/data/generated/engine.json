@@ -2275,6 +2275,10 @@
    "side": "client"
   },
   {
+   "name": "marine.discovered",
+   "side": "client"
+  },
+  {
    "name": "ui.screen_opened",
    "side": "client"
   },
@@ -3306,6 +3310,14 @@
    "permission": "",
    "result": "table|nil",
    "side": "B",
+   "signature": "id:string",
+   "since": "1.0.0-rc.10"
+  },
+  {
+   "name": "marine.discovered",
+   "permission": "marine.observe",
+   "result": "boolean",
+   "side": "C",
    "signature": "id:string",
    "since": "1.0.0-rc.10"
   },

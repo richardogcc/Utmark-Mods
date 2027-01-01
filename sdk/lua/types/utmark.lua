@@ -105,6 +105,7 @@
 ---| 'localization.changed'
 ---| 'player.moved'
 ---| 'ui.theme_changed'
+---| 'marine.discovered'
 ---| 'ui.screen_opened'
 ---| 'ui.screen_closed'
 ---| 'radial.opened'
@@ -1128,6 +1129,13 @@ function utmark.marine.get_species(id) end
 ---@param id string
 ---@return table|nil
 function utmark.marine.habitat(id) end
+
+---Check an entry in this local journal, e.g. core:marine.orca or core:orca. False for unknown entries. No locations or current presence.
+---Consulta una ficha del diario local, por ejemplo core:marine.orca o core:orca. Devuelve false para fichas desconocidas. Omite las posiciones y la presencia actual.
+---C · marine.observe · 1.0.0-rc.10
+---@param id string
+---@return boolean
+function utmark.marine.discovered(id) end
 
 ---Public body by body ID, including its swimming envelope in millimetres. Returns nil if unknown.
 ---Cuerpo público por identificador de cuerpo, incluido el espacio de nado en milímetros. Devuelve nil si se desconoce.

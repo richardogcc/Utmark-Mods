@@ -21,7 +21,7 @@ export const rules = (l: Lang): Rules => ({
   })),
   ids: Object.fromEntries(kinds.map((k) => [k.id, entries(k.id).map((e) => [e.rec.id, name(l, e), picture(e) ?? 0])])),
   functions: Object.fromEntries(lua.functions.map((f) => [f.name, [f.permission, f.side, f.since]])),
-  events: Object.fromEntries(engine.events.map((e) => [e.name, [e.side, eventText[e.name]?.since ?? ""]])),
+  events: Object.fromEntries(engine.events.map((e) => [e.name, [e.side, eventText[e.name]?.since ?? "", eventText[e.name]?.permission ?? ""]])),
   permissions: lua.permissions.map((p) => ({ id: p.id, text: p[l] })),
   categories: Object.entries(categories).map(([id, t]) => ({ id, text: t[l] })),
   ui: { theme: ui.schemas.theme, wheels: ui.schemas.wheels },

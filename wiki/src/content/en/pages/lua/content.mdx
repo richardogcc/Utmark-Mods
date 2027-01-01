@@ -128,6 +128,28 @@ if dolphin then
 end
 ```
 
+## First marine sighting
+
+In a client script using API `1.0.0-rc.10`, request `marine.observe` to
+check the current local journal. Call <F n="marine.discovered" /> (`core:orca`)
+during a callback. Full entry IDs also work. The white individual has the
+separate entry `core:marine.humpback.white`. A pod behind land cannot
+unlock an entry through this API.
+
+The event of the same name carries just `entry` on first observation.
+It does not replay on load or on a later day. Check the journal again
+if you miss an event. The [Sea notes example](https://github.com/richardogcc/Utmark-Mods/blob/main/sdk/lua/examples/sea_notes/README.md)
+also asks for `ui` to show a local notice.
+
+```lua
+utmark.events.on("marine.discovered", function(e)
+    if not utmark.marine.discovered(e.entry) then return end
+    local es = utmark.localization.language() == "es"
+    local message = es and "Nueva ficha marina en tu diario." or "New marine entry in your journal."
+    utmark.ui.notify(message)
+end)
+```
+
 ## Water at the player
 
 On the server with `terrain` and API `1.0.0-rc.10`, call <F n="ocean.at" />

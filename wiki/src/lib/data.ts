@@ -69,6 +69,7 @@ export interface EventField {
 export type Both<T = string> = Record<Lang, T>;
 export interface EventText extends Both {
   since?: string;
+  permission?: string;
   group: string;
   often: string;
   fields: EventField[];

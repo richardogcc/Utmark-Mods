@@ -2588,6 +2588,22 @@
    }
   ]
  },
+ "marine.discovered": {
+  "group": "animals",
+  "often": "sometimes",
+  "since": "1.0.0-rc.10",
+  "permission": "marine.observe",
+  "en": "Your local journal recorded a new marine entry. Only client scripts with marine.observe receive it. A later sighting or loading the profile does not repeat it.",
+  "es": "Tu diario local acaba de registrar una nueva ficha marina. Solo la reciben los scripts de cliente con marine.observe. Volver a ver al animal o cargar el perfil no repite el aviso.",
+  "fields": [
+   {
+    "name": "entry",
+    "type": "id",
+    "en": "Full journal entry ID, such as core:marine.orca",
+    "es": "Identificador completo de la ficha, como core:marine.orca"
+   }
+  ]
+ },
  "ui.screen_opened": {
   "group": "interface",
   "often": "sometimes",

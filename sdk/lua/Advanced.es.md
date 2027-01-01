@@ -78,6 +78,28 @@ if dolphin then
 end
 ```
 
+### Primer avistamiento marino
+
+En un script de cliente con la API `1.0.0-rc.10`, pide `marine.observe`
+para consultar el diario local actual. Llama a `utmark.marine.discovered("core:orca")`
+desde un evento. También admite el identificador completo de la ficha.
+La yubarta blanca tiene su propia ficha `core:marine.humpback.white`.
+Un grupo oculto detrás de tierra no se descubre a través de esta API.
+
+El evento del mismo nombre solo envía `entry` al descubrir la ficha.
+No se repite al cargar ni en días posteriores. Vuelve a consultar el
+diario si pierdes un evento. El [ejemplo Notas del mar](examples/sea_notes/README.md)
+pide además `ui` para mostrar el aviso local.
+
+```lua
+utmark.events.on("marine.discovered", function(e)
+    if not utmark.marine.discovered(e.entry) then return end
+    local es = utmark.localization.language() == "es"
+    local message = es and "Nueva ficha marina en tu diario." or "New marine entry in your journal."
+    utmark.ui.notify(message)
+end)
+```
+
 ### Agua bajo el jugador
 
 En el servidor con `terrain` y la API `1.0.0-rc.10`, llama a `utmark.ocean.at(player)`

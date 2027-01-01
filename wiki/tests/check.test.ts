@@ -103,6 +103,13 @@ test('lua.json and scripts', () => {
     const current = good.replace('rc.5', 'rc.9');
     assert.ok(!problems(lua(current, handler)).some((p) => p.includes('flora.regrown')));
     has(lua(current.replace('server', 'client'), handler), 'scripts/main.lua', 1, /no event «flora.regrown»/);
+    const seen = handler.replace('flora.regrown', 'marine.discovered').replace('species', 'entry').replace('my_mod:bell', 'core:marine.orca');
+    const local = good.replace('rc.5', 'rc.10').replace('server', 'client');
+    has(lua(local, seen), 'scripts/main.lua', 1, /needs the permission marine.observe/);
+    const approved = local.replace('"permissions":[]', '"permissions":["marine.observe"]');
+    assert.ok(!problems(lua(approved, seen)).some((p) => p.includes('marine.discovered')));
+    has(lua(approved.replace('rc.10', 'rc.9'), seen), 'scripts/main.lua', 1, /needs API 1.0.0-rc.10/);
+    has(lua(approved.replace('client', 'server'), seen), 'scripts/main.lua', 1, /no event «marine.discovered»/);
   }
   has(lua(good.replace('"permissions":[]', '"permissions":["map"]'), 'local a'), 'lua.json', 1, /no permission «map»/);
   has(lua(good.replace('main.lua', 'other.lua'), 'local a'), 'scripts/main.lua', undefined, /not in the "entries"/);

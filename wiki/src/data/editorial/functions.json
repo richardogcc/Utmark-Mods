@@ -3637,6 +3637,28 @@
    "end)"
   ]
  },
+ "marine.discovered": {
+  "en": {
+   "lead": "Read an entry already earned on this profile. A white humpback has its own entry. Reopening the journal cannot trigger a new discovery.",
+   "params": {
+    "id": "Core species ID or full field entry ID, such as core:marine.humpback.white."
+   }
+  },
+  "es": {
+   "lead": "Consulta una ficha desbloqueada en este perfil. La yubarta blanca tiene su propia ficha. Volver a abrir el diario no genera un descubrimiento.",
+   "params": {
+    "id": "Identificador de especie de Core o identificador completo de la ficha, como core:marine.humpback.white."
+   }
+  },
+  "code": [
+   "utmark.events.on(\"marine.discovered\", function(e)",
+   "    if not utmark.marine.discovered(e.entry) then return end",
+   "    local es = utmark.localization.language() == \"es\"",
+   "    local message = es and \"Nueva ficha marina en tu diario.\" or \"New marine entry in your journal.\"",
+   "    utmark.ui.notify(message)",
+   "end)"
+  ]
+ },
  "marine.body": {
   "en": {
    "lead": "Check length, half span and the space needed above and below the origin over a stroke, all in millimetres.",

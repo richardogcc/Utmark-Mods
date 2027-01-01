@@ -1,0 +1,7 @@
+{
+  "format": 1,
+  "name": {"en": "Sea notes", "es": "Notas del mar"},
+  "summary": {"en": "A notice for each new marine entry.", "es": "Un aviso por cada ficha marina nueva."},
+  "author": "Utmark", "category": "interface", "gameVersion": ">=0.2.0",
+  "multiplayer": "optional", "license": "CC0-1.0"
+}

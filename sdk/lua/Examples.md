@@ -37,6 +37,7 @@
 | [river_guild](examples/river_guild/README.md) | River guild | Gremio de la ribera | 1.0.0-rc.3 | shared |
 | [rpg_progression](examples/rpg_progression/README.md) | Forager rank | Rango de recolector | 0.3.0 | server |
 | [salted_meat](examples/salted_meat/README.md) | Salted Meat | Carne en salazón | 1.0.0-rc.6 | server |
+| [sea_notes](examples/sea_notes/README.md) | Sea notes | Notas del mar | 1.0.0-rc.10 | client |
 | [seasonal_fishing](examples/seasonal_fishing/README.md) | Seasonal Fishing | Pesca estacional | 0.3.0 | server |
 | [server_welcome](examples/server_welcome/README.md) | Server Welcome | Saludo del servidor | 0.3.0 | server |
 | [sound_effects](examples/sound_effects/README.md) | Wood knock | Golpe de madera | 0.3.0 | client |

@@ -29,6 +29,7 @@ S runs with the world, C on each player's machine, B on both.
 | `healing` | Heal players. | `players.heal` S | 0.4.0 |
 | `inventory` | Give, take, wear out and mend what players carry, and cancel extra gathering finds. | `events.cancel` S, `inventory.give` S, `inventory.remove` S, `inventory.wear` S, `inventory.mend` S | 0.1.0 |
 | `map` | Add marks to your map and remove them. | `map.mark` C, `map.remove` C | 0.3.0 |
+| `marine.observe` | Read your local marine journal and receive a notice for each new entry. | `marine.discovered` C | 1.0.0-rc.10 |
 | `messaging` | Exchange messages with the other mods it names. | `mods.publish` S, `mods.channel` S | 0.2.0 |
 | `models` | Check the 3D models it brings. | `models.has` C | 0.3.0 |
 | `npcs` | See the settlements, their people and who works for whom. | `npcs.profession` S, `npcs.nearby` S, `settlements.nearby` S, `npcs.hired` S, `npcs.hire_rules` S | 0.2.0 |
