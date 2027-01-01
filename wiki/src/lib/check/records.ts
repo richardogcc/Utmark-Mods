@@ -1,10 +1,11 @@
 // data/*.json and i18n/*.json: every record against the fields of its kind, and the texts that they name.
+import { pigment, rgb, withLookDefaults } from '../plant-look.ts';
 import { checkFlora, floraRefs } from './flora.ts';
 import { checkSpecies } from './marine.ts';
 import type { Read } from './json.ts';
 import type { Pack } from './manifests.ts';
 import { type Target, checkPatches, checkTargets } from './patches.ts';
-import { type Desk, type FieldRule, type Fields, type Json, type KindRule, isId, isTable, size, spaceOf } from './types.ts';
+import { type Desk, type FieldRule, type Fields, type Json, type KindRule, isId, isTable, seasonList, size, spaceOf } from './types.ts';
 
 export interface Named {
   kind: string;
@@ -54,6 +55,8 @@ export function checkRecord(kind: KindRule, rec: Fields, no: No, item: (id: stri
     const f = kind.fields.find((x) => x.name === k);
     if (!f) no(k, `«${kind.one}» has no such field`, `«${kind.one}» no tiene ese campo`);
     else if (variant && v === null) f.required && no(k, 'it is required and cannot be taken away', 'es obligatorio y no se puede quitar');
+    else if (kind.id === 'core:plant_look' && pigment(k) && !rgb(v))
+      no(k, 'use a colour such as #43762a', 'usa un color como #43762a');
     else checkField(f, v, no);
   }
   if (variant) return;
@@ -78,6 +81,14 @@ export function checkRecord(kind: KindRule, rec: Fields, no: No, item: (id: stri
   }
   together(kind.id, rec, no);
   if (kind.id === 'core:marine_species') checkSpecies(rec, no);
+  if (kind.id === 'core:plant_look') {
+    const look = withLookDefaults(kind, rec);
+    for (const [part, count] of [['flower', 'flowers'], ['leaf', 'leaves'], ['fruit', 'fruits']] as const) {
+      if ((look[part] === 'none') !== (look[count] === 0))
+        no(count, `use zero with ${part} set to none and a positive count otherwise`,
+          `usa cero si ${part} vale none y una cantidad positiva en los demás casos`);
+    }
+  }
   if (kind.id === 'core:flora') checkFlora(kind, rec, no);
   if (kind.id === 'core:item') {
     if (isId(rec.spoils_to) && !item(rec.spoils_to)) no('spoils_to', `there is no item «${rec.spoils_to}»`, `no hay ningún objeto «${rec.spoils_to}»`);
@@ -146,6 +157,10 @@ export function checkRefs(d: Desk, kind: KindRule, rec: Fields, no: No, has: (ki
   if (kind.id === 'core:flora') floraRefs(rec, no, has);
   for (const f of kind.fields) {
     const v = rec[f.name];
+    if (seasonList(f) && Array.isArray(v)) v.forEach((id, i) => {
+      if (typeof id === 'string' && (!isId(id) || !has('core:season', id)))
+        no(f.name + '/' + i, 'unknown season «' + id + '»', 'estación desconocida «' + id + '»');
+    });
     if (f.type !== 'id' || !f.ref || !isId(v)) continue;
     const of = d.rules.kinds.find((k) => k.id === f.ref);
     if (of && !has(f.ref, v)) no(f.name, `there is no «${v}» among «${of.one}»`, `no hay ningún «${v}» entre «${of.one}»`);

@@ -1,9 +1,10 @@
 // The editor of records: a form made from the fields of the kind, and the files that come out of it.
 import { checkRecord, checkRefs } from '../../lib/check/records.ts';
-import { Desk, type FieldRule, type Fields, type Json, type KindRule, type Rules, isPackId, spaceOf } from '../../lib/check/types.ts';
+import { Desk, type FieldRule, type Fields, type Json, type KindRule, type Rules, isPackId, seasonList, spaceOf } from '../../lib/check/types.ts';
 import { pretty } from '../../lib/pretty.ts';
 import { type Control, control, takes } from './fields.ts';
 import { address, el, lang, load, must, picker, say } from './kit.ts';
+import { calendarField, colourField } from './plant-palette.ts';
 import { habitat } from './habitat.ts';
 import { swimmers } from './swimmers.ts';
 import { binder } from './sheet.ts';
@@ -60,13 +61,14 @@ function start(rules: Rules): void {
     made.push({ f, c, hint });
     const label = el('label', f.type === 'bool' ? 'tick' : '', ...(f.type === 'bool' ? [c.at, el('code', '', f.name)] : [el('code', '', f.name)]));
     if (c.at.id) label.htmlFor = c.at.id;
-    return el('div', 'one', label, f.type === 'bool' ? false : c.at, about, hint);
+    const field = seasonList(f) ? calendarField(c, f, panel, rules) : colourField(kind, f.name, c.at);
+    return el('div', 'one', label, f.type === 'bool' ? false : field, about, hint);
   }
   function form_(): void {
     made = [];
     const has = (f: FieldRule): boolean => {
       const v = base?.data[f.name];
-      return f.required === true || (v !== undefined && v !== '' && JSON.stringify(v) !== JSON.stringify(f.default) && !(Array.isArray(v) && !v.length));
+      return f.required === true || (v !== undefined && v !== '' && JSON.stringify(v) !== JSON.stringify(f.default) && !(Array.isArray(v) && !v.length && !seasonList(f)));
     };
     const first = kind.fields.filter(has).map(draw);
     const rest = kind.fields.filter((f) => !has(f)).map(draw);

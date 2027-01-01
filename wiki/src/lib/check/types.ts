@@ -13,10 +13,13 @@ export interface FieldRule {
   min?: number;
   max?: number;
   ref?: string;
+  names?: string;
   one_of?: string[];
   /** What a patch may do to it; free when it is not told. */
   patch?: 'free' | 'extend' | 'fixed';
 }
+export const seasonList = (f: FieldRule) => f.type === 'string list' && f.names === 'core:season';
+
 export interface KindRule {
   id: string;
   one: string;

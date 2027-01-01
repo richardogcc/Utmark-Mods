@@ -305,6 +305,38 @@ textarea.field {
 [data-habitat] > p {
   margin-block: var(--s3) var(--s2);
 }
+.plant-calendar {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: var(--s3);
+}
+.plant-pigment {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 2.75rem;
+  gap: var(--s2);
+}
+.plant-pigment input[type='color'] {
+  width: 100%;
+  height: 100%;
+  border: 1px solid var(--rule-gold);
+  background: transparent;
+  cursor: pointer;
+}
+.plant-pigment .unset { opacity: 0.45; }
+.plant-tones > span {
+  display: flex;
+  align-items: center;
+  gap: var(--s2);
+  margin-bottom: var(--s1);
+}
+.plant-tones > span > span {
+  width: 1.15rem;
+  height: 1.15rem;
+  flex: none;
+  border: 1px solid var(--rule-gold);
+  border-radius: 50%;
+}
+.plant-tones code { white-space: normal; }
 .colony-plot {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));

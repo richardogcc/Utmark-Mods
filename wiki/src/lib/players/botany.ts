@@ -1,6 +1,7 @@
 // The published game's seasons and unpicked plants. No saved state, terrain or hidden drops.
-import { type Both, type Entry, type Json, type Lang, entries, find, read } from '../data.ts';
+import { type Both, type Entry, type Lang, entries, find, read } from '../data.ts';
 import { handPicked, multiplier, seasonalCrop, yieldCounts } from '../plant-crop.ts';
+import { seasonalLook } from '../plant-look.ts';
 import { pick } from '../ui.ts';
 import { colours, fieldColour } from './field-colour.ts';
 import { harvestUses } from './harvest.ts';
@@ -8,7 +9,6 @@ import { secret } from './secrets.ts';
 import { sayPlain, title } from './words.ts';
 
 export const year = entries('core:season').toSorted((a, b) => Number(a.rec.first_day) - Number(b.rec.first_day));
-const includes = (ids: Json | undefined, id: string): boolean => Array.isArray(ids) && ids.includes(id);
 export function cropTimes(plant: Entry, item: string, season: string): number | undefined {
   return multiplier(plant.rec, item, season);
 }
@@ -36,11 +36,9 @@ export function plantYear(e: Entry) {
       const item = find('core:item', id);
       return item ? [{ item, units }] : [];
     });
-    // The full plant shows a ripe crop before flowers, then unripe fruit.
-    const fruit = present && !!look && look.fruit !== 'none';
-    const adorned = fruit && (r.keeps_plant ? crop.length > 0 : includes(look?.fruit_in, id));
-    const bloom = present && !adorned && !!look && look.flower !== 'none' && includes(look.flower_in, id);
-    const green = fruit && !adorned && !bloom && includes(look?.unripe_in, id);
+    const { adorned, bloom, green } = present && look
+      ? seasonalLook(look, id, r.keeps_plant ? crop.length > 0 : undefined)
+      : { adorned: false, bloom: false, green: false };
     const ripe = adorned && crop.length > 0;
     const detail = adorned && !ripe ? String(look?.fruit) : '';
     const colour = fieldColour(!present ? undefined : look?.habit === 'cap' ? look.leaf_colour :

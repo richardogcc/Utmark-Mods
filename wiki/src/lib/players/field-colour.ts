@@ -1,5 +1,7 @@
 // Broad names for a flower, fruit, seed head or mushroom cap in its authored palette.
 // The field guide describes the main colour before weather, lighting and individual variation.
+import { rgb } from '../plant-look.ts';
+
 export const colours = {
   pale: { en: 'White or cream', es: 'Blanco o crema' },
   yellow: { en: 'Yellow', es: 'Amarillo' },
@@ -14,7 +16,7 @@ export const colours = {
 } as const;
 
 export function fieldColour(value: unknown): keyof typeof colours | undefined {
-  if (typeof value !== 'string' || !/^#[0-9a-f]{6}$/i.test(value)) return;
+  if (!rgb(value)) return;
   const channel = (i: number) => parseInt(value.slice(i, i + 2), 16);
   const r = channel(1), g = channel(3), b = channel(5);
   const top = Math.max(r, g, b), low = Math.min(r, g, b);

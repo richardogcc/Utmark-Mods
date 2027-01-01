@@ -1,6 +1,6 @@
 // One control for each type of field. Each of them tells its value, or nothing when it is left as the game has it.
 import { AMOUNTS } from '../../lib/check/records.ts';
-import { type FieldRule, type Fields, type Json, type KindRule, type Rules, isTable } from '../../lib/check/types.ts';
+import { type FieldRule, type Fields, type Json, type KindRule, type Rules, isTable, seasonList } from '../../lib/check/types.ts';
 import { pretty } from '../../lib/pretty.ts';
 import { button, el, say } from './kit.ts';
 
@@ -115,6 +115,8 @@ export function control(rules: Rules, kind: KindRule, f: FieldRule, start: Field
   const numeric = f.type === 'integer' || f.type === 'number';
   const i = box(numeric ? 'number' : 'text', v === f.default && !f.required ? '' : told(v));
   i.id = id;
+  // A missing season list inherits the schema calendar. [] explicitly clears it.
+  if (seasonList(f) && Array.isArray(v) && !v.length) i.value = '[]';
   if (numeric) {
     i.step = f.type === 'integer' ? '1' : 'any';
     if (f.min !== undefined) i.min = String(f.min);
@@ -128,6 +130,7 @@ export function control(rules: Rules, kind: KindRule, f: FieldRule, start: Field
       const t = i.value.trim();
       if (!t) return undefined;
       if (numeric) return Number(t);
+      if (seasonList(f) && t === '[]') return [];
       return f.type === 'string list' ? t.split(',').map((x) => x.trim()).filter(Boolean) : t;
     },
   };
@@ -137,6 +140,7 @@ export function takes(kind: KindRule, f: FieldRule, rules: Rules): string {
   if (AMOUNTS[kind.id]?.includes(f.name)) return '';
   const range = f.min !== undefined && f.max !== undefined ? say(`${f.min} to ${f.max}`, `de ${f.min} a ${f.max}`) : f.min !== undefined ? say(`from ${f.min}`, `desde ${f.min}`) : '';
   const of = rules.kinds.find((k) => k.id === f.ref)?.one;
+  if (seasonList(f)) return say('season ids separated by commas, [] for an empty list, blank for the default', 'estaciones separadas por comas, [] para vaciar la lista, en blanco para usar el valor predeterminado');
   if (f.type === 'string list') return say('words separated by commas', 'palabras separadas por comas');
   if (f.type === 'id') return of ? `id · ${of}` : 'id';
   if (f.type === 'integer') return range ? say(`whole number, ${range}`, `entero, ${range}`) : say('whole number', 'entero');

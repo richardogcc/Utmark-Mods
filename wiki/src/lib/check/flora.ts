@@ -71,7 +71,7 @@ export function floraRefs(rec: Fields, no: No, has: (kind: string, id: string) =
   for (const field of ['gather_bonus', 'gather_second', 'strike_bonus', 'reap_item']) {
     if (rec[field]) ref(field, 'core:item', rec[field]);
   }
-  for (const [field, kind] of [['yields', 'core:item'], ['stands_in', 'core:season'], ['colony_near', 'core:flora']] as const) {
+  for (const [field, kind] of [['yields', 'core:item'], ['colony_near', 'core:flora']] as const) {
     const ids = rec[field];
     if (Array.isArray(ids)) ids.forEach((v, i) => {
       if (field !== 'colony_near' || typeof v !== 'string' || !hosts.has(v)) ref(field + '/' + i, kind, v);

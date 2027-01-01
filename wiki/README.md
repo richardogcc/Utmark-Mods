@@ -103,6 +103,10 @@ patch noise, other species, soil and terrain may reduce the real count.
 Use `utmark-mod flora sample` and inspect the actual world to check placement.
 Run `node --no-warnings --test tests/colony-plot.test.ts` for the plot rules.
 
+## Seasonal plant palette
+
+The plant guide and record editor share `seasonalLook`. The editor can show the base colours of an unpicked decorative plant, without the species or a game world. A species with a standing crop can override ripe fruit timing in the guide. The web checker validates colours, part counts and calendar references. A derived record still needs the SDK to resolve its inherited fields. An omitted calendar takes its default and an explicit `[]` clears the list. Keep custom season ids when toggling the four core seasons. Run `node --test tests/plant-look.test.ts` for these rules.
+
 ## Animated marine reference
 
 Choose a marine record in the editor and expand **3D swimming and skeletons**.
