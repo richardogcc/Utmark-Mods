@@ -42,6 +42,7 @@ Configura estos campos en el registro `core:flora` del árbol. Las distancias se
 - `canopy_radius_mm` y `canopy_start_mm` indican el radio de la copa y la altura de las primeras ramas. Ambos varían con la escala del árbol.
 - `building_clearance_mm` y `path_clearance_mm` añaden distancias mínimas a edificios habitados o de trabajo y a caminos. Con cero se mantienen las comprobaciones habituales.
 - Con `village_core` en `auto`, las ramas por debajo de 2500 mm exigen más separación. `allowed` suprime ese margen adicional. `never` lo aplica incluso a copas altas y excluye la especie al elegir el árbol singular del patio.
+- Desde la Alpha 54, `village_outskirts_keep_milli` (0–1000) permite ajustar la conservación a medio camino entre las casas y el bosque. Si se omite, se mantiene la transición lineal. Se respetan siempre las distancias de seguridad.
 - Un valor alto de `village_keep_milli` (0–1000) favorece la conservación cerca de las casas. El árbol singular necesita al menos 700, un tronco despejado y espacio suficiente respecto al centro, los caminos y los edificios. Un valor alto no anula `never`.
 
 Haz las pruebas en un mundo temporal. La aldea revisa su entorno al abrir la partida y al terminar una obra. Un árbol retirado seguirá ausente aunque después reduzcas las distancias.
