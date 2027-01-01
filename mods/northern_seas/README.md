@@ -7,7 +7,8 @@ world with the same package on the host and all clients. Keep the original
 pack with that world and back up your saves before changing installed mods.
 
 Look for a white streak giving way to gold behind the dorsal fin.
-Atlantic white-sided dolphins travel in groups of five to seven here.
+Watch two neighbours turn. Some have a lower, more swept fin with a
+small notch in its trailing edge. Atlantic white-sided dolphins travel in groups of five to seven here.
 They favour cold banks with at least 18 m of water. A nearby school can
 draw them in. Some groups travel south in winter. Centre a surfacing fin
 or watch one closely underwater to start a page in Marine life.

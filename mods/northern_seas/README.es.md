@@ -8,6 +8,8 @@ Consérvalo junto a ese mundo y haz una copia de seguridad antes de cambiar
 los mods instalados.
 
 Busca una raya blanca que se vuelve dorada detrás de la aleta dorsal.
+Compara dos ejemplares al girar. Algunos tienen la aleta más baja e
+inclinada hacia atrás, con una pequeña muesca en el borde posterior.
 Aquí los delfines de flancos blancos viajan en grupos de cinco a siete.
 Prefieren aguas frías de al menos 18 m de profundidad. Un banco de peces
 puede atraerlos y algunos grupos viajan al sur en invierno. Centra la vista
