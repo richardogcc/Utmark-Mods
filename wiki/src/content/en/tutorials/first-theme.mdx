@@ -111,4 +111,22 @@ The same SDK accepts `opacity` (0–1) and `horizon_curve` (0.6–3) on all disc
 
 For your own artwork, put `face.png` in your mod’s `ui/images` folder. Choose a square sRGB PNG of 64, 128, 256 or 512 pixels per side, up to 512 KiB. Use lowercase letters, digits, `_` or `-` for the file stem (1–64 characters). In `ui/sky.json`, try `"moon": {"size_multiplier": 8, "texture": "ui/images/face.png"}`. Centre the hemisphere with north at the top and the rim at the side midpoints. Paint light colours without shadows. Transparent areas retain the game’s surface. Validate the package and check both the sky and its reflection.
 
+In the development build, add these groups alongside `moon` in `ui/sky.json`.
+This requires the Alpha 63 reader. Use the same theme as your profile base.
+The field turns with the sky. To see the dust lane, try day 20 at half past
+midnight and look high to the north-west.
+
+```json
+{
+  "schema": 1,
+  "id": "night:ridge",
+  "stars": {"density": 1.3, "uniformity": 1, "magnitude_offset": 1.6, "twinkle": 0.055},
+  "milky_way": {"intensity": 0.82, "width_deg": 15, "dust": 0.74, "star_bias": 1.4}
+}
+```
+
+`uniformity` corrects for the shape of the projected cells. A positive
+`magnitude_offset` dims stars. Set `milky_way.intensity` to zero to hide
+the band. The values in `sky.schema.json` affect only your view.
+
 In the editor from Alpha 62 onwards, a personal override takes priority over a named sky profile. Each property then follows the profile override, the body's own theme, the base theme and finally the original sky. To try your theme without personal overrides, choose **Original**, create a profile and select the base theme. **Cancel** keeps your previous settings. Local preferences live outside your mod. A shared profile of up to 16 KiB carries only a name, theme references and profile overrides.

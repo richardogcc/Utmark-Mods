@@ -15,6 +15,153 @@
       "extends": {
          "type": "string"
       },
+      "stars": {
+         "type": "object",
+         "additionalProperties": false,
+         "properties": {
+            "density": {
+               "type": "number",
+               "minimum": 0,
+               "maximum": 6
+            },
+            "magnitude_offset": {
+               "type": "number",
+               "minimum": -2,
+               "maximum": 4
+            },
+            "size_multiplier": {
+               "type": "number",
+               "minimum": 0.6,
+               "maximum": 1.7
+            },
+            "brightness": {
+               "type": "number",
+               "minimum": 0,
+               "maximum": 4
+            },
+            "tint_r": {
+               "type": "number",
+               "minimum": 0,
+               "maximum": 1
+            },
+            "tint_g": {
+               "type": "number",
+               "minimum": 0,
+               "maximum": 1
+            },
+            "tint_b": {
+               "type": "number",
+               "minimum": 0,
+               "maximum": 1
+            },
+            "temperature_k": {
+               "type": "number",
+               "minimum": 3000,
+               "maximum": 10000
+            },
+            "variation": {
+               "type": "number",
+               "minimum": 0,
+               "maximum": 1
+            },
+            "twinkle": {
+               "type": "number",
+               "minimum": 0,
+               "maximum": 0.16
+            },
+            "uniformity": {
+               "type": "number",
+               "minimum": 0,
+               "maximum": 1
+            },
+            "clustering": {
+               "type": "number",
+               "minimum": 0,
+               "maximum": 1
+            },
+            "horizon_fade": {
+               "type": "number",
+               "minimum": 0,
+               "maximum": 1
+            },
+            "extinction": {
+               "type": "number",
+               "minimum": 0,
+               "maximum": 1
+            },
+            "moon_fade": {
+               "type": "number",
+               "minimum": 0,
+               "maximum": 1
+            },
+            "cloud_fade": {
+               "type": "number",
+               "minimum": 0,
+               "maximum": 1
+            }
+         }
+      },
+      "milky_way": {
+         "type": "object",
+         "additionalProperties": false,
+         "properties": {
+            "intensity": {
+               "type": "number",
+               "minimum": 0,
+               "maximum": 6
+            },
+            "saturation": {
+               "type": "number",
+               "minimum": 0,
+               "maximum": 3
+            },
+            "contrast": {
+               "type": "number",
+               "minimum": 0.25,
+               "maximum": 3
+            },
+            "width_deg": {
+               "type": "number",
+               "minimum": 3,
+               "maximum": 42
+            },
+            "pole_ra_deg": {
+               "type": "number",
+               "minimum": 0,
+               "maximum": 360
+            },
+            "pole_dec_deg": {
+               "type": "number",
+               "minimum": -90,
+               "maximum": 90
+            },
+            "dust": {
+               "type": "number",
+               "minimum": 0,
+               "maximum": 1
+            },
+            "nebula": {
+               "type": "number",
+               "minimum": 0,
+               "maximum": 1
+            },
+            "moon_fade": {
+               "type": "number",
+               "minimum": 0,
+               "maximum": 1
+            },
+            "extinction": {
+               "type": "number",
+               "minimum": 0,
+               "maximum": 1
+            },
+            "star_bias": {
+               "type": "number",
+               "minimum": 0,
+               "maximum": 3
+            }
+         }
+      },
       "sun": {
          "type": "object",
          "additionalProperties": false,
