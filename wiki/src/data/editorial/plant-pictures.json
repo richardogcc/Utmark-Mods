@@ -113,5 +113,25 @@
     "day": 9,
     "en": "Magenta raspberries among pointed leaflets on arching canes in the shade of birches.",
     "es": "Frambuesas de color magenta entre folíolos puntiagudos en las ramas arqueadas, a la sombra de los abedules."
+  },
+  "core:moss_cushion": {
+    "day": 9,
+    "en": "Rounded cushions of green moss grow together beside a fern, half in shadow.",
+    "es": "Cojines redondeados de musgo verde junto a un helecho, en parte a la sombra."
+  },
+  "core:twigs": {
+    "day": 9,
+    "en": "Thin brown twigs with forked ends in the short grass between ferns.",
+    "es": "Ramitas marrones con puntas bifurcadas en la hierba baja entre los helechos."
+  },
+  "core:pine_cones": {
+    "day": 9,
+    "en": "Five brown pine cones with open scales in the grass beside a patch of bare ground.",
+    "es": "Cinco piñas marrones con escamas abiertas en la hierba junto a un claro de tierra."
+  },
+  "core:mossy_stone": {
+    "day": 9,
+    "en": "A green-grey stone with dark fissures in the grass among small wildflowers.",
+    "es": "Una piedra gris verdosa con grietas oscuras entre la hierba y las flores silvestres."
   }
 }
