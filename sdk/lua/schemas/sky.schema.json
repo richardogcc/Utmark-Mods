@@ -159,6 +159,10 @@
                "type": "number",
                "minimum": 0,
                "maximum": 3
+            },
+            "texture": {
+               "type": "string",
+               "pattern": "^ui/images/[a-z0-9_-]{1,64}[.]png$"
             }
          }
       },

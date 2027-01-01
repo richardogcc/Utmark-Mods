@@ -129,4 +129,9 @@ midnight and look high to the north-west.
 `magnitude_offset` dims stars. Set `milky_way.intensity` to zero to hide
 the band. The values in `sky.schema.json` affect only your view.
 
+To tint the dust lanes, set `milky_way.texture` to `ui/images/band.png`.
+Use a square PNG like a Moon image. Match the left and right edges for a full
+turn. The centre row follows the band. Transparent areas retain the original
+colours. Keep intensity above zero.
+
 In the editor from Alpha 62 onwards, a personal override takes priority over a named sky profile. Each property then follows the profile override, the body's own theme, the base theme and finally the original sky. To try your theme without personal overrides, choose **Original**, create a profile and select the base theme. **Cancel** keeps your previous settings. Local preferences live outside your mod. A shared profile of up to 16 KiB carries only a name, theme references and profile overrides.
