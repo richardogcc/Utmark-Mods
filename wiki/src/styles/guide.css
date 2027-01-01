@@ -104,6 +104,19 @@ html:not(.js) .spoilers {
 .things .ref:hover .word {
   text-decoration: underline;
 }
+.field-photo {
+  display: none;
+}
+.field-gallery .things {
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr));
+  row-gap: var(--s5);
+}
+.field-gallery .field-photo {
+  display: block;
+}
+.field-gallery .shot {
+  margin-bottom: 0;
+}
 .things.told {
   grid-template-columns: minmax(0, 1fr);
 }

@@ -1,12 +1,13 @@
 ---
 // A shelf of the guide: every thing of a sort, by its name and with its picture.
 import Ref from '../../../../components/Ref.astro';
+import Shot from '../../../../components/Shot.astro';
 import Base from '../../../../layouts/Base.astro';
 import { type Lang, LANGS, valueText } from '../../../../lib/data.ts';
 import { catalogueName, shelfText } from '../../../../lib/nav.ts';
 import { colours } from '../../../../lib/players/field-colour.ts';
 import { uses } from '../../../../lib/players/harvest.ts';
-import { activityTags, categories, habitatKeys, habitatName, siteTags, suggestedRegions, year } from '../../../../lib/players/botany.ts';
+import { activityTags, categories, fieldPicture, habitatKeys, habitatName, siteTags, suggestedRegions, year } from '../../../../lib/players/botany.ts';
 import { groups } from '../../../../lib/players/groups.ts';
 import { SHELF_IDS, type ShelfId } from '../../../../lib/players/names.ts';
 import { secret } from '../../../../lib/players/secrets.ts';
@@ -84,6 +85,13 @@ const toc = all.length > 1 ? all.map((g, i) => ({ id: `g${i}`, text: g.text })) 
               {habitatKeys.map((key) => <option value={key}>{habitatName(lang, key)}</option>)}
             </select>
           </label>
+          <label>
+            <span>{pick(lang, 'View', 'Vista')}</span>
+            <select class="field" name="view">
+              <option value="all">{pick(lang, 'All entries', 'Todas las fichas')}</option>
+              <option value="photos">{pick(lang, 'Photos from the game', 'Fotos del juego')}</option>
+            </select>
+          </label>
         </>}
         <p aria-live="polite"><b class="num" data-count>{many}</b> {pick(lang, 'in all', 'en total')}</p>
       </form>
@@ -92,12 +100,16 @@ const toc = all.length > 1 ? all.map((g, i) => ({ id: `g${i}`, text: g.text })) 
       <section>
         {g.text && <h2 id={`g${i}`}>{g.text}</h2>}
         <ul class:list={['things', { told }]}>
-          {g.list.map((e) => (
-            <li data-sites={plants ? siteTags(e) : undefined} data-activity={plants && !secret(e) ? activityTags(e) : undefined} data-find={secret(e) ? '' : title(lang, e)}>
-              <Ref lang={lang} e={e} />
-              {told && !secret(e) && <p>{summary(lang, e)}</p>}
-            </li>
-          ))}
+          {g.list.map((e) => {
+            const field = plants && fieldPicture(lang, e);
+            return (
+              <li data-photo={field ? field.season : undefined} data-sites={plants ? siteTags(e) : undefined} data-activity={plants && !secret(e) ? activityTags(e) : undefined} data-find={secret(e) ? '' : title(lang, e)}>
+                {field && <template data-field-photo><div class="field-photo"><Shot lang={lang} name={field.name} alt={field.alt} caption={field.caption} /></div></template>}
+                <Ref lang={lang} e={e} />
+                {told && !secret(e) && <p>{summary(lang, e)}</p>}
+              </li>
+            );
+          })}
         </ul>
       </section>
     ))}

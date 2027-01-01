@@ -154,5 +154,5 @@ export function fieldPicture(lang: Lang, e: Entry) {
   const season = year.findLast((s) => Number(s.rec.first_day) <= shot.day);
   if (!season) return;
   const caption = title(lang, season) + pick(lang, ' in Utmark · Day ', ' en Utmark · Día ') + shot.day;
-  return { name: 'plants-' + e.slug, alt: title(lang, e) + '. ' + shot[lang], caption };
+  return { season: season.slug, name: 'plants-' + e.slug, alt: title(lang, e) + '. ' + shot[lang], caption };
 }

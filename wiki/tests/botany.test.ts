@@ -205,11 +205,13 @@ test('field photographs have public species, two sizes and captions in both lang
     for (const lang of LANGS) {
       const field = fieldPicture(lang, e)!;
       assert.ok(field.alt.length > 30);
+      assert.ok(activityTags(e).split(' ').includes(field.season + '/present'), id);
       const image = capture(field.name);
       assert.equal(image.width, 1920);
       assert.equal(image.height, 476);
     }
   }
+  assert.equal(fieldPicture('en', plant('bolete'))?.season, 'haust');
   assert.equal(fieldPicture('es', plant('flax'))?.caption, 'Verano en Utmark · Día 9');
   assert.equal(fieldPicture('en', find('core:item', 'core:fly_agaric')!), undefined);
 });
