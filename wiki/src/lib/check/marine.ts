@@ -15,6 +15,21 @@ export function checkSpecies(r: Fields, no: No): void {
     no('solitary_breach_milli', 'set a breach rate for these conditions', 'indica la frecuencia de salto para estas condiciones');
 }
 
+type Role = 'female' | 'male' | 'juvenile' | 'calf';
+
+// marine_family.cpp consumes one 0..99 roll per member. The editor lets
+// creators vary the rolls directly, without estimating a seed or location.
+export function familyMember(r: Fields, previous: Role | undefined, roll: number) {
+  let role: Role = 'female';
+  if (previous) {
+    if (r.calf_body && previous === 'female' && roll < 26) role = 'calf';
+    else if (r.juvenile_body && roll >= 26 && roll < 51) role = 'juvenile';
+    else if (roll >= 76) role = 'male';
+  }
+  const body = role === 'female' ? r.adult_body : r[role + '_body'] || r.adult_body;
+  return { role, body: String(body) };
+}
+
 // MarineHabitat::visitor uses one integer draw, including when a seasonal school is present.
 export function visitBands(r: Fields, warmth: number) {
   const mild = Math.max(0, Math.min(1000, warmth));

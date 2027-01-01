@@ -260,6 +260,17 @@ textarea.field {
 .sea-scale :first-child .site-track span {
   background: var(--gold);
 }
+.sea-family > div {
+  padding: var(--s3);
+  border-inline-start: 2px solid var(--rule-gold);
+  overflow-wrap: anywhere;
+}
+.sea-family code {
+  display: block;
+  padding: var(--s1) 0;
+  white-space: normal;
+  background: none;
+}
 .site-bands, .site-peaks {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));

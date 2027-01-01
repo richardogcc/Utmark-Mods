@@ -1,14 +1,41 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { kindEvents } from '../src/lib/context.ts';
-import { LANGS, eventText, entries, find, name, picture } from '../src/lib/data.ts';
+import { type Entry, LANGS, eventText, entries, find, name, picture } from '../src/lib/data.ts';
 import { summary } from '../src/lib/summary.ts';
 import { seaPlates } from '../src/lib/players/side-by-side.ts';
 import { urlFrom } from '../src/lib/players/links.ts';
 import { entryUrl, page } from '../src/lib/routes.ts';
 import { cost, functionNamed, kindsWithFunction, moment } from '../src/lib/luaapi.ts';
-import { checkSpecies, visitBands } from '../src/lib/check/marine.ts';
+import { checkSpecies, familyMember, visitBands } from '../src/lib/check/marine.ts';
 import { web } from '../src/lib/web.ts';
+
+test('family rolls select the rig and keep a calf next to its mother', () => {
+  const rigs = { adult_body: 'a', male_body: 'm', juvenile_body: 'j', calf_body: 'c' };
+  const adult = { role: 'female', body: 'a' };
+  assert.deepEqual(familyMember(rigs, undefined, 99), adult);
+  for (const roll of [0, 25]) {
+    assert.deepEqual(familyMember(rigs, 'female', roll), { role: 'calf', body: 'c' });
+    for (const role of ['male', 'juvenile', 'calf'] as const) assert.deepEqual(familyMember(rigs, role, roll), adult);
+  }
+  for (const roll of [26, 50]) assert.deepEqual(familyMember(rigs, 'male', roll), { role: 'juvenile', body: 'j' });
+  for (const roll of [51, 75]) assert.deepEqual(familyMember(rigs, 'female', roll), adult);
+  for (const roll of [76, 99]) assert.deepEqual(familyMember(rigs, 'female', roll), { role: 'male', body: 'm' });
+  const shared = { adult_body: 'a' };
+  for (const roll of [0, 26]) assert.deepEqual(familyMember(shared, 'female', roll), adult);
+  assert.deepEqual(familyMember(shared, 'female', 76), { role: 'male', body: 'a' });
+});
+
+test('changing a female into a juvenile also removes the following calf', () => {
+  const species = find('core:marine_species', 'core:orca');
+  assert.ok(species);
+  const r = species.rec;
+  const lead = familyMember(r, undefined, 0);
+  const next = (roll: number) => familyMember(r, familyMember(r, lead.role, roll).role, 12);
+  assert.equal(next(60).body, 'core:orca.calf');
+  assert.equal(next(26).body, 'core:orca.female');
+  assert.equal(next(12).body, 'core:orca.female');
+});
 
 test('one visitor roll uses integer climate interpolation and saturates at a thousand', () => {
   const habitat = { cold_visit_milli: 160, mild_visit_milli: 21, school_bonus_milli: 600 };
@@ -83,7 +110,7 @@ test('orca profiles have distinct names and two-way labels in the reference grap
       assert.ok(match, field);
       assert.ok(words[match[2]] && words[match[3]]);
     }
-    const bodies = entries('core:marine_body').filter((e) => expected.some((f) => orca.rec[f] === e.rec.id));
+    const bodies: Entry[] = entries('core:marine_body').filter((e) => expected.some((f) => orca.rec[f] === e.rec.id));
     assert.equal(new Set(bodies.map((e) => name(l, e))).size, 4);
     for (const body of bodies) assert.match(summary(l, body), /\d m/);
     assert.ok(summary(l, orca).includes(String(Number(orca.rec.min_depth_mm) / 1000) + ' m'));

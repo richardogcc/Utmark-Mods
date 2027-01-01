@@ -1,5 +1,5 @@
 import type { Fields } from '../../lib/check/types.ts';
-import { visitBands } from '../../lib/check/marine.ts';
+import { familyMember, visitBands } from '../../lib/check/marine.ts';
 import { el, num, say } from './kit.ts';
 
 // This fieldset lives in the record form. Keep preview inputs out of the editor and its exported JSON.
@@ -7,7 +7,7 @@ export function marinePreview(panel: HTMLElement, kind: string, r: Fields): void
   const result = el('p', 'small');
   result.setAttribute('aria-live', 'polite');
   const controls = el('div', 'site-bands');
-  const range = (label: string, low: number, high: number, start: number, unit: string) => {
+  const range = (label: string, low: number, high: number, start: number, unit: string, parent = controls) => {
     const x = el('input');
     x.type = 'range';
     x.min = String(low);
@@ -21,7 +21,7 @@ export function marinePreview(panel: HTMLElement, kind: string, r: Fields): void
     };
     sync();
     x.addEventListener('input', sync);
-    controls.append(el('label', '', label, value, x));
+    parent.append(el('label', '', label, value, x));
     return () => x.valueAsNumber;
   };
   function present(title: string, explain: string, read: () => string): void {
@@ -82,5 +82,41 @@ export function marinePreview(panel: HTMLElement, kind: string, r: Fields): void
         const distance = num(seconds() * Number(r.cruise_mms) / 1000);
         return say(`Group of ${count()}. Each travels ${distance} m.`, `Grupo de ${count()}. Cada animal recorre ${distance} m.`);
       });
+    const family = el('div', 'site-bands sea-family');
+    const names = {
+      female: say('Female', 'Hembra'), male: say('Male', 'Macho'),
+      juvenile: say('Juvenile', 'Juvenil'), calf: say('Calf', 'Cría'),
+    };
+    // Keep the controls mounted so a change of size preserves rolls and keyboard focus.
+    const rolls = [12, 38, 84, 55, 6, 73, 24];
+    const slots = Array.from({ length: Number(r.group_max) }, (_, i) => {
+      const title = el('strong'), body = el('code');
+      const card = el('div', '', title, body);
+      const roll = i ? range(say(`Roll ${i + 1}`, `Tirada ${i + 1}`), 0, 99, rolls[(i - 1) % rolls.length], '', card) : () => 0;
+      family.append(card);
+      return { title, body, card, roll };
+    });
+    function updateFamily() {
+      let last: ReturnType<typeof familyMember>['role'] | undefined;
+      const n = count();
+      for (const [i, slot] of slots.entries()) {
+        slot.card.hidden = i >= n;
+        if (slot.card.hidden) continue;
+        const { role, body } = familyMember(r, last, slot.roll());
+        const mother = role === 'calf' ? say(` · mother ${i}`, ` · madre ${i}`) : '';
+        last = role;
+        if (role === slot.card.dataset.role) continue;
+        slot.card.dataset.role = role;
+        slot.title.textContent = `${i + 1}. ${names[role]}${mother}`;
+        slot.body.textContent = body;
+      }
+    }
+    family.addEventListener('input', (e) => { e.stopPropagation(); updateFamily(); });
+    family.addEventListener('change', (e) => e.stopPropagation());
+    controls.addEventListener('input', updateFamily);
+    updateFamily();
+    panel.append(el('h3', '', say('Build a family', 'Forma una familia')),
+      el('p', 'hint', say('A female leads. Change a roll to see how it affects the next animal. Only the game chooses the actual family.',
+        'Una hembra guía al grupo. Cambia una tirada y observa cómo afecta al siguiente animal. El juego elige la familia real.')), family);
   }
 }
