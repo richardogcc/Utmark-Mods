@@ -42,3 +42,13 @@ utmark-mod inspect shelf_visitors.utmod
 ```
 
 Busca `0.2.0-alpha.51` en la salida de `inspect`. Ahora cambia solo `min_depth_mm` de 6000 a 1000 en la copia y vuelve a ejecutar `validate`. El cuerpo necesita 610 mm por encima del eje y 490 por debajo. La herramienta rechaza la especie con `adult_body does not fit at min_depth_mm`. Recupera los 6000 mm y comprueba que la validación vuelve a pasar.
+
+## Saltos de primavera en la Alpha 53
+
+Para cambiar el comportamiento de un animal que ya puedes ver en el juego, prueba [Saltos de primavera](https://github.com/richardogcc/Utmark-Mods/tree/main/examples/spring_breaches). Copia la carpeta completa con los dos manifiestos. Este paquete cambia el hábitat que usan las yubartas del juego.
+
+<File of="examples/spring_breaches" path="data/shelf.json" />
+
+En primavera cada familia tiene un 75 % de probabilidad de disponer de cinco minutos para saltar, seguidos de dos de descanso. Incluso en esos cinco minutos, el salto requiere un adulto solitario, mar en calma y espacio para caer. En otoño aún puedes ver a la ballena salir a respirar.
+
+Desde la carpeta superior, repite los tres comandos anteriores sustituyendo `shelf_visitors` por `spring_breaches`, incluido el nombre del archivo. Comprueba que `inspect` indica `0.2.0-alpha.53`. En cooperativo, usa el mismo archivo en el servidor y en todos los clientes.

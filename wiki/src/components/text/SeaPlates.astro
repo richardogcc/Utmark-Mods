@@ -1,0 +1,33 @@
+---
+import { seaPlates } from '../../lib/players/side-by-side.ts';
+import { langOf } from './lang.ts';
+const plates = seaPlates(langOf(Astro.url));
+---
+
+<div class="sea-plates">
+  {plates.map(({ src, title, length }) => (
+    <figure>
+      <img src={src} width="1120" height="340" loading="lazy" alt="" />
+      <figcaption>{title} <span>{length}</span></figcaption>
+    </figure>
+  ))}
+</div>
+
+<style>
+  .sea-plates {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+    gap: var(--s4);
+    margin-block: var(--s4);
+  }
+  .sea-plates figure { margin: 0; }
+  .sea-plates img { display: block; width: 100%; height: auto; }
+  .sea-plates figcaption {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: var(--s2);
+    margin-top: var(--s1);
+  }
+  .sea-plates span { white-space: nowrap; font-variant-numeric: tabular-nums; }
+</style>

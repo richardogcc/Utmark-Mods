@@ -119,6 +119,66 @@
   "en": "Trout",
   "es": "Truchas"
  },
+ "core:dolphin.adult": {
+  "en": "Adult white-beaked dolphin",
+  "es": "Delfín de hocico blanco adulto"
+ },
+ "core:greenland_shark.adult": {
+  "en": "Adult Greenland shark",
+  "es": "Tiburón de Groenlandia adulto"
+ },
+ "core:grey_seal.adult": {
+  "en": "Adult grey seal",
+  "es": "Foca gris adulta"
+ },
+ "core:grey_seal.calf": {
+  "en": "Grey seal pup",
+  "es": "Cría de foca gris"
+ },
+ "core:harbour_seal.adult": {
+  "en": "Adult harbour seal",
+  "es": "Foca común adulta"
+ },
+ "core:humpback.adult": {
+  "en": "Adult humpback whale",
+  "es": "Ballena jorobada adulta"
+ },
+ "core:humpback.calf": {
+  "en": "Humpback calf",
+  "es": "Cría de ballena jorobada"
+ },
+ "core:humpback.white": {
+  "en": "White humpback whale",
+  "es": "Ballena jorobada blanca"
+ },
+ "core:minke.adult": {
+  "en": "Adult minke whale",
+  "es": "Rorcual aliblanco adulto"
+ },
+ "core:porpoise.adult": {
+  "en": "Adult harbour porpoise",
+  "es": "Marsopa común adulta"
+ },
+ "core:dolphin.shelf": {
+  "en": "White-beaked dolphins on the continental shelf",
+  "es": "Delfines de hocico blanco de la plataforma continental"
+ },
+ "core:greenland_shark.deep": {
+  "en": "Deep waters of the Greenland shark",
+  "es": "Aguas profundas del tiburón de Groenlandia"
+ },
+ "core:humpback.shelf": {
+  "en": "Humpbacks on the continental shelf",
+  "es": "Ballenas jorobadas de la plataforma continental"
+ },
+ "core:minke.shelf": {
+  "en": "Minke whales on the continental shelf",
+  "es": "Rorcuales aliblancos de la plataforma continental"
+ },
+ "core:porpoise.coast": {
+  "en": "Coastal waters of the harbour porpoise",
+  "es": "Aguas costeras de la marsopa común"
+ },
  "core:orca.calf": {
   "en": "Orca calf",
   "es": "Cría de orca"

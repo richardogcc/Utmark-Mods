@@ -1,7 +1,10 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { LANGS, entries, find, name } from '../src/lib/data.ts';
+import { LANGS, entries, find, name, picture } from '../src/lib/data.ts';
 import { summary } from '../src/lib/summary.ts';
+import { seaPlates } from '../src/lib/players/side-by-side.ts';
+import { urlFrom } from '../src/lib/players/links.ts';
+import { entryUrl, page } from '../src/lib/routes.ts';
 import { web } from '../src/lib/web.ts';
 
 test('orca profiles have distinct names and two-way labels in the reference graph', () => {
@@ -22,5 +25,41 @@ test('orca profiles have distinct names and two-way labels in the reference grap
     assert.equal(new Set(bodies.map((e) => name(l, e))).size, 4);
     for (const body of bodies) assert.match(summary(l, body), /\d m/);
     assert.ok(summary(l, orca).includes(String(Number(orca.rec.min_depth_mm) / 1000) + ' m'));
+  }
+});
+
+test('fish prey links lead players to feeding grounds and creators to the habitat record', () => {
+  const habitat = find('core:marine_habitat', 'core:humpback.shelf');
+  const prey = find('core:fish', 'core:fish.herring');
+  assert.ok(habitat && prey);
+  for (const l of LANGS) {
+    const at = (route: string) => new URL(route, 'http://localhost');
+    assert.equal(urlFrom(at(page(l, 'players/fishing')), l, habitat), page(l, 'players/exploration'));
+    assert.equal(urlFrom(at(entryUrl(l, prey)), l, habitat), entryUrl(l, habitat));
+  }
+});
+
+test('the journal illustrations and adult sizes come from the same species as the creator reference', () => {
+  const species = entries('core:marine_species');
+  assert.ok(species.length >= 8);
+  assert.equal(new Set(species.map(picture)).size, species.length);
+  for (const e of species) {
+    assert.match(picture(e) ?? '', /^\/media\/field\/sea_.+\.webp$/);
+    const adult = find('core:marine_body', e.rec.adult_body);
+    assert.ok(adult && Number(adult.rec.length_mm) > 0);
+  }
+  for (const lang of LANGS) {
+    const rows = seaPlates(lang);
+    assert.deepEqual(rows.map((p) => p.size), rows.map((p) => p.size).toSorted((a, b) => b - a));
+    assert.ok(rows.some((p) => p.length === (lang === 'es' ? '1,56 m' : '1.56 m')));
+    const shark = find('core:marine_species', 'core:greenland_shark');
+    assert.ok(shark);
+    assert.match(summary(lang, shark), lang === 'es' ? /solitario/ : /alone/);
+    const { nodes, links, words } = web(lang);
+    for (const [fromId, toId] of [['core:humpback', 'core:humpback.white'], ['core:humpback.shelf', 'core:fish.herring']]) {
+      const match = links.find(([from, to]) => nodes[from]?.[1] === fromId && nodes[to]?.[1] === toId);
+      assert.ok(match, `${fromId} to ${toId}`);
+      assert.ok(words[match[2]] && words[match[3]]);
+    }
   }
 });

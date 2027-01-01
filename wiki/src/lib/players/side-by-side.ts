@@ -1,7 +1,18 @@
 // Things of a sort in a table, with the fields that say what each is good for, in the words of the guide.
-import { type Entry, type Lang, entries, find, kindDecl } from '../data.ts';
+import { type Entry, type Lang, entries, find, kindDecl, name, picture } from '../data.ts';
+import { num } from '../units.ts';
 import { ledger } from './ledger.ts';
 import { secret } from './secrets.ts';
+
+/** Journal prints show identifying marks. Their frame has no bearing on the animal's length. */
+export function seaPlates(l: Lang) {
+  return entries('core:marine_species').map((e) => {
+    const size = find('core:marine_body', e.rec.adult_body)?.rec.length_mm;
+    const src = picture(e);
+    if (!src || typeof size !== 'number' || size <= 0) throw new Error(`Missing adult plate or length for ${e.rec.id}`);
+    return { src, title: name(l, e), size, length: `${num(l, size / 1000)} m` };
+  }).sort((a, b) => b.size - a.size);
+}
 
 const USUAL: Record<string, string> = {
   weapon: 'damage,reach_mm,stamina',

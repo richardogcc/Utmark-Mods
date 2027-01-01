@@ -6628,6 +6628,13 @@
    ],
    "traits": []
   },
+  "core:shore_slab": {
+   "regions": [
+    "coastal_plains",
+    "archipelago_coast"
+   ],
+   "traits": []
+  },
   "core:spotted_orchid": {
    "regions": [],
    "traits": [

@@ -1,7 +1,7 @@
 // The pieces that only the chapters of the guide use, as plain text.
 import { type Lang, description, entries, find, kindDecl, meta, name } from '../data.ts';
 import { CAUSES } from './causes.ts';
-import { sideBySide } from './side-by-side.ts';
+import { seaPlates, sideBySide } from './side-by-side.ts';
 import { bindings, keyName, keyOf, sayPlain, title } from './words.ts';
 
 const row = (cells: string[]): string => `| ${cells.join(' | ')} |`;
@@ -11,6 +11,8 @@ const table = (heads: string[], rows: string[][]): string => ['', row(heads), ro
 export function guidePiece(l: Lang, tag: string, a: Record<string, string>): string | undefined {
   const es = l === 'es';
   switch (tag) {
+    case 'SeaPlates':
+      return table(es ? ['Especie', 'Longitud del adulto'] : ['Species', 'Adult length'], seaPlates(l).map((p) => [p.title, p.length]));
     case 'Compare': {
       const t = sideBySide(l, a.k ?? '', a.ids, a.f);
       return table([es ? 'Nombre' : 'Name', ...t.heads], t.rows.map((r) => [title(l, r.e), ...r.cells]));

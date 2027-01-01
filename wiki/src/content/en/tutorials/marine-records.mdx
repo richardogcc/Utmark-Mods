@@ -42,3 +42,13 @@ utmark-mod inspect shelf_visitors.utmod
 ```
 
 Look for `0.2.0-alpha.51` in the output of `inspect`. Now change only `min_depth_mm` from 6000 to 1000 in your copy and run `validate` again. The body needs 610 mm above its axis and 490 below. The tool rejects the species with `adult_body does not fit at min_depth_mm`. Restore the original 6000 mm and check that validation passes again.
+
+## Spring breaches in Alpha 53
+
+To change an animal you can already see, try [Spring breaches](https://github.com/richardogcc/Utmark-Mods/tree/main/examples/spring_breaches). Copy the whole folder, including both manifests. This pack changes the habitat used by the game's humpbacks.
+
+<File of="examples/spring_breaches" path="data/shelf.json" />
+
+In spring, each family has a 75% chance of getting a five-minute display window followed by two minutes of rest. Even in an open window a breach needs a solitary adult, calm water and space to land. In autumn you can still see the whale come up for air.
+
+From the parent folder, run the three commands above with `spring_breaches` in place of `shelf_visitors`, including the archive name. Check that `inspect` reports `0.2.0-alpha.53`. For a co-op outing use the same archive on the server and every client.

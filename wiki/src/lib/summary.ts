@@ -60,6 +60,12 @@ function made(l: Lang, e: Entry): string {
     }
     case 'core:marine_species': {
       const depth = num(l, n(r.min_depth_mm) / 1000);
+      if (r.group_max === 1)
+        return es ? `Nada en solitario en aguas de al menos ${depth} m de profundidad`
+          : `Swims alone in water at least ${depth} m deep`;
+      if (r.group_min === 1 && r.group_max === 2)
+        return es ? `Nada en solitario o en pareja en aguas de al menos ${depth} m de profundidad`
+          : `Swims alone or in pairs in water at least ${depth} m deep`;
       return es ? `Viaja en grupos de ${n(r.group_min)} a ${n(r.group_max)} en aguas de al menos ${depth} m de profundidad`
         : `Travels in groups of ${n(r.group_min)} to ${n(r.group_max)} in water at least ${depth} m deep`;
     }

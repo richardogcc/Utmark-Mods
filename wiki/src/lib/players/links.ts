@@ -14,6 +14,7 @@ const CHAPTER: Record<string, string> = {
   calendar: 'weather',
   water: 'survival',
   ground: 'exploration',
+  marine_habitat: 'exploration',
   vitals: 'survival',
   gait: 'controls',
   wilds: 'hunting',

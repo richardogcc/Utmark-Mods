@@ -258,6 +258,8 @@ export function picture(e: Entry): string | undefined {
     case 'core:dish':
     case 'core:producer':
       return iconOf(((e.rec.outputs as Fields[] | undefined)?.[0] ?? {}).item);
+    case 'core:marine_species':
+      return has(`field/sea_${id}.webp`);
     case 'core:profession':
       return iconOf(e.rec.hand);
     default: {
