@@ -75,6 +75,12 @@ pattern across distances. Only one coat per Core body may be active.
 Use a cetacean, a grey seal adult or pup, or an adult harbour seal.
 An explicit patrol model takes precedence.
 
+A dolphin habitat can set `school_prey` to `core:fish.herring`
+and `school_min_fish` to 16. The leader approaches one edge and the
+others follow on the opposite side. A group already crossing between
+seasonal shelves skips this manoeuvre. `school_families_milli` limits
+which groups can try. The fish remain available to anglers.
+
 ### Read the marine guide
 
 In Alpha 54 use API `1.0.0-rc.10`. Both sides can read these public

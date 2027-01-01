@@ -78,6 +78,12 @@ manchas al alejarse. Solo se admite un pelaje alternativo por cuerpo
 de Core. Puedes usar cetáceos, focas grises adultas o crías y focas
 comunes adultas. El modelo propio de un grupo tiene prioridad.
 
+En un hábitat de delfines, asigna `core:fish.herring` a `school_prey`
+y 16 a `school_min_fish`. El primer delfín se acerca por un lado y los
+demás lo siguen por el contrario. Los grupos con rutas migratorias entre
+plataformas se saltan esta maniobra. `school_families_milli` limita qué
+grupos pueden intentarla. Los peces siguen disponibles para la pesca.
+
 ### Consulta la guía marina
 
 En la Alpha 54 usa la API `1.0.0-rc.10`. Ambas partes pueden consultar
