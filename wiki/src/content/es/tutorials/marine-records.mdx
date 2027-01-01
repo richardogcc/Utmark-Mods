@@ -69,7 +69,13 @@ Abre `soundings/data/patrol.json`. La pareja hereda de `core:dolphin`. El hábit
 
 Cada plaza permite optar a una fracción de las zonas marinas. El fondo, la conexión con el mar abierto y la actividad de los jugadores siguen condicionando los avistamientos. También puedes partir de la orca, la jorobada, el rorcual aliblanco, la marsopa o el tiburón de Groenlandia. Al derivar de la jorobada fija `solitary_worlds_milli` en 0 para conservar un único ejemplar blanco. Las focas necesitan un acceso a tierra y quedan fuera de estas rutas.
 
-Todos los participantes necesitan el paquete. El diario reconoce la especie original por su cuerpo. Prueba en un mundo temporal y completa los datos de autor, licencia y compatibilidad antes de compartir el archivo.
+Todos los participantes necesitan el paquete. Prueba en un mundo temporal y completa los datos de autor, licencia y compatibilidad antes de compartir el archivo.
+
+## Escribe una ficha propia
+
+La plantilla utiliza `soundings:marine.pair.name` en el campo `name` de `soundings:pair`. Edita ese texto y `soundings:marine.pair.note` en los archivos `i18n/en.json` e `i18n/es.json`. El diario reserva la nota opcional `soundings:marine.pair.return` para el siguiente día de avistamiento. Si cambias de especie o de paquete, adapta las tres claves.
+
+La ficha usa la estampa de la especie base. Si conservas su nombre o falta la primera nota en inglés, se registra la especie base. Elige identificadores de especie sencillos, como `pair`. El diario da prioridad al identificador completo de una ficha cuando coincide con el de otra especie.
 
 ## Comprueba un modelo de cetáceo con el próximo SDK
 

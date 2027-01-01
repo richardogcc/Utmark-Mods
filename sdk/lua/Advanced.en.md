@@ -83,6 +83,14 @@ during a callback. Full entry IDs also work. The white individual has the
 separate entry `core:marine.humpback.white`. A pod behind land cannot
 unlock an entry through this API.
 
+The cetacean starter gives `soundings:pair` its own page. Set the species
+`name` to `soundings:marine.pair.name` and provide that key and
+`soundings:marine.pair.note` in the pack's English and Spanish catalogues.
+An optional `soundings:marine.pair.return` appears on a later day.
+The species ID and `soundings:marine.pair` both address this page.
+The illustration follows the parent profile. A patrol without its own
+name and note still records the original species.
+
 The event of the same name carries just `entry` on first observation.
 It does not replay on load or on a later day. Check the journal again
 if you miss an event. The [Sea notes example](examples/sea_notes/README.md)

@@ -137,6 +137,14 @@ desde un evento. También admite el identificador completo de la ficha.
 La yubarta blanca tiene su propia ficha `core:marine.humpback.white`.
 Un grupo oculto detrás de tierra no se descubre a través de esta API.
 
+La plantilla de cetáceos da a `soundings:pair` su propia ficha. Usa
+`soundings:marine.pair.name` como `name` de la especie y traduce esa clave
+y `soundings:marine.pair.note` en los catálogos inglés y español del mod.
+La nota opcional `soundings:marine.pair.return` aparece al volver a verla
+otro día. Puedes consultar la especie o la ficha `soundings:marine.pair`.
+La ilustración procede de la especie base. Si faltan el nombre propio
+o la nota, el diario sigue registrando la especie original.
+
 El evento del mismo nombre solo envía `entry` al descubrir la ficha.
 No se repite al cargar ni en días posteriores. Vuelve a consultar el
 diario si pierdes un evento. El [ejemplo Notas del mar](https://github.com/richardogcc/Utmark-Mods/blob/main/sdk/lua/examples/sea_notes/README.md)

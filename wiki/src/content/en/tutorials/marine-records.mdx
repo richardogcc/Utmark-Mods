@@ -69,7 +69,13 @@ Open `soundings/data/patrol.json`. The pair derives from `core:dolphin`. The hab
 
 Each slot makes a fraction of sea regions eligible. The seabed, a passage to open water and player activity still determine sightings. You can also start from the orca, humpback, minke, porpoise or Greenland shark. When deriving from the humpback set `solitary_worlds_milli` to 0 to keep one white individual. Seals need a landing and cannot use these routes.
 
-Everyone in a session needs the pack. The journal recognises the original species by its body. Use a throwaway world for testing and fill in the author, licence and compatibility details before sharing the archive.
+Everyone in a session needs the pack. Use a throwaway world for testing and fill in the author, licence and compatibility details before sharing the archive.
+
+## Write a field entry
+
+The starter sets `name` on `soundings:pair` to `soundings:marine.pair.name`. Edit this text and `soundings:marine.pair.note` in both `i18n/en.json` and `i18n/es.json`. The journal saves the optional `soundings:marine.pair.return` note for the next day you see them. Adapt all three keys when changing the species or pack ID.
+
+The page uses the parent species illustration. Keeping the parent name or omitting the first English note records the parent species. Choose simple local species IDs like `pair`. Full entry IDs take precedence when a different species has the same ID.
 
 ## Check a cetacean model with the next SDK
 

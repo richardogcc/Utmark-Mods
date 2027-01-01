@@ -3641,13 +3641,13 @@
   "en": {
    "lead": "Read an entry already earned on this profile. A white humpback has its own entry. Reopening the journal cannot trigger a new discovery.",
    "params": {
-    "id": "Core species ID or full field entry ID, such as core:marine.humpback.white."
+    "id": "Core or active patrol species ID, or a full field entry ID such as soundings:marine.pair."
    }
   },
   "es": {
    "lead": "Consulta una ficha desbloqueada en este perfil. La yubarta blanca tiene su propia ficha. Volver a abrir el diario no genera un descubrimiento.",
    "params": {
-    "id": "Identificador de especie de Core o identificador completo de la ficha, como core:marine.humpback.white."
+    "id": "Identificador de especie de Core o de una patrulla activa, o ficha completa como soundings:marine.pair."
    }
   },
   "code": [
