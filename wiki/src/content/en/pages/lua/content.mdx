@@ -176,6 +176,16 @@ utmark.events.on("player.day", function(e)
 end)
 ```
 
+### A scene at sea
+
+From Alpha 54, check `w and w.marine and w.aboard` before calling
+<F n="apparitions.spawn_near" /> from a server script with `apparitions`.
+Use `"needs_dry":false,"ocean_depth_m":12,"clear_m":8` in your
+`core:apparition`. The host checks for 12 m of sea at nine points on
+a 16 m square, then sets the anchor at still level plus `lift_mm`.
+Use the prefix `wash_` on up to six animated joints where the body
+breaks the surface. The game places rings and foam on the local waves.
+
 ## Field guide and foraging
 
 From Alpha 48 with API 1.0.0-rc.8, use <F n="flora.list" /> for up to 64 ids per page and <F n="flora.get" /> for one species. The next field gives the cursor for the following page and disappears at the end. Guide queries share the content lookup budget.

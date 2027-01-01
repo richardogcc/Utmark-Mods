@@ -3557,11 +3557,11 @@
  },
  "ocean.at": {
   "en": {
-   "lead": "Measure the water column at a live player's position. The signed wave displacement is relative to still water. Currents are positive east and south in metres per second.",
+   "lead": "Measure the water column at a live player's position. The aboard flag distinguishes a crew member from a swimmer. The signed wave displacement is relative to still water. Currents are positive east and south in metres per second.",
    "none": "Nil on dry land or if the player is absent."
   },
   "es": {
-   "lead": "Mide la columna de agua donde está el jugador. El desplazamiento de la ola lleva signo y se mide desde el nivel en calma. La corriente se expresa en metros por segundo hacia el este y el sur.",
+   "lead": "Mide la columna de agua donde está el jugador. El indicador aboard distingue a un tripulante de un nadador. El desplazamiento de la ola lleva signo y se mide desde el nivel en calma. La corriente se expresa en metros por segundo hacia el este y el sur.",
    "none": "Nil en seco o si el jugador está ausente."
   },
   "code": [

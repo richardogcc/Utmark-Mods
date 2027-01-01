@@ -178,6 +178,16 @@ utmark.events.on("player.day", function(e)
 end)
 ```
 
+### Una escena en el mar
+
+Desde la Alpha 54, comprueba `w and w.marine and w.aboard` antes de llamar a
+<F n="apparitions.spawn_near" /> en un script de servidor con `apparitions`.
+Incluye `"needs_dry":false,"ocean_depth_m":12,"clear_m":8` en tu
+`core:apparition`. El anfitrión exige 12 m de profundidad marina en nueve
+puntos de un cuadrado de 16 m de lado. Sitúa la figura en el nivel en calma
+más `lift_mm`. Usa el prefijo `wash_` en un máximo de seis huesos animados
+donde el cuerpo rompa la superficie. El juego coloca ondas y espuma sobre las olas.
+
 ## Guía de campo y recolección
 
 Desde la Alpha 48, con la API 1.0.0-rc.8, usa <F n="flora.list" /> para obtener hasta 64 identificadores por página y <F n="flora.get" /> para leer una especie. El campo next da el cursor de la página siguiente y desaparece al final. Las consultas de la guía comparten el presupuesto de contenido.
