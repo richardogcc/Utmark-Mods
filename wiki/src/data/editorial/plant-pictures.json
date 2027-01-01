@@ -278,5 +278,200 @@
     "day": 15,
     "en": "Small golden leaves carpet the ground beside a fern in autumn.",
     "es": "Pequeñas hojas doradas cubren el suelo junto a un helecho en otoño."
+  },
+  "core:dry_grass": {
+    "day": 9,
+    "en": "A group of straw-coloured blades on a hillside between conifers.",
+    "es": "Un grupo de hojas de color pajizo en una ladera entre coníferas."
+  },
+  "core:wetland_ore": {
+    "day": 9,
+    "en": "A low dark slab with a rusty edge among ferns and seed heads.",
+    "es": "Una losa oscura y baja con el borde oxidado entre helechos y espigas."
+  },
+  "core:juniper": {
+    "day": 9,
+    "en": "A dark, upright evergreen shrub on the grassy edge of a rocky hollow.",
+    "es": "Un arbusto oscuro y erguido de hoja perenne en el borde herboso de una hondonada rocosa."
+  },
+  "core:grass_tussock": {
+    "day": 9,
+    "en": "Short golden seed heads gathered in a dense tuft among taller meadow grasses.",
+    "es": "Espigas doradas y cortas agrupadas en una mata densa entre hierbas más altas."
+  },
+  "core:buttercup": {
+    "day": 9,
+    "en": "Yellow flowers with thin stems on a slope above a winding stream.",
+    "es": "Flores amarillas de tallos finos en una ladera sobre un arroyo sinuoso."
+  },
+  "core:forget_me_not": {
+    "day": 9,
+    "en": "Small blue flowers in the shade just above the rocky bank.",
+    "es": "Flores azules diminutas a la sombra, junto a la orilla rocosa."
+  },
+  "core:cornflower": {
+    "day": 9,
+    "en": "Bright blue heads on branching stems above the meadow grass.",
+    "es": "Flores de un azul intenso sobre tallos ramificados que sobresalen de la hierba."
+  },
+  "core:boulder": {
+    "day": 9,
+    "en": "A broad, weathered grey boulder in a clearing with birches.",
+    "es": "Un gran bloque de roca gris erosionada en un claro con abedules."
+  },
+  "core:windfall": {
+    "day": 9,
+    "en": "A fallen trunk with dark, deeply furrowed bark in a coastal meadow.",
+    "es": "Un tronco caído de corteza oscura con surcos profundos en una pradera costera."
+  },
+  "core:sea_twigs": {
+    "day": 9,
+    "en": "Short forked sticks washed up on the sand beside a long trunk.",
+    "es": "Ramitas bifurcadas que la marea ha dejado en la arena junto a un tronco largo."
+  },
+  "core:angelica": {
+    "day": 9,
+    "en": "A tall stem with pale flower clusters on a rocky slope beside a waterfall.",
+    "es": "Un tallo alto con grupos de flores claras en una ladera rocosa junto a una cascada."
+  },
+  "core:rust_seep": {
+    "day": 9,
+    "en": "A dark stone with a rusty edge among the pebbles on the bank.",
+    "es": "Una piedra oscura de borde rojizo entre los guijarros de la orilla."
+  },
+  "core:deadfall": {
+    "day": 9,
+    "en": "A long, crooked branch lies in deep shade on the forest floor.",
+    "es": "Una rama larga y retorcida en la sombra del bosque."
+  },
+  "core:birch": {
+    "day": 9,
+    "en": "Pale trunks and green foliage above a rocky ledge.",
+    "es": "Troncos claros y follaje verde sobre una repisa rocosa."
+  },
+  "core:reindeer_lichen": {
+    "day": 9,
+    "en": "Pale grey tufts clustered in short grass next to exposed stone.",
+    "es": "Matas de color gris claro agrupadas entre la hierba baja junto a la roca desnuda."
+  },
+  "core:shore_slab": {
+    "day": 9,
+    "en": "Flat dark rocks with green patches along the sandy shore.",
+    "es": "Rocas planas y oscuras con manchas verdes en la orilla de arena."
+  },
+  "core:bladder_wrack": {
+    "day": 9,
+    "en": "A short tuft of broad olive blades rooted among bands of sunlight on the seabed.",
+    "es": "Un haz de hojas anchas de color oliva entre franjas de luz en el fondo marino."
+  },
+  "core:bed_stone": {
+    "day": 9,
+    "en": "A dark submerged boulder surrounded by ripples of light on the sand.",
+    "es": "Una roca oscura sumergida entre reflejos ondulados de luz sobre la arena."
+  },
+  "core:tidal_rock": {
+    "day": 9,
+    "en": "An orange starfish and small blue shells on a submerged stone between green blades of eelgrass.",
+    "es": "Una estrella de mar naranja y pequeñas conchas azules sobre una piedra sumergida entre hojas verdes de zostera."
+  },
+  "core:eelgrass": {
+    "day": 9,
+    "en": "Long narrow blades form a green meadow between stones on the sandy seabed.",
+    "es": "Hojas largas y estrechas forman una pradera verde entre las piedras del fondo arenoso."
+  },
+  "core:kelp": {
+    "day": 9,
+    "en": "Long brown fronds arch towards the sunlit surface from a patch of stony seabed.",
+    "es": "Largas frondas pardas se arquean hacia la superficie iluminada desde el fondo pedregoso."
+  },
+  "core:sea_fingers": {
+    "day": 9,
+    "en": "Small orange and cream colonies of soft coral on the stony seabed.",
+    "es": "Pequeñas colonias de coral blando de tonos anaranjados y crema sobre el fondo pedregoso."
+  },
+  "core:red_weed": {
+    "day": 9,
+    "en": "Short broad red fronds on a bed of pale gravel beneath the sea.",
+    "es": "Frondas cortas y anchas de color rojo sobre un lecho de grava clara bajo el mar."
+  },
+  "core:pondweed": {
+    "day": 9,
+    "en": "Slender green stems with small paired leaves grow upright from the lake bed.",
+    "es": "Tallos verdes y finos con pequeñas hojas en parejas que crecen erguidos desde el fondo del lago."
+  },
+  "core:cloudberry": {
+    "day": 9,
+    "en": "A group of golden berries just above the grass in the shade of ferns.",
+    "es": "Un grupo de bayas doradas a ras de la hierba a la sombra de los helechos."
+  },
+  "core:red_currant": {
+    "day": 9,
+    "en": "Strings of red currants hang from the branches of a bush on a grassy slope.",
+    "es": "Racimos de grosellas rojas cuelgan de las ramas de un arbusto en una ladera cubierta de hierba."
+  },
+  "core:dwarf_willow": {
+    "day": 9,
+    "en": "Short woody stems with pale green leaves rise between the stones.",
+    "es": "Entre las piedras asoman tallos leñosos cortos con hojas verde claro."
+  },
+  "core:alpine_lichen": {
+    "day": 9,
+    "en": "Low ochre cushions beside a fern in the mountain turf.",
+    "es": "Cojines ocres a ras del suelo junto a un helecho de montaña."
+  },
+  "core:spruce_cones": {
+    "day": 9,
+    "en": "Long reddish brown cones lie in a shaft of light under low branches.",
+    "es": "Piñas alargadas de color castaño rojizo bajo las ramas bajas."
+  },
+  "core:lingonberry": {
+    "day": 15,
+    "en": "Small red berries among the upright leaves of a low shrub.",
+    "es": "Pequeñas bayas rojas entre las hojas erguidas de una mata baja."
+  },
+  "core:spotted_orchid": {
+    "day": 9,
+    "en": "Three lilac flower spikes stand out against a shaded forest floor.",
+    "es": "Tres espigas de flores lilas destacan en la sombra del bosque."
+  },
+  "core:stump": {
+    "day": 9,
+    "en": "A broad dark stump nestled among ferns and tall grass.",
+    "es": "Un tocón ancho y oscuro entre helechos y hierba alta."
+  },
+  "core:meadowsweet": {
+    "day": 9,
+    "en": "Sprays of cream flowers on tall reddish stems beside the river.",
+    "es": "Ramilletes de flores color crema sobre tallos altos y rojizos junto al río."
+  },
+  "core:twinflower": {
+    "day": 9,
+    "en": "Tiny pink bells just visible between fern fronds on the forest floor.",
+    "es": "Campanillas rosas diminutas que asoman entre los helechos del bosque."
+  },
+  "core:crowberry": {
+    "day": 13,
+    "en": "Low green shoots spread over a steep rock face above the trees.",
+    "es": "Brotes verdes y bajos sobre una roca escarpada por encima de los árboles."
+  },
+  "core:heather": {
+    "day": 13,
+    "en": "The tips of the heather turn mauve among the tall meadow grasses.",
+    "es": "Los extremos del brezo se tiñen de malva entre la hierba alta del prado."
+  },
+  "core:spruce": {
+    "day": 9,
+    "en": "A narrow spruce with drooping branches on the lakeshore below snowy peaks.",
+    "es": "Una pícea de ramas caídas junto a la orilla del lago, bajo cumbres nevadas."
+  },
+  "core:pine": {
+    "day": 9,
+    "en": "A rounded crown and a long stretch of bare trunk on a wooded slope.",
+    "es": "Copa redondeada y un largo tramo de tronco sin ramas en una ladera boscosa."
+  },
+  "core:cowslip": {
+    "day": 3,
+    "en": "Small bunches of yellow spring flowers in the short grass.",
+    "es": "Pequeños ramilletes de flores amarillas entre la hierba baja de primavera."
   }
 }
