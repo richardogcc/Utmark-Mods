@@ -1,6 +1,6 @@
 {
    "schema": 3,
-   "serial": 23,
+   "serial": 26,
    "made": "2027-01-01",
    "expires": "2027-04-01",
    "mods": [
@@ -697,6 +697,214 @@
          ]
       },
       {
+         "id": "jormungandr",
+         "official": true,
+         "featured": false,
+         "source": "mods/jormungandr",
+         "contributors": [],
+         "about": {
+            "en": {
+               "path": "mods/jormungandr/README.md",
+               "sha256": "fc22cbc51053d0a48d6bee0841e9542919bcbb912f911e2b795c0b9085c4e429",
+               "size": 1980
+            },
+            "es": {
+               "path": "mods/jormungandr/README.es.md",
+               "sha256": "971d4fb7d0378cfd94faf06089d633529803f8592fddb30c4769161a3ecd360b",
+               "size": 2188
+            }
+         },
+         "icon": {
+            "path": "mods/jormungandr/media/icon.png",
+            "sha256": "303e6b464b66d346c6536adbdd9a84eadb1e71e0662230b532733b7fed232bb7",
+            "size": 19379
+         },
+         "cover": {
+            "path": "mods/jormungandr/media/cover.jpg",
+            "sha256": "7b1f72942ec5f1764563c114e1ba7ae8298fb419a5289fa84ee58e8f2e7af1ec",
+            "size": 26836
+         },
+         "gallery": [
+            {
+               "path": "mods/jormungandr/media/journal.jpg",
+               "sha256": "e6690ae6d07f3e3a0f614a702c7c18de854d00c009574f4f51d495416af1d464",
+               "size": 106579
+            }
+         ],
+         "releases": [
+            {
+               "version": "1.0.0",
+               "date": "2027-01-01",
+               "channel": "stable",
+               "withdrawn": "",
+               "withdrawn_es": "",
+               "revoked": false,
+               "file": "jormungandr.utmod",
+               "size": 638382,
+               "sha256": "0424ba591ce829f0b9cc2ac72d1b1a4353b270bd5d0d246a1b2cb0f1f160dea5",
+               "content": "f43f2c7fcc4d4b5bc73f0dd06fe78c616f08542235c3ebc5c00b85d6bd813baa",
+               "unpacked": 1114681,
+               "script": {
+                  "scope": "server",
+                  "api": "1.0.0-rc.10",
+                  "first_game": "0.2.0-alpha.54",
+                  "permissions": [
+                     "apparitions",
+                     "players",
+                     "terrain",
+                     "ui",
+                     "weather"
+                  ],
+                  "memory": 4800461,
+                  "triangles": 16344
+               },
+               "pack": {"id":"jormungandr","version":"1.0.0","api":1,"affects":["simulation","presentation"],"dependencies":{"core":"^0.1.0"},"after":[],"before":[],"conflicts":[],"overrides":[]},
+               "mod": {
+   "format": 1,
+   "name": {
+      "en": "Jörmungandr",
+      "es": "Jörmungandr"
+   },
+   "summary": {},
+   "description": {
+      "en": "On a foggy night at sea, a ridge of scales runs under the keel. A second ridge breaks the surface far beyond the first.",
+      "es": "Una noche de niebla en alta mar, un lomo escamoso pasa bajo la quilla. Mucho más lejos asoma otro tramo."
+   },
+   "features": {},
+   "author": "Utmark",
+   "category": "creatures",
+   "tags": [
+      "apparition",
+      "legends",
+      "marine_fauna"
+   ],
+   "gameVersion": ">=0.2.0",
+   "multiplayer": "required",
+   "optional": {},
+   "permissions": [],
+   "license": "CC0-1.0",
+   "links": {},
+   "icon": "media/icon.png",
+   "cover": "media/cover.jpg",
+   "gallery": [
+      "media/journal.jpg"
+   ],
+   "changes": []
+}
+,
+               "reach": "gameplay",
+               "holds": [
+                  "records",
+                  "script"
+               ]
+            }
+         ]
+      },
+      {
+         "id": "kraken",
+         "official": true,
+         "featured": false,
+         "source": "mods/kraken",
+         "contributors": [],
+         "about": {
+            "en": {
+               "path": "mods/kraken/README.md",
+               "sha256": "150397aeeacfa90a71ccd63ffbbe168d2e97b496cb27b7f37388a065fe1efb80",
+               "size": 1939
+            },
+            "es": {
+               "path": "mods/kraken/README.es.md",
+               "sha256": "4537894301b56f26de50d618bba77a93239de4b89613818dbdcd0ae0cff733b2",
+               "size": 2128
+            }
+         },
+         "icon": {
+            "path": "mods/kraken/media/icon.png",
+            "sha256": "60ef2efc5b73f3df468595db0e3b651ffd08d0d0f150cf0b45eab2fcc2e255d8",
+            "size": 19224
+         },
+         "cover": {
+            "path": "mods/kraken/media/cover.jpg",
+            "sha256": "5ecd53e4d9e05ca9382aa8ba42204f9688b67b361bd5d1b2ea65d5b5f97dc1f1",
+            "size": 71680
+         },
+         "gallery": [
+            {
+               "path": "mods/kraken/media/arms.jpg",
+               "sha256": "cb300765cd271ed73d3156aedba557f5d3b9912f1615b15a5595d8be3b2388bd",
+               "size": 67328
+            }
+         ],
+         "releases": [
+            {
+               "version": "1.0.0",
+               "date": "2027-01-01",
+               "channel": "stable",
+               "withdrawn": "",
+               "withdrawn_es": "",
+               "revoked": false,
+               "file": "kraken.utmod",
+               "size": 582322,
+               "sha256": "04f4e582e7f6f978982c7f77455b768d1120edd93830990d4913737d5cbab457",
+               "content": "e44f153f6e2fe3a910b425e1057b6109d2fe22d40c28398a63bb0dc2a8a6e1e7",
+               "unpacked": 920557,
+               "script": {
+                  "scope": "server",
+                  "api": "1.0.0-rc.10",
+                  "first_game": "0.2.0-alpha.54",
+                  "permissions": [
+                     "apparitions",
+                     "players",
+                     "terrain",
+                     "ui",
+                     "weather"
+                  ],
+                  "memory": 4639021,
+                  "triangles": 12160
+               },
+               "pack": {"id":"kraken","version":"1.0.0","api":1,"affects":["simulation","presentation"],"dependencies":{"core":"^0.1.0"},"after":[],"before":[],"conflicts":[],"overrides":[]},
+               "mod": {
+   "format": 1,
+   "name": {
+      "en": "The Kraken",
+      "es": "El Kraken"
+   },
+   "summary": {},
+   "description": {
+      "en": "Far offshore in a squall, five arms rise from the same dark patch of water. The crew lives to tell the tale.",
+      "es": "En plena borrasca, lejos de la costa, cinco brazos surgen de una misma mancha de agua negra. La tripulación vive para contarlo."
+   },
+   "features": {},
+   "author": "Utmark",
+   "category": "creatures",
+   "tags": [
+      "apparition",
+      "legends",
+      "marine_fauna"
+   ],
+   "gameVersion": ">=0.2.0",
+   "multiplayer": "required",
+   "optional": {},
+   "permissions": [],
+   "license": "CC0-1.0",
+   "links": {},
+   "icon": "media/icon.png",
+   "cover": "media/cover.jpg",
+   "gallery": [
+      "media/arms.jpg"
+   ],
+   "changes": []
+}
+,
+               "reach": "gameplay",
+               "holds": [
+                  "records",
+                  "script"
+               ]
+            }
+         ]
+      },
+      {
          "id": "minimal_ui",
          "official": true,
          "featured": false,
@@ -885,6 +1093,122 @@
                "holds": [
                   "theme",
                   "hud"
+               ]
+            }
+         ]
+      },
+      {
+         "id": "mythic_skies",
+         "official": true,
+         "featured": false,
+         "source": "mods/mythic_skies",
+         "contributors": [],
+         "about": {
+            "en": {
+               "path": "mods/mythic_skies/README.md",
+               "sha256": "5e8ab4517befcf0975250daf7ddfeca39194ce26e4ff1bb6b3a22600178663cf",
+               "size": 875
+            },
+            "es": {
+               "path": "mods/mythic_skies/README.es.md",
+               "sha256": "790017130f17c27be3d061b1e801c3769f9a4f4b8398e725924d1dc1c954a7e7",
+               "size": 887
+            }
+         },
+         "icon": {
+            "path": "",
+            "sha256": "",
+            "size": 0
+         },
+         "cover": {
+            "path": "mods/mythic_skies/media/cover.jpg",
+            "sha256": "05cfd07348105be4c724db1d7d74001b111c0350d771056269f8a5e4df05e94e",
+            "size": 319052
+         },
+         "gallery": [
+            {
+               "path": "mods/mythic_skies/media/cover.jpg",
+               "sha256": "05cfd07348105be4c724db1d7d74001b111c0350d771056269f8a5e4df05e94e",
+               "size": 319052
+            },
+            {
+               "path": "mods/mythic_skies/media/moon.jpg",
+               "sha256": "bca2f300473f9a20268831a84bcb8890f4ca42210e932e89ac967a5fa05dd09d",
+               "size": 345513
+            },
+            {
+               "path": "mods/mythic_skies/media/quarter.jpg",
+               "sha256": "30e7758b01bb9df33598cb3c5cfd66daaf5304c0befa918d98ec332b772b0951",
+               "size": 144217
+            },
+            {
+               "path": "mods/mythic_skies/media/sun.jpg",
+               "sha256": "46ef72332935b7da65860b7e82a7d961d0a4450ca5dffd90b5142adfab73e081",
+               "size": 369023
+            }
+         ],
+         "releases": [
+            {
+               "version": "1.0.0",
+               "date": "2027-01-01",
+               "channel": "stable",
+               "withdrawn": "",
+               "withdrawn_es": "",
+               "revoked": false,
+               "file": "mythic_skies.utmod",
+               "size": 1178267,
+               "sha256": "d3d1dbb274d2688c8dea5ef1b8f787033cff89152b1c23f1e29afc2b4a95db3c",
+               "content": "6e3ae4137f94a4a56d42f2148a34fbb331d17044e90f93e244de41de3d6896dc",
+               "unpacked": 1188424,
+               "script": {
+                  "scope": "",
+                  "api": "",
+                  "first_game": "0.2.0-alpha.61",
+                  "permissions": [],
+                  "memory": 0,
+                  "triangles": 0
+               },
+               "pack": {"id":"mythic_skies","version":"1.0.0","api":1,"affects":["presentation"],"dependencies":{"core":"^0.1.0"},"after":[],"before":[],"conflicts":[],"overrides":[]},
+               "mod": {
+   "format": 1,
+   "name": {
+      "en": "Mythic Skies",
+      "es": "Cielos míticos"
+   },
+   "summary": {},
+   "description": {
+      "en": "Watch a giant moon rise above the fjord. The sun appears three times larger and the moon ten times larger. The world keeps its ordinary light and time.",
+      "es": "Observa cómo asoma una luna enorme sobre el fiordo. El Sol se ve tres veces más grande y la Luna diez. El mundo conserva su luz y su horario habituales."
+   },
+   "features": {},
+   "author": "Utmark",
+   "category": "visuals",
+   "tags": [
+      "sky",
+      "moon",
+      "sun",
+      "fantasy"
+   ],
+   "gameVersion": ">=0.2.0",
+   "multiplayer": "optional",
+   "optional": {},
+   "permissions": [],
+   "license": "CC0-1.0",
+   "links": {},
+   "icon": "",
+   "cover": "media/cover.jpg",
+   "gallery": [
+      "media/cover.jpg",
+      "media/moon.jpg",
+      "media/quarter.jpg",
+      "media/sun.jpg"
+   ],
+   "changes": []
+}
+,
+               "reach": "local",
+               "holds": [
+                  "sky"
                ]
             }
          ]
