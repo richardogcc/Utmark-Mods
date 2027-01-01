@@ -43,6 +43,19 @@ utmark-mod inspect shelf_visitors.utmod
 
 Busca `0.2.0-alpha.51` en la salida de `inspect`. Ahora cambia solo `min_depth_mm` de 6000 a 1000 en la copia y vuelve a ejecutar `validate`. El cuerpo necesita 610 mm por encima del eje y 490 por debajo. La herramienta rechaza la especie con `adult_body does not fit at min_depth_mm`. Recupera los 6000 mm y comprueba que la validación vuelve a pasar.
 
+## Diagnóstico de población en la próxima actualización
+
+Con el archivo que acabas de crear, ejecuta estas órdenes desde su carpeta.
+
+```sh
+utmark-mod marine list --json
+utmark-mod marine habitats core:orca.offshore
+utmark-mod marine inspect shelf_visitors:grey_fin --mod shelf_visitors.utmod --json
+utmark-mod marine validate shelf_visitors.utmod
+```
+
+La última orden debe fallar en este ejemplo. La aleta gris tiene un cuerpo y un hábitat, pero ninguna regla de población la selecciona. Busca `route` y `problem` en la respuesta anterior. Compara el resultado con `utmark-mod marine inspect core:orca` y con `utmark-mod marine inspect core:grey_seal`. El grupo de orcas admite hasta ocho animales y el de focas hasta tres. Que un grupo quepa en su ruta no garantiza un avistamiento.
+
 ## Saltos de primavera en la Alpha 53
 
 Para cambiar el comportamiento de un animal que ya puedes ver en el juego, prueba [Saltos de primavera](https://github.com/richardogcc/Utmark-Mods/tree/main/examples/spring_breaches). Copia la carpeta completa con los dos manifiestos. Este paquete cambia el hábitat que usan las yubartas del juego.
