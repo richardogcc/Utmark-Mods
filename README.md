@@ -27,10 +27,10 @@ juego, tutoriales y herramientas que comprueban tu mod en el navegador. Para jug
 | Viking Gestures (fifteen gestures, three for two) | Gestos vikingos (quince gestos, tres para dos) | [`mods/viking_gestures`](mods/viking_gestures/README.md) · [castellano](mods/viking_gestures/README.es.md) · [`.utmod`](https://github.com/richardogcc/Utmark-Mods/releases/tag/viking_gestures-v1.1.0) |
 | Rituals of the North (eight ceremonial gestures, one for two) | Ritos del Norte (ocho gestos ceremoniales, uno para dos) | [`mods/rituals_of_the_north`](mods/rituals_of_the_north/README.md) · [castellano](mods/rituals_of_the_north/README.es.md) · [`.utmod`](https://github.com/richardogcc/Utmark-Mods/releases/tag/rituals_of_the_north-v1.0.0) |
 | Radial Plus (seven more radial wheels) | Radial Plus (siete ruedas radiales más) | [`mods/radial_plus`](mods/radial_plus/README.md) · [castellano](mods/radial_plus/README.es.md) · [`.utmod`](https://github.com/richardogcc/Utmark-Mods/releases/tag/radial_plus-v1.0.0) |
-| Northern Seas | Mares del norte | [`mods/northern_seas`](mods/northern_seas/README.md) · [castellano](mods/northern_seas/README.es.md) |
-| The White Whale | La ballena blanca | [`mods/white_whale`](mods/white_whale/README.md) · [castellano](mods/white_whale/README.es.md) |
-| Jörmungandr | Jörmungandr | [`mods/jormungandr`](mods/jormungandr/README.md) · [castellano](mods/jormungandr/README.es.md) |
-| The Kraken | El Kraken | [`mods/kraken`](mods/kraken/README.md) · [castellano](mods/kraken/README.es.md) |
+| Northern Seas | Mares del norte | [`mods/northern_seas`](mods/northern_seas/README.md) · [castellano](mods/northern_seas/README.es.md) · [`.utmod`](https://github.com/richardogcc/Utmark-Mods/releases/tag/northern_seas-v1.0.0) |
+| The White Whale | La ballena blanca | [`mods/white_whale`](mods/white_whale/README.md) · [castellano](mods/white_whale/README.es.md) · [`.utmod`](https://github.com/richardogcc/Utmark-Mods/releases/tag/white_whale-v1.0.0) |
+| Jörmungandr | Jörmungandr | [`mods/jormungandr`](mods/jormungandr/README.md) · [castellano](mods/jormungandr/README.es.md) · [`.utmod`](https://github.com/richardogcc/Utmark-Mods/releases/tag/jormungandr-v1.0.0) |
+| The Kraken | El Kraken | [`mods/kraken`](mods/kraken/README.md) · [castellano](mods/kraken/README.es.md) · [`.utmod`](https://github.com/richardogcc/Utmark-Mods/releases/tag/kraken-v1.0.0) |
 
 | To make mods | Para hacer mods |
 |---|---|
