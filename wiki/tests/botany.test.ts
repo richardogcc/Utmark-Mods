@@ -73,6 +73,20 @@ test('food and harmful effects follow the item and the available season in Utmar
   assert.deepEqual(plantUses(plant('pine')), []);
 });
 
+test('flower crafts follow recipe inputs and actual harvest dates', () => {
+  const bell = plant('harebell');
+  assert.match(activityTags(bell), /haust\/dye/);
+  assert.doesNotMatch(activityTags(bell), /var\/dye|vetr\/dye|\/arrangement|\/sell/);
+  assert.deepEqual(plantUses(bell)[0]?.links.get('dye')?.map((e) => e.rec.id), ['core:blue_dye']);
+  const daisy = plant('oxeye_daisy');
+  assert.match(activityTags(daisy), /sumar\/arrangement/);
+  assert.doesNotMatch(activityTags(daisy), /haust\/arrangement|\/dye/);
+  assert.deepEqual(plantUses(daisy)[0]?.links.get('arrangement')?.map((e) => e.rec.id).sort(),
+    ['core:flower_crown', 'core:wild_bouquet']);
+  // A flower colour alone does not make the plant an ingredient.
+  assert.doesNotMatch(activityTags(plant('flax')), /\/dye/);
+});
+
 test('garden inputs remain chance finds and do not inflate the crop', () => {
   const berry = plant('wild_strawberry');
   assert.match(activityTags(berry), /sumar\/garden/);

@@ -9,9 +9,17 @@ export const uses = {
   sell: { en: 'Can sell for silver', es: 'Se puede vender por plata' },
   dish: { en: 'Used in cooking', es: 'Para cocinar' },
   garden: { en: 'For the garden', es: 'Para el huerto' },
+  dye: { en: 'Blue dye ingredients', es: 'Ingredientes del pigmento azul' },
+  arrangement: { en: 'Bouquet or crown ingredients', es: 'Ingredientes de ramos o coronas' },
   dressing: { en: 'For dressings', es: 'Para vendajes' },
 } as const;
 type Use = keyof typeof uses;
+
+// Match the product rather than a recipe name. Different recipes can make the same item.
+const crafts = new Map<string, Use>([
+  ['core:dressing', 'dressing'], ['core:blue_dye', 'dye'],
+  ['core:wild_bouquet', 'arrangement'], ['core:flower_crown', 'arrangement'],
+]);
 
 function usesOf(item: Entry) {
   const links = new Map<Use, Entry[]>();
@@ -31,7 +39,7 @@ function usesOf(item: Entry) {
     for (const { from } of usedBy(item, kind, 'inputs')) {
       if (secret(from)) continue;
       const key = kind === 'core:dish' ? 'dish' : from.rec.piece === 'core:garden_plot' ? 'garden' :
-        amounts(from.rec.outputs)[0]?.item === 'core:dressing' ? 'dressing' : undefined;
+        crafts.get(amounts(from.rec.outputs)[0]?.item ?? '');
       if (!key) continue;
       const list = links.get(key) ?? [];
       if (!list.includes(from)) list.push(from);
