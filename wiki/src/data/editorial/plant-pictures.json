@@ -188,5 +188,95 @@
     "day": 15,
     "en": "A group of golden funnel caps growing at the foot of a tree near a mossy stone.",
     "es": "Un grupo de sombreros dorados en forma de embudo al pie de un árbol, cerca de una piedra con musgo."
+  },
+  "core:lily_of_the_valley": {
+    "day": 3,
+    "en": "White bells rise above a small group of broad green leaves in the shade.",
+    "es": "Campanillas blancas sobre un grupo de hojas verdes y anchas a la sombra."
+  },
+  "core:dog_violet": {
+    "day": 3,
+    "en": "Small purple flowers grow low in the grass beside ferns above the water.",
+    "es": "Flores moradas a ras de la hierba junto a los helechos, por encima del agua."
+  },
+  "core:tall_grass": {
+    "day": 9,
+    "en": "A spray of long, yellow-green blades rises above the shorter meadow grass.",
+    "es": "Un haz de hojas largas de color verde amarillento sobresale sobre la hierba de la pradera."
+  },
+  "core:arctic_starflower": {
+    "day": 9,
+    "en": "Tiny white flowers form a loose group in short grass below pink thistles.",
+    "es": "Flores blancas diminutas entre la hierba baja al pie de unos cardos rosados."
+  },
+  "core:sea_campion": {
+    "day": 9,
+    "en": "A cluster of white flowers among low leaves near the edge of a grassy cliff.",
+    "es": "Un grupo de flores blancas entre hojas bajas junto al borde de un acantilado cubierto de hierba."
+  },
+  "core:nettle": {
+    "day": 9,
+    "en": "Rows of pointed leaves grow in pairs on upright stems in a woodland clearing.",
+    "es": "Hileras de hojas puntiagudas que crecen por parejas en tallos erguidos en un claro del bosque."
+  },
+  "core:shore_pebbles": {
+    "day": 9,
+    "en": "Rounded grey and brown pebbles in small groups on pale sand.",
+    "es": "Guijarros redondeados de tonos grises y pardos en pequeños grupos sobre la arena clara."
+  },
+  "core:lyme_grass": {
+    "day": 9,
+    "en": "Stiff blue-grey blades stand out from the green grass just above the beach.",
+    "es": "Hojas rígidas de color gris azulado entre la hierba verde que bordea la playa."
+  },
+  "core:wrack": {
+    "day": 9,
+    "en": "Wavy olive strips of weed lie on the sand beside a line of pebbles.",
+    "es": "Tiras onduladas de algas de color oliva sobre la arena junto a una hilera de guijarros."
+  },
+  "core:white_caps": {
+    "day": 15,
+    "en": "Rounded white caps grow on both sides of a dark fallen branch.",
+    "es": "Sombreros blancos redondeados a ambos lados de una rama oscura caída."
+  },
+  "core:rowan": {
+    "day": 15,
+    "en": "A slender rowan with orange foliage stands on an open slope in autumn.",
+    "es": "Un serbal esbelto de hojas anaranjadas en una ladera despejada en otoño."
+  },
+  "core:bramble": {
+    "day": 15,
+    "en": "Arching canes with red autumn leaves reach over the grass.",
+    "es": "Tallos arqueados con hojas otoñales rojas que se extienden sobre la hierba."
+  },
+  "core:log_caps": {
+    "day": 15,
+    "en": "Small ochre caps at the edge of a fallen log among larger shelf fungi.",
+    "es": "Pequeños sombreros de color ocre al borde de un tronco caído entre hongos de repisa más grandes."
+  },
+  "core:driftwood": {
+    "day": 9,
+    "en": "A long weathered trunk lies across the sand close to the tide line.",
+    "es": "Un tronco largo y desgastado sobre la arena cerca de la línea de marea."
+  },
+  "core:birch_bracket": {
+    "day": 15,
+    "en": "A pale shelf with a russet centre projects from the shaded side of a trunk.",
+    "es": "Una repisa clara con el centro rojizo sobresale de la cara sombreada de un tronco."
+  },
+  "core:brown_caps": {
+    "day": 15,
+    "en": "Flat brown caps with lighter rims in dappled light among the grasses.",
+    "es": "Sombreros planos y pardos de borde claro entre la hierba, a media sombra."
+  },
+  "core:stone_scatter": {
+    "day": 15,
+    "en": "A dark angular stone with moss along its edge lies among fern fronds.",
+    "es": "Una piedra oscura y angulosa con musgo en el borde entre frondes de helecho."
+  },
+  "core:birch_litter": {
+    "day": 15,
+    "en": "Small golden leaves carpet the ground beside a fern in autumn.",
+    "es": "Pequeñas hojas doradas cubren el suelo junto a un helecho en otoño."
   }
 }
