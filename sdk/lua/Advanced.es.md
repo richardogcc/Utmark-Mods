@@ -33,6 +33,35 @@ afectadas, incluidos los cambios en cuerpos y hábitats compartidos.
 Estas órdenes funcionan sin abrir un mundo y no conceden permisos Lua.
 Comprueba el aspecto, la profundidad y el comportamiento en un mundo de prueba.
 
+### Plantillas marinas
+
+El próximo SDK ofrece tres plantillas marinas con cinco nombres. Elige un
+nombre por plantilla. `marine-group` y `cetacean` comparten la ruta 1.
+Revisa los posibles conflictos con otros mods, incluido Northern Seas.
+`marine-species` y `sea-creature` comparten la ruta 2. En `data/deep.json`,
+la nueva especie hereda el cuerpo y el nado solitario del tiburón de
+Groenlandia. Necesita aguas frías de al menos 34 m de profundidad.
+Ambas patrullas incluyen una entrada del diario en español e inglés.
+
+`marine-event` genera el ejemplo de servidor Shore watch con tu identificador.
+Cada observador puede recibir un relato sobre la foca gris y otro sobre
+una migración estacional, una vez cada uno. Revisa los cuatro permisos de
+`lua.json`. Esta plantilla usa `scripts/main.lua`. Genera otras plantillas
+con scripts en carpetas distintas.
+
+```sh
+utmark-mod create cold_water --template sea-creature
+utmark-mod create headland --template marine-event
+utmark-mod test headland --game content
+utmark-mod marine validate cold_water --game content
+utmark-mod package cold_water cold_water.utmod
+utmark-mod validate cold_water.utmod --game content --beside headland
+```
+
+Sustituye `content` por la carpeta de contenido del juego. Usa las carpetas
+de origen con `test` y `--beside`. Antes de compartir los paquetes, indica
+la licencia y pruébalos juntos en un mundo nuevo de prueba.
+
 Ejecuta `utmark-mod create soundings --template cetacean` para añadir una
 pareja residente. En una especie nueva, asigna a `patrol_like` un perfil
 de alta mar de Core y a `patrol_slot` un número del 1 al 4 libre entre

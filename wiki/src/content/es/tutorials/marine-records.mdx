@@ -66,6 +66,35 @@ utmark-mod marine validate shelf_visitors.utmod
 
 La última orden debe fallar en este ejemplo. La aleta gris tiene un cuerpo y un hábitat, pero ninguna regla de población la selecciona. Busca `route` y `problem` en la respuesta anterior. Compara el resultado con `utmark-mod marine inspect core:orca` y con `utmark-mod marine inspect core:grey_seal`. El grupo de orcas admite hasta ocho animales y el de focas hasta tres. Que un grupo quepa en su ruta no garantiza un avistamiento.
 
+## Plantillas marinas
+
+El próximo SDK ofrece tres plantillas marinas con cinco nombres. Elige un
+nombre por plantilla. `marine-group` y `cetacean` comparten la ruta 1.
+Revisa los posibles conflictos con otros mods, incluido Northern Seas.
+`marine-species` y `sea-creature` comparten la ruta 2. En `data/deep.json`,
+la nueva especie hereda el cuerpo y el nado solitario del tiburón de
+Groenlandia. Necesita aguas frías de al menos 34 m de profundidad.
+Ambas patrullas incluyen una entrada del diario en español e inglés.
+
+`marine-event` genera el ejemplo de servidor Shore watch con tu identificador.
+Cada observador puede recibir un relato sobre la foca gris y otro sobre
+una migración estacional, una vez cada uno. Revisa los cuatro permisos de
+`lua.json`. Esta plantilla usa `scripts/main.lua`. Genera otras plantillas
+con scripts en carpetas distintas.
+
+```sh
+utmark-mod create cold_water --template sea-creature
+utmark-mod create headland --template marine-event
+utmark-mod test headland --game content
+utmark-mod marine validate cold_water --game content
+utmark-mod package cold_water cold_water.utmod
+utmark-mod validate cold_water.utmod --game content --beside headland
+```
+
+Sustituye `content` por la carpeta de contenido del juego. Usa las carpetas
+de origen con `test` y `--beside`. Antes de compartir los paquetes, indica
+la licencia y pruébalos juntos en un mundo nuevo de prueba.
+
 ## Añade una pareja de delfines con el próximo SDK
 
 ```sh

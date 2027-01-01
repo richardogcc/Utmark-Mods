@@ -32,6 +32,33 @@ to check affected species, including changes to shared bodies and habitats.
 No world is opened. Verify appearance, water clearance and behaviour in
 a separate test world. These SDK commands grant no Lua permissions.
 
+### Marine starters
+
+The next SDK offers three marine starters under five names. Pick one
+name per starter. `marine-group` and `cetacean` share slot 1. Check other
+packs for conflicts, including Northern Seas. `marine-species` and
+`sea-creature` share slot 2. In `data/deep.json` the new species borrows
+the Greenland shark's body and solitary swim, in cold water at least
+34 m deep. Both patrols come with a journal entry in English and Spanish.
+
+`marine-event` writes the server side Shore watch example under your ID.
+It tells each observer about a grey seal or a seasonal crossing once per
+story line. Review the four permissions in `lua.json`. This starter owns
+`scripts/main.lua`, so use a separate folder for another script starter.
+
+```sh
+utmark-mod create cold_water --template sea-creature
+utmark-mod create headland --template marine-event
+utmark-mod test headland --game content
+utmark-mod marine validate cold_water --game content
+utmark-mod package cold_water cold_water.utmod
+utmark-mod validate cold_water.utmod --game content --beside headland
+```
+
+Replace `content` with your game content directory. Pass source folders
+to `test` and `--beside`. Before sharing, set a licence and check the
+packages together in a fresh test world.
+
 Run `utmark-mod create soundings --template cetacean` to add a resident
 pair. On an additional species set `patrol_like` to a Core open-water
 profile and `patrol_slot` to a free number from 1 to 4 across all packs.
