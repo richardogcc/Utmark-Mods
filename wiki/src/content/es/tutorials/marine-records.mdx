@@ -52,3 +52,25 @@ Para cambiar el comportamiento de un animal que ya puedes ver en el juego, prueb
 En primavera cada familia tiene un 75 % de probabilidad de disponer de cinco minutos para saltar, seguidos de dos de descanso. Incluso en esos cinco minutos, el salto requiere un adulto solitario, mar en calma y espacio para caer. En otoño aún puedes ver a la ballena salir a respirar.
 
 Desde la carpeta superior, repite los tres comandos anteriores sustituyendo `shelf_visitors` por `spring_breaches`, incluido el nombre del archivo. Comprueba que `inspect` indica `0.2.0-alpha.53`. En cooperativo, usa el mismo archivo en el servidor y en todos los clientes.
+
+## Travesías de invierno en la próxima actualización
+
+Con las herramientas de la Alpha 54 o posterior, haz **una copia aparte** de Saltos de primavera. Conserva los dos manifiestos para esta prueba local. Sustituye el contenido de `data/shelf.json` de la copia por este parche.
+
+```json
+{
+  "patches": [
+    {
+      "target_kind": "core:marine_habitat",
+      "target_id": "core:dolphin.shelf",
+      "operations": [
+        { "op": "set", "field": "shelf_migration_milli", "value": 0 }
+      ]
+    }
+  ]
+}
+```
+
+Con el valor 0, los delfines visitantes se quedan en su circuito local en invierno. Prueba con 1000 para que todos los grupos que cumplan los requisitos intenten la travesía. El juego usa 350 para los delfines. Son 350 posibilidades entre 1000 **en zonas aptas**, con un único sorteo por zona. Debe quedar libre una región al sur y el agua ha de ser profunda durante todo el trayecto. Es posible que el grupo no llegue a aparecer.
+
+También puedes usar `core:humpback.shelf` para las yubartas (valor predeterminado 1000). Los residentes se quedan en su zona. Los demás grupos carecen de ruta invernal. Valida, empaqueta e inspecciona la copia como antes. Incluso el valor 0 requiere `0.2.0-alpha.54`. En cooperativo, todos deben usar los mismos paquetes. Elige un identificador nuevo antes de distribuir tu propia variante.
