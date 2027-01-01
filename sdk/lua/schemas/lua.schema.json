@@ -75,6 +75,7 @@
           "healing",
           "inventory",
           "map",
+          "marine.modify_own",
           "marine.observe",
           "messaging",
           "models",

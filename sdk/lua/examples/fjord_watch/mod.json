@@ -1,0 +1,7 @@
+{
+  "format": 1,
+  "name": {"en": "Fjord watch", "es": "Vigía del fiordo"},
+  "description": {"en": "Choose the preferred display of a visiting orca pod.", "es": "Elige la maniobra preferida de una familia de orcas visitante."},
+  "author": "Utmark", "category": "creatures", "gameVersion": ">=0.2.0",
+  "multiplayer": "required", "license": "CC0-1.0"
+}

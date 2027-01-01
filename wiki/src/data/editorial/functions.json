@@ -3573,6 +3573,29 @@
    "end)"
   ]
  },
+ "marine.set_behavior": {
+  "en": {
+   "lead": "Set this pack’s preferred surface display for future eligible outings. An accepted preference reveals nothing about nearby animals. The world still checks habitat, traffic, waves and feeding.",
+   "params": {
+    "species": "Your own patrol species ID, with or without the pack prefix.",
+    "mode": "natural or quiet for orca, humpback and dolphin variants. An orca variant can also use breach, tail_slap or spyhop."
+   },
+   "none": "False on refusal, including a spent action budget. Reapply on world start."
+  },
+  "es": {
+   "lead": "Elige la maniobra de superficie que prefieres para próximas salidas válidas. Aceptarla no revela si hay animales cerca. El mundo sigue comprobando hábitat, tráfico, oleaje y alimentación.",
+   "params": {
+    "species": "Identificador de la especie de patrulla del propio paquete, con o sin prefijo.",
+    "mode": "natural o quiet para variantes de orca, yubarta y delfín. Las orcas también admiten breach, tail_slap o spyhop."
+   },
+   "none": "Devuelve falso al rechazarse, también si se agotan las acciones. Vuelve a aplicarla al iniciar el mundo."
+  },
+  "code": [
+   "utmark.events.on(\"world.start\", function()",
+   "    utmark.marine.set_behavior(\"pod\", \"spyhop\")",
+   "end)"
+  ]
+ },
  "marine.nearby": {
   "en": {
    "lead": "Read the closest swimmers in front of one active player. Up to four body centres are tested. Each result gives body, behavior and group, the first row of that family in this answer. Group indices expire with the answer.",

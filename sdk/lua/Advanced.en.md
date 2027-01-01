@@ -157,6 +157,28 @@ utmark.events.on("marine.discovered", function(e)
 end)
 ```
 
+### Choose a surface display
+
+A server pack with `marine.modify_own` can set a preference for a
+species in its own patrol slot. Use `natural` to restore ordinary choices
+or `quiet` to skip discretionary displays. Both work with orca, dolphin
+and humpback templates. Orca variants also accept `spyhop`, `tail_slap`
+and `breach`. One attempt costs one server action, even on refusal.
+
+```lua
+utmark.events.on("world.start", function()
+    utmark.marine.set_behavior("pod", "spyhop")
+end)
+```
+
+The example requires a registered orca variant named `pod`. See
+[Fjord watch](examples/fjord_watch/README.md) for a complete pack.
+A true result accepts the preference for this session. It gives no
+evidence of a nearby animal. Future outings must still pass their
+ordinary roll, habitat, route, traffic and wave checks. Feeding and
+manoeuvres already in progress are unaffected. A stopped script loses
+its preference. Reapply on world start, including after reload.
+
 ### Surface signs
 
 Client scripts with `marine.observe` can listen for three more events.

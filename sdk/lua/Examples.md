@@ -21,6 +21,7 @@
 | [daily_reward](examples/daily_reward/README.md) | Daily Reward | Recompensa diaria | 0.4.0 | server |
 | [double_resources](examples/double_resources/README.md) | Double Resources | Recursos dobles | 0.3.0 | server |
 | [farming_expansion](examples/farming_expansion/README.md) | Early carrots | Zanahoria temprana | 0.3.0 | server |
+| [fjord_watch](examples/fjord_watch/README.md) | Fjord watch | Vigía del fiordo | 1.0.0-rc.10 | server |
 | [food_guide](examples/food_guide/README.md) | Food Guide | Guía de alimentos | 1.0.0-rc.6 | server |
 | [food_rebalance](examples/food_rebalance/README.md) | Food Rebalance | Reajuste de la comida | 1.0.0-rc.6 | server |
 | [gentle_tools](examples/gentle_tools/README.md) | Gentle Tools | Herramientas duraderas | 1.0.0-rc.6 | server |

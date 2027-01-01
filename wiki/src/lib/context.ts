@@ -17,7 +17,7 @@ const F: Record<string, string[]> = {
   piece: ['buildings.definition', 'entities.nearby', 'entities.get', 'entities.place', 'entities.remove', 'entities.hinge'],
   build_category: ['buildings.definition'],
   flora: ['flora.list', 'flora.get', 'flora.habitat', 'flora.seasons', 'flora.discovered', 'flora.nearby', 'flora.harvest'],
-  marine_species: ['marine.species', 'marine.get_species', 'marine.discovered'],
+  marine_species: ['marine.species', 'marine.get_species', 'marine.discovered', 'marine.set_behavior'],
   marine_body: ['marine.body', 'marine.nearby'],
   marine_habitat: ['marine.habitat'],
   fauna: ['animals.species', 'entities.nearby', 'entities.get'],

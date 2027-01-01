@@ -163,6 +163,29 @@ utmark.events.on("marine.discovered", function(e)
 end)
 ```
 
+### Elige una maniobra de superficie
+
+Un paquete de servidor con `marine.modify_own` puede elegir una maniobra
+para una especie de su propia plaza de patrulla. Usa `natural` para
+restaurar la selección habitual o `quiet` para omitir las exhibiciones
+voluntarias de orcas, delfines y yubartas. Las variantes de orca también
+admiten `spyhop`, `tail_slap` y `breach`. Cada intento cuesta una acción
+del servidor, aunque se rechace.
+
+```lua
+utmark.events.on("world.start", function()
+    utmark.marine.set_behavior("pod", "spyhop")
+end)
+```
+
+El ejemplo necesita una variante de orca registrada con el nombre
+`pod`. Consulta el paquete completo [Vigía del fiordo](examples/fjord_watch/README.md).
+Un resultado verdadero acepta la preferencia para esta sesión. No revela
+si hay animales cerca. Cada salida debe superar el sorteo y los controles
+de hábitat, ruta, tráfico y oleaje. La alimentación y las maniobras en
+curso se mantienen. Al detener el script se pierde la preferencia.
+Vuelve a aplicarla al iniciar el mundo, también después de cargar.
+
 ### Señales en la superficie
 
 Los scripts de cliente con `marine.observe` pueden escuchar otros tres

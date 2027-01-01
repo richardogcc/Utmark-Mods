@@ -1503,6 +1503,17 @@
       "Agua en la posición horizontal del jugador. Devuelve body, marine, aboard (en una embarcación), depth_m (en calma), bed_m, still_m, surface_m, wave_m con signo y flow_x, flow_z en m/s. Nil en seco o si el jugador no está."
     ],
     [
+      "marine.set_behavior",
+      "species:string,mode:string",
+      "boolean",
+      "S",
+      "marine.modify_own",
+      "1.0.0-rc.10",
+      false,
+      "Select natural or quiet for this pack's orca, dolphin or humpback patrol. Orca patrols also accept spyhop, tail_slap or breach. A preference for future opportunities only. Costs one action.",
+      "Elige natural o quiet para una población propia de orcas, delfines o yubartas. Las orcas también admiten spyhop, tail_slap o breach. Solo afecta a oportunidades posteriores. Consume una acción."
+    ],
+    [
       "marine.nearby",
       "player:integer,radius:integer",
       "table|nil",

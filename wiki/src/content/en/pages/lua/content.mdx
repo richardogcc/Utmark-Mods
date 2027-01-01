@@ -158,6 +158,15 @@ utmark.events.on("marine.discovered", function(e)
 end)
 ```
 
+## An orca display
+
+The SDK example `fjord_watch` owns patrol slot 4. With the server permission
+`marine.modify_own`, <F n="marine.set_behavior" /> lets the host choose a
+display for that pod at world start. Watch the water from a distance.
+`tail_slap` changes the next eligible display. `natural` leaves the choice
+to the animal. Feeding and safety rules still apply. The setting cannot
+locate a pod or make one appear.
+
 ## Surface signs
 
 From a boat, keep the dorsal fin or blowhole centred. With `marine.observe`,

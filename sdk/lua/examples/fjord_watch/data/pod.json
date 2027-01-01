@@ -1,0 +1,11 @@
+{
+  "core:marine_species": [
+    {
+      "id": "fjord_watch:pod",
+      "derive": "core:orca",
+      "name": "fjord_watch:marine.pod.name",
+      "patrol_like": "core:orca",
+      "patrol_slot": 4
+    }
+  ]
+}

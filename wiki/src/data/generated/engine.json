@@ -3302,6 +3302,14 @@
    "since": "1.0.0-rc.10"
   },
   {
+   "name": "marine.set_behavior",
+   "permission": "marine.modify_own",
+   "result": "boolean",
+   "side": "S",
+   "signature": "species:string,mode:string",
+   "since": "1.0.0-rc.10"
+  },
+  {
    "name": "marine.nearby",
    "permission": "entities",
    "result": "table|nil",

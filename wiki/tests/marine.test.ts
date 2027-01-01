@@ -30,6 +30,14 @@ test('the editor catches contradictory groups and incomplete patrol and solitary
   assert.deepEqual(errors, ['patrol_like']);
 });
 
+test('only the server selects a patrol display and each attempt costs an action', () => {
+  const f = functionNamed('marine.set_behavior');
+  assert.equal(f.side, 'S');
+  assert.deepEqual(kindsWithFunction(f.name), ['core:marine_species']);
+  assert.match(cost('en', f), /actions on the server/);
+  assert.match(cost('es', f), /acciones en el servidor/);
+});
+
 test('crew sightings are budgeted separately from public records', () => {
   const f = functionNamed('marine.nearby');
   assert.equal(f.side, 'S');

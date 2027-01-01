@@ -1112,6 +1112,14 @@ utmark.ocean = {}
 function utmark.ocean.at(player) end
 utmark.marine = {}
 
+---Select natural or quiet for this pack's orca, dolphin or humpback patrol. Orca patrols also accept spyhop, tail_slap or breach. A preference for future opportunities only. Costs one action.
+---Elige natural o quiet para una población propia de orcas, delfines o yubartas. Las orcas también admiten spyhop, tail_slap o breach. Solo afecta a oportunidades posteriores. Consume una acción.
+---S · marine.modify_own · 1.0.0-rc.10
+---@param species string
+---@param mode string
+---@return boolean
+function utmark.marine.set_behavior(species, mode) end
+
 ---Check up to four marine centres in front of this player within 1–12 m. Each visible row has body, behavior and group (first matching row in this result). Nil for a missing player. Uses one spatial query.
 ---Comprueba hasta cuatro centros de animales marinos delante del jugador a 1–12 m de radio. Cada fila visible incluye body, behavior y group (primera fila de ese grupo en la respuesta). Nil si falta el jugador. Consume una consulta espacial.
 ---S · entities · 1.0.0-rc.10
