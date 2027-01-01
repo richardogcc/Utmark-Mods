@@ -103,5 +103,15 @@
     "day": 15,
     "en": "Arching green fronds with rows of leaflets beside a patch of red autumn foliage.",
     "es": "Frondes verdes y arqueadas con hileras de folíolos junto al follaje rojizo de otoño."
+  },
+  "core:black_currant": {
+    "day": 9,
+    "en": "Strings of black currants hang below lobed leaves on the grassy bank by a waterfall.",
+    "es": "Racimos de grosellas negras bajo las hojas lobuladas, en una orilla cubierta de hierba junto a una cascada."
+  },
+  "core:raspberry": {
+    "day": 9,
+    "en": "Magenta raspberries among pointed leaflets on arching canes in the shade of birches.",
+    "es": "Frambuesas de color magenta entre folíolos puntiagudos en las ramas arqueadas, a la sombra de los abedules."
   }
 }
