@@ -74,3 +74,33 @@ With an Alpha 54 or newer reader, make a **separate copy** of Spring breaches. K
 This keeps visiting dolphins on their local circuit in winter. Try 1000 to let every eligible group attempt the crossing. The game uses 350 for dolphins. This means 350 chances in 1000 **among eligible homes**, once per home. A pod still needs an empty region to the south and deep water all the way there. It may not visit at all.
 
 You can also target `core:humpback.shelf` (default 1000). Residents stay put. Other patrols have no winter route. Validate, package and inspect the copy as above. Even setting zero requires `0.2.0-alpha.54`. Use matching packs for co-op. Choose a new pack ID before distributing your own variation.
+
+## Hunting and rowing in the next update
+
+With an Alpha 54 reader, try another copy of Spring breaches. Replace the entire `data/shelf.json` with this patch. Orcas will still hunt but will skip the tail strike during feeding. They can swim parallel to a boat in winter.
+
+```json
+{
+  "patches": [
+    {
+      "target_kind": "core:marine_habitat",
+      "target_id": "core:orca.offshore",
+      "operations": [
+        {"op": "set", "field": "strike_chance_milli", "value": 0},
+        {"op": "set", "field": "alongside_season", "value": "core:season.vetr"}
+      ]
+    }
+  ]
+}
+```
+
+Use the prefix `strike_` for a feeding strike, `alongside_` for a parallel course or `display_` for a social display. Each has four settings. For example, `strike_window_s` controls how long a strike can start.
+
+| Suffix | Values | Default |
+|---|---|---|
+| `season` | One season ID such as `core:season.vetr` | All seasons |
+| `chance_milli` | 0–1000 chances in a thousand per window | 1000 |
+| `window_s` | 10–3600 seconds of simulation | 300 |
+| `rest_s` | 0–86400 quiet seconds after every window | 0 |
+
+A window can pass without an encounter. The animal still needs a suitable school or a boat on a compatible course. Returning to the same place does not restart the clock. A tail already in motion finishes the stroke. Safety takes priority around swimmers. Social tail slaps have their own settings and can still happen. The whole crew needs the same pack.

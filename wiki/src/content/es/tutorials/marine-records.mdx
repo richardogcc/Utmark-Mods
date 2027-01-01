@@ -74,3 +74,33 @@ Con las herramientas de la Alpha 54 o posterior, haz **una copia aparte** de Sal
 Con el valor 0, los delfines visitantes se quedan en su circuito local en invierno. Prueba con 1000 para que todos los grupos que cumplan los requisitos intenten la travesía. El juego usa 350 para los delfines. Son 350 posibilidades entre 1000 **en zonas aptas**, con un único sorteo por zona. Debe quedar libre una región al sur y el agua ha de ser profunda durante todo el trayecto. Es posible que el grupo no llegue a aparecer.
 
 También puedes usar `core:humpback.shelf` para las yubartas (valor predeterminado 1000). Los residentes se quedan en su zona. Los demás grupos carecen de ruta invernal. Valida, empaqueta e inspecciona la copia como antes. Incluso el valor 0 requiere `0.2.0-alpha.54`. En cooperativo, todos deben usar los mismos paquetes. Elige un identificador nuevo antes de distribuir tu propia variante.
+
+## Caza y navegación en la próxima actualización
+
+Con las herramientas de la Alpha 54, prueba otra copia de Saltos de primavera. Sustituye todo el archivo `data/shelf.json` por este parche. Las orcas seguirán cazando sin golpear con la cola al alimentarse. Podrán nadar en paralelo a una embarcación en invierno.
+
+```json
+{
+  "patches": [
+    {
+      "target_kind": "core:marine_habitat",
+      "target_id": "core:orca.offshore",
+      "operations": [
+        {"op": "set", "field": "strike_chance_milli", "value": 0},
+        {"op": "set", "field": "alongside_season", "value": "core:season.vetr"}
+      ]
+    }
+  ]
+}
+```
+
+Usa el prefijo `strike_` para los golpes al cazar, `alongside_` para el nado en paralelo y `display_` para las exhibiciones sociales. Cada uno admite cuatro ajustes. Por ejemplo, `strike_window_s` determina durante cuánto tiempo puede iniciarse un golpe.
+
+| Sufijo | Valores | Por defecto |
+|---|---|---|
+| `season` | Un identificador de estación como `core:season.vetr` | Todas las estaciones |
+| `chance_milli` | De 0 a 1000 oportunidades entre mil por intervalo | 1000 |
+| `window_s` | De 10 a 3600 segundos de simulación | 300 |
+| `rest_s` | De 0 a 86400 segundos de pausa tras cada intervalo | 0 |
+
+Puede pasar un intervalo entero sin que ocurra el encuentro. Hace falta un banco adecuado o un barco con un rumbo compatible. Volver al mismo sitio no reinicia el reloj. Si la orca ya ha empezado a mover la cola, terminará el golpe. La seguridad de los nadadores tiene prioridad. Los golpes de cola sociales tienen ajustes propios y pueden seguir produciéndose. Toda la tripulación necesita el mismo paquete.
