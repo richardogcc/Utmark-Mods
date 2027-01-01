@@ -1,4 +1,4 @@
-import type { Fields } from './types.ts';
+import type { Fields, KindRule } from './types.ts';
 import type { No } from './records.ts';
 
 // Same local checks as marine_species_kind and the parts of check_patrol that need no registry.
@@ -15,6 +15,25 @@ export function checkSpecies(r: Fields, no: No): void {
     no('solitary_body', 'a solitary visitor needs a body', 'hace falta el cuerpo del visitante solitario');
   if ((r.solitary_breach_season !== undefined || r.solitary_max_rain_milli !== undefined) && r.solitary_breach_milli === undefined)
     no('solitary_breach_milli', 'set a breach rate for these conditions', 'indica la frecuencia de salto para estas condiciones');
+}
+
+// Only compare records available together. The game resolves other
+// packages, inherited properties and the underlying patrol profile.
+export function checkBodyDepth(species: Fields, kind: KindRule,
+  bodies: Map<string, Fields>, no: No) {
+  if (kind.id !== 'core:marine_species') return;
+  for (const f of kind.fields) {
+    if (f.ref !== 'core:marine_body') continue;
+    const id = species[f.name];
+    const body = typeof id === 'string' ? bodies.get(id) : undefined;
+    if (!body) continue;
+    const height = Number(body.above_mm) + Number(body.below_mm);
+    if (height > Number(species.min_depth_mm))
+      no('min_depth_mm', f.name + ' (' + id + ') needs at least ' + height + ' mm of water',
+        f.name + ' (' + id + ') necesita al menos ' + height + ' mm de agua');
+    if (body.coat_milli !== undefined)
+      no(f.name, 'a local coat cannot be a species body', 'un pelaje local no puede ser el cuerpo de una especie');
+  }
 }
 
 type Role = 'female' | 'male' | 'juvenile' | 'calf';

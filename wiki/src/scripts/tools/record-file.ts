@@ -1,16 +1,16 @@
-import { botanicalBytes, type BotanicalFile, openPlants } from '../../lib/check/plant-file.ts';
+import { recordBytes, type RecordFile, openRecords, resolveRecords } from '../../lib/check/record-file.ts';
 import { JsonError } from '../../lib/check/json.ts';
 import type { Rules } from '../../lib/check/types.ts';
 import { lang, must, say } from './kit.ts';
 
-export function plantFiles(rules: Rules, select: (doc?: BotanicalFile, index?: number) => void) {
-  const panel = must('[data-plant-file]');
+export function recordFiles(rules: Rules, find: Parameters<typeof resolveRecords>[2], select: (doc?: RecordFile, index?: number) => void) {
+  const panel = must('[data-record-file]');
   const input = must<HTMLInputElement>('input', panel);
   const records = must<HTMLSelectElement>('select', panel);
   const result = must('[role=status]', panel);
   const finish = must('button', panel);
   const open = must<HTMLElement>('[data-local-rows]', panel);
-  let current: BotanicalFile | undefined;
+  let current: RecordFile | undefined;
 
   input.addEventListener('change', async () => {
     const file = input.files?.[0];
@@ -18,9 +18,11 @@ export function plantFiles(rules: Rules, select: (doc?: BotanicalFile, index?: n
     input.disabled = true;
     input.value = '';
     try {
-      if (file.size > botanicalBytes) throw new Error(say('Choose a file up to 64 KiB.', 'Elige un archivo de hasta 64 KiB.'));
+      if (file.size > recordBytes) throw new Error(say('Choose a file up to 64 KiB.', 'Elige un archivo de hasta 64 KiB.'));
       const text = new TextDecoder('utf-8', { fatal: true }).decode(await file.arrayBuffer());
-      current = openPlants(text, file.name, rules, lang);
+      const doc = openRecords(text, file.name, rules, lang);
+      await resolveRecords(doc, lang, find);
+      current = doc;
     } catch (e) {
       input.disabled = false;
       const line = e instanceof JsonError ? say('Line ', 'Línea ') + e.line + ' · ' : '';

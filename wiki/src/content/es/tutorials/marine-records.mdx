@@ -15,6 +15,8 @@ La especie ficticia de este ejemplo se llama «aleta gris». Descarga el ejemplo
 
 La [especie](/es/reference/marine-species/) enlaza con su [perfil de nado](/es/reference/marine-bodies/) mediante `adult_body` y con el [hábitat](/es/reference/marine-habitats/) mediante `habitat`. Las distancias se expresan en milímetros y las velocidades en milímetros por segundo. El grupo admite de dos a cuatro individuos.
 
+En el [editor de registros](/es/tools/record/?kind=core:marine_body), elige **Abrir un archivo local de plantas o fauna marina**. Selecciona `data/shelf.json` y cambia entre los tres registros. Prueba con 1099 en `min_depth_mm`. El adulto necesita 610 mm por encima del origen y 490 por debajo. Vuelve a poner 6000 para dejarle espacio para nadar. Guarda una copia y valida el mod completo. Al abrir una especie derivada de core solo se guardan tus cambios sobre la base.
+
 <File of="shelf_visitors" path="data/shelf.json" />
 
 Con `resident_every` a cero, el hábitat solo admite visitas. En la región más fría, la probabilidad base es de 100 entre 1000. En la más templada baja a 50 entre 1000. La presencia de un banco de peces de temporada suma 600 al umbral de la misma tirada. En la región fría pasa del 10 % al 70 %. El fondo sigue teniendo que ser adecuado.

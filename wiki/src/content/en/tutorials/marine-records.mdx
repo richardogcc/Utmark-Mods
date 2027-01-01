@@ -15,6 +15,8 @@ The grey fin is a fictional species. Download the example and work on a copy of 
 
 The [species](/en/reference/marine-species/) refers to its [swimming body](/en/reference/marine-bodies/) through `adult_body` and its [habitat](/en/reference/marine-habitats/) through `habitat`. Distances are in millimetres and speeds in millimetres per second. The group allows two to four individuals.
 
+In the [record editor](/en/tools/record/?kind=core:marine_body), choose **Open a local plant or marine file**. Select `data/shelf.json` and switch between the three records. Try setting `min_depth_mm` to 1099. The adult needs 610 mm above its origin and 490 below. Restore 6000 to allow room for swimming. Save a copy and validate the whole mod. When you open a species derived from core, only your overrides are saved.
+
 <File of="shelf_visitors" path="data/shelf.json" />
 
 With `resident_every` set to zero, the habitat only allows visitors. The base chance is 100 in 1000 in the coldest region and 50 in 1000 in the mildest. A seasonal fish school adds 600 to the threshold for the same roll. In the cold region that raises the chance from 10% to 70%. The water must still be deep enough.

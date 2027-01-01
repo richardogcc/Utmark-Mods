@@ -1,6 +1,6 @@
 // The editor of records: a form made from the fields of the kind, and the files that come out of it.
-import { type BotanicalFile, editPlant } from '../../lib/check/plant-file.ts';
-import { plantFiles } from './plant-file.ts';
+import { type RecordFile, depthIssue, editRecord, formData } from '../../lib/check/record-file.ts';
+import { recordFiles } from './record-file.ts';
 import { checkRecord, checkRefs } from '../../lib/check/records.ts';
 import { Desk, type FieldRule, type Fields, type Json, type KindRule, type Rules, isPackId, seasonList, spaceOf } from '../../lib/check/types.ts';
 import { pretty } from '../../lib/pretty.ts';
@@ -36,14 +36,20 @@ function start(rules: Rules): void {
   const book = binder();
   out.replaceChildren(book.at);
   const files = new Map<string, Promise<{ records: Known[] } | undefined>>();
+  async function find(k: KindRule, id: string) {
+    if (!files.has(k.file)) files.set(k.file, load(`/reference/${k.file}.json`, state));
+    const data = await files.get(k.file);
+    if (!data) files.delete(k.file);
+    return data?.records.find(r => r.id === id);
+  }
   let kind = rules.kinds[0] as KindRule;
   let base: Known | undefined;
   let made: { f: FieldRule; c: Control; text?: [en: HTMLInputElement, es: HTMLInputElement]; hint: HTMLElement }[] = [];
 
-  let local: { doc: BotanicalFile; row: BotanicalFile['rows'][number]; update?: (rec: Fields) => void } | undefined;
+  let local: { start: Fields; doc: RecordFile; row: RecordFile['rows'][number]; update?: (rec: Fields) => void } | undefined;
   let draft: { kind: KindRule; fields: Node[]; made: typeof made } | undefined;
   const header = must<HTMLFieldSetElement>('fieldset', form);
-  const localRows = plantFiles(rules, (doc, i = 0) => {
+  const localRows = recordFiles(rules, async (k, id) => (await find(k, id))?.data, (doc, i = 0) => {
     header.hidden = !!doc;
     if (doc) {
       if (!draft) {
@@ -51,9 +57,10 @@ function start(rules: Rules): void {
         header.disabled = true;
       }
       const row = doc.rows[i]!;
-      local = { doc, row };
+      local = { doc, row, start: formData(row) };
       kind = row.kind;
-      pool.hidden = true;
+      pool.hidden = !kind.id.startsWith('core:marine_');
+      if (pool.hidden) pool.open = false;
       form_();
     } else if (draft) {
       local = undefined;
@@ -85,17 +92,19 @@ function start(rules: Rules): void {
       made.push({ f, c: { at: en, value: () => undefined }, text: [en, es], hint });
       return el('div', 'one', el('code', '', f.name), el('div', 'pairs', en, es), about, hint);
     }
-    const c = control(rules, kind, f, local?.row.data ?? base?.data ?? {}, show);
+    const c = control(rules, kind, f, local?.start ?? base?.data ?? {}, show);
     made.push({ f, c, hint });
     const label = el('label', f.type === 'bool' ? 'tick' : '', ...(f.type === 'bool' ? [c.at, el('code', '', f.name)] : [el('code', '', f.name)]));
     if (c.at.id) label.htmlFor = c.at.id;
+    if (local?.row.base && local.row.data[f.name] === undefined && local.row.base[f.name] !== undefined)
+      about.append(el('span', '', say(' · initial value from ', ' · valor inicial de ') + local.row.data.derive));
     const field = seasonList(f) ? calendarField(c, f, panel, rules) : colourField(kind, f.name, c.at);
     return el('div', 'one', label, f.type === 'bool' ? false : field, about, hint);
   }
   function form_(): void {
     made = [];
     const has = (f: FieldRule): boolean => {
-      const v = (local?.row.data ?? base?.data)?.[f.name];
+      const v = (local?.start ?? base?.data)?.[f.name];
       return f.required === true || (v !== undefined && v !== '' && JSON.stringify(v) !== JSON.stringify(f.default) && !(Array.isArray(v) && !v.length && !seasonList(f)));
     };
     const first = kind.fields.filter(has).map(draw);
@@ -154,10 +163,18 @@ function start(rules: Rules): void {
       at.setAttribute('aria-describedby', hint.id);
     }
     if (local) {
-      local.update ??= editPlant(local.row.data, rec);
+      local.update ??= editRecord(local.row.data, rec, local.row.base);
       localRows.disabled = book.at.hidden = wrong.size > 0;
       if (!wrong.size) {
         local.update(rec);
+        // Keep the row selector available to fix a linked species or body.
+        const issue = depthIssue(local.doc, lang);
+        if (issue) {
+          book.at.hidden = true;
+          state.textContent = issue;
+          habitat(panel, kind, rec, false, rules);
+          return;
+        }
         book.show(new Map([[local.doc.file, pretty(local.doc.data)]]));
       }
       habitat(panel, kind, rec, !wrong.size, rules);
@@ -195,9 +212,8 @@ function start(rules: Rules): void {
     input.id = 'from';
     must('[data-pick]', from).replaceChildren(input);
     const take = async (x: string): Promise<void> => {
-      if (!files.has(kind.file)) files.set(kind.file, load(`/reference/${kind.file}.json`, state));
       const asked = kind;
-      const found = (await files.get(kind.file))?.records.find((r) => r.id === x);
+      const found = await find(asked, x);
       if (local || asked !== kind) return;
       base = found;
       form_();

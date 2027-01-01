@@ -13,8 +13,8 @@
 .form {
   font: 400 1rem / 1.4 var(--sans);
 }
-[data-plant-file] { margin-bottom: var(--s4); overflow-wrap: anywhere; }
-[data-plant-file] .button { margin-top: var(--s2); }
+[data-record-file] { margin-bottom: var(--s4); overflow-wrap: anywhere; }
+[data-record-file] .button { margin-top: var(--s2); }
 .form fieldset {
   min-width: 0;
   margin: 0 0 var(--s5);

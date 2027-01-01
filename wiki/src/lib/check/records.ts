@@ -1,7 +1,7 @@
 // data/*.json and i18n/*.json: every record against the fields of its kind, and the texts that they name.
 import { pigment, rgb, withLookDefaults } from '../plant-look.ts';
 import { checkFlora, floraRefs } from './flora.ts';
-import { checkSpecies } from './marine.ts';
+import { checkBodyDepth, checkSpecies } from './marine.ts';
 import type { Read } from './json.ts';
 import type { Pack } from './manifests.ts';
 import { type Target, checkPatches, checkTargets } from './patches.ts';
@@ -174,6 +174,7 @@ export function checkAll(d: Desk, all: Named[], reads: Map<string, Read>, pack: 
   const others = (pack?.dependencies ?? []).filter((x) => x !== 'core');
   const far = (id: string): boolean => others.includes(spaceOf(id));
   checkTargets(d, targets, has, far);
+  const bodies = new Map(all.filter(r => r.kind === 'core:marine_body' && r.rec.derive === undefined).map(r => [r.id, r.rec]));
   for (const r of all) {
     const kind = d.rules.kinds.find((k) => k.id === r.kind);
     if (!kind) continue;
@@ -192,6 +193,7 @@ export function checkAll(d: Desk, all: Named[], reads: Map<string, Read>, pack: 
       else if (!has(r.kind, base) && !far(base)) no('derive', `there is no «${base}» among «${kind.many}» to start from`, `no hay ningún «${base}» entre «${kind.many}» del que partir`);
       if (pack && spaceOf(r.id) !== pack.id) no('derive', 'a variant is a record of this mod: give it an id of your own', 'una variante es un registro de este mod: ponle un id propio');
     }
+    if (r.rec.derive === undefined) checkBodyDepth(r.rec, kind, bodies, no);
     checkRefs(d, kind, r.rec, no, (k, id) => has(k, id) || far(id));
     for (const f of kind.fields) {
       const v = r.rec[f.name];
