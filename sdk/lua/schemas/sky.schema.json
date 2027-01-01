@@ -38,6 +38,21 @@
                "type": "number",
                "minimum": 0,
                "maximum": 2
+            },
+            "tint_r": {
+               "type": "number",
+               "minimum": 0,
+               "maximum": 1
+            },
+            "tint_g": {
+               "type": "number",
+               "minimum": 0,
+               "maximum": 1
+            },
+            "tint_b": {
+               "type": "number",
+               "minimum": 0,
+               "maximum": 1
             }
          }
       },
@@ -64,6 +79,21 @@
                "type": "number",
                "minimum": 0,
                "maximum": 2
+            },
+            "tint_r": {
+               "type": "number",
+               "minimum": 0,
+               "maximum": 1
+            },
+            "tint_g": {
+               "type": "number",
+               "minimum": 0,
+               "maximum": 1
+            },
+            "tint_b": {
+               "type": "number",
+               "minimum": 0,
+               "maximum": 1
             }
          }
       },
@@ -90,6 +120,21 @@
                "type": "number",
                "minimum": 0,
                "maximum": 2
+            },
+            "tint_r": {
+               "type": "number",
+               "minimum": 0,
+               "maximum": 1
+            },
+            "tint_g": {
+               "type": "number",
+               "minimum": 0,
+               "maximum": 1
+            },
+            "tint_b": {
+               "type": "number",
+               "minimum": 0,
+               "maximum": 1
             }
          }
       }
