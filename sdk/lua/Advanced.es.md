@@ -483,6 +483,15 @@ end)
   administración del anfitrión invoca un registro para probarlo.
   light_range_m, light_color (#rrggbb), light_milli, light_height_dm y light_flicker_milli hacen que la figura ilumine lo
   que la rodea; solo se ve, y se desvanece con ella.
+- Desde Alpha 54 una aparición con esqueleto puede tener dos niveles de
+  detalle. Exporta exactamente dos nodos de malla, cada uno con una sola
+  primitiva, llamados `utmark_lod0` y `utmark_lod1`. Usa el mismo
+  esqueleto, silueta, origen, distribución de pesos y material. Simplifica
+  la segunda malla. Ambas cuentan para los límites anteriores. Solo se
+  dibuja una a la vez, también en las sombras. La lejana se usa al superar
+  64 m más un cuarto de la diagonal de la caja en reposo, todo multiplicado
+  por la escala. Las figuras normales de varias piezas muestran todas sus
+  piezas. Consulta El Kraken y Jörmungandr.
 - Historias (1.0.0-rc.5, permiso ui, servidor). Declara un registro core:story: claves de título y texto, tono (tale,
   omen o blessing), una runa en `rune` o el id de un objeto en `icon` y de 3 a 20 segundos. ui.story(player, name) lo muestra a ese
   jugador entre los avisos del juego, en su idioma y firmado con el id de tu pack. Devuelve false si el jugador no

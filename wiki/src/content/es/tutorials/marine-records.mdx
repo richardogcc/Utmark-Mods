@@ -285,3 +285,9 @@ utmark-mod validate squid.utmod --game "$GAME"
 Deben aparecer tres registros, un script de servidor activo y un temporizador. La prueba del script solo comprueba el registro. Envía **el mismo archivo** a los dos jugadores y compara la huella de contenido que devuelve `inspect`. Cada jugador revisa los permisos y los recursos multimedia en su equipo.
 
 En un mundo desechable activa **Viaje de prueba** y navega mar adentro. Deja a un jugador en tierra fuera del radio de 110 m. Mantén los tentáculos a la vista durante 26 segundos. Comprueba que solo el testigo recibe el relato y la entrada del diario. Vuelve a abrir el mundo para comprobar la espera. En otro mundo nuevo prueba con los dos a bordo. Por último, intenta entrar con otra revisión del paquete. Resuelve la discrepancia antes de jugar. Mantén desactivado el modo de prueba en el archivo que distribuyas e incluye la licencia, la versión compatible del juego y las instrucciones de instalación.
+
+### Conserva la silueta en el horizonte
+
+Con el próximo SDK, prueba dos nodos de malla llamados `utmark_lod0` y `utmark_lod1`. Cada uno necesita una única primitiva sobre el mismo esqueleto. Conserva las puntas y la curva de cada brazo en ambos. Empieza por quitar las ventosas pequeñas en la malla lejana. Alinea origen, escala y material. Las dos mallas cuentan para los límites del modelo.
+
+Acércate a la figura en barco y vuelve a alejarte. Para calcular la distancia del cambio, suma a 64 metros una cuarta parte de la diagonal de la caja en reposo y multiplica el resultado por la escala. Comprueba también la sombra. Si se dibujan las dos versiones a la vez, revisa los nombres de los nodos, el número de primitivas y la vinculación al esqueleto.

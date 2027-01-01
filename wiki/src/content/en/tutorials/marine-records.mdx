@@ -280,3 +280,9 @@ utmark-mod validate squid.utmod --game "$GAME"
 Expect three records, an active server script and one timer. The script test only checks registration. Send the **same archive** to both players and compare the content digest from `inspect`. Each player reviews the permissions and media locally.
 
 In a disposable world, enable **Test voyage** and take the boat offshore. Leave one player ashore beyond the 110 m audience. Keep the arms in view for 26 seconds. Check that only the witness gets the story and journal entry. Reopen the world to check the wait. In another fresh world try with both players aboard. Finally, try joining with a different package revision. Resolve the mismatch before playing. Keep test mode off in the archive you share and include the licence, supported game version and installation instructions.
+
+### Keep the same outline on the horizon
+
+With the upcoming SDK, try two mesh nodes called `utmark_lod0` and `utmark_lod1`. Give each a single primitive on the same skeleton. Keep the arm tips and the bend of each arm in both. Remove small suckers from the distant mesh first. Keep the origin, scale and material aligned. The loader counts both against the model limits.
+
+Sail towards the figure and back away. To find the switch distance, add a quarter of the rest bounding box diagonal to 64 metres and multiply the sum by the model scale. Check the shadow as well as the outline. If both versions draw together, check the exact node names, primitive counts and skin binding.

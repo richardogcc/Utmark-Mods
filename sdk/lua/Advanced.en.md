@@ -457,6 +457,14 @@ end)
   4 MiB at most; a pack brings 16 such files, 32 MiB together. The host's admin panel summons a record to try it.
   light_range_m, light_color (#rrggbb), light_milli, light_height_dm and light_flicker_milli make the figure light what is
   round it; it is only seen, and fades with the figure.
+- From Alpha 54 a skinned apparition can use two levels of detail.
+  Export exactly two single-primitive mesh nodes named `utmark_lod0`
+  and `utmark_lod1` on the same armature. Use the same silhouette,
+  origin, weights along the joints and material. Keep the second mesh
+  simpler. Both count towards the limits above. Only one draws at a time,
+  including in shadows. The far mesh starts beyond 64 m plus a quarter
+  of the rest bounding box diagonal, multiplied by model scale. Ordinary
+  multi-part figures draw all their pieces. See The Kraken and Jörmungandr.
 - Stories (1.0.0-rc.5, permission ui, server). Declare a core:story record: title and text keys, tone (tale, omen or
   blessing), a rune in `rune` or an item id in `icon`, and 3 to 20 seconds. ui.story(player, name) shows it to that player among the
   game's notices, in their language, signed with your pack's id. It returns false when the player is away, or within
