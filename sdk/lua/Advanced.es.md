@@ -55,6 +55,15 @@ Asigna `models/marine_pair.glb` a `model` y pon el nuevo identificador en
 `adult_body` de `soundings:pair`. Solicita `models` con ámbito `shared`.
 Sin aprobación local del hash del paquete se mantiene el modelo de Core.
 
+Para cambiar el pelaje de algunos animales sin alterar la población,
+deriva `soundings:grey_seal.adult` de `core:grey_seal.adult`. Asigna
+`models/marine_grey.glb` a `model` y 600 a `coat_milli`. Deja la especie
+intacta. Con permiso local, unos seis de cada diez adultos con ese
+cuerpo de Core lucirán el nuevo pelaje. Cada ejemplar conserva sus
+manchas al alejarse. Solo se admite un pelaje alternativo por cuerpo
+de Core. Puedes usar cetáceos, focas grises adultas o crías y focas
+comunes adultas. El modelo propio de un grupo tiene prioridad.
+
 ### Consulta la guía marina
 
 En la Alpha 54 usa la API `1.0.0-rc.10`. Ambas partes pueden consultar

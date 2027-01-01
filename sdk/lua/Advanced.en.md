@@ -53,6 +53,15 @@ Set `model` to `models/marine_pair.glb` and use the new ID as
 `adult_body` on `soundings:pair`. Request `models` with shared scope.
 Without local approval of the pack digest, the Core body remains visible.
 
+Give some animals a second coat without changing their population.
+Derive `soundings:grey_seal.adult` from `core:grey_seal.adult` and set
+`model` to `models/marine_grey.glb` and `coat_milli` to 600. Leave
+the species unchanged. About six in ten adults with the Core body
+will use the coat locally after approval. Each individual keeps its
+pattern across distances. Only one coat per Core body may be active.
+Use a cetacean, a grey seal adult or pup, or an adult harbour seal.
+An explicit patrol model takes precedence.
+
 ### Read the marine guide
 
 In Alpha 54 use API `1.0.0-rc.10`. Both sides can read these public

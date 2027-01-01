@@ -2769,7 +2769,13 @@
                "model": {
                   "type": "string",
                   "maxLength": 64,
-                  "description": "same-pack models/marine_<name>.glb for a cetacean patrol"
+                  "description": "same-pack models/marine_<name>.glb for a cetacean patrol or coat"
+               },
+               "coat_milli": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 1000,
+                  "description": "per thousand members of the matching Core body wearing this local model"
                }
             },
             "required": [
