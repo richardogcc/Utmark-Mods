@@ -1,0 +1,12 @@
+{
+  "id": "kraken",
+  "version": "0.1.0",
+  "api": 1,
+  "affects": [
+    "simulation",
+    "presentation"
+  ],
+  "dependencies": {
+    "core": "^0.1.0"
+  }
+}

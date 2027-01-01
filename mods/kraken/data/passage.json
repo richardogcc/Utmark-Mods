@@ -1,0 +1,49 @@
+{
+  "core:apparition": [
+    {
+      "id": "kraken:passage",
+      "model": "models/passage.glb",
+      "max_seconds": 26,
+      "fade_in_ms": 2200,
+      "fade_out_ms": 2600,
+      "clip_idle": "passage",
+      "facing": "fixed",
+      "interest_m": 110,
+      "vanish_beyond_m": 185,
+      "needs_dry": false,
+      "ocean_depth_m": 12,
+      "clear_m": 16,
+      "cooldown_hours": 336,
+      "sound_loop": "sounds/current.ogg",
+      "sound_range_m": 110,
+      "sound_gain_milli": 720
+    }
+  ],
+  "core:story": [
+    {
+      "id": "kraken:wake",
+      "title": "kraken:title",
+      "text": "kraken:tale",
+      "tone": "omen",
+      "rune": "ᛚ",
+      "seconds": 11
+    }
+  ],
+  "core:achievement": [
+    {
+      "id": "kraken:journal.wake",
+      "title": "kraken:title",
+      "description": "kraken:note",
+      "icon": "ᛚ",
+      "group": "journal_kraken",
+      "hidden": true,
+      "condition": {
+        "type": "count",
+        "event": "core:story.told",
+        "match": {
+          "story": "kraken:wake"
+        }
+      }
+    }
+  ]
+}

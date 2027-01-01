@@ -1,0 +1,28 @@
+{
+  "api": "1.0.0-rc.10",
+  "scope": "server",
+  "revision": 1,
+  "entries": [
+    "scripts/main.lua"
+  ],
+  "permissions": [
+    "apparitions",
+    "players",
+    "terrain",
+    "ui",
+    "weather"
+  ],
+  "settings": {
+    "demo": {
+      "default": false,
+      "group": {
+        "en": "Test voyage",
+        "es": "Viaje de prueba"
+      },
+      "description": {
+        "en": "Bypass weather and luck in a test world. Still requires a crew member, deep sea and the world cooldown.",
+        "es": "Omite el tiempo y el azar en un mundo de prueba. Sigue exigiendo tripulación, alta mar y la espera del mundo."
+      }
+    }
+  }
+}

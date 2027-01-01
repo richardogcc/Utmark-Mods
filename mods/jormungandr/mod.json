@@ -1,0 +1,24 @@
+{
+  "format": 1,
+  "name": {
+    "en": "Jörmungandr",
+    "es": "Jörmungandr"
+  },
+  "description": {
+    "en": "On a foggy night at sea, a ridge of scales runs under the keel. A second ridge breaks the surface far beyond the first.",
+    "es": "Una noche de niebla en alta mar, un lomo escamoso pasa bajo la quilla. Mucho más lejos asoma otro tramo."
+  },
+  "author": "Utmark",
+  "category": "creatures",
+  "tags": [
+    "apparition",
+    "legends",
+    "marine_fauna"
+  ],
+  "gameVersion": ">=0.2.0",
+  "multiplayer": "required",
+  "icon": "media/icon.png",
+  "cover": "media/cover.jpg",
+  "gallery": ["media/journal.jpg"],
+  "license": "CC0-1.0"
+}

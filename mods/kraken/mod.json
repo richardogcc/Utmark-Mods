@@ -1,0 +1,24 @@
+{
+  "format": 1,
+  "name": {
+    "en": "The Kraken",
+    "es": "El Kraken"
+  },
+  "description": {
+    "en": "Far offshore in a squall, five arms rise from the same dark patch of water. The crew lives to tell the tale.",
+    "es": "En plena borrasca, lejos de la costa, cinco brazos surgen de una misma mancha de agua negra. La tripulación vive para contarlo."
+  },
+  "author": "Utmark",
+  "category": "creatures",
+  "tags": [
+    "apparition",
+    "legends",
+    "marine_fauna"
+  ],
+  "gameVersion": ">=0.2.0",
+  "multiplayer": "required",
+  "icon": "media/icon.png",
+  "cover": "media/cover.jpg",
+  "gallery": ["media/arms.jpg"],
+  "license": "CC0-1.0"
+}
