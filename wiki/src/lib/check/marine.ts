@@ -1,0 +1,24 @@
+import type { Fields } from './types.ts';
+import type { No } from './records.ts';
+
+// Same local checks as marine_species_kind and the parts of check_patrol that need no registry.
+export function checkSpecies(r: Fields, no: No): void {
+  if (Number(r.group_min) > Number(r.group_max))
+    no('group_min', 'the smallest group exceeds the largest', 'el grupo mínimo supera al máximo');
+  if (Number(r.cruise_mms) > Number(r.max_mms))
+    no('cruise_mms', 'cruising speed exceeds the speed limit', 'la velocidad de crucero supera la máxima');
+  if (!!r.patrol_like !== !!r.patrol_slot)
+    no(r.patrol_like ? 'patrol_slot' : 'patrol_like', 'set patrol_like and patrol_slot together', 'indica juntos patrol_like y patrol_slot');
+  if (Number(r.solitary_worlds_milli) && !r.solitary_body)
+    no('solitary_body', 'a solitary visitor needs a body', 'hace falta el cuerpo del visitante solitario');
+  if ((r.solitary_breach_season !== undefined || r.solitary_max_rain_milli !== undefined) && r.solitary_breach_milli === undefined)
+    no('solitary_breach_milli', 'set a breach rate for these conditions', 'indica la frecuencia de salto para estas condiciones');
+}
+
+// MarineHabitat::visitor uses one integer draw, including when a seasonal school is present.
+export function visitBands(r: Fields, warmth: number) {
+  const mild = Math.max(0, Math.min(1000, warmth));
+  const regular = Math.floor((Number(r.cold_visit_milli) * (1000 - mild) + Number(r.mild_visit_milli) * mild) / 1000);
+  const withSchool = Math.min(1000, regular + Number(r.school_bonus_milli));
+  return { regular, withSchool };
+}

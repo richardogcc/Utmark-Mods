@@ -1,12 +1,14 @@
 import { colonyBudget, floraNumbers } from '../../lib/check/flora.ts';
 import type { Fields, KindRule, Rules } from '../../lib/check/types.ts';
 import { handPicked, seasonalCrop, yieldCounts } from '../../lib/plant-crop.ts';
+import { marinePreview } from './marine.ts';
 import { el, num, say } from './kit.ts';
 
 export function habitat(panel: HTMLElement, kind: KindRule, rec: Fields, valid: boolean, rules: Rules): void {
-  panel.hidden = kind.id !== 'core:flora' || !valid;
+  panel.hidden = !valid || !['core:flora', 'core:marine_body', 'core:marine_species', 'core:marine_habitat'].includes(kind.id);
   panel.replaceChildren();
   if (panel.hidden) return;
+  if (kind.id !== 'core:flora') return marinePreview(panel, kind.id, rec);
   const n = floraNumbers(kind, rec);
   const title = el('legend', '', say('Habitat preview', 'Vista previa del hábitat'));
   const rows = el('div', 'site-bands');

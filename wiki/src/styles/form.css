@@ -237,6 +237,29 @@ textarea.field {
   color: var(--ink-title);
 }
 
+[data-habitat] input[type='range'] {
+  width: 100%;
+  accent-color: var(--gold);
+}
+.sea-scale {
+  display: grid;
+  gap: var(--s3);
+  font-size: var(--t-s);
+}
+.sea-scale b {
+  margin-inline-start: var(--s2);
+  font-variant-numeric: tabular-nums;
+}
+.sea-scale .site-track {
+  border-radius: 0;
+}
+.sea-scale .site-track span {
+  min-width: 0;
+  background: var(--ink);
+}
+.sea-scale :first-child .site-track span {
+  background: var(--gold);
+}
 .site-bands, .site-peaks {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));

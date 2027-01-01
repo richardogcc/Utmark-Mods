@@ -1,5 +1,6 @@
 // data/*.json and i18n/*.json: every record against the fields of its kind, and the texts that they name.
 import { checkFlora, floraRefs } from './flora.ts';
+import { checkSpecies } from './marine.ts';
 import type { Read } from './json.ts';
 import type { Pack } from './manifests.ts';
 import { type Target, checkPatches, checkTargets } from './patches.ts';
@@ -76,6 +77,7 @@ export function checkRecord(kind: KindRule, rec: Fields, no: No, item: (id: stri
     });
   }
   together(kind.id, rec, no);
+  if (kind.id === 'core:marine_species') checkSpecies(rec, no);
   if (kind.id === 'core:flora') checkFlora(kind, rec, no);
   if (kind.id === 'core:item') {
     if (isId(rec.spoils_to) && !item(rec.spoils_to)) no('spoils_to', `there is no item «${rec.spoils_to}»`, `no hay ningún objeto «${rec.spoils_to}»`);

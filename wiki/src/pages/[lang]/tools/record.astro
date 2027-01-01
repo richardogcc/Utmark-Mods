@@ -1,6 +1,6 @@
 ---
 import Tool from '../../../components/Tool.astro';
-import { type Lang, LANGS, kindOf } from '../../../lib/data.ts';
+import { type Lang, LANGS, entries, kindOf, name } from '../../../lib/data.ts';
 import { GROUPS, groupName, kindsOf } from '../../../lib/nav.ts';
 import { year } from '../../../lib/players/botany.ts';
 import { page } from '../../../lib/routes.ts';
@@ -10,6 +10,7 @@ interface Props {
   lang: Lang;
 }
 const { lang } = Astro.props;
+const lengths = entries('core:marine_body').map((e) => [name(lang, e), e.rec.length_mm]);
 const p = (en: string, es: string): string => pick(lang, en, es);
 ---
 
@@ -40,7 +41,7 @@ const p = (en: string, es: string): string => pick(lang, en, es);
         <legend>{p('Its fields', 'Sus campos')}</legend>
         <div class="fields tall" data-fields></div>
       </fieldset>
-      <fieldset data-habitat={year.map((s) => s.rec.id).join(' ')} hidden></fieldset>
+      <fieldset data-lengths={JSON.stringify(lengths)} data-habitat={year.map((s) => s.rec.id).join(' ')} hidden></fieldset>
     </form>
     <div class="outcome">
       <div data-out></div>

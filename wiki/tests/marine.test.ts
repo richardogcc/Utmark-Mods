@@ -6,7 +6,29 @@ import { seaPlates } from '../src/lib/players/side-by-side.ts';
 import { urlFrom } from '../src/lib/players/links.ts';
 import { entryUrl, page } from '../src/lib/routes.ts';
 import { cost, functionNamed, kindsWithFunction, moment } from '../src/lib/luaapi.ts';
+import { checkSpecies, visitBands } from '../src/lib/check/marine.ts';
 import { web } from '../src/lib/web.ts';
+
+test('one visitor roll uses integer climate interpolation and saturates at a thousand', () => {
+  const habitat = { cold_visit_milli: 160, mild_visit_milli: 21, school_bonus_milli: 600 };
+  assert.deepEqual(visitBands(habitat, 0), { regular: 160, withSchool: 760 });
+  assert.deepEqual(visitBands(habitat, 500), { regular: 90, withSchool: 690 });
+  assert.deepEqual(visitBands(habitat, 1300), { regular: 21, withSchool: 621 });
+  assert.equal(visitBands({ ...habitat, school_bonus_milli: 1000 }, 0).withSchool, 1000);
+});
+
+test('the editor catches contradictory groups and incomplete patrol and solitary settings', () => {
+  const errors: string[] = [];
+  const note = (field: string) => { errors.push(field); };
+  for (const e of entries('core:marine_species')) checkSpecies(e.rec, note);
+  assert.deepEqual(errors, []);
+  checkSpecies({ group_min: 5, group_max: 3, cruise_mms: 60, max_mms: 30, patrol_like: 'core:orca',
+    solitary_worlds_milli: 1, solitary_max_rain_milli: 0 }, note);
+  assert.deepEqual(errors, ['group_min', 'cruise_mms', 'patrol_slot', 'solitary_body', 'solitary_breach_milli']);
+  errors.length = 0;
+  checkSpecies({ group_min: 1, group_max: 1, patrol_slot: 1, solitary_breach_milli: 0, solitary_max_rain_milli: 0 }, note);
+  assert.deepEqual(errors, ['patrol_like']);
+});
 
 test('marine definitions are public, bounded and linked to their record kinds', () => {
   for (const [method, kind] of [['species', 'species'], ['get_species', 'species'], ['body', 'body'], ['habitat', 'habitat']]) {
