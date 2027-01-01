@@ -133,5 +133,60 @@
     "day": 9,
     "en": "A green-grey stone with dark fissures in the grass among small wildflowers.",
     "es": "Una piedra gris verdosa con grietas oscuras entre la hierba y las flores silvestres."
+  },
+  "core:fireweed": {
+    "day": 9,
+    "en": "Pink fireweed spikes stand over red poppies at the edge of a birch clearing.",
+    "es": "Espigas rosas de epilobio sobre las amapolas rojas en un claro de abedules."
+  },
+  "core:poppy": {
+    "day": 9,
+    "en": "Red poppies with dark centres between tufts of golden grass in the shade.",
+    "es": "Amapolas rojas de centro oscuro entre matas de hierba dorada a la sombra."
+  },
+  "core:red_clover": {
+    "day": 9,
+    "en": "Patches of pink clover flower heads in low grass beside a fern.",
+    "es": "Grupos de cabezuelas rosas de trébol entre la hierba baja junto a un helecho."
+  },
+  "core:moss_campion": {
+    "day": 9,
+    "en": "Green cushions dotted with small pink flowers on a steep face of grey rock.",
+    "es": "Cojines verdes salpicados de florecillas rosas en una pared de roca gris."
+  },
+  "core:mountain_avens": {
+    "day": 9,
+    "en": "A cluster of white eight-petalled flowers with yellow centres against mottled rock.",
+    "es": "Flores blancas de ocho pétalos con el centro amarillo agrupadas sobre la roca moteada."
+  },
+  "core:purple_saxifrage": {
+    "day": 9,
+    "en": "Low patches of small pink saxifrage flowers follow a slanting crack in the rock.",
+    "es": "Pequeños grupos de flores rosas de saxífraga junto a una grieta oblicua en la roca."
+  },
+  "core:field_gentian": {
+    "day": 9,
+    "en": "Several groups of violet gentian flowers in short grass at the foot of a dark tuft.",
+    "es": "Varios grupos de gencianas violetas en la hierba baja al pie de una mata oscura."
+  },
+  "core:cottongrass": {
+    "day": 9,
+    "en": "Several small groups of white cotton heads rise above the grass on a slope facing the sea.",
+    "es": "Varios grupos de penachos blancos sobresalen entre la hierba en una ladera frente al mar."
+  },
+  "core:marsh_marigold": {
+    "day": 3,
+    "en": "A scatter of yellow flowers and round green leaves in damp spring grass.",
+    "es": "Flores amarillas y hojas verdes redondeadas entre la hierba húmeda de primavera."
+  },
+  "core:yellow_iris": {
+    "day": 9,
+    "en": "Yellow iris flowers above narrow green leaves in clear, shallow water among pebbles.",
+    "es": "Flores de lirio amarillo sobre hojas verdes estrechas en el agua somera y clara entre guijarros."
+  },
+  "core:chanterelle": {
+    "day": 15,
+    "en": "A group of golden funnel caps growing at the foot of a tree near a mossy stone.",
+    "es": "Un grupo de sombreros dorados en forma de embudo al pie de un árbol, cerca de una piedra con musgo."
   }
 }

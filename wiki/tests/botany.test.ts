@@ -56,6 +56,8 @@ test('the reference keeps every base yield and the guide links only attainable o
 
 test('regions link both ways and colony hosts accept species and kinds', () => {
   const flower = plant('thrift');
+  for (const id of ['cottongrass', 'marsh_marigold'])
+    assert.deepEqual(habitat(plant(id))?.places.map((e) => e.rec.biome), ['wetland_valley']);
   assert.deepEqual(habitat(flower)?.places.map((e) => e.rec.biome), ['archipelago_coast', 'coastal_plains']);
   assert.match(siteTags(flower)!, /open/);
   assert.deepEqual(habitat(plant('chanterelle'))?.hosts.map((e) => e.slug), ['birch', 'spruce']);

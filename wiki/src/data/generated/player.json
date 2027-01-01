@@ -4966,6 +4966,10 @@
    "en": "its place is in use",
    "es": "su sitio está ocupado"
   },
+  "ui.cook.change_fruit": {
+   "en": "Change fruit",
+   "es": "Cambiar fruta"
+  },
   "ui.cook.cook": {
    "en": "Cook",
    "es": "Cocinar"
@@ -6394,7 +6398,9 @@
    ]
   },
   "core:cottongrass": {
-   "regions": [],
+   "regions": [
+    "wetland_valley"
+   ],
    "traits": [
     "damp"
    ]
@@ -6537,7 +6543,9 @@
    "traits": []
   },
   "core:marsh_marigold": {
-   "regions": [],
+   "regions": [
+    "wetland_valley"
+   ],
    "traits": [
     "damp"
    ]
