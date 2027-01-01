@@ -76,6 +76,26 @@ En la Alpha 56, el herbario usa `colony_near` al estudiar la especie. Un identif
 
 En la especie de `data/copper_rush.json`, baja `colony_size_max` de 7 a 5 para formar grupos más pequeños. Deja `shore_wetness_min` en 3. Esta espadaña arraiga en tierra húmeda y da fibra. Una planta flotante decorativa no admite cosecha. Comprueba una orilla húmeda y una ladera seca en un mundo nuevo.
 
+## Haz crecer una colonia en un humedal
+
+En la Alpha 58, compara `core:cottongrass` con `core:marsh_marigold`. Las motas blancas del algodonero aparecen en verano y otoño. Busca las flores amarillas de la caléndula en primavera.
+
+Abre [el algodonero en el editor de registros](/es/tools/record/?kind=core:flora&from=core:cottongrass). En la parcela de ejemplo, pon el drenaje del valle al 0 %. Sube la humedad del suelo del 67,9 % al 68 %. Aparecerán puntos al alcanzar el umbral. Vuelve al 67,9 % y sube el drenaje al 45 % para ver cómo se aplica la regla ordinaria. Los controles de vista previa dejan intacto el JSON que exportas.
+
+Para aplicar los mismos umbrales de drenaje y humedad a tu planta, añade estos campos a la definición de la especie.
+
+```json
+{
+  "moisture_min_milli": 450,
+  "colony_per_cell_milli": 690,
+  "colony_marsh_damp_milli": 680
+}
+```
+
+Una colonia cuyo centro tenga menos de un 45 % de drenaje puede ocupar las plazas libres del humedal. Tanto el centro como cada planta deben quedar fuera del agua, en suelo con al menos un 68 % de humedad climática. Deja `colony_on_host` desactivado. Un chaparrón no cambia el hábitat. Revisa la especie con `utmark-mod flora habitats` y compara la misma celda en dos estaciones.
+
+[Compara dos reglas de hábitat y registra el regreso de una flor](/es/tutorials/valley-bells/).
+
 ## Busca la flor en el juego
 
 ```sh

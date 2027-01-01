@@ -1,0 +1,76 @@
+---
+title: "Escucha el regreso de una flor del humedal"
+short: "Colonias de humedal"
+text: "Compara el mismo valle con dos reglas de hábitat y registra la cosecha y el regreso natural de tus flores."
+needs: ["Utmark Alpha 58 con utmark-mod", "Un perfil y un mundo de prueba nuevos"]
+order: 4.35
+level: 3
+minutes: 25
+---
+
+## Conserva una parcela de comparación
+
+Empieza en una carpeta vacía. Usa el mismo juego, vegetación predeterminada y semilla en las dos muestras. Si hace falta, añade `--game "GAME"` a los comandos de creación y de flora y sustituye GAME por la carpeta de contenido.
+
+```sh
+utmark-mod create valley_bells --template flower
+```
+
+En `valley_bells/data/sky_bell.json`, incorpora estos campos al primer registro de `core:flora` sin repetir claves. Conserva el aspecto, la cosecha y la ficha de herbario. Pon `"gameVersion": ">=0.2.0"` en `mod.json`.
+
+```json
+{
+  "biomes": {"wetland_valley": 1300, "alpine_tundra": 0, "snowy_peaks": 0},
+  "moisture_min_milli": 450,
+  "colony_per_cell_milli": 1000,
+  "cluster_m": 0
+}
+```
+
+El valle tiene un peso de 1300 por mil. Se excluyen los dos hábitats de alta montaña. En esta tabla explícita los biomas omitidos tienen un peso de 1000. El peso no garantiza que broten flores. La plantilla sigue comprobando el terreno y la cobertura de copas. Con `cluster_m` a cero se elimina una fuente de variación para esta comparación.
+
+```sh
+utmark-mod flora survey 1 -39 -96 --mod valley_bells --json > ordinary.json
+```
+
+Ahora añade `"colony_marsh_damp_milli": 680` a la misma especie. En suelo emergido del valle con menos de un 45 % de drenaje, la colonia puede ocupar plazas libres a partir de un 68 % de humedad climática. Las plantas dispersas siguen la regla de drenaje ordinaria.
+
+## Observa dos eventos del servidor
+
+Crea `valley_bells/lua.json` y el archivo `valley_bells/scripts/main.lua` con los siguientes contenidos, respectivamente.
+
+```json
+{
+  "api": "1.0.0-rc.9",
+  "scope": "server",
+  "revision": 1,
+  "entries": ["scripts/main.lua"],
+  "permissions": []
+}
+```
+
+```lua
+local id = "valley_bells:sky_bell"
+utmark.events.filter("core:flora.gathered", "species", id, function(e)
+    utmark.log.info("picked " .. e.species)
+end)
+utmark.events.filter("flora.regrown", "species", id, function(e)
+    utmark.log.info("returned " .. e.species)
+end)
+```
+
+El filtro distingue la especie aunque otra planta también dé flores azules. Las dos funciones solo escriben en el registro. El regreso no comunica jugador ni posición, así que no identifica qué ejemplar ha vuelto.
+
+```sh
+utmark-mod test valley_bells
+utmark-mod package valley_bells valley_bells.utmod
+utmark-mod inspect valley_bells.utmod
+utmark-mod flora validate valley_bells.utmod
+utmark-mod flora survey 1 -39 -96 --mod valley_bells.utmod --json > wet.json
+```
+
+## Comprueba la diferencia
+
+En el [editor de registros](/es/tools/record/), compara los dos archivos de muestreo. Con Core en la Alpha 58 el recuento pasó de 60 a 65 sin alterar las 60 plantas originales. Las cinco campanillas nuevas formaban un grupo cerca de X −614 m, Z −1527 m. La vista previa cuenta candidatos antes de las modificaciones, los cambios de estación y la cosecha.
+
+Comprueba que el paquete pide la Alpha 58 y que el script arranca sin errores. Revisa el código antes de autorizar ese paquete concreto en el Launcher. Crea una isla de prueba con la semilla 1 y este mod. Recoge una campanilla en verano y busca `picked valley_bells:sky_bell` en el registro del servidor. Aléjate del grupo y deja pasar al menos cinco días de juego para buscar `returned valley_bells:sky_bell`. Un jugador cercano puede retrasar el rebrote. No modifiques el suelo. La restauración administrativa no cuenta. Usa el mismo paquete en el servidor y en todos los clientes. Elige una licencia y completa la descripción antes de [compartir el mod](/es/tutorials/publish/).

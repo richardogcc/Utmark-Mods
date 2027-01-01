@@ -69,6 +69,18 @@ cells on average at normal density. Choose `colony_size_min` and `colony_size_ma
 Only ids appear as links. Use `colony_on_host` for growth that disappears with the host. The server
 checks gathering, season and regrowth. The lookup describes a species, not live locations.
 
+## Wet valley colonies
+
+Alpha 58 introduces `colony_marsh_damp_milli` (1–1000). Try 680 on a
+small ground species with `moisture_min_milli` 450 and
+`colony_per_cell_milli` 690. When a colony centre has too little drainage,
+it can still grow on exposed soil in `wetland_valley` with at least 68%
+climate moisture. Each member needs the same damp ground. Other site
+limits still apply. Only spare colony slots are available. Both rates
+must be positive and `colony_on_host` must be false. Read the optional
+threshold with `utmark.flora.habitat(id).colony_marsh_damp_milli` for a
+known species. Omit the field for the original drainage rule.
+
 ## Banks and floating plants
 
 For a bank colony, use `shore_wetness_min` (0–15). This is contact with inland water.

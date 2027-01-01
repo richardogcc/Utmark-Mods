@@ -25,6 +25,20 @@ test('each suitable cell gets one centre. Growth and density preserve existing c
   assert.equal(colonyPlot(kind, {}, field).plants.length, 0);
 });
 
+test('climate moisture fills spare wetland sites only below the drainage threshold', () => {
+  const marsh = { ...single, moisture_min_milli: 450, moisture_max_milli: 900, colony_marsh_damp_milli: 680 };
+  const at = (drainage: number, moisture: number, patch = {}) =>
+    colonyPlot(kind, { ...marsh, ...patch }, { ...field, valley: { drainage, moisture } });
+  assert.equal(at(449, 679).groups, 0);
+  assert.equal(at(449, 680).groups, side ** 2);
+  assert.deepEqual(at(450, 0).plants, at(449, 680).plants);
+  assert.equal(at(901, 800).groups, 0);
+  assert.equal(at(449, 800, { biomes: { wetland_valley: 0 } }).fit, 0);
+  assert.equal(at(449, 800, { damp_max_milli: 850 }).fit, 500);
+  assert.equal(at(449, 800, { damp_min_milli: 850 }).fit, 0);
+  assert.equal(at(449, 800, { colony_marsh_damp_milli: undefined }).fit, 0);
+});
+
 test('a required host can be absent, nearby or supporting the group', () => {
   const near = { ...single, colony_near: ['tree'], colony_near_mm: 100 };
   assert.equal(colonyPlot(kind, near, { ...field, hosts: false }).groups, 0);

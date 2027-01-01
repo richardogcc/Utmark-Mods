@@ -2034,6 +2034,12 @@
                   "maximum": 8000,
                   "description": "colonies tried per 16 m cell, in a thousand; 0 = it grows in none"
                },
+               "colony_marsh_damp_milli": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 1000,
+                  "description": "minimum climate moisture for low-flow colonies on dry wetland_valley ground, tried last"
+               },
                "colony_size_min": {
                   "type": "integer",
                   "minimum": 1,

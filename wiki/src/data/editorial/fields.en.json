@@ -28,6 +28,7 @@
   "exposure_max_milli": "Highest wind exposure the species tolerates, up to 1000 on an exposed ridge.",
   "warmth_max_milli": "Upper climate warmth limit in thousandths.",
   "damp_max_milli": "Upper climate dampness limit in thousandths, independent of recent rain.",
+  "colony_marsh_damp_milli": "Climate moisture threshold in thousandths for low-flow colonies on exposed ground in wetland_valley. Requires positive colony_per_cell_milli and moisture_min_milli. Incompatible with colony_on_host.",
   "colony_size_max": "Most plants attempted per colony. The ground may admit fewer."
  },
  "notice_kind": {

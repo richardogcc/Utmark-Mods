@@ -38,6 +38,10 @@ export function checkFlora(kind: KindRule, rec: Fields, no: No): void {
     if (rec.overlay === 2) no('overlay', '2 requires layer small', 'el valor 2 requiere la capa small');
     if (n('colony_per_cell_milli') > 0) no('colony_per_cell_milli', 'colonies require layer small', 'las colonias requieren la capa small');
   }
+  if (rec.colony_marsh_damp_milli !== undefined &&
+      (!(n('colony_per_cell_milli') > 0) || !(n('moisture_min_milli') > 0) || rec.colony_on_host === true))
+    no('colony_marsh_damp_milli', 'use positive colony_per_cell_milli and moisture_min_milli without colony_on_host',
+      'usa colony_per_cell_milli y moisture_min_milli positivos sin colony_on_host');
   if (rec.colony_on_host === true && (!Array.isArray(rec.colony_near) || !rec.colony_near.length))
     no('colony_near', 'name a host for colony_on_host', 'indica un anfitrión para colony_on_host');
   if (rec.keeps_plant === true && (n('regrow_days') <= 0 || n('strike_work') > 0 || rec.kind === 'tree'))

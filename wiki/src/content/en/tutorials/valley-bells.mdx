@@ -1,0 +1,76 @@
+---
+title: "Listen for the return of a wetland flower"
+short: "Wetland colonies"
+text: "Compare the same valley with two habitat rules and log the harvest and natural return of your own flowers."
+needs: ["Utmark Alpha 58 with utmark-mod", "A new test profile and world"]
+order: 4.35
+level: 3
+minutes: 25
+---
+
+## Keep an unchanged plot
+
+Start in an empty directory. Use the same game, default vegetation and seed for both surveys. If needed, append `--game "GAME"` to the creation and flora commands, replacing GAME with the content directory.
+
+```sh
+utmark-mod create valley_bells --template flower
+```
+
+In `valley_bells/data/sky_bell.json`, merge these fields into the first `core:flora` record. Replace existing values once. Keep the look, harvest and journal entry unchanged. Set `"gameVersion": ">=0.2.0"` in `mod.json`.
+
+```json
+{
+  "biomes": {"wetland_valley": 1300, "alpine_tundra": 0, "snowy_peaks": 0},
+  "moisture_min_milli": 450,
+  "colony_per_cell_milli": 1000,
+  "cluster_m": 0
+}
+```
+
+The named valley has a weight of 1300 per thousand. Both highland habitats are excluded. In this explicit table, omitted biomes have a weight of 1000. A weight cannot guarantee a flower. The starter still checks ground and canopy. Setting `cluster_m` to zero removes one source of variation for this comparison.
+
+```sh
+utmark-mod flora survey 1 -39 -96 --mod valley_bells --json > ordinary.json
+```
+
+Now add `"colony_marsh_damp_milli": 680` to the same species. On exposed valley ground below 45% drainage, the colony can use spare slots at 68% climate moisture or higher. Individual scattered plants still follow ordinary drainage.
+
+## Observe two server events
+
+Create `valley_bells/lua.json` and the file `valley_bells/scripts/main.lua` with the following contents, respectively.
+
+```json
+{
+  "api": "1.0.0-rc.9",
+  "scope": "server",
+  "revision": 1,
+  "entries": ["scripts/main.lua"],
+  "permissions": []
+}
+```
+
+```lua
+local id = "valley_bells:sky_bell"
+utmark.events.filter("core:flora.gathered", "species", id, function(e)
+    utmark.log.info("picked " .. e.species)
+end)
+utmark.events.filter("flora.regrown", "species", id, function(e)
+    utmark.log.info("returned " .. e.species)
+end)
+```
+
+The filter matches the species, even if another plant gives the same blue flowers. Both callbacks only write to the log. The return event carries neither a player nor a position. It cannot tell which individual returned.
+
+```sh
+utmark-mod test valley_bells
+utmark-mod package valley_bells valley_bells.utmod
+utmark-mod inspect valley_bells.utmod
+utmark-mod flora validate valley_bells.utmod
+utmark-mod flora survey 1 -39 -96 --mod valley_bells.utmod --json > wet.json
+```
+
+## Check the difference
+
+In the [record editor](/en/tools/record/), choose **Compare field surveys**. Load both files. On Alpha 58 with Core the count went from 60 to 65, with the original 60 plants unchanged. The five new bells were in one group near X −614 m, Z −1527 m. The preview counts candidates before edits, seasonal changes and picking.
+
+Check that the package asks for Alpha 58 and that the script starts without errors. Review your own script before approving this exact package in the Launcher. Start a test island with seed 1 and this mod. Pick one bell in summer and look for `picked valley_bells:sky_bell` in the server log. Leave the patch and allow at least five game days for `returned valley_bells:sky_bell`. A nearby player can delay regrowth. Do not edit the soil. An administrative restore does not count. Use the same package on the server and every client. Choose a licence and complete the description before [sharing the mod](/en/tutorials/publish/).

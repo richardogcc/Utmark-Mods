@@ -221,6 +221,7 @@
   "damp_max_milli": "Humedad climática máxima en milésimas.",
   "biomes": "Peso de cada bioma entre 0 y 3000. Los omitidos valen 1000. Un objeto vacío usa los pesos del juego.",
   "colony_per_cell_milli": "Intentos por celda de 16 m a densidad normal, en milésimas. 1000 intenta una colonia por celda. 0 las desactiva.",
+  "colony_marsh_damp_milli": "Humedad climática mínima en milésimas para colonias con poco drenaje en suelo emergido de wetland_valley. Requiere colony_per_cell_milli y moisture_min_milli positivos. Incompatible con colony_on_host.",
   "colony_size_min": "Número mínimo de ejemplares que se intentan colocar en una colonia.",
   "colony_size_max": "Número máximo de ejemplares que se intentan colocar. El terreno puede admitir menos.",
   "colony_spread_mm": "Distancia máxima en milímetros al centro de la colonia.",

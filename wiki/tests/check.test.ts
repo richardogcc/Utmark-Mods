@@ -141,6 +141,16 @@ const plant = (fields: Fields) => base().set('data/flora.json', JSON.stringify({
   }],
 }, null, 2));
 
+test('low-flow marsh plants require a ground colony with a drainage threshold', () => {
+  const valid = { colony_marsh_damp_milli: 680, moisture_min_milli: 450, colony_per_cell_milli: 690 };
+  assert.deepEqual(problems(plant(valid)), problems(base()));
+  const invalid: Fields[] = [
+    { moisture_min_milli: 0 }, { colony_per_cell_milli: 0 }, { colony_on_host: true, colony_near: ['tree'] },
+  ];
+  for (const change of invalid)
+    assert.match(problems(plant({ ...valid, ...change })).join(), /colony_marsh_damp_milli/);
+});
+
 test('the editor compares both site clocks and preserves explicit overrides', () => {
   const pine = { id: 'core:pine' };
   const birch = { id: 'core:birch' };

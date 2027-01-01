@@ -53,6 +53,8 @@ export function habitat(panel: HTMLElement, kind: KindRule, rec: Fields, valid: 
   band(say('Slope', 'Pendiente'), degrees(n('slope_min_milli')), degrees(n('slope_max_milli')), '°', 90);
   band(say('Drainage', 'Drenaje'), n('moisture_min_milli') / 10, n('moisture_max_milli') / 10, '%', 100);
   band(say('Soil moisture', 'Humedad del suelo'), n('damp_min_milli') / 10, n('damp_max_milli') / 10, '%', 100);
+  const marsh = n('colony_marsh_damp_milli');
+  if (marsh > 0) band(say('Wet valley fallback moisture', 'Humedad alternativa del humedal'), marsh / 10, 100, '%', 100);
   const rate = n('colony_per_cell_milli');
   if (rate) band(say('Tree cover', 'Cobertura de copas'), n('canopy_min_milli') / 10, n('canopy_max_milli') / 10, '%', 100);
   const alt = num(n('alt_min_cm') / 100) + '–' + num(n('alt_max_cm') / 100) + ' m';

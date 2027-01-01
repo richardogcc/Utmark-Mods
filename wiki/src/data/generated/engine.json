@@ -6797,6 +6797,14 @@
      "type": "integer"
     },
     {
+     "doc": "minimum climate moisture for low-flow colonies on dry wetland_valley ground, tried last",
+     "max": 1000,
+     "min": 1,
+     "name": "colony_marsh_damp_milli",
+     "patch": "free",
+     "type": "integer"
+    },
+    {
      "default": 1,
      "doc": "plants in a colony, at least",
      "max": 24,
@@ -23823,6 +23831,7 @@
     "canopy_start_mm": 0,
     "cluster_cut_milli": 460,
     "cluster_m": 36,
+    "colony_marsh_damp_milli": 680,
     "colony_near": [],
     "colony_near_mm": 3000,
     "colony_on_host": false,
@@ -25847,6 +25856,7 @@
     "canopy_start_mm": 0,
     "cluster_cut_milli": 480,
     "cluster_m": 28,
+    "colony_marsh_damp_milli": 720,
     "colony_near": [],
     "colony_near_mm": 3000,
     "colony_on_host": false,

@@ -76,6 +76,26 @@ In Alpha 56, the herbarium reads `colony_near` when you study a species. An ID s
 
 In the species in `data/copper_rush.json`, lower `colony_size_max` from 7 to 5 to make smaller groups. Keep `shore_wetness_min` at 3. This bulrush roots in wet ground and gives fibre. A floating decorative pad cannot supply a harvest. Check a wet bank and a dry slope in a fresh world.
 
+## Grow a colony in a wet valley
+
+In Alpha 58, compare `core:cottongrass` with `core:marsh_marigold`. The white tufts appear in summer and autumn. Look for the yellow flowers in spring.
+
+Open [cottongrass in the record editor](/en/tools/record/?kind=core:flora&from=core:cottongrass). In the example plot, set valley drainage to 0%. Move soil moisture from 67.9% to 68%. The dots appear when the ground is damp enough. Return to 67.9% and raise drainage to 45% to see the ordinary rule take over. These preview controls leave the exported JSON unchanged.
+
+For the same drainage and moisture thresholds, add these fields to your own ground plant.
+
+```json
+{
+  "moisture_min_milli": 450,
+  "colony_per_cell_milli": 690,
+  "colony_marsh_damp_milli": 680
+}
+```
+
+A colony centre below 45% drainage can use the last free slots in a wet valley. The centre and every plant must be above water on ground with at least 68% climate moisture. Keep `colony_on_host` off. A shower cannot change the habitat. Check your species with `utmark-mod flora habitats` and compare the same cell in two seasons.
+
+[Compare two habitat rules and log a flower’s return](/en/tutorials/valley-bells/).
+
 ## Find the flower in game
 
 ```sh

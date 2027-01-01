@@ -10,6 +10,12 @@ export function plot(panel: HTMLElement, kind: KindRule, rec: Fields) {
   const start = (n('canopy_min_milli') + n('canopy_max_milli')) / 20;
   const cover = previewRange(controls)(say('Tree cover', 'Cobertura de copas'), 0, 100,
     Number(local.cover ?? Math.round(start)), '%');
+  const marsh = n('colony_marsh_damp_milli');
+  const range = previewRange(controls);
+  const valley = marsh > 0 ? {
+    drainage: range(say('Valley drainage', 'Drenaje del valle'), 0, 100, Number(local.drainage ?? 0), '%', controls, 0.1),
+    moisture: range(say('Soil moisture', 'Humedad del suelo'), 0, 100, Number(local.moisture ?? marsh / 10), '%', controls, 0.1),
+  } : undefined;
   function toggle(label: string, checked: boolean) {
     const input = el('input');
     input.type = 'checkbox';
@@ -37,15 +43,25 @@ export function plot(panel: HTMLElement, kind: KindRule, rec: Fields) {
     controls, el('div', 'colony-plot', map, el('div', '', result,
       el('p', 'hint', say('Each square covers 16 m per side. Dots show candidates on suitable ground.',
         'Cada celda mide 16 m de lado. Los puntos representan candidatos en terreno apto.') + key),
-      el('p', 'hint', say('Only tree cover, density and colony rules are varied here. The game also checks terrain, patch noise, obstacles and competing species.',
-        'Aquí solo varían la cobertura de copas, la densidad y las reglas de colonia. El juego también comprueba el terreno, las manchas de vegetación, los obstáculos y las demás especies.')))));
+      el('p', 'hint', say('The game also checks terrain, patch noise, obstacles and competing species.',
+        'El juego también comprueba el terreno, las manchas de vegetación, los obstáculos y las demás especies.')))));
+  if (valley) panel.append(el('p', 'hint', say(
+    'The plot assumes exposed soil in a wet valley, a neutral biome weight unless specified, and free slots. Low drainage colonies take the remaining slots in game.',
+    'La parcela supone suelo emergido en un valle húmedo, peso de bioma neutro salvo indicación y plazas libres. En el juego las colonias de bajo drenaje ocupan las plazas sobrantes.')));
   previewOnly(controls, () => {
     local.cover = String(cover());
     local.dense = dense.checked ? '1' : '0';
     if (hosts) local.hosts = hosts.checked ? '1' : '0';
     local.cell = area.value;
     const selected = Number(area.value);
-    const sample = colonyPlot(kind, rec, { cover: cover() * 10, dense: dense.checked, hosts: !!hosts && hosts.checked });
+    if (valley) {
+      local.drainage = String(valley.drainage());
+      local.moisture = String(valley.moisture());
+    }
+    const sample = colonyPlot(kind, rec, {
+      cover: cover() * 10, dense: dense.checked, hosts: !!hosts && hosts.checked,
+      valley: valley && { drainage: Math.round(valley.drainage() * 10), moisture: Math.round(valley.moisture() * 10) },
+    });
     const counts = cells.map(() => 0);
     for (const p of sample.plants) {
       const index = cellIndex(p);
@@ -58,6 +74,7 @@ export function plot(panel: HTMLElement, kind: KindRule, rec: Fields) {
       `Parcela · colonias ${sample.groups} · candidatos ${sample.plants.length}`);
     if (selected >= 0) result.textContent += say(' · in cell ', ' · en la celda ') + cells[selected]!.text;
     if (hosts && !hosts.checked) result.textContent += say('. A host is required.', '. Se necesita un anfitrión.');
+    else if (!sample.ground) result.textContent += say('. Check drainage, moisture and the wetland weight.', '. Revisa el drenaje, la humedad y el peso del humedal.');
     else if (!sample.fit) result.textContent += say('. Try another tree cover.', '. Prueba otra cobertura de copas.');
     const ctx = map.getContext('2d');
     if (!ctx) return;

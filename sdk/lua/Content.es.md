@@ -71,6 +71,19 @@ Solo los identificadores aparecen como enlaces. Usa `colony_on_host` para que la
 su anfitrión. El servidor comprueba la recolección, la estación y el rebrote. La consulta describe la
 especie y no expone las ubicaciones de las plantas.
 
+## Colonias de humedal
+
+La Alpha 58 incorpora `colony_marsh_damp_milli` (1–1000). Prueba 680 en
+una planta de la capa pequeña con `moisture_min_milli` a 450 y
+`colony_per_cell_milli` a 690. Si el centro de la colonia tiene poco
+drenaje, aún puede crecer en suelo emergido de `wetland_valley` con al
+menos un 68 % de humedad climática. Cada planta necesita la misma humedad
+y debe cumplir los demás requisitos del lugar. Solo se usan plazas libres.
+Los dos valores de partida deben ser positivos y `colony_on_host` debe ser
+falso. Para una especie conocida puedes leer el umbral opcional con
+`utmark.flora.habitat(id).colony_marsh_damp_milli`. Omite el campo para
+conservar la regla de drenaje original.
+
 ## Riberas y plantas flotantes
 
 Para una colonia de ribera, usa `shore_wetness_min` (0–15). Mide el contacto con aguas
