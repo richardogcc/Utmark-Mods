@@ -272,6 +272,21 @@ test('plant pages, summaries and filters agree on aquatic habitats and fungi', (
   assert.match(summary('en', plant('water_lily')), /floating/i);
 });
 
+test('seabed props do not advertise a scatter altitude to players', () => {
+  for (const id of [...bedWithYields, 'tidal_rock']) {
+    const e = plant(id);
+    for (const lang of LANGS) {
+      const shown = ledger(lang, e).map((row) => row.field);
+      assert.ok(shown.includes('height_mm'), id);
+      assert.ok(!shown.includes('alt_max_cm'), id);
+    }
+  }
+  for (const id of ['pine', 'meadowsweet', 'yellow_iris', 'shore_slab', 'water_lily']) {
+    const e = plant(id);
+    for (const lang of LANGS) assert.equal(ledger(lang, e).find((row) => row.field === 'alt_max_cm')?.n, e.rec.alt_max_cm);
+  }
+});
+
 test('bed scenery offers no crop, errands, fibre or stone routes to players', () => {
   for (const id of bedWithYields) {
     const e = plant(id);

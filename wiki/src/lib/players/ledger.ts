@@ -5,7 +5,7 @@ import { type Entry, type Lang, entries, valueText, withId } from '../data.ts';
 import { drawn, facts } from '../facts.ts';
 import { pick } from '../ui.ts';
 import { DAY_REAL_S, TICKS, human, num, seconds } from '../units.ts';
-import { fieldKind } from './plant-kind.ts';
+import { bedScenery, fieldKind } from './plant-kind.ts';
 import { title } from './words.ts';
 
 export interface Row {
@@ -68,7 +68,7 @@ const LABEL: Record<string, readonly [string, string]> = {
   'fish.max_depth_mm': ['And at most', 'Fondo máximo'],
   'fish.grams_min': ['The smallest', 'El más pequeño'],
   'fish.grams_max': ['The largest', 'El más grande'],
-  'flora.alt_max_cm': ['Grows up to a height of', 'Crece hasta una altitud de'],
+  'flora.alt_max_cm': ['Maximum elevation', 'Altitud máxima'],
   'flora.kind': ['It is', 'Es'],
   'profession.mends': ['Mends things of', 'Repara cosas de'],
   'dish.water': ['Water', 'Agua'],
@@ -147,6 +147,8 @@ export function ledger(l: Lang, e: Entry): Row[] {
       continue;
     }
     if (k === 'item' && field === 'durability' && ((e.rec.tags as string[]) ?? []).includes('heat_stone')) continue;
+    // Seabed sites use water depth. The raw pack limit is not a land elevation.
+    if (field === 'alt_max_cm' && bedScenery(e)) continue;
     if (field === 'strike_tools' && !e.rec.strike_work) continue;
     const say = LABEL[`${k}.${field}`];
     const label = say ? say[l === 'es' ? 1 : 0] : f.label;
