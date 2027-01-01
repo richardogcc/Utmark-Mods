@@ -2,7 +2,7 @@
 
 [Español](README.es.md) · [Credits and licence](docs/CREDITS.md)
 
-Development copy for Alpha 54 or later. Try this shared pack in a new
+For Alpha 54 or later. Try this shared pack in a new
 world with the same package on the host and all clients. Keep the original
 pack with that world and back up your saves before changing installed mods.
 

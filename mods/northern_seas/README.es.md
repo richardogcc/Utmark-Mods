@@ -2,7 +2,7 @@
 
 [English](README.md) · [Créditos y licencia](docs/CREDITS.md)
 
-Versión en desarrollo para la Alfa 54 y posteriores. Pruébala en un mundo
+Para la Alfa 54 y posteriores. Prueba el paquete en un mundo
 nuevo. El anfitrión y todos los jugadores necesitan el mismo paquete.
 Consérvalo junto a ese mundo y haz una copia de seguridad antes de cambiar
 los mods instalados.
