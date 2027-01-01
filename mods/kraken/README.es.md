@@ -36,6 +36,7 @@ para los mundos que dependan de él y reinstálalo antes de abrirlos.
 
 Obra original de Utmark bajo [CC0 1.0](LICENSE.txt), incluidos los cinco
 brazos, la piel procedural, el esqueleto animado, el sonido del agua,
-el script y el emblema. Una malla de 9.380 triángulos, 56 huesos, una
+el script y el emblema. Se dibuja una malla cada vez, con 9.380 triángulos
+de cerca y 2.780 de lejos. Ambas comparten 56 huesos, una
 textura de 512², un sonido mono y una animación de 26 segundos.
 El juego dibuja el mar y la espuma en cada equipo.
