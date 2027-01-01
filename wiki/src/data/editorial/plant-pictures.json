@@ -73,5 +73,35 @@
     "day": 9,
     "en": "Small blue fruits under the leaves of a low shrub among the grasses.",
     "es": "Pequeños frutos azules bajo las hojas de una mata baja entre la hierba."
+  },
+  "core:white_clover": {
+    "day": 9,
+    "en": "A low patch of round white flower heads in the short grass.",
+    "es": "Cabezuelas blancas y redondeadas de trébol entre la hierba baja."
+  },
+  "core:harebell": {
+    "day": 9,
+    "en": "Blue bells hang from fine stems on a shady slope above the water.",
+    "es": "Las campanillas azules cuelgan de tallos finos en una ladera umbría sobre el agua."
+  },
+  "core:wood_cranesbill": {
+    "day": 9,
+    "en": "Small lilac flowers stand out against the larger leaves behind them, just beyond the fern.",
+    "es": "Las flores lilas del geranio destacan sobre las hojas grandes del fondo, detrás del helecho."
+  },
+  "core:dandelion": {
+    "day": 3,
+    "en": "A cluster of yellow dandelions in a break in the spring grass.",
+    "es": "Un grupo de dientes de león amarillos en un claro de la hierba primaveral."
+  },
+  "core:wood_anemone": {
+    "day": 3,
+    "en": "Three patches of white anemones grow close to the ground at the foot of a tree.",
+    "es": "Tres grupos de anémonas blancas a ras de suelo junto al tronco de un árbol."
+  },
+  "core:fern": {
+    "day": 15,
+    "en": "Arching green fronds with rows of leaflets beside a patch of red autumn foliage.",
+    "es": "Frondes verdes y arqueadas con hileras de folíolos junto al follaje rojizo de otoño."
   }
 }
