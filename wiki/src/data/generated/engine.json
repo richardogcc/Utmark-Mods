@@ -2299,6 +2299,10 @@
    "side": "client"
   },
   {
+   "name": "marine.group_seen",
+   "side": "client"
+  },
+  {
    "name": "ui.screen_opened",
    "side": "client"
   },

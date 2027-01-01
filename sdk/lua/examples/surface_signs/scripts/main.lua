@@ -14,6 +14,7 @@ local function caption(event, en, es)
     end)
 end
 
+caption("marine.group_seen", "Swimming together", "Nadan en grupo")
 caption("marine.surfaced", "Surfacing", "Sale a respirar")
 caption("marine.dived", "Diving", "Se sumerge")
 caption("marine.breached", "Breach", "Salto fuera del agua")

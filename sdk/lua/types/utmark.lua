@@ -111,6 +111,7 @@
 ---| 'marine.breached'
 ---| 'marine.approached_boat'
 ---| 'marine.left_boat'
+---| 'marine.group_seen'
 ---| 'ui.screen_opened'
 ---| 'ui.screen_closed'
 ---| 'radial.opened'

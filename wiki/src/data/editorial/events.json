@@ -2668,6 +2668,22 @@
    }
   ]
  },
+ "marine.group_seen": {
+  "group": "animals",
+  "often": "sometimes",
+  "since": "1.0.0-rc.10",
+  "permission": "marine.observe",
+  "en": "You saw two different members of one family up to three seconds apart. A new look at this family keeps the caption from repeating for twelve seconds. Looking at another family starts a new sequence.",
+  "es": "Has visto a dos miembros de la misma familia en un máximo de tres segundos. Cada nueva observación de esa familia evita que el aviso se repita durante doce segundos. Al mirar a otra familia empieza una secuencia nueva.",
+  "fields": [
+   {
+    "name": "body",
+    "type": "id",
+    "en": "Visible rig profile of the second animal, such as core:dolphin.adult",
+    "es": "Perfil del modelo visible del segundo animal, como core:dolphin.adult"
+   }
+  ]
+ },
  "marine.discovered": {
   "group": "animals",
   "often": "sometimes",

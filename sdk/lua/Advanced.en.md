@@ -181,7 +181,7 @@ its preference. Reapply on world start, including after reload.
 
 ### Surface signs
 
-Client scripts with `marine.observe` can listen for five more events.
+Client scripts with `marine.observe` can listen for six more events.
 `marine.surfaced` follows a visible breath, `marine.dived` the vent
 dipping back into the water with a landmark still visible, and
 `marine.breached` the centre rising clear of the wave at speed.
@@ -191,6 +191,12 @@ a swimmer seen within 15 m to reach 18 m while still in view. It may
 already be alongside on the first look. Ranges are horizontal.
 Either the boat or the animal can move. A missed journal sample or a
 different animal breaks contact without a departure event.
+For `marine.group_seen`, centre two different members of one family in
+successive journal looks up to three seconds apart. Try watching the
+back of one animal, then another, or look at their bodies underwater.
+Repeated looks at that family suppress repeats until a gap longer than
+twelve seconds. Seeing a different family starts a new sequence.
+The event reports a local observation, not the creation of a group.
 Each sends only `body`, the displayed rig profile. The field journal
 uses its own entry IDs. A custom patrol can share a rig with another
 species.
