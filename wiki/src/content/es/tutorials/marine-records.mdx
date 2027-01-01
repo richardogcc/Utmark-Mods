@@ -190,9 +190,11 @@ Crea `scripts/main.lua` con una línea de comentario, por ejemplo
 }
 ```
 
-Usa el prefijo `marine_`, minúsculas, dígitos y guiones bajos. Con estos
-permisos caben cuatro archivos de modelos y sonidos en total, de hasta 2 MiB
-cada uno. Ejecuta `utmark-mod marine validate soundings` y vuelve a empaquetar.
+Usa el prefijo `marine_`, minúsculas, dígitos y guiones bajos. En la candidata 9 los
+modelos y sonidos comparten cuatro plazas. La candidata 10 admite cuatro
+modelos y cuatro WAV cortos, hasta 2 MiB por archivo y 8 MiB en total.
+Mares del norte usa cuatro modelos y un silbido. Comprueba los recuentos
+y el total con `utmark-mod inspect`. Cada tipo requiere su permiso. Ejecuta `utmark-mod marine validate soundings` y vuelve a empaquetar.
 Revisa los permisos y el hash del nuevo archivo. Sin aprobación local se ve
 el delfín de Core. Todos los jugadores necesitan el paquete para compartir
 la población. Pruébalo en un mundo temporal.

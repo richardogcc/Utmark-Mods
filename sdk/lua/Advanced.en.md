@@ -420,7 +420,7 @@ Either supply one compact mesh for all bands or provide both companions.
 The latter must preserve the set of material roles and stay within 20% of the
 near radius after scaling. Triangle counts cannot grow and the middle and far
 limits are 160 and 96 respectively. All three files count against the usual
-four-file media allowance. Use opaque linear vertex colours and base factors.
+four model slots. Use opaque linear vertex colours and base factors.
 For painted parts, embed one opaque sRGB PNG in each GLB. Use the same pixels
 and painted roles at every distance. Choose a square power of two from 4 to
 256 pixels. Keep UV0 within [0,1] and clamp both axes. The texture multiplies
@@ -655,7 +655,10 @@ No function receives arbitrary chat traffic or executes a string as code.
   up to five seconds and a simple 44-byte header. audio.play takes 1–100 gain and optionally places
   the source at the player's feet. The effects mixer respects player volume. One current voice per mod,
   four overall, at least 15 ticks apart. audio.stop ends the active voice. No indefinite loops.
-  Four such GLB/WAV files per package (the 16 of an apparition are counted apart). A worker checks approved bytes and decodes once per session under
+  Through candidate 9 these models and sounds share four slots. From candidate 10
+  allow four GLBs and four WAVs, at most 2 MiB each and 8 MiB together.
+  Check the counts with `utmark-mod inspect`. Scene packs keep their own 16-file limit.
+  A worker checks approved bytes and decodes once per session under
   a 48 MiB admission allowance. The dedicated host validates files without allocating graphics.
   media.py rebuilds the two original CC0 assets. Do not redistribute private game resources.
 

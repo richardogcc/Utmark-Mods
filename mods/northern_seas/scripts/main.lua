@@ -1,1 +1,1 @@
--- Local consent covers the dolphin model, whistle and seal coats. The host owns the patrol.
+-- Local consent covers the dolphin model, whistle, porpoise and seal coats. The host owns the patrol.

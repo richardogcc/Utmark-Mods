@@ -7,6 +7,12 @@
       "contact_sound": "sounds/bank_01.wav"
     },
     {
+      "id": "northern_seas:porpoise.adult",
+      "derive": "core:porpoise.adult",
+      "model": "models/marine_cape.glb",
+      "coat_milli": 600
+    },
+    {
       "id": "northern_seas:grey_seal.adult",
       "derive": "core:grey_seal.adult",
       "model": "models/marine_grey.glb",

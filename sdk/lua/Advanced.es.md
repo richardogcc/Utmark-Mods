@@ -443,7 +443,7 @@ malla para los tres niveles o incluir las dos mallas adicionales. Conserva los
 mismos tipos de material y un radio que difiera como máximo un 20 % del cercano
 tras ajustar la altura. Los triángulos no pueden aumentar con la distancia.
 Los máximos intermedio y lejano son 160 y 96. Cada archivo ocupa una de las
-cuatro plazas de recursos habituales. Usa colores opacos de vértice y de base en
+cuatro plazas para modelos. Usa colores opacos de vértice y de base en
 espacio lineal. Para las partes pintadas, incrusta un PNG sRGB opaco en cada GLB.
 Mantén los mismos píxeles y partes pintadas en todos los niveles. Usa un cuadrado
 de 4 a 256 píxeles de lado en potencias de dos. Limita UV0 a [0,1] y usa el modo
@@ -692,7 +692,10 @@ en el anfitrión. La API carece de acceso al resto del chat y de evaluación de 
   cinco segundos y cabecera simple de 44 bytes. audio.play acepta ganancia de 1 a 100 y posición opcional
   a los pies del personaje. El mezclador respeta el volumen de efectos. Una voz por mod y cuatro en total
   con al menos 15 ticks de separación. Usa audio.stop. Los bucles indefinidos quedan excluidos.
-  Máximo de cuatro GLB/WAV de estos por paquete (los 16 de una aparición se cuentan aparte). Un hilo verifica los bytes autorizados y decodifica una vez por
+  Hasta la candidata 9 los modelos y sonidos comparten cuatro plazas. Desde la candidata 10
+  se admiten cuatro GLB y cuatro WAV, hasta 2 MiB por archivo y 8 MiB entre todos.
+  Comprueba las cifras con `utmark-mod inspect`. Los paquetes de apariciones mantienen su límite de 16 archivos.
+  Un hilo verifica los bytes autorizados y decodifica una vez por
   sesión con un presupuesto de admisión de 48 MiB. El servidor dedicado valida sin recursos gráficos.
   media.py reconstruye los dos recursos originales CC0. Evita redistribuir recursos privados del juego.
 

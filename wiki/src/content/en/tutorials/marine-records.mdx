@@ -185,7 +185,10 @@ Save this manifest in `lua.json`.
 ```
 
 Use the prefix `marine_`, lower case letters, digits and underscores.
-These permissions allow four models and sounds in total, up to 2 MiB each.
+In candidate 9, models and sounds share four slots. Candidate 10 allows
+four models and four short WAVs within 8 MiB, at most 2 MiB each.
+Northern Seas uses four models and one whistle. Check both counts and
+the total with `utmark-mod inspect`. Each kind needs its own permission.
 Run `utmark-mod marine validate soundings` and package the folder again.
 Review the permissions and the new archive hash. Without local approval
 you see the Core dolphin. Everyone needs the pack to share the population.

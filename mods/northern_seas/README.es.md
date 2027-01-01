@@ -23,9 +23,14 @@ Busca en la orilla focas grises de pelaje plateado con motas oscuras y
 focas comunes con anillos claros sobre el lomo oscuro. Alrededor de seis
 de cada diez adultos lucen estos pelajes. Las crías conservan el suyo.
 
-El permiso local de modelos permite cargar los nuevos modelos. Sin él,
-los mismos animales siguen nadando con el aspecto del delfín de hocico
-blanco del juego. La estampa del diario usa esa figura en ambos casos.
+Cerca de la costa busca una aleta triangular pequeña. En unas seis de
+cada diez marsopas, el gris carbón del lomo baja hacia la cola y una
+mancha clara se curva detrás del hombro. Reconocerás al mismo animal
+cuando vuelva a sumergirse.
+
+El permiso local de modelos activa estas marcas. Sin él, las focas y
+las marsopas conservan sus colores originales y los delfines visitantes
+usan el modelo de delfín de hocico blanco del juego. La estampa del diario usa esa figura en ambos casos.
 Con el permiso de audio puedes oír un silbido en dos partes bajo el agua.
 Otro delfín puede responder con chasquidos. Si dejas desactivados los
 permisos locales del paquete, oirás las llamadas habituales del juego.
