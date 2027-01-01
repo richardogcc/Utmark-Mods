@@ -5,6 +5,7 @@ import { type Fields, type Json, type Rec, meta, read } from './data.ts';
 
 interface Snapshot {
   game: string;
+  kinds?: { id: string; fields: { name: string }[] }[] | null;
   records: Record<string, Rec[]>;
 }
 export interface FieldChange {

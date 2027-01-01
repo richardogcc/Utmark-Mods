@@ -1,8 +1,10 @@
 ---
 // Every field of a record: name, value as written, what it means to a person and what it is for.
-import { type Entry, type Lang, fieldDoc, kindDecl } from '../lib/data.ts';
+import { type Entry, type Lang, fieldDoc, kindDecl, kindOf } from '../lib/data.ts';
 import { human, num } from '../lib/units.ts';
-import { t } from '../lib/ui.ts';
+import { marineField } from '../lib/marine-fields.ts';
+import { kindUrl } from '../lib/routes.ts';
+import { pick, t } from '../lib/ui.ts';
 import Value from './Value.astro';
 interface Props {
   lang: Lang;
@@ -28,6 +30,7 @@ const range = (min?: number, max?: number): string | undefined =>
       {
         decl.fields.map((f) => {
           const v = e?.rec[f.name];
+          const marine = !e && marineField(lang, kind, f);
           const told = e && human(lang, kind, f.name, v);
           return (
             <tr id={e ? undefined : `field-${f.name}`}>
@@ -43,7 +46,8 @@ const range = (min?: number, max?: number): string | undefined =>
                   </>
                 ) : (
                   <>
-                    <code>{f.type}</code>
+                    <code>{f.type}</code>{marine && marine.unit && <> · {marine.unit}</>}
+                    {marine && f.ref && <small><a href={kindUrl(lang, f.ref)}>{kindOf(f.ref)[lang].many}</a></small>}
                     {range(f.min, f.max) && <small class="num">{range(f.min, f.max)}</small>}
                     {!f.required && f.default !== undefined && f.default !== '' && (
                       <small>
@@ -55,6 +59,12 @@ const range = (min?: number, max?: number): string | undefined =>
               </td>
               <td>
                 {fieldDoc(lang, kind, f)}
+                {marine && (
+                  <>
+                    <small>{marine.role} · {marine.since ?? pick(lang, 'In development', 'En desarrollo')}</small>
+                    {marine.example !== undefined && <small>{pick(lang, 'Example', 'Ejemplo')} <code>{JSON.stringify(marine.example)}</code></small>}
+                  </>
+                )}
                 {!e && <small>{t(lang, !decl.levels.patch || f.patch === 'fixed' ? 'patchFixed' : f.patch === 'extend' ? 'patchExtend' : 'patchFree')}</small>}
                 {!e && f.one_of && (
                   <small>

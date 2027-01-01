@@ -7,6 +7,7 @@ import Named from '../../../../components/Named.astro';
 import Base from '../../../../layouts/Base.astro';
 import { kindEvents, kindFunctions, mistakes } from '../../../../lib/context.ts';
 import { type Lang, LANGS, entries, kindDecl, kindOf, kinds } from '../../../../lib/data.ts';
+import { isMarine } from '../../../../lib/marine-fields.ts';
 import { modRecord } from '../../../../lib/modfiles.ts';
 import { page } from '../../../../lib/routes.ts';
 import { json, variant } from '../../../../lib/snippet.ts';
@@ -73,6 +74,11 @@ const toc = [
   {fromMod && <Code lang={lang} as="json" file={`mods/${fromMod.mod}/data`} code={json({ [kind]: [fromMod.rec] })} />}
   <section>
     <h2 id="fields">{t(lang, 'allFields')}</h2>
+    {isMarine(kind) && <p class="prose">
+      {pick(lang, 'Each version marks the first archived schema with that field. Shared changes require matching packs on the server and all clients. Presentation fields do not make a whole pack local. Declaring data needs no Lua permission. Models and sounds require local approval.',
+        'Cada versión indica el primer esquema archivado que admite el campo. Los cambios compartidos requieren el mismo paquete en el servidor y los clientes. Un campo de presentación no convierte el paquete entero en local. Declarar datos no necesita permisos Lua. Los modelos y sonidos requieren aprobación local.')}
+      {' '}<a href={page(lang, 'tutorials/marine-records')}>{pick(lang, 'Examples and combinations', 'Ejemplos y combinaciones')}</a>
+    </p>}
     <FieldTable lang={lang} kind={kind} />
   </section>
   <section>
