@@ -20,7 +20,7 @@ S se ejecuta con el mundo, C en el equipo de cada jugador y B en ambos.
 | `crafting` | Cambiar cuánto se tarda en fabricar. | `recipes.duration` S | 0.4.0 |
 | `damage` | Herir a los jugadores. | `combat.damage` S | 0.4.0 |
 | `economy` | Ver los precios y las existencias de los asentamientos. | `economy.market` S | 0.2.0 |
-| `entities` | Ver los animales, objetos y construcciones cercanos a un lugar. | `entities.nearby` S, `entities.get` S | 0.2.0 |
+| `entities` | Ver los animales, objetos y construcciones cercanos a un lugar. | `entities.nearby` S, `entities.get` S, `marine.nearby` S | 0.2.0 |
 | `fishing` | Cambiar la suerte y los tiempos de la pesca. | `fishing.bonus` S, `fishing.window` S | 0.1.0 |
 | `foraging` | Consultar y recoger plantas cercanas de este mod cuando lo pidas. | `flora.nearby` S, `flora.harvest` S | 1.0.0-rc.8 |
 | `gestures.cooperative` | Ofrecer a otros jugadores un gesto para hacerlo contigo; ellos siguen eligiendo. | `gestures.together` C | 1.0.0-rc.7 |

@@ -13,6 +13,7 @@
   "reward": "hasta 4 pares {item, count} que se entregan una vez al desbloquearlo"
  },
  "apparition": {
+  "ocean_depth_m": "Profundidad mínima del mar en metros en toda la zona de clear_m. Sitúa la aparición al nivel del mar en calma y exige needs_dry en false.",
   "model": "la figura, un archivo models/<nombre>.glb de este paquete",
   "scale_milli": "su tamaño, en milésimas del tamaño del modelo",
   "lift_mm": "a qué altura del suelo quedan sus pies",
@@ -739,6 +740,8 @@
   "piece_size_mm": "Longitud de cada pieza en milímetros."
  },
  "marine_body": {
+  "contact_sound": "Archivo WAV mono del mismo paquete para la llamada inicial de una orca o un delfín con nombre propio. Usa una ruta como sounds/call.wav.",
+  "coat_milli": "Individuos por mil del perfil equivalente de Core que lucen este modelo local. Elige entre 1 y 1000.",
   "model": "Modelo opcional del paquete para un cetáceo de patrulla. Conserva el sufijo y las dimensiones de Core. Requiere aprobación local.",
   "length_mm": "Longitud desde el hocico hasta el extremo de la cola en máxima extensión, en mm.",
   "half_span_mm": "Alcance lateral máximo desde el eje hasta cualquiera de las aletas, en mm.",
@@ -768,6 +771,12 @@
   "school_bonus_milli": "Incremento por mil si hay un banco de peces en la estación actual. El total se limita a 1000."
  },
  "marine_species": {
+  "solitary_breach_milli": "Intentos de salto por cada mil primeros ascensos aptos de la yubarta solitaria. Admite de 0 a 1000.",
+  "solitary_breach_season": "Estación en la que puede intentar el salto. Si se omite, puede intentarlo todo el año.",
+  "solitary_max_rain_milli": "Máximo de precipitación en milésimas, incluida la nieve, en la zona de origen para intentar el salto.",
+  "solitary_note": "Clave de traducción de la primera anotación del diario al reconocer a la yubarta solitaria.",
+  "solitary_return": "Clave del texto que se añade al diario al volver a verla otro día.",
+  "solitary_rumour": "Clave de la respuesta del pescador al recibir el aviso del avistamiento.",
   "patrol_like": "Especie de Core que proporciona la ruta y los límites de movimiento de la nueva población.",
   "patrol_slot": "Plaza exclusiva para el sorteo regional, de 1 a 4 entre todos los paquetes.",
   "habitat": "Perfil regional opcional de residencia y visitas.",

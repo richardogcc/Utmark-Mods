@@ -157,6 +157,30 @@ utmark.events.on("marine.discovered", function(e)
 end)
 ```
 
+### Read a crew member's view
+
+On the server with `entities` and API `1.0.0-rc.10`, call
+`utmark.marine.nearby(player, 12)`. The integer radius is 1–12 metres.
+A missing player gives nil. An inactive or flying observer or one with
+no reported look gives an empty list. One spatial query checks at most
+the four nearest body centres inside a 30° half-angle from the eye. A
+centre must be on the observer's side of the water surface. Ground,
+buildings, missing collision samples or dense construction can hide it.
+This is a geometric estimate. It cannot test wave crests, darkness,
+foliage or exactly which pixels another machine drew.
+
+Read the returned rows in distance order. `body` names a swimming body,
+not necessarily a unique species. `behavior` describes a visible state
+(`surface`, `submerged`, `ashore`, `spyhop`, `tail_slap`). The one-based
+`group` is the index of the first visible member in this answer. Compare
+it only within this array. Reading one row gives its state without
+another spatial query. No coordinates, persistent handles or group
+sizes are available.
+
+See [Shore watch](examples/shore_watch/README.md) for a server timer
+that shares its turns among players. A local journal entry still needs
+the player's own sighting.
+
 ### Water at the player
 
 On the server with `terrain` and API `1.0.0-rc.10`, call `utmark.ocean.at(player)`

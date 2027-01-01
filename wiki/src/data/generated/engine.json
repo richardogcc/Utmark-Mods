@@ -3290,6 +3290,14 @@
    "since": "1.0.0-rc.10"
   },
   {
+   "name": "marine.nearby",
+   "permission": "entities",
+   "result": "table|nil",
+   "side": "S",
+   "signature": "player:integer,radius:integer",
+   "since": "1.0.0-rc.10"
+  },
+  {
    "name": "marine.species",
    "permission": "",
    "result": "table",

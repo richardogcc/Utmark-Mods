@@ -163,6 +163,31 @@ utmark.events.on("marine.discovered", function(e)
 end)
 ```
 
+### Consulta lo que ve un tripulante
+
+En el servidor con `entities` y la API `1.0.0-rc.10`, llama a
+`utmark.marine.nearby(player, 12)`. El radio admite enteros de 1 a 12 m.
+Si falta el jugador devuelve nil. Si está inactivo, en vuelo libre o
+sin dirección de mirada, devuelve una lista vacía. Una consulta espacial
+comprueba como máximo los cuatro centros más próximos en un cono de
+30° a cada lado de la mirada. Deben estar al mismo lado de la superficie
+que los ojos. El terreno, las construcciones, la falta de datos de
+colisión o una zona muy edificada pueden ocultarlos. Es una estimación
+geométrica. No comprueba las crestas intermedias, la oscuridad, el
+follaje ni los píxeles dibujados por otro equipo.
+
+Las filas se ordenan por distancia. `body` indica el perfil de nado.
+Varias especies pueden compartirlo. `behavior` describe el estado
+observable (`surface`, `submerged`, `ashore`, `spyhop`, `tail_slap`).
+`group` es el índice del primer miembro visible del grupo, empezando
+por uno. Compáralo solo dentro de la misma respuesta. Puedes leer el
+estado de cada animal sin repetir la consulta. No se exponen coordenadas,
+identificadores persistentes ni el tamaño real del grupo.
+
+[Vigía de la costa](examples/shore_watch/README.md) reparte los turnos
+entre jugadores con un temporizador de servidor. El diario local sigue
+requiriendo que el jugador haga su propio avistamiento.
+
 ### Agua bajo el jugador
 
 En el servidor con `terrain` y la API `1.0.0-rc.10`, llama a `utmark.ocean.at(player)`

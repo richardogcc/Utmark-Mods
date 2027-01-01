@@ -30,6 +30,14 @@ test('the editor catches contradictory groups and incomplete patrol and solitary
   assert.deepEqual(errors, ['patrol_like']);
 });
 
+test('crew sightings are budgeted separately from public records', () => {
+  const f = functionNamed('marine.nearby');
+  assert.equal(f.side, 'S');
+  assert.deepEqual(kindsWithFunction(f.name), ['core:marine_body']);
+  assert.match(cost('en', f), /queries about places/);
+  assert.match(cost('es', f), /consultas sobre lugares/);
+});
+
 test('marine definitions are public, bounded and linked to their record kinds', () => {
   for (const [method, kind] of [['species', 'species'], ['get_species', 'species'], ['body', 'body'], ['habitat', 'habitat']]) {
     const f = functionNamed('marine.' + method);

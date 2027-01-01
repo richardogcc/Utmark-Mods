@@ -159,6 +159,12 @@ utmark.events.on("marine.discovered", function(e)
 end)
 ```
 
+## Observar un grupo
+
+El próximo SDK incluye `shore_watch`. Su script de servidor busca focas grises por turnos. Con el permiso `entities`, <F n="marine.nearby" /> comprueba hasta cuatro centros de animales a 30° a cada lado de la mirada y a un máximo de 12 m. Si buceas, mira bajo la superficie. El terreno, las construcciones y la falta de datos de colisión pueden ocultar un animal. Es una estimación que no comprueba lo que se ve en pantalla con niebla u oleaje.
+
+Si dos filas comparten `group`, esos animales van juntos. El número apunta al primer miembro en esta respuesta. No lo guardes. Consulta `behavior` en cada fila para distinguir una exhibición en superficie de una inmersión. El servidor no indica la posición, un identificador permanente ni cuántos miembros quedan ocultos. El diario sigue dependiendo del avistamiento del jugador.
+
 ## Agua bajo el jugador
 
 En el servidor con `terrain` y la API `1.0.0-rc.10`, llama a <F n="ocean.at" />

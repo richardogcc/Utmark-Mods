@@ -1109,6 +1109,14 @@ utmark.ocean = {}
 function utmark.ocean.at(player) end
 utmark.marine = {}
 
+---Check up to four marine centres in front of this player within 1–12 m. Each visible row has body, behavior and group (first matching row in this result). Nil for a missing player. Uses one spatial query.
+---Comprueba hasta cuatro centros de animales marinos delante del jugador a 1–12 m de radio. Cada fila visible incluye body, behavior y group (primera fila de ese grupo en la respuesta). Nil si falta el jugador. Consume una consulta espacial.
+---S · entities · 1.0.0-rc.10
+---@param player integer
+---@param radius integer
+---@return table|nil
+function utmark.marine.nearby(player, radius) end
+
 ---Public marine species IDs in content.list order. Pass limit and cursor. A record does not imply a sighting.
 ---Identificadores públicos de especies marinas en el orden de content.list. Admite limit y cursor. Un registro no garantiza un avistamiento.
 ---B · base · 1.0.0-rc.10

@@ -158,6 +158,12 @@ utmark.events.on("marine.discovered", function(e)
 end)
 ```
 
+## Watching a group
+
+The next SDK includes `shore_watch`. Its server script takes turns looking for grey seals. With the `entities` permission, <F n="marine.nearby" /> checks up to four animal centres in a 30° half-angle, within 12 m. A diver looks below the surface. Ground, buildings and missing collision data can hide an animal. This estimate cannot see what a particular screen shows through mist or waves.
+
+If two rows share `group`, those animals belong together. The number points to the first member in this answer. Do not save it. Read `behavior` on each row for a surface display or a dive. The host gives no position, persistent ID or number of hidden members. Only the player can discover a journal entry.
+
 ## Water at the player
 
 On the server with `terrain` and API `1.0.0-rc.10`, call <F n="ocean.at" />

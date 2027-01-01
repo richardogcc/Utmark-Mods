@@ -1503,6 +1503,17 @@
       "Agua en la posición horizontal del jugador. Devuelve body, marine, aboard (en una embarcación), depth_m (en calma), bed_m, still_m, surface_m, wave_m con signo y flow_x, flow_z en m/s. Nil en seco o si el jugador no está."
     ],
     [
+      "marine.nearby",
+      "player:integer,radius:integer",
+      "table|nil",
+      "S",
+      "entities",
+      "1.0.0-rc.10",
+      false,
+      "Check up to four marine centres in front of this player within 1–12 m. Each visible row has body, behavior and group (first matching row in this result). Nil for a missing player. Uses one spatial query.",
+      "Comprueba hasta cuatro centros de animales marinos delante del jugador a 1–12 m de radio. Cada fila visible incluye body, behavior y group (primera fila de ese grupo en la respuesta). Nil si falta el jugador. Consume una consulta espacial."
+    ],
+    [
       "marine.species",
       "page?:table",
       "table",

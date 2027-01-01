@@ -20,7 +20,7 @@ S runs with the world, C on each player's machine, B on both.
 | `crafting` | Change how long making things takes. | `recipes.duration` S | 0.4.0 |
 | `damage` | Hurt players. | `combat.damage` S | 0.4.0 |
 | `economy` | See the prices and stock of the settlements. | `economy.market` S | 0.2.0 |
-| `entities` | See the animals, objects and buildings near a place. | `entities.nearby` S, `entities.get` S | 0.2.0 |
+| `entities` | See the animals, objects and buildings near a place. | `entities.nearby` S, `entities.get` S, `marine.nearby` S | 0.2.0 |
 | `fishing` | Change the odds and timing of fishing. | `fishing.bonus` S, `fishing.window` S | 0.1.0 |
 | `foraging` | Inspect and gather nearby plants of this mod at your request. | `flora.nearby` S, `flora.harvest` S | 1.0.0-rc.8 |
 | `gestures.cooperative` | Offer other players a gesture to make together with you; they still choose. | `gestures.together` C | 1.0.0-rc.7 |
