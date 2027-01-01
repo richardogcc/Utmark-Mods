@@ -188,7 +188,7 @@ Vuelve a aplicarla al iniciar el mundo, también después de cargar.
 
 ### Señales en la superficie
 
-Los scripts de cliente con `marine.observe` pueden escuchar otros seis
+Los scripts de cliente con `marine.observe` pueden escuchar otros diez
 eventos. `marine.surfaced` indica una respiración visible, `marine.dived`
 que el espiráculo se ha vuelto a sumergir mientras aún se ve parte del
 animal y `marine.breached` que el centro del cuerpo ha salido del agua
@@ -206,6 +206,16 @@ sus cuerpos bajo el agua. Si sigues viendo esa familia, el aviso solo se
 repite tras perderla de vista más de doce segundos. Al observar otra
 familia empieza una secuencia nueva. El aviso indica que has visto un
 grupo, sin precisar cuándo se formó.
+Cuando ves a una orca en plena maniobra de caza, recibes
+`marine.hunt_started`. Un coletazo social por sí solo no activa el aviso.
+`marine.migration_started` señala el paso de una familia entre sus zonas
+estacionales. Ambos avisos pueden llegar al mirar con la maniobra ya
+empezada. Si mantienes la vista en la misma cazadora o la misma familia
+hasta el final, recibirás `marine.hunt_finished` o
+`marine.migration_finished`. Perderlas de vista no indica que hayan
+terminado. Tras más de tres segundos sin verlas, puedes recibir otro
+aviso de inicio.
+
 Solo reciben `body`, el perfil del modelo visible.
 El diario tiene sus propios identificadores. Una población personalizada
 puede compartir modelo con otra especie.

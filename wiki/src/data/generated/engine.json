@@ -2303,6 +2303,22 @@
    "side": "client"
   },
   {
+   "name": "marine.hunt_started",
+   "side": "client"
+  },
+  {
+   "name": "marine.hunt_finished",
+   "side": "client"
+  },
+  {
+   "name": "marine.migration_started",
+   "side": "client"
+  },
+  {
+   "name": "marine.migration_finished",
+   "side": "client"
+  },
+  {
    "name": "ui.screen_opened",
    "side": "client"
   },

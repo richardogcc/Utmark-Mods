@@ -180,7 +180,16 @@ no cuenta como alejamiento. Mira a dos miembros de la misma familia en
 un máximo de tres segundos para activar `marine.group_seen`. Pruébalo
 bajo el agua. El aviso indica que has visto un grupo, sin precisar cuándo
 se formó. Cada evento solo envía `body`, el perfil
-del modelo visible. Un giro o una ola pueden ocultar el movimiento. Estos
+del modelo visible.
+
+Al ver una orca cazando, recibes `marine.hunt_started`. Un coletazo
+social no cuenta. Sigue a la misma orca para ver `marine.hunt_finished`.
+Cuando una familia se desplaza entre sus zonas estacionales, puedes
+recibir `marine.migration_started` y `marine.migration_finished`. El
+inicio corresponde al momento en que la ves, incluso a mitad del viaje.
+Si pasan más de tres segundos sin verla, puedes iniciar otra observación.
+
+Un giro o una ola pueden ocultar el movimiento. Estos
 eventos locales no sirven para contar objetivos de misiones compartidas.
 
 ## Observar un grupo

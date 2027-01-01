@@ -179,6 +179,13 @@ as leaving. Look at one animal and then another from the same family
 within three seconds to trigger `marine.group_seen`. Try it underwater.
 The event describes the group you saw. It cannot tell when the group
 formed. Each event sends just `body`, the visible rig profile.
+Watch a feeding strike for `marine.hunt_started`. A social tail slap
+does not count. Keep the hunter in sight for `marine.hunt_finished`.
+When a family crosses between seasonal grounds you can see
+`marine.migration_started` and `marine.migration_finished`. The start
+marks your first look, even mid-crossing. A new look after more than
+three seconds can start another observation.
+
 A turn or a wave can hide a movement. These local events cannot count
 shared quest progress.
 

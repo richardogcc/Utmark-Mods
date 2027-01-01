@@ -31,8 +31,9 @@ test('the editor catches contradictory groups and incomplete patrol and solitary
   assert.deepEqual(errors, ['patrol_like']);
 });
 
-test('crew and pair events only carry the displayed body', () => {
-  for (const id of ['marine.approached_boat', 'marine.left_boat', 'marine.group_seen']) {
+test('crew, pair and activity events only carry the displayed body', () => {
+  for (const id of ['marine.approached_boat', 'marine.left_boat', 'marine.group_seen',
+                    'marine.hunt_started', 'marine.hunt_finished', 'marine.migration_started', 'marine.migration_finished']) {
     assert.ok(kindEvents('core:marine_body').includes(id));
     const event = eventText[id];
     assert.ok(event);

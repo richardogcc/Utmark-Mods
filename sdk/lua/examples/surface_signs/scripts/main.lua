@@ -14,6 +14,10 @@ local function caption(event, en, es)
     end)
 end
 
+caption("marine.hunt_started", "Hunting", "En plena caza")
+caption("marine.hunt_finished", "Hunt over", "Fin de la caza")
+caption("marine.migration_started", "Migrating", "En migración")
+caption("marine.migration_finished", "Migration over", "Fin de la migración")
 caption("marine.group_seen", "Swimming together", "Nadan en grupo")
 caption("marine.surfaced", "Surfacing", "Sale a respirar")
 caption("marine.dived", "Diving", "Se sumerge")

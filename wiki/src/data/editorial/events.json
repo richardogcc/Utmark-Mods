@@ -2684,6 +2684,70 @@
    }
   ]
  },
+ "marine.hunt_started": {
+  "group": "animals",
+  "often": "sometimes",
+  "since": "1.0.0-rc.10",
+  "permission": "marine.observe",
+  "en": "You saw a swimmer making a feeding strike. You can first spot it mid-strike. An ordinary social tail slap does not count.",
+  "es": "Has visto a una orca en plena maniobra de caza. Puedes verla por primera vez con la maniobra ya empezada. Un coletazo social por sí solo no activa este aviso.",
+  "fields": [
+   {
+    "name": "body",
+    "type": "id",
+    "en": "Visible rig profile of the animal in view",
+    "es": "Perfil del modelo visible del animal observado"
+   }
+  ]
+ },
+ "marine.hunt_finished": {
+  "group": "animals",
+  "often": "sometimes",
+  "since": "1.0.0-rc.10",
+  "permission": "marine.observe",
+  "en": "You kept the same hunter in sight as its feeding manoeuvre ended. The event says nothing about a catch.",
+  "es": "Has seguido viendo a la misma orca hasta el final de la maniobra. El aviso no indica si ha atrapado algún pez.",
+  "fields": [
+   {
+    "name": "body",
+    "type": "id",
+    "en": "Visible rig profile of the animal in view",
+    "es": "Perfil del modelo visible del animal observado"
+   }
+  ]
+ },
+ "marine.migration_started": {
+  "group": "animals",
+  "often": "sometimes",
+  "since": "1.0.0-rc.10",
+  "permission": "marine.observe",
+  "en": "You saw a family in transit between its seasonal grounds. Following another member of that family keeps the same observation.",
+  "es": "Has visto a una familia de paso entre sus zonas estacionales. Si sigues a otro de sus miembros, se mantiene la misma observación.",
+  "fields": [
+   {
+    "name": "body",
+    "type": "id",
+    "en": "Visible rig profile of the animal in view",
+    "es": "Perfil del modelo visible del animal observado"
+   }
+  ]
+ },
+ "marine.migration_finished": {
+  "group": "animals",
+  "often": "sometimes",
+  "since": "1.0.0-rc.10",
+  "permission": "marine.observe",
+  "en": "You kept the family in sight until its passage ended. Losing sight of it sends no arrival notice.",
+  "es": "Has mantenido a la familia a la vista hasta que ha terminado su recorrido. Perderla de vista no da lugar a un aviso de llegada.",
+  "fields": [
+   {
+    "name": "body",
+    "type": "id",
+    "en": "Visible rig profile of the animal in view",
+    "es": "Perfil del modelo visible del animal observado"
+   }
+  ]
+ },
  "marine.discovered": {
   "group": "animals",
   "often": "sometimes",
