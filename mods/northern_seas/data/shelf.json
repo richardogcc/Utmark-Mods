@@ -26,6 +26,8 @@
       "cold_visit_milli": 720,
       "mild_visit_milli": 260,
       "school_bonus_milli": 270,
+      "school_prey": "core:fish.herring",
+      "school_min_fish": 16,
       "shelf_migration_milli": 620
     }
   ],

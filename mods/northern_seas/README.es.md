@@ -12,7 +12,10 @@ Compara dos ejemplares al girar. Algunos tienen la aleta más baja e
 inclinada hacia atrás, con una pequeña muesca en el borde posterior.
 Aquí los delfines de flancos blancos viajan en grupos de cinco a siete.
 Prefieren aguas frías de al menos 18 m de profundidad. Un banco de peces
-puede atraerlos y algunos grupos viajan al sur en invierno. Centra la vista
+puede atraerlos. Cerca de un banco grande de arenques, observa al
+primero del grupo. Puede sumergirse por un lado mientras los demás
+pasan por el otro. Deja espacio y fíjate en cómo se juntan los peces.
+Algunos grupos viajan al sur en invierno. Centra la vista
 en la aleta cuando asomen o acércate bajo el agua para abrir una ficha en
 Fauna marina.
 

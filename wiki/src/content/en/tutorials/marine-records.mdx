@@ -192,6 +192,12 @@ You can also target `core:humpback.shelf` (default 1000). Residents stay put. Ot
 
 ## Hunting and rowing in the next update
 
+A dolphin habitat can set `school_prey` to `core:fish.herring`
+and `school_min_fish` to 16. The leader approaches one edge and the
+others follow on the opposite side. A group already crossing between
+seasonal shelves skips this manoeuvre. `school_families_milli` limits
+which groups can try. The fish remain available to anglers.
+
 With an Alpha 54 reader, try another copy of Spring breaches. Replace the entire `data/shelf.json` with this patch. Orcas will still hunt but will skip the tail strike during feeding. They can swim parallel to a boat in winter.
 
 ```json
