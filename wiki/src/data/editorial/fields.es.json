@@ -778,6 +778,7 @@
   "solitary_return": "Clave del texto que se añade al diario al volver a verla otro día.",
   "solitary_rumour": "Clave de la respuesta del pescador al recibir el aviso del avistamiento.",
   "patrol_like": "Especie de Core que proporciona la ruta y los límites de movimiento de la nueva población.",
+  "patrol_on_request": "Si se activa, la patrulla solo puede llegar a una región que haya solicitado el script de su paquete en el servidor.",
   "patrol_slot": "Plaza exclusiva para el sorteo regional, de 1 a 4 entre todos los paquetes.",
   "habitat": "Perfil regional opcional de residencia y visitas.",
   "name": "Clave del nombre traducido.",

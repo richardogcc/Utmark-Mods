@@ -229,6 +229,34 @@ ordinary roll, habitat, route, traffic and wave checks. Feeding and
 manoeuvres already in progress are unaffected. A stopped script loses
 its preference. Reapply on world start, including after reload.
 
+### Admit a patrol on request
+
+Set `patrol_on_request` to true on a species with its own `patrol_like`
+and `patrol_slot`. This changes the pack's simulation fingerprint.
+Without this field ordinary patrols continue as before. Use the server
+permission `marine.spawn`. [Tide call](examples/tide_call/README.md)
+has the complete manifests and admin commands.
+
+```lua
+utmark.events.on("commands.run", function(e)
+    if e.name == "visit" then
+        utmark.marine.spawn_group("guests", e.player)
+    elseif e.name == "end" then
+        utmark.marine.dismiss("guests")
+    end
+end)
+```
+
+One action per attempt. A true result records the active player's current
+500 m region. Commands may target only their caller. The request stays
+in that region if the player moves. It reveals no coordinates or occupancy.
+The usual one-in-64 slot draw, season, food, traffic and water checks still
+apply. A solitary species can use the same call. It keeps its group limit.
+Withdraw before asking again and leave 30 simulation seconds between grants.
+Withdrawal or script failure cancels unproved visits. Once a home opens,
+its current family remains under normal simulation until all observers
+leave range. Requests are session-only. Ask again after a reload.
+
 ### Request a winter crossing
 
 Use `marine.modify_own` on the server in `world.start`, including on reload.

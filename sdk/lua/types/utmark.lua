@@ -1127,6 +1127,21 @@ function utmark.ocean.at(player) end
 function utmark.ocean.is_navigable(player, species) end
 utmark.marine = {}
 
+---Ask for an on-request patrol of this pack in an active player's current sea region. One request per slot until dismissed. At least 30 simulation seconds between grants. Costs one action. Acceptance reveals nothing about the site or animals.
+---Solicita una patrulla bajo demanda de este paquete en la región marina actual de un jugador activo. Una petición por plaza hasta retirarla, con al menos 30 segundos de simulación entre concesiones. Consume una acción. La aceptación no revela datos del lugar ni de los animales.
+---S · marine.spawn · 1.0.0-rc.10
+---@param species string
+---@param player integer
+---@return boolean
+function utmark.marine.spawn_group(species, player) end
+
+---Withdraw your own patrol request. Costs one action. A family already admitted stays until all observers leave its range. False if there is no request.
+---Retira tu propia solicitud de patrulla. Consume una acción. Una familia ya admitida permanece hasta que todos los observadores salgan de su radio. Devuelve falso si no hay petición.
+---S · marine.spawn · 1.0.0-rc.10
+---@param species string
+---@return boolean
+function utmark.marine.dismiss(species) end
+
 ---At world.start, request south_shelf for all eligible visiting groups of your dolphin or humpback patrol. One accepted request per slot. Costs one action. A true result neither locates a family nor guarantees a clear route.
 ---En world.start, solicita south_shelf para los grupos visitantes aptos de una patrulla propia de delfines o yubartas. Se admite una petición por ruta de patrulla. Consume una acción. Aceptarla no localiza familias ni garantiza el paso.
 ---S · marine.modify_own · 1.0.0-rc.10

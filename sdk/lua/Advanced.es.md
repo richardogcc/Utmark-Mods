@@ -240,6 +240,36 @@ de hábitat, ruta, tráfico y oleaje. La alimentación y las maniobras en
 curso se mantienen. Al detener el script se pierde la preferencia.
 Vuelve a aplicarla al iniciar el mundo, también después de cargar.
 
+### Admitir patrullas bajo demanda
+
+Activa `patrol_on_request` en una especie con sus propios `patrol_like`
+y `patrol_slot`. Esto cambia la huella de simulación del paquete.
+Si omites el campo las patrullas siguen como antes. Usa el permiso
+de servidor `marine.spawn`. [Llamada de la marea](examples/tide_call/README.md)
+incluye los manifiestos y las órdenes de administrador.
+
+```lua
+utmark.events.on("commands.run", function(e)
+    if e.name == "visit" then
+        utmark.marine.spawn_group("guests", e.player)
+    elseif e.name == "end" then
+        utmark.marine.dismiss("guests")
+    end
+end)
+```
+
+Cada intento consume una acción. Un resultado verdadero registra la
+región de 500 m del jugador activo. Una orden solo puede usar la región
+de quien la ejecuta. La petición permanece allí aunque el jugador se mueva.
+No revela coordenadas ni presencia de animales. Siguen vigentes el sorteo
+de una región de cada 64 por plaza y las reglas de estación, alimento,
+tráfico y agua. La misma función admite especies solitarias con su límite
+de grupo habitual. Retira la solicitud antes de repetirla y deja 30 segundos
+de simulación entre concesiones. La retirada o un fallo del script cancelan
+las visitas aún sin verificar. Una vez admitida la familia, sigue su ciclo
+normal hasta que todos los observadores se alejen. La petición solo dura
+una sesión. Vuelve a solicitarla al cargar.
+
 ### Solicitar una travesía de invierno
 
 Usa `marine.modify_own` en el servidor durante `world.start`, también al

@@ -31,6 +31,7 @@ S se ejecuta con el mundo, C en el equipo de cada jugador y B en ambos.
 | `map` | Añadir marcas a tu mapa y quitarlas. | `map.mark` C, `map.remove` C | 0.3.0 |
 | `marine.modify_own` | Elegir maniobras de superficie y solicitar migraciones estacionales para los cetáceos de este mod. | `marine.start_migration` S, `marine.set_behavior` S | 1.0.0-rc.10 |
 | `marine.observe` | Consultar tu diario marino local y recibir avisos de fichas nuevas y movimientos visibles de cetáceos. | `marine.discovered` C | 1.0.0-rc.10 |
+| `marine.spawn` | Solicitar y retirar patrullas marinas de este mod en la región de un jugador. | `marine.spawn_group` S, `marine.dismiss` S | 1.0.0-rc.10 |
 | `messaging` | Intercambiar mensajes con los otros mods que nombra. | `mods.publish` S, `mods.channel` S | 0.2.0 |
 | `models` | Comprobar los modelos 3D que trae. | `models.has` C | 0.3.0 |
 | `npcs` | Ver los asentamientos, su gente y quién trabaja para quién. | `npcs.profession` S, `npcs.nearby` S, `settlements.nearby` S, `npcs.hired` S, `npcs.hire_rules` S | 0.2.0 |

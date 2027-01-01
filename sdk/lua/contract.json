@@ -1514,6 +1514,28 @@
       "¿Cabe un adulto de esta especie a alguna profundidad bajo el jugador durante un metro hacia delante? Comprueba mar en calma, profundidad y cascos. Una consulta por tick del servidor. Nil si está ocupado, excede el presupuesto, falta la especie o el observador está ausente, en vuelo o sin orientación. No garantiza una salida a mar abierto."
     ],
     [
+      "marine.spawn_group",
+      "species:string,player:integer",
+      "boolean",
+      "S",
+      "marine.spawn",
+      "1.0.0-rc.10",
+      false,
+      "Ask for an on-request patrol of this pack in an active player's current sea region. One request per slot until dismissed. At least 30 simulation seconds between grants. Costs one action. Acceptance reveals nothing about the site or animals.",
+      "Solicita una patrulla bajo demanda de este paquete en la región marina actual de un jugador activo. Una petición por plaza hasta retirarla, con al menos 30 segundos de simulación entre concesiones. Consume una acción. La aceptación no revela datos del lugar ni de los animales."
+    ],
+    [
+      "marine.dismiss",
+      "species:string",
+      "boolean",
+      "S",
+      "marine.spawn",
+      "1.0.0-rc.10",
+      false,
+      "Withdraw your own patrol request. Costs one action. A family already admitted stays until all observers leave its range. False if there is no request.",
+      "Retira tu propia solicitud de patrulla. Consume una acción. Una familia ya admitida permanece hasta que todos los observadores salgan de su radio. Devuelve falso si no hay petición."
+    ],
+    [
       "marine.start_migration",
       "species:string,route:string",
       "boolean",

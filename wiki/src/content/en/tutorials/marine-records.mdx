@@ -127,6 +127,10 @@ utmark-mod marine inspect soundings:pair --mod soundings.utmod --json
 
 Open `soundings/data/patrol.json`. The pair derives from `core:dolphin`. The habitat keeps residents at suitable sites. The `patrol_like` field reuses the parent’s route. Keep its body references and both speeds. You can change group size up to the route limit and require deeper water. Choose an unused `patrol_slot` from 1 to 4. Two species claiming the same slot conflict, even across different mods.
 
+Leave `patrol_on_request` out for automatic visits. For a patrol called by an
+administrator, see the SDK example `tide_call`. It uses slot 3, so disable
+`shelf_watch` before testing it. Try `tide_call:visit` and `tide_call:end`.
+
 Each slot makes a fraction of sea regions eligible. The seabed, a passage to open water and player activity still determine sightings. You can also start from the orca, humpback, minke, porpoise or Greenland shark. When deriving from the humpback set `solitary_worlds_milli` to 0 to keep one white individual. Seals need a landing and cannot use these routes.
 
 Everyone in a session needs the pack. Use a throwaway world for testing and fill in the author, licence and compatibility details before sharing the archive.

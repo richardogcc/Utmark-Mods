@@ -9,6 +9,8 @@ export function checkSpecies(r: Fields, no: No): void {
     no('cruise_mms', 'cruising speed exceeds the speed limit', 'la velocidad de crucero supera la máxima');
   if (!!r.patrol_like !== !!r.patrol_slot)
     no(r.patrol_like ? 'patrol_slot' : 'patrol_like', 'set patrol_like and patrol_slot together', 'indica juntos patrol_like y patrol_slot');
+  if (r.patrol_on_request !== undefined && !r.patrol_like && !r.patrol_slot)
+    no('patrol_on_request', 'only patrols can require a request', 'solo una patrulla puede exigir una solicitud');
   if (Number(r.solitary_worlds_milli) && !r.solitary_body)
     no('solitary_body', 'a solitary visitor needs a body', 'hace falta el cuerpo del visitante solitario');
   if ((r.solitary_breach_season !== undefined || r.solitary_max_rain_milli !== undefined) && r.solitary_breach_milli === undefined)

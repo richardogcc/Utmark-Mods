@@ -72,6 +72,12 @@ test('the editor catches contradictory groups and incomplete patrol and solitary
   errors.length = 0;
   checkSpecies({ group_min: 1, group_max: 1, patrol_slot: 1, solitary_breach_milli: 0, solitary_max_rain_milli: 0 }, note);
   assert.deepEqual(errors, ['patrol_like']);
+  errors.length = 0;
+  checkSpecies({ patrol_on_request: false }, note);
+  assert.deepEqual(errors, ['patrol_on_request']);
+  errors.length = 0;
+  checkSpecies({ patrol_like: 'core:dolphin', patrol_slot: 3, patrol_on_request: true }, note);
+  assert.deepEqual(errors, []);
 });
 
 test('crew, pair and activity events only carry the displayed body', () => {
@@ -85,7 +91,7 @@ test('crew, pair and activity events only carry the displayed body', () => {
   }
 });
 
-for (const name of ['marine.set_behavior', 'marine.start_migration']) {
+for (const name of ['marine.set_behavior', 'marine.start_migration', 'marine.spawn_group', 'marine.dismiss']) {
   test(name + ' costs a server action on a patrol species', () => {
     const f = functionNamed(name);
     assert.equal(f.side, 'S');

@@ -1,0 +1,7 @@
+{
+  "format": 1,
+  "name": {"en": "Tide call", "es": "Llamada de la marea"},
+  "description": {"en": "Ask for visiting dolphins in the host's sea region when the water and season allow.", "es": "Solicita una visita de delfines en la región marina del anfitrión si el agua y la estación lo permiten."},
+  "author": "Utmark", "category": "creatures", "gameVersion": ">=0.2.0",
+  "multiplayer": "required", "license": "CC0-1.0"
+}

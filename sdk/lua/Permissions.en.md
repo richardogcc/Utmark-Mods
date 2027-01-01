@@ -31,6 +31,7 @@ S runs with the world, C on each player's machine, B on both.
 | `map` | Add marks to your map and remove them. | `map.mark` C, `map.remove` C | 0.3.0 |
 | `marine.modify_own` | Choose surface displays and request seasonal crossings for this mod’s cetaceans. | `marine.start_migration` S, `marine.set_behavior` S | 1.0.0-rc.10 |
 | `marine.observe` | Read your local marine journal and receive notices of new entries and visible cetacean movements. | `marine.discovered` C | 1.0.0-rc.10 |
+| `marine.spawn` | Request and withdraw this mod’s marine patrols in a player’s region. | `marine.spawn_group` S, `marine.dismiss` S | 1.0.0-rc.10 |
 | `messaging` | Exchange messages with the other mods it names. | `mods.publish` S, `mods.channel` S | 0.2.0 |
 | `models` | Check the 3D models it brings. | `models.has` C | 0.3.0 |
 | `npcs` | See the settlements, their people and who works for whom. | `npcs.profession` S, `npcs.nearby` S, `settlements.nearby` S, `npcs.hired` S, `npcs.hire_rules` S | 0.2.0 |

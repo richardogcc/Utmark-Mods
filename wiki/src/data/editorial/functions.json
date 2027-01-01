@@ -3595,6 +3595,50 @@
    "end)"
   ]
  },
+ "marine.spawn_group": {
+  "en": {
+   "lead": "Request a visit in the active player's current 500 m region. The request stays there when the player moves. The usual habitat and depth checks still apply.",
+   "params": {
+    "species": "Your patrol species with patrol_on_request enabled.",
+    "player": "Active player ID. A command can only name its caller."
+   },
+   "none": "True records a request for this session. Arrival is uncertain. Withdraw first and allow 30 simulation seconds between grants."
+  },
+  "es": {
+   "lead": "Solicita una visita en la región de 500 m que ocupa el jugador activo. La solicitud se queda allí aunque el jugador se mueva. Se mantienen los requisitos de hábitat y profundidad.",
+   "params": {
+    "species": "Tu especie de patrulla con patrol_on_request activado.",
+    "player": "Identificador de un jugador activo. Un comando solo puede elegir a quien lo ejecuta."
+   },
+   "none": "Verdadero registra una solicitud para esta sesión. La llegada es incierta. Retira la petición anterior y deja pasar 30 segundos de simulación entre concesiones."
+  },
+  "code": [
+   "utmark.events.on(\"commands.run\", function(e)",
+   "    if e.name == \"visit\" then utmark.marine.spawn_group(\"guests\", e.player) end",
+   "end)"
+  ]
+ },
+ "marine.dismiss": {
+  "en": {
+   "lead": "Withdraw your species’ request. A survey in progress cannot admit a new family. Families already present stay while watched.",
+   "params": {
+    "species": "Your patrol species with patrol_on_request enabled."
+   },
+   "none": "False if there is no request to withdraw or the server refuses the action."
+  },
+  "es": {
+   "lead": "Retira la solicitud de tu especie. Un sondeo en curso ya no puede admitir a otra familia. Las que ya están permanecen mientras haya observadores.",
+   "params": {
+    "species": "Tu especie de patrulla con patrol_on_request activado."
+   },
+   "none": "Falso si no hay una solicitud que retirar o si el servidor rechaza la acción."
+  },
+  "code": [
+   "utmark.events.on(\"commands.run\", function(e)",
+   "    if e.name == \"end\" then utmark.marine.dismiss(\"guests\") end",
+   "end)"
+  ]
+ },
  "marine.start_migration": {
   "en": {
    "lead": "At world start, request the southern winter crossing for every eligible visitor of your own dolphin or humpback patrol. The server checks the destination and depth. Residents stay home.",

@@ -1499,6 +1499,28 @@
    "es": "¿Cabe un adulto de esta especie a alguna profundidad bajo el jugador durante un metro hacia delante? Comprueba mar en calma, profundidad y cascos. Una consulta por tick del servidor. Nil si está ocupado, excede el presupuesto, falta la especie o el observador está ausente, en vuelo o sin orientación. No garantiza una salida a mar abierto."
   },
   {
+   "name": "marine.spawn_group",
+   "args": "species:string,player:integer",
+   "result": "boolean",
+   "side": "S",
+   "permission": "marine.spawn",
+   "since": "1.0.0-rc.10",
+   "persists": false,
+   "en": "Ask for an on-request patrol of this pack in an active player's current sea region. One request per slot until dismissed. At least 30 simulation seconds between grants. Costs one action. Acceptance reveals nothing about the site or animals.",
+   "es": "Solicita una patrulla bajo demanda de este paquete en la región marina actual de un jugador activo. Una petición por plaza hasta retirarla, con al menos 30 segundos de simulación entre concesiones. Consume una acción. La aceptación no revela datos del lugar ni de los animales."
+  },
+  {
+   "name": "marine.dismiss",
+   "args": "species:string",
+   "result": "boolean",
+   "side": "S",
+   "permission": "marine.spawn",
+   "since": "1.0.0-rc.10",
+   "persists": false,
+   "en": "Withdraw your own patrol request. Costs one action. A family already admitted stays until all observers leave its range. False if there is no request.",
+   "es": "Retira tu propia solicitud de patrulla. Consume una acción. Una familia ya admitida permanece hasta que todos los observadores salgan de su radio. Devuelve falso si no hay petición."
+  },
+  {
    "name": "marine.start_migration",
    "args": "species:string,route:string",
    "result": "boolean",
@@ -2286,6 +2308,11 @@
    "id": "marine.observe",
    "en": "Read your local marine journal and receive notices of new entries and visible cetacean movements.",
    "es": "Consultar tu diario marino local y recibir avisos de fichas nuevas y movimientos visibles de cetáceos."
+  },
+  {
+   "id": "marine.spawn",
+   "en": "Request and withdraw this mod’s marine patrols in a player’s region.",
+   "es": "Solicitar y retirar patrullas marinas de este mod en la región de un jugador."
   },
   {
    "id": "messaging",

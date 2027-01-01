@@ -1,0 +1,12 @@
+{
+  "core:marine_species": [
+    {
+      "id": "tide_call:guests",
+      "derive": "core:dolphin",
+      "name": "tide_call:marine.guests.name",
+      "patrol_like": "core:dolphin",
+      "patrol_slot": 3,
+      "patrol_on_request": true
+    }
+  ]
+}

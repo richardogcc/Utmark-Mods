@@ -1,0 +1,20 @@
+{
+  "api": "1.0.0-rc.10",
+  "scope": "server",
+  "revision": 1,
+  "entries": ["scripts/main.lua"],
+  "permissions": ["marine.spawn", "commands"],
+  "commands": {
+    "visit": {"role": "admin", "type": "none", "help": "Request a patrol here / Solicitar una patrulla aquí"},
+    "end": {"role": "admin", "type": "none", "help": "Withdraw the request / Retirar la solicitud"}
+  },
+  "settings": {
+    "first": {
+      "default": false,
+      "description": {
+        "en": "Also ask once near the first arrival after six seconds",
+        "es": "Solicitar también una visita junto al primer jugador tras seis segundos"
+      }
+    }
+  }
+}

@@ -131,6 +131,11 @@ utmark-mod marine inspect soundings:pair --mod soundings.utmod --json
 
 Abre `soundings/data/patrol.json`. La pareja hereda de `core:dolphin`. El hábitat mantiene residentes en los sitios aptos. El campo `patrol_like` reutiliza la ruta de la especie original. Conserva sus referencias a cuerpos y sus dos velocidades. Puedes cambiar el tamaño del grupo hasta el límite de la ruta y exigir más profundidad. Elige un `patrol_slot` libre entre 1 y 4. Dos especies que pidan la misma plaza entran en conflicto, aunque procedan de mods distintos.
 
+Omite `patrol_on_request` para recibir visitas automáticas. Si quieres que un
+administrador solicite la patrulla, consulta el ejemplo `tide_call` del SDK.
+Usa la plaza 3, así que desactiva `shelf_watch` antes de probarlo. Prueba los
+comandos `tide_call:visit` y `tide_call:end`.
+
 Cada plaza permite optar a una fracción de las zonas marinas. El fondo, la conexión con el mar abierto y la actividad de los jugadores siguen condicionando los avistamientos. También puedes partir de la orca, la jorobada, el rorcual aliblanco, la marsopa o el tiburón de Groenlandia. Al derivar de la jorobada fija `solitary_worlds_milli` en 0 para conservar un único ejemplar blanco. Las focas necesitan un acceso a tierra y quedan fuera de estas rutas.
 
 Todos los participantes necesitan el paquete. Prueba en un mundo temporal y completa los datos de autor, licencia y compatibilidad antes de compartir el archivo.

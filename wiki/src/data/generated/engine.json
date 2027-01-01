@@ -3338,6 +3338,22 @@
    "since": "1.0.0-rc.10"
   },
   {
+   "name": "marine.spawn_group",
+   "permission": "marine.spawn",
+   "result": "boolean",
+   "side": "S",
+   "signature": "species:string,player:integer",
+   "since": "1.0.0-rc.10"
+  },
+  {
+   "name": "marine.dismiss",
+   "permission": "marine.spawn",
+   "result": "boolean",
+   "side": "S",
+   "signature": "species:string",
+   "since": "1.0.0-rc.10"
+  },
+  {
    "name": "marine.start_migration",
    "permission": "marine.modify_own",
    "result": "boolean",
@@ -7985,6 +8001,12 @@
      "patch": "free",
      "ref": "core:marine_species",
      "type": "id"
+    },
+    {
+     "doc": "only admit new homes in an area requested by the owning server script",
+     "name": "patrol_on_request",
+     "patch": "free",
+     "type": "bool"
     },
     {
      "doc": "exclusive additional regional draw, requires patrol_like",
