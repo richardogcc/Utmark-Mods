@@ -71,6 +71,23 @@ Each slot makes a fraction of sea regions eligible. The seabed, a passage to ope
 
 Everyone in a session needs the pack. The journal recognises the original species by its body. Use a throwaway world for testing and fill in the author, licence and compatibility details before sharing the archive.
 
+## Check a cetacean model with the next SDK
+
+```sh
+utmark-mod marine validate-model core:dolphin.adult models/dolphin.glb --json
+```
+
+Choose the **body** from `marine inspect`. For this dolphin use the node names
+`dolphin_adult` and `dolphin_adult_lod1`. Give the second mesh fewer triangles.
+Keep the same skeleton and a separate UV strip for the blowhole. Export
+`swim` (47 frames at 30 Hz for this body), `sprint` and `glide` in lower case.
+Embed the images and use standard materials without a specular extension.
+
+The check samples both meshes in 225 poses including left and right turns.
+If the flukes leave the swimming space, check the pivot, units and weights.
+The byte count estimates decoded data. Playback in the game and inspection
+between samples are still necessary. This command installs nothing.
+
 ## Spring breaches in Alpha 53
 
 To change an animal you can already see, try [Spring breaches](https://github.com/richardogcc/Utmark-Mods/tree/main/examples/spring_breaches). Copy the whole folder, including both manifests. This pack changes the habitat used by the game's humpbacks.

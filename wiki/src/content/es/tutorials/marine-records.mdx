@@ -71,6 +71,24 @@ Cada plaza permite optar a una fracción de las zonas marinas. El fondo, la cone
 
 Todos los participantes necesitan el paquete. El diario reconoce la especie original por su cuerpo. Prueba en un mundo temporal y completa los datos de autor, licencia y compatibilidad antes de compartir el archivo.
 
+## Comprueba un modelo de cetáceo con el próximo SDK
+
+```sh
+utmark-mod marine validate-model core:dolphin.adult models/dolphin.glb --json
+```
+
+Elige el **cuerpo** en `marine inspect`. Para este delfín llama a los nodos
+`dolphin_adult` y `dolphin_adult_lod1`. Usa menos triángulos en la segunda
+malla. Conserva el esqueleto y reserva una franja UV para el espiráculo.
+Exporta en minúsculas `swim` (47 fotogramas a 30 Hz para este cuerpo),
+`sprint` y `glide`. Incrusta las imágenes y usa materiales estándar sin
+la extensión de reflexión especular.
+
+La comprobación muestrea ambas mallas en 225 poses con giros a izquierda
+y derecha. Si la cola sale del espacio de nado, revisa el pivote, las unidades
+y los pesos. Los bytes estiman el tamaño de los datos descodificados. Queda
+revisar el movimiento entre muestras y en el juego. La orden no instala nada.
+
 ## Saltos de primavera en la Alpha 53
 
 Para cambiar el comportamiento de un animal que ya puedes ver en el juego, prueba [Saltos de primavera](https://github.com/richardogcc/Utmark-Mods/tree/main/examples/spring_breaches). Copia la carpeta completa con los dos manifiestos. Este paquete cambia el hábitat que usan las yubartas del juego.
