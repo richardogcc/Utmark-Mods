@@ -56,6 +56,21 @@ utmark-mod marine validate shelf_visitors.utmod
 
 La última orden debe fallar en este ejemplo. La aleta gris tiene un cuerpo y un hábitat, pero ninguna regla de población la selecciona. Busca `route` y `problem` en la respuesta anterior. Compara el resultado con `utmark-mod marine inspect core:orca` y con `utmark-mod marine inspect core:grey_seal`. El grupo de orcas admite hasta ocho animales y el de focas hasta tres. Que un grupo quepa en su ruta no garantiza un avistamiento.
 
+## Añade una pareja de delfines con el próximo SDK
+
+```sh
+utmark-mod create soundings --template cetacean
+utmark-mod marine validate soundings
+utmark-mod package soundings soundings.utmod
+utmark-mod marine inspect soundings:pair --mod soundings.utmod --json
+```
+
+Abre `soundings/data/patrol.json`. La pareja hereda de `core:dolphin`. El hábitat mantiene residentes en los sitios aptos. El campo `patrol_like` reutiliza la ruta de la especie original. Conserva sus referencias a cuerpos y sus dos velocidades. Puedes cambiar el tamaño del grupo hasta el límite de la ruta y exigir más profundidad. Elige un `patrol_slot` libre entre 1 y 4. Dos especies que pidan la misma plaza entran en conflicto, aunque procedan de mods distintos.
+
+Cada plaza permite optar a una fracción de las zonas marinas. El fondo, la conexión con el mar abierto y la actividad de los jugadores siguen condicionando los avistamientos. También puedes partir de la orca, la jorobada, el rorcual aliblanco, la marsopa o el tiburón de Groenlandia. Al derivar de la jorobada fija `solitary_worlds_milli` en 0 para conservar un único ejemplar blanco. Las focas necesitan un acceso a tierra y quedan fuera de estas rutas.
+
+Todos los participantes necesitan el paquete. El diario reconoce la especie original por su cuerpo. Prueba en un mundo temporal y completa los datos de autor, licencia y compatibilidad antes de compartir el archivo.
+
 ## Saltos de primavera en la Alpha 53
 
 Para cambiar el comportamiento de un animal que ya puedes ver en el juego, prueba [Saltos de primavera](https://github.com/richardogcc/Utmark-Mods/tree/main/examples/spring_breaches). Copia la carpeta completa con los dos manifiestos. Este paquete cambia el hábitat que usan las yubartas del juego.
