@@ -53,6 +53,21 @@
                "type": "number",
                "minimum": 0,
                "maximum": 1
+            },
+            "opacity": {
+               "type": "number",
+               "minimum": 0,
+               "maximum": 1
+            },
+            "horizon_curve": {
+               "type": "number",
+               "minimum": 0.6,
+               "maximum": 3
+            },
+            "limb_darkening": {
+               "type": "number",
+               "minimum": 0,
+               "maximum": 1
             }
          }
       },
@@ -94,6 +109,41 @@
                "type": "number",
                "minimum": 0,
                "maximum": 1
+            },
+            "opacity": {
+               "type": "number",
+               "minimum": 0,
+               "maximum": 1
+            },
+            "horizon_curve": {
+               "type": "number",
+               "minimum": 0.6,
+               "maximum": 3
+            },
+            "contrast": {
+               "type": "number",
+               "minimum": 0,
+               "maximum": 2
+            },
+            "relief": {
+               "type": "number",
+               "minimum": 0,
+               "maximum": 2
+            },
+            "earthshine": {
+               "type": "number",
+               "minimum": 0,
+               "maximum": 4
+            },
+            "rotation_deg": {
+               "type": "number",
+               "minimum": -180,
+               "maximum": 180
+            },
+            "daylight": {
+               "type": "number",
+               "minimum": 0,
+               "maximum": 2
             }
          }
       },
@@ -135,6 +185,41 @@
                "type": "number",
                "minimum": 0,
                "maximum": 1
+            },
+            "opacity": {
+               "type": "number",
+               "minimum": 0,
+               "maximum": 1
+            },
+            "horizon_curve": {
+               "type": "number",
+               "minimum": 0.6,
+               "maximum": 3
+            },
+            "contrast": {
+               "type": "number",
+               "minimum": 0,
+               "maximum": 2
+            },
+            "relief": {
+               "type": "number",
+               "minimum": 0,
+               "maximum": 2
+            },
+            "earthshine": {
+               "type": "number",
+               "minimum": 0,
+               "maximum": 4
+            },
+            "rotation_deg": {
+               "type": "number",
+               "minimum": -180,
+               "maximum": 180
+            },
+            "daylight": {
+               "type": "number",
+               "minimum": 0,
+               "maximum": 2
             }
          }
       }
