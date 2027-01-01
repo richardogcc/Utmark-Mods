@@ -53,7 +53,7 @@ export function params(lang: Lang, f: LuaFunction): Param[] {
 
 const ACTIONS = new Set(
   ('log.info inventory.give inventory.remove inventory.swap inventory.wear inventory.mend status.apply status.remove economy.exchange players.heal ' +
-    'marine.set_behavior combat.damage survival.exert mods.publish entities.place entities.remove entities.hinge flora.harvest').split(' '),
+    'marine.start_migration marine.set_behavior combat.damage survival.exert mods.publish entities.place entities.remove entities.hinge flora.harvest').split(' '),
 );
 const WRITES = new Set(['storage.set', 'storage.remove', 'storage.patch']);
 const QUERIES = new Set(

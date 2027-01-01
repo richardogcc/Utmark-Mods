@@ -1,0 +1,11 @@
+{
+  "core:marine_species": [
+    {
+      "id": "shelf_watch:escort",
+      "derive": "core:dolphin",
+      "name": "shelf_watch:marine.escort.name",
+      "patrol_like": "core:dolphin",
+      "patrol_slot": 3
+    }
+  ]
+}

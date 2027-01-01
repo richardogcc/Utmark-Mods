@@ -1127,6 +1127,14 @@ function utmark.ocean.at(player) end
 function utmark.ocean.is_navigable(player, species) end
 utmark.marine = {}
 
+---At world.start, request south_shelf for all eligible visiting groups of your dolphin or humpback patrol. One accepted request per slot. Costs one action. A true result neither locates a family nor guarantees a clear route.
+---En world.start, solicita south_shelf para los grupos visitantes aptos de una patrulla propia de delfines o yubartas. Se admite una petición por ruta de patrulla. Consume una acción. Aceptarla no localiza familias ni garantiza el paso.
+---S · marine.modify_own · 1.0.0-rc.10
+---@param species string
+---@param route string
+---@return boolean
+function utmark.marine.start_migration(species, route) end
+
 ---Select natural or quiet for this pack's orca, dolphin or humpback patrol. Orca patrols also accept spyhop, tail_slap or breach. A preference for future opportunities only. Costs one action.
 ---Elige natural o quiet para una población propia de orcas, delfines o yubartas. Las orcas también admiten spyhop, tail_slap o breach. Solo afecta a oportunidades posteriores. Consume una acción.
 ---S · marine.modify_own · 1.0.0-rc.10

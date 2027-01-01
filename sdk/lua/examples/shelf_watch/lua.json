@@ -1,0 +1,17 @@
+{
+  "api": "1.0.0-rc.10",
+  "scope": "server",
+  "revision": 1,
+  "entries": ["scripts/main.lua"],
+  "permissions": ["marine.modify_own"],
+  "settings": {
+    "route": {
+      "default": "south_shelf",
+      "choices": ["natural", "south_shelf"],
+      "description": {
+        "en": "Winter passage for eligible visiting families",
+        "es": "Paso de invierno para las familias visitantes aptas"
+      }
+    }
+  }
+}

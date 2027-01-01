@@ -85,13 +85,15 @@ test('crew, pair and activity events only carry the displayed body', () => {
   }
 });
 
-test('only the server selects a patrol display and each attempt costs an action', () => {
-  const f = functionNamed('marine.set_behavior');
-  assert.equal(f.side, 'S');
-  assert.deepEqual(kindsWithFunction(f.name), ['core:marine_species']);
-  assert.match(cost('en', f), /actions on the server/);
-  assert.match(cost('es', f), /acciones en el servidor/);
-});
+for (const name of ['marine.set_behavior', 'marine.start_migration']) {
+  test(name + ' costs a server action on a patrol species', () => {
+    const f = functionNamed(name);
+    assert.equal(f.side, 'S');
+    assert.deepEqual(kindsWithFunction(f.name), ['core:marine_species']);
+    assert.match(cost('en', f), /actions on the server/);
+    assert.match(cost('es', f), /acciones en el servidor/);
+  });
+}
 
 for (const [name, kind] of [['marine.nearby', 'body'], ['ocean.is_navigable', 'species']]) {
   test(name + ' spends a spatial query on the server', () => {

@@ -1499,6 +1499,17 @@
    "es": "¿Cabe un adulto de esta especie a alguna profundidad bajo el jugador durante un metro hacia delante? Comprueba mar en calma, profundidad y cascos. Una consulta por tick del servidor. Nil si está ocupado, excede el presupuesto, falta la especie o el observador está ausente, en vuelo o sin orientación. No garantiza una salida a mar abierto."
   },
   {
+   "name": "marine.start_migration",
+   "args": "species:string,route:string",
+   "result": "boolean",
+   "side": "S",
+   "permission": "marine.modify_own",
+   "since": "1.0.0-rc.10",
+   "persists": false,
+   "en": "At world.start, request south_shelf for all eligible visiting groups of your dolphin or humpback patrol. One accepted request per slot. Costs one action. A true result neither locates a family nor guarantees a clear route.",
+   "es": "En world.start, solicita south_shelf para los grupos visitantes aptos de una patrulla propia de delfines o yubartas. Se admite una petición por ruta de patrulla. Consume una acción. Aceptarla no localiza familias ni garantiza el paso."
+  },
+  {
    "name": "marine.set_behavior",
    "args": "species:string,mode:string",
    "result": "boolean",
@@ -2268,8 +2279,8 @@
   },
   {
    "id": "marine.modify_own",
-   "en": "Choose which surface displays this mod’s own cetaceans may perform.",
-   "es": "Elegir las maniobras de superficie de los cetáceos de este mod."
+   "en": "Choose surface displays and request seasonal crossings for this mod’s cetaceans.",
+   "es": "Elegir maniobras de superficie y solicitar migraciones estacionales para los cetáceos de este mod."
   },
   {
    "id": "marine.observe",

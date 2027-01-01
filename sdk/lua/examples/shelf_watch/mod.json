@@ -1,0 +1,7 @@
+{
+  "format": 1,
+  "name": {"en": "Shelf watch", "es": "Vigía de la plataforma"},
+  "description": {"en": "Follow visiting dolphins on their winter journey south.", "es": "Sigue el viaje invernal hacia el sur de los delfines visitantes."},
+  "author": "Utmark", "category": "creatures", "gameVersion": ">=0.2.0",
+  "multiplayer": "required", "license": "CC0-1.0"
+}

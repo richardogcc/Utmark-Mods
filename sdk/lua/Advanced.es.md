@@ -240,6 +240,29 @@ de hábitat, ruta, tráfico y oleaje. La alimentación y las maniobras en
 curso se mantienen. Al detener el script se pierde la preferencia.
 Vuelve a aplicarla al iniciar el mundo, también después de cargar.
 
+### Solicitar una travesía de invierno
+
+Usa `marine.modify_own` en el servidor durante `world.start`, también al
+cargar la partida. [Vigía de la plataforma](examples/shelf_watch/README.md)
+registra `escort` en la plaza 3. Si omites la petición, se conserva la
+proporción habitual de migrantes.
+
+```lua
+utmark.events.on("world.start", function()
+    utmark.marine.start_migration("escort", "south_shelf")
+end)
+```
+
+Cada llamada consume una acción. Se acepta una petición por plaza.
+La variante de delfín o yubarta debe ser tuya y admitir visitas y
+migraciones. Si deriva de la yubarta del juego, fija `solitary_worlds_milli`
+en 0 para preservar la singularidad de la ballena blanca. El servidor lee
+las solicitudes aprobadas antes del primer sondeo. Un resultado verdadero
+extiende la ruta de invierno a todos los visitantes aptos sin revelar si
+hay animales cerca. La celda del sur debe estar libre y el paso debe ser
+seguro. Los residentes permanecen en su zona. Una vez sondeadas, las
+rutas se mantienen durante la sesión aunque el script se detenga.
+
 ### Señales en la superficie
 
 Los scripts de cliente con `marine.observe` pueden escuchar otros diez

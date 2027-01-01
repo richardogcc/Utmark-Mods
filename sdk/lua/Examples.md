@@ -41,6 +41,7 @@
 | [sea_notes](examples/sea_notes/README.md) | Sea notes | Notas del mar | 1.0.0-rc.10 | client |
 | [seasonal_fishing](examples/seasonal_fishing/README.md) | Seasonal Fishing | Pesca estacional | 0.3.0 | server |
 | [server_welcome](examples/server_welcome/README.md) | Server Welcome | Saludo del servidor | 0.3.0 | server |
+| [shelf_watch](examples/shelf_watch/README.md) | Shelf watch | Vigía de la plataforma | 1.0.0-rc.10 | server |
 | [shore_watch](examples/shore_watch/README.md) | Shore watch | Vigía de la costa | 1.0.0-rc.10 | server |
 | [sound_effects](examples/sound_effects/README.md) | Wood knock | Golpe de madera | 0.3.0 | client |
 | [surface_signs](examples/surface_signs/README.md) | Surface signs | Señales en la superficie | 1.0.0-rc.10 | client |

@@ -3595,6 +3595,29 @@
    "end)"
   ]
  },
+ "marine.start_migration": {
+  "en": {
+   "lead": "At world start, request the southern winter crossing for every eligible visitor of your own dolphin or humpback patrol. The server checks the destination and depth. Residents stay home.",
+   "params": {
+    "species": "Your patrol species ID, with or without the pack prefix.",
+    "route": "south_shelf. Skip this call to keep the species’ migration share."
+   },
+   "none": "False on refusal, including a second request or a spent action budget. True gives no information about nearby families. Reapply on reload."
+  },
+  "es": {
+   "lead": "Al iniciar el mundo, solicita el paso invernal hacia el sur para todos los visitantes aptos de tu patrulla de delfines o yubartas. El servidor comprueba el destino y la profundidad. Los residentes permanecen en su zona.",
+   "params": {
+    "species": "Identificador de tu especie de patrulla, con o sin el prefijo del paquete.",
+    "route": "south_shelf. Omite la llamada para conservar la proporción de migrantes de la especie."
+   },
+   "none": "Devuelve falso si se rechaza la petición, incluso al repetirla o agotar las acciones. Un resultado verdadero no revela si hay familias cerca. Vuelve a solicitarlo al cargar."
+  },
+  "code": [
+   "utmark.events.on(\"world.start\", function()",
+   "    utmark.marine.start_migration(\"escort\", \"south_shelf\")",
+   "end)"
+  ]
+ },
  "marine.set_behavior": {
   "en": {
    "lead": "Set this pack’s preferred surface display for future eligible outings. An accepted preference reveals nothing about nearby animals. The world still checks habitat, traffic, waves and feeding.",

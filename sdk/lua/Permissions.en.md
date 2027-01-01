@@ -29,7 +29,7 @@ S runs with the world, C on each player's machine, B on both.
 | `healing` | Heal players. | `players.heal` S | 0.4.0 |
 | `inventory` | Give, take, wear out and mend what players carry, and cancel extra gathering finds. | `events.cancel` S, `inventory.give` S, `inventory.remove` S, `inventory.wear` S, `inventory.mend` S | 0.1.0 |
 | `map` | Add marks to your map and remove them. | `map.mark` C, `map.remove` C | 0.3.0 |
-| `marine.modify_own` | Choose which surface displays this mod’s own cetaceans may perform. | `marine.set_behavior` S | 1.0.0-rc.10 |
+| `marine.modify_own` | Choose surface displays and request seasonal crossings for this mod’s cetaceans. | `marine.start_migration` S, `marine.set_behavior` S | 1.0.0-rc.10 |
 | `marine.observe` | Read your local marine journal and receive notices of new entries and visible cetacean movements. | `marine.discovered` C | 1.0.0-rc.10 |
 | `messaging` | Exchange messages with the other mods it names. | `mods.publish` S, `mods.channel` S | 0.2.0 |
 | `models` | Check the 3D models it brings. | `models.has` C | 0.3.0 |

@@ -229,6 +229,29 @@ ordinary roll, habitat, route, traffic and wave checks. Feeding and
 manoeuvres already in progress are unaffected. A stopped script loses
 its preference. Reapply on world start, including after reload.
 
+### Request a winter crossing
+
+Use `marine.modify_own` on the server in `world.start`, including on reload.
+[Shelf watch](examples/shelf_watch/README.md) registers `escort` in slot 3.
+The host can also leave the species' usual migration share in place by
+skipping the request.
+
+```lua
+utmark.events.on("world.start", function()
+    utmark.marine.start_migration("escort", "south_shelf")
+end)
+```
+
+Each call costs one action. Only one request per slot can succeed.
+Your own dolphin or humpback variant must already allow visiting groups
+and shelf migration. For a patrol derived from the core humpback, set
+`solitary_worlds_milli` to 0 to keep the unique white whale in its own role.
+The server samples approved requests before the first survey. A true
+result extends the winter route to all eligible visitors. It reveals
+nothing about local animals. The southern cell must be free and the
+passage safe. Residents stay home. Once surveyed, routes stay fixed for
+the session even if the script stops.
+
 ### Surface signs
 
 Client scripts with `marine.observe` can listen for ten more events.
