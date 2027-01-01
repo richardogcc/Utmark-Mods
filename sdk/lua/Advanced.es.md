@@ -78,6 +78,25 @@ if dolphin then
 end
 ```
 
+### Agua bajo el jugador
+
+En el servidor con `terrain` y la API `1.0.0-rc.10`, llama a `utmark.ocean.at(player)`
+desde un evento. Consume una consulta espacial. La columna bajo el jugador
+puede ser mar, lago o río, incluso a bordo. En seco o si el jugador está
+ausente devuelve nil. Suma el desplazamiento con signo de la ola al nivel
+en calma para obtener la altura actual. La corriente se mide en metros por
+segundo con valores positivos hacia el este y el sur. Una sola columna
+no garantiza el paso de una embarcación.
+
+```lua
+utmark.events.on("player.day", function(e)
+    local w = utmark.ocean.at(e.player)
+    if w and w.marine then
+        utmark.log.info(w.body .. " " .. w.depth_m .. " m")
+    end
+end)
+```
+
 ## Herramientas botánicas
 
 Asigna a GAME la ruta al directorio de contenido del juego. Elige flora, flower, berry-bush,

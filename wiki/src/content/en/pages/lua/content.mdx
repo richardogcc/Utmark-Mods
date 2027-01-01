@@ -128,6 +128,24 @@ if dolphin then
 end
 ```
 
+## Water at the player
+
+On the server with `terrain` and API `1.0.0-rc.10`, call <F n="ocean.at" />
+inside a callback. It spends one spatial query. The column under the player
+can be sea, lake or river, even on a boat. Dry ground and missing players
+return nil. Add the signed wave displacement to the still surface for the
+current height. Flow is positive east and south in metres per second.
+A single column cannot certify a route for a hull.
+
+```lua
+utmark.events.on("player.day", function(e)
+    local w = utmark.ocean.at(e.player)
+    if w and w.marine then
+        utmark.log.info(w.body .. " " .. w.depth_m .. " m")
+    end
+end)
+```
+
 ## Field guide and foraging
 
 From Alpha 48 with API 1.0.0-rc.8, use <F n="flora.list" /> for up to 64 ids per page and <F n="flora.get" /> for one species. The next field gives the cursor for the following page and disappears at the end. Guide queries share the content lookup budget.

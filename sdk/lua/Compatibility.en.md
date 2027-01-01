@@ -8,7 +8,7 @@ Write in `lua.json` the oldest API that has all you use. A pack runs on the game
 
 | Lua API | First public game | What it added |
 |---|---|---|
-| 1.0.0-rc.10 | 0.2.0-alpha.54 | Public marine species, body and habitat definitions |
+| 1.0.0-rc.10 | 0.2.0-alpha.54 | Marine definitions and local water samples |
 | 1.0.0-rc.9 | 0.2.0-alpha.49 | Natural regrowth notifications for a server mod’s own species |
 | 1.0.0-rc.8 | 0.2.0-alpha.48 | Plant definitions, habitats, seasons, herbarium discoveries and gathering on request |
 | 1.0.0-rc.7 | 0.2.0-alpha.40 | The interface, the gestures and the radial wheels of the player's own machine: what they are, what changes in them, and asking for a gesture or a wheel as the player does |

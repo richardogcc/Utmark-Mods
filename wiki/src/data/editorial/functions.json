@@ -3555,6 +3555,24 @@
    "end)"
   ]
  },
+ "ocean.at": {
+  "en": {
+   "lead": "Measure the water column at a live player's position. The signed wave displacement is relative to still water. Currents are positive east and south in metres per second.",
+   "none": "Nil on dry land or if the player is absent."
+  },
+  "es": {
+   "lead": "Mide la columna de agua donde está el jugador. El desplazamiento de la ola lleva signo y se mide desde el nivel en calma. La corriente se expresa en metros por segundo hacia el este y el sur.",
+   "none": "Nil en seco o si el jugador está ausente."
+  },
+  "code": [
+   "utmark.events.on(\"player.day\", function(e)",
+   "    local w = utmark.ocean.at(e.player)",
+   "    if w and w.marine then",
+   "        utmark.log.info(w.body .. \" \" .. w.depth_m .. \" m\")",
+   "    end",
+   "end)"
+  ]
+ },
  "marine.species": {
   "en": {
    "lead": "List the species a pack can reference. Continue with the next cursor until it is absent. This list includes definitions even when no family is present.",

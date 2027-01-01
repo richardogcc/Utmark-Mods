@@ -82,8 +82,8 @@
   {
    "api": "1.0.0-rc.10",
    "game": "0.2.0-alpha.54",
-   "en": "Public marine species, body and habitat definitions",
-   "es": "Definiciones públicas de especies marinas, cuerpos y hábitats"
+   "en": "Marine definitions and local water samples",
+   "es": "Definiciones marinas y muestras locales de agua"
   }
  ],
  "platforms": [
@@ -1475,6 +1475,17 @@
    "persists": false,
    "en": "What your script may spend in a tick beside the scripts of this session: instructions, calls, queries (reads of the world around a place), events, actions, writes (to saved data), timers and memory in bytes, with calls_left, queries_left and events_left. It shrinks when many scripts share a session.",
    "es": "Lo que tu script puede gastar en un tick junto a los demás de la sesión: instructions, calls, queries (lecturas del mundo en torno a un lugar), events, actions, writes (en datos guardados), timers y memory en bytes, con calls_left, queries_left y events_left. Se reduce cuando muchos scripts comparten la sesión."
+  },
+  {
+   "name": "ocean.at",
+   "args": "player:integer",
+   "result": "table|nil",
+   "side": "S",
+   "permission": "terrain",
+   "since": "1.0.0-rc.10",
+   "persists": false,
+   "en": "Water at a player's horizontal position. Returns body, marine, depth_m (still), bed_m, still_m, surface_m, signed wave_m and flow_x, flow_z in m/s. Nil on dry land or for an absent player.",
+   "es": "Agua en la posición horizontal del jugador. Devuelve body, marine, depth_m (en calma), bed_m, still_m, surface_m, wave_m con signo y flow_x, flow_z en m/s. Nil en seco o si el jugador no está."
   },
   {
    "name": "marine.species",

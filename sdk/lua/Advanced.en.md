@@ -75,6 +75,24 @@ if dolphin then
 end
 ```
 
+### Water at the player
+
+On the server with `terrain` and API `1.0.0-rc.10`, call `utmark.ocean.at(player)`
+inside a callback. It spends one spatial query. The column under the player
+can be sea, lake or river, even on a boat. Dry ground and missing players
+return nil. Add the signed wave displacement to the still surface for the
+current height. Flow is positive east and south in metres per second.
+A single column cannot certify a route for a hull.
+
+```lua
+utmark.events.on("player.day", function(e)
+    local w = utmark.ocean.at(e.player)
+    if w and w.marine then
+        utmark.log.info(w.body .. " " .. w.depth_m .. " m")
+    end
+end)
+```
+
 ## Botanical tools
 
 Set GAME to your game content directory. Choose flora, flower, berry-bush, fungus or

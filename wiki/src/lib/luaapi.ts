@@ -57,7 +57,7 @@ const ACTIONS = new Set(
 );
 const WRITES = new Set(['storage.set', 'storage.remove', 'storage.patch']);
 const QUERIES = new Set(
-  'world.at world.air weather.at weather.player npcs.nearby settlements.nearby economy.market entities.nearby apparitions.spawn apparitions.spawn_near'.split(' '),
+  'world.at world.air weather.at weather.player ocean.at npcs.nearby settlements.nearby economy.market entities.nearby apparitions.spawn apparitions.spawn_near'.split(' '),
 );
 const TIMERS = new Set(['time.after', 'time.every']);
 const SAYS = new Set(
@@ -203,6 +203,7 @@ export const spaces: Record<string, Both> = {
   fishing: { en: 'Fish and bites', es: 'Peces y picadas' },
   world: { en: 'Land, air and days', es: 'Tierra, aire y días' },
   weather: { en: 'Weather', es: 'Tiempo atmosférico' },
+  ocean: { en: 'Water at the player', es: 'Agua bajo el jugador' },
   marine: { en: 'Marine field guide', es: 'Guía de fauna marina' },
   flora: { en: 'Field guide and foraging', es: 'Guía de campo y recolección' },
   entities: { en: 'Pieces and animals nearby', es: 'Piezas y animales cercanos' },
