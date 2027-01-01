@@ -21,4 +21,8 @@ de cada diez adultos lucen estos pelajes. Las crías conservan el suyo.
 El permiso local de modelos permite cargar los nuevos modelos. Sin él,
 los mismos animales siguen nadando con el aspecto del delfín de hocico
 blanco del juego. La estampa del diario usa esa figura en ambos casos.
+Con el permiso de audio puedes oír un silbido en dos partes bajo el agua.
+Otro delfín puede responder con chasquidos. Si dejas desactivados los
+permisos locales del paquete, oirás las llamadas habituales del juego.
+
 El grupo ocupa la plaza 1. Actívalo por separado del ejemplo Sondeos.

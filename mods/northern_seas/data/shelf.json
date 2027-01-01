@@ -3,7 +3,8 @@
     {
       "id": "northern_seas:dolphin.adult",
       "derive": "core:dolphin.adult",
-      "model": "models/marine_flank.glb"
+      "model": "models/marine_flank.glb",
+      "contact_sound": "sounds/bank_01.wav"
     },
     {
       "id": "northern_seas:grey_seal.adult",

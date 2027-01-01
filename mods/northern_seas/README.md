@@ -19,4 +19,8 @@ adults in ten. Pups keep their birth coat.
 The local models permission lets the game load the new bodies. With it
 off, the same animals keep swimming with the game's white-beaked
 dolphin model. The printed field illustration uses that profile either way.
+With sound permission you may hear a two-part whistle under water.
+A neighbour can answer with clicks. The game keeps its own calls if
+you leave the pack's local permissions off.
+
 The patrol takes slot 1. Enable it separately from the Soundings tutorial.

@@ -7,6 +7,10 @@ and normal map. Both maps are generated, with no imported photographs or
 third-party models. Journal plates, sounds and fallback bodies come from
 the game and keep their own licences.
 
+The contact whistle is an original synthetic effect, also CC0 1.0.
+Two frequency sweeps share the positional call and reply system in
+the game. It uses no field recording.
+
 Field references for the markings and schooling behaviour are the
 [NOAA identification guide](https://media.fisheries.noaa.gov/dam-migration/atgtrt_outreach_guide.pdf)
 and [NOAA Fisheries species account](https://www.fisheries.noaa.gov/species/atlantic-white-sided-dolphin).
