@@ -48,6 +48,12 @@ utmark-mod inspect porridge.utmod
 
 Expect 16 records with all five plants and this dish. Install that package in a fresh test world. At the pot, check the six currants, two mushrooms and two water units. The recipe sets 150 seconds for cooking and 120 seconds before burning. Take both servings and check that they stack with ordinary berry porridge. To design a new food with its own effects, continue with [Food](/en/tutorials/food/).
 
+## Offer a fruit choice
+
+In builds after Alpha 57 the six-currant recipe keeps its own row. In a separate test copy change only the first count from 6 to 4. Package it again and try it in another fresh world. **Change fruit** under **Berry porridge** now includes red currants as a fifth option. Start with six currants and check that two remain.
+
+The first input must have the `berry` tag. Quantities, remaining ingredients in order, outputs, utensil, water requirements and timings must match. Keep a distinct dish ID for each recipe so that the server can remember what went into a saved pot. A batch uses one fruit species.
+
 ## Share the same recipe
 
 For a public version, give the mod its own ID from the start, specify a licence and check the version requirements. A renamed archive keeps the original mod ID. Keep old packages for worlds that use them. Have everyone in a cooperative test use the same build of the mod. Follow [Check and pack](/en/tutorials/check-and-pack/) before distribution.
