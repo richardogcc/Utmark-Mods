@@ -254,3 +254,26 @@ Usa el prefijo `strike_` para los golpes al cazar, `alongside_` para el nado en 
 | `rest_s` | De 0 a 86400 segundos de pausa tras cada intervalo | 0 |
 
 Puede pasar un intervalo entero sin que ocurra el encuentro. Hace falta un banco adecuado o un barco con un rumbo compatible. Volver al mismo sitio no reinicia el reloj. Si la orca ya ha empezado a mover la cola, terminará el golpe. La seguridad de los nadadores tiene prioridad. Los golpes de cola sociales tienen ajustes propios y pueden seguir produciéndose. Toda la tripulación necesita el mismo paquete.
+
+## Una leyenda marina con testigos a bordo
+
+Para el próximo SDK (Lua `1.0.0-rc.10`), parte del código CC0 de `mods/kraken` en Utmark-Mods. Copia la carpeta con el nombre `squid`. Este calamar solo saldrá a la superficie donde haya al menos 18 m de profundidad.
+
+1. En `pack.json`, cambia el identificador a `squid` y la versión a `0.1.1`. Sustituye `kraken` en minúsculas por `squid` en `data/passage.json`, `scripts/main.lua` y las dos traducciones. Incluye el grupo del diario, el filtro del relato y la secuencia aleatoria. Dale nombre, descripción y autor propios en `mod.json`. Conserva `required` en `multiplayer`.
+2. En la aparición, pon `ocean_depth_m` a 18. Mantén `needs_dry` en falso. Con `clear_m` a 16, el servidor comprueba el centro, las esquinas y los puntos medios de los lados de un cuadrado de 32 m. Conserva el modelo animado y el audio para la primera prueba. Si creas tu propio modelo, coloca el origen a nivel del agua, conserva la animación `passage` y usa el prefijo `wash_` en un máximo de seis huesos que rocen la superficie.
+3. En el temporizador, usa `sea.depth_m < 18` para descartar el intento si falta profundidad bajo el barco. El servidor comprueba aparte el lugar elegido para los tentáculos. Conserva los cinco permisos de `lua.json`. Un único temporizador del servidor comprueba por turnos a la tripulación. Tras una aparición deben pasar 336 horas de juego para todos.
+4. Escribe el relato en `squid:tale` y la entrada breve del diario en `squid:note` en ambos idiomas. Sigue un avistamiento desde `apparition.visible` hasta `apparition.expired` con motivo `timeout`. El script ofrece `squid:wake` por turnos a los testigos. El logro oculto escucha `core:story.told` y filtra por ese relato. Si la aparición falla, el diario debe quedar en blanco.
+
+Desde la carpeta superior, asigna a `GAME` la ruta del directorio de contenido del juego y ejecuta estas comprobaciones.
+
+```sh
+utmark-mod validate squid --game "$GAME"
+utmark-mod test squid --game "$GAME"
+utmark-mod package squid squid.utmod
+utmark-mod inspect squid.utmod
+utmark-mod validate squid.utmod --game "$GAME"
+```
+
+Deben aparecer tres registros, un script de servidor activo y un temporizador. La prueba del script solo comprueba el registro. Envía **el mismo archivo** a los dos jugadores y compara la huella de contenido que devuelve `inspect`. Cada jugador revisa los permisos y los recursos multimedia en su equipo.
+
+En un mundo desechable activa **Viaje de prueba** y navega mar adentro. Deja a un jugador en tierra fuera del radio de 110 m. Mantén los tentáculos a la vista durante 26 segundos. Comprueba que solo el testigo recibe el relato y la entrada del diario. Vuelve a abrir el mundo para comprobar la espera. En otro mundo nuevo prueba con los dos a bordo. Por último, intenta entrar con otra revisión del paquete. Resuelve la discrepancia antes de jugar. Mantén desactivado el modo de prueba en el archivo que distribuyas e incluye la licencia, la versión compatible del juego y las instrucciones de instalación.

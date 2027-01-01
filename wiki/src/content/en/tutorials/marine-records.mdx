@@ -249,3 +249,26 @@ Use the prefix `strike_` for a feeding strike, `alongside_` for a parallel cours
 | `rest_s` | 0–86400 quiet seconds after every window | 0 |
 
 A window can pass without an encounter. The animal still needs a suitable school or a boat on a compatible course. Returning to the same place does not restart the clock. A tail already in motion finishes the stroke. Safety takes priority around swimmers. Social tail slaps have their own settings and can still happen. The whole crew needs the same pack.
+
+## Give a sea legend a crew of witnesses
+
+For the next SDK (Lua `1.0.0-rc.10`), start with the CC0 source in `mods/kraken` from Utmark-Mods. Copy that folder to `squid`. This squid will only surface in 18 m of water or more.
+
+1. In `pack.json`, change the ID to `squid` and the version to `0.1.1`. Replace lowercase `kraken` with `squid` throughout `data/passage.json`, `scripts/main.lua` and both translation files. This includes the journal group, story filter and random stream. Give your copy its own name, description and author in `mod.json`. Keep `multiplayer` set to `required`.
+2. In the apparition, set `ocean_depth_m` to 18. Keep `needs_dry` false. With `clear_m` at 16, the host checks the centre, corners and edge midpoints of a 32 m square. Keep the existing animated model and audio for the first run. For your own model, put its origin at water level, keep the `passage` clip and name up to six joints touching the surface with the prefix `wash_`.
+3. Change the early return in the timer to use `sea.depth_m < 18`. This tests the water under the boat. The host checks the separate site it chooses for the arms. Keep the five permissions in `lua.json`. One server timer rotates through the crew. A successful sighting starts a shared wait of 336 world hours.
+4. Write the story in `squid:tale` and the shorter journal entry in `squid:note` in both languages. Trace one sighting from `apparition.visible` through `apparition.expired` with reason `timeout`. The script offers `squid:wake` to those witnesses in turn. The hidden achievement listens for `core:story.told` matching that story. A failed spawn should leave the journal blank.
+
+From the parent folder, set `GAME` to the game's content directory and run these checks.
+
+```sh
+utmark-mod validate squid --game "$GAME"
+utmark-mod test squid --game "$GAME"
+utmark-mod package squid squid.utmod
+utmark-mod inspect squid.utmod
+utmark-mod validate squid.utmod --game "$GAME"
+```
+
+Expect three records, an active server script and one timer. The script test only checks registration. Send the **same archive** to both players and compare the content digest from `inspect`. Each player reviews the permissions and media locally.
+
+In a disposable world, enable **Test voyage** and take the boat offshore. Leave one player ashore beyond the 110 m audience. Keep the arms in view for 26 seconds. Check that only the witness gets the story and journal entry. Reopen the world to check the wait. In another fresh world try with both players aboard. Finally, try joining with a different package revision. Resolve the mismatch before playing. Keep test mode off in the archive you share and include the licence, supported game version and installation instructions.
