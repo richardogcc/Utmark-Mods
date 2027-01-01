@@ -6,6 +6,7 @@ import { secret } from './secrets.ts';
 export const uses = {
   food: { en: 'Food in Utmark', es: 'Alimento en Utmark' },
   harmful: { en: 'Harmful if eaten in Utmark', es: 'Perjudicial al comerlo en Utmark' },
+  sell: { en: 'Can sell for silver', es: 'Se puede vender por plata' },
   dish: { en: 'Used in cooking', es: 'Para cocinar' },
   garden: { en: 'For the garden', es: 'Para el huerto' },
   dressing: { en: 'For dressings', es: 'Para vendajes' },
@@ -15,6 +16,10 @@ type Use = keyof typeof uses;
 function usesOf(item: Entry) {
   const links = new Map<Use, Entry[]>();
   if (secret(item)) return links;
+  // A ware can be offered for sale even when there is no seasonal errand.
+  if (usedBy(item, 'core:ware', 'item').some(({ from }) => !secret(from))) {
+    links.set('sell', usedBy(item, 'core:region', 'prized').map(({ from }) => from).filter((region) => !secret(region)));
+  }
   const food = usedBy(item, 'core:food', 'item').find(({ from }) => !secret(from))?.from;
   if (food) {
     const effect = find('core:effect', food.rec.effect);

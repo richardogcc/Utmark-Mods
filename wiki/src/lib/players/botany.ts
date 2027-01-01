@@ -21,6 +21,12 @@ export function plantGoods(plant: Entry) {
 }
 
 export const byHand = (e: Entry) => handPicked(e.rec);
+/** Hired hands rank the crop after matching a chest. Zero reserves it for players. */
+export function foragePriority(e: Entry) {
+  if (e.kind !== 'core:flora' || !byHand(e) || secret(e) || !Array.isArray(e.rec.yields) || !e.rec.yields.length) return;
+  return Number(e.rec.hand_priority ?? 1);
+}
+
 export function plantUses(e: Entry) {
   return e.kind === 'core:flora' && byHand(e) ? harvestUses(e, plantGoods(e).map(({ item }) => item)) : [];
 }
@@ -69,8 +75,10 @@ export function plantCalendar(lang: Lang, e: Entry) {
 
 /** One token per season and activity. A combined filter must match the same season. */
 export function activityTags(e: Entry): string {
+  const hired = (foragePriority(e) ?? 0) > 0;
   return plantYear(e).flatMap(({ season, present, crop, bloom, ripe, colour }) =>
-    [present && 'present', crop.length > 0 && 'gather', bloom && 'bloom', ripe && 'ripe', colour && 'colour-' + colour,
+    [present && 'present', crop.length > 0 && 'gather', hired && crop.length > 0 && 'forage',
+      bloom && 'bloom', ripe && 'ripe', colour && 'colour-' + colour,
       ...new Set(harvestUses(e, crop.map(({ item }) => item)).flatMap(({ links }) => [...links.keys()]))]
       .filter(Boolean).map((activity) => season.slug + '/' + activity),
   ).join(' ');

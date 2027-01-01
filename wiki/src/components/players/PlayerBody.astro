@@ -4,7 +4,7 @@ import { type Entry, type Lang, find } from '../../lib/data.ts';
 import { chapterName } from '../../lib/nav.ts';
 import { making, parts, titleOf } from '../../lib/players/body.ts';
 import { browseLinks, uses } from '../../lib/players/harvest.ts';
-import { habitat, habitatName, regionFinds, plantGoods, plantUses } from '../../lib/players/botany.ts';
+import { foragePriority, habitat, habitatName, regionFinds, plantGoods, plantUses } from '../../lib/players/botany.ts';
 import { better, beasts, hones, makersOf, mending, seasons, ways, whence } from '../../lib/players/kin.ts';
 import { ledger, livestockOf, sheets } from '../../lib/players/ledger.ts';
 import { notes } from '../../lib/players/notes.ts';
@@ -41,6 +41,7 @@ const materials = [...new Set(how.from.flatMap((m) => amounts(m.rec.inputs).conc
 const later = (e.rec.season_yields as { count: number; item: string; season: string }[] | undefined) ?? [];
 const site = habitat(e);
 const harvest = plantUses(e);
+const forage = foragePriority(e);
 const plants = regionFinds(e);
 const live = beasts(e);
 const swaps = e.kind === 'core:profession' ? goods(e.rec.goods) : [];
@@ -107,16 +108,27 @@ const bait = kept ? (kept.rec.feed as string[]).flatMap((id) => find('core:item'
               ? plantGoods(e).map(({ item }) => <li><Ref lang={lang} e={item} /></li>)
               : goods(e.rec.yields).map((a) => <li><Ref lang={lang} e={a.i} count={a.count} /></li>)}
           </ul>
+          {forage !== undefined && <p>{forage === 0
+            ? p('Hired hands leave this plant for you to gather.', 'Los trabajadores te dejan esta planta para que la recojas tú.')
+            : p('Hired hands can gather this crop in season. Leave room in a chest that takes the whole harvest.',
+              'Los trabajadores pueden recoger esta cosecha en temporada. Deja espacio en un cofre que admita toda la cosecha.')}
+            {forage > 1 && p(' They favour it over ordinary crops for the same storage.', ' La prefieren a las cosechas comunes que van al mismo almacén.')}
+          </p>}
           {harvest.length > 0 && <>
             <h3>{p('Using the harvest in Utmark', 'Usos de la cosecha en Utmark')}</h3>
             <dl class="ledger">{harvest.map(({ item, bonus, links }) => <div>
               <dt><Ref lang={lang} e={item} plain />{bonus && <small> · {p('chance find', 'ocasional')}</small>}</dt>
               <dd>{[...links].map(([key, records]) => <div>
                 {uses[key][lang]}
+                {key === 'sell' && records.length > 0 && p(' · Prized in', ' · Se valora especialmente en')}
                 {records.map((record) => <> · <Ref lang={lang} e={record} plain /></>)}
               </div>)}</dd>
             </div>)}</dl>
           </>}
+          {harvest.some(({ links }) => links.has('sell')) && <p class="soft">
+            <a href={page(lang, 'players/settlements')}>{p('Check the settlement market', 'Consulta el mercado del asentamiento')}</a>{p(' for current demand and silver. Stored goods can sell outside the harvest season.',
+              ' para ver la demanda y la plata disponible. Puedes vender las reservas fuera de la temporada de recolección.')}
+          </p>}
           {later.map((y) => { const i = find('core:item', y.item); const s = find('core:season', y.season); return i && s && <p class="soft"><Ref lang={lang} e={s} plain />: <Ref lang={lang} e={i} count={y.count} plain /> {p('more', 'más')}.</p>; })}
           {e.rec.butcher_tag === 'knife' && <p class="soft">{p('It takes a knife in the bag to butcher it.', 'Para despiezarlo hace falta llevar un cuchillo en la bolsa.')}</p>}
         </>

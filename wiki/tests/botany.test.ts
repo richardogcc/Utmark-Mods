@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import { LANGS, capture, entries, find, valueText } from '../src/lib/data.ts';
 import { browseLinks } from '../src/lib/players/harvest.ts';
-import { activityTags, categories, fieldPicture, plantPictures, habitat, habitatKeys, habitatName, regionFinds, siteTags, suggestedRegions, plantCalendar, plantGoods, plantUses, plantYear } from '../src/lib/players/botany.ts';
+import { activityTags, categories, foragePriority, fieldPicture, plantPictures, habitat, habitatKeys, habitatName, regionFinds, siteTags, suggestedRegions, plantCalendar, plantGoods, plantUses, plantYear } from '../src/lib/players/botany.ts';
 import { seasons } from '../src/lib/players/kin.ts';
 
 const plant = (id: string) => find('core:flora', 'core:' + id)!;
@@ -103,6 +103,29 @@ test('both ages link back to the plants they can browse, independently of feed i
   }
   assert.deepEqual(browseLinks(plant('bilberry')), []);
   assert.deepEqual(browseLinks(find('core:item', 'core:barley')!), []);
+});
+
+test('hired hands need a crop in season and a positive priority', () => {
+  for (const id of ['fly_agaric', 'ember_cap']) {
+    assert.equal(foragePriority(plant(id)), 0);
+    assert.match(activityTags(plant(id)), /\/gather/);
+    assert.doesNotMatch(activityTags(plant(id)), /\/forage/);
+  }
+  assert.equal(foragePriority(plant('pine')), undefined);
+  assert.equal(foragePriority(plant('bolete')), 2);
+  assert.equal(foragePriority(plant('wild_strawberry')), 1);
+  assert.match(activityTags(plant('wild_strawberry')), /sumar\/forage/);
+  assert.doesNotMatch(activityTags(plant('wild_strawberry')), /vetr\/forage/);
+});
+
+test('silver follows the ware for the harvested item, with a separate regional preference', () => {
+  const berry = plant('wild_strawberry');
+  assert.match(activityTags(berry), /sumar\/sell/);
+  assert.doesNotMatch(activityTags(berry), /haust\/sell|vetr\/sell|var\/sell/);
+  const links = plantUses(berry).find(({ bonus }) => !bonus)!.links;
+  assert.deepEqual(links.get('sell')?.map((e) => e.rec.id), ['core:region.archipelago_coast']);
+  assert.doesNotMatch(activityTags(plant('fly_agaric')), /\/sell/);
+  assert.equal(plantUses(berry).find(({ bonus }) => bonus)?.links.has('sell'), false);
 });
 
 test('field photographs have public species, two sizes and captions in both languages', () => {

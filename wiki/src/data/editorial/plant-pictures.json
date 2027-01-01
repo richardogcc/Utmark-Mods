@@ -9,6 +9,11 @@
     "en": "Pale blue flowers with five petals on thin branching stems.",
     "es": "Flores azul claro de cinco pétalos sobre tallos finos y ramificados."
   },
+  "core:wild_strawberry": {
+    "day": 9,
+    "en": "Small red berries sit among low clusters of green leaves beside a daisy. The leaves stay when you pick the berries.",
+    "es": "Las fresas asoman entre las hojas a ras de suelo, junto a una margarita. Las hojas se quedan al recoger los frutos."
+  },
   "core:thrift": {
     "day": 9,
     "en": "A cluster of round pink flower heads rises above the blades of grass.",
