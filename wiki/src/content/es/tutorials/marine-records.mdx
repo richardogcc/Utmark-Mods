@@ -89,6 +89,44 @@ y derecha. Si la cola sale del espacio de nado, revisa el pivote, las unidades
 y los pesos. Los bytes estiman el tamaño de los datos descodificados. Queda
 revisar el movimiento entre muestras y en el juego. La orden no instala nada.
 
+## Dale un aspecto propio a la pareja de delfines
+
+Guarda el modelo en `soundings/models/marine_pair.glb`. En el nivel superior
+de `data/patrol.json`, añade una lista `core:marine_body` con este registro.
+
+```json
+{
+  "id": "soundings:dolphin.adult",
+  "derive": "core:dolphin.adult",
+  "model": "models/marine_pair.glb"
+}
+```
+
+En `soundings:pair` añade `"adult_body": "soundings:dolphin.adult"`.
+Conserva el sufijo del cuerpo de Core y sus cuatro dimensiones. Solo cambia
+el aspecto de tu pareja. Cada cetáceo sigue la ruta y el ritmo de nado
+de su especie de referencia.
+
+Crea `scripts/main.lua` con una línea de comentario, por ejemplo
+`-- Delfines de lomo plateado`. Guarda este manifiesto en `lua.json`.
+
+```json
+{
+  "api": "1.0.0-rc.9",
+  "scope": "shared",
+  "revision": 1,
+  "entries": ["scripts/main.lua"],
+  "permissions": ["models"]
+}
+```
+
+Usa el prefijo `marine_`, minúsculas, dígitos y guiones bajos. Con estos
+permisos caben cuatro archivos de modelos y sonidos en total, de hasta 2 MiB
+cada uno. Ejecuta `utmark-mod marine validate soundings` y vuelve a empaquetar.
+Revisa los permisos y el hash del nuevo archivo. Sin aprobación local se ve
+el delfín de Core. Todos los jugadores necesitan el paquete para compartir
+la población. Pruébalo en un mundo temporal.
+
 ## Saltos de primavera en la Alpha 53
 
 Para cambiar el comportamiento de un animal que ya puedes ver en el juego, prueba [Saltos de primavera](https://github.com/richardogcc/Utmark-Mods/tree/main/examples/spring_breaches). Copia la carpeta completa con los dos manifiestos. Este paquete cambia el hábitat que usan las yubartas del juego.

@@ -88,6 +88,43 @@ If the flukes leave the swimming space, check the pivot, units and weights.
 The byte count estimates decoded data. Playback in the game and inspection
 between samples are still necessary. This command installs nothing.
 
+## Give your dolphin pair a distinctive coat
+
+Save your model as `soundings/models/marine_pair.glb`. At the top level
+of `data/patrol.json`, add a `core:marine_body` array with this record.
+
+```json
+{
+  "id": "soundings:dolphin.adult",
+  "derive": "core:dolphin.adult",
+  "model": "models/marine_pair.glb"
+}
+```
+
+Add `"adult_body": "soundings:dolphin.adult"` to `soundings:pair`.
+Keep the Core body suffix and all four dimensions. Only your pair changes
+appearance. Each cetacean keeps its parent species' route and stroke timing.
+
+Create `scripts/main.lua` with a comment such as `-- Silver saddle dolphins`.
+Save this manifest in `lua.json`.
+
+```json
+{
+  "api": "1.0.0-rc.9",
+  "scope": "shared",
+  "revision": 1,
+  "entries": ["scripts/main.lua"],
+  "permissions": ["models"]
+}
+```
+
+Use the prefix `marine_`, lower case letters, digits and underscores.
+These permissions allow four models and sounds in total, up to 2 MiB each.
+Run `utmark-mod marine validate soundings` and package the folder again.
+Review the permissions and the new archive hash. Without local approval
+you see the Core dolphin. Everyone needs the pack to share the population.
+Try it in a temporary world.
+
 ## Spring breaches in Alpha 53
 
 To change an animal you can already see, try [Spring breaches](https://github.com/richardogcc/Utmark-Mods/tree/main/examples/spring_breaches). Copy the whole folder, including both manifests. This pack changes the habitat used by the game's humpbacks.
