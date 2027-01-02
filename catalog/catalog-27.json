@@ -1,8 +1,8 @@
 {
    "schema": 3,
-   "serial": 24,
-   "made": "2027-01-01",
-   "expires": "2027-04-01",
+   "serial": 27,
+   "made": "2027-01-02",
+   "expires": "2027-04-02",
    "mods": [
       {
          "id": "clear_ui",
@@ -801,6 +801,110 @@
          ]
       },
       {
+         "id": "kraken",
+         "official": true,
+         "featured": false,
+         "source": "mods/kraken",
+         "contributors": [],
+         "about": {
+            "en": {
+               "path": "mods/kraken/README.md",
+               "sha256": "150397aeeacfa90a71ccd63ffbbe168d2e97b496cb27b7f37388a065fe1efb80",
+               "size": 1939
+            },
+            "es": {
+               "path": "mods/kraken/README.es.md",
+               "sha256": "4537894301b56f26de50d618bba77a93239de4b89613818dbdcd0ae0cff733b2",
+               "size": 2128
+            }
+         },
+         "icon": {
+            "path": "mods/kraken/media/icon.png",
+            "sha256": "60ef2efc5b73f3df468595db0e3b651ffd08d0d0f150cf0b45eab2fcc2e255d8",
+            "size": 19224
+         },
+         "cover": {
+            "path": "mods/kraken/media/cover.jpg",
+            "sha256": "5ecd53e4d9e05ca9382aa8ba42204f9688b67b361bd5d1b2ea65d5b5f97dc1f1",
+            "size": 71680
+         },
+         "gallery": [
+            {
+               "path": "mods/kraken/media/arms.jpg",
+               "sha256": "cb300765cd271ed73d3156aedba557f5d3b9912f1615b15a5595d8be3b2388bd",
+               "size": 67328
+            }
+         ],
+         "releases": [
+            {
+               "version": "1.0.0",
+               "date": "2027-01-01",
+               "channel": "stable",
+               "withdrawn": "",
+               "withdrawn_es": "",
+               "revoked": false,
+               "file": "kraken.utmod",
+               "size": 582322,
+               "sha256": "04f4e582e7f6f978982c7f77455b768d1120edd93830990d4913737d5cbab457",
+               "content": "e44f153f6e2fe3a910b425e1057b6109d2fe22d40c28398a63bb0dc2a8a6e1e7",
+               "unpacked": 920557,
+               "script": {
+                  "scope": "server",
+                  "api": "1.0.0-rc.10",
+                  "first_game": "0.2.0-alpha.54",
+                  "permissions": [
+                     "apparitions",
+                     "players",
+                     "terrain",
+                     "ui",
+                     "weather"
+                  ],
+                  "memory": 4639021,
+                  "triangles": 12160
+               },
+               "pack": {"id":"kraken","version":"1.0.0","api":1,"affects":["simulation","presentation"],"dependencies":{"core":"^0.1.0"},"after":[],"before":[],"conflicts":[],"overrides":[]},
+               "mod": {
+   "format": 1,
+   "name": {
+      "en": "The Kraken",
+      "es": "El Kraken"
+   },
+   "summary": {},
+   "description": {
+      "en": "Far offshore in a squall, five arms rise from the same dark patch of water. The crew lives to tell the tale.",
+      "es": "En plena borrasca, lejos de la costa, cinco brazos surgen de una misma mancha de agua negra. La tripulación vive para contarlo."
+   },
+   "features": {},
+   "author": "Utmark",
+   "category": "creatures",
+   "tags": [
+      "apparition",
+      "legends",
+      "marine_fauna"
+   ],
+   "gameVersion": ">=0.2.0",
+   "multiplayer": "required",
+   "optional": {},
+   "permissions": [],
+   "license": "CC0-1.0",
+   "links": {},
+   "icon": "media/icon.png",
+   "cover": "media/cover.jpg",
+   "gallery": [
+      "media/arms.jpg"
+   ],
+   "changes": []
+}
+,
+               "reach": "gameplay",
+               "holds": [
+                  "records",
+                  "script"
+               ]
+            }
+         ]
+      },
+      {
          "id": "minimal_ui",
          "official": true,
          "featured": false,
@@ -989,6 +1093,122 @@
                "holds": [
                   "theme",
                   "hud"
+               ]
+            }
+         ]
+      },
+      {
+         "id": "mythic_skies",
+         "official": true,
+         "featured": false,
+         "source": "mods/mythic_skies",
+         "contributors": [],
+         "about": {
+            "en": {
+               "path": "mods/mythic_skies/README.md",
+               "sha256": "5e8ab4517befcf0975250daf7ddfeca39194ce26e4ff1bb6b3a22600178663cf",
+               "size": 875
+            },
+            "es": {
+               "path": "mods/mythic_skies/README.es.md",
+               "sha256": "790017130f17c27be3d061b1e801c3769f9a4f4b8398e725924d1dc1c954a7e7",
+               "size": 887
+            }
+         },
+         "icon": {
+            "path": "",
+            "sha256": "",
+            "size": 0
+         },
+         "cover": {
+            "path": "mods/mythic_skies/media/cover.jpg",
+            "sha256": "05cfd07348105be4c724db1d7d74001b111c0350d771056269f8a5e4df05e94e",
+            "size": 319052
+         },
+         "gallery": [
+            {
+               "path": "mods/mythic_skies/media/cover.jpg",
+               "sha256": "05cfd07348105be4c724db1d7d74001b111c0350d771056269f8a5e4df05e94e",
+               "size": 319052
+            },
+            {
+               "path": "mods/mythic_skies/media/moon.jpg",
+               "sha256": "bca2f300473f9a20268831a84bcb8890f4ca42210e932e89ac967a5fa05dd09d",
+               "size": 345513
+            },
+            {
+               "path": "mods/mythic_skies/media/quarter.jpg",
+               "sha256": "30e7758b01bb9df33598cb3c5cfd66daaf5304c0befa918d98ec332b772b0951",
+               "size": 144217
+            },
+            {
+               "path": "mods/mythic_skies/media/sun.jpg",
+               "sha256": "46ef72332935b7da65860b7e82a7d961d0a4450ca5dffd90b5142adfab73e081",
+               "size": 369023
+            }
+         ],
+         "releases": [
+            {
+               "version": "1.0.0",
+               "date": "2027-01-01",
+               "channel": "stable",
+               "withdrawn": "",
+               "withdrawn_es": "",
+               "revoked": false,
+               "file": "mythic_skies.utmod",
+               "size": 1178267,
+               "sha256": "d3d1dbb274d2688c8dea5ef1b8f787033cff89152b1c23f1e29afc2b4a95db3c",
+               "content": "6e3ae4137f94a4a56d42f2148a34fbb331d17044e90f93e244de41de3d6896dc",
+               "unpacked": 1188424,
+               "script": {
+                  "scope": "",
+                  "api": "",
+                  "first_game": "0.2.0-alpha.61",
+                  "permissions": [],
+                  "memory": 0,
+                  "triangles": 0
+               },
+               "pack": {"id":"mythic_skies","version":"1.0.0","api":1,"affects":["presentation"],"dependencies":{"core":"^0.1.0"},"after":[],"before":[],"conflicts":[],"overrides":[]},
+               "mod": {
+   "format": 1,
+   "name": {
+      "en": "Mythic Skies",
+      "es": "Cielos míticos"
+   },
+   "summary": {},
+   "description": {
+      "en": "Watch a giant moon rise above the fjord. The sun appears three times larger and the moon ten times larger. The world keeps its ordinary light and time.",
+      "es": "Observa cómo asoma una luna enorme sobre el fiordo. El Sol se ve tres veces más grande y la Luna diez. El mundo conserva su luz y su horario habituales."
+   },
+   "features": {},
+   "author": "Utmark",
+   "category": "visuals",
+   "tags": [
+      "sky",
+      "moon",
+      "sun",
+      "fantasy"
+   ],
+   "gameVersion": ">=0.2.0",
+   "multiplayer": "optional",
+   "optional": {},
+   "permissions": [],
+   "license": "CC0-1.0",
+   "links": {},
+   "icon": "",
+   "cover": "media/cover.jpg",
+   "gallery": [
+      "media/cover.jpg",
+      "media/moon.jpg",
+      "media/quarter.jpg",
+      "media/sun.jpg"
+   ],
+   "changes": []
+}
+,
+               "reach": "local",
+               "holds": [
+                  "sky"
                ]
             }
          ]
@@ -1684,6 +1904,122 @@
                "reach": "local",
                "holds": [
                   "wheels"
+               ]
+            }
+         ]
+      },
+      {
+         "id": "realistic_astronomy",
+         "official": true,
+         "featured": false,
+         "source": "mods/realistic_astronomy",
+         "contributors": [],
+         "about": {
+            "en": {
+               "path": "mods/realistic_astronomy/README.md",
+               "sha256": "c734b66c635b9ea54e12bbb9522994946b32e95885068748d4a3a76b2f73678f",
+               "size": 1556
+            },
+            "es": {
+               "path": "mods/realistic_astronomy/README.es.md",
+               "sha256": "f13f84ccc6a0c4e0d4b3e8feb430fe21611b88de81b3268b910e0bafdc148e7b",
+               "size": 1696
+            }
+         },
+         "icon": {
+            "path": "",
+            "sha256": "",
+            "size": 0
+         },
+         "cover": {
+            "path": "mods/realistic_astronomy/media/cover.jpg",
+            "sha256": "b9503582828723838006194bf5baf9ae00f3e3fbf06ddecf543c9213a7aba258",
+            "size": 182916
+         },
+         "gallery": [
+            {
+               "path": "mods/realistic_astronomy/media/cover.jpg",
+               "sha256": "b9503582828723838006194bf5baf9ae00f3e3fbf06ddecf543c9213a7aba258",
+               "size": 182916
+            },
+            {
+               "path": "mods/realistic_astronomy/media/band.jpg",
+               "sha256": "870e46256d6f1ed04121b7ebe5e3d9a08a87c080c95cfb3a8e950521d440e11a",
+               "size": 139479
+            },
+            {
+               "path": "mods/realistic_astronomy/media/north.jpg",
+               "sha256": "9c824b9d51f11113452e16ea7fb33c021ff94c42ea7455dc7b09e6c46b5215ec",
+               "size": 145527
+            },
+            {
+               "path": "mods/realistic_astronomy/media/cassiopeia.jpg",
+               "sha256": "24aefdb03d81d87e28e66e491491acb3e82560bb2abe5891e4d37fd0bd388a64",
+               "size": 107619
+            }
+         ],
+         "releases": [
+            {
+               "version": "1.0.0",
+               "date": "2027-01-02",
+               "channel": "stable",
+               "withdrawn": "",
+               "withdrawn_es": "",
+               "revoked": false,
+               "file": "realistic_astronomy.utmod",
+               "size": 578738,
+               "sha256": "2685409d407332f28d7361ad923cb885c8998a6b2f07fd735498763c5faeb4e6",
+               "content": "cdc503858edbf971847d13fbdff70a7de79212deca250831ef5c2c09f07ea080",
+               "unpacked": 593744,
+               "script": {
+                  "scope": "",
+                  "api": "",
+                  "first_game": "0.2.0-alpha.61",
+                  "permissions": [],
+                  "memory": 0,
+                  "triangles": 0
+               },
+               "pack": {"id":"realistic_astronomy","version":"1.0.0","api":1,"affects":["presentation"],"dependencies":{"core":"^0.1.0"},"after":[],"before":[],"conflicts":[],"overrides":[]},
+               "mod": {
+   "format": 1,
+   "name": {
+      "en": "Realistic Astronomy",
+      "es": "Astronomía realista"
+   },
+   "summary": {},
+   "description": {
+      "en": "Look for a narrow dust lane among the stars. The Sun and Moon each span about half a degree. Light and time in your world stay the same.",
+      "es": "Busca una franja de polvo entre las estrellas. El Sol y la Luna ocupan cerca de medio grado cada uno. La luz y la hora de tu mundo siguen igual."
+   },
+   "features": {},
+   "author": "Utmark",
+   "category": "visuals",
+   "tags": [
+      "sky",
+      "moon",
+      "sun",
+      "stars"
+   ],
+   "gameVersion": ">=0.2.0",
+   "multiplayer": "optional",
+   "optional": {},
+   "permissions": [],
+   "license": "CC0-1.0",
+   "links": {},
+   "icon": "",
+   "cover": "media/cover.jpg",
+   "gallery": [
+      "media/cover.jpg",
+      "media/band.jpg",
+      "media/north.jpg",
+      "media/cassiopeia.jpg"
+   ],
+   "changes": []
+}
+,
+               "reach": "local",
+               "holds": [
+                  "sky"
                ]
             }
          ]
