@@ -22,7 +22,7 @@ export const schema: Rule = JSON.parse(readFileSync('../sdk/lua/schemas/sky.sche
 const layers: Record<string, number> = {
   root: 61, sun: 61, moon: 61, red_moon: 61, stars: 63, milky_way: 63, constellations: 63,
   aurora: 63, aurora_seasons: 63, solar_eclipse: 64, lunar_eclipse: 64, comet: 64, omens: 64,
-  bodies: 65, profiles: 66,
+  bodies: 65, profiles: 66, sources: 67, texture_sources: 67, atmosphere: 67, atmosphere_layers: 67,
 };
 
 function since(group: string, key: string) {
@@ -50,7 +50,11 @@ export function groups(lang: Lang) {
   return ['root', ...names].map(id => {
     const rule = id === 'root' ? { properties: root } : top[id]!;
     const object = rule.items || rule.additionalProperties || rule;
-    const rows = Object.entries(object.properties!).map(([key, r]) => {
+    const fields = Object.entries(object.properties!);
+    if (id === 'atmosphere_layers') {
+      for (const [k,v] of Object.entries(object.properties!.when!.properties!)) fields.push(['when.' + k, v]);
+    }
+    const rows = fields.map(([key, r]) => {
       const field = id === 'profiles' ? ['—', 'Numeric overrides for this layer', 'Cambios numéricos de esta capa'] as const
         : meaning(id, key);
       return { key, shape: shape(r, lang), initial: field[0], note: field[lang === 'es' ? 2 : 1], since: since(id, key) };
@@ -70,6 +74,10 @@ const examples: Record<string, Fields> = {
   aurora: { body_hue_deg: 160, intensity: 1.2 }, aurora_seasons: { 'core:season.vetr': { curtains: 3 } },
   solar_eclipse: eclipse, lunar_eclipse: { ...eclipse, peak_hour: 22 },
   comet: { peak_day: 20, nights: 3 }, omens: { shower_chance: .25, meteor_tail: 1.5 },
+  sources: { sun: 'core:original', aurora: 'core:original' },
+  texture_sources: { moon: 'core:original' },
+  atmosphere: { minute: 1080, horizon_r: 1.4, horizon_b: .6, haze_mix: .5 },
+  atmosphere_layers: { when: { weather: 'fog', biome: 'ocean' }, keys: [{ minute: 300, fog_r: .75, fog_b: 1.2 }] },
   bodies: ice, profiles: { 'my_sky:dusk': { sun: { tint_b: .7 } } },
 };
 export function sample(group: string): string {
@@ -83,6 +91,7 @@ export const complete = print({
   ...original(), moon: { size_multiplier: 10, relief: 1.25 }, sun: examples.sun!,
   stars: examples.stars!, milky_way: examples.milky_way!, aurora: examples.aurora!,
   solar_eclipse: eclipse, omens: examples.omens!,
+  atmosphere: [{ minute: 720 }, examples.atmosphere!, { minute: 1260 }],
   constellations: [{ ...star, lines: [[0, 1]] }],
   bodies: [{ ...ice, radius_deg: 2 }, { id: 'my_sky:amber', name: { en: 'Amber', es: 'Ámbar' },
     type: 'ringed', radius_deg: 6, right_ascension_deg: 355, declination_deg: 22,

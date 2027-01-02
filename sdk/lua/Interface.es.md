@@ -77,6 +77,49 @@ No está en esta versión: registrar partes del HUD o paneles desde un script, c
 una parte, animarla, y los eventos `ui.profile_changed` y `ui.component_changed`. Los paneles de un script son
 `ui.panel`, `ui.table` e `ui.indicator`, como antes.
 
+## Comparte un perfil del editor
+
+En la Alpha 67 pulsa **Copiar** en el editor de cielo. Guarda ese único
+perfil en `fjord.json` en UTF-8. Evita seleccionar el archivo de ajustes
+de usuario. La herramienta exporta un mod visual sin el nombre del perfil,
+preferencias personales, imágenes ni Lua. El nombre del archivo nuevo
+indica el identificador del paquete en minúsculas.
+
+```sh
+utmark-mod sky export fjord.json --out shared_fjord.utmod --beside mythic_skies.utmod
+utmark-mod sky validate shared_fjord.utmod --beside mythic_skies.utmod
+```
+
+En un perfil con nombre, el selector Cielo nocturno permite modificar
+los valores numéricos de `aurora`, `stars` y `milky_way`. Un tono de
+cortina de 215° sustituye el color estacional sin cambiar la corona,
+el borde ni la actividad. Restablece ese campo para recuperar el color
+de cada estación. La hora, el tiempo y la actividad forzada de la vista
+previa se quedan en el editor.
+
+El ejemplo usa Cielos míticos. Repite `--beside` por cada cielo necesario
+u omítelo si el tema es independiente. La selección automática toma el
+último tema indicado. Activa las versiones exactas que indica el exportador
+antes del nuevo mod. El destinatario puede usar la selección automática.
+
+En `ui/sky.json`, `extends` elige el tema general. En `sources` puedes
+indicar un tema distinto para cada uno de los campos `sun`, `moon` y
+`red_moon`. Por ejemplo, `"sources":{"moon":"mythic_skies:celestial"}`
+toma esa Luna y le aplica los ajustes de tu tema. `texture_sources` usa
+las mismas claves para elegir solo la superficie. Usa `core:original`
+para recuperar la superficie procedural. No declares una textura y su
+origen a la vez. Cada ruta admite hasta ocho capas. Comprueba los temas
+y las imágenes con el lector del juego.
+
+Solo `sources` admite además `stars`, `milky_way`, `aurora`, `atmosphere`,
+`constellations`, `bodies`, `comet`, `solar_eclipse`, `lunar_eclipse`
+y `omens`. Elige Capa y Tema de capa en un perfil con nombre. El tema
+elegido sustituye ese grupo antes de aplicar tus ajustes. La aurora incluye
+los colores de cada estación y la atmósfera conserva las condiciones
+meteorológicas y los eventos. Usa `core:original` para recuperar un grupo.
+Por ejemplo, combina `"stars":"realistic_astronomy:northern_sky"` y
+`"aurora":"nine_realms:bridge"` en `sources` con ambos mods activos.
+
 ## Consultar el cielo
 
 Usa un script de cliente con `1.0.0-rc.11` y el permiso `sky.read`.

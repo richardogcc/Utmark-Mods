@@ -15,6 +15,98 @@
       "extends": {
          "type": "string"
       },
+      "sources": {
+         "type": "object",
+         "additionalProperties": false,
+         "properties": {
+            "sun": {
+               "type": "string",
+               "maxLength": 256,
+               "pattern": "^[a-z0-9_]{1,64}:[a-z0-9_.-]+$"
+            },
+            "moon": {
+               "type": "string",
+               "maxLength": 256,
+               "pattern": "^[a-z0-9_]{1,64}:[a-z0-9_.-]+$"
+            },
+            "red_moon": {
+               "type": "string",
+               "maxLength": 256,
+               "pattern": "^[a-z0-9_]{1,64}:[a-z0-9_.-]+$"
+            },
+            "stars": {
+               "type": "string",
+               "maxLength": 256,
+               "pattern": "^[a-z0-9_]{1,64}:[a-z0-9_.-]+$"
+            },
+            "milky_way": {
+               "type": "string",
+               "maxLength": 256,
+               "pattern": "^[a-z0-9_]{1,64}:[a-z0-9_.-]+$"
+            },
+            "aurora": {
+               "type": "string",
+               "maxLength": 256,
+               "pattern": "^[a-z0-9_]{1,64}:[a-z0-9_.-]+$"
+            },
+            "atmosphere": {
+               "type": "string",
+               "maxLength": 256,
+               "pattern": "^[a-z0-9_]{1,64}:[a-z0-9_.-]+$"
+            },
+            "constellations": {
+               "type": "string",
+               "maxLength": 256,
+               "pattern": "^[a-z0-9_]{1,64}:[a-z0-9_.-]+$"
+            },
+            "bodies": {
+               "type": "string",
+               "maxLength": 256,
+               "pattern": "^[a-z0-9_]{1,64}:[a-z0-9_.-]+$"
+            },
+            "comet": {
+               "type": "string",
+               "maxLength": 256,
+               "pattern": "^[a-z0-9_]{1,64}:[a-z0-9_.-]+$"
+            },
+            "solar_eclipse": {
+               "type": "string",
+               "maxLength": 256,
+               "pattern": "^[a-z0-9_]{1,64}:[a-z0-9_.-]+$"
+            },
+            "lunar_eclipse": {
+               "type": "string",
+               "maxLength": 256,
+               "pattern": "^[a-z0-9_]{1,64}:[a-z0-9_.-]+$"
+            },
+            "omens": {
+               "type": "string",
+               "maxLength": 256,
+               "pattern": "^[a-z0-9_]{1,64}:[a-z0-9_.-]+$"
+            }
+         }
+      },
+      "texture_sources": {
+         "type": "object",
+         "additionalProperties": false,
+         "properties": {
+            "sun": {
+               "type": "string",
+               "maxLength": 256,
+               "pattern": "^[a-z0-9_]{1,64}:[a-z0-9_.-]+$"
+            },
+            "moon": {
+               "type": "string",
+               "maxLength": 256,
+               "pattern": "^[a-z0-9_]{1,64}:[a-z0-9_.-]+$"
+            },
+            "red_moon": {
+               "type": "string",
+               "maxLength": 256,
+               "pattern": "^[a-z0-9_]{1,64}:[a-z0-9_.-]+$"
+            }
+         }
+      },
       "constellations": {
          "type": "array",
          "items": {
@@ -359,6 +451,313 @@
                "maximum": 0.3
             }
          }
+      },
+      "atmosphere": {
+         "type": "array",
+         "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+               "minute": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 1439
+               },
+               "horizon_r": {
+                  "type": "number",
+                  "minimum": 0.25,
+                  "maximum": 1.5
+               },
+               "horizon_g": {
+                  "type": "number",
+                  "minimum": 0.25,
+                  "maximum": 1.5
+               },
+               "horizon_b": {
+                  "type": "number",
+                  "minimum": 0.25,
+                  "maximum": 1.5
+               },
+               "zenith_r": {
+                  "type": "number",
+                  "minimum": 0.25,
+                  "maximum": 1.5
+               },
+               "zenith_g": {
+                  "type": "number",
+                  "minimum": 0.25,
+                  "maximum": 1.5
+               },
+               "zenith_b": {
+                  "type": "number",
+                  "minimum": 0.25,
+                  "maximum": 1.5
+               },
+               "cloud_r": {
+                  "type": "number",
+                  "minimum": 0.25,
+                  "maximum": 1.5
+               },
+               "cloud_g": {
+                  "type": "number",
+                  "minimum": 0.25,
+                  "maximum": 1.5
+               },
+               "cloud_b": {
+                  "type": "number",
+                  "minimum": 0.25,
+                  "maximum": 1.5
+               },
+               "fog_r": {
+                  "type": "number",
+                  "minimum": 0.25,
+                  "maximum": 1.5
+               },
+               "fog_g": {
+                  "type": "number",
+                  "minimum": 0.25,
+                  "maximum": 1.5
+               },
+               "fog_b": {
+                  "type": "number",
+                  "minimum": 0.25,
+                  "maximum": 1.5
+               },
+               "saturation": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1.5
+               },
+               "gradient": {
+                  "type": "number",
+                  "minimum": 0.15,
+                  "maximum": 1
+               },
+               "haze_mix": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+               },
+               "contrast": {
+                  "type": "number",
+                  "minimum": 0.85,
+                  "maximum": 1.15
+               },
+               "glow": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 0.2
+               },
+               "diffusion": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+               },
+               "cloud_contrast": {
+                  "type": "number",
+                  "minimum": 0.85,
+                  "maximum": 1.15
+               },
+               "cloud_edge": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 0.25
+               }
+            },
+            "required": [
+               "minute"
+            ]
+         },
+         "maxItems": 8
+      },
+      "atmosphere_layers": {
+         "type": "array",
+         "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+               "when",
+               "keys"
+            ],
+            "properties": {
+               "when": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                     "above_m": {
+                        "type": "number",
+                        "minimum": -1000,
+                        "maximum": 10000
+                     },
+                     "below_m": {
+                        "type": "number",
+                        "minimum": -1000,
+                        "maximum": 10000
+                     },
+                     "phase": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 7
+                     },
+                     "weather": {
+                        "enum": [
+                           "clear",
+                           "fog",
+                           "rain",
+                           "storm",
+                           "snow"
+                        ]
+                     },
+                     "event": {
+                        "enum": [
+                           "red_moon",
+                           "solar_eclipse",
+                           "lunar_eclipse",
+                           "comet",
+                           "aurora"
+                        ]
+                     },
+                     "biome": {
+                        "enum": [
+                           "ocean",
+                           "coastal_plains",
+                           "temperate_forest",
+                           "boreal_forest",
+                           "wetland_valley",
+                           "alpine_tundra",
+                           "snowy_peaks",
+                           "archipelago_coast"
+                        ]
+                     },
+                     "season": {
+                        "type": "string",
+                        "maxLength": 128
+                     }
+                  },
+                  "minProperties": 1
+               },
+               "keys": {
+                  "type": "array",
+                  "items": {
+                     "type": "object",
+                     "additionalProperties": false,
+                     "properties": {
+                        "minute": {
+                           "type": "integer",
+                           "minimum": 0,
+                           "maximum": 1439
+                        },
+                        "horizon_r": {
+                           "type": "number",
+                           "minimum": 0.25,
+                           "maximum": 1.5
+                        },
+                        "horizon_g": {
+                           "type": "number",
+                           "minimum": 0.25,
+                           "maximum": 1.5
+                        },
+                        "horizon_b": {
+                           "type": "number",
+                           "minimum": 0.25,
+                           "maximum": 1.5
+                        },
+                        "zenith_r": {
+                           "type": "number",
+                           "minimum": 0.25,
+                           "maximum": 1.5
+                        },
+                        "zenith_g": {
+                           "type": "number",
+                           "minimum": 0.25,
+                           "maximum": 1.5
+                        },
+                        "zenith_b": {
+                           "type": "number",
+                           "minimum": 0.25,
+                           "maximum": 1.5
+                        },
+                        "cloud_r": {
+                           "type": "number",
+                           "minimum": 0.25,
+                           "maximum": 1.5
+                        },
+                        "cloud_g": {
+                           "type": "number",
+                           "minimum": 0.25,
+                           "maximum": 1.5
+                        },
+                        "cloud_b": {
+                           "type": "number",
+                           "minimum": 0.25,
+                           "maximum": 1.5
+                        },
+                        "fog_r": {
+                           "type": "number",
+                           "minimum": 0.25,
+                           "maximum": 1.5
+                        },
+                        "fog_g": {
+                           "type": "number",
+                           "minimum": 0.25,
+                           "maximum": 1.5
+                        },
+                        "fog_b": {
+                           "type": "number",
+                           "minimum": 0.25,
+                           "maximum": 1.5
+                        },
+                        "saturation": {
+                           "type": "number",
+                           "minimum": 0,
+                           "maximum": 1.5
+                        },
+                        "gradient": {
+                           "type": "number",
+                           "minimum": 0.15,
+                           "maximum": 1
+                        },
+                        "haze_mix": {
+                           "type": "number",
+                           "minimum": 0,
+                           "maximum": 1
+                        },
+                        "contrast": {
+                           "type": "number",
+                           "minimum": 0.85,
+                           "maximum": 1.15
+                        },
+                        "glow": {
+                           "type": "number",
+                           "minimum": 0,
+                           "maximum": 0.2
+                        },
+                        "diffusion": {
+                           "type": "number",
+                           "minimum": 0,
+                           "maximum": 1
+                        },
+                        "cloud_contrast": {
+                           "type": "number",
+                           "minimum": 0.85,
+                           "maximum": 1.15
+                        },
+                        "cloud_edge": {
+                           "type": "number",
+                           "minimum": 0,
+                           "maximum": 0.25
+                        }
+                     },
+                     "required": [
+                        "minute"
+                     ]
+                  },
+                  "maxItems": 8,
+                  "minItems": 1
+               }
+            }
+         },
+         "maxItems": 8
       },
       "solar_eclipse": {
          "type": "object",

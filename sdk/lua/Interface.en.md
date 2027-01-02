@@ -75,6 +75,46 @@ Not in this version: registering HUD parts or panels from a script, changing a p
 it, and the events `ui.profile_changed` and `ui.component_changed`. Panels of a script are `ui.panel`, `ui.table` and
 `ui.indicator`, as before.
 
+## Share an editor profile
+
+In Alpha 67 use **Copy** in the sky editor. Save that single profile as
+`fjord.json` in UTF-8. Do not select your user settings file. The tool
+exports a cosmetic mod without the profile name, local preferences,
+images or Lua. A new filename supplies the lowercase pack ID.
+
+```sh
+utmark-mod sky export fjord.json --out shared_fjord.utmod --beside mythic_skies.utmod
+utmark-mod sky validate shared_fjord.utmod --beside mythic_skies.utmod
+```
+
+The Night sky selector on a named profile exposes numeric `aurora`,
+`stars` and `milky_way` settings. A curtain hue of 215° overrides the
+theme's seasonal body colours without changing the crown, rim or activity.
+Reset that field to follow seasonal colours again. The preview's time,
+weather and forced activity stay in the editor.
+
+This example uses Mythic Skies. Repeat `--beside` for every required sky,
+or omit it for an independent theme. Automatic selection follows the last
+supplied theme. Enable the exact versions listed by the exporter before
+the new mod. The recipient can use automatic selection to see the result.
+
+In `ui/sky.json`, `extends` selects the general theme. `sources` can
+select a different theme ID for each of `sun`, `moon` and `red_moon`.
+For example, `"sources":{"moon":"mythic_skies:celestial"}` uses that
+Moon, then applies this theme's adjustments. `texture_sources` uses
+the same keys to select just a face. Use `core:original` for a procedural
+face. Do not set both a texture and its source. Each path is limited to
+eight layers. Check the providers and images with the game’s reader.
+
+Only `sources` also accepts `stars`, `milky_way`, `aurora`, `atmosphere`,
+`constellations`, `bodies`, `comet`, `solar_eclipse`, `lunar_eclipse`
+and `omens`. Use Layer and Layer theme in a named profile. An explicit
+provider replaces the full group before local edits. Aurora includes
+seasonal colours and atmosphere includes weather and event conditions.
+Use `core:original` to restore one group. For example, combine
+`"stars":"realistic_astronomy:northern_sky"` and
+`"aurora":"nine_realms:bridge"` in `sources` with both mods enabled.
+
 ## Reading the sky
 
 Use a client script targeting `1.0.0-rc.11` with `sky.read`. Register

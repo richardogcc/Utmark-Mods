@@ -2,6 +2,24 @@
 // The first entry is the neutral value, before any inherited settings.
 type Note = readonly [number | string, string, string];
 const entries: Record<string, Note> = {
+  minute: ['*', 'Distinct local solar minute, 0 at midnight', 'Minuto solar local sin repetir, 0 a medianoche'],
+  'atmosphere.saturation': [1, 'Sky colour strength', 'Saturación del cielo'],
+  gradient: [1, 'Sine of the elevation where zenith colour takes over', 'Seno de la altura angular donde domina el color del cenit'],
+  haze_mix: [0, 'Carry the tint into distant air', 'Extiende el tinte a la bruma lejana'],
+  'atmosphere.contrast': [1, 'Sky contrast around middle grey', 'Contraste del cielo respecto al gris medio'],
+  glow: [0, 'Glow towards the current light', 'Resplandor en dirección a la luz'],
+  diffusion: [0, 'Spread the glow and soften the gradient', 'Extiende el resplandor y suaviza el degradado'],
+  cloud_contrast: [1, 'Cloud contrast around middle grey', 'Contraste de las nubes respecto al gris medio'],
+  cloud_edge: [0, 'Brighten backlit cloud edges', 'Ilumina bordes de nubes a contraluz'],
+  when: ['*', 'Combine one or more conditions', 'Combina una o más condiciones'],
+  keys: ['*', 'Full colour curve using the atmosphere fields', 'Curva completa con los campos de atmosphere'],
+  'when.weather': ['—', 'Local weather strength', 'Intensidad del tiempo local'],
+  'when.event': ['—', 'Strength of the visual event', 'Intensidad del fenómeno visual'],
+  'when.season': ['—', 'Calendar ID such as core:season.sumar', 'Identificador del calendario como core:season.sumar'],
+  'when.biome': ['—', 'Biome under the camera', 'Bioma bajo la cámara'],
+  'when.above_m': ['—', 'Lower elevation threshold in metres', 'Altitud mínima en metros'],
+  'when.below_m': ['—', 'Upper elevation threshold in metres', 'Altitud máxima en metros'],
+  'when.phase': ['—', 'Lunar eighth, 0 new and 4 full', 'Octavo del ciclo lunar, 0 nueva y 4 llena'],
   schema: [1, 'Required format version', 'Versión obligatoria del formato'],
   id: ['*', 'Unique ID in the pack namespace', 'Identificador único dentro del paquete'],
   extends: ['core:original', 'Base theme ID', 'Identificador del tema base'],
@@ -104,11 +122,16 @@ const entries: Record<string, Note> = {
 };
 for (const [i, channel] of ['r', 'g', 'b'].entries()) {
   const meaning = ['Linear light filter', 'Filtro de luz lineal'] as const;
+  for (const [k,en,es] of [['horizon','horizon','horizonte'],['zenith','zenith','cenit'],['cloud','cloud','nubes'],['fog','fog','niebla']] as const) {
+    entries['atmosphere.' + k + '_' + channel] = [1, 'Linear ' + en + ' filter · ' + channel.toUpperCase(), 'Filtro lineal de ' + es + ' · ' + channel.toUpperCase()];
+  }
   entries['tint_' + channel] = [1, ...meaning];
   entries['comet.tint_' + channel] = [[.58, .91, 1][i]!, ...meaning];
 }
 
 export function meaning(group: string, key: string): Note {
+  if (group === 'sources') return ['—', 'Theme ID for this entire group', 'Tema de todo el grupo'];
+  if (group === 'texture_sources') return ['—', 'Theme ID for the face alone', 'Tema de la superficie del disco'];
   const found = entries[group + '.' + key] ?? entries[key];
   if (!found) throw Error('Missing sky field notes for ' + group + '.' + key);
   return found;

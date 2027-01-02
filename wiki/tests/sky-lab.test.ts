@@ -42,6 +42,29 @@ test('checks bytes before parsing, duplicate keys and schema bounds with source 
   assert.throws(() => read({ ...original(), lua: 'invalid' }), /lua/);
 });
 
+test('palette minutes are unique per curve and altitude ranges must have positive height', () => {
+  const keys = [{ minute: 1140 }, { minute: 0 }];
+  const layer = { when: { above_m: 0, below_m: 40 }, keys };
+  assert.doesNotThrow(() => read({ ...original(), atmosphere: keys, atmosphere_layers: [layer] }));
+  const repeated = [...keys, { minute: 0 }];
+  assert.throws(() => read({ ...original(), atmosphere: repeated }), /Repeated minute 0/);
+  const local = (value: Fields) => parseSky(print({ ...original(), atmosphere_layers: [value] }), 'es', check);
+  assert.throws(() => local({ ...layer, keys: repeated }), /0\/keys · Minuto repetido 0/);
+  for (const below_m of [0, -1])
+    assert.throws(() => local({ when: { above_m: 0, below_m }, keys }), /menor que below_m/);
+});
+
+test('rejects ambiguous texture ownership, self references and invalid profile names', () => {
+  const own = original();
+  const texture_sources = { moon: 'core:original' };
+  assert.doesNotThrow(() => read({ ...own, texture_sources, sources: { moon: 'other:moon' } }));
+  assert.throws(() => read({ ...own, texture_sources, moon: { texture: 'ui/images/face.png' } }), /Choose either/);
+  for (const key of ['sources', 'texture_sources'])
+    assert.throws(() => read({ ...own, [key]: { sun: own.id! } }), /own source/);
+  for (const id of ['other:winter', String(own.id)])
+    assert.throws(() => read({ ...own, profiles: { [id]: { stars: { density: 1 } } } }), /distinct ID/);
+});
+
 test('horizon growth is smooth and huge discs stop at the rendering limit', () => {
   assert.equal(radius({}, 0, 12), 1);
   assert.equal(radius({}, 45, 12), .8);

@@ -32,6 +32,36 @@ export function parseSky(text: string, lang: Lang, check: ValidateFunction): Fie
       (value.extends !== undefined && !isId(value.extends)))
     throw Error(es ? 'Revisa id y extends. Usa el nombre de tu paquete.' : 'Check id and extends. Use your own pack namespace.');
   const pack = value.id.split(':')[0] + ':';
+  for (const id of Object.keys(group(value.profiles))) {
+    if (id === value.id || !id.startsWith(pack))
+      throw Error(es ? 'Cada perfil necesita un id distinto de tu paquete.' : 'Each profile needs a distinct ID from your pack.');
+  }
+  for (const disc of Object.keys(group(value.texture_sources))) {
+    if (group(value[disc]).texture)
+      throw Error(disc + (es ? ' · Elige texture o texture_sources.' : ' · Choose either texture or texture_sources.'));
+  }
+  for (const list of [value.sources, value.texture_sources]) {
+    if (Object.values(group(list)).includes(value.id))
+      throw Error(es ? 'El tema no puede usarse a sí mismo como fuente.' : 'A theme cannot be its own source.');
+  }
+  function checkCurve(keys: Json | undefined, path: string) {
+    if (!Array.isArray(keys)) return;
+    const seen = new Set<number>();
+    for (const key of keys) {
+      const minute = number(group(key).minute);
+      if (seen.has(minute))
+        throw Error(path + (es ? ' · Minuto repetido ' : ' · Repeated minute ') + minute);
+      seen.add(minute);
+    }
+  }
+  checkCurve(value.atmosphere, 'atmosphere');
+  if (Array.isArray(value.atmosphere_layers)) for (const [i, layer] of value.atmosphere_layers.entries()) {
+    const path = 'atmosphere_layers/' + i;
+    const { above_m, below_m } = group(group(layer).when);
+    if (typeof above_m === 'number' && typeof below_m === 'number' && above_m >= below_m)
+      throw Error(path + (es ? ' · above_m debe ser menor que below_m.' : ' · above_m must be less than below_m.'));
+    checkCurve(group(layer).keys, path + '/keys');
+  }
   for (const list of [value.bodies, value.constellations]) {
     const ids = new Set<string>();
     if (Array.isArray(list)) for (const item of list) {

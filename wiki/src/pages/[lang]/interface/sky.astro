@@ -20,6 +20,8 @@ const titles: Record<string, string> = {
   constellations: p('Constellations','Constelaciones'), aurora: 'Aurora', aurora_seasons: p('Seasonal lights','Auroras por estación'),
   solar_eclipse: p('Solar eclipse','Eclipse solar'), lunar_eclipse: p('Lunar eclipse','Eclipse lunar'),
   comet: p('Comet','Cometa'), omens: p('Meteors and omens','Meteoros y presagios'), bodies: p('Additional bodies','Astros adicionales'),
+  sources: p('Layer themes','Temas por capa'), texture_sources: p('Surface themes','Temas de superficie'),
+  atmosphere: p('Day colours','Colores del día'), atmosphere_layers: p('Conditional colours','Colores condicionales'),
   profiles: p('Session profiles','Perfiles de sesión'),
 };
 const sections = groups(lang).sort((a,b) => a.since - b.since);
@@ -48,6 +50,14 @@ const packageSteps = 'utmark-mod sky validate my_sky\nutmark-mod validate my_sky
     {sections.map(g => <>
       <h2 id={g.id}>{titles[g.id]} {g.id !== 'root' && titles[g.id]?.toLowerCase() !== g.id && <code>{g.id}</code>}</h2>
       {g.limit && <p>{p('Maximum entries','Máximo de entradas')} · {g.limit}</p>}
+      {g.id === 'sources' && <p>{p('Use one theme ID per layer and list each provider as a dependency. Set a layer to core:original to recover the stock appearance. Aurora brings its seasonal changes and atmosphere its conditions. Use Copy in the editor and save the text as fjord.json to share a named profile without its images. Supply each enabled provider with --beside.',
+        'Asigna un tema por capa y declara cada proveedor como dependencia. Usa core:original para recuperar el aspecto de fábrica. La aurora incluye sus cambios estacionales y la atmósfera sus condiciones. Usa Copiar en el editor y guarda el texto en fjord.json para compartir un perfil sin sus imágenes. Indica cada proveedor activo con --beside.')}</p>}
+      {g.id === 'sources' && <Code lang={lang} as="sh" code="utmark-mod sky export fjord.json --out shared_fjord.utmod --beside mythic_skies.utmod" />}
+      {g.id === 'texture_sources' && <p>{p('Use a provider or a local texture for each face. Use core:original for the procedural surface.', 'Usa un proveedor o una textura local para cada superficie. Con core:original recuperas la superficie procedural.')}</p>}
+      {g.id === 'atmosphere' && <p>{p('One key holds all day. Two or more blend across midnight. An empty list clears the curve. For sunset alone, add neutral keys before and after the warm colour as in the complete example.',
+        'Un punto mantiene el color todo el día. Dos o más se funden al pasar la medianoche. Una lista vacía elimina la curva. Para un atardecer cálido añade puntos neutros antes y después, como en el ejemplo completo.')}</p>}
+      {g.id === 'atmosphere_layers' && <p>{p('Each active layer blends towards a complete curve in list order. Keep above_m lower than below_m. Elevation changes fade across 20 m on each side.',
+        'Cada capa activa se funde con una curva completa siguiendo el orden de la lista. Usa un valor de above_m menor que below_m. La transición de altitud abarca 20 m a cada lado.')}</p>}
       {g.id === 'sun' && <p>{p('The angular diameter is twice the radius. At high noon a factor of three gives a 4.8° diameter. Growth near the horizon is applied before the 12° solar and 20° lunar radius caps. Brightness changes the disc and halo. The clock, shadows and light on the ground follow the physical sky.',
         'El diámetro angular es el doble del radio. Con el Sol alto, un factor tres da un diámetro de 4,8°. El crecimiento cerca del horizonte se aplica antes de limitar el radio solar a 12° y el lunar a 20°. El brillo cambia el disco y el halo. El reloj, las sombras y la luz del suelo siguen el cielo físico.')}</p>}
       {g.id === 'moon' && <p>{p('Change size_multiplier to 10 for a giant Moon. Check the craters at first quarter. For a face map, place a square sRGB PNG in ui/images, 64, 128, 256 or 512 px and at most 512 KiB. Align the rim with the side midpoints and leave shadows to the renderer. Transparent areas retain the procedural surface.',
