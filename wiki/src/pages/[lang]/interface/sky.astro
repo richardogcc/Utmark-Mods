@@ -1,0 +1,100 @@
+---
+import Base from '../../../layouts/Base.astro';
+import Code from '../../../components/Code.astro';
+import { LANGS, type Lang, engine, lua } from '../../../lib/data.ts';
+import { eventUrl, functionUrl, page, permissionUrl } from '../../../lib/routes.ts';
+import { complete, groups, sample } from '../../../lib/sky-reference.ts';
+import { published } from '../../../lib/published.ts';
+import { pick } from '../../../lib/ui.ts';
+
+export const getStaticPaths = () => LANGS.map(lang => ({ params: { lang }, props: { lang } }));
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const p = (en: string, es: string) => pick(lang, en, es);
+const title = p('Sky, astronomy and atmosphere modding', 'Mods de cielo, astronomía y atmósfera');
+const text = p('Make a sky for one player, from a larger Moon to an orbiting planet. Check the fields against the released game.',
+  'Crea un cielo personal, desde una Luna más grande hasta un planeta en órbita. Comprueba los campos que admite el juego publicado.');
+const titles: Record<string, string> = {
+  root: p('Your first Moon', 'Tu primera Luna'), sun: p('Sun','Sol'), moon: p('Moon','Luna'),
+  red_moon: p('Red moon','Luna roja'), stars: p('Stars','Estrellas'), milky_way: p('Milky Way','Vía Láctea'),
+  constellations: p('Constellations','Constelaciones'), aurora: 'Aurora', aurora_seasons: p('Seasonal lights','Auroras por estación'),
+  solar_eclipse: p('Solar eclipse','Eclipse solar'), lunar_eclipse: p('Lunar eclipse','Eclipse lunar'),
+  comet: p('Comet','Cometa'), omens: p('Meteors and omens','Meteoros y presagios'), bodies: p('Additional bodies','Astros adicionales'),
+  profiles: p('Session profiles','Perfiles de sesión'),
+};
+const sections = groups(lang).sort((a,b) => a.since - b.since);
+const toc = [...sections.map(g => ({id:g.id, text:titles[g.id]!})),
+  {id:'recipe',text:p('Complete theme','Tema completo')},{id:'lua',text:'Lua'}, {id:'ids',text:p('Public IDs','Identificadores públicos')}];
+const skies = Object.values(published('sky.json')) as { id:string; bodies?:{id:string}[]; constellations?:{id:string}[]; profiles?:Record<string,unknown> }[];
+const api = lua.functions.filter(f=>f.name.startsWith('sky.'));
+const events = engine.events.filter(e=>e.name.startsWith('sky.'));
+const packageSteps = 'utmark-mod sky validate my_sky\nutmark-mod validate my_sky\nutmark-mod package my_sky my_sky.utmod\nutmark-mod sky preview my_sky.utmod --view moon --out moon.png';
+---
+<Base lang={lang} path="interface/sky" title={title} text={text} shelf="ui"
+  crumbs={[{href:page(lang,'interface'),text:p('Interface','Interfaz')}]} toc={toc}>
+  <h1>{title}</h1>
+  <p class="lead">{text}</p>
+  <section class="prose">
+    <p><a href={page(lang,'tools/sky')}>{p('Open Sky Playground','Abrir el Taller del cielo')}</a> ·
+      <a href={page(lang,'tutorials/first-theme')}>{p('Texture, transit and Lua tutorials','Tutoriales de texturas, tránsitos y Lua')}</a> ·
+      <a href={page(lang,'players/sky')}>{p('Photos and editor guide','Capturas y guía del editor')}</a></p>
+    <p>{p('Run this command in an empty working directory. The starter already doubles the Moon. Replace my_sky/ui/sky.json with any example below to try a different idea.',
+      'Ejecuta este comando en una carpeta de trabajo vacía. La plantilla ya duplica el tamaño de la Luna. Sustituye my_sky/ui/sky.json por cualquiera de los ejemplos para probar otra idea.')}</p>
+    <Code lang={lang} as="sh" code="utmark-mod create my_sky --template moon" />
+    <p>{p('Keep the file within 32 KiB. No Lua permission is needed for visual data. A theme registers one ID. Each field overrides the base named in extends. Lists replace inherited lists. Load the base with the mod and keep the chain within eight themes. The last enabled sky wins in automatic mode. A player can override individual discs.',
+      'El archivo admite hasta 32 KiB. Los datos visuales no requieren permisos de Lua. Cada tema registra un identificador. Cada campo sustituye el valor heredado de extends. Las listas reemplazan las anteriores. Carga la base con el mod y limita la cadena a ocho temas. En automático gana el último cielo activo. Cada jugador puede cambiar los discos por separado.')}</p>
+    <p>{p('Defaults below apply without a parent. An asterisk marks a required value. A dash means leave it out to keep the native effect. Alpha gives the earliest reader for that field. Use the highest version your document needs.',
+      'Los valores iniciales se aplican sin tema padre. El asterisco indica un dato obligatorio. Un guion indica que puedes omitirlo para conservar el efecto original. Alpha indica la primera versión compatible con el campo. Usa la más alta que necesite el documento.')}</p>
+    {sections.map(g => <>
+      <h2 id={g.id}>{titles[g.id]} {g.id !== 'root' && titles[g.id]?.toLowerCase() !== g.id && <code>{g.id}</code>}</h2>
+      {g.limit && <p>{p('Maximum entries','Máximo de entradas')} · {g.limit}</p>}
+      {g.id === 'sun' && <p>{p('The angular diameter is twice the radius. At high noon a factor of three gives a 4.8° diameter. Growth near the horizon is applied before the 12° solar and 20° lunar radius caps. Brightness changes the disc and halo. The clock, shadows and light on the ground follow the physical sky.',
+        'El diámetro angular es el doble del radio. Con el Sol alto, un factor tres da un diámetro de 4,8°. El crecimiento cerca del horizonte se aplica antes de limitar el radio solar a 12° y el lunar a 20°. El brillo cambia el disco y el halo. El reloj, las sombras y la luz del suelo siguen el cielo físico.')}</p>}
+      {g.id === 'moon' && <p>{p('Change size_multiplier to 10 for a giant Moon. Check the craters at first quarter. For a face map, place a square sRGB PNG in ui/images, 64, 128, 256 or 512 px and at most 512 KiB. Align the rim with the side midpoints and leave shadows to the renderer. Transparent areas retain the procedural surface.',
+        'Usa 10 en size_multiplier para una Luna gigante. Comprueba los cráteres en cuarto creciente. Para cambiar la superficie, guarda un PNG sRGB cuadrado en ui/images, de 64, 128, 256 o 512 px y hasta 512 KiB. Ajusta el borde al centro de cada lado y deja el sombreado al motor. Las zonas transparentes conservan la superficie procedural.')}</p>}
+      {g.id === 'red_moon' && <p>{p('Try this appearance in the editor. Only the world can start the actual event.','Prueba el aspecto en el editor. Solo el mundo puede iniciar el suceso real.')}</p>}
+      {g.id === 'constellations' && <p>{p('Keep the total within 128 named stars. A point at 360° coincides with 0°. A line in reverse is the same line.','El conjunto admite 128 estrellas de constelaciones. Los 360° coinciden con 0°. Una línea invertida cuenta como la misma línea.')}</p>}
+      {g.id === 'aurora_seasons' && <p>{p('Each calendar ID selects a patch over aurora. Omitted values follow that layer.', 'Cada identificador del calendario elige cambios sobre aurora. Los valores omitidos se heredan de esa capa.')}</p>}
+      {g.id === 'profiles' && <p>{p('Use an ID in your namespace for each patch. Use only numbers from the indicated layers, without textures. Omitted values inherit the active theme. See the Lua calls below to blend or clear a patch.',
+        'Asigna a cada ajuste un identificador de tu paquete. Usa solo números de las capas indicadas, sin texturas. Los campos omitidos heredan el tema activo. Las llamadas Lua permiten fundir o retirar el ajuste.')}</p>}
+      <div class="scroll"><table class="stack spec">
+        <thead><tr><th>{p('Field','Campo')}</th><th>{p('Type and limits','Tipo y límites')}</th><th>{p('Default','Inicial')}</th><th>Alpha</th><th>{p('Effect','Efecto')}</th></tr></thead>
+        <tbody>{g.rows.map(f=><tr id={'sky-'+g.id+'-'+f.key}>
+          <th scope="row"><code>{f.key}</code></th><td>{f.shape}</td><td><span class="mobile">{p('Default','Inicial')} </span>{f.initial}</td><td><span class="mobile">Alpha </span>{f.since}</td><td>{f.note}</td>
+        </tr>)}</tbody>
+      </table></div>
+      <details><summary>{p('Copy a working example','Copiar un ejemplo funcional')} · {g.id}</summary>
+        <Code lang={lang} as="json" file="ui/sky.json" code={sample(g.id)} /></details>
+    </>)}
+    <h2 id="recipe">{p('Complete theme','Tema completo')}</h2>
+    <p>{p('This sky combines a second Moon, a ringed planet, a star pattern and a solar eclipse. Look west at 18:00 on day 5. Shower chance is a probability per night. Watch for passing clouds and compare the reflection from the same camera.',
+      'Este cielo combina una segunda Luna, un planeta con anillos, una constelación y un eclipse solar. Mira al oeste a las 18:00 del día 5. La lluvia de meteoros tiene una probabilidad por noche. Observa el paso de las nubes y compara el reflejo desde la misma cámara.')}</p>
+    <Code lang={lang} as="json" file="ui/sky.json" code={complete} />
+    <Code lang={lang} as="sh" code={packageSteps} />
+    <p>{p('Use new output filenames. Enable the package in the Launcher. Keep joint sky images under 16 MiB decoded. Start with --safe-sky to troubleshoot. Before sharing, fill in author, licence, compatible game version and both translations.',
+      'Usa nombres de salida nuevos. Activa el paquete en el Launcher. Limita las imágenes del cielo a 16 MiB en total una vez decodificadas. Inicia con --safe-sky para diagnosticar problemas. Antes de compartir, indica autoría, licencia y versión compatible, y completa ambas traducciones.')} <a href={page(lang,'publishing')}>{p('Publish a mod','Publica un mod')}</a></p>
+    <h2 id="lua">Lua · {lua.api}</h2>
+    <p>{p('Client changes require the automatic sky provider and local permission. At most four change attempts per mod in 30 ticks. Use thousandths for numeric disc changes. Shared playback is a server request. Each client retains its personal choice. Simulation time, seasons and weather remain outside this API.',
+      'Los cambios del cliente requieren el proveedor automático del cielo y permiso local. Se admiten cuatro intentos de cambio por mod cada 30 ticks. Usa milésimas para los ajustes numéricos de los discos. El servidor solicita la reproducción compartida. Cada cliente conserva su elección. Esta API no controla la hora, las estaciones ni la meteorología.')}</p>
+    <div class="scroll"><table class="stack spec">
+      <thead><tr><th>utmark.sky</th><th>{p('Permission','Permiso')}</th><th>{p('Use','Uso')}</th></tr></thead>
+      <tbody>{api.map(f=><tr><th scope="row"><a href={functionUrl(lang,f.name)}><code>{f.name}</code></a></th>
+        <td><a href={permissionUrl(lang,f.permission)}>{f.permission}</a></td><td>{f[lang]}</td></tr>)}</tbody>
+    </table></div>
+    <ul>{events.map(e=><li><a href={eventUrl(lang,e.name)}><code>{e.name}</code></a></li>)}</ul>
+    <h2 id="ids">{p('Public IDs','Identificadores públicos')}</h2>
+    <p><code>core:original</code> · {p('Internal sky. Each set below requires its own mod.', 'Cielo del juego. Cada grupo siguiente requiere su mod.')}</p>
+    {skies.map(s=><div>
+      <h3><code>{s.id}</code></h3>
+      <ul>{[...(s.bodies??[]).map(b=>b.id),...(s.constellations??[]).map(c=>c.id),...Object.keys(s.profiles??{})].map(id=><li><code>{id}</code></li>)}</ul>
+    </div>)}
+  </section>
+</Base>
+<style>
+  th code, td, summary { overflow-wrap:anywhere }
+  .mobile { display:none }
+  @media(max-width:700px) { .mobile { display:inline; color:var(--gold-bright) } }
+  details { margin-block:var(--s4) }
+  summary { cursor:pointer; color:var(--gold-bright) }
+  summary:hover { text-decoration:underline }
+</style>

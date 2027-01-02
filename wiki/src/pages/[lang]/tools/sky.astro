@@ -44,6 +44,7 @@ const p = (en: string, es: string) => pick(lang, en, es);
   </div>
   <section class="source">
     <h2>ui/sky.json</h2>
+    <a href={page(lang,'interface/sky')}>{p('Sky fields and examples','Campos y ejemplos de cielo')}</a>
     <p>{p('Files stay in this browser. Official examples use the namespace my_sky. Use the same ID in pack.json or change the namespace throughout your file. Check textures and dependencies with utmark-mod sky validate before packaging.', 'Los archivos se procesan en este navegador. Los ejemplos oficiales usan el espacio de nombres my_sky. Usa ese identificador en pack.json o cambia el prefijo en todo el archivo. Comprueba texturas y dependencias con utmark-mod sky validate antes de empaquetar.')}</p>
     <textarea data-json class="field" spellcheck="false" rows="12" aria-label="ui/sky.json"></textarea>
     <div class="acts">

@@ -56,6 +56,7 @@ export const PAGES = {
     ['interface', 'Overview', 'Vista general'],
     ['interface/components', 'Parts of the interface', 'Piezas de la interfaz'],
     ['interface/bindings', 'Values a part may show', 'Valores que una pieza puede mostrar'],
+    ['interface/sky', 'Sky and atmosphere', 'Cielo y atmósfera'],
     ['interface/theme', 'Theme reference', 'Referencia de temas'],
     ['interface/wheels', 'Radial menus', 'Menús radiales'],
     ['interface/gestures', 'Gestures', 'Gestos'],
