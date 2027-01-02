@@ -1,6 +1,6 @@
 {
    "schema": 3,
-   "serial": 27,
+   "serial": 30,
    "made": "2027-01-02",
    "expires": "2027-04-02",
    "mods": [
@@ -1214,6 +1214,122 @@
          ]
       },
       {
+         "id": "nine_realms",
+         "official": true,
+         "featured": false,
+         "source": "mods/nine_realms",
+         "contributors": [],
+         "about": {
+            "en": {
+               "path": "mods/nine_realms/README.md",
+               "sha256": "9a3a9a56a6acbc1e612cba0365d42c826d4abe5d5dfcde52853418c0d365a1d1",
+               "size": 1530
+            },
+            "es": {
+               "path": "mods/nine_realms/README.es.md",
+               "sha256": "08a0c9e6e1cde6a0c8a70059f4fbeef319969d202ac52826a1913eb6c7547c15",
+               "size": 1630
+            }
+         },
+         "icon": {
+            "path": "",
+            "sha256": "",
+            "size": 0
+         },
+         "cover": {
+            "path": "mods/nine_realms/media/waves.jpg",
+            "sha256": "4a0dea51b8caef9bc12b20dd1042cd2ba2d03fd4d3ca13c560dd1213b27b0314",
+            "size": 201917
+         },
+         "gallery": [
+            {
+               "path": "mods/nine_realms/media/waves.jpg",
+               "sha256": "4a0dea51b8caef9bc12b20dd1042cd2ba2d03fd4d3ca13c560dd1213b27b0314",
+               "size": 201917
+            },
+            {
+               "path": "mods/nine_realms/media/ice.jpg",
+               "sha256": "7e98c345c1de4ce3cae65ba9a7919f5cc49a533914f5b48b0d8b0388999d6447",
+               "size": 153995
+            },
+            {
+               "path": "mods/nine_realms/media/veil.jpg",
+               "sha256": "6ea277cbbba82098786e17b0520c8a57fa69da92bb41c458512fc1db27c116f3",
+               "size": 160310
+            },
+            {
+               "path": "mods/nine_realms/media/day.jpg",
+               "sha256": "59f741f3eb297f1fb51ebb3cab3de763597b78bd4bf3db54922cae9eb95a5bb7",
+               "size": 216630
+            }
+         ],
+         "releases": [
+            {
+               "version": "1.0.0",
+               "date": "2027-01-02",
+               "channel": "stable",
+               "withdrawn": "",
+               "withdrawn_es": "",
+               "revoked": false,
+               "file": "nine_realms.utmod",
+               "size": 736235,
+               "sha256": "8cba8fa003cdd5c9f3bc25d3b06a0efd6e3a7e9bba49e37bf198a4ca64e109b5",
+               "content": "bfc1bc847099ae921f4cd431ce72d018b0f0cb65c216ce90c87d234f42d7f7d5",
+               "unpacked": 748299,
+               "script": {
+                  "scope": "",
+                  "api": "",
+                  "first_game": "0.2.0-alpha.65",
+                  "permissions": [],
+                  "memory": 0,
+                  "triangles": 0
+               },
+               "pack": {"id":"nine_realms","version":"1.0.0","api":1,"affects":["presentation"],"dependencies":{"core":"^0.1.0"},"after":[],"before":[],"conflicts":[],"overrides":[]},
+               "mod": {
+   "format": 1,
+   "name": {
+      "en": "Nine Realms",
+      "es": "Nueve Reinos"
+   },
+   "summary": {},
+   "description": {
+      "en": "An icy ringed planet watches over a wandering amber moon. In winter a smaller blue moon joins them. Find the horn of Heimdall above the bridge.",
+      "es": "Un planeta helado con anillos acompaña a una luna de ámbar. En invierno se les une una luna azul más pequeña. Busca el cuerno de Heimdal sobre el puente."
+   },
+   "features": {},
+   "author": "Utmark",
+   "category": "visuals",
+   "tags": [
+      "sky",
+      "moon",
+      "sun",
+      "mythology"
+   ],
+   "gameVersion": ">=0.2.0",
+   "multiplayer": "optional",
+   "optional": {},
+   "permissions": [],
+   "license": "CC0-1.0",
+   "links": {},
+   "icon": "",
+   "cover": "media/waves.jpg",
+   "gallery": [
+      "media/waves.jpg",
+      "media/ice.jpg",
+      "media/veil.jpg",
+      "media/day.jpg"
+   ],
+   "changes": []
+}
+,
+               "reach": "local",
+               "holds": [
+                  "sky"
+               ]
+            }
+         ]
+      },
+      {
          "id": "nordic_calendar",
          "official": true,
          "featured": false,
@@ -1909,6 +2025,122 @@
          ]
       },
       {
+         "id": "ragnarok",
+         "official": true,
+         "featured": false,
+         "source": "mods/ragnarok",
+         "contributors": [],
+         "about": {
+            "en": {
+               "path": "mods/ragnarok/README.md",
+               "sha256": "31fcb21486e79b61be8f806c2013881b90c2207bd814fc0bf3ebed98b80b5e51",
+               "size": 1012
+            },
+            "es": {
+               "path": "mods/ragnarok/README.es.md",
+               "sha256": "1906f7127fc76068bec5271212706e8f97569dd55742cf66fa2815e87ddf84bd",
+               "size": 1114
+            }
+         },
+         "icon": {
+            "path": "",
+            "sha256": "",
+            "size": 0
+         },
+         "cover": {
+            "path": "mods/ragnarok/media/ember.jpg",
+            "sha256": "245fa7cee2050a7f56fb520bc243e45ea828a00ebc6dcff47ac6eabc39e45c58",
+            "size": 237005
+         },
+         "gallery": [
+            {
+               "path": "mods/ragnarok/media/ember.jpg",
+               "sha256": "245fa7cee2050a7f56fb520bc243e45ea828a00ebc6dcff47ac6eabc39e45c58",
+               "size": 237005
+            },
+            {
+               "path": "mods/ragnarok/media/rise.jpg",
+               "sha256": "a22b5eb832c63c9dc1501361ca9997a58e853923930263fa1fbc5ca797056b3c",
+               "size": 176195
+            },
+            {
+               "path": "mods/ragnarok/media/night19.jpg",
+               "sha256": "ffa1baf7114f5dc3b48c829709f7c6df7b4b1f676e6d9b27d603c88c23ca967d",
+               "size": 134174
+            },
+            {
+               "path": "mods/ragnarok/media/wake.jpg",
+               "sha256": "8035b9fbecc9f45e269d5856fd0a78d326877d4a8763c2a6b720ff395025ba08",
+               "size": 164172
+            }
+         ],
+         "releases": [
+            {
+               "version": "1.0.0",
+               "date": "2027-01-02",
+               "channel": "stable",
+               "withdrawn": "",
+               "withdrawn_es": "",
+               "revoked": false,
+               "file": "ragnarok.utmod",
+               "size": 713022,
+               "sha256": "b077a5e0f27ded481ca4cd3ae0e9e76682225505f2f9d40e1d9d2e34f87b3ee6",
+               "content": "020c439bc36d268f9fa0933c550ce7160f37eb25cd5ebccbaf51ac287a3a8af0",
+               "unpacked": 723828,
+               "script": {
+                  "scope": "",
+                  "api": "",
+                  "first_game": "0.2.0-alpha.64",
+                  "permissions": [],
+                  "memory": 0,
+                  "triangles": 0
+               },
+               "pack": {"id":"ragnarok","version":"1.0.0","api":1,"affects":["presentation"],"dependencies":{"core":"^0.1.0"},"after":[],"before":[],"conflicts":[],"overrides":[]},
+               "mod": {
+   "format": 1,
+   "name": {
+      "en": "Ragnarök",
+      "es": "Ragnarök"
+   },
+   "summary": {},
+   "description": {
+      "en": "The Sun narrows to a crescent over a burning horizon. A copper comet crosses the winter sky. On red Moon nights, look for a vast, slowly pulsing halo.",
+      "es": "El Sol se reduce a una media luna sobre un horizonte en llamas. Un cometa cobrizo cruza el cielo invernal. En las noches de Luna roja, busca un halo inmenso que palpita lentamente."
+   },
+   "features": {},
+   "author": "Utmark",
+   "category": "visuals",
+   "tags": [
+      "sky",
+      "moon",
+      "sun",
+      "mythology"
+   ],
+   "gameVersion": ">=0.2.0",
+   "multiplayer": "optional",
+   "optional": {},
+   "permissions": [],
+   "license": "CC0-1.0",
+   "links": {},
+   "icon": "",
+   "cover": "media/ember.jpg",
+   "gallery": [
+      "media/ember.jpg",
+      "media/rise.jpg",
+      "media/night19.jpg",
+      "media/wake.jpg"
+   ],
+   "changes": []
+}
+,
+               "reach": "local",
+               "holds": [
+                  "sky"
+               ]
+            }
+         ]
+      },
+      {
          "id": "realistic_astronomy",
          "official": true,
          "featured": false,
@@ -1974,7 +2206,7 @@
                "script": {
                   "scope": "",
                   "api": "",
-                  "first_game": "0.2.0-alpha.61",
+                  "first_game": "0.2.0-alpha.63",
                   "permissions": [],
                   "memory": 0,
                   "triangles": 0

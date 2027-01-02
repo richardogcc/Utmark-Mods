@@ -1,0 +1,16 @@
+{
+   "official": true,
+   "featured": false,
+   "contributors": [],
+   "releases": [
+      {
+         "version": "1.0.0",
+         "date": "2027-01-02",
+         "file": "nine_realms.utmod",
+         "channel": "stable",
+         "withdrawn": "",
+         "withdrawn_es": "",
+         "revoked": false
+      }
+   ]
+}
