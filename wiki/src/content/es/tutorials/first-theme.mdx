@@ -339,3 +339,37 @@ utmark-mod validate frost
 La captura se hace sobre el mar, el día 20 a las 00:30, mirando al oeste. La herramienta usa un perfil temporal sin scripts. Elige un nombre de PNG nuevo en cada intento. Para probar otras plantillas, combina `aurora` con `--view aurora`, `constellation` con `--view constellation --lang es` o `sky-event` con `--view sun`. Esta última opción muestra el eclipse el día 5 a las 18:00.
 
 También puedes usar un archivo `.utmod` en lugar de la carpeta. Si el tema hereda de otro, añade `--beside base.utmod` a cada orden de `sky`. Así se comprueban las referencias y el presupuesto de texturas de ambos temas. Valida además el paquete completo con `utmark-mod validate` y pasa sus dependencias como carpetas con `--beside`.
+
+### Reproduce un eclipse en tu pantalla
+
+Este ejemplo requiere la próxima Alpha 66 y la API Lua 1.0.0-rc.11. Con la nueva herramienta, ejecuta `utmark-mod create mist --template moon`. Sustituye el contenido de `mist/ui/sky.json` por el siguiente.
+
+```json
+{"schema":1,"id":"mist:base","moon":{"size_multiplier":5},"profiles":{"mist:blue":{"moon":{"tint_r":0.55}}},"lunar_eclipse":{"peak_day":0,"radius":0.84}}
+```
+
+Crea `mist/lua.json` para solicitar dos permisos independientes. El jugador puede revisarlos antes de autorizar esta versión del script.
+
+```json
+{"api":"1.0.0-rc.11","scope":"client","revision":1,"entries":["scripts/main.lua"],"permissions":["sky.appearance","sky.events.visual"]}
+```
+
+Crea `mist/scripts/main.lua`. La Luna tarda tres segundos en adquirir un tono más frío. La sombra cruza su superficie en diez segundos. Después, el script recupera el tema base.
+
+```lua
+local u = utmark
+u.events.on("world.start", function()
+    if u.sky.transition("mist:blue", 90) then
+        u.sky.play_event("mist:lunar_eclipse", 300)
+        u.time.after(330, function() u.sky.set_profile("mist:base") end)
+    end
+end)
+```
+
+Valida la carpeta, instala el mod, autoriza el script y prueba con `mist` como único mod de cielo en un perfil temporal de mods. Deja la selección del cielo en automático. Inicia una sesión de prueba con la Luna sobre el horizonte. Un perfil de cielo guardado o el modo seguro impiden los cambios. La vista previa por línea de órdenes desactiva los scripts.
+
+El valor cero en `peak_day` permite expresamente reproducir ese fenómeno en este tema. Un día positivo lo reserva al calendario. Solo se puede reproducir un efecto local a la vez. Para detenerlo antes, usa `u.sky.stop_event("mist:lunar_eclipse")`. Solicita `sky.read` por separado para consultar el cielo visible. Los nombres de los perfiles guardados son privados.
+
+### Ayuda a encontrar tu cielo
+
+En la próxima versión del Launcher, los mods que incluyen un cielo aparecen en **Cielos**. Usa etiquetas precisas en `mod.json`, como `moon`, `sun`, `stars`, `aurora`, `astronomy`, `atmosphere`, `celestial_events`, `fantasy` o `realism`. Conserva la categoría principal, por ejemplo `visuals`. Una etiqueta no puede convertir un mod compartido en local.

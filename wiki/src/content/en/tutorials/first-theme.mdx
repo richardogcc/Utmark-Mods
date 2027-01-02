@@ -329,3 +329,37 @@ utmark-mod validate frost
 The camera looks west over the ocean on day 20 at 00:30. The tool uses a temporary profile with scripts disabled. Choose a new PNG name for each run. Try the `aurora` template with `--view aurora`, `constellation` with `--view constellation --lang en` or `sky-event` with `--view sun`. The Sun view catches the eclipse on day 5 at 18:00.
 
 You can also supply a `.utmod` file instead of the folder. For an inherited theme, add `--beside base.utmod` to each `sky` command to check references and the texture budget across both themes. Also run `utmark-mod validate` on the entire package, passing any dependencies as folders with `--beside`.
+
+### Play an eclipse on your own screen
+
+This example requires the upcoming Alpha 66 and Lua API 1.0.0-rc.11. With the new tool, run `utmark-mod create mist --template moon`. Replace `mist/ui/sky.json` with the following.
+
+```json
+{"schema":1,"id":"mist:base","moon":{"size_multiplier":5},"profiles":{"mist:blue":{"moon":{"tint_r":0.55}}},"lunar_eclipse":{"peak_day":0,"radius":0.84}}
+```
+
+Create `mist/lua.json` to request two separate permissions. A player can review them before approving this version of your script.
+
+```json
+{"api":"1.0.0-rc.11","scope":"client","revision":1,"entries":["scripts/main.lua"],"permissions":["sky.appearance","sky.events.visual"]}
+```
+
+Create `mist/scripts/main.lua`. The Moon takes three seconds to take on a cooler tint. The shadow crosses its face in ten seconds. The script then restores the base theme.
+
+```lua
+local u = utmark
+u.events.on("world.start", function()
+    if u.sky.transition("mist:blue", 90) then
+        u.sky.play_event("mist:lunar_eclipse", 300)
+        u.time.after(330, function() u.sky.set_profile("mist:base") end)
+    end
+end)
+```
+
+Validate the folder, install it, approve the script and use a temporary mod profile with `mist` as its only sky mod. Leave sky selection on automatic. Start a test session with the Moon above the horizon. A saved sky profile or safe sky blocks the changes. The command-line sky preview disables scripts.
+
+A zero `peak_day` explicitly allows playback in this theme. A positive day leaves that event on the calendar. Only one local effect can play at once. End it early with `u.sky.stop_event("mist:lunar_eclipse")`. Use `sky.read` separately to inspect the displayed sky. The player’s saved profile names remain private.
+
+### Help players find a sky
+
+In the next Launcher, a mod containing a sky appears under **Skies**. Use accurate tags in `mod.json` such as `moon`, `sun`, `stars`, `aurora`, `astronomy`, `atmosphere`, `celestial_events`, `fantasy` or `realism`. Keep the main category, for example `visuals`. A tag cannot make a shared mod local.
