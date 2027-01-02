@@ -1,6 +1,6 @@
 {
    "schema": 3,
-   "serial": 30,
+   "serial": 33,
    "made": "2027-01-02",
    "expires": "2027-04-02",
    "mods": [
@@ -1106,13 +1106,13 @@
          "about": {
             "en": {
                "path": "mods/mythic_skies/README.md",
-               "sha256": "5e8ab4517befcf0975250daf7ddfeca39194ce26e4ff1bb6b3a22600178663cf",
-               "size": 875
+               "sha256": "fd98e0d139e03ecd772c2ad216964a6241244686f37538f569f2fc5f9efeebfe",
+               "size": 1579
             },
             "es": {
                "path": "mods/mythic_skies/README.es.md",
-               "sha256": "790017130f17c27be3d061b1e801c3769f9a4f4b8398e725924d1dc1c954a7e7",
-               "size": 887
+               "sha256": "4eeed291460a3e7c73b088498ab4771c65579df711d019d6020d25a951cf644f",
+               "size": 1745
             }
          },
          "icon": {
@@ -1122,32 +1122,136 @@
          },
          "cover": {
             "path": "mods/mythic_skies/media/cover.jpg",
-            "sha256": "05cfd07348105be4c724db1d7d74001b111c0350d771056269f8a5e4df05e94e",
-            "size": 319052
+            "sha256": "81216bb9b19cf7d0395c17c006fc6848f2d08152f3b74f007c92863a6c33be78",
+            "size": 224714
          },
          "gallery": [
             {
                "path": "mods/mythic_skies/media/cover.jpg",
-               "sha256": "05cfd07348105be4c724db1d7d74001b111c0350d771056269f8a5e4df05e94e",
-               "size": 319052
+               "sha256": "81216bb9b19cf7d0395c17c006fc6848f2d08152f3b74f007c92863a6c33be78",
+               "size": 224714
+            },
+            {
+               "path": "mods/mythic_skies/media/original.jpg",
+               "sha256": "7ec3cc41b5d8488400eafc37a44db29b10a3598ec30666eaa0fb0c00e212f128",
+               "size": 221951
             },
             {
                "path": "mods/mythic_skies/media/moon.jpg",
-               "sha256": "bca2f300473f9a20268831a84bcb8890f4ca42210e932e89ac967a5fa05dd09d",
-               "size": 345513
+               "sha256": "7a5ab7eba5b926ae18c04d7d5174b76d48ab6cabf61fa935ca285b9fe8535eff",
+               "size": 226483
             },
             {
                "path": "mods/mythic_skies/media/quarter.jpg",
-               "sha256": "30e7758b01bb9df33598cb3c5cfd66daaf5304c0befa918d98ec332b772b0951",
-               "size": 144217
+               "sha256": "a027f82073f93ea3392cf25f5b1f5e103557f2940b7192435fb1e18ef9c7f4fb",
+               "size": 183783
             },
             {
                "path": "mods/mythic_skies/media/sun.jpg",
-               "sha256": "46ef72332935b7da65860b7e82a7d961d0a4450ca5dffd90b5142adfab73e081",
-               "size": 369023
+               "sha256": "2c148abbb80a3ce6f12c44e8b7f80b891bcc37b538bda6036be2496670f208aa",
+               "size": 241545
+            },
+            {
+               "path": "mods/mythic_skies/media/veil.jpg",
+               "sha256": "c4c6dedc65bda8858c2215650031a41a80e4212a11231e3e33eada4a68bff5cd",
+               "size": 200741
+            },
+            {
+               "path": "mods/mythic_skies/media/band.jpg",
+               "sha256": "9e9492f324c1d60abe39b4a7af2c8d1ddd3cfe0637759eb20c495a394cc677a5",
+               "size": 169100
             }
          ],
          "releases": [
+            {
+               "version": "1.1.0",
+               "date": "2027-01-02",
+               "channel": "stable",
+               "withdrawn": "",
+               "withdrawn_es": "",
+               "revoked": false,
+               "file": "mythic_skies.utmod",
+               "size": 1408227,
+               "sha256": "13be6c2d006b93995144204f5006872170465daa576861e12158c359fa8588a6",
+               "content": "88bd675c39bd5e8642e91ba1f1ed0d53ac75a2dda9fb4ccfeec19a429cd28723",
+               "unpacked": 1482386,
+               "script": {
+                  "scope": "",
+                  "api": "",
+                  "first_game": "0.2.0-alpha.63",
+                  "permissions": [],
+                  "memory": 0,
+                  "triangles": 0
+               },
+               "pack": {"id":"mythic_skies","version":"1.1.0","api":1,"affects":["presentation"],"dependencies":{"core":"^0.1.0"},"after":[],"before":[],"conflicts":[],"overrides":[]},
+               "mod": {
+   "format": 1,
+   "name": {
+      "en": "Mythic Skies",
+      "es": "Cielos míticos"
+   },
+   "summary": {},
+   "description": {
+      "en": "Watch a giant moon rise above the fjord. The sun appears three times larger and the moon ten times larger. The world keeps its ordinary light and time.",
+      "es": "Observa cómo asoma una luna enorme sobre el fiordo. El Sol se ve tres veces más grande y la Luna diez. El mundo conserva su luz y su horario habituales."
+   },
+   "features": {
+      "en": [
+         "Apple M4, 720p ocean scene. Mean GPU time for the whole frame was 3.47 ms with the usual sky and 3.59 ms with this theme."
+      ],
+      "es": [
+         "Apple M4, océano a 720p. Tiempo medio de GPU por fotograma de 3,47 ms con el cielo habitual y 3,59 ms con este tema."
+      ]
+   },
+   "author": "Utmark",
+   "category": "visuals",
+   "tags": [
+      "sky",
+      "moon",
+      "sun",
+      "fantasy",
+      "aurora",
+      "stars",
+      "atmosphere"
+   ],
+   "gameVersion": ">=0.2.0",
+   "multiplayer": "optional",
+   "optional": {},
+   "permissions": [],
+   "license": "CC0-1.0",
+   "links": {},
+   "icon": "",
+   "cover": "media/cover.jpg",
+   "gallery": [
+      "media/cover.jpg",
+      "media/original.jpg",
+      "media/moon.jpg",
+      "media/quarter.jpg",
+      "media/sun.jpg",
+      "media/veil.jpg",
+      "media/band.jpg"
+   ],
+   "changes": [
+      {
+         "version": "1.1.0",
+         "date": "2027-01-02",
+         "text": {
+            "en": [
+               "Look for green and turquoise curtains above the fjord and a dusty band of stars on moonless nights. The low Sun is warmer and the Moon shows deeper craters."
+            ],
+            "es": [
+               "Busca cortinas verdes y turquesas sobre el fiordo y la franja de polvo de la Vía Láctea en las noches sin luna. El Sol bajo es más cálido y los cráteres lunares tienen más relieve."
+            ]
+         }
+      }
+   ]
+}
+,
+               "reach": "local",
+               "holds": [
+                  "sky"
+               ]
+            },
             {
                "version": "1.0.0",
                "date": "2027-01-01",
@@ -1222,13 +1326,13 @@
          "about": {
             "en": {
                "path": "mods/nine_realms/README.md",
-               "sha256": "9a3a9a56a6acbc1e612cba0365d42c826d4abe5d5dfcde52853418c0d365a1d1",
-               "size": 1530
+               "sha256": "16d710b9d5e51e905d9d02c04518ea6e2dc5483f05e2f7f7f8f909dd68699dd0",
+               "size": 2005
             },
             "es": {
                "path": "mods/nine_realms/README.es.md",
-               "sha256": "08a0c9e6e1cde6a0c8a70059f4fbeef319969d202ac52826a1913eb6c7547c15",
-               "size": 1630
+               "sha256": "e5e5d894c5eb26c9a0169233a73e52ed8036342e9c4c2609fb1a75a2181a693a",
+               "size": 2210
             }
          },
          "icon": {
@@ -2033,13 +2137,13 @@
          "about": {
             "en": {
                "path": "mods/ragnarok/README.md",
-               "sha256": "31fcb21486e79b61be8f806c2013881b90c2207bd814fc0bf3ebed98b80b5e51",
-               "size": 1012
+               "sha256": "54968536332d1ddf506c18bc5ade5d0535f53485ac4d76172dfd5b339b14ae74",
+               "size": 1486
             },
             "es": {
                "path": "mods/ragnarok/README.es.md",
-               "sha256": "1906f7127fc76068bec5271212706e8f97569dd55742cf66fa2815e87ddf84bd",
-               "size": 1114
+               "sha256": "f6d3e3327802b94f902bf0a8773d288d2fbf100a7c6d72f0052be84fc3322796",
+               "size": 1693
             }
          },
          "icon": {
@@ -2059,6 +2163,21 @@
                "size": 237005
             },
             {
+               "path": "mods/ragnarok/media/original.jpg",
+               "sha256": "05f836bb9728f6821f21951cf367da1c00c7da24a8b2a56f1f477b1d655b7fb8",
+               "size": 224546
+            },
+            {
+               "path": "mods/ragnarok/media/comparison.jpg",
+               "sha256": "8fd839ee6a7a2a801e290b1fd5e839e41f66dee6b05a672f214174fb92c74d9c",
+               "size": 225112
+            },
+            {
+               "path": "mods/ragnarok/media/day.jpg",
+               "sha256": "3169fd00a4a9dcc16622ac319cf71e3272b7907e41366df0bd78cb788c50f0a0",
+               "size": 144106
+            },
+            {
                "path": "mods/ragnarok/media/rise.jpg",
                "sha256": "a22b5eb832c63c9dc1501361ca9997a58e853923930263fa1fbc5ca797056b3c",
                "size": 176195
@@ -2075,6 +2194,96 @@
             }
          ],
          "releases": [
+            {
+               "version": "1.0.1",
+               "date": "2027-01-02",
+               "channel": "stable",
+               "withdrawn": "",
+               "withdrawn_es": "",
+               "revoked": false,
+               "file": "ragnarok.utmod",
+               "size": 1303472,
+               "sha256": "18137caa817d05c8ca4fef6e6ac7b9835cb90f46eb57703eed971302f3c19308",
+               "content": "1628e0f211ec32bc443ff564f5166ecd13dfd680c4d53bbc95723986ca2bc9b7",
+               "unpacked": 1319948,
+               "script": {
+                  "scope": "",
+                  "api": "",
+                  "first_game": "0.2.0-alpha.64",
+                  "permissions": [],
+                  "memory": 0,
+                  "triangles": 0
+               },
+               "pack": {"id":"ragnarok","version":"1.0.1","api":1,"affects":["presentation"],"dependencies":{"core":"^0.1.0"},"after":[],"before":[],"conflicts":[],"overrides":[]},
+               "mod": {
+   "format": 1,
+   "name": {
+      "en": "Ragnarök",
+      "es": "Ragnarök"
+   },
+   "summary": {},
+   "description": {
+      "en": "The Sun narrows to a crescent over a burning horizon. A copper comet crosses the winter sky. On red Moon nights, look for a vast, slowly pulsing halo.",
+      "es": "El Sol se reduce a una media luna sobre un horizonte en llamas. Un cometa cobrizo cruza el cielo invernal. En las noches de Luna roja, busca un halo inmenso que palpita lentamente."
+   },
+   "features": {
+      "en": [
+         "Apple M4, 720p ocean scene. Mean GPU time for the whole frame was 3.37 ms with the usual sky and 3.37 ms with this theme."
+      ],
+      "es": [
+         "Apple M4, océano a 720p. Tiempo medio de GPU por fotograma de 3,37 ms con el cielo habitual y 3,37 ms con este tema."
+      ]
+   },
+   "author": "Utmark",
+   "category": "visuals",
+   "tags": [
+      "sky",
+      "sun",
+      "moon",
+      "mythology",
+      "fantasy",
+      "aurora",
+      "atmosphere",
+      "celestial_events"
+   ],
+   "gameVersion": ">=0.2.0",
+   "multiplayer": "optional",
+   "optional": {},
+   "permissions": [],
+   "license": "CC0-1.0",
+   "links": {},
+   "icon": "",
+   "cover": "media/ember.jpg",
+   "gallery": [
+      "media/ember.jpg",
+      "media/original.jpg",
+      "media/comparison.jpg",
+      "media/day.jpg",
+      "media/rise.jpg",
+      "media/night19.jpg",
+      "media/wake.jpg"
+   ],
+   "changes": [
+      {
+         "version": "1.0.1",
+         "date": "2027-01-02",
+         "text": {
+            "en": [
+               "Compare the view with the ordinary sky in the gallery. The guide includes GPU timings. Updated catalogue tags."
+            ],
+            "es": [
+               "Compara la vista con el cielo original en la galería. La guía incluye tiempos de GPU. Actualizadas las etiquetas del catálogo."
+            ]
+         }
+      }
+   ]
+}
+,
+               "reach": "local",
+               "holds": [
+                  "sky"
+               ]
+            },
             {
                "version": "1.0.0",
                "date": "2027-01-02",
@@ -2149,13 +2358,13 @@
          "about": {
             "en": {
                "path": "mods/realistic_astronomy/README.md",
-               "sha256": "c734b66c635b9ea54e12bbb9522994946b32e95885068748d4a3a76b2f73678f",
-               "size": 1556
+               "sha256": "5c984f0a80a5280f32c881986094dbde21621790229620492d3b70170c0f0798",
+               "size": 2030
             },
             "es": {
                "path": "mods/realistic_astronomy/README.es.md",
-               "sha256": "f13f84ccc6a0c4e0d4b3e8feb430fe21611b88de81b3268b910e0bafdc148e7b",
-               "size": 1696
+               "sha256": "e802ab606fee569875b8f3ea8a298666ac9d9de6e0be6f89faa92e9b90c67bd7",
+               "size": 2275
             }
          },
          "icon": {
@@ -2175,6 +2384,16 @@
                "size": 182916
             },
             {
+               "path": "mods/realistic_astronomy/media/original.jpg",
+               "sha256": "05f836bb9728f6821f21951cf367da1c00c7da24a8b2a56f1f477b1d655b7fb8",
+               "size": 224546
+            },
+            {
+               "path": "mods/realistic_astronomy/media/comparison.jpg",
+               "sha256": "0193860bf574333d9896eb185169d22eb2b4dc9b4d7352165187cb812af29914",
+               "size": 224572
+            },
+            {
                "path": "mods/realistic_astronomy/media/band.jpg",
                "sha256": "870e46256d6f1ed04121b7ebe5e3d9a08a87c080c95cfb3a8e950521d440e11a",
                "size": 139479
@@ -2191,6 +2410,94 @@
             }
          ],
          "releases": [
+            {
+               "version": "1.0.1",
+               "date": "2027-01-02",
+               "channel": "stable",
+               "withdrawn": "",
+               "withdrawn_es": "",
+               "revoked": false,
+               "file": "realistic_astronomy.utmod",
+               "size": 972997,
+               "sha256": "1287cca2166769f3fb95e1f1df48528cbb2e5893112b7a34683bb09ab6c80a46",
+               "content": "8152cf18b32428696524701682fc4912222f8316f3a8b3be22c43a3bb5047341",
+               "unpacked": 1045113,
+               "script": {
+                  "scope": "",
+                  "api": "",
+                  "first_game": "0.2.0-alpha.63",
+                  "permissions": [],
+                  "memory": 0,
+                  "triangles": 0
+               },
+               "pack": {"id":"realistic_astronomy","version":"1.0.1","api":1,"affects":["presentation"],"dependencies":{"core":"^0.1.0"},"after":[],"before":[],"conflicts":[],"overrides":[]},
+               "mod": {
+   "format": 1,
+   "name": {
+      "en": "Realistic Astronomy",
+      "es": "Astronomía realista"
+   },
+   "summary": {},
+   "description": {
+      "en": "Look for a narrow dust lane among the stars. The Sun and Moon each span about half a degree. Light and time in your world stay the same.",
+      "es": "Busca una franja de polvo entre las estrellas. El Sol y la Luna ocupan cerca de medio grado cada uno. La luz y la hora de tu mundo siguen igual."
+   },
+   "features": {
+      "en": [
+         "Apple M4, 720p ocean scene. Mean GPU time for the whole frame was 4.03 ms with the usual sky and 3.25 ms with this theme."
+      ],
+      "es": [
+         "Apple M4, océano a 720p. Tiempo medio de GPU por fotograma de 4,03 ms con el cielo habitual y 3,25 ms con este tema."
+      ]
+   },
+   "author": "Utmark",
+   "category": "visuals",
+   "tags": [
+      "sky",
+      "sun",
+      "moon",
+      "stars",
+      "astronomy",
+      "realism",
+      "aurora"
+   ],
+   "gameVersion": ">=0.2.0",
+   "multiplayer": "optional",
+   "optional": {},
+   "permissions": [],
+   "license": "CC0-1.0",
+   "links": {},
+   "icon": "",
+   "cover": "media/cover.jpg",
+   "gallery": [
+      "media/cover.jpg",
+      "media/original.jpg",
+      "media/comparison.jpg",
+      "media/band.jpg",
+      "media/north.jpg",
+      "media/cassiopeia.jpg"
+   ],
+   "changes": [
+      {
+         "version": "1.0.1",
+         "date": "2027-01-02",
+         "text": {
+            "en": [
+               "Compare the view with the ordinary sky in the gallery. The guide includes GPU timings. Updated catalogue tags."
+            ],
+            "es": [
+               "Compara la vista con el cielo original en la galería. La guía incluye tiempos de GPU. Actualizadas las etiquetas del catálogo."
+            ]
+         }
+      }
+   ]
+}
+,
+               "reach": "local",
+               "holds": [
+                  "sky"
+               ]
+            },
             {
                "version": "1.0.0",
                "date": "2027-01-02",
