@@ -1,5 +1,6 @@
 // Loads the generated catalogue and the written explanations once, and answers questions about them.
-// Everything here comes from src/data: nothing is fetched and the game's own repository is never needed.
+// Only local data and public images are needed to build the site.
+import { imageMetadata } from 'astro/assets/utils';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 
@@ -294,13 +295,20 @@ export interface Capture {
   width: number;
   height: number;
 }
+// Reserve the actual thumbnail ratio before a lazy image loads. Read each
+// thumbnail once at build time, independent of the window that produced it.
+const shotHeights = new Map<string, number>();
+for (const path of Object.keys(media)) {
+  if (!path.startsWith('captures/') || !path.endsWith('-960.webp')) continue;
+  const { width, height } = await imageMetadata(readFileSync(join(process.cwd(), 'public/media', path)), path);
+  if (width !== 960) throw new Error(`expected a 960px preview for ${path}`);
+  shotHeights.set(path, height);
+}
+
 /** A real capture of the game, by its name. */
 export function capture(shot: string): Capture {
-  const widths = [1920, 1600, 1440, 1280].filter((w) => `captures/${shot}-${w}.webp` in media);
-  const width = widths[0];
-  if (!width || !(`captures/${shot}-960.webp` in media)) throw new Error(`no capture ${shot}`);
-  const tall = shot.startsWith('launcher-') ? 852 : /^mod-(northern-wildflowers|mythic-skies|realistic-astronomy|ragnarok|nine-realms)-/.test(shot) ? 720 : 716; // of the 1280 wide ones: the Launcher's window, a mod's cover
-  const wide = shot.startsWith('journal-herbarium-') || shot.startsWith('plants-') ? 952 : 1080; // the captured window's content area
-  const height = Math.round((960 * (width === 1920 ? wide : width === 1440 ? 810 : width === 1600 ? 794 : tall)) / width);
+  const width = [1920, 1600, 1440, 1280].find((w) => `captures/${shot}-${w}.webp` in media);
+  const height = shotHeights.get(`captures/${shot}-960.webp`);
+  if (!width || !height) throw new Error(`no capture ${shot}`);
   return { small: `/media/captures/${shot}-960.webp`, large: `/media/captures/${shot}-${width}.webp`, width, height };
 }
