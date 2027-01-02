@@ -2881,5 +2881,143 @@
     "es": "Id del gesto"
    }
   ]
+ },
+ "sky.sunrise": {
+  "group": "sky",
+  "often": "sometimes",
+  "since": "1.0.0-rc.11",
+  "permission": "sky.read",
+  "en": "The centre of the Sun rises above the geometric horizon. Ridges may still hide it.",
+  "es": "El centro del Sol supera el horizonte geométrico. Las montañas aún pueden ocultarlo.",
+  "fields": []
+ },
+ "sky.sunset": {
+  "group": "sky",
+  "often": "sometimes",
+  "since": "1.0.0-rc.11",
+  "permission": "sky.read",
+  "en": "The centre of the Sun slips below the horizon. Twilight can continue.",
+  "es": "El centro del Sol se oculta bajo el horizonte. Puede quedar luz de crepúsculo.",
+  "fields": []
+ },
+ "sky.moonrise": {
+  "group": "sky",
+  "often": "sometimes",
+  "since": "1.0.0-rc.11",
+  "permission": "sky.read",
+  "en": "The Moon’s centre rises above the horizon, even during daylight.",
+  "es": "El centro de la Luna supera el horizonte, incluso de día.",
+  "fields": []
+ },
+ "sky.moonset": {
+  "group": "sky",
+  "often": "sometimes",
+  "since": "1.0.0-rc.11",
+  "permission": "sky.read",
+  "en": "The centre of the Moon drops below the horizon.",
+  "es": "El centro de la Luna baja del horizonte.",
+  "fields": []
+ },
+ "sky.phase_changed": {
+  "group": "sky",
+  "often": "sometimes",
+  "since": "1.0.0-rc.11",
+  "permission": "sky.read",
+  "en": "The Moon reaches a different eighth of its cycle. A time jump reports the destination once.",
+  "es": "La Luna pasa a otro octavo del ciclo. Un salto de tiempo solo comunica la fase de destino.",
+  "fields": [
+   {
+    "name": "phase",
+    "type": "integer",
+    "en": "Nearest eighth from 0 to 7, with 0 for new Moon and 4 for full Moon",
+    "es": "Octavo más cercano de 0 a 7, con 0 para luna nueva y 4 para luna llena"
+   }
+  ]
+ },
+ "sky.red_moon_started": {
+  "group": "sky",
+  "often": "sometimes",
+  "since": "1.0.0-rc.11",
+  "permission": "sky.read",
+  "en": "The red Moon becomes active in the local sky.",
+  "es": "La luna roja se activa en el cielo local.",
+  "fields": []
+ },
+ "sky.red_moon_ended": {
+  "group": "sky",
+  "often": "sometimes",
+  "since": "1.0.0-rc.11",
+  "permission": "sky.read",
+  "en": "The red Moon ends. Read sky.moon() for the current disc.",
+  "es": "Termina la luna roja. Consulta el disco actual con sky.moon().",
+  "fields": []
+ },
+ "sky.aurora_started": {
+  "group": "sky",
+  "often": "sometimes",
+  "since": "1.0.0-rc.11",
+  "permission": "sky.read",
+  "en": "Aurora intensity rises above zero. Cloud cover may still obscure it.",
+  "es": "La intensidad de la aurora supera el cero. Las nubes aún pueden ocultarla.",
+  "fields": []
+ },
+ "sky.aurora_ended": {
+  "group": "sky",
+  "often": "sometimes",
+  "since": "1.0.0-rc.11",
+  "permission": "sky.read",
+  "en": "The intensity of the local aurora falls to zero.",
+  "es": "La intensidad de la aurora local cae a cero.",
+  "fields": []
+ },
+ "sky.eclipse_started": {
+  "group": "sky",
+  "often": "sometimes",
+  "since": "1.0.0-rc.11",
+  "permission": "sky.read",
+  "en": "An eclipse begins in the local sky. Check body to tell a solar eclipse from a lunar one.",
+  "es": "Empieza un eclipse en el cielo local. Consulta body para distinguir uno solar de uno lunar.",
+  "fields": [
+   {
+    "name": "body",
+    "type": "string",
+    "en": "sun or moon",
+    "es": "sun o moon"
+   }
+  ]
+ },
+ "sky.eclipse_ended": {
+  "group": "sky",
+  "often": "sometimes",
+  "since": "1.0.0-rc.11",
+  "permission": "sky.read",
+  "en": "An eclipse ends for the named disc.",
+  "es": "Termina el eclipse del disco indicado.",
+  "fields": [
+   {
+    "name": "body",
+    "type": "string",
+    "en": "sun or moon",
+    "es": "sun o moon"
+   }
+  ]
+ },
+ "sky.meteor_shower": {
+  "group": "sky",
+  "often": "sometimes",
+  "since": "1.0.0-rc.11",
+  "permission": "sky.read",
+  "en": "A meteor shower begins. You receive one notice for the shower, regardless of the meteor count.",
+  "es": "Empieza una lluvia de estrellas. Recibes un aviso por lluvia, con independencia del número de meteoros.",
+  "fields": []
+ },
+ "sky.profile_changed": {
+  "group": "sky",
+  "often": "sometimes",
+  "since": "1.0.0-rc.11",
+  "permission": "sky.read",
+  "en": "The local sky revision or session variant changes. Read sky.profile() for the new selection.",
+  "es": "Cambia la revisión del cielo local o su variante de sesión. Consulta la nueva selección con sky.profile().",
+  "fields": []
  }
 }

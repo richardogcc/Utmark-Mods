@@ -1,5 +1,5 @@
 {
- "api": "1.0.0-rc.10",
+ "api": "1.0.0-rc.11",
  "versions": [
   {
    "api": "0.1.0",
@@ -84,6 +84,12 @@
    "game": "0.2.0-alpha.54",
    "en": "Marine definitions, personal sightings and local water samples",
    "es": "Definiciones marinas, avistamientos personales y muestras locales de agua"
+  },
+  {
+   "api": "1.0.0-rc.11",
+   "game": "0.2.0-alpha.66",
+   "en": "Local sky readings and observations",
+   "es": "Consultas y observaciones del cielo local"
   }
  ],
  "platforms": [
@@ -1598,6 +1604,237 @@
    "es": "Consulta una ficha del diario local, por ejemplo core:marine.orca o core:orca. Devuelve false para fichas desconocidas. Omite las posiciones y la presencia actual."
   },
   {
+   "name": "sky.current",
+   "args": "",
+   "result": "table|nil",
+   "side": "C",
+   "permission": "sky.read",
+   "since": "1.0.0-rc.11",
+   "persists": false,
+   "en": "World milliseconds, season ID, daylight and lunar phase from the last local frame.",
+   "es": "Milisegundos del mundo, estación, luz diurna y fase lunar del último fotograma local."
+  },
+  {
+   "name": "sky.profile",
+   "args": "",
+   "result": "table|nil",
+   "side": "C",
+   "permission": "sky.read",
+   "since": "1.0.0-rc.11",
+   "persists": false,
+   "en": "Effective theme IDs for the Sun, Moon and red Moon, and optional session variant ID. Omits personal names.",
+   "es": "Temas efectivos del Sol, la Luna y la Luna roja, y variante de sesión opcional. Omite los nombres personales."
+  },
+  {
+   "name": "sky.sun",
+   "args": "",
+   "result": "table|nil",
+   "side": "C",
+   "permission": "sky.read",
+   "since": "1.0.0-rc.11",
+   "persists": false,
+   "en": "Sun direction, elevation and apparent diameter in degrees.",
+   "es": "Dirección del Sol, elevación y diámetro aparente en grados."
+  },
+  {
+   "name": "sky.moon",
+   "args": "",
+   "result": "table|nil",
+   "side": "C",
+   "permission": "sky.read",
+   "since": "1.0.0-rc.11",
+   "persists": false,
+   "en": "Moon direction, elevation and apparent diameter in degrees, phase and lit fraction.",
+   "es": "Dirección de la Luna, elevación y diámetro aparente en grados, fase y fracción iluminada."
+  },
+  {
+   "name": "sky.moon_phase",
+   "args": "",
+   "result": "number|nil",
+   "side": "C",
+   "permission": "sky.read",
+   "since": "1.0.0-rc.11",
+   "persists": false,
+   "en": "Fraction of one orbit from new Moon, 0.5 at full Moon.",
+   "es": "Fracción de la órbita desde la luna nueva, 0,5 en luna llena."
+  },
+  {
+   "name": "sky.sun_direction",
+   "args": "",
+   "result": "table|nil",
+   "side": "C",
+   "permission": "sky.read",
+   "since": "1.0.0-rc.11",
+   "persists": false,
+   "en": "Unit vector towards the Sun in world axes, Y up.",
+   "es": "Vector unitario hacia el Sol en ejes del mundo, Y hacia arriba."
+  },
+  {
+   "name": "sky.moon_direction",
+   "args": "",
+   "result": "table|nil",
+   "side": "C",
+   "permission": "sky.read",
+   "since": "1.0.0-rc.11",
+   "persists": false,
+   "en": "Unit vector towards the Moon in world axes, Y up.",
+   "es": "Vector unitario hacia la Luna en ejes del mundo, Y hacia arriba."
+  },
+  {
+   "name": "sky.celestial_bodies",
+   "args": "",
+   "result": "table|nil",
+   "side": "C",
+   "permission": "sky.read",
+   "since": "1.0.0-rc.11",
+   "persists": false,
+   "en": "Up to four themed bodies, each with ID, kind, current direction and seasonal availability.",
+   "es": "Hasta cuatro astros del tema con identificador, tipo, dirección actual y disponibilidad estacional."
+  },
+  {
+   "name": "sky.constellations",
+   "args": "",
+   "result": "table|nil",
+   "side": "C",
+   "permission": "sky.read",
+   "since": "1.0.0-rc.11",
+   "persists": false,
+   "en": "Up to sixteen figures with ID, local name and seasonal availability.",
+   "es": "Hasta dieciséis constelaciones con identificador, nombre local y disponibilidad estacional."
+  },
+  {
+   "name": "sky.aurora",
+   "args": "",
+   "result": "table|nil",
+   "side": "C",
+   "permission": "sky.read",
+   "since": "1.0.0-rc.11",
+   "persists": false,
+   "en": "Activity, twilight visibility and current intensity of the northern lights.",
+   "es": "Actividad, visibilidad crepuscular e intensidad actual de la aurora boreal."
+  },
+  {
+   "name": "sky.active_events",
+   "args": "",
+   "result": "table|nil",
+   "side": "C",
+   "permission": "sky.read",
+   "since": "1.0.0-rc.11",
+   "persists": false,
+   "en": "Local event flags including transits, comet and meteor shower. Clouds and terrain can obscure them.",
+   "es": "Indicadores locales de eclipses, cometa y lluvia de meteoros. Las nubes y el terreno pueden ocultarlos."
+  },
+  {
+   "name": "sky.profiles",
+   "args": "",
+   "result": "table|nil",
+   "side": "C",
+   "permission": "sky.read",
+   "since": "1.0.0-rc.11",
+   "persists": false,
+   "en": "Enabled automatic theme ID followed by its public session profiles. Never lists the player’s saved profiles.",
+   "es": "Identificador del tema automático activo seguido de sus perfiles públicos de sesión. Omite los perfiles guardados por el jugador."
+  },
+  {
+   "name": "sky.set_profile",
+   "args": "id:string",
+   "result": "boolean",
+   "side": "C",
+   "permission": "sky.appearance",
+   "since": "1.0.0-rc.11",
+   "persists": false,
+   "en": "Select a session profile of this automatic theme immediately. Pass the theme ID to return to its defaults.",
+   "es": "Selecciona inmediatamente un perfil de sesión de este tema automático. Su identificador de tema restaura la apariencia predeterminada."
+  },
+  {
+   "name": "sky.transition",
+   "args": "id:string,ticks:integer",
+   "result": "boolean",
+   "side": "C",
+   "permission": "sky.appearance",
+   "since": "1.0.0-rc.11",
+   "persists": false,
+   "en": "Ease into a session profile of this automatic theme over 1–1800 presentation ticks.",
+   "es": "Cambia gradualmente a un perfil de sesión de este tema automático durante 1 a 1800 ticks de presentación."
+  },
+  {
+   "name": "sky.set_component",
+   "args": "id:string,properties?:table",
+   "result": "boolean",
+   "side": "C",
+   "permission": "sky.appearance",
+   "since": "1.0.0-rc.11",
+   "persists": false,
+   "en": "Replace the active automatic theme’s Sun, Moon or red Moon patch for this session. Values are thousandths. Omit properties to clear.",
+   "es": "Sustituye los ajustes del Sol, la Luna o la Luna roja del tema automático activo durante la sesión. Usa milésimas. Omite las propiedades para restaurar el componente."
+  },
+  {
+   "name": "sky.hide_body",
+   "args": "id:string",
+   "result": "boolean",
+   "side": "C",
+   "permission": "sky.bodies",
+   "since": "1.0.0-rc.11",
+   "persists": false,
+   "en": "Hide one of this theme’s extra bodies for this session.",
+   "es": "Oculta un astro adicional de este tema durante la sesión."
+  },
+  {
+   "name": "sky.show_body",
+   "args": "id:string",
+   "result": "boolean",
+   "side": "C",
+   "permission": "sky.bodies",
+   "since": "1.0.0-rc.11",
+   "persists": false,
+   "en": "Restore a hidden body of this theme. Visibility still depends on season and position.",
+   "es": "Restablece un astro oculto de este tema. La visibilidad sigue dependiendo de la estación y la posición."
+  },
+  {
+   "name": "sky.play_event",
+   "args": "id:string,ticks?:integer",
+   "result": "boolean",
+   "side": "C",
+   "permission": "sky.events.visual",
+   "since": "1.0.0-rc.11",
+   "persists": false,
+   "en": "Play one unscheduled eclipse or comet declared by this theme for 30–1800 presentation ticks (default 900).",
+   "es": "Reproduce un eclipse o cometa sin fecha de este tema durante 30–1800 ticks de presentación (900 por defecto)."
+  },
+  {
+   "name": "sky.stop_event",
+   "args": "id:string",
+   "result": "boolean",
+   "side": "C",
+   "permission": "sky.events.visual",
+   "since": "1.0.0-rc.11",
+   "persists": false,
+   "en": "Stop this theme’s matching local playback. Scheduled events are unaffected.",
+   "es": "Detiene la reproducción local de ese fenómeno de este tema. El calendario se mantiene intacto."
+  },
+  {
+   "name": "sky.play_shared_event",
+   "args": "id:string,ticks?:integer",
+   "result": "boolean",
+   "side": "S",
+   "permission": "sky.events.shared",
+   "since": "1.0.0-rc.11",
+   "persists": false,
+   "en": "Start one declared visual transit on the host tick for clients using this theme. 30–1800 ticks, default 900.",
+   "es": "Inicia un fenómeno visual declarado en el tick del servidor para los clientes que usan este tema. De 30 a 1800 ticks, 900 por defecto."
+  },
+  {
+   "name": "sky.stop_shared_event",
+   "args": "id:string",
+   "result": "boolean",
+   "side": "S",
+   "permission": "sky.events.shared",
+   "since": "1.0.0-rc.11",
+   "persists": false,
+   "en": "Stop this pack’s matching shared transit. Local calendars are unaffected.",
+   "es": "Detiene el fenómeno compartido de este paquete sin cambiar el calendario."
+  },
+  {
    "name": "marine.body",
    "args": "id:string",
    "result": "table|nil",
@@ -2338,6 +2575,31 @@
    "id": "quests",
    "en": "See players' tasks and journal.",
    "es": "Ver los encargos y el diario de los jugadores."
+  },
+  {
+   "id": "sky.appearance",
+   "en": "Change discs, stars, the Milky Way and auroras of this mod’s automatic theme during this session.",
+   "es": "Cambiar los discos, las estrellas, la Vía Láctea y las auroras del tema automático de este mod durante la sesión."
+  },
+  {
+   "id": "sky.bodies",
+   "en": "Hide and restore extra celestial bodies belonging to this mod.",
+   "es": "Ocultar y volver a mostrar los astros adicionales de este mod."
+  },
+  {
+   "id": "sky.events.shared",
+   "en": "Start or stop a synchronised eclipse or comet from the server for players using this sky.",
+   "es": "Iniciar o detener desde el servidor un eclipse o cometa sincronizado para quienes usen este cielo."
+  },
+  {
+   "id": "sky.events.visual",
+   "en": "Play or stop a local eclipse or comet from this mod without changing the world calendar.",
+   "es": "Reproducir o detener un eclipse o cometa local de este mod sin cambiar el calendario del mundo."
+  },
+  {
+   "id": "sky.read",
+   "en": "Observe your local sky, active sky themes, celestial bodies and events.",
+   "es": "Consultar el cielo local, los temas celestes activos, los astros y los fenómenos celestes."
   },
   {
    "id": "storage",

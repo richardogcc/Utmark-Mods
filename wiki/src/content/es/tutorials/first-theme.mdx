@@ -325,7 +325,7 @@ derivado incluye `bodies`, sustituye la lista entera. Para vaciarla usa
 
 ### Previsualizar el cielo en el juego
 
-Estas órdenes requieren la próxima versión de `utmark-mod`, prevista para la Alpha 66. Usa la herramienta incluida junto al ejecutable del juego. En una carpeta nueva, crea un planeta con anillos y comprueba su aspecto en el cielo de invierno.
+Estas órdenes requieren `utmark-mod` de la Alpha 66 o posterior. Usa la herramienta incluida junto al ejecutable del juego. En una carpeta nueva, crea un planeta con anillos y comprueba su aspecto en el cielo de invierno.
 
 ```sh
 utmark-mod create frost --template celestial-body
@@ -342,7 +342,7 @@ También puedes usar un archivo `.utmod` en lugar de la carpeta. Si el tema here
 
 ### Reproduce un eclipse en tu pantalla
 
-Este ejemplo requiere la próxima Alpha 66 y la API Lua 1.0.0-rc.11. Con la nueva herramienta, ejecuta `utmark-mod create mist --template moon`. Sustituye el contenido de `mist/ui/sky.json` por el siguiente.
+Este ejemplo requiere la Alpha 66 y la API Lua 1.0.0-rc.11. Con la nueva herramienta, ejecuta `utmark-mod create mist --template moon`. Sustituye el contenido de `mist/ui/sky.json` por el siguiente.
 
 ```json
 {"schema":1,"id":"mist:base","moon":{"size_multiplier":5},"profiles":{"mist:blue":{"moon":{"tint_r":0.55}}},"lunar_eclipse":{"peak_day":0,"radius":0.84}}
@@ -402,4 +402,4 @@ de `world.start`.
 
 ### Ayuda a encontrar tu cielo
 
-En la próxima versión del Launcher, los mods que incluyen un cielo aparecen en **Cielos**. Usa etiquetas precisas en `mod.json`, como `moon`, `sun`, `stars`, `aurora`, `astronomy`, `atmosphere`, `celestial_events`, `fantasy` o `realism`. Conserva la categoría principal, por ejemplo `visuals`. Una etiqueta no puede convertir un mod compartido en local.
+Desde el Launcher 1.17.4, los mods que incluyen un cielo aparecen en **Cielos**. Usa etiquetas precisas en `mod.json`, como `moon`, `sun`, `stars`, `aurora`, `astronomy`, `atmosphere`, `celestial_events`, `fantasy` o `realism`. Conserva la categoría principal, por ejemplo `visuals`. Una etiqueta no puede convertir un mod compartido en local.

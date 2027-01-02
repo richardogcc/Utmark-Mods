@@ -55,6 +55,10 @@
   {
    "api": "1.0.0-rc.10",
    "game": "0.2.0-alpha.54"
+  },
+  {
+   "api": "1.0.0-rc.11",
+   "game": "0.2.0-alpha.66"
   }
  ],
  "events": [
@@ -2349,6 +2353,58 @@
   {
    "name": "gesture.cancelled",
    "side": "client"
+  },
+  {
+   "name": "sky.sunrise",
+   "side": "client"
+  },
+  {
+   "name": "sky.sunset",
+   "side": "client"
+  },
+  {
+   "name": "sky.moonrise",
+   "side": "client"
+  },
+  {
+   "name": "sky.moonset",
+   "side": "client"
+  },
+  {
+   "name": "sky.phase_changed",
+   "side": "client"
+  },
+  {
+   "name": "sky.red_moon_started",
+   "side": "client"
+  },
+  {
+   "name": "sky.red_moon_ended",
+   "side": "client"
+  },
+  {
+   "name": "sky.aurora_started",
+   "side": "client"
+  },
+  {
+   "name": "sky.aurora_ended",
+   "side": "client"
+  },
+  {
+   "name": "sky.eclipse_started",
+   "side": "client"
+  },
+  {
+   "name": "sky.eclipse_ended",
+   "side": "client"
+  },
+  {
+   "name": "sky.meteor_shower",
+   "side": "client"
+  },
+  {
+   "name": "sky.profile_changed",
+   "side": "client"
   }
  ],
  "format": 1,
@@ -3408,6 +3464,174 @@
    "side": "C",
    "signature": "id:string",
    "since": "1.0.0-rc.10"
+  },
+  {
+   "name": "sky.current",
+   "permission": "sky.read",
+   "result": "table|nil",
+   "side": "C",
+   "signature": "",
+   "since": "1.0.0-rc.11"
+  },
+  {
+   "name": "sky.profile",
+   "permission": "sky.read",
+   "result": "table|nil",
+   "side": "C",
+   "signature": "",
+   "since": "1.0.0-rc.11"
+  },
+  {
+   "name": "sky.sun",
+   "permission": "sky.read",
+   "result": "table|nil",
+   "side": "C",
+   "signature": "",
+   "since": "1.0.0-rc.11"
+  },
+  {
+   "name": "sky.moon",
+   "permission": "sky.read",
+   "result": "table|nil",
+   "side": "C",
+   "signature": "",
+   "since": "1.0.0-rc.11"
+  },
+  {
+   "name": "sky.moon_phase",
+   "permission": "sky.read",
+   "result": "number|nil",
+   "side": "C",
+   "signature": "",
+   "since": "1.0.0-rc.11"
+  },
+  {
+   "name": "sky.sun_direction",
+   "permission": "sky.read",
+   "result": "table|nil",
+   "side": "C",
+   "signature": "",
+   "since": "1.0.0-rc.11"
+  },
+  {
+   "name": "sky.moon_direction",
+   "permission": "sky.read",
+   "result": "table|nil",
+   "side": "C",
+   "signature": "",
+   "since": "1.0.0-rc.11"
+  },
+  {
+   "name": "sky.celestial_bodies",
+   "permission": "sky.read",
+   "result": "table|nil",
+   "side": "C",
+   "signature": "",
+   "since": "1.0.0-rc.11"
+  },
+  {
+   "name": "sky.constellations",
+   "permission": "sky.read",
+   "result": "table|nil",
+   "side": "C",
+   "signature": "",
+   "since": "1.0.0-rc.11"
+  },
+  {
+   "name": "sky.aurora",
+   "permission": "sky.read",
+   "result": "table|nil",
+   "side": "C",
+   "signature": "",
+   "since": "1.0.0-rc.11"
+  },
+  {
+   "name": "sky.active_events",
+   "permission": "sky.read",
+   "result": "table|nil",
+   "side": "C",
+   "signature": "",
+   "since": "1.0.0-rc.11"
+  },
+  {
+   "name": "sky.profiles",
+   "permission": "sky.read",
+   "result": "table|nil",
+   "side": "C",
+   "signature": "",
+   "since": "1.0.0-rc.11"
+  },
+  {
+   "name": "sky.set_profile",
+   "permission": "sky.appearance",
+   "result": "boolean",
+   "side": "C",
+   "signature": "id:string",
+   "since": "1.0.0-rc.11"
+  },
+  {
+   "name": "sky.transition",
+   "permission": "sky.appearance",
+   "result": "boolean",
+   "side": "C",
+   "signature": "id:string,ticks:integer",
+   "since": "1.0.0-rc.11"
+  },
+  {
+   "name": "sky.set_component",
+   "permission": "sky.appearance",
+   "result": "boolean",
+   "side": "C",
+   "signature": "id:string,properties?:table",
+   "since": "1.0.0-rc.11"
+  },
+  {
+   "name": "sky.hide_body",
+   "permission": "sky.bodies",
+   "result": "boolean",
+   "side": "C",
+   "signature": "id:string",
+   "since": "1.0.0-rc.11"
+  },
+  {
+   "name": "sky.show_body",
+   "permission": "sky.bodies",
+   "result": "boolean",
+   "side": "C",
+   "signature": "id:string",
+   "since": "1.0.0-rc.11"
+  },
+  {
+   "name": "sky.play_event",
+   "permission": "sky.events.visual",
+   "result": "boolean",
+   "side": "C",
+   "signature": "id:string,ticks?:integer",
+   "since": "1.0.0-rc.11"
+  },
+  {
+   "name": "sky.stop_event",
+   "permission": "sky.events.visual",
+   "result": "boolean",
+   "side": "C",
+   "signature": "id:string",
+   "since": "1.0.0-rc.11"
+  },
+  {
+   "name": "sky.play_shared_event",
+   "permission": "sky.events.shared",
+   "result": "boolean",
+   "side": "S",
+   "signature": "id:string,ticks?:integer",
+   "since": "1.0.0-rc.11"
+  },
+  {
+   "name": "sky.stop_shared_event",
+   "permission": "sky.events.shared",
+   "result": "boolean",
+   "side": "S",
+   "signature": "id:string",
+   "since": "1.0.0-rc.11"
   },
   {
    "name": "marine.body",
@@ -11064,7 +11288,7 @@
    "veil": ""
   }
  ],
- "lua_api": "1.0.0-rc.10",
+ "lua_api": "1.0.0-rc.11",
  "pack_api": 1,
  "points": [
   {

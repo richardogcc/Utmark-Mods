@@ -3976,5 +3976,414 @@
    "    end",
    "end)"
   ]
+ },
+ "sky.current": {
+  "en": {
+   "lead": "Use the last local frame to compare daylight at two times of year.",
+   "none": "world_ms, season, daylight (0–1), moon_phase. Returns nil without a physical sky."
+  },
+  "es": {
+   "lead": "Compara la luz de dos épocas del año a partir del último fotograma local.",
+   "none": "world_ms, season, daylight (0–1), moon_phase. Devuelve nil si no hay cielo físico."
+  },
+  "code": [
+   "utmark.events.on(\"world.start\", function()",
+   "    local sky = utmark.sky.current()",
+   "    if sky then utmark.log.info(sky.season) end",
+   "end)"
+  ]
+ },
+ "sky.profile": {
+  "en": {
+   "lead": "Find which theme supplies each disc without reading the player's private profile names.",
+   "none": "sun, moon, red_moon, variant. Returns nil without a physical sky."
+  },
+  "es": {
+   "lead": "Consulta qué tema aporta cada disco sin leer los nombres de los perfiles privados del jugador.",
+   "none": "sun, moon, red_moon, variant. Devuelve nil si no hay cielo físico."
+  },
+  "code": [
+   "utmark.events.on(\"world.start\", function()",
+   "    local sky = utmark.sky.profile()",
+   "    if sky and sky.variant then utmark.log.info(sky.variant) end",
+   "end)"
+  ]
+ },
+ "sky.sun": {
+  "en": {
+   "lead": "Read the Sun’s direction and apparent diameter. A positive elevation can still put the Sun behind a ridge.",
+   "none": "direction, elevation_deg, diameter_deg. Returns nil without a physical sky."
+  },
+  "es": {
+   "lead": "Consulta la dirección y el diámetro aparente del Sol. Una cresta puede ocultarlo aunque su elevación sea positiva.",
+   "none": "direction, elevation_deg, diameter_deg. Devuelve nil si no hay cielo físico."
+  },
+  "code": [
+   "utmark.events.on(\"world.start\", function()",
+   "    local sky = utmark.sky.sun()",
+   "    if sky and sky.elevation_deg > 0 then utmark.log.info(\"Day\") end",
+   "end)"
+  ]
+ },
+ "sky.moon": {
+  "en": {
+   "lead": "Check how much of the lunar disc is illuminated and how large it looks in this sky.",
+   "none": "direction, elevation_deg, diameter_deg, phase, illuminated. Returns nil without a physical sky."
+  },
+  "es": {
+   "lead": "Comprueba qué parte del disco lunar está iluminada y su tamaño aparente en este cielo.",
+   "none": "direction, elevation_deg, diameter_deg, phase, illuminated. Devuelve nil si no hay cielo físico."
+  },
+  "code": [
+   "utmark.events.on(\"world.start\", function()",
+   "    local sky = utmark.sky.moon()",
+   "    if sky and sky.illuminated > 0.9 then utmark.log.info(\"Bright moon\") end",
+   "end)"
+  ]
+ },
+ "sky.moon_phase": {
+  "en": {
+   "lead": "Follow the continuous lunar cycle. Use sky.phase_changed for a notice at the nearest eighth.",
+   "none": "0 = new Moon · 0.5 = full Moon. Returns nil without a physical sky."
+  },
+  "es": {
+   "lead": "Sigue el ciclo lunar continuo. Usa sky.phase_changed para recibir avisos al cambiar de octavo.",
+   "none": "0 = luna nueva · 0.5 = luna llena. Devuelve nil si no hay cielo físico."
+  },
+  "code": [
+   "utmark.events.on(\"world.start\", function()",
+   "    local sky = utmark.sky.moon_phase()",
+   "    if sky and sky >= 0.45 and sky <= 0.55 then utmark.log.info(\"Near full\") end",
+   "end)"
+  ]
+ },
+ "sky.sun_direction": {
+  "en": {
+   "lead": "Read a world-space unit vector towards the Sun. The y component crosses zero at the geometric horizon.",
+   "none": "x, y, z. Returns nil without a physical sky."
+  },
+  "es": {
+   "lead": "Obtén un vector unitario en coordenadas del mundo hacia el Sol. La componente y cruza el cero en el horizonte geométrico.",
+   "none": "x, y, z. Devuelve nil si no hay cielo físico."
+  },
+  "code": [
+   "utmark.events.on(\"world.start\", function()",
+   "    local sky = utmark.sky.sun_direction()",
+   "    if sky and sky.y > 0 then utmark.log.info(\"Above horizon\") end",
+   "end)"
+  ]
+ },
+ "sky.moon_direction": {
+  "en": {
+   "lead": "Read a world-space unit vector towards the Moon. The y component crosses zero at the geometric horizon.",
+   "none": "x, y, z. Returns nil without a physical sky."
+  },
+  "es": {
+   "lead": "Obtén un vector unitario en coordenadas del mundo hacia la Luna. La componente y cruza el cero en el horizonte geométrico.",
+   "none": "x, y, z. Devuelve nil si no hay cielo físico."
+  },
+  "code": [
+   "utmark.events.on(\"world.start\", function()",
+   "    local sky = utmark.sky.moon_direction()",
+   "    if sky and sky.y > 0 then utmark.log.info(\"Above horizon\") end",
+   "end)"
+  ]
+ },
+ "sky.celestial_bodies": {
+  "en": {
+   "lead": "List up to four additional bodies. Check the season and the direction before suggesting where to look.",
+   "none": "id, type, direction, in_season. Returns nil without a physical sky."
+  },
+  "es": {
+   "lead": "Enumera hasta cuatro astros adicionales. Comprueba la estación y la dirección antes de sugerir dónde mirar.",
+   "none": "id, type, direction, in_season. Devuelve nil si no hay cielo físico."
+  },
+  "code": [
+   "utmark.events.on(\"world.start\", function()",
+   "    local sky = utmark.sky.celestial_bodies()",
+   "    if not sky then return end",
+   "    for i = 1, #sky do",
+   "        local body = sky[i]",
+   "        if body.in_season and body.direction.y > 0 then utmark.log.info(body.id) end",
+   "    end",
+   "end)"
+  ]
+ },
+ "sky.constellations": {
+  "en": {
+   "lead": "List up to sixteen figures with localised names. A figure in season may be below the horizon.",
+   "none": "id, name, in_season. Returns nil without a physical sky."
+  },
+  "es": {
+   "lead": "Enumera hasta dieciséis figuras con nombres traducidos. Una figura de temporada puede quedar bajo el horizonte.",
+   "none": "id, name, in_season. Devuelve nil si no hay cielo físico."
+  },
+  "code": [
+   "utmark.events.on(\"world.start\", function()",
+   "    local sky = utmark.sky.constellations()",
+   "    if not sky then return end",
+   "    for i = 1, #sky do",
+   "        local figure = sky[i]",
+   "        if figure.in_season then utmark.log.info(figure.name) end",
+   "    end",
+   "end)"
+  ]
+ },
+ "sky.aurora": {
+  "en": {
+   "lead": "Compare auroral activity with the light visible in twilight. Clouds can hide the display.",
+   "none": "activity, visibility, intensity. Returns nil without a physical sky."
+  },
+  "es": {
+   "lead": "Compara la actividad de la aurora con su visibilidad al anochecer. Las nubes pueden ocultarla.",
+   "none": "activity, visibility, intensity. Devuelve nil si no hay cielo físico."
+  },
+  "code": [
+   "utmark.events.on(\"world.start\", function()",
+   "    local sky = utmark.sky.aurora()",
+   "    if sky and sky.intensity > 0 then utmark.log.info(\"Aurora\") end",
+   "end)"
+  ]
+ },
+ "sky.active_events": {
+  "en": {
+   "lead": "Check which phenomena are active even when the view is blocked.",
+   "none": "solar_eclipse, lunar_eclipse, comet, red_moon, aurora, meteor_shower. Returns nil without a physical sky."
+  },
+  "es": {
+   "lead": "Consulta qué fenómenos están activos aunque haya obstáculos a la vista.",
+   "none": "solar_eclipse, lunar_eclipse, comet, red_moon, aurora, meteor_shower. Devuelve nil si no hay cielo físico."
+  },
+  "code": [
+   "utmark.events.on(\"world.start\", function()",
+   "    local sky = utmark.sky.active_events()",
+   "    if sky and sky.comet then utmark.log.info(\"Comet active\") end",
+   "end)"
+  ]
+ },
+ "sky.profiles": {
+  "en": {
+   "lead": "Get the automatic theme ID followed by its public variants. An empty list means no automatic theme is available.",
+   "none": "IDs in order. Returns nil without a physical sky."
+  },
+  "es": {
+   "lead": "Obtén el identificador del tema automático y sus variantes públicas. Una lista vacía indica que no hay tema automático.",
+   "none": "Identificadores en orden. Devuelve nil si no hay cielo físico."
+  },
+  "code": [
+   "utmark.events.on(\"world.start\", function()",
+   "    local sky = utmark.sky.profiles()",
+   "    if sky and sky[1] then utmark.log.info(sky[1]) end",
+   "end)"
+  ]
+ },
+ "sky.set_profile": {
+  "en": {
+   "lead": "Switch immediately to one of your sky variants. This clears temporary disc edits.",
+   "params": {
+    "id": "A variant ID from profiles in your ui/sky.json or the theme ID to reset it."
+   },
+   "none": "True on success. A saved selection, a forced theme or safe sky can block changes by the automatic provider."
+  },
+  "es": {
+   "lead": "Activa al instante una variante de tu cielo. Se descartan los ajustes temporales de los discos.",
+   "params": {
+    "id": "Identificador de una variante de profiles en tu ui/sky.json o del propio tema para restablecerlo."
+   },
+   "none": "Devuelve true si se aplica. Una selección guardada, un tema forzado o el modo de cielo seguro pueden impedir los cambios del proveedor automático."
+  },
+  "code": [
+   "utmark.events.on(\"world.start\", function()",
+   "    utmark.sky.set_profile(\"mist:blue\")",
+   "end)"
+  ]
+ },
+ "sky.transition": {
+  "en": {
+   "lead": "Blend from the current appearance. A second transition starts from the intermediate colours.",
+   "params": {
+    "id": "A variant ID from profiles in your ui/sky.json or the theme ID to reset it.",
+    "ticks": "1–1800 ticks at 30 ticks per second."
+   },
+   "none": "True on success. A saved selection, a forced theme or safe sky can block changes by the automatic provider."
+  },
+  "es": {
+   "lead": "Funde el aspecto actual con otra variante. Una segunda transición parte de los colores intermedios.",
+   "params": {
+    "id": "Identificador de una variante de profiles en tu ui/sky.json o del propio tema para restablecerlo.",
+    "ticks": "De 1 a 1800 ticks a 30 por segundo."
+   },
+   "none": "Devuelve true si se aplica. Una selección guardada, un tema forzado o el modo de cielo seguro pueden impedir los cambios del proveedor automático."
+  },
+  "code": [
+   "utmark.events.on(\"world.start\", function()",
+   "    utmark.sky.transition(\"mist:blue\", 90)",
+   "end)"
+  ]
+ },
+ "sky.set_component": {
+  "en": {
+   "lead": "Replace one disc’s temporary settings. Wait until any profile transition finishes.",
+   "params": {
+    "id": "sun, moon or red_moon.",
+    "properties": "Numeric fields as integer thousandths. Omit the table to reset. No images."
+   },
+   "none": "True on success. A saved selection, a forced theme or safe sky can block changes by the automatic provider."
+  },
+  "es": {
+   "lead": "Sustituye los ajustes temporales de un disco. Espera a que termine cualquier transición de perfil.",
+   "params": {
+    "id": "sun, moon o red_moon.",
+    "properties": "Campos numéricos en milésimas enteras. Omite la tabla para restaurar el disco. No admite imágenes."
+   },
+   "none": "Devuelve true si se aplica. Una selección guardada, un tema forzado o el modo de cielo seguro pueden impedir los cambios del proveedor automático."
+  },
+  "code": [
+   "utmark.events.on(\"world.start\", function()",
+   "    if utmark.sky.set_component(\"moon\", {size_multiplier=2500}) then",
+   "        utmark.time.after(150, function() utmark.sky.set_component(\"moon\") end)",
+   "    end",
+   "end)"
+  ]
+ },
+ "sky.show_body": {
+  "en": {
+   "lead": "Restore an extra body. The season and horizon still determine whether it can be seen.",
+   "params": {
+    "id": "An extra body declared by this theme."
+   },
+   "none": "True on success. A saved selection, a forced theme or safe sky can block changes by the automatic provider."
+  },
+  "es": {
+   "lead": "Restaura un astro adicional. La estación y el horizonte siguen condicionando su visibilidad.",
+   "params": {
+    "id": "Un astro adicional declarado en este tema."
+   },
+   "none": "Devuelve true si se aplica. Una selección guardada, un tema forzado o el modo de cielo seguro pueden impedir los cambios del proveedor automático."
+  },
+  "code": [
+   "utmark.events.on(\"world.start\", function()",
+   "    if utmark.sky.hide_body(\"mist:frost\") then",
+   "        utmark.time.after(90, function() utmark.sky.show_body(\"mist:frost\") end)",
+   "    end",
+   "end)"
+  ]
+ },
+ "sky.hide_body": {
+  "en": {
+   "lead": "Hide an extra body for this session without changing its orbit.",
+   "params": {
+    "id": "An extra body declared by this theme."
+   },
+   "none": "True on success. A saved selection, a forced theme or safe sky can block changes by the automatic provider."
+  },
+  "es": {
+   "lead": "Oculta un astro adicional durante la sesión sin cambiar su órbita.",
+   "params": {
+    "id": "Un astro adicional declarado en este tema."
+   },
+   "none": "Devuelve true si se aplica. Una selección guardada, un tema forzado o el modo de cielo seguro pueden impedir los cambios del proveedor automático."
+  },
+  "code": [
+   "utmark.events.on(\"world.start\", function()",
+   "    utmark.sky.hide_body(\"mist:frost\")",
+   "end)"
+  ]
+ },
+ "sky.play_event": {
+  "en": {
+   "lead": "Play a local eclipse or comet without moving the world clock. Shared playback takes priority.",
+   "params": {
+    "id": "Your namespaced eclipse or comet ID. Declare peak_day as 0 in ui/sky.json.",
+    "ticks": "30–1800 ticks, default 900."
+   },
+   "none": "True on success. A saved selection, a forced theme or safe sky can block changes by the automatic provider."
+  },
+  "es": {
+   "lead": "Reproduce un eclipse o cometa local sin cambiar la hora del mundo. La reproducción compartida tiene prioridad.",
+   "params": {
+    "id": "Identificador de eclipse o cometa con el prefijo del mod. Declara peak_day como 0 en ui/sky.json.",
+    "ticks": "De 30 a 1800 ticks. Por defecto, 900."
+   },
+   "none": "Devuelve true si se aplica. Una selección guardada, un tema forzado o el modo de cielo seguro pueden impedir los cambios del proveedor automático."
+  },
+  "code": [
+   "utmark.events.on(\"world.start\", function()",
+   "    utmark.sky.play_event(\"mist:lunar_eclipse\", 900)",
+   "end)"
+  ]
+ },
+ "sky.stop_event": {
+  "en": {
+   "lead": "Stop the matching local event. This leaves shared and scheduled events alone.",
+   "params": {
+    "id": "Your namespaced eclipse or comet ID. Declare peak_day as 0 in ui/sky.json."
+   },
+   "none": "True on success. A saved selection, a forced theme or safe sky can block changes by the automatic provider."
+  },
+  "es": {
+   "lead": "Detén el fenómeno local indicado. Los fenómenos compartidos y los programados siguen su curso.",
+   "params": {
+    "id": "Identificador de eclipse o cometa con el prefijo del mod. Declara peak_day como 0 en ui/sky.json."
+   },
+   "none": "Devuelve true si se aplica. Una selección guardada, un tema forzado o el modo de cielo seguro pueden impedir los cambios del proveedor automático."
+  },
+  "code": [
+   "utmark.events.on(\"world.start\", function()",
+   "    if utmark.sky.play_event(\"mist:lunar_eclipse\", 900) then",
+   "        utmark.time.after(450, function() utmark.sky.stop_event(\"mist:lunar_eclipse\") end)",
+   "    end",
+   "end)"
+  ]
+ },
+ "sky.play_shared_event": {
+  "en": {
+   "lead": "Start a visual event on the host. Late arrivals see the current phase. Allow 30 ticks between starts.",
+   "params": {
+    "id": "Your namespaced eclipse or comet ID. Declare peak_day as 0 in ui/sky.json.",
+    "ticks": "30–1800 ticks, default 900."
+   },
+   "none": "True if the host accepted the request. Each client chooses its own sky and must approve this exact shared script."
+  },
+  "es": {
+   "lead": "Inicia un fenómeno visual en el anfitrión. Quien se incorpore después verá la fase actual. Deja 30 ticks entre inicios.",
+   "params": {
+    "id": "Identificador de eclipse o cometa con el prefijo del mod. Declara peak_day como 0 en ui/sky.json.",
+    "ticks": "De 30 a 1800 ticks. Por defecto, 900."
+   },
+   "none": "Devuelve true si el anfitrión acepta la solicitud. Cada cliente elige su cielo y debe autorizar este script compartido exacto."
+  },
+  "code": [
+   "if utmark.mods.context() == \"server\" then",
+   "    utmark.events.on(\"world.start\", function()",
+   "        utmark.sky.play_shared_event(\"mist:lunar_eclipse\", 900)",
+   "    end)",
+   "end"
+  ]
+ },
+ "sky.stop_shared_event": {
+  "en": {
+   "lead": "End your active shared transit on the host. Scheduled events keep their dates.",
+   "params": {
+    "id": "Your namespaced eclipse or comet ID. Declare peak_day as 0 in ui/sky.json."
+   },
+   "none": "True if the host accepted the request. Each client chooses its own sky and must approve this exact shared script."
+  },
+  "es": {
+   "lead": "Finaliza tu fenómeno compartido en el anfitrión. Los fenómenos programados conservan sus fechas.",
+   "params": {
+    "id": "Identificador de eclipse o cometa con el prefijo del mod. Declara peak_day como 0 en ui/sky.json."
+   },
+   "none": "Devuelve true si el anfitrión acepta la solicitud. Cada cliente elige su cielo y debe autorizar este script compartido exacto."
+  },
+  "code": [
+   "if utmark.mods.context() == \"server\" then",
+   "    utmark.events.on(\"world.start\", function()",
+   "        if utmark.sky.play_shared_event(\"mist:lunar_eclipse\", 900) then",
+   "            utmark.time.after(450, function() utmark.sky.stop_shared_event(\"mist:lunar_eclipse\") end)",
+   "        end",
+   "    end)",
+   "end"
+  ]
  }
 }

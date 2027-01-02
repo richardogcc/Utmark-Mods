@@ -35,7 +35,9 @@ for (const file of globSync('**/*.mdx', { cwd: root }).sort()) {
 }
 
 for (const { name, code, of } of snippets) {
-  const shared = /mods\.context\(\) == "client"/.test(code);
+  const permissions = permissionsOf(code);
+  const shared = /mods\.context\(\) == "client"/.test(code) ||
+    (permissions.includes('sky.events.shared') && /mods\.context\(\) == "server"/.test(code));
   const own = usedFunctions(code).found.some((u) => functions.get(u.name)?.side === 'C') ? 'C' : of ? functions.get(of).side : 'S';
   const side = shared ? 'B' : own === 'C' ? 'C' : 'S';
   const say = (text) => {
@@ -51,7 +53,6 @@ for (const { name, code, of } of snippets) {
   const write = (file, value) => writeFileSync(join(dir, file), typeof value === 'string' ? value : JSON.stringify(value));
   const more = declared(code);
   if (/"commands\.run"/.test(code) && !more.commands) more.commands = { look: { role: 'player', type: 'none', help: 'Look around' } };
-  const permissions = permissionsOf(code);
   if (more.commands && !permissions.includes('commands')) permissions.push('commands');
   if ((more.channels || more.listen) && !permissions.includes('messaging')) permissions.push('messaging');
   write('pack.json', { id: 'my_mod', version: '0.1.0', api: 1, affects: [side === 'C' ? 'presentation' : 'simulation'], dependencies: { core: '^0.1.0' } });

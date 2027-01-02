@@ -53,6 +53,7 @@ export function params(lang: Lang, f: LuaFunction): Param[] {
 
 const ACTIONS = new Set(
   ('log.info inventory.give inventory.remove inventory.swap inventory.wear inventory.mend status.apply status.remove economy.exchange players.heal ' +
+    'sky.play_shared_event sky.stop_shared_event ' +
     'marine.start_migration marine.spawn_group marine.dismiss marine.set_behavior combat.damage survival.exert mods.publish entities.place entities.remove entities.hinge flora.harvest').split(' '),
 );
 const WRITES = new Set(['storage.set', 'storage.remove', 'storage.patch']);
@@ -62,6 +63,7 @@ const QUERIES = new Set(
 const TIMERS = new Set(['time.after', 'time.every']);
 const SAYS = new Set(
   ('ui.notify players.notify ui.story ui.panel ui.table ui.indicator ui.clear dialogue.show dialogue.offer dialogue.submit map.mark map.remove audio.play audio.stop ' +
+    'sky.set_component sky.set_profile sky.transition sky.hide_body sky.show_body sky.play_event sky.stop_event ' +
     'commands.reply apparitions.spawn apparitions.spawn_near apparitions.fade apparitions.dismiss events.cancel recipes.duration fishing.window fishing.bonus time.cancel modify.scale modify.add modify.cancel').split(' '),
 );
 const GUIDE = new Set(['flora.list', 'flora.get', 'flora.habitat', 'flora.seasons', 'marine.species', 'marine.get_species', 'marine.habitat', 'marine.body']);
@@ -96,12 +98,18 @@ export function cost(lang: Lang, f: LuaFunction): string {
     return `${and(`one of the ${s.queries} queries about places`, `una de las ${s.queries} consultas sobre lugares`)} ${
       es ? 'Entre todos los mods hay 400 consultas por tick: guarda el resultado en vez de repetirlo.' : 'All mods share 400 queries in a tick: keep the answer instead of asking again.'
     }`;
+  if (f.side === 'C' && f.name.startsWith('sky.') && way(f) === 'act')
+    return and('one of four sky change attempts per script per 30 ticks', 'uno de los cuatro intentos de cambio del cielo por script cada 30 ticks');
   if (ACTIONS.has(f.name) && f.side !== 'C') return and(`one of the ${s.actions} actions on the server`, `una de las ${s.actions} acciones en el servidor`);
   return `${one}.`;
 }
 
 export function coop(lang: Lang, f: LuaFunction): string {
   const es = lang === 'es';
+  if (f.permission === 'sky.events.shared')
+    return es
+      ? 'Usa un mod compartido. El anfitrión controla el tiempo del fenómeno. Solo lo ven los clientes que han autorizado el script y usan su cielo automático.'
+      : 'Use a shared mod. The host sets the timing. Only clients that approve the script and use its automatic sky see the effect.';
   if (f.side === 'C')
     return es
       ? 'Se ejecuta en el ordenador de cada jugador, y solo lo nota ese jugador. En solitario es igual.'
@@ -155,6 +163,7 @@ export const kindsWithEvent = (name: string): string[] => kinds.map((k) => k.id)
 
 export const groups: Record<string, Both> = {
   lifecycle: { en: 'Life of a script', es: 'Vida de un script' },
+  sky: { en: 'Changes in the sky', es: 'Cambios en el cielo' },
   world: { en: 'World and time', es: 'Mundo y tiempo' },
   players: { en: 'Players', es: 'Jugadores' },
   survival: { en: 'Survival', es: 'Supervivencia' },
@@ -203,6 +212,7 @@ export const spaces: Record<string, Both> = {
   fishing: { en: 'Fish and bites', es: 'Peces y picadas' },
   world: { en: 'Land, air and days', es: 'Tierra, aire y días' },
   weather: { en: 'Weather', es: 'Tiempo atmosférico' },
+  sky: { en: 'Sky and celestial events', es: 'Cielo y fenómenos celestes' },
   ocean: { en: 'Water at the player', es: 'Agua bajo el jugador' },
   marine: { en: 'Marine field guide', es: 'Guía de fauna marina' },
   flora: { en: 'Field guide and foraging', es: 'Guía de campo y recolección' },

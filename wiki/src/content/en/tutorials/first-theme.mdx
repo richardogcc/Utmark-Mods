@@ -315,7 +315,7 @@ Try `"bodies": []` to clear it. These choices affect only your view.
 
 ### Preview the sky in the game
 
-These commands require the upcoming version of `utmark-mod`, planned for Alpha 66. Use the tool beside the game executable. In a fresh folder, create a ringed planet and see how it looks in the winter sky.
+These commands require `utmark-mod` from Alpha 66 or later. Use the tool beside the game executable. In a fresh folder, create a ringed planet and see how it looks in the winter sky.
 
 ```sh
 utmark-mod create frost --template celestial-body
@@ -332,7 +332,7 @@ You can also supply a `.utmod` file instead of the folder. For an inherited them
 
 ### Play an eclipse on your own screen
 
-This example requires the upcoming Alpha 66 and Lua API 1.0.0-rc.11. With the new tool, run `utmark-mod create mist --template moon`. Replace `mist/ui/sky.json` with the following.
+This example requires Alpha 66 and Lua API 1.0.0-rc.11. With the new tool, run `utmark-mod create mist --template moon`. Replace `mist/ui/sky.json` with the following.
 
 ```json
 {"schema":1,"id":"mist:base","moon":{"size_multiplier":5},"profiles":{"mist:blue":{"moon":{"tint_r":0.55}}},"lunar_eclipse":{"peak_day":0,"radius":0.84}}
@@ -390,4 +390,4 @@ of `world.start`.
 
 ### Help players find a sky
 
-In the next Launcher, a mod containing a sky appears under **Skies**. Use accurate tags in `mod.json` such as `moon`, `sun`, `stars`, `aurora`, `astronomy`, `atmosphere`, `celestial_events`, `fantasy` or `realism`. Keep the main category, for example `visuals`. A tag cannot make a shared mod local.
+From Launcher 1.17.4 onwards, a mod containing a sky appears under **Skies**. Use accurate tags in `mod.json` such as `moon`, `sun`, `stars`, `aurora`, `astronomy`, `atmosphere`, `celestial_events`, `fantasy` or `realism`. Keep the main category, for example `visuals`. A tag cannot make a shared mod local.
