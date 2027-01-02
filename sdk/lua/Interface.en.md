@@ -96,7 +96,8 @@ weather and forced activity stay in the editor.
 This example uses Mythic Skies. Repeat `--beside` for every required sky,
 or omit it for an independent theme. Automatic selection follows the last
 supplied theme. Enable the exact versions listed by the exporter before
-the new mod. The recipient can use automatic selection to see the result.
+the new mod. From Alpha 68 the game resolves dependencies before picking
+the last theme. Use automatic selection with no other themes enabled.
 
 In `ui/sky.json`, `extends` selects the general theme. `sources` can
 select a different theme ID for each of `sun`, `moon` and `red_moon`.
@@ -114,6 +115,12 @@ seasonal colours and atmosphere includes weather and event conditions.
 Use `core:original` to restore one group. For example, combine
 `"stars":"realistic_astronomy:northern_sky"` and
 `"aurora":"nine_realms:bridge"` in `sources` with both mods enabled.
+
+From Alpha 68, add `"body_adjustments":{"nine_realms:asgard":{"tilt_deg":28}}`
+to a theme extending `nine_realms:bridge`. Use the same numeric keys and
+limits as `bodies`. Every target must exist in the resolved layer. A named
+profile can edit up to four bodies in Other bodies. Export with Nine Realms
+as a dependency. Its textures and captions stay in the original pack.
 
 ## Reading the sky
 

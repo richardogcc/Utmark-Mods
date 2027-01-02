@@ -70,12 +70,26 @@ export function parseSky(text: string, lang: Lang, check: ValidateFunction): Fie
       ids.add(item.id);
     }
   }
+  const source = group(value.sources).bodies ?? value.extends;
+  const local = Array.isArray(value.bodies) ? value.bodies : [];
+  if (Array.isArray(value.bodies) || !source || source === 'core:original') {
+    for (const id of Object.keys(group(value.body_adjustments)))
+      if (!local.some(body => group(body).id === id))
+        throw Error((es ? 'Falta el astro ' : 'Missing body ') + id);
+  }
   if (bytes(print(value)) > maxBytes) throw Error(limit);
   return value;
 }
 
 export function group(value: Json | undefined): Fields {
   return isTable(value) ? value : {};
+}
+
+// The playground only has the current document. Leave external targets for the game.
+export function firstBody(file: Fields) {
+  const body = group(Array.isArray(file.bodies) ? file.bodies[0] : undefined);
+  const patch = group(file.body_adjustments)[String(body.id)];
+  return isTable(patch) ? { view: { ...body, ...patch }, target: patch } : { view: body, target: body };
 }
 
 export const number = (v: Json | undefined, fallback = 1): number => typeof v === 'number' ? v : fallback;

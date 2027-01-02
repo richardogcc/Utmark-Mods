@@ -22,6 +22,7 @@ const titles: Record<string, string> = {
   comet: p('Comet','Cometa'), omens: p('Meteors and omens','Meteoros y presagios'), bodies: p('Additional bodies','Astros adicionales'),
   sources: p('Layer themes','Temas por capa'), texture_sources: p('Surface themes','Temas de superficie'),
   atmosphere: p('Day colours','Colores del día'), atmosphere_layers: p('Conditional colours','Colores condicionales'),
+  body_adjustments: p('Adjust a planet or moon','Ajustar un planeta o una luna'),
   profiles: p('Session profiles','Perfiles de sesión'),
 };
 const sections = groups(lang).sort((a,b) => a.since - b.since);
@@ -64,6 +65,8 @@ const packageSteps = 'utmark-mod sky validate my_sky\nutmark-mod validate my_sky
         'Usa 10 en size_multiplier para una Luna gigante. Comprueba los cráteres en cuarto creciente. Para cambiar la superficie, guarda un PNG sRGB cuadrado en ui/images, de 64, 128, 256 o 512 px y hasta 512 KiB. Ajusta el borde al centro de cada lado y deja el sombreado al motor. Las zonas transparentes conservan la superficie procedural.')}</p>}
       {g.id === 'red_moon' && <p>{p('Try this appearance in the editor. Only the world can start the actual event.','Prueba el aspecto en el editor. Solo el mundo puede iniciar el suceso real.')}</p>}
       {g.id === 'constellations' && <p>{p('Keep the total within 128 named stars. A point at 360° coincides with 0°. A line in reverse is the same line.','El conjunto admite 128 estrellas de constelaciones. Los 360° coinciden con 0°. Una línea invertida cuenta como la misma línea.')}</p>}
+      {g.id === 'body_adjustments' && <p>{p('Use an existing body ID for each group of numeric edits. For an inherited planet, declare its pack as a dependency and select its theme with extends or sources.bodies. The example below defines its own moon so you can test it in isolation.',
+        'Usa el identificador de un astro existente para cada grupo de ajustes numéricos. Para un planeta heredado, declara la dependencia y selecciona su tema con extends o sources.bodies. El ejemplo define su propia luna para que puedas probarlo por separado.')}</p>}
       {g.id === 'aurora_seasons' && <p>{p('Each calendar ID selects a patch over aurora. Omitted values follow that layer.', 'Cada identificador del calendario elige cambios sobre aurora. Los valores omitidos se heredan de esa capa.')}</p>}
       {g.id === 'profiles' && <p>{p('Use an ID in your namespace for each patch. Use only numbers from the indicated layers, without textures. Omitted values inherit the active theme. See the Lua calls below to blend or clear a patch.',
         'Asigna a cada ajuste un identificador de tu paquete. Usa solo números de las capas indicadas, sin texturas. Los campos omitidos heredan el tema activo. Las llamadas Lua permiten fundir o retirar el ajuste.')}</p>}
@@ -102,6 +105,7 @@ const packageSteps = 'utmark-mod sky validate my_sky\nutmark-mod validate my_sky
 </Base>
 <style>
   th code, td, summary { overflow-wrap:anywhere }
+  .spec td:nth-child(3):has(.mobile) { overflow-wrap:normal }
   .mobile { display:none }
   @media(max-width:700px) { .mobile { display:inline; color:var(--gold-bright) } }
   details { margin-block:var(--s4) }

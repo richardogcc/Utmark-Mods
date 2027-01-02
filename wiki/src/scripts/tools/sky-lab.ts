@@ -1,6 +1,6 @@
 import validate from 'virtual:sky-validator';
 import type { Fields } from '../../lib/check/types.ts';
-import { bytes, example, group, maxBytes, number, original, parseSky, print } from '../../lib/playground/sky.ts';
+import { bytes, example, firstBody, group, maxBytes, number, original, parseSky, print } from '../../lib/playground/sky.ts';
 import { el, lang, load, must, num, save, say } from './kit.ts';
 import { skyView } from './sky-view.ts';
 
@@ -45,7 +45,9 @@ clock.oninput = cycle.oninput = draw;
 compare.onclick = () => { before = !before; draw(); };
 
 function lock(dirty: boolean) {
-  controls.disabled = planet.disabled = download.disabled = dirty;
+  controls.disabled = download.disabled = dirty;
+  // A local list would replace the inherited layer and orphan its adjustments.
+  planet.disabled = dirty || (!!file.body_adjustments && !(Array.isArray(file.bodies) && file.bodies.length));
 }
 function display(checked = false) {
   importError.textContent = '';
@@ -73,7 +75,7 @@ function fields() {
     controls.append(el('h3', '', label));
   }
   function change(input: HTMLInputElement, update: (o: Fields) => void) {
-    const key = section, target = obj;
+    const key = section, target = key ? obj : firstBody(file).target;
     input.oninput = () => {
       if (key) file[key] = target;
       update(target);
@@ -121,7 +123,7 @@ function fields() {
   planet.textContent = bodies.length ? say('Remove first body', 'Quitar el primer astro') : say('Add a ringed planet', 'Añadir un planeta con anillos');
   if (bodies.length) {
     section = '';
-    obj = group(bodies[0]);
+    obj = firstBody(file).view;
     controls.append(el('h3', '', String(group(obj.name)[lang])));
     range('radius_deg', say('Radius (°)', 'Radio (°)'), .15, 12);
     range('ring_opening_deg', say('Ring opening (°)', 'Apertura (°)'), -85, 85, 18, 1);
@@ -130,8 +132,11 @@ function fields() {
     tint();
   }
   planet.onclick = () => {
-    if (bodies.length) bodies.shift();
-    else bodies.push({ id: String(file.id).split(':')[0] + ':winter', type:'ringed', name:{en:'Winter',es:'Invierno'},
+    if (bodies.length) {
+      const changes = group(file.body_adjustments);
+      delete changes[String(group(bodies.shift()).id)];
+      if (!Object.keys(changes).length) delete file.body_adjustments;
+    } else bodies.push({ id: String(file.id).split(':')[0] + ':winter', type:'ringed', name:{en:'Winter',es:'Invierno'},
       radius_deg:6, tilt_deg:14, ring_opening_deg:24, tint_g:.85, tint_b:.59 });
     file.bodies = bodies;
     fields();

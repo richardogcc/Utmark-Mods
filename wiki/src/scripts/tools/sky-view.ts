@@ -1,5 +1,5 @@
 import type { Fields } from '../../lib/check/types.ts';
-import { group, number, radius } from '../../lib/playground/sky.ts';
+import { firstBody, group, number, radius } from '../../lib/playground/sky.ts';
 import { useProgram } from './webgl.ts';
 import fragment from './sky.frag.glsl?raw';
 
@@ -27,7 +27,7 @@ export function skyView(canvas: HTMLCanvasElement) {
   return (sky: Fields, hour: number, phase: number) => {
     const sun = group(sky.sun), moon = group(sky.moon);
     const stars = group(sky.stars), aurora = group(sky.aurora);
-    const body = group(Array.isArray(sky.bodies) ? sky.bodies[0] : undefined);
+    const body = firstBody(sky).view;
     const altitude = 28 * Math.cos((hour - 12) * Math.PI / 12);
     const day = Math.max(0, Math.min(1, (altitude + 8) / 17));
     const dusk = Math.exp(-Math.abs(altitude - 2) / 8);

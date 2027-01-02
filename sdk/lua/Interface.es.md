@@ -100,7 +100,8 @@ previa se quedan en el editor.
 El ejemplo usa Cielos míticos. Repite `--beside` por cada cielo necesario
 u omítelo si el tema es independiente. La selección automática toma el
 último tema indicado. Activa las versiones exactas que indica el exportador
-antes del nuevo mod. El destinatario puede usar la selección automática.
+antes del nuevo mod. Desde la Alpha 68 el juego resuelve las dependencias
+antes de elegir el último tema. Usa la selección automática sin otros temas activos.
 
 En `ui/sky.json`, `extends` elige el tema general. En `sources` puedes
 indicar un tema distinto para cada uno de los campos `sun`, `moon` y
@@ -119,6 +120,13 @@ los colores de cada estación y la atmósfera conserva las condiciones
 meteorológicas y los eventos. Usa `core:original` para recuperar un grupo.
 Por ejemplo, combina `"stars":"realistic_astronomy:northern_sky"` y
 `"aurora":"nine_realms:bridge"` en `sources` con ambos mods activos.
+
+Desde la Alpha 68, añade `"body_adjustments":{"nine_realms:asgard":{"tilt_deg":28}}`
+a un tema que herede de `nine_realms:bridge`. Usa las claves numéricas y
+los límites de `bodies`. Cada astro debe existir en la capa resultante.
+En un perfil con nombre puedes editar hasta cuatro en Otros astros.
+Exporta con Nueve reinos como dependencia. Las texturas y los nombres
+se conservan en el paquete original.
 
 ## Consultar el cielo
 

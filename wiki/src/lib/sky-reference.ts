@@ -22,7 +22,7 @@ export const schema: Rule = JSON.parse(readFileSync('../sdk/lua/schemas/sky.sche
 const layers: Record<string, number> = {
   root: 61, sun: 61, moon: 61, red_moon: 61, stars: 63, milky_way: 63, constellations: 63,
   aurora: 63, aurora_seasons: 63, solar_eclipse: 64, lunar_eclipse: 64, comet: 64, omens: 64,
-  bodies: 65, profiles: 66, sources: 67, texture_sources: 67, atmosphere: 67, atmosphere_layers: 67,
+  bodies: 65, body_adjustments: 68, profiles: 66, sources: 67, texture_sources: 67, atmosphere: 67, atmosphere_layers: 67,
 };
 
 function since(group: string, key: string) {
@@ -56,8 +56,8 @@ export function groups(lang: Lang) {
     }
     const rows = fields.map(([key, r]) => {
       const field = id === 'profiles' ? ['—', 'Numeric overrides for this layer', 'Cambios numéricos de esta capa'] as const
-        : meaning(id, key);
-      return { key, shape: shape(r, lang), initial: field[0], note: field[lang === 'es' ? 2 : 1], since: since(id, key) };
+        : meaning(id === 'body_adjustments' ? 'bodies' : id, key);
+      return { key, shape: shape(r, lang), initial: id === 'body_adjustments' ? (lang === 'es' ? 'Heredado' : 'Inherited') : field[0], note: field[lang === 'es' ? 2 : 1], since: since(id, key) };
     });
     return { id, rows, limit: rule.maxItems ?? rule.maxProperties, since: since(id, 'brightness') };
   });
@@ -78,12 +78,14 @@ const examples: Record<string, Fields> = {
   texture_sources: { moon: 'core:original' },
   atmosphere: { minute: 1080, horizon_r: 1.4, horizon_b: .6, haze_mix: .5 },
   atmosphere_layers: { when: { weather: 'fog', biome: 'ocean' }, keys: [{ minute: 300, fog_r: .75, fog_b: 1.2 }] },
+  body_adjustments: { 'my_sky:ice': { radius_deg: 4, tilt_deg: 20 } },
   bodies: ice, profiles: { 'my_sky:dusk': { sun: { tint_b: .7 } } },
 };
 export function sample(group: string): string {
   const value = examples[group];
   if (!value) throw Error('Missing example for ' + group);
   if (group === 'root') return print(original());
+  if (group === 'body_adjustments') return print({ ...original(), bodies: [ice], [group]: value });
   return print({ ...original(), [group]: schema.properties![group]?.items ? [value] : value });
 }
 

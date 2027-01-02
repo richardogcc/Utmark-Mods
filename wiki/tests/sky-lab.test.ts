@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import { readFileSync } from 'node:fs';
 import { Ajv2020 } from 'ajv/dist/2020.js';
-import { example, maxBytes, original, parseSky, print, radius } from '../src/lib/playground/sky.ts';
+import { example, firstBody, maxBytes, original, parseSky, print, radius } from '../src/lib/playground/sky.ts';
 import { published } from '../src/lib/published.ts';
 import type { Fields } from '../src/lib/check/types.ts';
 
@@ -32,6 +32,20 @@ test('rejects duplicate and foreign bodies, reserved namespaces and a cycle', ()
   assert.throws(() => read({ ...own, bodies: [{ ...body, id: 'other:winter' }] }), /unique/);
   assert.throws(() => read({ ...own, id: 'core:night' }), /namespace/);
   assert.throws(() => read({ ...own, extends: own.id! }), /extends/);
+});
+
+test('a local planet patch takes priority and edits keep the original radius', () => {
+  const body = { id: 'my_sky:ice', type: 'moon', radius_deg: 2, name: { en: 'Ice', es: 'Hielo' } };
+  const doc = { ...original(), bodies: [body], body_adjustments: { 'my_sky:ice': { radius_deg: 4 } } };
+  const loaded = read(doc);
+  assert.equal(firstBody(loaded).view.radius_deg, 4);
+  firstBody(loaded).target.radius_deg = 6;
+  assert.equal(firstBody(read(loaded)).view.radius_deg, 6);
+  assert.deepEqual(loaded.bodies, [body]);
+  assert.throws(() => read({ ...doc, bodies: [] }), /Missing body/);
+  const inherited = { ...original(), extends: 'ice:sky', body_adjustments: { 'ice:moon': { opacity: .8 } } };
+  assert.deepEqual(read(inherited), inherited);
+  assert.throws(() => read({ ...inherited, sources: { bodies: 'core:original' } }), /Missing body/);
 });
 
 test('checks bytes before parsing, duplicate keys and schema bounds with source location', () => {
