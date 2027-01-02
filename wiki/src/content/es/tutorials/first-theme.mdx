@@ -245,3 +245,46 @@ hora. El día cero desactiva el efecto. Por defecto ocurre una vez. Pon un
 entero como 48 en `repeat_days` para que se repita. El reloj, la luz sobre
 el terreno y los sucesos siguen siendo compartidos aunque solo un jugador
 vea el eclipse.
+
+## Un visitante de invierno
+
+Añade los grupos `comet` y `omens` al mismo tema y conserva el identificador de
+tu paquete. Este ejemplo sirve como archivo completo para un paquete llamado
+`evening`.
+
+```json
+{
+  "schema": 1,
+  "id": "evening:visitor",
+  "comet": {
+    "peak_day": 20,
+    "repeat_days": 48,
+    "nights": 5,
+    "right_ascension_deg": 355,
+    "declination_deg": 22,
+    "drift_deg_per_day": 7,
+    "tail_deg": 23,
+    "brightness": 1.4,
+    "tint_r": 1,
+    "tint_g": 0.52,
+    "tint_b": 0.31
+  },
+  "omens": {
+    "meteor_brightness": 1.3,
+    "meteor_tail": 1.42,
+    "shower_chance": 0.16
+  }
+}
+```
+
+Mira al oeste hacia las 00:30 los días 19 a 21. El núcleo cambia de posición
+cada noche y la cola apunta en sentido opuesto al Sol. El brillo alcanza su
+máximo al empezar el día 20 y vuelve cada 48 días. Omite `repeat_days` para
+una sola aparición. Con `peak_day` a cero se oculta. `nights` indica la duración
+en torno al máximo. Las coordenadas ecuatoriales se expresan en grados. La
+deriva se suma a la ascensión recta.
+
+En este ejemplo, cada noche tiene un 16 % de probabilidad de lluvia de
+meteoros según la semilla. Las nubes pueden taparla. Prueba `red_halo` y
+`red_curve` dentro de `omens` para cambiar el halo y la transición de la Luna
+roja. Elige **Luna roja** en el editor de cielo para verla sin provocar el suceso.

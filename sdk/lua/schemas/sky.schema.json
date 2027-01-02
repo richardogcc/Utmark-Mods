@@ -248,6 +248,118 @@
             }
          }
       },
+      "comet": {
+         "type": "object",
+         "additionalProperties": false,
+         "properties": {
+            "peak_day": {
+               "type": "integer",
+               "minimum": 0,
+               "maximum": 1000000
+            },
+            "repeat_days": {
+               "type": "integer",
+               "minimum": 0,
+               "maximum": 4096
+            },
+            "nights": {
+               "type": "integer",
+               "minimum": 1,
+               "maximum": 12
+            },
+            "right_ascension_deg": {
+               "type": "number",
+               "minimum": 0,
+               "maximum": 360
+            },
+            "declination_deg": {
+               "type": "number",
+               "minimum": -85,
+               "maximum": 85
+            },
+            "drift_deg_per_day": {
+               "type": "number",
+               "minimum": -15,
+               "maximum": 15
+            },
+            "tail_deg": {
+               "type": "number",
+               "minimum": 2,
+               "maximum": 32
+            },
+            "brightness": {
+               "type": "number",
+               "minimum": 0,
+               "maximum": 3
+            },
+            "tint_r": {
+               "type": "number",
+               "minimum": 0,
+               "maximum": 1
+            },
+            "tint_g": {
+               "type": "number",
+               "minimum": 0,
+               "maximum": 1
+            },
+            "tint_b": {
+               "type": "number",
+               "minimum": 0,
+               "maximum": 1
+            }
+         }
+      },
+      "omens": {
+         "type": "object",
+         "additionalProperties": false,
+         "properties": {
+            "crimson_horizon": {
+               "type": "number",
+               "minimum": 0,
+               "maximum": 1
+            },
+            "crimson_clouds": {
+               "type": "number",
+               "minimum": 0,
+               "maximum": 1
+            },
+            "ash": {
+               "type": "number",
+               "minimum": 0,
+               "maximum": 1
+            },
+            "red_halo": {
+               "type": "number",
+               "minimum": 0,
+               "maximum": 2
+            },
+            "red_aurora": {
+               "type": "number",
+               "minimum": 0,
+               "maximum": 1
+            },
+            "red_curve": {
+               "type": "number",
+               "minimum": 0.5,
+               "maximum": 3
+            },
+            "meteor_brightness": {
+               "type": "number",
+               "minimum": 0,
+               "maximum": 3
+            },
+            "meteor_tail": {
+               "type": "number",
+               "minimum": 0.4,
+               "maximum": 2
+            },
+            "shower_chance": {
+               "type": "number",
+               "minimum": 0,
+               "maximum": 0.3
+            }
+         }
+      },
       "solar_eclipse": {
          "type": "object",
          "additionalProperties": false,
