@@ -23,6 +23,8 @@ Nada de lo que hagas con la interfaz puede estropear un mundo ni perder una part
 | **4. Restaurarla desde el Launcher** | La ficha de un tema, **Restaurar la interfaz por defecto** | No consigues llegar a los ajustes del juego |
 | **5. Arrancar sin ella** | Arranca el juego con `--safe-ui` | Los temas y los cambios se dejan aparte por esa vez, sin borrar nada |
 
+En tu carpeta de usuario encontrarás la copia `ui.json.before-reset`. Las siguientes llevan un número, como `.1` o `.2`. Si falla la copia, puedes usar `--safe-ui` durante una sesión. Comprueba el espacio libre y los permisos de escritura y guarda las copias anteriores en otra carpeta antes de reintentarlo.
+
 <Picture name="launcher-restore-interface-es" alt="El Launcher pregunta antes de restaurar la interfaz por defecto" caption="Desde el Launcher, sin abrir el juego. Lo que tenías se aparta en una copia." />
 
 ### El juego lo hace solo
@@ -39,6 +41,7 @@ Si el archivo de un tema tiene un fallo, el juego no lo usa, dice «No se pudo u
 | --- | --- | --- |
 | He instalado un tema y no cambia nada | Hay otro elegido | Elígelo en **Ajustes → Interfaz → Tema de la interfaz**, o con **Usar como tema del juego** en el Launcher |
 | El Launcher no me deja usarlo | El mod está desactivado | Actívalo primero: el juego solo lee los mods activos |
+| Un indicador conserva la cifra, pero le falta el icono | Tu perfil puede usar una imagen de un mod que ya no está activo | Comprueba los mods activos o selecciona el indicador en el editor y pulsa **Restablecer el elemento** |
 | Un elemento no se parece al tema | Lo cambiaste a mano, o le diste otro tema | Elígelo en el editor y pulsa **Restablecer el elemento** |
 | Nada se parece al tema | El perfil lleva muchos cambios | **Restablecer esta pantalla**, o crea un perfil nuevo a partir de **Predeterminado** |
 | Dos temas cambian lo mismo | Solo manda un tema general a la vez | Elige uno como general y, si quieres, da el otro a elementos sueltos. [Temas](/es/players/customise/themes/) cuenta el orden |
@@ -48,7 +51,7 @@ Si el archivo de un tema tiene un fallo, el juego no lo usa, dice «No se pudo u
 
 - **«… se sale de la pantalla»** y **«… y … se superponen»**: el editor avisa, y te deja guardarlo igualmente. Mueve uno de los dos, o prueba otras pantallas en **Vista previa**.
 - **Un elemento no se mueve**: está bloqueado. Ctrl L lo suelta.
-- **Una tecla para un perfil o una rueda no se acepta**: ya la usa el juego. Elige otra.
+- **El editor rechaza una tecla.** Comprueba los controles del juego, los perfiles de interfaz y las ruedas activas. Prueba con otra tecla o libera el atajo en su editor.
 
 ### Entre mods
 

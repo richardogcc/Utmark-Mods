@@ -23,6 +23,8 @@ Nothing you do to the interface can spoil a world or lose a saved game. The wors
 | **4. Restore it from the Launcher** | The page of a theme, **Restore the interface's defaults** | You cannot reach the settings of the game |
 | **5. Start without it** | Start the game with `--safe-ui` | Themes and changes are left aside that once, without deleting anything |
 
+Look for `ui.json.before-reset` in your user folder. Later copies have a number, such as `.1` or `.2`. If a backup fails, try `--safe-ui` for one session. Check free space and write access, then move older copies to a safe folder before retrying.
+
 <Picture name="launcher-restore-interface-en" alt="The Launcher asks before restoring the interface's defaults" caption="From the Launcher, without opening the game. What you had is set aside in a copy." />
 
 ### The game does it by itself
@@ -39,6 +41,7 @@ If the file of a theme has a fault, the game does not use it, says “A theme co
 | --- | --- | --- |
 | I installed a theme and nothing changes | Another is chosen | Choose it in **Settings → Interface → Interface theme**, or with **Use as the game's theme** in the Launcher |
 | The Launcher does not let me use it | The mod is off | Turn it on first: the game only reads the mods that are on |
+| A gauge has a number but its picture is missing | Your interface profile may use an image from a mod that is no longer active | Check the active mods or select the gauge in the editor and press **Reset the element** |
 | One element does not look like the theme | You changed it by hand, or gave it another theme | Pick it in the editor and press **Reset the element** |
 | Nothing looks like the theme | The profile carries many changes | **Reset this screen**, or make a new profile starting from **Default** |
 | Two themes change the same thing | Only one general theme rules at a time | Choose one as general and, if you want, give single elements the other. [Themes](/en/players/customise/themes/) tells the order |
@@ -48,7 +51,7 @@ If the file of a theme has a fault, the game does not use it, says “A theme co
 
 - **“… leaves the screen”** and **“… and … overlap”**: the editor warns, and it lets you keep it all the same. Move one of the two, or try other screens in **Preview**.
 - **An element will not move**: it is locked. Ctrl L lets it loose.
-- **A key for a profile or a wheel is not taken**: the game already uses it. Choose another.
+- **The editor rejects a key.** Check the game controls, interface profiles and enabled wheels. Choose another key or free up the shortcut in its editor.
 
 ### Between mods
 
