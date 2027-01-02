@@ -1,0 +1,29 @@
+{
+  "format": 1,
+  "name": {
+    "en": "Ragnarök",
+    "es": "Ragnarök"
+  },
+  "description": {
+    "en": "The Sun narrows to a crescent over a burning horizon. A copper comet crosses the winter sky. On red Moon nights, look for a vast, slowly pulsing halo.",
+    "es": "El Sol se reduce a una media luna sobre un horizonte en llamas. Un cometa cobrizo cruza el cielo invernal. En las noches de Luna roja, busca un halo inmenso que palpita lentamente."
+  },
+  "author": "Utmark",
+  "category": "visuals",
+  "multiplayer": "optional",
+  "license": "CC0-1.0",
+  "tags": [
+    "sky",
+    "moon",
+    "sun",
+    "mythology"
+  ],
+  "gameVersion": ">=0.2.0",
+  "cover": "media/ember.jpg",
+  "gallery": [
+    "media/ember.jpg",
+    "media/rise.jpg",
+    "media/night19.jpg",
+    "media/wake.jpg"
+  ]
+}
