@@ -370,6 +370,36 @@ Valida la carpeta, instala el mod, autoriza el script y prueba con `mist` como �
 
 El valor cero en `peak_day` permite expresamente reproducir ese fenómeno en este tema. Un día positivo lo reserva al calendario. Solo se puede reproducir un efecto local a la vez. Para detenerlo antes, usa `u.sky.stop_event("mist:lunar_eclipse")`. Solicita `sky.read` por separado para consultar el cielo visible. Los nombres de los perfiles guardados son privados.
 
+### Comparte el eclipse con otros jugadores
+
+Usa otra copia del ejemplo de `mist` y un mundo nuevo de prueba con la misma Alpha 66 en el servidor y los clientes. Conserva `ui/sky.json`. Escribe `"affects": ["simulation", "presentation"]` en `pack.json` y `"multiplayer": "required"` en `mod.json`. Sustituye `lua.json` y `scripts/main.lua` por estos dos archivos. Empaqueta el mod una vez e instala la misma versión en ambos lados. Autoriza su script en el servidor y en cada cliente que quiera verlo.
+
+```json
+{"api":"1.0.0-rc.11","scope":"shared","revision":1,"entries":["scripts/main.lua"],"permissions":["sky.events.shared"]}
+```
+
+```lua
+local u = utmark
+if u.mods.context() == "server" then
+    u.events.on("world.start", function()
+        u.sky.play_shared_event("mist:lunar_eclipse", 900)
+    end)
+end
+```
+
+El script se inicia una vez por sesión del servidor. El eclipse dura
+30 segundos medidos en ticks del servidor. Quien se incorpore más
+tarde verá la fase actual. El servidor puede terminarlo con
+`u.sky.stop_shared_event("mist:lunar_eclipse")`. Solo se admite un
+fenómeno compartido a la vez. Deben pasar al menos 30 ticks entre
+inicios. Un fenómeno compartido del mismo tema sustituye la reproducción
+local. El cliente debe usar este mod como cielo automático. Otro tema,
+un perfil guardado, el modo seguro, un script desactivado o la falta
+de autorización impiden el cambio. Entrar en el mundo nunca autoriza
+scripts automáticamente. El fenómeno es temporal. Si quieres evitar
+que vuelva a iniciarse al cargar, usa tu propio desencadenante en lugar
+de `world.start`.
+
 ### Ayuda a encontrar tu cielo
 
 En la próxima versión del Launcher, los mods que incluyen un cielo aparecen en **Cielos**. Usa etiquetas precisas en `mod.json`, como `moon`, `sun`, `stars`, `aurora`, `astronomy`, `atmosphere`, `celestial_events`, `fantasy` o `realism`. Conserva la categoría principal, por ejemplo `visuals`. Una etiqueta no puede convertir un mod compartido en local.

@@ -360,6 +360,34 @@ Validate the folder, install it, approve the script and use a temporary mod prof
 
 A zero `peak_day` explicitly allows playback in this theme. A positive day leaves that event on the calendar. Only one local effect can play at once. End it early with `u.sky.stop_event("mist:lunar_eclipse")`. Use `sky.read` separately to inspect the displayed sky. The player’s saved profile names remain private.
 
+### Share the eclipse with other players
+
+Use a fresh copy of the `mist` example and a new test world with matching Alpha 66 clients and host. Keep `ui/sky.json`. Set `"affects": ["simulation", "presentation"]` in `pack.json` and `"multiplayer": "required"` in `mod.json`. Replace `lua.json` and `scripts/main.lua` with these two files. Package once and install the exact same version on both sides. Approve its script on the host and on each client that wants to see it.
+
+```json
+{"api":"1.0.0-rc.11","scope":"shared","revision":1,"entries":["scripts/main.lua"],"permissions":["sky.events.shared"]}
+```
+
+```lua
+local u = utmark
+if u.mods.context() == "server" then
+    u.events.on("world.start", function()
+        u.sky.play_shared_event("mist:lunar_eclipse", 900)
+    end)
+end
+```
+
+The script runs once per host session. The eclipse lasts 30 seconds
+of host ticks. A late viewer sees the current phase. The server can
+end it with `u.sky.stop_shared_event("mist:lunar_eclipse")`. At most
+one shared event can run. Starts must be at least 30 ticks apart.
+A matching shared event replaces local playback. The client must use
+this mod as its automatic sky. A different theme, saved selection,
+safe sky, a disabled script or a missing grant prevents the override.
+Joining the world never enables scripts automatically. The event is
+temporary. To avoid a new event on load, use your own trigger instead
+of `world.start`.
+
 ### Help players find a sky
 
 In the next Launcher, a mod containing a sky appears under **Skies**. Use accurate tags in `mod.json` such as `moon`, `sun`, `stars`, `aurora`, `astronomy`, `atmosphere`, `celestial_events`, `fantasy` or `realism`. Keep the main category, for example `visuals`. A tag cannot make a shared mod local.
