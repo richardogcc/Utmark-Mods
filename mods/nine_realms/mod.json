@@ -1,0 +1,29 @@
+{
+  "format": 1,
+  "name": {
+    "en": "Nine Realms",
+    "es": "Nueve Reinos"
+  },
+  "description": {
+    "en": "An icy ringed planet watches over a wandering amber moon. In winter a smaller blue moon joins them. Find the horn of Heimdall above the bridge.",
+    "es": "Un planeta helado con anillos acompaña a una luna de ámbar. En invierno se les une una luna azul más pequeña. Busca el cuerno de Heimdal sobre el puente."
+  },
+  "author": "Utmark",
+  "category": "visuals",
+  "multiplayer": "optional",
+  "license": "CC0-1.0",
+  "tags": [
+    "sky",
+    "moon",
+    "sun",
+    "mythology"
+  ],
+  "gameVersion": ">=0.2.0",
+  "cover": "media/waves.jpg",
+  "gallery": [
+    "media/waves.jpg",
+    "media/ice.jpg",
+    "media/veil.jpg",
+    "media/day.jpg"
+  ]
+}

@@ -20,6 +20,7 @@ Each folder is a whole mod, as its author edits it. · Cada carpeta es un mod co
 | [Mythic Skies](mythic_skies/README.md) · [Cielos míticos](mythic_skies/README.es.md) | 1.0.0 | 0.2.0-alpha.61 | [Download · Descargar](https://github.com/richardogcc/Utmark-Mods/releases/tag/mythic_skies-v1.0.0) |
 | [Realistic Astronomy](realistic_astronomy/README.md) · [Astronomía realista](realistic_astronomy/README.es.md) | 1.0.0 | 0.2.0-alpha.63 | [Download · Descargar](https://github.com/richardogcc/Utmark-Mods/releases/tag/realistic_astronomy-v1.0.0) |
 | [Ragnarök](ragnarok/README.md) · [Ragnarök (ES)](ragnarok/README.es.md) | 1.0.0 | 0.2.0-alpha.64 | [Download · Descargar](https://github.com/richardogcc/Utmark-Mods/releases/tag/ragnarok-v1.0.0) |
+| [Nine Realms](nine_realms/README.md) · [Nueve Reinos](nine_realms/README.es.md) | 1.0.0 | 0.2.0-alpha.65 | [Download · Descargar](https://github.com/richardogcc/Utmark-Mods/releases/tag/nine_realms-v1.0.0) |
 
 To try a change · Para probar un cambio:
 

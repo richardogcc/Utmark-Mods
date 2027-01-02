@@ -1,0 +1,203 @@
+{
+  "schema": 1,
+  "id": "nine_realms:bridge",
+  "moon": {
+    "size_multiplier": 2.4,
+    "tint_r": 0.83,
+    "tint_g": 0.91
+  },
+  "stars": {
+    "density": 1.04,
+    "twinkle": 0.05,
+    "brightness": 0.84
+  },
+  "milky_way": {
+    "intensity": 0.22,
+    "width_deg": 14,
+    "nebula": 0.38,
+    "dust": 0.66
+  },
+  "bodies": [
+    {
+      "id": "nine_realms:asgard",
+      "name": {
+        "en": "Asgard",
+        "es": "Asgard"
+      },
+      "type": "ringed",
+      "distance": 800,
+      "right_ascension_deg": 355,
+      "declination_deg": 22,
+      "radius_deg": 6.7,
+      "tilt_deg": -9,
+      "ring_extent": 2.18,
+      "ring_opening_deg": 16,
+      "ring_opacity": 0.97,
+      "spin_deg_per_day": 16,
+      "halo": 0.16,
+      "brightness": 1.04,
+      "tint_r": 0.46,
+      "tint_g": 0.7,
+      "tint_b": 1,
+      "daylight": 0.11,
+      "relief": 1.5
+    },
+    {
+      "id": "nine_realms:skadi",
+      "name": {
+        "en": "Skadi",
+        "es": "Skadi"
+      },
+      "type": "moon",
+      "distance": 55,
+      "right_ascension_deg": 13,
+      "declination_deg": 24,
+      "orbit_days": 48,
+      "phase_deg": -142,
+      "spin_deg_per_day": 4,
+      "radius_deg": 2.2,
+      "brightness": 1.6,
+      "tint_r": 1,
+      "tint_g": 0.63,
+      "tint_b": 0.32,
+      "relief": 1.5
+    },
+    {
+      "id": "nine_realms:mani",
+      "name": {
+        "en": "Máni",
+        "es": "Máni"
+      },
+      "type": "moon",
+      "distance": 85,
+      "right_ascension_deg": 328,
+      "declination_deg": 29,
+      "orbit_days": 24,
+      "phase_deg": 75,
+      "spin_deg_per_day": -8,
+      "radius_deg": 1.9,
+      "tint_r": 0.36,
+      "tint_g": 0.6,
+      "brightness": 1.85,
+      "halo": 0.22,
+      "season": "core:season.vetr"
+    }
+  ],
+  "aurora": {
+    "body_hue_deg": 159,
+    "crown_hue_deg": 277,
+    "rim_hue_deg": 315,
+    "intensity": 0.73,
+    "curtains": 3
+  },
+  "aurora_seasons": {
+    "core:season.haust": {
+      "body_hue_deg": 271,
+      "crown_hue_deg": 322,
+      "rim_hue_deg": 154
+    }
+  },
+  "comet": {
+    "peak_day": 45,
+    "repeat_days": 72,
+    "nights": 3,
+    "right_ascension_deg": 115,
+    "declination_deg": 49,
+    "tail_deg": 17,
+    "drift_deg_per_day": 7,
+    "tint_r": 0.74,
+    "tint_g": 0.58,
+    "tint_b": 1
+  },
+  "lunar_eclipse": {
+    "peak_day": 34,
+    "peak_hour": 22,
+    "repeat_days": 118,
+    "duration_hours": 3,
+    "impact": 0.18
+  },
+  "constellations": [
+    {
+      "id": "nine_realms:gjallarhorn",
+      "name": {
+        "en": "Gjallarhorn",
+        "es": "Gjallarhorn"
+      },
+      "description": {
+        "en": "A horn above the bridge.",
+        "es": "Un cuerno sobre el puente."
+      },
+      "journal": {
+        "en": "From the narrow mouthpiece follow the bend to the wide bell. Heimdall keeps watch beside the bridge.",
+        "es": "Desde la boquilla sigue la curva hasta el pabellón. Heimdal vigila junto al puente."
+      },
+      "stars": [
+        [
+          330,
+          42,
+          1.3
+        ],
+        [
+          337,
+          43,
+          1.5
+        ],
+        [
+          345,
+          47,
+          1.2
+        ],
+        [
+          349,
+          55,
+          1.8
+        ],
+        [
+          1,
+          49,
+          1.4
+        ],
+        [
+          351,
+          44,
+          1
+        ],
+        [
+          339,
+          41,
+          1.2
+        ]
+      ],
+      "lines": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          5,
+          6
+        ],
+        [
+          6,
+          0
+        ]
+      ]
+    }
+  ]
+}
