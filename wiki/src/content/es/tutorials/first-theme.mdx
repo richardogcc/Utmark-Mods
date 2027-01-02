@@ -288,3 +288,37 @@ En este ejemplo, cada noche tiene un 16 % de probabilidad de lluvia de
 meteoros según la semilla. Las nubes pueden taparla. Prueba `red_halo` y
 `red_curve` dentro de `omens` para cambiar el halo y la transición de la Luna
 roja. Elige **Luna roja** en el editor de cielo para verla sin provocar el suceso.
+
+### Inclina los anillos de un planeta
+
+A partir de la Alpha 65, prueba este archivo completo en `night/ui/sky.json`.
+El día 20 a las 00:30 mira al oeste, unos 32° por encima del horizonte.
+
+```json
+{
+  "schema": 1,
+  "id": "night:evening",
+  "bodies": [{
+    "id": "night:ice", "name": {"en": "Ice", "es": "Hielo"},
+    "type": "ringed", "right_ascension_deg": 355, "declination_deg": 22,
+    "radius_deg": 6, "tilt_deg": 28, "ring_opening_deg": 19,
+    "tint_r": 0.58, "tint_g": 0.82
+  }]
+}
+```
+
+Cambia `ring_opening_deg` de 19 a −19. El arco que pasa por delante del
+planeta cambia de lado. Ponlo a cero para ver los anillos de canto.
+Con `tilt_deg` inclinas el ecuador en el cielo. Usa `spin_deg_per_day`
+para girar la textura del disco. Se aplican las mismas reglas del PNG
+que en el ejemplo anterior.
+
+Puedes incluir cuatro cuerpos. Dale a cada uno un identificador distinto
+dentro de tu mod y un nombre en ambos idiomas. Añade una `moon` con un valor
+menor de `distance` para que pase por delante. Los cuerpos más lejanos se
+dibujan primero. En caso de empate se respeta el orden de la lista.
+Pon `orbit_days` a 24 para que dé una vuelta cada año del calendario
+original u omítelo para fijar su posición entre las estrellas. Usa
+`"season": "core:season.vetr"` para verlo solo en invierno. Si un tema
+derivado incluye `bodies`, sustituye la lista entera. Para vaciarla usa
+`"bodies": []`. Estos ajustes solo cambian el cielo que ves tú.

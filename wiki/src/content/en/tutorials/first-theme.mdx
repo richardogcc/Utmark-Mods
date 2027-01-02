@@ -281,3 +281,34 @@ Only 16% of seeded nights are candidates for a meteor shower in this
 example. The sky can still be cloudy. Try `red_halo` and `red_curve` in
 `omens` to change the glow and transition during a red Moon. Choose
 **Red moon** in the sky editor to study it without triggering an event.
+
+### Turn a planet's rings
+
+For Alpha 65 or later, try this complete `night/ui/sky.json`. On day 20
+at 00:30, face west and look about 32° above the horizon.
+
+```json
+{
+  "schema": 1,
+  "id": "night:evening",
+  "bodies": [{
+    "id": "night:ice", "name": {"en": "Ice", "es": "Hielo"},
+    "type": "ringed", "right_ascension_deg": 355, "declination_deg": 22,
+    "radius_deg": 6, "tilt_deg": 28, "ring_opening_deg": 19,
+    "tint_r": 0.58, "tint_g": 0.82
+  }]
+}
+```
+
+Change `ring_opening_deg` from 19 to −19. The arc crossing the planet
+changes sides. Set it to zero for an edge-on view. `tilt_deg` turns the
+equator in the sky. Use `spin_deg_per_day` for the motion of the face
+map. The PNG rules above apply here too.
+
+The list accepts four entries. Use a distinct ID in your own namespace
+and both names for each one. Add a `moon` with a smaller `distance` value
+to pass in front. Larger distances draw first, ties follow list order.
+Set `orbit_days` to 24 for a circuit per default year, or omit it to keep
+the body among the same stars. Set `season` to `core:season.vetr` for
+winter. A child theme replaces the whole list when it supplies `bodies`.
+Try `"bodies": []` to clear it. These choices affect only your view.
