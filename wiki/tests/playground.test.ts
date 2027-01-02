@@ -39,9 +39,12 @@ test('a part stands where its anchor and its offset say', () => {
   assert.equal(plain.length, ui.components.length);
   const health = plain.find((p) => p.id === 'core:hud.health');
   assert.deepEqual([health?.x, health?.y, health?.type], [20, 720 - 16 - 68, 'native']);
-  // The five vitals share a row of 300 dp: they need 322, and each gives up width in proportion, never height.
+  // The native row fits all five icons at their declared size, including a 6 dp gap after each.
   const food = plain.find((p) => p.id === 'core:hud.hunger');
-  assert.deepEqual([Math.round((health?.w ?? 0) * 10), Math.round((food?.w ?? 0) * 10), food?.h, Math.round((food?.x ?? 0) * 10)], [629, 518, 56, 1467]);
+  assert.deepEqual([health?.w, food?.w, food?.h, food?.x], [68, 56, 56, 156]);
+  const square = resolve({ components: [{ target: 'core:hud.hunger', type: 'segments' }] }, ui.components, screen);
+  const gauge = square.find((p) => p.id === 'core:hud.hunger');
+  assert.deepEqual([gauge?.w, gauge?.h], [56, 56]);
   const fewer = resolve({ components: [{ target: 'core:hud.stamina', visible: false }, { target: 'core:hud.thirst', anchor: 'top' }] }, ui.components, screen);
   assert.deepEqual(fewer.filter((p) => /health|hunger|temperature/.test(p.id)).map((p) => [p.x, p.w]), [[20, 68], [94, 56], [156, 56]]); // three fit
   const map = plain.find((p) => p.id === 'core:hud.minimap');

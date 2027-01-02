@@ -148,10 +148,9 @@ export function resolve(theme: Table, core: CorePart[], screen: { w: number; h: 
 }
 const ROW = 'core:hud.vitals';
 const IN_ROW = ['health', 'stamina', 'hunger', 'temperature', 'thirst'].map((x) => `core:hud.${x}`);
-const ROW_WIDTH = 300;
 const ROW_GAP = 6;
 /** The vitals a theme has not moved stay in the row of the game, which lays them out itself: one after another from
- * its left, each with 6 dp after it, on its lower edge. The row is 300 dp wide, and when they do not fit they all give
+ * its left, each with 6 dp after it, on its lower edge. Use the exported row width. Oversized gauges give
  * up width in proportion, not height. A scale is a size there; a hidden one leaves its room to the next. */
 function row(parts: Placed[], changes: Table[], hudScale: number, hudOpacity: number): void {
   const box = parts.find((p) => p.id === ROW);
@@ -169,7 +168,7 @@ function row(parts: Placed[], changes: Table[], hudScale: number, hudOpacity: nu
   }
   const shown = inside.filter((p) => p.visible);
   const wide = shown.reduce((sum, p) => sum + p.w, 0);
-  const over = Math.max(wide + ROW_GAP * shown.length - ROW_WIDTH, 0);
+  const over = Math.max(wide + ROW_GAP * shown.length - box.w, 0);
   let at = 0;
   for (const p of shown) {
     p.w -= (over * p.w) / wide;
