@@ -111,7 +111,7 @@ The same SDK accepts `opacity` (0–1) and `horizon_curve` (0.6–3) on all disc
 
 For your own artwork, put `face.png` in your mod’s `ui/images` folder. Choose a square sRGB PNG of 64, 128, 256 or 512 pixels per side, up to 512 KiB. Use lowercase letters, digits, `_` or `-` for the file stem (1–64 characters). In `ui/sky.json`, try `"moon": {"size_multiplier": 8, "texture": "ui/images/face.png"}`. Centre the hemisphere with north at the top and the rim at the side midpoints. Paint light colours without shadows. Transparent areas retain the game’s surface. Validate the package and check both the sky and its reflection.
 
-In the development build, add these groups alongside `moon` in `ui/sky.json`.
+From Alpha 63 onwards, add these groups alongside `moon` in `ui/sky.json`.
 This requires the Alpha 63 reader. Use the same theme as your profile base.
 The field turns with the sky. To see the dust lane, try day 20 at half past
 midnight and look high to the north-west.
@@ -138,7 +138,7 @@ In the editor from Alpha 62 onwards, a personal override takes priority over a n
 
 ### Draw a spring constellation
 
-The development reader also accepts a list of constellations. Try this
+The Alpha 63 reader also accepts a list of constellations. Try this
 as the complete `night/ui/sky.json`. Select **Full Moon** above the sea.
 At night the stars appear in play. In the studio, switch **Constellations**
 to **Names**, **Lines** or **Notes**. Notes follow the figure nearest the
@@ -161,6 +161,10 @@ centre. The guide resets on closing the editor.
       },
       "seasons": [
         "core:season.var"
+      ],
+      "illustration": [
+        [[0.08,0.86],[0.59,0.35],[0.63,0.2],[0.84,0.05],[0.95,0.16],[0.8,0.37],[0.65,0.41],[0.14,0.92],[0.08,0.86]],
+        [[0.63,0.37],[0.85,0.15]]
       ],
       "stars": [
         [214.079,-2.754,1.3],
@@ -190,9 +194,14 @@ relative brightness. Lines join zero-based star indices. Leave out
 base theme's figures. See the SDK schema for limits. The whole theme can
 name up to 128 stars.
 
+The optional note illustration accepts up to eight strokes. Each stroke
+joins 2 to 32 `[x,y]` points with values from 0 to 1. The origin is at the
+top left of the sketch. In play, the player can turn on a separate guide
+in **Settings → Interface → Constellations**.
+
 ## Winter lights
 
-In the development build, add these two properties to the root of
+From Alpha 63 onwards, add these two properties to the root of
 `ui/sky.json`. Look for up to two curtains with a turquoise band and a violet
 crown in winter. In other seasons the main band keeps its natural green.
 

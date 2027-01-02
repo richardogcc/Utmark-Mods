@@ -111,7 +111,7 @@ Este SDK admite `opacity` (0–1) y `horizon_curve` (0,6–3) en todos los disco
 
 Para usar una imagen propia, coloca `face.png` en `ui/images` dentro del mod. Usa un PNG sRGB cuadrado de 64, 128, 256 o 512 píxeles de lado y hasta 512 KiB. Antes de la extensión escribe de 1 a 64 letras minúsculas sin tildes, cifras, `_` o `-`. En `ui/sky.json` prueba `"moon": {"size_multiplier": 8, "texture": "ui/images/face.png"}`. Centra el hemisferio con el norte arriba y el borde en el punto medio de cada lado. Pinta colores claros sin sombras. Las zonas transparentes conservan la superficie del juego. Valida el paquete y comprueba el cielo y su reflejo.
 
-En la versión de desarrollo puedes añadir estos grupos junto a `moon` en
+A partir de la Alpha 63 puedes añadir estos grupos junto a `moon` en
 `ui/sky.json`. Necesitas el lector de la Alpha 63. Selecciona ese tema como
 base del perfil. Las estrellas giran con el cielo. Para ver la franja de
 polvo, prueba el día 20 a las 00:30 y mira hacia arriba al noroeste.
@@ -139,7 +139,7 @@ En el editor de la Alpha 62 y posteriores, cada ajuste personal tiene prioridad 
 
 ### Dibuja una constelación de primavera
 
-El lector de desarrollo también admite una lista de constelaciones.
+El lector de la Alpha 63 también admite una lista de constelaciones.
 Prueba este archivo completo en `night/ui/sky.json`. Elige **Luna llena**
 sobre el mar. Las estrellas aparecen de noche en el juego. En el editor,
 cambia **Constelaciones** a **Nombres**, **Líneas** o **Notas**. La nota
@@ -163,6 +163,10 @@ cerrar el editor.
       },
       "seasons": [
         "core:season.var"
+      ],
+      "illustration": [
+        [[0.08,0.86],[0.59,0.35],[0.63,0.2],[0.84,0.05],[0.95,0.16],[0.8,0.37],[0.65,0.41],[0.14,0.92],[0.08,0.86]],
+        [[0.63,0.37],[0.85,0.15]]
       ],
       "stars": [
         [214.079,-2.754,1.3],
@@ -192,9 +196,14 @@ brillo relativo. Las líneas unen índices que empiezan en cero. Omite
 tema de base. Consulta los límites en el esquema del SDK. El conjunto
 admite hasta 128 estrellas.
 
+El dibujo opcional de la nota admite hasta ocho trazos. Cada trazo
+reúne entre 2 y 32 puntos `[x,y]` con valores entre 0 y 1. El origen
+es la esquina superior izquierda del dibujo. En la partida, el jugador
+puede activar otra guía en **Ajustes → Interfaz → Constelaciones**.
+
 ## Auroras de invierno
 
-En la versión en desarrollo, añade estas dos propiedades al objeto
+En la Alpha 63, añade estas dos propiedades al objeto
 principal de `ui/sky.json`. En invierno verás dos cortinas como máximo
 con una franja turquesa y la parte alta violeta. En otras estaciones
 el cuerpo de la aurora recupera su verde natural.
