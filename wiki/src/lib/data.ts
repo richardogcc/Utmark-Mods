@@ -299,7 +299,7 @@ export function capture(shot: string): Capture {
   const widths = [1920, 1600, 1440, 1280].filter((w) => `captures/${shot}-${w}.webp` in media);
   const width = widths[0];
   if (!width || !(`captures/${shot}-960.webp` in media)) throw new Error(`no capture ${shot}`);
-  const tall = shot.startsWith('launcher-') ? 852 : shot.startsWith('mod-northern-wildflowers-') ? 720 : 716; // of the 1280 wide ones: the Launcher's window, a mod's cover
+  const tall = shot.startsWith('launcher-') ? 852 : /^mod-(northern-wildflowers|mythic-skies|realistic-astronomy|ragnarok|nine-realms)-/.test(shot) ? 720 : 716; // of the 1280 wide ones: the Launcher's window, a mod's cover
   const wide = shot.startsWith('journal-herbarium-') || shot.startsWith('plants-') ? 952 : 1080; // the captured window's content area
   const height = Math.round((960 * (width === 1920 ? wide : width === 1440 ? 810 : width === 1600 ? 794 : tall)) / width);
   return { small: `/media/captures/${shot}-960.webp`, large: `/media/captures/${shot}-${width}.webp`, width, height };

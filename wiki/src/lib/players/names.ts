@@ -24,6 +24,7 @@ export const CHAPTERS = [
   ['exploration', 'exploration', 'exploracion'],
   ['nature', 'nature-and-biodiversity', 'naturaleza-y-biodiversidad'],
   ['weather', 'weather-and-seasons', 'clima-y-estaciones'],
+  ['sky', 'sky', 'cielo'],
   ['combat', 'combat', 'combate'],
   ['settlements', 'settlements', 'asentamientos'],
   ['hired-hands', 'hired-hands', 'jornaleros'],

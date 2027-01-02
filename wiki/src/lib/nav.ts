@@ -109,6 +109,7 @@ export const GUIDE = {
     ['players/building', 'Building', 'Construcción'],
     ['players/cooking', 'Cooking', 'Cocina'],
     ['players/weather', 'Weather and seasons', 'Clima y estaciones'],
+    ['players/sky', 'The sky of Utmark', 'El cielo de Utmark'],
   ],
   work: [
     ['players/resources', 'What the land gives', 'Lo que da la tierra'],
