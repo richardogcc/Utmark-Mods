@@ -74,3 +74,154 @@ script stops or the world is left. `radial.open(id)` opens any wheel when none i
 Not in this version: registering HUD parts or panels from a script, changing a part's place, look or value, animating
 it, and the events `ui.profile_changed` and `ui.component_changed`. Panels of a script are `ui.panel`, `ui.table` and
 `ui.indicator`, as before.
+
+## Reading the sky
+
+Use a client script targeting `1.0.0-rc.11` with `sky.read`. Register
+callbacks during loading and query from a callback. Every query returns
+nil without a physical sky. The readings are local, including in co-op.
+Do not use them to decide shared outcomes. To display the line in this
+example, request `ui` too.
+
+```lua
+local function show()
+    local moon = utmark.sky.moon()
+    if not moon then return end
+    local pct = (moon.illuminated * 100) // 1
+    utmark.ui.indicator("Moon " .. pct .. "%")
+end
+utmark.events.on("world.start", show)
+utmark.events.on("sky.phase_changed", show)
+```
+
+- `current()` gives `world_ms`, the `season` ID, `daylight` from zero to one
+  and `moon_phase`. `profile()` reports the three disc theme IDs under
+  `sun`, `moon` and `red_moon`. Personal names and files stay private.
+- `sun()` and `moon()` give `direction` (x, y, z with y up), `elevation_deg`
+  and apparent `diameter_deg`. The Moon also has `phase` and `illuminated`.
+  Phase runs from zero at new Moon through 0.5 at full Moon. Numeric
+  readings may be fractional. Use only integer values for integer-only inputs.
+- `celestial_bodies()` gives up to four entries with `id`, `type`,
+  `direction` and `in_season`. `constellations()` gives up to sixteen with
+  `id`, translated `name` and `in_season`. These lists include objects below
+  the horizon. The editor preview never replaces the sky of a session.
+- `aurora()` gives `activity`, `visibility` and `intensity`. The flags from
+  `active_events()` are `solar_eclipse`, `lunar_eclipse`, `comet`, `red_moon`,
+  `aurora` and `meteor_shower`. Clouds and terrain can obscure them.
+- [Client events](API.en.md#events) also require `sky.read`. Rise and set
+  compare the centre to the geometric horizon. Eclipse notices carry
+  `body` (sun or moon). The `phase` of `sky.phase_changed` is the nearest
+  eighth, 0 to 7, with 4 for full Moon. Other notices have no fields.
+  Joining sets a baseline. A time jump compares its endpoints once.
+  Prefer notices over polling. Calls and callbacks share the normal budgets.
+
+## Temporary sky changes
+
+In candidate 11, only the automatic sky provider can apply these changes,
+starting at `world.start`. Request `sky.appearance` for `set_component`
+and `sky.bodies` for `hide_body` or `show_body`. Reading needs its own
+permission. There are four change attempts per mod per 30-tick window.
+A rejected change returns false. Read the result on a later frame.
+
+```lua
+utmark.events.on("world.start", function()
+    if utmark.sky.set_component("moon", {size_multiplier=2500, tint_r=800}) then
+        utmark.time.after(150, function() utmark.sky.set_component("moon") end)
+    end
+end)
+```
+
+This applies size ×2.5 and red ×0.8 for five seconds at 30 ticks/s.
+Use numeric fields from the sky schema for `sun`, `moon` or `red_moon`,
+as integers in thousandths. Each call replaces the whole temporary patch
+for that disc. Omit the table to clear it. Texture paths are forbidden.
+`utmark.sky.hide_body("mist:frost")` removes the extra body from the local
+list until `utmark.sky.show_body("mist:frost")` or reset. Only `mist`
+can do this. Season and horizon still apply.
+
+Player overrides take priority. Selecting a saved profile, restoring the
+original, forcing a theme or using safe sky blocks changes. Saving a sky
+edit, stopping the script or leaving the session clears temporary changes.
+
+### Session profiles
+
+With `sky.appearance`, the provider can switch immediately or ease into a
+variant over 1–1800 presentation ticks (30 per second). In `mist/ui/sky.json`
+use normal numeric values. In the approved client script use the same IDs.
+
+```json
+{"schema":1,"id":"mist:base","profiles":{"mist:blue":{"moon":{"size_multiplier":3,"tint_r":0.6}}}}
+```
+
+```lua
+utmark.events.on("world.start", function()
+    if utmark.sky.transition("mist:blue", 90) then
+        utmark.time.after(180, function() utmark.sky.set_profile("mist:base") end)
+    end
+end)
+```
+
+The new profile replaces temporary disc adjustments. During a fade,
+`set_component` returns false. Retargeting starts from the current look.
+Body visibility is independent. With `sky.read`, `sky.profiles()` lists
+the automatic theme first and its public variants next, or nothing if
+there is no mod theme. `sky.profile().variant` identifies the requested
+variant from the first displayed frame of the transition. It is nil for
+the base. These calls cannot read saved profile names.
+
+### Local eclipse or comet
+
+Request `sky.events.visual` in the approved client script. An automatic
+provider can play one of its own `solar_eclipse`, `lunar_eclipse` or
+`comet` layers. Explicitly set `peak_day` to zero in that theme. For
+example, give `mist` this sky and stop its ten-second eclipse early.
+
+```json
+{"schema":1,"id":"mist:base","lunar_eclipse":{"peak_day":0,"radius":0.84}}
+```
+
+```lua
+utmark.events.on("world.start", function()
+    if utmark.sky.play_event("mist:lunar_eclipse", 300) then
+        utmark.time.after(240, function() utmark.sky.stop_event("mist:lunar_eclipse") end)
+    end
+end)
+```
+
+The second argument is optional (900 ticks, range 30–1800). Time starts
+on the first rendered frame. The world clock can stand still. The Sun or
+Moon may be below the horizon and the comet still needs darkness.
+A second call during playback returns false. Only the matching ID can
+stop the effect. Scheduled layers and other players are unaffected.
+
+### Synchronise an eclipse with the host
+
+For a separate test world, use the same `mist/ui/sky.json` above. A
+shared mod changes the world's required pack list. Declare simulation
+and presentation in `affects`, set multiplayer to required and use
+this manifest and script. Approve the exact package on the host and
+each viewing client.
+
+```json
+{"api":"1.0.0-rc.11","scope":"shared","revision":1,"entries":["scripts/main.lua"],"permissions":["sky.events.shared"]}
+```
+
+```lua
+local u = utmark
+if u.mods.context() == "server" then
+    u.events.on("world.start", function()
+        u.sky.play_shared_event("mist:lunar_eclipse", 900)
+    end)
+end
+```
+
+The script runs once per host session. The eclipse lasts 30 seconds
+of host ticks. A late viewer sees the current phase. The server can
+end it with `u.sky.stop_shared_event("mist:lunar_eclipse")`. At most
+one shared event can run. Starts must be at least 30 ticks apart.
+A matching shared event replaces local playback. The client must use
+this mod as its automatic sky. A different theme, saved selection,
+safe sky, a disabled script or a missing grant prevents the override.
+Joining the world never enables scripts automatically. The event is
+temporary. To avoid a new event on load, use your own trigger instead
+of `world.start`.

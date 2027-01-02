@@ -8,6 +8,7 @@ Escribe en `lua.json` la API más antigua que tenga todo lo que usas. El paquete
 
 | API de Lua | Primer juego público | Qué añadió |
 |---|---|---|
+| 1.0.0-rc.11 | 0.2.0-alpha.66 | Consultas y observaciones del cielo local |
 | 1.0.0-rc.10 | 0.2.0-alpha.54 | Definiciones marinas, avistamientos personales y muestras locales de agua |
 | 1.0.0-rc.9 | 0.2.0-alpha.49 | Avisos de regeneración natural de las especies del propio mod en el servidor |
 | 1.0.0-rc.8 | 0.2.0-alpha.48 | Especies, hábitats, estaciones, descubrimientos del herbario y recolección a petición del jugador |

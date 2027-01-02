@@ -37,6 +37,11 @@ S runs with the world, C on each player's machine, B on both.
 | `npcs` | See the settlements, their people and who works for whom. | `npcs.profession` S, `npcs.nearby` S, `settlements.nearby` S, `npcs.hired` S, `npcs.hire_rules` S | 0.2.0 |
 | `players` | See who is playing, where they are, and their health and effects. | `players.list` S, `players.get` S, `survival.get` S, `status.list` S, `combat.weapon` S, `fishing.record` S, `players.local_view` C, `players.handle` S, `combat.protection` S | 0.2.0 |
 | `quests` | See players' tasks and journal. | `quests.definition` S, `quests.progress` S, `quests.journal` S, `quests.rewards` S, `quests.entry` S, `quests.links` S, `quests.discoveries` S, `flora.discovered` S | 0.2.0 |
+| `sky.appearance` | Change discs, stars, the Milky Way and auroras of this mod’s automatic theme during this session. | `sky.set_profile` C, `sky.transition` C, `sky.set_component` C | 1.0.0-rc.11 |
+| `sky.bodies` | Hide and restore extra celestial bodies belonging to this mod. | `sky.hide_body` C, `sky.show_body` C | 1.0.0-rc.11 |
+| `sky.events.shared` | Start or stop a synchronised eclipse or comet from the server for players using this sky. | `sky.play_shared_event` S, `sky.stop_shared_event` S | 1.0.0-rc.11 |
+| `sky.events.visual` | Play or stop a local eclipse or comet from this mod without changing the world calendar. | `sky.play_event` C, `sky.stop_event` C | 1.0.0-rc.11 |
+| `sky.read` | Observe your local sky, active sky themes, celestial bodies and events. | `sky.current` C, `sky.profile` C, `sky.sun` C, `sky.moon` C, `sky.moon_phase` C, `sky.sun_direction` C, `sky.moon_direction` C, `sky.celestial_bodies` C, `sky.constellations` C, `sky.aurora` C, `sky.active_events` C, `sky.profiles` C | 1.0.0-rc.11 |
 | `storage` | Keep its own data, with a size limit. | `storage.get` B, `storage.set` B, `storage.remove` B, `storage.patch` B, `storage.keys` B | 0.1.0 |
 | `survival` | Apply and remove effects, tire players and see what they wear. | `status.apply` S, `survival.exert` S, `status.remove` S, `survival.clothing` S | 0.1.0 |
 | `terrain` | See the shape of the ground, the water and the vegetation. | `world.at` S, `ocean.at` S, `ocean.is_navigable` S | 0.2.0 |

@@ -1,5 +1,5 @@
 ---@meta
----Utmark Lua 1.0.0-rc.10 · editor only
+---Utmark Lua 1.0.0-rc.11 · editor only
 ---@alias UtScalar string|integer|boolean
 ---@alias UtScope integer|'world'|'global'|'profile'
 ---@alias UtEventName
@@ -124,6 +124,19 @@
 ---| 'gesture.started'
 ---| 'gesture.finished'
 ---| 'gesture.cancelled'
+---| 'sky.sunrise'
+---| 'sky.sunset'
+---| 'sky.moonrise'
+---| 'sky.moonset'
+---| 'sky.phase_changed'
+---| 'sky.red_moon_started'
+---| 'sky.red_moon_ended'
+---| 'sky.aurora_started'
+---| 'sky.aurora_ended'
+---| 'sky.eclipse_started'
+---| 'sky.eclipse_ended'
+---| 'sky.meteor_shower'
+---| 'sky.profile_changed'
 ---@class UtEvent
 ---@field player? integer
 ---@field issuer? integer
@@ -1193,6 +1206,146 @@ function utmark.marine.habitat(id) end
 ---@param id string
 ---@return boolean
 function utmark.marine.discovered(id) end
+utmark.sky = {}
+
+---World milliseconds, season ID, daylight and lunar phase from the last local frame.
+---Milisegundos del mundo, estación, luz diurna y fase lunar del último fotograma local.
+---C · sky.read · 1.0.0-rc.11
+---@return table|nil
+function utmark.sky.current() end
+
+---Effective theme IDs for the Sun, Moon and red Moon, and optional session variant ID. Omits personal names.
+---Temas efectivos del Sol, la Luna y la Luna roja, y variante de sesión opcional. Omite los nombres personales.
+---C · sky.read · 1.0.0-rc.11
+---@return table|nil
+function utmark.sky.profile() end
+
+---Sun direction, elevation and apparent diameter in degrees.
+---Dirección del Sol, elevación y diámetro aparente en grados.
+---C · sky.read · 1.0.0-rc.11
+---@return table|nil
+function utmark.sky.sun() end
+
+---Moon direction, elevation and apparent diameter in degrees, phase and lit fraction.
+---Dirección de la Luna, elevación y diámetro aparente en grados, fase y fracción iluminada.
+---C · sky.read · 1.0.0-rc.11
+---@return table|nil
+function utmark.sky.moon() end
+
+---Fraction of one orbit from new Moon, 0.5 at full Moon.
+---Fracción de la órbita desde la luna nueva, 0,5 en luna llena.
+---C · sky.read · 1.0.0-rc.11
+---@return number|nil
+function utmark.sky.moon_phase() end
+
+---Unit vector towards the Sun in world axes, Y up.
+---Vector unitario hacia el Sol en ejes del mundo, Y hacia arriba.
+---C · sky.read · 1.0.0-rc.11
+---@return table|nil
+function utmark.sky.sun_direction() end
+
+---Unit vector towards the Moon in world axes, Y up.
+---Vector unitario hacia la Luna en ejes del mundo, Y hacia arriba.
+---C · sky.read · 1.0.0-rc.11
+---@return table|nil
+function utmark.sky.moon_direction() end
+
+---Up to four themed bodies, each with ID, kind, current direction and seasonal availability.
+---Hasta cuatro astros del tema con identificador, tipo, dirección actual y disponibilidad estacional.
+---C · sky.read · 1.0.0-rc.11
+---@return table|nil
+function utmark.sky.celestial_bodies() end
+
+---Up to sixteen figures with ID, local name and seasonal availability.
+---Hasta dieciséis constelaciones con identificador, nombre local y disponibilidad estacional.
+---C · sky.read · 1.0.0-rc.11
+---@return table|nil
+function utmark.sky.constellations() end
+
+---Activity, twilight visibility and current intensity of the northern lights.
+---Actividad, visibilidad crepuscular e intensidad actual de la aurora boreal.
+---C · sky.read · 1.0.0-rc.11
+---@return table|nil
+function utmark.sky.aurora() end
+
+---Local event flags including transits, comet and meteor shower. Clouds and terrain can obscure them.
+---Indicadores locales de eclipses, cometa y lluvia de meteoros. Las nubes y el terreno pueden ocultarlos.
+---C · sky.read · 1.0.0-rc.11
+---@return table|nil
+function utmark.sky.active_events() end
+
+---Enabled automatic theme ID followed by its public session profiles. Never lists the player’s saved profiles.
+---Identificador del tema automático activo seguido de sus perfiles públicos de sesión. Omite los perfiles guardados por el jugador.
+---C · sky.read · 1.0.0-rc.11
+---@return table|nil
+function utmark.sky.profiles() end
+
+---Select a session profile of this automatic theme immediately. Pass the theme ID to return to its defaults.
+---Selecciona inmediatamente un perfil de sesión de este tema automático. Su identificador de tema restaura la apariencia predeterminada.
+---C · sky.appearance · 1.0.0-rc.11
+---@param id string
+---@return boolean
+function utmark.sky.set_profile(id) end
+
+---Ease into a session profile of this automatic theme over 1–1800 presentation ticks.
+---Cambia gradualmente a un perfil de sesión de este tema automático durante 1 a 1800 ticks de presentación.
+---C · sky.appearance · 1.0.0-rc.11
+---@param id string
+---@param ticks integer
+---@return boolean
+function utmark.sky.transition(id, ticks) end
+
+---Replace the active automatic theme’s Sun, Moon or red Moon patch for this session. Values are thousandths. Omit properties to clear.
+---Sustituye los ajustes del Sol, la Luna o la Luna roja del tema automático activo durante la sesión. Usa milésimas. Omite las propiedades para restaurar el componente.
+---C · sky.appearance · 1.0.0-rc.11
+---@param id string
+---@param properties? table
+---@return boolean
+function utmark.sky.set_component(id, properties) end
+
+---Hide one of this theme’s extra bodies for this session.
+---Oculta un astro adicional de este tema durante la sesión.
+---C · sky.bodies · 1.0.0-rc.11
+---@param id string
+---@return boolean
+function utmark.sky.hide_body(id) end
+
+---Restore a hidden body of this theme. Visibility still depends on season and position.
+---Restablece un astro oculto de este tema. La visibilidad sigue dependiendo de la estación y la posición.
+---C · sky.bodies · 1.0.0-rc.11
+---@param id string
+---@return boolean
+function utmark.sky.show_body(id) end
+
+---Play one unscheduled eclipse or comet declared by this theme for 30–1800 presentation ticks (default 900).
+---Reproduce un eclipse o cometa sin fecha de este tema durante 30–1800 ticks de presentación (900 por defecto).
+---C · sky.events.visual · 1.0.0-rc.11
+---@param id string
+---@param ticks? integer
+---@return boolean
+function utmark.sky.play_event(id, ticks) end
+
+---Stop this theme’s matching local playback. Scheduled events are unaffected.
+---Detiene la reproducción local de ese fenómeno de este tema. El calendario se mantiene intacto.
+---C · sky.events.visual · 1.0.0-rc.11
+---@param id string
+---@return boolean
+function utmark.sky.stop_event(id) end
+
+---Start one declared visual transit on the host tick for clients using this theme. 30–1800 ticks, default 900.
+---Inicia un fenómeno visual declarado en el tick del servidor para los clientes que usan este tema. De 30 a 1800 ticks, 900 por defecto.
+---S · sky.events.shared · 1.0.0-rc.11
+---@param id string
+---@param ticks? integer
+---@return boolean
+function utmark.sky.play_shared_event(id, ticks) end
+
+---Stop this pack’s matching shared transit. Local calendars are unaffected.
+---Detiene el fenómeno compartido de este paquete sin cambiar el calendario.
+---S · sky.events.shared · 1.0.0-rc.11
+---@param id string
+---@return boolean
+function utmark.sky.stop_shared_event(id) end
 
 ---Public body by body ID, including its swimming envelope in millimetres. Returns nil if unknown.
 ---Cuerpo público por identificador de cuerpo, incluido el espacio de nado en milímetros. Devuelve nil si se desconoce.

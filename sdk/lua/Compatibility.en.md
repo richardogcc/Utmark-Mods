@@ -8,6 +8,7 @@ Write in `lua.json` the oldest API that has all you use. A pack runs on the game
 
 | Lua API | First public game | What it added |
 |---|---|---|
+| 1.0.0-rc.11 | 0.2.0-alpha.66 | Local sky readings and observations |
 | 1.0.0-rc.10 | 0.2.0-alpha.54 | Marine definitions, personal sightings and local water samples |
 | 1.0.0-rc.9 | 0.2.0-alpha.49 | Natural regrowth notifications for a server mod’s own species |
 | 1.0.0-rc.8 | 0.2.0-alpha.48 | Plant definitions, habitats, seasons, herbarium discoveries and gathering on request |

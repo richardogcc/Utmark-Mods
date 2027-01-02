@@ -37,6 +37,11 @@ S se ejecuta con el mundo, C en el equipo de cada jugador y B en ambos.
 | `npcs` | Ver los asentamientos, su gente y quién trabaja para quién. | `npcs.profession` S, `npcs.nearby` S, `settlements.nearby` S, `npcs.hired` S, `npcs.hire_rules` S | 0.2.0 |
 | `players` | Ver quién juega, dónde está, su salud y sus efectos. | `players.list` S, `players.get` S, `survival.get` S, `status.list` S, `combat.weapon` S, `fishing.record` S, `players.local_view` C, `players.handle` S, `combat.protection` S | 0.2.0 |
 | `quests` | Ver los encargos y el diario de los jugadores. | `quests.definition` S, `quests.progress` S, `quests.journal` S, `quests.rewards` S, `quests.entry` S, `quests.links` S, `quests.discoveries` S, `flora.discovered` S | 0.2.0 |
+| `sky.appearance` | Cambiar los discos, las estrellas, la Vía Láctea y las auroras del tema automático de este mod durante la sesión. | `sky.set_profile` C, `sky.transition` C, `sky.set_component` C | 1.0.0-rc.11 |
+| `sky.bodies` | Ocultar y volver a mostrar los astros adicionales de este mod. | `sky.hide_body` C, `sky.show_body` C | 1.0.0-rc.11 |
+| `sky.events.shared` | Iniciar o detener desde el servidor un eclipse o cometa sincronizado para quienes usen este cielo. | `sky.play_shared_event` S, `sky.stop_shared_event` S | 1.0.0-rc.11 |
+| `sky.events.visual` | Reproducir o detener un eclipse o cometa local de este mod sin cambiar el calendario del mundo. | `sky.play_event` C, `sky.stop_event` C | 1.0.0-rc.11 |
+| `sky.read` | Consultar el cielo local, los temas celestes activos, los astros y los fenómenos celestes. | `sky.current` C, `sky.profile` C, `sky.sun` C, `sky.moon` C, `sky.moon_phase` C, `sky.sun_direction` C, `sky.moon_direction` C, `sky.celestial_bodies` C, `sky.constellations` C, `sky.aurora` C, `sky.active_events` C, `sky.profiles` C | 1.0.0-rc.11 |
 | `storage` | Guardar sus propios datos, con un límite de tamaño. | `storage.get` B, `storage.set` B, `storage.remove` B, `storage.patch` B, `storage.keys` B | 0.1.0 |
 | `survival` | Aplicar y quitar efectos, cansar a los jugadores y ver qué ropa llevan. | `status.apply` S, `survival.exert` S, `status.remove` S, `survival.clothing` S | 0.1.0 |
 | `terrain` | Ver la forma del suelo, el agua y la vegetación. | `world.at` S, `ocean.at` S, `ocean.is_navigable` S | 0.2.0 |

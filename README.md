@@ -39,7 +39,8 @@ juego, tutoriales y herramientas que comprueban tu mod en el navegador. Para jug
 | [Everything the game has, by id](https://utmark-wiki.vercel.app/en/creators/reference/) | [Todo lo que hay en el juego, por su id](https://utmark-wiki.vercel.app/es/creadores/referencia/) |
 | [Your first recipe](docs/en/README.md) | [Tu primera receta](docs/es/README.md) |
 | [Tutorials, from a greeting to a whole encounter](sdk/lua/tutorials/en/README.md) | [Tutoriales, de un saludo a un encuentro completo](sdk/lua/tutorials/es/README.md) |
-| [Lua SDK 1.0.0-rc.10](sdk/lua/README.md) | [SDK de Lua 1.0.0-rc.10](sdk/lua/README.md) |
+| [Lua SDK 1.0.0-rc.11](sdk/lua/README.md) | [SDK de Lua 1.0.0-rc.11](sdk/lua/README.md) |
+| [Reading the sky and staging eclipses](sdk/lua/Interface.en.md#reading-the-sky) | [Consultar el cielo y organizar eclipses](sdk/lua/Interface.es.md#consultar-el-cielo) |
 | [Orca patrols](sdk/lua/examples/fjord_watch/README.md) and [marine sightings](sdk/lua/examples/sea_notes/README.md) | [Patrullas de orcas](sdk/lua/examples/fjord_watch/README.md) y [avistamientos marinos](sdk/lua/examples/sea_notes/README.md) |
 | [Which game runs what](sdk/lua/Compatibility.en.md) | [Qué juego ejecuta qué](sdk/lua/Compatibility.es.md) |
 | [Data examples](examples/README.md) and [templates](templates/README.md) | [Ejemplos de datos](examples/README.md) y [plantillas](templates/README.md) |

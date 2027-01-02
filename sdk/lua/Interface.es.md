@@ -76,3 +76,166 @@ una pantalla completa; `radial.close()` cierra la que esté abierta. Abrir una r
 No está en esta versión: registrar partes del HUD o paneles desde un script, cambiar el lugar, el aspecto o el valor de
 una parte, animarla, y los eventos `ui.profile_changed` y `ui.component_changed`. Los paneles de un script son
 `ui.panel`, `ui.table` e `ui.indicator`, como antes.
+
+## Consultar el cielo
+
+Usa un script de cliente con `1.0.0-rc.11` y el permiso `sky.read`.
+Registra las funciones al cargar y consulta el cielo al recibir un evento.
+Sin cielo físico las consultas devuelven nil. Los datos son locales incluso
+en cooperativo. Evita usarlos para decidir resultados compartidos. Para
+mostrar el indicador de este ejemplo, pide también `ui`.
+
+```lua
+local function mostrar()
+    local luna = utmark.sky.moon()
+    if not luna then return end
+    local porcentaje = (luna.illuminated * 100) // 1
+    utmark.ui.indicator("Luna " .. porcentaje .. "%")
+end
+utmark.events.on("world.start", mostrar)
+utmark.events.on("sky.phase_changed", mostrar)
+```
+
+- `current()` devuelve `world_ms`, el identificador de estación `season`,
+  `daylight` de cero a uno y `moon_phase`. `profile()` indica los temas de
+  los tres discos en `sun`, `moon` y `red_moon`. Los nombres y archivos
+  personales son privados.
+- `sun()` y `moon()` ofrecen `direction` (x, y, z con y hacia arriba),
+  `elevation_deg` y el diámetro aparente `diameter_deg`. La Luna también
+  ofrece `phase` e `illuminated`. La fase vale cero en luna nueva y 0,5
+  en luna llena. Usa solo valores enteros para las funciones que los requieran.
+- `celestial_bodies()` devuelve hasta cuatro astros con `id`, `type`,
+  `direction` e `in_season`. `constellations()` devuelve hasta dieciséis
+  figuras con `id`, `name` traducido e `in_season`. Incluyen los objetos
+  bajo el horizonte. La vista del editor mantiene su propio cielo.
+- `aurora()` devuelve `activity`, `visibility` e `intensity`. Los indicadores
+  de `active_events()` son `solar_eclipse`, `lunar_eclipse`, `comet`, `red_moon`,
+  `aurora` y `meteor_shower`. Las nubes y el terreno pueden ocultarlos.
+- Los [eventos de cliente](API.es.md#eventos) también requieren `sky.read`.
+  Las salidas y puestas comparan el centro del astro con el horizonte
+  geométrico. Los eclipses indican `body` (sun o moon). El campo `phase` de
+  `sky.phase_changed` indica el octavo más próximo, de 0 a 7, con 4 en
+  luna llena. Los demás avisos no llevan campos. Al entrar se registra
+  el estado inicial. Si salta el reloj solo se comparan los extremos.
+  Aprovecha los avisos para reducir consultas. Se aplican los límites
+  habituales de llamadas y eventos.
+
+## Cambios temporales del cielo
+
+En la candidata 11, solo el mod que aporta el tema automático activo puede
+hacer estos cambios a partir de `world.start`. Solicita `sky.appearance` para
+`set_component` y `sky.bodies` para `hide_body` o `show_body`. Las consultas
+requieren su propio permiso. Cada mod tiene cuatro intentos por intervalo
+de 30 ticks. Si se rechaza el cambio, la función devuelve false. Consulta
+el resultado a partir del siguiente fotograma.
+
+```lua
+utmark.events.on("world.start", function()
+    if utmark.sky.set_component("moon", {size_multiplier=2500, tint_r=800}) then
+        utmark.time.after(150, function() utmark.sky.set_component("moon") end)
+    end
+end)
+```
+
+Este ejemplo multiplica el tamaño por 2,5 y el canal rojo por 0,8 durante
+cinco segundos a 30 ticks por segundo. Usa los campos numéricos del esquema
+de `sun`, `moon` o `red_moon` en milésimas enteras. Cada llamada sustituye
+todos los ajustes temporales del disco. Omite la tabla para restaurarlo.
+No se admiten rutas de texturas. `utmark.sky.hide_body("mist:frost")`
+retira el astro de la lista local hasta llamar a
+`utmark.sky.show_body("mist:frost")` o restablecer el cielo. Solo puede
+hacerlo `mist`. Se mantienen la estacionalidad y el horizonte.
+
+Los ajustes personales tienen prioridad. Los perfiles guardados, el cielo
+original restaurado, los temas forzados y el modo seguro impiden los cambios.
+Los cambios temporales se borran al guardar una edición del cielo, detener
+el script o salir de la sesión.
+
+### Perfiles de sesión
+
+Con `sky.appearance`, el proveedor puede cambiar de aspecto al instante
+o hacer una transición de 1 a 1800 ticks de presentación (30 por segundo).
+En `mist/ui/sky.json` usa valores numéricos normales. En el script de
+cliente autorizado usa los mismos identificadores.
+
+```json
+{"schema":1,"id":"mist:base","profiles":{"mist:blue":{"moon":{"size_multiplier":3,"tint_r":0.6}}}}
+```
+
+```lua
+utmark.events.on("world.start", function()
+    if utmark.sky.transition("mist:blue", 90) then
+        utmark.time.after(180, function() utmark.sky.set_profile("mist:base") end)
+    end
+end)
+```
+
+El perfil sustituye los ajustes temporales de los discos. Durante la
+transición, `set_component` devuelve false. Una nueva transición parte
+del aspecto actual. La visibilidad de los astros es independiente.
+Con `sky.read`, `sky.profiles()` enumera el tema automático seguido de sus
+variantes públicas. La lista queda vacía si no hay un tema de mod.
+`sky.profile().variant` identifica la variante desde el primer fotograma
+de la transición. Para el tema base vale nil. Ninguna consulta revela
+los nombres de los perfiles guardados.
+
+### Eclipse o cometa local
+
+Solicita `sky.events.visual` en el script de cliente autorizado. El
+proveedor automático puede reproducir una capa propia de tipo
+`solar_eclipse`, `lunar_eclipse` o `comet`. Declara `peak_day` con valor
+cero en el tema. En este ejemplo, `mist` interrumpe antes de tiempo un
+eclipse de diez segundos.
+
+```json
+{"schema":1,"id":"mist:base","lunar_eclipse":{"peak_day":0,"radius":0.84}}
+```
+
+```lua
+utmark.events.on("world.start", function()
+    if utmark.sky.play_event("mist:lunar_eclipse", 300) then
+        utmark.time.after(240, function() utmark.sky.stop_event("mist:lunar_eclipse") end)
+    end
+end)
+```
+
+El segundo argumento es opcional (900 ticks por defecto, de 30 a 1800).
+El tiempo cuenta desde el primer fotograma aunque el reloj del mundo
+esté detenido. El Sol o la Luna pueden quedar bajo el horizonte y el
+cometa necesita oscuridad. Una segunda petición durante la reproducción
+devuelve false. Solo se puede detener el efecto con su identificador.
+Se respetan los fenómenos programados y el cielo de los demás jugadores.
+
+### Sincroniza un eclipse con el servidor
+
+Para otro mundo de prueba, reutiliza el archivo `mist/ui/sky.json`
+anterior. Un mod compartido cambia la lista de paquetes obligatorios
+del mundo. Declara simulation y presentation en `affects`, indica
+required en multiplayer y usa este manifiesto y este script. Autoriza
+el paquete exacto en el servidor y en cada cliente que quiera verlo.
+
+```json
+{"api":"1.0.0-rc.11","scope":"shared","revision":1,"entries":["scripts/main.lua"],"permissions":["sky.events.shared"]}
+```
+
+```lua
+local u = utmark
+if u.mods.context() == "server" then
+    u.events.on("world.start", function()
+        u.sky.play_shared_event("mist:lunar_eclipse", 900)
+    end)
+end
+```
+
+El script se inicia una vez por sesión del servidor. El eclipse dura
+30 segundos medidos en ticks del servidor. Quien se incorpore más
+tarde verá la fase actual. El servidor puede terminarlo con
+`u.sky.stop_shared_event("mist:lunar_eclipse")`. Solo se admite un
+fenómeno compartido a la vez. Deben pasar al menos 30 ticks entre
+inicios. Un fenómeno compartido del mismo tema sustituye la reproducción
+local. El cliente debe usar este mod como cielo automático. Otro tema,
+un perfil guardado, el modo seguro, un script desactivado o la falta
+de autorización impiden el cambio. Entrar en el mundo nunca autoriza
+scripts automáticamente. El fenómeno es temporal. Si quieres evitar
+que vuelva a iniciarse al cargar, usa tu propio desencadenante en lugar
+de `world.start`.

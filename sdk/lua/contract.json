@@ -1,5 +1,5 @@
 {
-  "api": "1.0.0-rc.10",
+  "api": "1.0.0-rc.11",
   "versions": [
     {"api": "0.1.0", "game": "0.2.0-alpha.3", "en": "Events, timers, settings, private storage, notices, gifts, states and trade", "es": "Eventos, temporizadores, ajustes, datos propios, avisos, regalos, estados y comercio"},
     {"api": "0.2.0", "game": "0.2.0-alpha.3", "en": "Random draws, filters, players, recipes, farms, settlements, nearby animals and channels between mods", "es": "Azar, filtros, jugadores, recetas, cultivos, poblados, animales cercanos y canales entre mods"},
@@ -14,7 +14,8 @@
     {"api": "1.0.0-rc.7", "game": "0.2.0-alpha.40", "en": "The interface, the gestures and the radial wheels of the player's own machine: what they are, what changes in them, and asking for a gesture or a wheel as the player does", "es": "La interfaz, los gestos y las ruedas radiales del equipo del propio jugador: cómo son, qué cambia en ellos y pedir un gesto o una rueda como lo hace el jugador"},
     {"api": "1.0.0-rc.8", "game": "0.2.0-alpha.48", "en": "Plant definitions, habitats, seasons, herbarium discoveries and gathering on request", "es": "Especies, hábitats, estaciones, descubrimientos del herbario y recolección a petición del jugador"},
     {"api": "1.0.0-rc.9", "game": "0.2.0-alpha.49", "en": "Natural regrowth notifications for a server mod’s own species", "es": "Avisos de regeneración natural de las especies del propio mod en el servidor"},
-    {"api": "1.0.0-rc.10", "game": "0.2.0-alpha.54", "en": "Marine definitions, personal sightings and local water samples", "es": "Definiciones marinas, avistamientos personales y muestras locales de agua"}
+    {"api": "1.0.0-rc.10", "game": "0.2.0-alpha.54", "en": "Marine definitions, personal sightings and local water samples", "es": "Definiciones marinas, avistamientos personales y muestras locales de agua"},
+    {"api": "1.0.0-rc.11", "game": "0.2.0-alpha.66", "en": "Local sky readings and observations", "es": "Consultas y observaciones del cielo local"}
   ],
   "platforms": [
     {"en": ["macOS (Apple silicon)", "yes", "yes", "run while it is developed"], "es": ["macOS (Apple Silicon)", "sí", "sí", "se ejecuta durante el desarrollo"]},
@@ -1613,6 +1614,237 @@
       "Consulta una ficha del diario local, por ejemplo core:marine.orca o core:orca. Devuelve false para fichas desconocidas. Omite las posiciones y la presencia actual."
     ],
     [
+      "sky.current",
+      "",
+      "table|nil",
+      "C",
+      "sky.read",
+      "1.0.0-rc.11",
+      false,
+      "World milliseconds, season ID, daylight and lunar phase from the last local frame.",
+      "Milisegundos del mundo, estación, luz diurna y fase lunar del último fotograma local."
+    ],
+    [
+      "sky.profile",
+      "",
+      "table|nil",
+      "C",
+      "sky.read",
+      "1.0.0-rc.11",
+      false,
+      "Effective theme IDs for the Sun, Moon and red Moon, and optional session variant ID. Omits personal names.",
+      "Temas efectivos del Sol, la Luna y la Luna roja, y variante de sesión opcional. Omite los nombres personales."
+    ],
+    [
+      "sky.sun",
+      "",
+      "table|nil",
+      "C",
+      "sky.read",
+      "1.0.0-rc.11",
+      false,
+      "Sun direction, elevation and apparent diameter in degrees.",
+      "Dirección del Sol, elevación y diámetro aparente en grados."
+    ],
+    [
+      "sky.moon",
+      "",
+      "table|nil",
+      "C",
+      "sky.read",
+      "1.0.0-rc.11",
+      false,
+      "Moon direction, elevation and apparent diameter in degrees, phase and lit fraction.",
+      "Dirección de la Luna, elevación y diámetro aparente en grados, fase y fracción iluminada."
+    ],
+    [
+      "sky.moon_phase",
+      "",
+      "number|nil",
+      "C",
+      "sky.read",
+      "1.0.0-rc.11",
+      false,
+      "Fraction of one orbit from new Moon, 0.5 at full Moon.",
+      "Fracción de la órbita desde la luna nueva, 0,5 en luna llena."
+    ],
+    [
+      "sky.sun_direction",
+      "",
+      "table|nil",
+      "C",
+      "sky.read",
+      "1.0.0-rc.11",
+      false,
+      "Unit vector towards the Sun in world axes, Y up.",
+      "Vector unitario hacia el Sol en ejes del mundo, Y hacia arriba."
+    ],
+    [
+      "sky.moon_direction",
+      "",
+      "table|nil",
+      "C",
+      "sky.read",
+      "1.0.0-rc.11",
+      false,
+      "Unit vector towards the Moon in world axes, Y up.",
+      "Vector unitario hacia la Luna en ejes del mundo, Y hacia arriba."
+    ],
+    [
+      "sky.celestial_bodies",
+      "",
+      "table|nil",
+      "C",
+      "sky.read",
+      "1.0.0-rc.11",
+      false,
+      "Up to four themed bodies, each with ID, kind, current direction and seasonal availability.",
+      "Hasta cuatro astros del tema con identificador, tipo, dirección actual y disponibilidad estacional."
+    ],
+    [
+      "sky.constellations",
+      "",
+      "table|nil",
+      "C",
+      "sky.read",
+      "1.0.0-rc.11",
+      false,
+      "Up to sixteen figures with ID, local name and seasonal availability.",
+      "Hasta dieciséis constelaciones con identificador, nombre local y disponibilidad estacional."
+    ],
+    [
+      "sky.aurora",
+      "",
+      "table|nil",
+      "C",
+      "sky.read",
+      "1.0.0-rc.11",
+      false,
+      "Activity, twilight visibility and current intensity of the northern lights.",
+      "Actividad, visibilidad crepuscular e intensidad actual de la aurora boreal."
+    ],
+    [
+      "sky.active_events",
+      "",
+      "table|nil",
+      "C",
+      "sky.read",
+      "1.0.0-rc.11",
+      false,
+      "Local event flags including transits, comet and meteor shower. Clouds and terrain can obscure them.",
+      "Indicadores locales de eclipses, cometa y lluvia de meteoros. Las nubes y el terreno pueden ocultarlos."
+    ],
+    [
+      "sky.profiles",
+      "",
+      "table|nil",
+      "C",
+      "sky.read",
+      "1.0.0-rc.11",
+      false,
+      "Enabled automatic theme ID followed by its public session profiles. Never lists the player’s saved profiles.",
+      "Identificador del tema automático activo seguido de sus perfiles públicos de sesión. Omite los perfiles guardados por el jugador."
+    ],
+    [
+      "sky.set_profile",
+      "id:string",
+      "boolean",
+      "C",
+      "sky.appearance",
+      "1.0.0-rc.11",
+      false,
+      "Select a session profile of this automatic theme immediately. Pass the theme ID to return to its defaults.",
+      "Selecciona inmediatamente un perfil de sesión de este tema automático. Su identificador de tema restaura la apariencia predeterminada."
+    ],
+    [
+      "sky.transition",
+      "id:string,ticks:integer",
+      "boolean",
+      "C",
+      "sky.appearance",
+      "1.0.0-rc.11",
+      false,
+      "Ease into a session profile of this automatic theme over 1–1800 presentation ticks.",
+      "Cambia gradualmente a un perfil de sesión de este tema automático durante 1 a 1800 ticks de presentación."
+    ],
+    [
+      "sky.set_component",
+      "id:string,properties?:table",
+      "boolean",
+      "C",
+      "sky.appearance",
+      "1.0.0-rc.11",
+      false,
+      "Replace the active automatic theme’s Sun, Moon or red Moon patch for this session. Values are thousandths. Omit properties to clear.",
+      "Sustituye los ajustes del Sol, la Luna o la Luna roja del tema automático activo durante la sesión. Usa milésimas. Omite las propiedades para restaurar el componente."
+    ],
+    [
+      "sky.hide_body",
+      "id:string",
+      "boolean",
+      "C",
+      "sky.bodies",
+      "1.0.0-rc.11",
+      false,
+      "Hide one of this theme’s extra bodies for this session.",
+      "Oculta un astro adicional de este tema durante la sesión."
+    ],
+    [
+      "sky.show_body",
+      "id:string",
+      "boolean",
+      "C",
+      "sky.bodies",
+      "1.0.0-rc.11",
+      false,
+      "Restore a hidden body of this theme. Visibility still depends on season and position.",
+      "Restablece un astro oculto de este tema. La visibilidad sigue dependiendo de la estación y la posición."
+    ],
+    [
+      "sky.play_event",
+      "id:string,ticks?:integer",
+      "boolean",
+      "C",
+      "sky.events.visual",
+      "1.0.0-rc.11",
+      false,
+      "Play one unscheduled eclipse or comet declared by this theme for 30–1800 presentation ticks (default 900).",
+      "Reproduce un eclipse o cometa sin fecha de este tema durante 30–1800 ticks de presentación (900 por defecto)."
+    ],
+    [
+      "sky.stop_event",
+      "id:string",
+      "boolean",
+      "C",
+      "sky.events.visual",
+      "1.0.0-rc.11",
+      false,
+      "Stop this theme’s matching local playback. Scheduled events are unaffected.",
+      "Detiene la reproducción local de ese fenómeno de este tema. El calendario se mantiene intacto."
+    ],
+    [
+      "sky.play_shared_event",
+      "id:string,ticks?:integer",
+      "boolean",
+      "S",
+      "sky.events.shared",
+      "1.0.0-rc.11",
+      false,
+      "Start one declared visual transit on the host tick for clients using this theme. 30–1800 ticks, default 900.",
+      "Inicia un fenómeno visual declarado en el tick del servidor para los clientes que usan este tema. De 30 a 1800 ticks, 900 por defecto."
+    ],
+    [
+      "sky.stop_shared_event",
+      "id:string",
+      "boolean",
+      "S",
+      "sky.events.shared",
+      "1.0.0-rc.11",
+      false,
+      "Stop this pack’s matching shared transit. Local calendars are unaffected.",
+      "Detiene el fenómeno compartido de este paquete sin cambiar el calendario."
+    ],
+    [
       "marine.body",
       "id:string",
       "table|nil",
@@ -2241,6 +2473,19 @@
     "radial.closed",
     "gesture.started",
     "gesture.finished",
-    "gesture.cancelled"
+    "gesture.cancelled",
+    "sky.sunrise",
+    "sky.sunset",
+    "sky.moonrise",
+    "sky.moonset",
+    "sky.phase_changed",
+    "sky.red_moon_started",
+    "sky.red_moon_ended",
+    "sky.aurora_started",
+    "sky.aurora_ended",
+    "sky.eclipse_started",
+    "sky.eclipse_ended",
+    "sky.meteor_shower",
+    "sky.profile_changed"
   ]
 }
