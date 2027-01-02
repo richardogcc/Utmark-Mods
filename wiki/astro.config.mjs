@@ -1,6 +1,7 @@
 // The whole site is made of finished files: no server, no functions, no secrets.
 import { unified } from '@astrojs/markdown-remark';
 import mdx from '@astrojs/mdx';
+import { skySchema } from './scripts/sky-schema.mjs';
 import { defineConfig } from 'astro/config';
 import { nameAt } from './src/lib/players/names.ts';
 import { remarkBlocks } from './src/lib/remark-blocks.ts';
@@ -18,6 +19,12 @@ const addresses = {
   },
 };
 
+const skyValidator = {
+  name: 'sky-validator',
+  resolveId(id) { return id === 'virtual:sky-validator' ? '\0sky-validator' : null; },
+  load(id) { return id === '\0sky-validator' ? skySchema() : null; },
+};
+
 export default defineConfig({
   site: process.env.WIKI_SITE ?? 'https://utmark-wiki.vercel.app',
   output: 'static',
@@ -29,5 +36,5 @@ export default defineConfig({
   devToolbar: { enabled: false },
   prefetch: false,
   // The rules of the site let no script run that is written inside a page: small ones stay in files too.
-  vite: { plugins: [addresses], build: { assetsInlineLimit: 0 } },
+  vite: { plugins: [addresses, skyValidator], build: { assetsInlineLimit: 0 } },
 });

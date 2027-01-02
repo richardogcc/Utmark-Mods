@@ -1,22 +1,11 @@
 // What the playground of the interface reads in the browser: the parts, the values, the names the game's own editor
 // gives them, the schemas, and the themes and wheels of the published mods to start from.
-import { existsSync, readFileSync, readdirSync } from 'node:fs';
-import { join } from 'node:path';
+import { published } from '../../lib/published.ts';
 import { type Lang, LANGS } from '../../lib/data.ts';
 import { bindingText, bindingUnit, partName, partText, ui } from '../../lib/interface.ts';
 import type { Lab } from '../../lib/playground/lab.ts';
 
 export const getStaticPaths = () => LANGS.map((lang) => ({ params: { lang } }));
-const mods = join(process.cwd(), '../mods');
-/** The files of that name the published mods carry, by the mod. */
-function published(name: string): Record<string, object> {
-  const out: Record<string, object> = {};
-  for (const mod of existsSync(mods) ? readdirSync(mods).toSorted() : []) {
-    const file = join(mods, mod, 'ui', name);
-    if (existsSync(file)) out[mod] = JSON.parse(readFileSync(file, 'utf8')) as object;
-  }
-  return out;
-}
 const words = (l: Lang, shelf: Record<string, Record<Lang, string>>): Record<string, string> => Object.fromEntries(Object.entries(shelf).map(([k, v]) => [k, v[l]]));
 export const GET = ({ params }: { params: { lang: Lang } }): Response => {
   const l = params.lang;

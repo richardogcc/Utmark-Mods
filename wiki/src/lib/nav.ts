@@ -71,6 +71,7 @@ export const PAGES = {
     ['tools/validator', 'File checker', 'Comprobador de archivos'],
     ['tools/patch', 'Patch maker', 'Generador de parches'],
     ['tools/interface', 'Interface workshop', 'Taller de interfaz'],
+    ['tools/sky', 'Sky Playground', 'Taller del cielo'],
     ['tools/wheel', 'Wheel builder', 'Constructor de ruedas'],
     ['tools/content', 'Content explorer for Lua', 'Explorador de contenido para Lua'],
   ],

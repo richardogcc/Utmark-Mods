@@ -1,0 +1,84 @@
+---
+import '../../../styles/lab.css';
+import Tool from '../../../components/Tool.astro';
+import { type Lang, LANGS } from '../../../lib/data.ts';
+import { page } from '../../../lib/routes.ts';
+import { pick } from '../../../lib/ui.ts';
+export const getStaticPaths = () => LANGS.map((lang) => ({ params: { lang }, props: { lang } }));
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const p = (en: string, es: string) => pick(lang, en, es);
+---
+<Tool lang={lang} path="tools/sky" title={p('Sky Playground', 'Taller del cielo')}
+  text={p('Shape the light over a northern lake. Start from an official sky or open a local ui/sky.json.', 'Ajusta la luz sobre un lago del norte. Parte de un cielo oficial o abre un archivo ui/sky.json de tu equipo.')}
+  instead={{ href: page(lang, 'tutorials/first-theme'), text: p('Make a sky theme', 'Crea un tema de cielo') }}>
+  <div class="tool-bar">
+    <label><span>{p('Starting sky', 'Cielo de partida')}</span>
+      <select class="field" data-start><option value="">{p('Original sky', 'Cielo original')}</option></select>
+    </label>
+    <label class="button open">{p('Open a file', 'Abrir archivo')}<input type="file" accept=".json,application/json" data-open /></label>
+    <button class="quiet" data-reset>{p('Reset edits', 'Deshacer cambios')}</button>
+    <button class="button" disabled data-save>{p('Download sky.json', 'Descargar sky.json')}</button>
+  </div>
+  <div data-import-error role="alert"></div>
+  <div class="sky-lab">
+    <div class="picture">
+      <figure>
+        <canvas width="1120" height="630" aria-label={p('Sky reflected in a mountain lake', 'Cielo reflejado en un lago de montaña')}></canvas>
+        <figcaption class="acts">
+          <button type="button" data-compare aria-pressed="false" class="quiet">{p('Show starting sky', 'Ver cielo de partida')}</button>
+          <span data-view></span>
+        </figcaption>
+      </figure>
+      <fieldset class="clock">
+        <legend>{p('Preview only', 'Solo para la vista previa')}</legend>
+        <label>{p('Local time', 'Hora local')} <output data-time></output><input data-hour type="range" min="0" max="1439" step="1" value="1320" /></label>
+        <label>{p('Lunar cycle', 'Ciclo lunar')} <output data-lit></output><input data-phase type="range" min="0" max="100" step="1" value="46" /></label>
+      </fieldset>
+      <p class="note">{p('This study uses the game’s disc size rules with a fixed camera, a staged Moon, the first extra body and a sample aurora. The clock changes the light. The game calculates actual orbits, weather and exposure. Textures, inherited settings and events stay in the file but are not rendered here.', 'Este estudio usa las reglas de tamaño del juego con cámara fija, una Luna de muestra, el primer astro adicional y una aurora de ejemplo. La hora cambia la luz. El juego calcula las órbitas, la meteorología y la exposición reales. Las texturas, la herencia y los eventos se conservan sin mostrarse aquí.')}</p>
+    </div>
+    <div class="adjust">
+      <fieldset data-controls><legend>{p('Theme', 'Tema')}</legend></fieldset>
+      <button class="quiet" data-planet></button>
+    </div>
+  </div>
+  <section class="source">
+    <h2>ui/sky.json</h2>
+    <p>{p('Files stay in this browser. Official examples use the namespace my_sky. Use the same ID in pack.json or change the namespace throughout your file. Check textures and dependencies with utmark-mod sky validate before packaging.', 'Los archivos se procesan en este navegador. Los ejemplos oficiales usan el espacio de nombres my_sky. Usa ese identificador en pack.json o cambia el prefijo en todo el archivo. Comprueba texturas y dependencias con utmark-mod sky validate antes de empaquetar.')}</p>
+    <textarea data-json class="field" spellcheck="false" rows="12" aria-label="ui/sky.json"></textarea>
+    <div class="acts">
+      <button class="button" data-apply>{p('Validate and preview', 'Validar y previsualizar')}</button>
+      <button class="quiet" data-revert>{p('Recover last valid edit', 'Recuperar la última edición válida')}</button>
+    </div>
+  </section>
+  <p data-out role="status" aria-live="polite"></p>
+</Tool>
+<style>
+  .sky-lab { display:grid; grid-template-columns:minmax(0,1fr) minmax(17rem,21rem); gap:var(--s5); align-items:start }
+  .picture { position:sticky; top:calc(var(--head) + var(--s3)); min-width:0 }
+  figure { margin:0 }
+  canvas { width:100%; display:block; aspect-ratio:16/9; border:1px solid var(--rule-gold); background:var(--ground) }
+  .acts { display:flex; flex-wrap:wrap; gap:var(--s3); align-items:center; justify-content:space-between; margin-block:var(--s3) }
+  .clock { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:var(--s4) }
+  fieldset { border:1px solid var(--rule-gold); padding:var(--s3) var(--s4); min-width:0; margin:0 0 var(--s3) }
+  legend { color:var(--gold-bright); padding-inline:var(--s2) }
+  fieldset :global(label),.acts { font:400 var(--t-s)/1.4 var(--sans) }
+  fieldset :global(label) { display:block; margin-block:var(--s2) }
+  fieldset :global(output) { float:right; color:var(--gold-bright); font-variant-numeric:tabular-nums }
+  fieldset :global(input) { width:100%; display:block; accent-color:var(--gold-bright); cursor:pointer; margin:0; height:1.55rem }
+  .adjust :global(h3) { margin:var(--s3) 0 var(--s1); color:var(--gold-bright); font-size:1.08rem }
+  .adjust :global(h3:first-of-type) { margin-top:0 }
+  .source textarea { width:100%; resize:vertical; font:400 .9rem/1.5 monospace }
+  [aria-pressed=true],[data-out] { color:var(--gold-bright) }
+  [data-out],[data-import-error] { overflow-wrap:anywhere }
+  [data-import-error]:not(:empty) { padding:var(--s2); border-inline-start:2px solid var(--gold-bright) }
+  @media(max-width: 860px) {
+    .sky-lab { grid-template-columns:minmax(0,1fr) }
+    .picture { position:static }
+    .adjust { min-width:0 }
+  }
+  @media(max-height: 780px) { .picture { position:static } }
+</style>
+<script>
+  import '../../../scripts/tools/sky-lab.ts';
+</script>
