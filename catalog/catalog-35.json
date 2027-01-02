@@ -1,6 +1,6 @@
 {
    "schema": 3,
-   "serial": 32,
+   "serial": 35,
    "made": "2027-01-02",
    "expires": "2027-04-02",
    "mods": [
@@ -70,7 +70,7 @@
                "script": {
                   "scope": "",
                   "api": "",
-                  "first_game": "",
+                  "first_game": "0.2.0-alpha.34",
                   "permissions": [],
                   "memory": 0,
                   "triangles": 0
@@ -131,6 +131,23 @@
                   "hud",
                   "screens",
                   "calendar"
+               ],
+               "theme_targets": [
+                  "core:hud.health",
+                  "core:hud.stamina",
+                  "core:hud.hunger",
+                  "core:hud.temperature",
+                  "core:hud.thirst",
+                  "core:hud.hotbar",
+                  "core:hud.compass",
+                  "core:hud.minimap",
+                  "core:hud.quest_tracker",
+                  "core:hud.notifications",
+                  "core:hud.pickups",
+                  "core:hud.effects",
+                  "core:hud.now_playing",
+                  "core:screen",
+                  "core:screen.year"
                ]
             },
             {
@@ -148,7 +165,7 @@
                "script": {
                   "scope": "",
                   "api": "",
-                  "first_game": "",
+                  "first_game": "0.2.0-alpha.33",
                   "permissions": [],
                   "memory": 0,
                   "triangles": 0
@@ -193,6 +210,21 @@
                "holds": [
                   "theme",
                   "hud"
+               ],
+               "theme_targets": [
+                  "core:hud.health",
+                  "core:hud.stamina",
+                  "core:hud.hunger",
+                  "core:hud.temperature",
+                  "core:hud.thirst",
+                  "core:hud.hotbar",
+                  "core:hud.compass",
+                  "core:hud.minimap",
+                  "core:hud.quest_tracker",
+                  "core:hud.notifications",
+                  "core:hud.pickups",
+                  "core:hud.effects",
+                  "core:hud.now_playing"
                ]
             }
          ]
@@ -263,7 +295,7 @@
                "script": {
                   "scope": "",
                   "api": "",
-                  "first_game": "",
+                  "first_game": "0.2.0-alpha.34",
                   "permissions": [],
                   "memory": 0,
                   "triangles": 0
@@ -324,6 +356,24 @@
                   "hud",
                   "screens",
                   "calendar"
+               ],
+               "theme_targets": [
+                  "core:hud.health",
+                  "core:hud.stamina",
+                  "core:hud.hunger",
+                  "core:hud.temperature",
+                  "core:hud.thirst",
+                  "core:hud.hotbar",
+                  "core:hud.compass",
+                  "core:hud.minimap",
+                  "core:hud.quest_tracker",
+                  "core:hud.effects",
+                  "core:hud.pickups",
+                  "core:hud.notifications",
+                  "core:hud.chat",
+                  "core:hud.now_playing",
+                  "core:screen",
+                  "core:screen.year"
                ]
             },
             {
@@ -341,7 +391,7 @@
                "script": {
                   "scope": "",
                   "api": "",
-                  "first_game": "",
+                  "first_game": "0.2.0-alpha.33",
                   "permissions": [],
                   "memory": 0,
                   "triangles": 0
@@ -386,6 +436,22 @@
                "holds": [
                   "theme",
                   "hud"
+               ],
+               "theme_targets": [
+                  "core:hud.health",
+                  "core:hud.stamina",
+                  "core:hud.hunger",
+                  "core:hud.temperature",
+                  "core:hud.thirst",
+                  "core:hud.hotbar",
+                  "core:hud.compass",
+                  "core:hud.minimap",
+                  "core:hud.quest_tracker",
+                  "core:hud.effects",
+                  "core:hud.pickups",
+                  "core:hud.notifications",
+                  "core:hud.chat",
+                  "core:hud.now_playing"
                ]
             }
          ]
@@ -499,7 +565,8 @@
                "holds": [
                   "records",
                   "script"
-               ]
+               ],
+               "theme_targets": []
             }
          ]
       },
@@ -569,7 +636,7 @@
                "script": {
                   "scope": "",
                   "api": "",
-                  "first_game": "",
+                  "first_game": "0.2.0-alpha.34",
                   "permissions": [],
                   "memory": 0,
                   "triangles": 0
@@ -630,6 +697,23 @@
                   "hud",
                   "screens",
                   "calendar"
+               ],
+               "theme_targets": [
+                  "core:hud.vitals",
+                  "core:hud.health",
+                  "core:hud.stamina",
+                  "core:hud.hunger",
+                  "core:hud.temperature",
+                  "core:hud.thirst",
+                  "core:hud.hotbar",
+                  "core:hud.compass",
+                  "core:hud.minimap",
+                  "core:hud.quest_tracker",
+                  "core:hud.effects",
+                  "core:hud.pickups",
+                  "core:hud.now_playing",
+                  "core:screen",
+                  "core:screen.year"
                ]
             },
             {
@@ -647,7 +731,7 @@
                "script": {
                   "scope": "",
                   "api": "",
-                  "first_game": "",
+                  "first_game": "0.2.0-alpha.33",
                   "permissions": [],
                   "memory": 0,
                   "triangles": 0
@@ -692,6 +776,21 @@
                "holds": [
                   "theme",
                   "hud"
+               ],
+               "theme_targets": [
+                  "core:hud.vitals",
+                  "core:hud.health",
+                  "core:hud.stamina",
+                  "core:hud.hunger",
+                  "core:hud.temperature",
+                  "core:hud.thirst",
+                  "core:hud.hotbar",
+                  "core:hud.compass",
+                  "core:hud.minimap",
+                  "core:hud.quest_tracker",
+                  "core:hud.effects",
+                  "core:hud.pickups",
+                  "core:hud.now_playing"
                ]
             }
          ]
@@ -796,7 +895,8 @@
                "holds": [
                   "records",
                   "script"
-               ]
+               ],
+               "theme_targets": []
             }
          ]
       },
@@ -900,7 +1000,8 @@
                "holds": [
                   "records",
                   "script"
-               ]
+               ],
+               "theme_targets": []
             }
          ]
       },
@@ -970,7 +1071,7 @@
                "script": {
                   "scope": "",
                   "api": "",
-                  "first_game": "",
+                  "first_game": "0.2.0-alpha.34",
                   "permissions": [],
                   "memory": 0,
                   "triangles": 0
@@ -1031,6 +1132,22 @@
                   "hud",
                   "screens",
                   "calendar"
+               ],
+               "theme_targets": [
+                  "core:hud.health",
+                  "core:hud.stamina",
+                  "core:hud.hunger",
+                  "core:hud.temperature",
+                  "core:hud.thirst",
+                  "core:hud.hotbar",
+                  "core:hud.compass",
+                  "core:hud.minimap",
+                  "core:hud.quest_tracker",
+                  "core:hud.effects",
+                  "core:hud.pickups",
+                  "core:hud.now_playing",
+                  "core:screen",
+                  "core:screen.year"
                ]
             },
             {
@@ -1048,7 +1165,7 @@
                "script": {
                   "scope": "",
                   "api": "",
-                  "first_game": "",
+                  "first_game": "0.2.0-alpha.33",
                   "permissions": [],
                   "memory": 0,
                   "triangles": 0
@@ -1093,6 +1210,20 @@
                "holds": [
                   "theme",
                   "hud"
+               ],
+               "theme_targets": [
+                  "core:hud.health",
+                  "core:hud.stamina",
+                  "core:hud.hunger",
+                  "core:hud.temperature",
+                  "core:hud.thirst",
+                  "core:hud.hotbar",
+                  "core:hud.compass",
+                  "core:hud.minimap",
+                  "core:hud.quest_tracker",
+                  "core:hud.effects",
+                  "core:hud.pickups",
+                  "core:hud.now_playing"
                ]
             }
          ]
@@ -1250,7 +1381,8 @@
                "reach": "local",
                "holds": [
                   "sky"
-               ]
+               ],
+               "theme_targets": []
             },
             {
                "version": "1.0.0",
@@ -1313,7 +1445,8 @@
                "reach": "local",
                "holds": [
                   "sky"
-               ]
+               ],
+               "theme_targets": []
             }
          ]
       },
@@ -1352,6 +1485,16 @@
                "size": 201917
             },
             {
+               "path": "mods/nine_realms/media/original.jpg",
+               "sha256": "ad898e18d0ee9841d3243184bb2e5ef7b9bcf54b0bc70fc3b465d294f4e65141",
+               "size": 136219
+            },
+            {
+               "path": "mods/nine_realms/media/comparison.jpg",
+               "sha256": "8cd7acd402b4069acfa071d088291bbf58d7d4ee21d2784930ddb8e7d0c392b7",
+               "size": 141820
+            },
+            {
                "path": "mods/nine_realms/media/ice.jpg",
                "sha256": "7e98c345c1de4ce3cae65ba9a7919f5cc49a533914f5b48b0d8b0388999d6447",
                "size": 153995
@@ -1368,6 +1511,95 @@
             }
          ],
          "releases": [
+            {
+               "version": "1.0.1",
+               "date": "2027-01-02",
+               "channel": "stable",
+               "withdrawn": "",
+               "withdrawn_es": "",
+               "revoked": false,
+               "file": "nine_realms.utmod",
+               "size": 1010474,
+               "sha256": "abcb40c574a24ca39321d2d36f1f813ead147f8f3c911858005eb49ab5f29821",
+               "content": "c61c5b51511f6362acfb60e4c809625c0390898550d935ae5cf53de4c2008b1c",
+               "unpacked": 1028568,
+               "script": {
+                  "scope": "",
+                  "api": "",
+                  "first_game": "0.2.0-alpha.65",
+                  "permissions": [],
+                  "memory": 0,
+                  "triangles": 0
+               },
+               "pack": {"id":"nine_realms","version":"1.0.1","api":1,"affects":["presentation"],"dependencies":{"core":"^0.1.0"},"after":[],"before":[],"conflicts":[],"overrides":[]},
+               "mod": {
+   "format": 1,
+   "name": {
+      "en": "Nine Realms",
+      "es": "Nueve Reinos"
+   },
+   "summary": {},
+   "description": {
+      "en": "An icy ringed planet watches over a wandering amber moon. In winter a smaller blue moon joins them. Find the horn of Heimdall above the bridge.",
+      "es": "Un planeta helado con anillos acompaña a una luna de ámbar. En invierno se les une una luna azul más pequeña. Busca el cuerno de Heimdal sobre el puente."
+   },
+   "features": {
+      "en": [
+         "Apple M4, 720p ocean scene. Mean GPU time for the whole frame was 3.42 ms with the usual sky and 3.22 ms with this theme."
+      ],
+      "es": [
+         "Apple M4, océano a 720p. Tiempo medio de GPU por fotograma de 3,42 ms con el cielo habitual y 3,22 ms con este tema."
+      ]
+   },
+   "author": "Utmark",
+   "category": "visuals",
+   "tags": [
+      "sky",
+      "moon",
+      "stars",
+      "mythology",
+      "fantasy",
+      "aurora",
+      "celestial_events"
+   ],
+   "gameVersion": ">=0.2.0",
+   "multiplayer": "optional",
+   "optional": {},
+   "permissions": [],
+   "license": "CC0-1.0",
+   "links": {},
+   "icon": "",
+   "cover": "media/waves.jpg",
+   "gallery": [
+      "media/waves.jpg",
+      "media/original.jpg",
+      "media/comparison.jpg",
+      "media/ice.jpg",
+      "media/veil.jpg",
+      "media/day.jpg"
+   ],
+   "changes": [
+      {
+         "version": "1.0.1",
+         "date": "2027-01-02",
+         "text": {
+            "en": [
+               "Compare the view with the ordinary sky in the gallery. The guide includes GPU timings. Updated catalogue tags."
+            ],
+            "es": [
+               "Compara la vista con el cielo original en la galería. La guía incluye tiempos de GPU. Actualizadas las etiquetas del catálogo."
+            ]
+         }
+      }
+   ]
+}
+,
+               "reach": "local",
+               "holds": [
+                  "sky"
+               ],
+               "theme_targets": []
+            },
             {
                "version": "1.0.0",
                "date": "2027-01-02",
@@ -1429,7 +1661,8 @@
                "reach": "local",
                "holds": [
                   "sky"
-               ]
+               ],
+               "theme_targets": []
             }
          ]
       },
@@ -1494,7 +1727,7 @@
                "script": {
                   "scope": "",
                   "api": "",
-                  "first_game": "",
+                  "first_game": "0.2.0-alpha.34",
                   "permissions": [],
                   "memory": 0,
                   "triangles": 0
@@ -1540,6 +1773,9 @@
                   "theme",
                   "calendar",
                   "icons"
+               ],
+               "theme_targets": [
+                  "core:screen.year"
                ]
             }
          ]
@@ -1650,7 +1886,8 @@
                "holds": [
                   "records",
                   "script"
-               ]
+               ],
+               "theme_targets": []
             }
          ]
       },
@@ -1715,7 +1952,7 @@
                "script": {
                   "scope": "",
                   "api": "",
-                  "first_game": "",
+                  "first_game": "0.2.0-alpha.45",
                   "permissions": [],
                   "memory": 0,
                   "triangles": 0
@@ -1785,7 +2022,8 @@
                "reach": "gameplay",
                "holds": [
                   "records"
-               ]
+               ],
+               "theme_targets": []
             }
          ]
       },
@@ -1915,7 +2153,8 @@
                "holds": [
                   "records",
                   "script"
-               ]
+               ],
+               "theme_targets": []
             },
             {
                "version": "1.0.0",
@@ -1984,7 +2223,8 @@
                "holds": [
                   "records",
                   "script"
-               ]
+               ],
+               "theme_targets": []
             }
          ]
       },
@@ -2064,7 +2304,7 @@
                "script": {
                   "scope": "",
                   "api": "",
-                  "first_game": "",
+                  "first_game": "0.2.0-alpha.35",
                   "permissions": [],
                   "memory": 0,
                   "triangles": 0
@@ -2124,7 +2364,8 @@
                "reach": "local",
                "holds": [
                   "wheels"
-               ]
+               ],
+               "theme_targets": []
             }
          ]
       },
@@ -2163,6 +2404,21 @@
                "size": 237005
             },
             {
+               "path": "mods/ragnarok/media/original.jpg",
+               "sha256": "05f836bb9728f6821f21951cf367da1c00c7da24a8b2a56f1f477b1d655b7fb8",
+               "size": 224546
+            },
+            {
+               "path": "mods/ragnarok/media/comparison.jpg",
+               "sha256": "8fd839ee6a7a2a801e290b1fd5e839e41f66dee6b05a672f214174fb92c74d9c",
+               "size": 225112
+            },
+            {
+               "path": "mods/ragnarok/media/day.jpg",
+               "sha256": "3169fd00a4a9dcc16622ac319cf71e3272b7907e41366df0bd78cb788c50f0a0",
+               "size": 144106
+            },
+            {
                "path": "mods/ragnarok/media/rise.jpg",
                "sha256": "a22b5eb832c63c9dc1501361ca9997a58e853923930263fa1fbc5ca797056b3c",
                "size": 176195
@@ -2179,6 +2435,97 @@
             }
          ],
          "releases": [
+            {
+               "version": "1.0.1",
+               "date": "2027-01-02",
+               "channel": "stable",
+               "withdrawn": "",
+               "withdrawn_es": "",
+               "revoked": false,
+               "file": "ragnarok.utmod",
+               "size": 1303472,
+               "sha256": "18137caa817d05c8ca4fef6e6ac7b9835cb90f46eb57703eed971302f3c19308",
+               "content": "1628e0f211ec32bc443ff564f5166ecd13dfd680c4d53bbc95723986ca2bc9b7",
+               "unpacked": 1319948,
+               "script": {
+                  "scope": "",
+                  "api": "",
+                  "first_game": "0.2.0-alpha.64",
+                  "permissions": [],
+                  "memory": 0,
+                  "triangles": 0
+               },
+               "pack": {"id":"ragnarok","version":"1.0.1","api":1,"affects":["presentation"],"dependencies":{"core":"^0.1.0"},"after":[],"before":[],"conflicts":[],"overrides":[]},
+               "mod": {
+   "format": 1,
+   "name": {
+      "en": "Ragnarök",
+      "es": "Ragnarök"
+   },
+   "summary": {},
+   "description": {
+      "en": "The Sun narrows to a crescent over a burning horizon. A copper comet crosses the winter sky. On red Moon nights, look for a vast, slowly pulsing halo.",
+      "es": "El Sol se reduce a una media luna sobre un horizonte en llamas. Un cometa cobrizo cruza el cielo invernal. En las noches de Luna roja, busca un halo inmenso que palpita lentamente."
+   },
+   "features": {
+      "en": [
+         "Apple M4, 720p ocean scene. Mean GPU time for the whole frame was 3.37 ms with the usual sky and 3.37 ms with this theme."
+      ],
+      "es": [
+         "Apple M4, océano a 720p. Tiempo medio de GPU por fotograma de 3,37 ms con el cielo habitual y 3,37 ms con este tema."
+      ]
+   },
+   "author": "Utmark",
+   "category": "visuals",
+   "tags": [
+      "sky",
+      "sun",
+      "moon",
+      "mythology",
+      "fantasy",
+      "aurora",
+      "atmosphere",
+      "celestial_events"
+   ],
+   "gameVersion": ">=0.2.0",
+   "multiplayer": "optional",
+   "optional": {},
+   "permissions": [],
+   "license": "CC0-1.0",
+   "links": {},
+   "icon": "",
+   "cover": "media/ember.jpg",
+   "gallery": [
+      "media/ember.jpg",
+      "media/original.jpg",
+      "media/comparison.jpg",
+      "media/day.jpg",
+      "media/rise.jpg",
+      "media/night19.jpg",
+      "media/wake.jpg"
+   ],
+   "changes": [
+      {
+         "version": "1.0.1",
+         "date": "2027-01-02",
+         "text": {
+            "en": [
+               "Compare the view with the ordinary sky in the gallery. The guide includes GPU timings. Updated catalogue tags."
+            ],
+            "es": [
+               "Compara la vista con el cielo original en la galería. La guía incluye tiempos de GPU. Actualizadas las etiquetas del catálogo."
+            ]
+         }
+      }
+   ]
+}
+,
+               "reach": "local",
+               "holds": [
+                  "sky"
+               ],
+               "theme_targets": []
+            },
             {
                "version": "1.0.0",
                "date": "2027-01-02",
@@ -2240,7 +2587,8 @@
                "reach": "local",
                "holds": [
                   "sky"
-               ]
+               ],
+               "theme_targets": []
             }
          ]
       },
@@ -2391,7 +2739,8 @@
                "reach": "local",
                "holds": [
                   "sky"
-               ]
+               ],
+               "theme_targets": []
             },
             {
                "version": "1.0.0",
@@ -2454,7 +2803,8 @@
                "reach": "local",
                "holds": [
                   "sky"
-               ]
+               ],
+               "theme_targets": []
             }
          ]
       },
@@ -2529,7 +2879,7 @@
                "script": {
                   "scope": "",
                   "api": "",
-                  "first_game": "",
+                  "first_game": "0.2.0-alpha.37",
                   "permissions": [],
                   "memory": 0,
                   "triangles": 0
@@ -2592,7 +2942,8 @@
                   "gestures",
                   "animations",
                   "sounds"
-               ]
+               ],
+               "theme_targets": []
             }
          ]
       },
@@ -2662,7 +3013,7 @@
                "script": {
                   "scope": "",
                   "api": "",
-                  "first_game": "",
+                  "first_game": "0.2.0-alpha.34",
                   "permissions": [],
                   "memory": 0,
                   "triangles": 0
@@ -2724,6 +3075,21 @@
                   "screens",
                   "calendar",
                   "icons"
+               ],
+               "theme_targets": [
+                  "core:hud.vitals",
+                  "core:hud.health",
+                  "core:hud.stamina",
+                  "core:hud.hunger",
+                  "core:hud.temperature",
+                  "core:hud.thirst",
+                  "core:hud.hotbar",
+                  "core:hud.quest_tracker",
+                  "core:hud.compass",
+                  "core:hud.now_playing",
+                  "core:hud.pickups",
+                  "core:screen",
+                  "core:screen.year"
                ]
             },
             {
@@ -2741,7 +3107,7 @@
                "script": {
                   "scope": "",
                   "api": "",
-                  "first_game": "",
+                  "first_game": "0.2.0-alpha.33",
                   "permissions": [],
                   "memory": 0,
                   "triangles": 0
@@ -2787,6 +3153,19 @@
                   "theme",
                   "hud",
                   "icons"
+               ],
+               "theme_targets": [
+                  "core:hud.vitals",
+                  "core:hud.health",
+                  "core:hud.stamina",
+                  "core:hud.hunger",
+                  "core:hud.temperature",
+                  "core:hud.thirst",
+                  "core:hud.hotbar",
+                  "core:hud.quest_tracker",
+                  "core:hud.compass",
+                  "core:hud.now_playing",
+                  "core:hud.pickups"
                ]
             }
          ]
@@ -2857,7 +3236,7 @@
                "script": {
                   "scope": "",
                   "api": "",
-                  "first_game": "",
+                  "first_game": "0.2.0-alpha.37",
                   "permissions": [],
                   "memory": 0,
                   "triangles": 0
@@ -2929,7 +3308,8 @@
                   "icons",
                   "gestures",
                   "animations"
-               ]
+               ],
+               "theme_targets": []
             },
             {
                "version": "1.0.0",
@@ -2946,7 +3326,7 @@
                "script": {
                   "scope": "",
                   "api": "",
-                  "first_game": "",
+                  "first_game": "0.2.0-alpha.36",
                   "permissions": [],
                   "memory": 0,
                   "triangles": 0
@@ -2993,7 +3373,8 @@
                   "icons",
                   "gestures",
                   "animations"
-               ]
+               ],
+               "theme_targets": []
             }
          ]
       },
@@ -3048,7 +3429,7 @@
                "script": {
                   "scope": "shared",
                   "api": "1.0.0-rc.9",
-                  "first_game": "0.2.0-alpha.49",
+                  "first_game": "0.2.0-alpha.54",
                   "permissions": [
                      "models"
                   ],
@@ -3096,7 +3477,8 @@
                "holds": [
                   "records",
                   "script"
-               ]
+               ],
+               "theme_targets": []
             }
          ]
       }
