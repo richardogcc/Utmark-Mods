@@ -312,3 +312,20 @@ Set `orbit_days` to 24 for a circuit per default year, or omit it to keep
 the body among the same stars. Set `season` to `core:season.vetr` for
 winter. A child theme replaces the whole list when it supplies `bodies`.
 Try `"bodies": []` to clear it. These choices affect only your view.
+
+### Preview the sky in the game
+
+These commands require the upcoming version of `utmark-mod`, planned for Alpha 66. Use the tool beside the game executable. In a fresh folder, create a ringed planet and see how it looks in the winter sky.
+
+```sh
+utmark-mod create frost --template celestial-body
+utmark-mod sky list frost
+utmark-mod sky inspect frost
+utmark-mod sky validate frost
+utmark-mod sky preview frost --view body --out frost.png
+utmark-mod validate frost
+```
+
+The camera looks west over the ocean on day 20 at 00:30. The tool uses a temporary profile with scripts disabled. Choose a new PNG name for each run. Try the `aurora` template with `--view aurora`, `constellation` with `--view constellation --lang en` or `sky-event` with `--view sun`. The Sun view catches the eclipse on day 5 at 18:00.
+
+You can also supply a `.utmod` file instead of the folder. For an inherited theme, add `--beside base.utmod` to each `sky` command to check references and the texture budget across both themes. Also run `utmark-mod validate` on the entire package, passing any dependencies as folders with `--beside`.

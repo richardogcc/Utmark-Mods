@@ -322,3 +322,20 @@ original u omítelo para fijar su posición entre las estrellas. Usa
 `"season": "core:season.vetr"` para verlo solo en invierno. Si un tema
 derivado incluye `bodies`, sustituye la lista entera. Para vaciarla usa
 `"bodies": []`. Estos ajustes solo cambian el cielo que ves tú.
+
+### Previsualizar el cielo en el juego
+
+Estas órdenes requieren la próxima versión de `utmark-mod`, prevista para la Alpha 66. Usa la herramienta incluida junto al ejecutable del juego. En una carpeta nueva, crea un planeta con anillos y comprueba su aspecto en el cielo de invierno.
+
+```sh
+utmark-mod create frost --template celestial-body
+utmark-mod sky list frost
+utmark-mod sky inspect frost
+utmark-mod sky validate frost
+utmark-mod sky preview frost --view body --out frost.png
+utmark-mod validate frost
+```
+
+La captura se hace sobre el mar, el día 20 a las 00:30, mirando al oeste. La herramienta usa un perfil temporal sin scripts. Elige un nombre de PNG nuevo en cada intento. Para probar otras plantillas, combina `aurora` con `--view aurora`, `constellation` con `--view constellation --lang es` o `sky-event` con `--view sun`. Esta última opción muestra el eclipse el día 5 a las 18:00.
+
+También puedes usar un archivo `.utmod` en lugar de la carpeta. Si el tema hereda de otro, añade `--beside base.utmod` a cada orden de `sky`. Así se comprueban las referencias y el presupuesto de texturas de ambos temas. Valida además el paquete completo con `utmark-mod validate` y pasa sus dependencias como carpetas con `--beside`.
