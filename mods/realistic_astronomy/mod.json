@@ -1,0 +1,16 @@
+{
+  "format": 1,
+  "name": {"en": "Realistic Astronomy", "es": "Astronomía realista"},
+  "description": {
+    "en": "Look for a narrow dust lane among the stars. The Sun and Moon each span about half a degree. Light and time in your world stay the same.",
+    "es": "Busca una franja de polvo entre las estrellas. El Sol y la Luna ocupan cerca de medio grado cada uno. La luz y la hora de tu mundo siguen igual."
+  },
+  "author": "Utmark",
+  "category": "visuals",
+  "multiplayer": "optional",
+  "license": "CC0-1.0",
+  "tags": ["sky", "moon", "sun", "stars"],
+  "cover": "media/cover.jpg",
+  "gallery": ["media/cover.jpg", "media/band.jpg", "media/north.jpg", "media/cassiopeia.jpg"],
+  "gameVersion": ">=0.2.0"
+}

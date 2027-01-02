@@ -1,0 +1,248 @@
+{
+  "schema": 1,
+  "id": "realistic_astronomy:northern_sky",
+  "sun": {
+    "size_multiplier": 0.333125,
+    "horizon_multiplier": 1
+  },
+  "moon": {
+    "size_multiplier": 0.32375,
+    "horizon_multiplier": 1
+  },
+  "red_moon": {
+    "size_multiplier": 0.32375,
+    "horizon_multiplier": 1
+  },
+  "stars": {
+    "twinkle": 0.055,
+    "density": 1.3,
+    "brightness": 0.85,
+    "clustering": 0.38,
+    "horizon_fade": 0.35,
+    "extinction": 0.15,
+    "moon_fade": 0.45,
+    "cloud_fade": 0.25,
+    "uniformity": 1,
+    "magnitude_offset": 1.6
+  },
+  "milky_way": {
+    "intensity": 0.82,
+    "saturation": 0.68,
+    "contrast": 1.2,
+    "width_deg": 15,
+    "dust": 0.74,
+    "star_bias": 1.4
+  },
+  "constellations": [
+    {
+      "id": "realistic_astronomy:cassiopeia",
+      "name": {
+        "en": "Cassiopeia",
+        "es": "Casiopea"
+      },
+      "journal": {
+        "en": "Five stars trace a crooked W. Watch the pattern turn as the night goes on.",
+        "es": "Cinco estrellas dibujan una W irregular. Observa cómo gira la figura a lo largo de la noche."
+      },
+      "stars": [
+        [2.2945, 59.1498, 1.99],
+        [10.1269, 56.5373, 2.02],
+        [14.1772, 60.7167, 2.55],
+        [21.454, 60.2353, 1.71],
+        [28.5988, 63.6701, 1.32]
+      ],
+      "lines": [
+        [0, 1],
+        [1, 2],
+        [2, 3],
+        [3, 4]
+      ],
+      "illustration": [
+        [
+          [0.09, 0.28],
+          [0.33, 0.48],
+          [0.5, 0.16],
+          [0.67, 0.48],
+          [0.91, 0.28],
+          [0.79, 0.71],
+          [0.21, 0.71],
+          [0.09, 0.28]
+        ],
+        [
+          [0.21, 0.76],
+          [0.22, 0.82],
+          [0.78, 0.82],
+          [0.79, 0.76]
+        ],
+        [
+          [0.5, 0.44],
+          [0.57, 0.54],
+          [0.5, 0.64],
+          [0.43, 0.54],
+          [0.5, 0.44]
+        ],
+        [
+          [0.26, 0.56],
+          [0.32, 0.6]
+        ],
+        [
+          [0.74, 0.56],
+          [0.68, 0.6]
+        ]
+      ]
+    },
+    {
+      "id": "realistic_astronomy:plough",
+      "name": {
+        "en": "The Plough",
+        "es": "El Carro"
+      },
+      "journal": {
+        "en": "Follow the outer edge of the bowl from Merak to Dubhe. Keep going about five times that distance to find Polaris.",
+        "es": "Sigue el borde exterior del carro desde Merak hasta Dubhe. Prolonga esa línea unas cinco veces para encontrar la Estrella Polar."
+      },
+      "stars": [
+        [165.9319, 61.7509, 2.38],
+        [165.4603, 56.3824, 1.92],
+        [178.4576, 53.6948, 1.87],
+        [183.8565, 57.0326, 1.36],
+        [193.5072, 55.9599, 2.39],
+        [200.9814, 54.9254, 1.99],
+        [206.8851, 49.3133, 2.32]
+      ],
+      "lines": [
+        [0, 1],
+        [1, 2],
+        [2, 3],
+        [3, 0],
+        [3, 4],
+        [4, 5],
+        [5, 6]
+      ],
+      "illustration": [
+        [
+          [0.09, 0.22],
+          [0.67, 0.22],
+          [0.59, 0.5],
+          [0.17, 0.5],
+          [0.09, 0.22]
+        ],
+        [
+          [0.14, 0.37],
+          [0.62, 0.37]
+        ],
+        [
+          [0.61, 0.42],
+          [0.78, 0.41],
+          [0.94, 0.53]
+        ],
+        [
+          [0.24, 0.51],
+          [0.34, 0.55],
+          [0.38, 0.64],
+          [0.34, 0.74],
+          [0.24, 0.78],
+          [0.15, 0.74],
+          [0.11, 0.64],
+          [0.15, 0.55],
+          [0.24, 0.51]
+        ],
+        [
+          [0.54, 0.51],
+          [0.64, 0.55],
+          [0.68, 0.64],
+          [0.64, 0.74],
+          [0.54, 0.78],
+          [0.45, 0.74],
+          [0.41, 0.64],
+          [0.45, 0.55],
+          [0.54, 0.51]
+        ],
+        [
+          [0.24, 0.51],
+          [0.24, 0.78]
+        ],
+        [
+          [0.54, 0.51],
+          [0.54, 0.78]
+        ],
+        [
+          [0.11, 0.64],
+          [0.68, 0.64]
+        ]
+      ]
+    },
+    {
+      "id": "realistic_astronomy:ursa_minor",
+      "name": {
+        "en": "Ursa Minor",
+        "es": "Osa Menor"
+      },
+      "journal": {
+        "en": "The bright star at the tip of the tail is Polaris. It hardly moves while the other stars circle it.",
+        "es": "La estrella brillante en la punta de la cola es la Polar. Apenas se mueve mientras las demás giran a su alrededor."
+      },
+      "stars": [
+        [37.9529, 89.2641, 2.18],
+        [263.0536, 86.5865, 0.92],
+        [251.4922, 82.0373, 0.97],
+        [236.0146, 77.7945, 0.94],
+        [222.6764, 74.1555, 2.14],
+        [230.1821, 71.834, 1.49],
+        [244.3763, 75.7553, 0.74]
+      ],
+      "lines": [
+        [0, 1],
+        [1, 2],
+        [2, 3],
+        [3, 4],
+        [4, 5],
+        [5, 6],
+        [6, 3]
+      ],
+      "illustration": [
+        [
+          [0.5, 0.04],
+          [0.58, 0.42],
+          [0.91, 0.51],
+          [0.58, 0.57],
+          [0.5, 0.9],
+          [0.42, 0.57],
+          [0.09, 0.51],
+          [0.42, 0.42],
+          [0.5, 0.04]
+        ],
+        [
+          [0.5, 0.05],
+          [0.5, 0.9]
+        ],
+        [
+          [0.1, 0.51],
+          [0.9, 0.51]
+        ],
+        [
+          [0.29, 0.29],
+          [0.38, 0.38]
+        ],
+        [
+          [0.71, 0.29],
+          [0.62, 0.38]
+        ],
+        [
+          [0.29, 0.71],
+          [0.38, 0.62]
+        ],
+        [
+          [0.71, 0.71],
+          [0.62, 0.62]
+        ]
+      ]
+    }
+  ],
+  "aurora": {
+    "speed": 0.84,
+    "saturation": 0.92,
+    "intensity": 0.93,
+    "vertical_variation": 1.1
+  }
+}

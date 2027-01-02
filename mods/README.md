@@ -18,6 +18,7 @@ Each folder is a whole mod, as its author edits it. · Cada carpeta es un mod co
 | [Jörmungandr](jormungandr/README.md) · [Jörmungandr](jormungandr/README.es.md) | 1.0.0 | 0.2.0-alpha.54 | [Download · Descargar](https://github.com/richardogcc/Utmark-Mods/releases/tag/jormungandr-v1.0.0) |
 | [The Kraken](kraken/README.md) · [El Kraken](kraken/README.es.md) | 1.0.0 | 0.2.0-alpha.54 | [Download · Descargar](https://github.com/richardogcc/Utmark-Mods/releases/tag/kraken-v1.0.0) |
 | [Mythic Skies](mythic_skies/README.md) · [Cielos míticos](mythic_skies/README.es.md) | 1.0.0 | 0.2.0-alpha.61 | [Download · Descargar](https://github.com/richardogcc/Utmark-Mods/releases/tag/mythic_skies-v1.0.0) |
+| [Realistic Astronomy](realistic_astronomy/README.md) · [Astronomía realista](realistic_astronomy/README.es.md) | 1.0.0 | 0.2.0-alpha.63 | [Download · Descargar](https://github.com/richardogcc/Utmark-Mods/releases/tag/realistic_astronomy-v1.0.0) |
 
 To try a change · Para probar un cambio:
 

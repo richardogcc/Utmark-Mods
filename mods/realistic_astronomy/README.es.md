@@ -1,0 +1,28 @@
+# Astronomía realista
+
+En una noche despejada mira hacia el norte, a unos dos tercios de la altura
+entre el horizonte y el cenit. Busca las dos estrellas del borde exterior del
+Carro y prolonga la línea hasta la Polar. Al otro lado del polo encontrarás
+la W de Casiopea. En **Ajustes → Interfaz → Constelaciones** puedes activar
+nombres, líneas o notas. La guía empieza oculta. El editor tiene una guía
+independiente para probar otras fechas.
+
+Necesitas la Alpha 63 del juego o una versión posterior. Activa este mod visual
+en tu perfil del Launcher. Tus compañeros pueden elegir otros cielos. No añade
+scripts, permisos ni cambios al mundo. Para darle prioridad frente a otros temas,
+usa `--sky-theme realistic_astronomy:northern_sky`. Desactiva el mod o inicia con
+`--safe-sky` para recuperar el cielo original.
+
+El Sol y la Luna ocupan cerca de medio grado, sin aumento junto al horizonte.
+Las fases y la iluminación siguen el año corto y el ciclo lunar del juego.
+Diecinueve estrellas tienen posiciones medidas. El resto del campo estelar,
+la Vía Láctea y las auroras son procedurales. La escala de brillo está
+comprimida para distinguir las estrellas más tenues. El modelo omite la precesión,
+el movimiento propio y los cambios de distancia. Este cielo nórdico está pensado
+para Utmark y no sirve para la navegación real. Consulta las [fuentes](docs/CREDITS.md).
+
+Elige este tema como base en el editor del cielo. La guía muestra hasta
+tres figuras con una nota activa. Las 19 estrellas añaden como máximo
+38 triángulos en una llamada de dibujo. La franja es procedural y la
+aurora reutiliza el panorama del juego. No añade texturas. El coste
+depende del equipo.
