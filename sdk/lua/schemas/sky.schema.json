@@ -248,6 +248,88 @@
             }
          }
       },
+      "solar_eclipse": {
+         "type": "object",
+         "additionalProperties": false,
+         "properties": {
+            "peak_day": {
+               "type": "integer",
+               "minimum": 0,
+               "maximum": 1000000
+            },
+            "peak_hour": {
+               "type": "number",
+               "minimum": 0,
+               "maximum": 24
+            },
+            "repeat_days": {
+               "type": "integer",
+               "minimum": 0,
+               "maximum": 4096
+            },
+            "duration_hours": {
+               "type": "number",
+               "minimum": 0.1,
+               "maximum": 6
+            },
+            "radius": {
+               "type": "number",
+               "minimum": 0.25,
+               "maximum": 2
+            },
+            "impact": {
+               "type": "number",
+               "minimum": -1.2,
+               "maximum": 1.2
+            },
+            "strength": {
+               "type": "number",
+               "minimum": 0,
+               "maximum": 1
+            }
+         }
+      },
+      "lunar_eclipse": {
+         "type": "object",
+         "additionalProperties": false,
+         "properties": {
+            "peak_day": {
+               "type": "integer",
+               "minimum": 0,
+               "maximum": 1000000
+            },
+            "peak_hour": {
+               "type": "number",
+               "minimum": 0,
+               "maximum": 24
+            },
+            "repeat_days": {
+               "type": "integer",
+               "minimum": 0,
+               "maximum": 4096
+            },
+            "duration_hours": {
+               "type": "number",
+               "minimum": 0.1,
+               "maximum": 6
+            },
+            "radius": {
+               "type": "number",
+               "minimum": 0.25,
+               "maximum": 2
+            },
+            "impact": {
+               "type": "number",
+               "minimum": -1.2,
+               "maximum": 1.2
+            },
+            "strength": {
+               "type": "number",
+               "minimum": 0,
+               "maximum": 1
+            }
+         }
+      },
       "aurora": {
          "type": "object",
          "additionalProperties": false,

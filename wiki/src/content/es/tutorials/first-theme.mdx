@@ -227,3 +227,21 @@ El ángulo de orientación se mide desde el norte en sentido horario.
 `frequency` indica la fracción de noches naturales con aurora. El cielo
 debe estar lo bastante oscuro y las nubes pueden tapar las luces. Las
 auroras forzadas ignoran la frecuencia. Los cambios son locales.
+
+## Un eclipse al atardecer
+
+Para la Alpha 64, añade esta propiedad junto a `sun` en `ui/sky.json`.
+Multiplica por seis el tamaño del Sol para ver el anillo con claridad.
+
+```json
+"solar_eclipse": {"peak_day": 5, "peak_hour": 18, "duration_hours": 2, "radius": 0.79}
+```
+
+Mira al oeste el día 5 entre las 17:00 y las 19:00. Prueba un radio de 1.08
+para un eclipse total o desplaza la sombra con `"impact": 0.65` para uno
+parcial. Para la Luna añade `"lunar_eclipse": {"peak_day": 5, "peak_hour": 22}`
+y mira al sureste. La sombra sigue el reloj del mundo, incluso al saltar de
+hora. El día cero desactiva el efecto. Por defecto ocurre una vez. Pon un
+entero como 48 en `repeat_days` para que se repita. El reloj, la luz sobre
+el terreno y los sucesos siguen siendo compartidos aunque solo un jugador
+vea el eclipse.

@@ -223,3 +223,20 @@ replaces its whole table. Use up to twelve season IDs. Heading runs clockwise
 from north. The `frequency` sets the share of natural nights with lights.
 The sky must be dark enough and clouds may hide the display. Forced
 activity ignores frequency. Only the local player sees these changes.
+
+## An evening eclipse
+
+For the Alpha 64 reader, add this property next to `sun` in `ui/sky.json`.
+Set the Sun to six times its usual size to see the ring clearly.
+
+```json
+"solar_eclipse": {"peak_day": 5, "peak_hour": 18, "duration_hours": 2, "radius": 0.79}
+```
+
+Look west on day 5 from 17:00 to 19:00. Try a radius of 1.08 for totality
+or offset the shadow with `"impact": 0.65` for a partial eclipse. For the
+Moon add `"lunar_eclipse": {"peak_day": 5, "peak_hour": 22}`. Look southeast.
+The shadow follows world time, including jumps. Day zero turns the effect off.
+The default is a single crossing. Set `repeat_days` to an integer such as 48
+to bring it back. The clock, light on the ground and events remain shared
+even if only one player sees the eclipse.
