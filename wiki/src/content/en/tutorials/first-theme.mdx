@@ -189,3 +189,28 @@ relative brightness. Lines join zero-based star indices. Leave out
 `seasons` for year-round visibility. An empty list of figures clears the
 base theme's figures. See the SDK schema for limits. The whole theme can
 name up to 128 stars.
+
+## Winter lights
+
+In the development build, add these two properties to the root of
+`ui/sky.json`. Look for up to two curtains with a turquoise band and a violet
+crown in winter. In other seasons the main band keeps its natural green.
+
+```json
+{
+  "aurora": {"speed": 0.8, "frequency": 0.75, "saturation": 0.9},
+  "aurora_seasons": {
+    "core:season.vetr": {
+      "curtains": 2, "body_hue_deg": 168, "crown_hue_deg": 275,
+      "height": 1.15, "length_deg": 140, "heading_deg": 10
+    }
+  }
+}
+```
+
+The season at noon selects the profile until the next noon. Each season
+inherits the settings in `aurora`. If extending a theme, `aurora_seasons`
+replaces its whole table. Use up to twelve season IDs. Heading runs clockwise
+from north. The `frequency` sets the share of natural nights with lights.
+The sky must be dark enough and clouds may hide the display. Forced
+activity ignores frequency. Only the local player sees these changes.

@@ -229,6 +229,185 @@
             }
          }
       },
+      "aurora": {
+         "type": "object",
+         "additionalProperties": false,
+         "properties": {
+            "body_hue_deg": {
+               "type": "number",
+               "minimum": 0,
+               "maximum": 360
+            },
+            "crown_hue_deg": {
+               "type": "number",
+               "minimum": 0,
+               "maximum": 360
+            },
+            "rim_hue_deg": {
+               "type": "number",
+               "minimum": 0,
+               "maximum": 360
+            },
+            "saturation": {
+               "type": "number",
+               "minimum": 0,
+               "maximum": 1
+            },
+            "height": {
+               "type": "number",
+               "minimum": 0.65,
+               "maximum": 1.65
+            },
+            "length_deg": {
+               "type": "number",
+               "minimum": 10,
+               "maximum": 180
+            },
+            "width": {
+               "type": "number",
+               "minimum": 0.5,
+               "maximum": 1.8
+            },
+            "heading_deg": {
+               "type": "number",
+               "minimum": -180,
+               "maximum": 180
+            },
+            "intensity": {
+               "type": "number",
+               "minimum": 0,
+               "maximum": 3
+            },
+            "opacity": {
+               "type": "number",
+               "minimum": 0,
+               "maximum": 1
+            },
+            "speed": {
+               "type": "number",
+               "minimum": 0,
+               "maximum": 2
+            },
+            "folds": {
+               "type": "number",
+               "minimum": 0.25,
+               "maximum": 1.4
+            },
+            "frequency": {
+               "type": "number",
+               "minimum": 0,
+               "maximum": 1
+            },
+            "curtains": {
+               "type": "integer",
+               "minimum": 1,
+               "maximum": 4
+            },
+            "vertical_variation": {
+               "type": "number",
+               "minimum": 0,
+               "maximum": 1.5
+            },
+            "temporal_variation": {
+               "type": "number",
+               "minimum": 0,
+               "maximum": 1.5
+            }
+         }
+      },
+      "aurora_seasons": {
+         "type": "object",
+         "maxProperties": 12,
+         "propertyNames": {
+            "maxLength": 128
+         },
+         "additionalProperties": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+               "body_hue_deg": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 360
+               },
+               "crown_hue_deg": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 360
+               },
+               "rim_hue_deg": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 360
+               },
+               "saturation": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+               },
+               "height": {
+                  "type": "number",
+                  "minimum": 0.65,
+                  "maximum": 1.65
+               },
+               "length_deg": {
+                  "type": "number",
+                  "minimum": 10,
+                  "maximum": 180
+               },
+               "width": {
+                  "type": "number",
+                  "minimum": 0.5,
+                  "maximum": 1.8
+               },
+               "heading_deg": {
+                  "type": "number",
+                  "minimum": -180,
+                  "maximum": 180
+               },
+               "intensity": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 3
+               },
+               "opacity": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+               },
+               "speed": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 2
+               },
+               "folds": {
+                  "type": "number",
+                  "minimum": 0.25,
+                  "maximum": 1.4
+               },
+               "frequency": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+               },
+               "curtains": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 4
+               },
+               "vertical_variation": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1.5
+               },
+               "temporal_variation": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1.5
+               }
+            }
+         }
+      },
       "milky_way": {
          "type": "object",
          "additionalProperties": false,

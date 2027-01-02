@@ -191,3 +191,30 @@ brillo relativo. Las líneas unen índices que empiezan en cero. Omite
 `seasons` para verla todo el año. Una lista vacía de figuras quita las del
 tema de base. Consulta los límites en el esquema del SDK. El conjunto
 admite hasta 128 estrellas.
+
+## Auroras de invierno
+
+En la versión en desarrollo, añade estas dos propiedades al objeto
+principal de `ui/sky.json`. En invierno verás dos cortinas como máximo
+con una franja turquesa y la parte alta violeta. En otras estaciones
+el cuerpo de la aurora recupera su verde natural.
+
+```json
+{
+  "aurora": {"speed": 0.8, "frequency": 0.75, "saturation": 0.9},
+  "aurora_seasons": {
+    "core:season.vetr": {
+      "curtains": 2, "body_hue_deg": 168, "crown_hue_deg": 275,
+      "height": 1.15, "length_deg": 140, "heading_deg": 10
+    }
+  }
+}
+```
+
+La estación al mediodía fija el perfil hasta el mediodía siguiente.
+Cada estación hereda los ajustes de `aurora`. Si amplías otro tema,
+`aurora_seasons` sustituye su tabla completa. Usa hasta doce identificadores.
+El ángulo de orientación se mide desde el norte en sentido horario.
+`frequency` indica la fracción de noches naturales con aurora. El cielo
+debe estar lo bastante oscuro y las nubes pueden tapar las luces. Las
+auroras forzadas ignoran la frecuencia. Los cambios son locales.
