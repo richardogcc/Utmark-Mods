@@ -18,4 +18,15 @@ perfil del Launcher. Si usas varios cielos, elige
 No contiene scripts, no requiere permisos del servidor y no modifica las
 partidas ni añade peligros. Tus compañeros pueden usar otros temas.
 
+## Comparación en el juego
+
+Las imágenes segunda y tercera de la galería muestran el mismo encuadre
+del océano el día 5 a las 18:00, primero con el cielo habitual y después
+con el tema. En un Mac M4 con la Alpha 65 a 1280×720, la media de los
+pases de GPU por fotograma fue de 3,37 y 3,37 ms, respectivamente.
+Una pasada por cielo, con 305 fotogramas medidos en cada una.
+El equipo y la escena influyen en estas cifras. Las variaciones entre
+pasadas impiden asegurar una mejora de rendimiento. Para comparar en
+tu equipo, activa y desactiva el tema sin mover la cámara.
+
 [Fuentes](docs/CREDITS.md) · [English](README.md)

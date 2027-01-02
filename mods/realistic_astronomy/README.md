@@ -24,3 +24,14 @@ Enable this theme as the base in the sky editor. The observing guide can
 draw three figures with one active note at a time. At most 19 named stars
 add 38 triangles in one batch. The band is procedural and the aurora
 uses the existing panorama. No extra textures. Timings depend on hardware.
+
+## Compare in game
+
+Gallery images two and three show the same ocean view on day 5
+at 18:00, first with the ordinary sky and then with this theme.
+On an M4 Mac running Alpha 65 at 1280×720, GPU passes averaged
+4.03 and 3.25 ms per frame respectively.
+One run per sky with 305 measured frames each.
+Scene and hardware matter. Variation between runs prevents inferring
+a speedup. To compare on your machine, switch the theme off and on
+with the camera in the same position.

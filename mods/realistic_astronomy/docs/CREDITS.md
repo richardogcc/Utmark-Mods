@@ -30,3 +30,9 @@ Ocean captures from the game · Capturas del océano en el juego
 - Northern lights · Aurora, day 22, 00:00
 - Milky Way and Ursa Minor · Vía Láctea y Osa Menor, day 20, 00:30
 - Cassiopeia · Casiopea, day 5, 22:00
+
+Original and Comparison are Utmark captures on Mac, Alpha 65, seed 1,
+day 5 at 18:00. Original uses the ordinary sky. Comparison uses the mod.
+Original y Comparison son capturas de Utmark en Mac con la Alpha 65,
+semilla 1, día 5 a las 18:00. Original usa el cielo habitual y Comparison
+muestra el mod.

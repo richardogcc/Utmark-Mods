@@ -29,4 +29,15 @@ permisos del servidor ni modifica partidas. Tres cuerpos decorativos,
 una constelación y ninguna textura adicional. Los reflejos y la
 constelación pueden aumentar el coste en algunas GPU.
 
+## Comparación en el juego
+
+Las imágenes segunda y tercera de la galería muestran el mismo encuadre
+del océano el día 20 a las 00:30, primero con el cielo habitual y después
+con el tema. En un Mac M4 con la Alpha 65 a 1280×720, la media de los
+pases de GPU por fotograma fue de 3,42 y 3,22 ms, respectivamente.
+Una pasada por cielo, con 305 fotogramas medidos en cada una.
+El equipo y la escena influyen en estas cifras. Las variaciones entre
+pasadas impiden asegurar una mejora de rendimiento. Para comparar en
+tu equipo, activa y desactiva el tema sin mover la cámara.
+
 [Fuentes](docs/CREDITS.md) · [English](README.md)

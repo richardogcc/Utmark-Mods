@@ -1,5 +1,10 @@
 # Changes · Cambios
 
+## 2027-01-02
+
+- [Mythic Skies](mods/mythic_skies/README.md) 1.1.0 brings turquoise auroras, crater relief and the Milky Way to Alpha 63 and later. Compare all four sky themes against the ordinary sky in their galleries. The guides include measured GPU times.
+- [Cielos míticos](mods/mythic_skies/README.es.md) 1.1.0 incorpora auroras turquesas, relieve lunar y la Vía Láctea desde la Alpha 63. Las galerías de los cuatro temas permiten compararlos con el cielo habitual. Las guías incluyen mediciones de GPU.
+
 ## 2026-12-31
 
 - [Northern Wildflowers](mods/northern_wildflowers/README.md) 1.0.0 adds ten plants, ten herbarium entries

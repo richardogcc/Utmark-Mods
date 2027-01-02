@@ -1,6 +1,9 @@
 {
   "format": 1,
-  "name": {"en": "Realistic Astronomy", "es": "Astronomía realista"},
+  "name": {
+    "en": "Realistic Astronomy",
+    "es": "Astronomía realista"
+  },
   "description": {
     "en": "Look for a narrow dust lane among the stars. The Sun and Moon each span about half a degree. Light and time in your world stay the same.",
     "es": "Busca una franja de polvo entre las estrellas. El Sol y la Luna ocupan cerca de medio grado cada uno. La luz y la hora de tu mundo siguen igual."
@@ -9,8 +12,45 @@
   "category": "visuals",
   "multiplayer": "optional",
   "license": "CC0-1.0",
-  "tags": ["sky", "moon", "sun", "stars"],
+  "tags": [
+    "sky",
+    "sun",
+    "moon",
+    "stars",
+    "astronomy",
+    "realism",
+    "aurora"
+  ],
   "cover": "media/cover.jpg",
-  "gallery": ["media/cover.jpg", "media/band.jpg", "media/north.jpg", "media/cassiopeia.jpg"],
-  "gameVersion": ">=0.2.0"
+  "gallery": [
+    "media/cover.jpg",
+    "media/original.jpg",
+    "media/comparison.jpg",
+    "media/band.jpg",
+    "media/north.jpg",
+    "media/cassiopeia.jpg"
+  ],
+  "gameVersion": ">=0.2.0",
+  "changes": [
+    {
+      "version": "1.0.1",
+      "date": "2027-01-02",
+      "text": {
+        "en": [
+          "Compare the view with the ordinary sky in the gallery. The guide includes GPU timings. Updated catalogue tags."
+        ],
+        "es": [
+          "Compara la vista con el cielo original en la galería. La guía incluye tiempos de GPU. Actualizadas las etiquetas del catálogo."
+        ]
+      }
+    }
+  ],
+  "features": {
+    "en": [
+      "Apple M4, 720p ocean scene. Mean GPU time for the whole frame was 4.03 ms with the usual sky and 3.25 ms with this theme."
+    ],
+    "es": [
+      "Apple M4, océano a 720p. Tiempo medio de GPU por fotograma de 4,03 ms con el cielo habitual y 3,25 ms con este tema."
+    ]
+  }
 }

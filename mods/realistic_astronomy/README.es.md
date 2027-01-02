@@ -26,3 +26,14 @@ tres figuras con una nota activa. Las 19 estrellas añaden como máximo
 38 triángulos en una llamada de dibujo. La franja es procedural y la
 aurora reutiliza el panorama del juego. No añade texturas. El coste
 depende del equipo.
+
+## Comparación en el juego
+
+Las imágenes segunda y tercera de la galería muestran el mismo encuadre
+del océano el día 5 a las 18:00, primero con el cielo habitual y después
+con el tema. En un Mac M4 con la Alpha 65 a 1280×720, la media de los
+pases de GPU por fotograma fue de 4,03 y 3,25 ms, respectivamente.
+Una pasada por cielo, con 305 fotogramas medidos en cada una.
+El equipo y la escena influyen en estas cifras. Las variaciones entre
+pasadas impiden asegurar una mejora de rendimiento. Para comparar en
+tu equipo, activa y desactiva el tema sin mover la cámara.

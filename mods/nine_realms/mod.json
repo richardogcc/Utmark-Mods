@@ -15,15 +15,42 @@
   "tags": [
     "sky",
     "moon",
-    "sun",
-    "mythology"
+    "stars",
+    "mythology",
+    "fantasy",
+    "aurora",
+    "celestial_events"
   ],
   "gameVersion": ">=0.2.0",
   "cover": "media/waves.jpg",
   "gallery": [
     "media/waves.jpg",
+    "media/original.jpg",
+    "media/comparison.jpg",
     "media/ice.jpg",
     "media/veil.jpg",
     "media/day.jpg"
-  ]
+  ],
+  "changes": [
+    {
+      "version": "1.0.1",
+      "date": "2027-01-02",
+      "text": {
+        "en": [
+          "Compare the view with the ordinary sky in the gallery. The guide includes GPU timings. Updated catalogue tags."
+        ],
+        "es": [
+          "Compara la vista con el cielo original en la galería. La guía incluye tiempos de GPU. Actualizadas las etiquetas del catálogo."
+        ]
+      }
+    }
+  ],
+  "features": {
+    "en": [
+      "Apple M4, 720p ocean scene. Mean GPU time for the whole frame was 3.42 ms with the usual sky and 3.22 ms with this theme."
+    ],
+    "es": [
+      "Apple M4, océano a 720p. Tiempo medio de GPU por fotograma de 3,42 ms con el cielo habitual y 3,22 ms con este tema."
+    ]
+  }
 }

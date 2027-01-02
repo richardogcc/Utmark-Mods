@@ -1,7 +1,29 @@
 {
   "schema": 1,
   "id": "mythic_skies:celestial",
-  "sun": {"size_multiplier": 3, "horizon_multiplier": 1.4, "halo_multiplier": 1.2},
-  "moon": {"size_multiplier": 10, "horizon_multiplier": 1.4, "halo_multiplier": 1.35},
-  "red_moon": {"size_multiplier": 15, "horizon_multiplier": 1.4, "halo_multiplier": 1.5}
+  "sun": {
+    "size_multiplier": 3, "horizon_multiplier": 1.4, "horizon_curve": 1.35,
+    "halo_multiplier": 1.24, "limb_darkening": 0.72, "tint_g": 0.87, "tint_b": 0.61
+  },
+  "moon": {
+    "size_multiplier": 10, "horizon_multiplier": 1.4, "horizon_curve": 1.25,
+    "halo_multiplier": 1.25, "contrast": 1.24, "relief": 1.38, "earthshine": 1.28,
+    "tint_r": 0.82, "tint_g": 0.92, "daylight": 0.72
+  },
+  "red_moon": {
+    "size_multiplier": 15, "horizon_multiplier": 1.4, "halo_multiplier": 1.5,
+    "contrast": 1.16, "relief": 1.28
+  },
+  "stars": {
+    "density": 1.32, "twinkle": 0.08, "temperature_k": 6800, "clustering": 0.31,
+    "uniformity": 0.9, "horizon_fade": 0.38, "moon_fade": 0.35, "cloud_fade": 0.3
+  },
+  "milky_way": {
+    "intensity": 0.64, "width_deg": 17, "dust": 0.76, "contrast": 1.14,
+    "star_bias": 1.5, "saturation": 0.8, "extinction": 0.47
+  },
+  "aurora": {
+    "body_hue_deg": 141, "crown_hue_deg": 182, "rim_hue_deg": 165,
+    "folds": 1.15, "speed": 0.86, "intensity": 0.94, "vertical_variation": 1.08
+  }
 }
