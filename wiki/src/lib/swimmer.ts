@@ -1,4 +1,4 @@
-// Trusted, build-time LOD1 samples from scripts/swimmers.py. No user models or external URLs.
+// Trusted, build-time motion samples from scripts/swimmers.py and scripts/player_poses.py. No user models or external URLs.
 export function readSwimmer(bytes: ArrayBuffer) {
   if (bytes.byteLength < 20 || new DataView(bytes).getUint32(0) !== 0x55545331) throw Error('swimmer header');
   const header = new Uint16Array(bytes, 4, 7);

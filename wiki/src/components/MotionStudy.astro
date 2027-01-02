@@ -1,0 +1,48 @@
+---
+import type { Lang } from '../lib/data.ts';
+import { pick } from '../lib/ui.ts';
+import '../styles/model-study.css';
+interface Props {
+  lang: Lang;
+  title: string;
+  hint: string;
+  canvas: string;
+  models: [string, string][];
+  clips: [string, string, string];
+  upright?: boolean;
+}
+const { lang, title, hint, canvas, models, clips, upright = false } = Astro.props;
+const p = (en: string, es: string) => pick(lang, en, es);
+---
+<details data-motion-study data-swimmers={!upright || undefined} data-player-poses={upright || undefined}
+         class="model-study" hidden={!upright}>
+  <summary>{title}</summary>
+  <p class="hint">{hint}</p>
+  <div class="pool">
+    <canvas width={upright ? 640 : 840} height={upright ? 640 : 460} aria-label={canvas}></canvas>
+    <div>
+      <div hidden={models.length === 1}>
+        <label>{p('Model', 'Modelo')}
+          <select data-animal class="field">
+            {models.map(([url, name]) => <option value={url}>{name}</option>)}
+          </select>
+        </label>
+      </div>
+      <label>{p('Movement', 'Movimiento')}
+        <select data-clip class="field">
+          {clips.map(name => <option>{name}</option>)}
+        </select>
+      </label>
+      <label>{p('Turn', 'Giro')} <input data-yaw type="range" min="-180" max="180" value={upright ? 90 : 0} /></label>
+      <label>{p('Tilt', 'Inclinación')} <input data-pitch type="range" min="-90" max="90" value={upright ? 4 : 12} /></label>
+      <label>{p('Cycle', 'Ciclo')} <input data-progress type="range" min="0" max="1000" value="0" /></label>
+      <label><input data-rig type="checkbox" /> {p('Show bones', 'Mostrar huesos')}</label>
+      <button class="button" type="button" data-play disabled>{p('Play', 'Reproducir')}</button>
+      <p class="hint" role="status"></p>
+    </div>
+  </div>
+</details>
+<script>
+  import { motionStudy } from '../scripts/tools/swimmers.ts';
+  document.querySelectorAll<HTMLDetailsElement>('[data-motion-study]').forEach(motionStudy);
+</script>

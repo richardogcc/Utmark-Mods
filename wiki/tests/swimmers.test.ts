@@ -3,20 +3,22 @@ import { readFileSync } from 'node:fs';
 import test from 'node:test';
 import { readSwimmer } from '../src/lib/swimmer.ts';
 
-const load = (id: string) => new Uint8Array(readFileSync(new URL('../src/swimmers/' + id + '.bin', import.meta.url))).buffer;
+const load = (id: string) => new Uint8Array(readFileSync(new URL('../src/' + (id === 'gestures' ? id : 'swimmers/' + id) + '.bin', import.meta.url))).buffer;
 
-for (const id of ['flank', 'swept', 'grey', 'harbour', 'crescents']) {
+for (const id of ['flank', 'swept', 'grey', 'harbour', 'crescents', 'gestures']) {
   test(id + ' has three moving cycles and fits the camera on every axis', () => {
     const bytes = load(id);
-    assert.ok(bytes.byteLength < 1_000_000);
+    const upright = id === 'gestures';
+    assert.ok(bytes.byteLength < (upright ? 4_000_000 : 1_000_000));
     const m = readSwimmer(bytes);
-    assert.equal(m.bones, 9);
+    assert.equal(m.bones, upright ? 65 : 9);
+    if (upright) assert.deepEqual([...m.milliseconds], [3100, 3000, 3600]);
     assert.equal(m.frames, 16);
     assert.equal(m.milliseconds.length, 3);
     const shorts = new Int16Array(bytes, m.poses.byteOffset, m.poses.length / 2);
     for (let i = 0; i < shorts.length; i += 6) {
       const [x, y, z] = [shorts[i]!, shorts[i+1]!, shorts[i+2]!];
-      assert.ok(Math.hypot(x, y, z) <= .55 * 32767 && Math.hypot(x, z) <= .34 * 32767);
+      assert.ok(Math.hypot(x, y, z) <= .55 * 32767 && (upright || Math.hypot(x, z) <= .34 * 32767));
     }
     for (let clip = 0; clip < 3; clip++) {
       const base = m.stride * m.frames * clip;

@@ -145,3 +145,35 @@ vertex, then two such vertices per joint for the parent link. Coordinates
 use the largest mesh dimension as one unit. The original JPEG completes
 the file. The browser interpolates between 16 poses per cycle and wraps
 to the first sample. The viewer accepts only the files bundled at build time.
+
+## Player gestures in 3D
+
+In the creator guide, expand **Explore gestures and bones in 3D** under
+**Interface → Skeleton and animations**. The browser requests the local
+`src/gestures.bin` only when opened. Choose bow, cheer or jig. Turn the
+figure, pause or scrub the cycle and toggle the parent links. Closing the
+panel cancels playback and releases its buffers. This is a reduced WebGL 2
+study of a single outfit. Check blending, custom gestures, clothing and
+ground contact in Utmark.
+
+The sample is CC0 1.0. It uses Utmark's CC0 player rig and clothes derived
+from Quaternius [Universal Base Characters](https://quaternius.itch.io/universal-base-characters)
+and original Utmark garments, plus [Viking Gestures 1.1.0](../mods/viking_gestures/docs/CREDITS.md).
+The script checks both input hashes and joint hierarchies. It keeps the 65
+joints, reduces the selected parts in bind pose and supplies its own colour
+swatches. The 5,053 triangles are sampled in the marine UTS1 layout above,
+centred at one metre high with 2.2 metres per unit and the three gesture
+durations in place of the swim timings. No game textures or uploaded files
+are needed.
+
+Rebuild only if updating the samples. Blender 5.2.3 and the matching avatar
+export (SHA-256 `6ec43fea1dca51f068b4c279c11e8e7aa884a8ccad9f3789d9a29a0e766c396e`,
+with the trouser fit after Alpha 69) are required for regeneration.
+From the root of Utmark-Mods, with `CONTENT` pointing to the matching
+game content directory, run
+
+```sh
+blender -b --factory-startup -t 1 --python-exit-code 1 --python wiki/scripts/player_poses.py -- "$CONTENT/core/models/avatar/avatar.glb"
+cd wiki
+node --test tests/swimmers.test.ts
+```

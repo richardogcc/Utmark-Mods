@@ -33,7 +33,7 @@ def topology(mesh):
     return list(slots), indices
 
 
-def sample(scene, arm, obj, slots, scale, frame):
+def sample(scene, arm, obj, slots, scale, frame, origin):
     scene.frame_set(math.floor(frame), subframe=frame % 1)
     deps = bpy.context.evaluated_depsgraph_get()
     body = obj.evaluated_get(deps)
@@ -41,6 +41,8 @@ def sample(scene, arm, obj, slots, scale, frame):
     normal = body.matrix_world.to_3x3().inverted().transposed()
 
     def vertex(p, n=(0, 0, 0)):
+        if origin is not None:
+            p = p - origin
         return struct.pack('<6h', *(round(v * scale) for v in p), *(round(v * 32767) for v in n))
 
     out = bytearray()
@@ -54,19 +56,19 @@ def sample(scene, arm, obj, slots, scale, frame):
     return out
 
 
-def bake(scene, arm, obj, jpeg):
+def bake(scene, arm, obj, jpeg, *, clips=CLIPS, origin=None, span=None):
     slots, indices = topology(obj.data)
-    scale = 32767 / max(obj.dimensions)
+    scale = 32767 / (span or max(obj.dimensions))
     poses = bytearray()
     durations = []
     arm.animation_data.use_nla = False
-    for name in CLIPS:
+    for name in clips:
         action = bpy.data.actions[name]
         arm.animation_data.action = action
         arm.animation_data.action_slot = action.slots[0]
         start, end = action.frame_range
         durations.append(round(1000 * (end - start) * scene.render.fps_base / scene.render.fps))
-        frames = [sample(scene, arm, obj, slots, scale, start + (end - start) * i / FRAMES)
+        frames = [sample(scene, arm, obj, slots, scale, start + (end - start) * i / FRAMES, origin)
                   for i in range(FRAMES)]
         assert len({bytes(f) for f in frames}) > FRAMES // 2, name
         poses.extend(b''.join(frames))

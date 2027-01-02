@@ -8,7 +8,6 @@ import { type Control, control, takes } from './fields.ts';
 import { address, el, lang, load, must, picker, say } from './kit.ts';
 import { calendarField, colourField } from './plant-palette.ts';
 import { habitat } from './habitat.ts';
-import { swimmers } from './swimmers.ts';
 import { binder } from './sheet.ts';
 
 interface Known {
@@ -32,7 +31,6 @@ function start(rules: Rules): void {
   const panel = must('[data-habitat]');
   const state = must('[data-state]');
   const pool = must<HTMLDetailsElement>('[data-swimmers]');
-  swimmers(pool);
   const book = binder();
   out.replaceChildren(book.at);
   const files = new Map<string, Promise<{ records: Known[] } | undefined>>();

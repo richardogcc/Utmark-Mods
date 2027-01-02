@@ -1,5 +1,7 @@
 ---
 // The bones of the player's model, the layers of a gesture that move each, and what an animation may do.
+import MotionStudy from "../../../components/MotionStudy.astro";
+import playerURL from "../../../gestures.bin?url";
 import Code from "../../../components/Code.astro";
 import Base from "../../../layouts/Base.astro";
 import { type Lang, LANGS, meta } from "../../../lib/data.ts";
@@ -10,6 +12,7 @@ interface Props {
   lang: Lang;
 }
 const { lang } = Astro.props;
+const p = (en: string, es: string) => pick(lang, en, es);
 const up = [{ href: page(lang, "interface"), text: pick(lang, "Interface", "Interfaz") }];
 import { boneDepth, layerName, ui } from "../../../lib/interface.ts";
 const bones = ui.skeleton.bones;
@@ -36,6 +39,14 @@ const toc = [
 <Base lang={lang} path="interface/skeleton" title={title} text={text} shelf="ui" crumbs={up} toc={toc}>
   <h1>{title}</h1>
   <p class="lead">{text}</p>
+  <MotionStudy lang={lang} upright
+    title={p('Explore gestures and bones in 3D', 'Explora gestos y huesos en 3D')}
+    hint={p('Turn the player, pause a gesture and show the joints to check the pose. This WebGL 2 study uses a simplified Utmark model and three full-body movements from Viking Gestures (CC0). Colours, lighting and motion are approximate. Test your own clips in the game.',
+            'Gira el personaje, pausa el gesto y muestra las articulaciones para estudiar la postura. Esta vista WebGL 2 usa un modelo simplificado de Utmark y tres movimientos de cuerpo entero de Viking Gestures (CC0). El color, la luz y el movimiento son aproximados. Prueba tus propios gestos en el juego.')}
+    canvas={p('Player performing a gesture', 'Personaje haciendo un gesto')}
+    models={[[playerURL, p('Player', 'Personaje')]]}
+    clips={[p('Bow', 'Reverencia'), p('Cheer', 'Celebración'), p('Jig', 'Giga')]}
+  />
   <p class="note">{pick(lang, "The bones are read from the model that comes with Utmark ", "Los huesos se leen del modelo que viene con Utmark ")}{meta.game}.</p>
   <section class="prose">
     <h2 id="model">{pick(lang, "The model", "El modelo")}</h2>

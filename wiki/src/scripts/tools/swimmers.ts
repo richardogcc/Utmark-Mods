@@ -2,7 +2,7 @@ import { readSwimmer, type Swimmer } from '../../lib/swimmer.ts';
 import { aquarium } from './aquarium.ts';
 import { must, num, say } from './kit.ts';
 
-export function swimmers(panel: HTMLDetailsElement) {
+export function motionStudy(panel: HTMLDetailsElement) {
   const canvas = must<HTMLCanvasElement>('canvas', panel);
   const animal = must<HTMLSelectElement>('[data-animal]', panel);
   const clip = must<HTMLSelectElement>('[data-clip]', panel);
@@ -66,7 +66,7 @@ export function swimmers(panel: HTMLDetailsElement) {
       const pigment = await createImageBitmap(next.pigment);
       try {
         if (current.signal.aborted) return;
-        tank = aquarium(gl);
+        tank = aquarium(gl, panel.hasAttribute('data-player-poses'));
         tank.load(next, pigment);
       } finally {
         pigment.close();
@@ -78,7 +78,7 @@ export function swimmers(panel: HTMLDetailsElement) {
     } catch {
       if (current.signal.aborted) return;
       close();
-      status.textContent = say('Could not load this swimmer. Close and reopen to retry.', 'No se pudo cargar el modelo. Cierra y vuelve a abrir para reintentar.');
+      status.textContent = say('Could not load this model. Close and reopen to retry.', 'No se pudo cargar el modelo. Cierra y vuelve a abrir para reintentar.');
     }
   }
   panel.addEventListener('toggle', load);

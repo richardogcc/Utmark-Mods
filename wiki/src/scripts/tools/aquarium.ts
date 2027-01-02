@@ -44,7 +44,7 @@ void main() {
   colour=vec4(pow(lit,vec3(1./2.2)),1.);
 }`;
 
-export function aquarium(gl: WebGL2RenderingContext) {
+export function aquarium(gl: WebGL2RenderingContext, upright: boolean) {
   const program = useProgram(gl, vertex, fragment);
   const view = gl.getUniformLocation(program, 'view');
   const phase = gl.getUniformLocation(program, 'phase');
@@ -73,7 +73,7 @@ export function aquarium(gl: WebGL2RenderingContext) {
       // Keep the nose and tail inside the canvas even when the long axis turns vertical.
       // The projection bounds are checked against every baked frame in swimmers.test.ts.
       const rise = Math.abs(Math.sin(yaw) * Math.sin(pitch));
-      const height = Math.min(.55, .34 * Math.sqrt(1 - rise * rise) + .55 * rise);
+      const height = upright ? .55 : Math.min(.55, .34 * Math.sqrt(1 - rise * rise) + .55 * rise);
       const zoom = Math.min(1.7, h / w * .94 / height);
       gl.uniform4f(view, yaw, pitch, zoom, zoom * w / h);
       const frame = time * m.frames, i = Math.floor(frame);
