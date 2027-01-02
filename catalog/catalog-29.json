@@ -1,8 +1,8 @@
 {
    "schema": 3,
-   "serial": 26,
-   "made": "2027-01-01",
-   "expires": "2027-04-01",
+   "serial": 29,
+   "made": "2027-01-02",
+   "expires": "2027-04-02",
    "mods": [
       {
          "id": "clear_ui",
@@ -1904,6 +1904,238 @@
                "reach": "local",
                "holds": [
                   "wheels"
+               ]
+            }
+         ]
+      },
+      {
+         "id": "ragnarok",
+         "official": true,
+         "featured": false,
+         "source": "mods/ragnarok",
+         "contributors": [],
+         "about": {
+            "en": {
+               "path": "mods/ragnarok/README.md",
+               "sha256": "31fcb21486e79b61be8f806c2013881b90c2207bd814fc0bf3ebed98b80b5e51",
+               "size": 1012
+            },
+            "es": {
+               "path": "mods/ragnarok/README.es.md",
+               "sha256": "1906f7127fc76068bec5271212706e8f97569dd55742cf66fa2815e87ddf84bd",
+               "size": 1114
+            }
+         },
+         "icon": {
+            "path": "",
+            "sha256": "",
+            "size": 0
+         },
+         "cover": {
+            "path": "mods/ragnarok/media/ember.jpg",
+            "sha256": "245fa7cee2050a7f56fb520bc243e45ea828a00ebc6dcff47ac6eabc39e45c58",
+            "size": 237005
+         },
+         "gallery": [
+            {
+               "path": "mods/ragnarok/media/ember.jpg",
+               "sha256": "245fa7cee2050a7f56fb520bc243e45ea828a00ebc6dcff47ac6eabc39e45c58",
+               "size": 237005
+            },
+            {
+               "path": "mods/ragnarok/media/rise.jpg",
+               "sha256": "a22b5eb832c63c9dc1501361ca9997a58e853923930263fa1fbc5ca797056b3c",
+               "size": 176195
+            },
+            {
+               "path": "mods/ragnarok/media/night19.jpg",
+               "sha256": "ffa1baf7114f5dc3b48c829709f7c6df7b4b1f676e6d9b27d603c88c23ca967d",
+               "size": 134174
+            },
+            {
+               "path": "mods/ragnarok/media/wake.jpg",
+               "sha256": "8035b9fbecc9f45e269d5856fd0a78d326877d4a8763c2a6b720ff395025ba08",
+               "size": 164172
+            }
+         ],
+         "releases": [
+            {
+               "version": "1.0.0",
+               "date": "2027-01-02",
+               "channel": "stable",
+               "withdrawn": "",
+               "withdrawn_es": "",
+               "revoked": false,
+               "file": "ragnarok.utmod",
+               "size": 713022,
+               "sha256": "b077a5e0f27ded481ca4cd3ae0e9e76682225505f2f9d40e1d9d2e34f87b3ee6",
+               "content": "020c439bc36d268f9fa0933c550ce7160f37eb25cd5ebccbaf51ac287a3a8af0",
+               "unpacked": 723828,
+               "script": {
+                  "scope": "",
+                  "api": "",
+                  "first_game": "0.2.0-alpha.64",
+                  "permissions": [],
+                  "memory": 0,
+                  "triangles": 0
+               },
+               "pack": {"id":"ragnarok","version":"1.0.0","api":1,"affects":["presentation"],"dependencies":{"core":"^0.1.0"},"after":[],"before":[],"conflicts":[],"overrides":[]},
+               "mod": {
+   "format": 1,
+   "name": {
+      "en": "Ragnarök",
+      "es": "Ragnarök"
+   },
+   "summary": {},
+   "description": {
+      "en": "The Sun narrows to a crescent over a burning horizon. A copper comet crosses the winter sky. On red Moon nights, look for a vast, slowly pulsing halo.",
+      "es": "El Sol se reduce a una media luna sobre un horizonte en llamas. Un cometa cobrizo cruza el cielo invernal. En las noches de Luna roja, busca un halo inmenso que palpita lentamente."
+   },
+   "features": {},
+   "author": "Utmark",
+   "category": "visuals",
+   "tags": [
+      "sky",
+      "moon",
+      "sun",
+      "mythology"
+   ],
+   "gameVersion": ">=0.2.0",
+   "multiplayer": "optional",
+   "optional": {},
+   "permissions": [],
+   "license": "CC0-1.0",
+   "links": {},
+   "icon": "",
+   "cover": "media/ember.jpg",
+   "gallery": [
+      "media/ember.jpg",
+      "media/rise.jpg",
+      "media/night19.jpg",
+      "media/wake.jpg"
+   ],
+   "changes": []
+}
+,
+               "reach": "local",
+               "holds": [
+                  "sky"
+               ]
+            }
+         ]
+      },
+      {
+         "id": "realistic_astronomy",
+         "official": true,
+         "featured": false,
+         "source": "mods/realistic_astronomy",
+         "contributors": [],
+         "about": {
+            "en": {
+               "path": "mods/realistic_astronomy/README.md",
+               "sha256": "c734b66c635b9ea54e12bbb9522994946b32e95885068748d4a3a76b2f73678f",
+               "size": 1556
+            },
+            "es": {
+               "path": "mods/realistic_astronomy/README.es.md",
+               "sha256": "f13f84ccc6a0c4e0d4b3e8feb430fe21611b88de81b3268b910e0bafdc148e7b",
+               "size": 1696
+            }
+         },
+         "icon": {
+            "path": "",
+            "sha256": "",
+            "size": 0
+         },
+         "cover": {
+            "path": "mods/realistic_astronomy/media/cover.jpg",
+            "sha256": "b9503582828723838006194bf5baf9ae00f3e3fbf06ddecf543c9213a7aba258",
+            "size": 182916
+         },
+         "gallery": [
+            {
+               "path": "mods/realistic_astronomy/media/cover.jpg",
+               "sha256": "b9503582828723838006194bf5baf9ae00f3e3fbf06ddecf543c9213a7aba258",
+               "size": 182916
+            },
+            {
+               "path": "mods/realistic_astronomy/media/band.jpg",
+               "sha256": "870e46256d6f1ed04121b7ebe5e3d9a08a87c080c95cfb3a8e950521d440e11a",
+               "size": 139479
+            },
+            {
+               "path": "mods/realistic_astronomy/media/north.jpg",
+               "sha256": "9c824b9d51f11113452e16ea7fb33c021ff94c42ea7455dc7b09e6c46b5215ec",
+               "size": 145527
+            },
+            {
+               "path": "mods/realistic_astronomy/media/cassiopeia.jpg",
+               "sha256": "24aefdb03d81d87e28e66e491491acb3e82560bb2abe5891e4d37fd0bd388a64",
+               "size": 107619
+            }
+         ],
+         "releases": [
+            {
+               "version": "1.0.0",
+               "date": "2027-01-02",
+               "channel": "stable",
+               "withdrawn": "",
+               "withdrawn_es": "",
+               "revoked": false,
+               "file": "realistic_astronomy.utmod",
+               "size": 578738,
+               "sha256": "2685409d407332f28d7361ad923cb885c8998a6b2f07fd735498763c5faeb4e6",
+               "content": "cdc503858edbf971847d13fbdff70a7de79212deca250831ef5c2c09f07ea080",
+               "unpacked": 593744,
+               "script": {
+                  "scope": "",
+                  "api": "",
+                  "first_game": "0.2.0-alpha.63",
+                  "permissions": [],
+                  "memory": 0,
+                  "triangles": 0
+               },
+               "pack": {"id":"realistic_astronomy","version":"1.0.0","api":1,"affects":["presentation"],"dependencies":{"core":"^0.1.0"},"after":[],"before":[],"conflicts":[],"overrides":[]},
+               "mod": {
+   "format": 1,
+   "name": {
+      "en": "Realistic Astronomy",
+      "es": "Astronomía realista"
+   },
+   "summary": {},
+   "description": {
+      "en": "Look for a narrow dust lane among the stars. The Sun and Moon each span about half a degree. Light and time in your world stay the same.",
+      "es": "Busca una franja de polvo entre las estrellas. El Sol y la Luna ocupan cerca de medio grado cada uno. La luz y la hora de tu mundo siguen igual."
+   },
+   "features": {},
+   "author": "Utmark",
+   "category": "visuals",
+   "tags": [
+      "sky",
+      "moon",
+      "sun",
+      "stars"
+   ],
+   "gameVersion": ">=0.2.0",
+   "multiplayer": "optional",
+   "optional": {},
+   "permissions": [],
+   "license": "CC0-1.0",
+   "links": {},
+   "icon": "",
+   "cover": "media/cover.jpg",
+   "gallery": [
+      "media/cover.jpg",
+      "media/band.jpg",
+      "media/north.jpg",
+      "media/cassiopeia.jpg"
+   ],
+   "changes": []
+}
+,
+               "reach": "local",
+               "holds": [
+                  "sky"
                ]
             }
          ]
